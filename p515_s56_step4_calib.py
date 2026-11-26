@@ -26,9 +26,30 @@ path: it SIGTERMs and reaps the child, records written so far are kept):
 Solves: this process never solves (SolveProfileGuard(permitted=()), verified at 0); the child's armed guard counts every
 solve and its record's solve_profile reconciles it (A 7, B 11 per round x (cycles + 1) + retries).
 
+SPEC v4 (P5.15 S56 order 6b, 2026-11-26; `frozen_step4_calib_spec_v4_<sha8>.json`, derived from v3 0b3a0989 by
+`p515_s56_step4_calib_spec_v4_derive.py`): the launcher is SPEC-DRIVEN -- the main directory (records, logs, vm_stat),
+the root tag, the campaign roots and the derivation script are taken from the loaded spec (`load_spec`), so v4 writes
+only under its own new main directory and never into v3's `step4_calib_v1/` (a v3 spec still resolves to v3's names).
+Added for v4 (a v3 spec declares none of them, and its behaviour is unchanged apart from the SIGTERM handler):
+  * SIGTERM HANDLER (`SigtermHandler`): an external SIGTERM is turned into the same interrupt path as a declared stop
+    (the harness SIGTERMs and reaps the child, the records written so far are kept), the lock is released, the monitor
+    is stopped and the launcher record is WRITTEN, with the signal times; exit code 143. A second SIGTERM is recorded
+    only (it never interrupts the record write); a SIGTERM before the launch prevents the launch. In v3 the stopped A
+    (exit 143) left no launcher record and a stale lock.
+  * COLLISION SCAN (`collision_scan`, spec `collision_scan`): the run's identifiers must not appear in any committed
+    artefact OUTSIDE the run's own main directory (CLAUDE.md: a pre-run scan excludes the run's own), the campaign roots
+    must not exist; every refusal names the failing check.
+  * REQUIRED QUANTITIES (spec `captures.required_quantities`): `prelaunch` maps each quantity the spec requires to its
+    capture-path checks and refuses, naming the quantity, when one does not hold.
+  * `--sigterm-test`: TEST ONLY, zero solves, scratch output dir and scratch lock: the real execution and record code
+    (`execute_campaign`, `finish_record`) on a real frozen campaign spec in a scratch root, with the harness child
+    replaced by a sleeper (never imports the model, never solves); the test driver SIGTERMs this process.
+
 MODES:
-  --check --spec S                        zero solves: every pre-launch assertion (capture paths, references, hashes)
-  --run --spec S --instance A|B           one campaign, attached; stdout / stderr captured by the caller
+  --check --spec S [--allow-draft]        zero solves: every pre-launch assertion (capture paths, references, hashes,
+                                          collision scan)
+  --run --spec S --instance A|B           one campaign, attached; stdout / stderr captured by the caller (never a draft)
+  --sigterm-test --spec S --out-dir D [--allow-draft] [--pre-arm-wait S]   TEST ONLY (above)
 Usage: NLP_SOLVER_PATH=/usr/local/bin/ipopt <canonical python> -u p515_s56_step4_calib.py --run --spec S --instance A \
        > <stdout log> 2> <stderr log>
 Objective convention (every Q): EUR of total discounted cost; V-1's primary gross_operational_cost = settlement
@@ -68,10 +89,15 @@ import p515_s56_step4_main as L  # noqa: E402  (helpers only; installs its own p
 
 SOLVER_PATH = '/usr/local/bin/ipopt'
 RES = os.path.join('data', 'SRP1', 'Results', 'P515S56')
+# v3 defaults; `load_spec` replaces CALIB_DIR and DERIVE_SCRIPT with the loaded spec's (spec v4: its own main dir)
 CALIB_DIR = os.path.join(RES, 'step4_calib_v1')
 SPEC_PREFIX = 'frozen_step4_calib_spec_v3_'
 DERIVE_SCRIPT = 'p515_s56_step4_calib_spec_v3_derive.py'
 CHECKS_SCRIPT = 'p515_s56_step4_calib_checks.py'
+DRAFT_PREFIX = 'draft_step4_calib_spec_v'
+LOCK_PATH = H.CAMPAIGN_LOCK_PATH   # the harness campaign lock (the SIGTERM test uses a scratch lock instead)
+SIGTERM_EXIT = 143
+SLEEPER_CHILD = 'import time; time.sleep(600)'   # --sigterm-test only: the stand-in child (no model import, no solve)
 PHASE = 'calib'
 INSTANCES = ('A', 'B')
 ARM = 'V1'
@@ -114,12 +140,25 @@ def label_of(arm=ARM):
     return f'x0_{arm}_{PHASE}'
 
 
-def load_spec(path):
+def spec_prefix(version):
+    return f'frozen_step4_calib_spec_v{int(version)}_'
+
+
+def load_spec(path, allow_draft=False):
+    """The frozen spec (name = prefix of ITS version + the first 8 hex digits of its sha256). Sets the module's CALIB_DIR
+    and DERIVE_SCRIPT from the spec (v3: unchanged values; v4: its own main directory). A draft
+    (`draft_step4_calib_spec_v<N>_<sha8>.json`, test modes only) is accepted only with allow_draft."""
+    global CALIB_DIR, DERIVE_SCRIPT
     spec = _load(path)
     sha = _sha(path)
-    tag = os.path.basename(path).rsplit('_', 1)[-1].split('.')[0]
-    if not os.path.basename(path).startswith(SPEC_PREFIX) or not sha.startswith(tag):
-        raise RuntimeError(f'spec {path}: name / sha256 {sha[:8]} mismatch')
+    base = os.path.basename(path)
+    tag = base.rsplit('_', 1)[-1].split('.')[0]
+    version = spec.get('version')
+    names = [spec_prefix(version)] + ([f'{DRAFT_PREFIX}{int(version)}_'] if allow_draft else [])
+    if not any(base.startswith(n) for n in names) or not sha.startswith(tag):
+        raise RuntimeError(f'spec {path}: name / sha256 {sha[:8]} mismatch (accepted name prefixes {names})')
+    CALIB_DIR = os.path.normpath(spec['roots']['main_dir'])
+    DERIVE_SCRIPT = spec[f'why_v{int(version)}']['derivation_script']
     return spec, sha, os.path.relpath(os.path.abspath(path), REPO)
 
 
@@ -252,6 +291,9 @@ class Monitor(threading.Thread):
         if self.stop_fired is None:
             self.stop_fired = {'utc': _utc(), 'reason': reason}
             _log(f'STOP ({self.inst}): {reason}')
+            handler = getattr(self, 'sigterm_handler', None)
+            if handler is not None:   # v4: a later SIGTERM must not interrupt the stop's own child reaping
+                handler.disarm()
             os.kill(os.getpid(), signal.SIGINT)
 
     def _check_file(self, name):
@@ -329,6 +371,141 @@ class Monitor(threading.Thread):
                 't_launch_epoch': self.t_launch,
                 't_obs_capture_line_epoch': {str(k): v for k, v in sorted(self.t_obs.items())},
                 'vmstat_files': self.vmstat_files, 'errors': self.errors}
+
+
+class Terminated(BaseException):
+    """An external SIGTERM, raised in the main thread by `SigtermHandler` while armed (BaseException, as
+    KeyboardInterrupt: the harness's `evaluate` interrupt path SIGTERMs and reaps the child and re-raises it)."""
+
+
+class SigtermHandler:
+    """Spec v4: the launcher's SIGTERM handler, installed for the whole process.
+
+    * ARMED (from just before the lock is taken until the harness evaluation returns or raises): the FIRST SIGTERM
+      raises `Terminated` in the main thread and disarms the handler, so the harness interrupt path runs, the lock is
+      released, the monitor stopped and the launcher record written (`execute_campaign`, `finish_record`).
+    * NOT ARMED: a SIGTERM is recorded only. One received before arming is PENDING: `arm()` then raises at once, so no
+      child is launched. One received after disarming never interrupts the record write.
+    Every SIGTERM's UTC time is recorded (`summary`)."""
+
+    def __init__(self):
+        self.received = []
+        self.raised = None
+        self.armed = False
+        self.previous = None
+
+    def install(self):
+        self.previous = signal.signal(signal.SIGTERM, self._handle)
+        return self
+
+    def _handle(self, signum, frame):  # noqa: ARG002
+        self.received.append({'utc': _utc(), 'armed': self.armed})
+        _log(f'SIGTERM received (armed {self.armed}; {len(self.received)} so far)')
+        if self.armed:
+            self.armed = False
+            self.raised = _utc()
+            raise Terminated(f'SIGTERM received at {self.received[-1]["utc"]}')
+
+    def arm(self):
+        if self.received:
+            self.raised = _utc()
+            raise Terminated(f'SIGTERM received before the launch, at {self.received[0]["utc"]}')
+        self.armed = True
+
+    def disarm(self):
+        self.armed = False
+
+    def summary(self):
+        return {'installed': signal.getsignal(signal.SIGTERM) == self._handle,
+                'received': list(self.received), 'n_received': len(self.received), 'raised_utc': self.raised}
+
+
+def _release_own_lock(lock_path):
+    """Release the campaign lock if (and only if) THIS process holds it; never touches another holder's lock."""
+    if not os.path.exists(lock_path):
+        return False
+    try:
+        holder = _load(lock_path)
+    except (OSError, ValueError):
+        return False
+    if holder.get('pid') != os.getpid():
+        return False
+    return H.release_campaign_lock(lock_path=lock_path, expected_pid=os.getpid())
+
+
+def execute_campaign(rec, cspec, csha, spec_path, root, monitor, handler, lock_path, log_line):
+    """The campaign itself, the SAME code for a real run and for the SIGTERM test: arm the SIGTERM handler, take the
+    campaign lock, start the monitor, run the harness evaluation; then (handler disarmed, nothing can interrupt) release
+    the lock this process holds and stop the monitor. A declared stop (SIGINT from the monitor), an external SIGTERM or
+    a harness fault is recorded in rec['error']. Returns the evaluation records (None on an error or a stop)."""
+    records = None
+    monitor.sigterm_handler = handler
+    try:
+        handler.arm()
+        try:
+            rec['lock'] = H.acquire_campaign_lock(cspec['campaign_id'], csha, lock_path=lock_path)
+            _log(log_line(rec['lock']))
+            monitor.start()
+            ctx = H.CampaignContext(root, spec_path, csha, cspec, log=_log)
+            records = H.evaluate([label_of()], ctx)
+            rec['batch_info'] = getattr(H.evaluate, 'last_batch_info', None)
+        finally:
+            handler.disarm()
+    except BaseException as error:  # noqa: BLE001 -- a harness fault, a declared stop (SIGINT) or SIGTERM, recorded
+        rec['error'] = {'error': f'{type(error).__name__}: {error}', 'traceback': traceback.format_exc()}
+        _log(f'HARNESS FAULT / STOP: {rec["error"]["error"]}')
+    try:
+        rec['lock_released'] = _release_own_lock(lock_path)
+    except Exception as error:  # noqa: BLE001
+        rec['lock_released'] = False
+        rec['lock_release_error'] = f'{type(error).__name__}: {error}'
+    rec['lock_file_present_after_release'] = os.path.exists(lock_path)
+    if monitor.ident is not None:
+        time.sleep(POLL_S)
+        monitor.stop_event.set()
+        monitor.join(timeout=60)
+    rec['monitor'] = monitor.summary()
+    rec['monitor_started'] = monitor.ident is not None
+    rec['sigterm'] = handler.summary()
+    return records
+
+
+def finish_record(rec, rec_path, records, eval_dir, ref_dir, prefix, cap, keys, inst, monitor, handler, t0):
+    """Results, the post-run prefix gate, vm_stat after, the guard; the record is written (write-once). The same code
+    for a real run and for the SIGTERM test. Returns the exit code: 143 after a SIGTERM, else 0 (ok) / 2."""
+    r = (records or [None])[0] or {}
+    rec['results'] = [{'arm': ARM, 'status': r.get('status'), 'cycles_run': r.get('cycles_run'),
+                       'exit_code': (r.get('parent_view') or {}).get('exit_code'),
+                       'wall_s_parent_view': (r.get('parent_view') or {}).get('wall_s'),
+                       'solve_profile': r.get('solve_profile'), 'peak_rss': r.get('peak_rss'),
+                       'eval_dir': r.get('eval_dir')}]
+    rec['result_summary'] = {'all_exit_0': bool(records) and rec['results'][0]['exit_code'] == 0,
+                             'reached_cap': r.get('cycles_run') == cap}
+    try:
+        rec['prefix_gate_post_run'] = post_run_prefix_gate(eval_dir, ref_dir, prefix, keys)
+    except Exception as error:  # noqa: BLE001
+        rec['prefix_gate_post_run'] = {'held': False, 'error': f'{type(error).__name__}: {error}',
+                                       'traceback': traceback.format_exc()}
+    try:
+        L.MAIN_DIR = CALIB_DIR
+        L.vmstat(SimpleNamespace(spec=None, tag=f'{inst}_after'))
+    except Exception as error:  # noqa: BLE001
+        rec['vmstat_after_error'] = str(error)
+    rec['guard'] = {'label': GUARD.label, 'counts': dict(GUARD.counts), 'verify_failures': GUARD.verify(0)}
+    rec['wall_s'] = time.time() - t0
+    rec['utc_end'] = _utc()
+    rec['sigterm'] = handler.summary()
+    write_json(rec_path, rec)
+    ok = (rec['error'] is None and rec['result_summary']['all_exit_0'] and rec['result_summary']['reached_cap']
+          and rec['prefix_gate_post_run'].get('held') is True and monitor.stop_fired is None
+          and not rec['guard']['verify_failures'])
+    _log(f"{inst}: exit {rec['results'][0]['exit_code']} cycles {r.get('cycles_run')} status {r.get('status')}; "
+         f"prefix post-run held {rec['prefix_gate_post_run'].get('held')}; live mismatches "
+         f"{rec['monitor']['n_mismatches']}; stop {monitor.stop_fired}; SIGTERM {handler.summary()['n_received']}; "
+         f"lock released {rec.get('lock_released')}; wall {rec['wall_s']:.0f}s -> {rec_path}")
+    if handler.received:
+        return SIGTERM_EXIT
+    return 0 if ok else 2
 
 
 def post_run_prefix_gate(eval_dir, ref_dir, prefix, keys):
@@ -420,15 +597,118 @@ def prelaunch(spec, inst):
     checks['nl_identity_check_holds'] = nl.get('holds') is True
     if nl.get('holds') is not True:
         refusals.append('the zero-solve NL identity / option check does not hold')
+    # spec v4: the C9 inputs, the per-cycle records, the required-quantity map and the collision scan
+    if spec.get('version', 3) >= 4:
+        try:
+            checks['c9_inputs'] = c9_input_checks()
+        except Exception as error:  # noqa: BLE001
+            refusals.append(f'C9 input path: {type(error).__name__}: {error}')
+        checks['per_cycle_records'] = {
+            'per_cycle_record_fields_cycle': 'cycle' in H.PER_CYCLE_RECORD_FIELDS,
+            'per_cycle_response_file': H.PER_CYCLE_RESPONSE_FILE == 'per_cycle_response.jsonl',
+            's56_cycle_capture_file': H.S56_CYCLE_CAPTURE_FILE == 's56_cycle_capture.jsonl',
+            'interface_v_multiplier_file': H.S56_INTERFACE_V_MULTIPLIER_FILE == spec['v_multiplier_capture']['file'],
+        }
+        req = (spec.get('captures') or {}).get('required_quantities') or {}
+        checks['required_quantities'] = {}
+        for quantity, paths in sorted(req.items()):
+            missing = [p for p in paths if not _check_holds(checks, p)]
+            checks['required_quantities'][quantity] = {'checks': list(paths), 'held': not missing}
+            if missing:
+                refusals.append(f'required quantity {quantity}: capture-path check(s) {missing} do not hold')
+        if not req:
+            refusals.append('the spec declares no captures.required_quantities')
+        cs_checks, cs_refusals = collision_scan(spec)
+        checks['collision_scan'] = cs_checks
+        refusals.extend(cs_refusals)
+    return checks, refusals
+
+
+def _check_holds(checks, dotted):
+    """A required-quantity check path 'a' or 'a.b' holds iff its value is True, or a non-empty dict of True values."""
+    obj = checks
+    for part in dotted.split('.'):
+        if not isinstance(obj, dict) or part not in obj:
+            return False
+        obj = obj[part]
+    if isinstance(obj, dict):
+        flat = [v for k, v in obj.items() if isinstance(v, bool)]
+        return bool(flat) and all(flat)
+    return obj is True
+
+
+def c9_input_checks():
+    """Spec v4 C9 (the fraction of interface V entries at the limit) reads, from the multiplier sidecar, vmag_sqr per
+    (block, scenario, period) and side and the per-block v_max_pu of its header; the evaluator computes it. Zero-solve
+    source checks (the harness writer and the evaluator functions)."""
+    import inspect
+    import p515_s56_step4_calib_evaluate as EV   # zero-solve module (its own permitted=() guard)
+    header_src = inspect.getsource(H.s56_interface_v_multiplier_header)
+    line_src = inspect.getsource(H.s56_interface_v_multiplier_line)
+    return {
+        'sidecar_array_vmag_sqr': 'vmag_sqr' in H.S56_INTERFACE_V_MULTIPLIER_ARRAYS and "'vmag_sqr'" in line_src,
+        'sidecar_array_e': 'e' in H.S56_INTERFACE_V_MULTIPLIER_ARRAYS and "'e'" in line_src,
+        'sidecar_header_v_max_pu': "'v_max_pu'" in header_src,
+        'evaluator_c9_side': callable(getattr(EV, 'c9_side', None)),
+        'evaluator_c9_from_capture': callable(getattr(EV, 'c9_from_capture', None)),
+        'evaluator_vmult': callable(getattr(EV, 'vmult', None)),
+        'evaluator_tolerance_is_the_spec_tolerance': callable(getattr(EV, 'c9_definition', None)),
+    }
+
+
+def collision_scan(spec):
+    """Spec v4 (CLAUDE.md: a pre-run check over committed artefacts EXCLUDES the run's own): (1) every campaign root is
+    absent; (2) no tracked file under data/ OUTSIDE the run's own main directory contains one of the run's identifiers
+    (git grep -F); (3) no file NAME under the results tree outside the run's own main directory contains one; (4) the
+    run's main directory is not a predecessor's. Returns (checks, refusals); every refusal names its check."""
+    cs = spec['collision_scan']
+    own = os.path.normpath(spec['roots']['main_dir'])
+    idents = list(cs['identifiers'])
+    checks, refusals = {'own_main_dir_excluded': own, 'identifiers': idents}, []
+    for inst, root in sorted(spec['roots']['campaign_roots'][PHASE].items()):
+        ok = not os.path.exists(root)
+        checks[f'root_absent:{inst}'] = ok
+        if not ok:
+            refusals.append(f'collision scan check root_absent:{inst} failed: {root} exists')
+    cmd = ['git', 'grep', '-l', '-F'] + [x for i in idents for x in ('-e', i)] + ['--', 'data/', f':(exclude){own}']
+    proc = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
+    if proc.returncode not in (0, 1):
+        refusals.append(f'collision scan check tracked_artefacts could not run: {proc.stderr.strip()[:300]}')
+        hits = None
+    else:
+        hits = sorted(x for x in proc.stdout.splitlines() if x.strip())
+    checks['tracked_artefacts_naming_an_identifier_outside_own'] = hits
+    checks['tracked_artefacts'] = hits == []
+    if hits:
+        refusals.append(f'collision scan check tracked_artefacts failed: {hits[:10]}')
+    name_hits = []
+    for dirpath, dirnames, filenames in os.walk(cs['name_scan_root']):
+        # the run's own main dir is excluded as an entry AND as a subtree (the W105 lesson: never match the own root)
+        dirnames[:] = [d for d in dirnames if os.path.normpath(os.path.join(dirpath, d)) != own]
+        for n in list(dirnames) + filenames:
+            if any(i in n for i in idents):
+                name_hits.append(os.path.join(dirpath, n))
+    checks['file_names_naming_an_identifier_outside_own'] = sorted(name_hits)[:50]
+    checks['file_names'] = not name_hits
+    if name_hits:
+        refusals.append(f'collision scan check file_names failed: {sorted(name_hits)[:10]}')
+    preds = [os.path.normpath(p) for p in cs['predecessor_main_dirs']]
+    checks['main_dir_not_a_predecessor'] = own not in preds
+    if own in preds:
+        refusals.append(f'collision scan check main_dir_not_a_predecessor failed: {own}')
+    checks['searched'] = cs['searched']
     return checks, refusals
 
 
 def check(args):
-    spec, sha, rel = load_spec(args.spec)
+    spec, sha, rel = load_spec(args.spec, allow_draft=args.allow_draft)
     out = {}
     for inst in INSTANCES:
         checks, refusals = prelaunch(spec, inst)
-        out[inst] = {'refusals': refusals, 'n_checks': len(checks)}
+        out[inst] = {'refusals': refusals, 'n_checks': len(checks),
+                     'required_quantities': {q: v['held'] for q, v in (checks.get('required_quantities') or {}).items()},
+                     'collision_scan': {k: v for k, v in (checks.get('collision_scan') or {}).items()
+                                        if isinstance(v, bool)}}
     _log(f'--check {rel}: ' + json.dumps(out) + f'; guard {GUARD.counts}')
     return 0 if all(not v['refusals'] for v in out.values()) and not GUARD.verify(0) else 2
 
@@ -436,7 +716,17 @@ def check(args):
 # ======================================================================================================================
 #  one campaign
 # ======================================================================================================================
-def run(args):
+def _campaign_inputs(spec, inst, cap, options):
+    """The campaign configuration of one instance (the same for a real run and the SIGTERM test)."""
+    i_block = spec['i_arms_instances_cap']
+    cfg = deepcopy(i_block['configuration'])
+    cfg['name'] = (f"S56 step 4 calibration re-run: instance {inst} ({', '.join(i_block['instances'][inst]['blocks'])}), "
+                   f"arm V-1, certification stop disabled, cap {cap}; x0, alpha 0")
+    cfg['derived_instance'] = H.validate_derived_instance(i_block['instances'][inst]['derived_instance'])
+    return cfg, [(label_of(), dict(SM.X0), options)], i_block['required_consecutive_cycles']
+
+
+def run(args, handler):
     t0 = time.time()
     spec, spec_sha, spec_rel = load_spec(args.spec)
     inst = args.instance
@@ -467,12 +757,14 @@ def run(args):
             ar = _load(a_rec)
             if not ((ar.get('result_summary') or {}).get('all_exit_0') is True
                     and (ar.get('prefix_gate_post_run') or {}).get('held') is True
-                    and (ar.get('monitor') or {}).get('stop_fired') is None):
+                    and (ar.get('monitor') or {}).get('stop_fired') is None
+                    and not (ar.get('sigterm') or {}).get('n_received')):
                 ref.append('instance B runs only after instance A exited 0 with its prefix gate held and no stop')
     if os.environ.get('NLP_SOLVER_PATH') != SOLVER_PATH:
         ref.append(f"NLP_SOLVER_PATH is {os.environ.get('NLP_SOLVER_PATH')!r}")
+    evaluator = 'p515_s56_step4_calib_evaluate.py'
     for rel in (SCRIPT, spec_rel, 'p515_s44_campaign_harness.py', 'p515_s56_step4_main.py', 'p515_s56_step4_smoke.py',
-                DERIVE_SCRIPT, CHECKS_SCRIPT):
+                DERIVE_SCRIPT, CHECKS_SCRIPT) + ((evaluator,) if spec.get('version', 3) >= 4 else ()):
         if not SM.committed_clean(rel):
             ref.append(f'{rel} not committed clean')
     others = other_copies_of_this_launcher()
@@ -499,20 +791,18 @@ def run(args):
     if ref:
         _log(f'REFUSED before launch (zero solves): {ref}')
         rec['guard'] = {'counts': dict(GUARD.counts), 'verify_failures': GUARD.verify(0)}
+        rec['sigterm'] = handler.summary()
         write_json(rec_path, rec)
         return 3
-    i_block = spec['i_arms_instances_cap']
-    cfg = deepcopy(i_block['configuration'])
-    cfg['name'] = (f"S56 step 4 calibration re-run: instance {inst} ({', '.join(i_block['instances'][inst]['blocks'])}), "
-                   f"arm V-1, certification stop disabled, cap {cap}; x0, alpha 0")
-    cfg['derived_instance'] = H.validate_derived_instance(i_block['instances'][inst]['derived_instance'])
-    failures = H.check_campaign_preconditions(root, extra_clean_files=(SCRIPT, spec_rel, 'p515_s56_step4_main.py',
-                                                                       'p515_s56_step4_smoke.py', DERIVE_SCRIPT,
-                                                                       CHECKS_SCRIPT))
+    cfg, candidates, required = _campaign_inputs(spec, inst, cap, options)
+    extra_clean = (SCRIPT, spec_rel, 'p515_s56_step4_main.py', 'p515_s56_step4_smoke.py', DERIVE_SCRIPT,
+                   CHECKS_SCRIPT) + ((evaluator,) if spec.get('version', 3) >= 4 else ())
+    failures = H.check_campaign_preconditions(root, extra_clean_files=extra_clean, lock_path=LOCK_PATH)
     if failures:
         rec['refusals'] = failures
         _log(f'REFUSED by the harness preconditions (zero solves): {failures}')
         rec['guard'] = {'counts': dict(GUARD.counts), 'verify_failures': GUARD.verify(0)}
+        rec['sigterm'] = handler.summary()
         write_json(rec_path, rec)
         return 3
     with open(os.path.join(CALIB_DIR, f'{tag}_launcher_pid.txt'), 'x') as handle:
@@ -520,8 +810,8 @@ def run(args):
     L.MAIN_DIR = CALIB_DIR
     L.vmstat(SimpleNamespace(spec=None, tag=f'{inst}_before'))
     spec_path, csha, cspec = H.freeze_campaign_spec(
-        root, f"s56s4calib_{spec['roots']['root_tag']}_{PHASE}_{inst}", [(label_of(), dict(SM.X0), options)], cfg,
-        cap, 1, spec['authority'], required_consecutive_cycles=i_block['required_consecutive_cycles'],
+        root, f"s56s4calib_{spec['roots']['root_tag']}_{PHASE}_{inst}", candidates, cfg,
+        cap, 1, spec['authority'], required_consecutive_cycles=required,
         extra={'calib_spec': {'path': spec_rel, 'sha256': spec_sha}, 'phase': PHASE, 'instance': inst, 'arm': ARM,
                'campaign_script': SCRIPT, 'campaign_script_sha256': _sha(SCRIPT),
                'objective_convention': spec['objective_convention']})
@@ -545,67 +835,82 @@ def run(args):
         projection = {'at_cycle': int(pj['at_cycle']), 'limit_s': float(pj['limit_h']) * 3600.0, 'evaluated': None}
     eval_dir = os.path.join(root, 'evals', entry['eval_dir'])
     monitor = Monitor(inst, eval_dir, ref_dir, ref_items, prefix, cap, keys, projection, rec)
-    lock = H.acquire_campaign_lock(cspec['campaign_id'], csha)
-    _log(f'{inst}: lock {lock}; campaign spec {os.path.relpath(spec_path, REPO)}; entry {entry["label"]} eval key '
-         f'{entry["eval_key"][:16]} (= step 4 main V-1: {rec["eval_key_equals_step4_main_v1"]}); cap {cap}; prefix '
-         f'{prefix}; reference items {rec["reference_prefix_items"]}')
-    records = None
-    monitor.start()
-    try:
-        ctx = H.CampaignContext(root, spec_path, csha, cspec, log=_log)
-        records = H.evaluate([label_of()], ctx)
-        rec['batch_info'] = getattr(H.evaluate, 'last_batch_info', None)
-    except BaseException as error:  # noqa: BLE001 -- a harness fault or a declared stop (SIGINT), recorded
-        rec['error'] = {'error': f'{type(error).__name__}: {error}', 'traceback': traceback.format_exc()}
-        _log(f'HARNESS FAULT / STOP: {rec["error"]["error"]}')
-    finally:
-        rec['lock_released'] = H.release_campaign_lock(expected_pid=os.getpid())
-        time.sleep(POLL_S)
-        monitor.stop_event.set()
-        monitor.join(timeout=60)
-    rec['monitor'] = monitor.summary()
-    r = (records or [None])[0] or {}
-    rec['results'] = [{'arm': ARM, 'status': r.get('status'), 'cycles_run': r.get('cycles_run'),
-                       'exit_code': (r.get('parent_view') or {}).get('exit_code'),
-                       'wall_s_parent_view': (r.get('parent_view') or {}).get('wall_s'),
-                       'solve_profile': r.get('solve_profile'), 'peak_rss': r.get('peak_rss'),
-                       'eval_dir': r.get('eval_dir')}]
-    rec['result_summary'] = {'all_exit_0': bool(records) and rec['results'][0]['exit_code'] == 0,
-                             'reached_cap': r.get('cycles_run') == cap}
-    try:
-        rec['prefix_gate_post_run'] = post_run_prefix_gate(eval_dir, ref_dir, prefix, keys)
-    except Exception as error:  # noqa: BLE001
-        rec['prefix_gate_post_run'] = {'held': False, 'error': f'{type(error).__name__}: {error}',
-                                       'traceback': traceback.format_exc()}
-    try:
-        L.vmstat(SimpleNamespace(spec=None, tag=f'{inst}_after'))
-    except Exception as error:  # noqa: BLE001
-        rec['vmstat_after_error'] = str(error)
-    rec['guard'] = {'label': GUARD.label, 'counts': dict(GUARD.counts), 'verify_failures': GUARD.verify(0)}
-    rec['wall_s'] = time.time() - t0
-    rec['utc_end'] = _utc()
-    write_json(rec_path, rec)
-    ok = (rec['error'] is None and rec['result_summary']['all_exit_0'] and rec['result_summary']['reached_cap']
-          and rec['prefix_gate_post_run'].get('held') is True and monitor.stop_fired is None
-          and not rec['guard']['verify_failures'])
-    _log(f"{inst}: exit {rec['results'][0]['exit_code']} cycles {r.get('cycles_run')} status {r.get('status')}; "
-         f"prefix post-run held {rec['prefix_gate_post_run'].get('held')}; live mismatches "
-         f"{rec['monitor']['n_mismatches']}; stop {monitor.stop_fired}; wall {rec['wall_s']:.0f}s -> {rec_path}")
-    return 0 if ok else 2
+
+    def log_line(lock):
+        return (f'{inst}: lock {lock}; campaign spec {os.path.relpath(spec_path, REPO)}; entry {entry["label"]} eval '
+                f'key {entry["eval_key"][:16]} (= step 4 main V-1: {rec["eval_key_equals_step4_main_v1"]}); cap {cap}; '
+                f'prefix {prefix}; reference items {rec["reference_prefix_items"]}')
+    records = execute_campaign(rec, cspec, csha, spec_path, root, monitor, handler, LOCK_PATH, log_line)
+    return finish_record(rec, rec_path, records, eval_dir, ref_dir, prefix, cap, keys, inst, monitor, handler, t0)
+
+
+def sigterm_test(args, handler):
+    """TEST ONLY (zero solves; module docstring): the real `execute_campaign` / `finish_record` on a real frozen campaign
+    spec of instance A in a SCRATCH root, with a SCRATCH lock, records and vm_stat in the scratch out dir, and the harness
+    child replaced by a sleeper (`SLEEPER_CHILD`: no model import, no solve). The test driver sends SIGTERM to this
+    process once it sees the sleeper's launch.json (or, with --pre-arm-wait, the marker file before arming)."""
+    global CALIB_DIR, LOCK_PATH
+    t0 = time.time()
+    spec, spec_sha, spec_rel = load_spec(args.spec, allow_draft=args.allow_draft)
+    out = os.path.abspath(args.out_dir)
+    os.makedirs(out)   # must not exist
+    CALIB_DIR = out
+    LOCK_PATH = os.path.join(out, 'test_campaign.lock')
+    inst = 'A'
+    cap = int(spec['cap'][PHASE][inst])
+    prefix = int(spec['prefix_gate']['prefix_cycles'][inst])
+    keys = tuple(spec['prefix_gate']['excluded_keys_declared_in_advance'])
+    root = os.path.join(out, 'campaign_sigterm_test_A')
+    rec = {'schema': 'p515_s56_step4_calib_launcher_v1', 'mode': 'sigterm_test (TEST ONLY; zero solves; sleeper child)',
+           'phase': PHASE, 'instance': inst, 'arm': ARM, 'cap': cap, 'prefix_cycles': prefix, 'utc_start': _utc(),
+           'pid': os.getpid(), 'spec': {'path': spec_rel, 'sha256': spec_sha}, 'script': SCRIPT,
+           'script_sha256': _sha(SCRIPT), 'git_head': _git('rev-parse', 'HEAD').strip(), 'interpreter': sys.executable,
+           'lock_path': LOCK_PATH, 'refusals': [], 'error': None}
+    rec_path = os.path.join(out, 'sigterm_test_launcher.json')
+    options = calib_options(spec)
+    cfg, candidates, required = _campaign_inputs(spec, inst, cap, options)
+    spec_path, csha, cspec = H.freeze_campaign_spec(
+        root, 'sigterm_test_A', candidates, cfg, cap, 1, ['TEST ONLY: SIGTERM handler test of ' + SCRIPT],
+        required_consecutive_cycles=required, extra={'calib_spec': {'path': spec_rel, 'sha256': spec_sha},
+                                                     'test_only': True})
+    entry = cspec['candidates'][0]
+    rec['campaign'] = {'root': root, 'spec': {'path': spec_path, 'sha256': csha},
+                       'entry': {'label': entry['label'], 'eval_key': entry['eval_key'], 'eval_dir': entry['eval_dir']}}
+    rec['eval_key_equals_step4_main_v1'] = entry['eval_key'] == spec['prefix_gate']['reference'][inst]['eval_key']
+    sleeper = [sys.executable, '-c', SLEEPER_CHILD]
+    H._child_command = lambda ctx, e: list(sleeper)   # TEST ONLY: this process exits after the test
+    rec['test_child_command'] = sleeper
+    ref_dir = reference_eval_dir(spec, inst)
+    eval_dir = os.path.join(root, 'evals', entry['eval_dir'])
+    monitor = Monitor(inst, eval_dir, ref_dir, {}, prefix, cap, keys, None, rec)
+    if args.pre_arm_wait:
+        with open(os.path.join(out, 'ready_pre_arm.txt'), 'x') as handle:
+            handle.write(f'{os.getpid()}\n')
+        _log(f'pre-arm wait {args.pre_arm_wait} s (marker ready_pre_arm.txt written)')
+        time.sleep(float(args.pre_arm_wait))
+    records = execute_campaign(rec, cspec, csha, spec_path, root, monitor, handler, LOCK_PATH,
+                               lambda lock: f'TEST: lock {lock} at {LOCK_PATH}; sleeper child {sleeper}')
+    return finish_record(rec, rec_path, records, eval_dir, ref_dir, prefix, cap, keys, inst, monitor, handler, t0)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--run', action='store_true')
+    ap.add_argument('--sigterm-test', action='store_true')
     ap.add_argument('--spec', required=True)
     ap.add_argument('--instance', choices=INSTANCES)
+    ap.add_argument('--allow-draft', action='store_true')
+    ap.add_argument('--out-dir')
+    ap.add_argument('--pre-arm-wait', type=float, default=0.0)
     a = ap.parse_args()
     if a.check:
         return check(a)
     if a.run and a.instance:
-        return run(a)
-    ap.error('--check --spec S | --run --spec S --instance A|B')
+        return run(a, SigtermHandler().install())
+    if a.sigterm_test and a.out_dir:
+        return sigterm_test(a, SigtermHandler().install())
+    ap.error('--check --spec S [--allow-draft] | --run --spec S --instance A|B | --sigterm-test --spec S --out-dir D')
 
 
 if __name__ == '__main__':

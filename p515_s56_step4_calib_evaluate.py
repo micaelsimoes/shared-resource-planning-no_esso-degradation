@@ -6,10 +6,20 @@ Every definition is the spec's `decision_rule.operational`; the computations IMP
 (`Run`, `capture_scenario_mismatch`, `settling_bar`, `v_base`, `m1`) and the post-diagnostics (`channel_parts`).
 This process never solves: SolveProfileGuard(permitted=()) installed before any project import and verified at 0.
 
+Spec v4 (P5.15 S56 order 6b): definitions are read from the spec it is given. Under a v4 spec, C6 (the nonzero
+multiplier fraction) is RETIRED as a prediction (its statistics are recorded beside) and C9 is the spec's
+`decision_rule.c9` block: the fraction of interface V entries at the limit within the frozen D-3 tolerance
+1e-8 x max(1, |v_max|) (`c9_side`, from the multiplier sidecar; `c9_from_capture` computes the same count from the
+per-cycle capture, used for the derivation from the step 4 records and recorded beside), compared as the block declares.
+A v3 spec keeps the v3 definitions (C6 at 1e-3 x max m >= 0.90; C9 at 1e-6 x max(1, v_max) in [0.10, 0.40]).
+Every output goes to the spec's own main directory (v4: never step4_calib_v1/).
+
 Usage (canonical interpreter):
-  p515_s56_step4_calib_evaluate.py --spec <v3 spec>                  the evaluation (JSON into the spec's main dir)
-  p515_s56_step4_calib_evaluate.py --dry-run-step4 --out <scratch>   code-path dry run on step 4 main V-1 (spec v2);
-                                                                     output to a scratch path only
+  p515_s56_step4_calib_evaluate.py --spec <v3 / v4 spec>             the evaluation (JSON into the spec's main dir)
+  p515_s56_step4_calib_evaluate.py --dry-run-step4 --out <scratch> [--spec S [--allow-draft]]
+                                                                     code-path dry run on step 4 main V-1 (spec v2)
+                                                                     under the given calib spec's definitions (default
+                                                                     v3); output to a scratch path only
 Objective convention (every value): EUR of total discounted cost; Q_b = settlement excluded in full (V-1 primary; pin
 excluded, salvage separate); e_b = Q_b - w_b C_central; price_b = -sum_agents(b) w settlement_total; o1 = e_b - price_b;
 o2 = e_b - price_b + dual_b (TSO-side expectation P/Q/V + omega-weighted deviation P/Q/V dual terms).
@@ -50,6 +60,7 @@ C6_REL = 1e-3
 C6_FRACTION = 0.90
 ABS_THRESHOLDS = (1e-8, 1e-6, 1e-4, 1e-2)
 AT_LIMIT_REL = 1e-6
+C9_TOL_REL_V4 = 1e-8   # the frozen D-3 tolerance (ff466289 d3.bound_tol_rel: IPOPT's default bound_relax_factor)
 TABLE_EVERY = 20
 INST_BLOCKS = {'A': ['2025|Winter'], 'B': ['2025|Summer', '2035|Summer']}
 CALIBRATED = {'A': '2025|Winter', 'B': '2035|Summer'}
@@ -276,7 +287,110 @@ def vmult_side_stats(line, header, side):
             'max_margin_pu': max(m for m, _t in margins) if margins else None}
 
 
-def vmult(run):
+def c9_definition(spec):
+    """C9 under the given spec. v4: the spec's `decision_rule.c9` block (its tolerance must be the frozen D-3 one,
+    1e-8); v3 (no block): the v3 constants (1e-6 x max(1, v_max), band [0.10, 0.40] on every instance and side)."""
+    blk = (spec.get('decision_rule') or {}).get('c9')
+    if blk is None:
+        return {'spec_version': spec.get('version', 3), 'tolerance_rel': AT_LIMIT_REL,
+                'comparison': {'kind': 'band', 'sides': ['tso', 'dso'], 'range': [0.10, 0.40]}}
+    if blk['tolerance_rel'] != C9_TOL_REL_V4:
+        raise ValueError(f"spec C9 tolerance {blk['tolerance_rel']!r} is not the frozen D-3 tolerance {C9_TOL_REL_V4!r}")
+    return {'spec_version': spec['version'], 'tolerance_rel': blk['tolerance_rel'], 'comparison': blk['comparison']}
+
+
+def _at_limit(v_pu, v_max_pu, tol_rel):
+    """At the upper limit iff v_max - v <= tol_rel x max(1, |v_max|) (the D-3 form of ff466289 applied to the margin)."""
+    return (v_max_pu - v_pu) <= tol_rel * max(1.0, abs(v_max_pu))
+
+
+def c9_side(line, header, side, tol_rel):
+    """C9 on one side of one multiplier-sidecar line: entries = every (block, scenario, period); v = sqrt(vmag_sqr) (pu);
+    at the limit per `_at_limit` against the header's per-block v_max_pu. Beside (recorded, not deciding): the upper-limit
+    multiplier m (`vmult_side_stats` form) of the at-limit and the other entries, and the complementarity product
+    m x margin over entries with a positive margin (barrier: ~ the same value everywhere)."""
+    blocks = [tuple(b) for b in header['blocks']]
+    arr = line[side]
+    n, n_at, per_block, m_at, m_other, prod = 0, 0, {}, [], [], []
+    for bi, (node, year, day) in enumerate(blocks):
+        vmax = header['per_block'][f'{side}|{node}|{year}|{day}']['v_max_pu']
+        k_at = 0
+        for si in range(len(header['scenarios'])):
+            for t in range(header['n_periods']):
+                vsq = arr['vmag_sqr'][bi][si][t]
+                v = math.sqrt(max(vsq, 0.0))
+                at = _at_limit(v, vmax, tol_rel)
+                n += 1
+                n_at += at
+                k_at += at
+                ee = arr['e'][bi][si][t]
+                m = (abs(arr['row_dual'][bi][si][t] or 0.0) + abs(arr['zU_vmag_sqr'][bi][si][t] or 0.0)
+                     + (abs(arr['zU_vmag'][bi][si][t] or 0.0) / (2.0 * v) if v > 0 else 0.0)
+                     + (abs(arr['zU_e'][bi][si][t] or 0.0) / (2.0 * abs(ee)) if ee else 0.0))
+                (m_at if at else m_other).append(m)
+                if vmax - v > 0:
+                    prod.append(m * (vmax - v))
+        per_block[f'{node}|{year}|{day}'] = k_at
+    srt = sorted(prod)
+    return {'n_entries': n, 'n_at_limit': n_at, 'fraction': n_at / n if n else None, 'tolerance_rel': tol_rel,
+            'per_block_n_at_limit': per_block,
+            'beside_m_at_limit_min': min(m_at) if m_at else None,
+            'beside_m_other_max': max(m_other) if m_other else None,
+            'beside_m_times_margin_median': srt[len(srt) // 2] if srt else None,
+            'beside_m_times_margin_p10_p90': [srt[len(srt) // 10], srt[(9 * len(srt)) // 10]] if srt else None}
+
+
+def v_max_by_block(run):
+    """{(node, year, day): v_max_pu} from the run's interface_voltage_terminal.json (one value per block, asserted)."""
+    vt = E._load(os.path.join(run.ev, 'interface_voltage_terminal.json'))['entries']
+    out = {}
+    for e in vt:
+        k = (e['node_id'], int(e['year']), e['day'])
+        if out.setdefault(k, e['v_max_pu']) != e['v_max_pu']:
+            raise ValueError(f'v_max_pu not constant over the periods of block {k}')
+    return out
+
+
+def c9_from_capture(run, ln, side, tol_rel, vb, vmax):
+    """C9 from the per-cycle capture (the step 4 records carry no multiplier sidecar): v = (expectation + deviation copy
+    of V, kV) / v_base kV of the side; at the limit per `_at_limit` against `vmax` (v_max_by_block). Same entries as
+    `c9_side`. Used for the derivation from the step 4 records and recorded beside the sidecar value."""
+    if 'v' not in run.cap_header['deviation_kinds']:
+        return None
+    pe, pd = ln['primal_expectation'][side]['v'], ln['primal_deviation'][side]['v']
+    n, n_at, per_block, min_margin = 0, 0, {}, math.inf
+    for bi, (node, year, day) in enumerate(run.blocks):
+        k_at = 0
+        for si in range(len(run.cap_header['deviation_scenarios'])):
+            for t in range(len(pe[bi])):
+                v = (pe[bi][t] + pd[bi][si][t]) / vb[node]['v_b_kv']
+                at = _at_limit(v, vmax[(node, year, day)], tol_rel)
+                n += 1
+                n_at += at
+                k_at += at
+                min_margin = min(min_margin, vmax[(node, year, day)] - v)
+        per_block[f'{node}|{year}|{day}'] = k_at
+    return {'cycle': ln['cycle'], 'n_entries': n, 'n_at_limit': n_at, 'fraction': n_at / n if n else None,
+            'tolerance_rel': tol_rel, 'per_block_n_at_limit': per_block, 'min_margin_pu': min_margin}
+
+
+def c9_capture_series(run, tol_rel):
+    """Per cycle and side, the capture-based C9 count (`c9_from_capture`), with the cycle's tail-depth flag."""
+    import p515_s56_step4_postdiag as PDm
+    vb = {'tso': E.v_base(run), 'dso': PDm.v_base_dso(run)}
+    vmax = v_max_by_block(run)
+    out = []
+    for ln in run.cap:
+        row = {'cycle': ln['cycle'], 'tail_depth': ln['cycle'] in run.tail_cycles}
+        for side in ('tso', 'dso'):
+            c = c9_from_capture(run, ln, side, tol_rel, vb[side], vmax)
+            row[side] = None if c is None else {k: c[k] for k in ('n_at_limit', 'n_entries', 'fraction',
+                                                                   'min_margin_pu')}
+        out.append(row)
+    return out
+
+
+def vmult(run, tol_rel=C9_TOL_REL_V4):
     p = os.path.join(run.ev, H.S56_INTERFACE_V_MULTIPLIER_FILE)
     if not os.path.exists(p):
         return {'present': False}
@@ -288,14 +402,18 @@ def vmult(run):
             per_cycle.append({'cycle': ln['cycle'], 'captured': False, 'error': ln.get('error')})
             continue
         s = {side: vmult_side_stats(ln, header, side) for side in ('tso', 'dso')}
+        c9 = {side: c9_side(ln, header, side, tol_rel) for side in ('tso', 'dso')}
         per_cycle.append({'cycle': ln['cycle'], 'captured': True,
                           **{f'{side}_{k}': s[side][k] for side in s for k in (
-                              'nonzero_rel_fraction', 'at_limit_by_margin_fraction', 'max_m', 'median_m')}})
+                              'nonzero_rel_fraction', 'at_limit_by_margin_fraction', 'max_m', 'median_m')},
+                          **{f'{side}_c9_n_at_limit': c9[side]['n_at_limit'] for side in c9}})
     term = body[-1]
     terminal = {side: vmult_side_stats(term, header, side) for side in ('tso', 'dso')} if term.get('captured') else None
+    terminal_c9 = ({side: c9_side(term, header, side, tol_rel) for side in ('tso', 'dso')} if term.get('captured')
+                   else None)
     return {'present': True, 'file_sha256': _sha(p), 'n_lines': len(body), 'header_per_block': header['per_block'],
             'all_captured': all(x.get('captured') for x in body), 'terminal_cycle': term['cycle'],
-            'terminal': terminal, 'per_cycle': per_cycle}
+            'terminal': terminal, 'terminal_c9': terminal_c9, 'c9_tolerance_rel': tol_rel, 'per_cycle': per_cycle}
 
 
 # ======================================================================================================================
@@ -342,7 +460,15 @@ def evaluate_run(spec, inst, run, cap, launcher_rec):
                                                                W=20, h=3)
         out['blocks'][bk] = brec
     out['M1_adopted'] = m1_adopted(run)
-    out['v_multipliers'] = vmult(run)
+    c9d = c9_definition(spec)
+    out['v_multipliers'] = vmult(run, c9d['tolerance_rel'])
+    if c9d['spec_version'] >= 4:
+        try:
+            ser = c9_capture_series(run, c9d['tolerance_rel'])
+            out['c9_capture_beside'] = {'definition': ('c9_from_capture (V of the per-cycle capture / v_base), recorded '
+                                                       'beside'), 'terminal': ser[-1] if ser else None, 'per_cycle': ser}
+        except Exception as error:  # noqa: BLE001 -- beside only (e.g. no interface_voltage_terminal.json after a stop)
+            out['c9_capture_beside'] = {'error': f'{type(error).__name__}: {error}'}
     return out
 
 
@@ -395,6 +521,9 @@ def predictions(spec, res):
                     'held': bool(rss and rss / GiB <= 4.0 and r['mean_cycle_wall_s'] is not None
                                  and lo <= r['mean_cycle_wall_s'] <= hi)}
     out['C5'] = {'by_instance': c5, 'held': len(c5) == 2 and all(v['held'] for v in c5.values())}
+    c9d = c9_definition(spec)
+    v4 = c9d['spec_version'] >= 4
+    comp = c9d['comparison']
     c6, c9 = {}, {}
     for inst in ('A', 'B'):
         r = res['instances'].get(inst)
@@ -404,16 +533,48 @@ def predictions(spec, res):
         for side in ('tso', 'dso'):
             t = vm['terminal'][side]
             c6[f'{inst}|{side}'] = {'nonzero_rel_fraction': t['nonzero_rel_fraction'],
-                                    'held': t['nonzero_rel_fraction'] >= C6_FRACTION}
-            c9[f'{inst}|{side}'] = {'at_limit_fraction': t['at_limit_by_margin_fraction'],
-                                    'held': 0.10 <= t['at_limit_by_margin_fraction'] <= 0.40}
-    out['C6'] = {'by_instance_side': c6, 'held': len(c6) == 4 and all(v['held'] for v in c6.values())}
+                                    'held': (t['nonzero_rel_fraction'] >= C6_FRACTION) if not v4 else None}
+            if not v4:
+                c9[f'{inst}|{side}'] = {'at_limit_fraction': t['at_limit_by_margin_fraction'],
+                                        'held': 0.10 <= t['at_limit_by_margin_fraction'] <= 0.40}
+                continue
+            tc = vm['terminal_c9'][side]
+            e = {'cycle': vm['terminal_cycle'], 'n_at_limit': tc['n_at_limit'], 'n_entries': tc['n_entries'],
+                 'fraction': tc['fraction'],
+                 'terminal_cycle_tail_depth': vm['terminal_cycle'] in (r.get('tail_depth_cycles') or []),
+                 'beside_capture': (((r.get('c9_capture_beside') or {}).get('terminal') or {}).get(side)),
+                 'beside_v3_fraction_1e-6': t['at_limit_by_margin_fraction'],
+                 'beside_m_at_limit_min': tc['beside_m_at_limit_min'], 'beside_m_other_max': tc['beside_m_other_max'],
+                 'beside_m_times_margin_median': tc['beside_m_times_margin_median']}
+            if side not in comp['sides'] or comp['kind'] == 'recorded_only':
+                e['held'] = None
+            elif comp['kind'] == 'equal_count':
+                e['reference_n_at_limit'] = comp['reference'][inst][side]
+                e['held'] = tc['n_at_limit'] == comp['reference'][inst][side]
+            elif comp['kind'] == 'band':
+                e['range'] = comp['range']
+                e['held'] = comp['range'][0] <= tc['fraction'] <= comp['range'][1]
+            else:
+                raise ValueError(f"unknown C9 comparison kind {comp['kind']!r}")
+            c9[f'{inst}|{side}'] = e
+    if v4:
+        out['C6'] = {'retired_in_v4': ('recorded beside only: production-depth IPOPT returns V multipliers on entries '
+                                       'below the limit, so a nonzero fraction does not discriminate (spec v4)'),
+                     'by_instance_side': c6, 'held': None}
+    else:
+        out['C6'] = {'by_instance_side': c6, 'held': len(c6) == 4 and all(v['held'] for v in c6.values())}
     sA = series_at('A', '2025|Winter', spec['cap'][PHASE]['A'])
     out['C7'] = {'o1_cap': sA['o1'] if sA else None, 'range': [40.0, 110.0],
                  'held': bool(sA and 40.0 <= sA['o1'] <= 110.0)}
     out['C8'] = {'o2_cap': sA['o2'] if sA else None, 'range': [80.0, 130.0],
                  'held': bool(sA and 80.0 <= sA['o2'] <= 130.0)}
-    out['C9'] = {'by_instance_side': c9, 'held': len(c9) == 4 and all(v['held'] for v in c9.values())}
+    if v4:
+        deciding = [v['held'] for v in c9.values() if v['held'] is not None]
+        out['C9'] = {'definition': c9d, 'by_instance_side': c9,
+                     'held': (None if comp['kind'] == 'recorded_only' else
+                              (len(c9) == 4 and bool(deciding) and all(deciding)))}
+    else:
+        out['C9'] = {'by_instance_side': c9, 'held': len(c9) == 4 and all(v['held'] for v in c9.values())}
     if dA and dA.get('enters_and_stays'):
         lv = dA['measured_level_dP_omega_rms_MW']
         out['C10'] = {'level_MW': lv, 'range': [3e-5, 2.5e-4], 'held': 3e-5 <= lv <= 2.5e-4}
@@ -475,14 +636,17 @@ def run_main(spec_path):
     return 0 if not res['errors'] and not res['guard']['verify_failures'] else 2
 
 
-def dry_run_step4(out):
-    """Code paths on step 4 main V-1 (spec v2): no launcher record, no multiplier file, caps 300 (not reached)."""
+def dry_run_step4(out, spec_path=None, allow_draft=False):
+    """Code paths on step 4 main V-1 (spec v2): no launcher record, no multiplier file, caps 300 (not reached), under
+    the given calib spec's definitions (default: the v3 spec in step4_calib_v1/, as before)."""
     spec2, _s, _r = L._spec(os.path.join('data', 'SRP1', 'Results', 'P515S56', 'step4_main_v2',
                                          'frozen_step4_main_spec_v2_7ca210fb.json'))
     import p515_s56_step4_calib as C
-    spec3, _s3, _r3 = C.load_spec(os.path.join(C.CALIB_DIR, sorted(
-        f for f in os.listdir(C.CALIB_DIR) if f.startswith(C.SPEC_PREFIX))[0]))
-    res = {'instances': {}}
+    if spec_path is None:
+        spec_path = os.path.join(C.CALIB_DIR, sorted(f for f in os.listdir(C.CALIB_DIR) if f.startswith(C.SPEC_PREFIX))[0])
+    spec3, s3, r3 = C.load_spec(spec_path, allow_draft=allow_draft)
+    res = {'instances': {}, 'calib_spec': {'path': r3, 'sha256': s3}, 'script': SCRIPT, 'script_sha256': _sha(SCRIPT),
+           'utc': _utc()}
     for inst in ('A', 'B'):
         run = E.Run(spec2, 'main', inst, 'V1')
         res['instances'][inst] = evaluate_run(spec3, inst, run, 300, None)
@@ -499,12 +663,13 @@ def main():
     ap.add_argument('--spec')
     ap.add_argument('--dry-run-step4', action='store_true')
     ap.add_argument('--out')
+    ap.add_argument('--allow-draft', action='store_true')
     a = ap.parse_args()
     if a.dry_run_step4 and a.out:
-        return dry_run_step4(a.out)
+        return dry_run_step4(a.out, a.spec, a.allow_draft)
     if a.spec:
         return run_main(a.spec)
-    ap.error('--spec S | --dry-run-step4 --out <scratch path>')
+    ap.error('--spec S | --dry-run-step4 --out <scratch path> [--spec S [--allow-draft]]')
 
 
 if __name__ == '__main__':
