@@ -70,6 +70,9 @@ code-drift refusal at every --phase-run, .DS_Store ignored; `phase_single_launch
 `s56_phase_check.py` (the launch-record check).
 THE 1x PHASE (TASKS.md step 5d, 2026-11-26): --phase-freeze --phase-flex 1.0 --no-pilot-exit-views -- the same design at
 flexibility price 1.0, ceiling 60 h, predictions Q1-Q9, no cache source (section comment at PHASE_FLEX_LEVELS).
+THE CONFIRMATION-ONLY PHASE (TASKS.md step 6a, 2026-11-26): --phase-freeze --confirm-only --confirm-label L (x5)
+--cache-root ROOT --phase-flex 1.0 -- one settled block of exactly the declared plans against x0's settled record served
+from the cache root by exact eval key; run by the same --phase-run (section "THE CONFIRMATION-ONLY PHASE").
 """
 
 import argparse
@@ -3212,7 +3215,8 @@ def phase_replay(root, spec, spec_sha, lattice, env, oracle, cache):
     """The phase's launch chain re-derived (the search's `replay`, with `P.phase_step`). -> (state, records, chain,
     states). Raises Refused on any disagreement."""
     _idx, complete = _complete_indices(root)
-    state = P.phase_initial_state(phase_config(spec))
+    state = _phase_initial(spec)
+    step = _phase_stepper(spec)
     records = dict(cache)
     chain, prev_manifest, states = [], None, []
     for n in complete:
@@ -3234,7 +3238,7 @@ def phase_replay(root, spec, spec_sha, lattice, env, oracle, cache):
         if any(sha256_file(os.path.join(root, f)) != h for f, h in manifest.items()
                if os.path.isfile(os.path.join(root, f))):
             bad.append('a manifest hash does not hold')
-        state, action = P.phase_step(state, records, env)
+        state, action = step(state, records, env)
         if P.canonical_json(action) != P.canonical_json(lr.get('action')):
             bad.append(f'replayed action {action} != recorded {lr.get("action")}')
         if P.canonical_json(state) != P.canonical_json(lr.get('state_with_action')):
@@ -3314,7 +3318,9 @@ def ceiling_check(spec, hours, depth):
 
 
 def _phase_code(state):
-    return EXIT_REVIEW if state['termination']['reason'] in P.PHASE_REVIEW_TERMINATIONS else EXIT_TERMINATED
+    reason = state['termination']['reason']
+    return EXIT_REVIEW if reason in P.PHASE_REVIEW_TERMINATIONS or reason in CONFIRM_REVIEW_TERMINATIONS \
+        else EXIT_TERMINATED
 
 
 def _phase_view(root, chain, state):
@@ -3388,12 +3394,17 @@ def phase_prediction_inputs(spec, report, root, data_root, chain, records):
 
 
 def _write_phase_results(root, spec, spec_sha, state, records, chain, hooks, data_root):
-    rep = P.phase_terminal_report(state)
+    if _is_confirm(spec):   # the confirmation-only phase (TASKS 6a): its own report and prediction inputs
+        rep = confirm_terminal_report(spec, state, records)
+        pin = confirm_prediction_inputs(spec, rep, root, chain)
+    else:
+        rep = P.phase_terminal_report(state)
+        pin = phase_prediction_inputs(spec, rep, root, data_root, chain, records)
     payload = {'schema': PHASE_RESULTS_SCHEMA, 'phase_id': spec['phase_id'], 'phase_spec_sha256': spec_sha,
                'oracle': spec['oracle'], 'n_launches': len(chain),
                'last_launch_manifest_sha256': chain[-1]['manifest_sha256'] if chain else None,
                'report': rep, 'hours': phase_hours(root, len(chain)),
-               'prediction_inputs': phase_prediction_inputs(spec, rep, root, data_root, chain, records),
+               'prediction_inputs': pin,
                'state': state,
                'objective_convention': ('F = I(x) + gross_operational_cost - TV credit (oracle mapping '
                                         f'{MAPPING_SCHEMA}), EUR of total discounted planning cost'
@@ -3420,6 +3431,9 @@ def phase_run(root, *, data_root, lock_path, take_over_stale, preflight_only_out
     lattice, _inst = build_lattice(data_root)
     env = LatticeEnv(lattice)
     oracle = make_oracle(spec, lattice, lock_path)
+    if _is_confirm(spec):   # TASKS 6a: the cache root still holds exactly what the freeze indexed
+        verify_confirm_cache_at_launch(spec, oracle, lattice, data_root)
+    step = _phase_stepper(spec)
     idx, complete = _complete_indices(root)
     n_next = len(complete) + 1
     pf = preflight_only_out is not None
@@ -3441,7 +3455,7 @@ def phase_run(root, *, data_root, lock_path, take_over_stale, preflight_only_out
         if not pf:
             handle_interruptions(root, spec, oracle.kind, (PHASE_RESULTS_FILE, PHASE_RESULTS_MANIFEST))
         state, records, chain, states = phase_replay(root, spec, spec_sha, lattice, env, oracle, cache)
-        state, action = P.phase_step(state, records, env)
+        state, action = step(state, records, env)
         view_p = os.path.join(root, PHASE_STATE_VIEW)
         if os.path.exists(view_p):
             view = load_json(view_p)
@@ -3543,7 +3557,7 @@ def phase_run(root, *, data_root, lock_path, take_over_stale, preflight_only_out
         chain.append({'n': n_next, 'manifest_sha256': man_sha, 'record_sha256': rec_sha})
         for r in recs:
             records[(tuple(r['z']), r['depth'])] = r['summary']
-        state2, action2 = P.phase_step(state, records, env)
+        state2, action2 = step(state, records, env)
         _phase_view(root, chain, state2)
         hooks.at('after_state_view')
         _log(f"launch {n_next}: stage {action['stage']} {action['purpose']} {action['depth']} x{len(action['zs'])}; "
@@ -3605,9 +3619,14 @@ def phase_in_process(spec, lattice, max_actions=100000):
     env = LatticeEnv(lattice)
     land = synthetic_landscape_of(spec, lattice)
     records = phase_cache(dict(spec, cache_sources=[]), None, None, lattice)
-    state = P.phase_initial_state(phase_config(spec))
+    if _is_confirm(spec):   # TASKS 6a: the cache root's indexed records, from the same landscape
+        for src in spec['cache_sources']:
+            for e in src['entries']:
+                records[(tuple(e['z']), e['depth'])] = land.summary(e['z'], e['depth'])
+    state = _phase_initial(spec)
+    step = _phase_stepper(spec)
     for _ in range(max_actions):
-        state, action = P.phase_step(state, records, env)
+        state, action = step(state, records, env)
         if action['kind'] == 'terminated':
             return state, records
         for z in action['zs']:
@@ -3616,6 +3635,546 @@ def phase_in_process(spec, lattice, max_actions=100000):
                 raise Refused(f'in-process phase: {k} delivered twice')
             records[k] = land.summary(z, action['depth'])
     raise Refused('in-process phase: max_actions reached')
+
+
+# ======================================================================================================================
+#  THE CONFIRMATION-ONLY PHASE (TASKS.md "Order (author, 2026-11-26, on report (ii))" step 6a; P5_15_S56_REPORT_ii.md
+#  Decision 1 (a), author "Agree on all"): a settled confirmation of exactly the declared plans in ONE launch of one
+#  block, against the reference x0 whose settled record is SERVED from a declared cache root by exact eval key, never
+#  re-run. Built as a MODE of the phase (a phase spec carrying `phase.confirmation_only`), not as a new script, so the
+#  launch path is the phase's own, tested one: `phase_run` (campaign lock, code-drift refusal, hash-chained launch
+#  records and manifests, interruption handling and resume, the ceiling, --preflight-only, write-once results) and
+#  `HarnessOracle` (one frozen harness spec per launch, keys recomputed, per-child stdout / stderr), with mapping v2
+#  (the ESSO recovery reconciliation 4030508f, the identity tolerance 28ce9f08). Only the decision function differs
+#  (`confirm_step` in place of `P.phase_step`, chosen by `_phase_stepper`) and the report (`confirm_terminal_report`); a
+#  spec without the field runs exactly as before.
+#    SPEC (`confirm_spec`; --phase-freeze --confirm-only --confirm-label L (repeatable) --cache-root ROOT): the harness
+#      configuration is `phase_harness_config(data_root, flex)` and must EQUAL the cache root's frozen harness field, and
+#      R, e_EV and K_EV must equal the cache root's (so the reference's settled key and the plans' exit keys are the cache
+#      root's own); exactly ONE cache root, a TERMINATED phase root (results + manifest; every launch complete; the hash
+#      chain and every manifest hash verified), indexed from its launch records only (`confirm_cache_source`; an
+#      interrupted launch's records are never indexed) and re-verified identical at every launch
+#      (`verify_confirm_cache_at_launch`). The freeze REFUSES unless the reference has its settled and exit records
+#      there, every plan its exit record, and NO plan a settled record; and unless a raw-text scan of every
+#      evaluation_record.json under the declared scan root finds none of the plans' settled keys (scoped, recorded).
+#    STEP (`confirm_step`, pure): the first call refuses (exit 2, nothing written) unless the reference's settled record
+#      is among the records and no plan's settled record is; it requests ONE settled block of exactly the plans, in the
+#      declared order. After that block the phase terminates: 'confirmation_complete' when every plan's settled summary
+#      has status 'settled', else 'confirmation_not_all_settled' (exit 5: review, the P-c stop for the Planner).
+#    REPORT (`confirm_terminal_report`, phase_results.json): per plan F_set; dF_set = F_set(x) - F_set(x0); the plan
+#      v4.1 section 3 settled class `P.classify_settled(x, x0)` (V_pair, A_sum, gates) and beside it the dF-only band
+#      (improver dF_set <= -R, worse dF_set >= +R, else indistinguishable within R); the exit view of the settled run
+#      against the cache root's exit record (`P.exit_view_check`, bitwise, as Q7); offset = F_set - F_exit and pair
+#      offset = dF_set - dF_exit (= offset(x) - offset(x0)); the 1x exit class recomputed (`P.classify_exit`, e_floor =
+#      e_EV); leak, guards, reconciliation, settled checks. The verdicts on the recorded predictions are computed after
+#      the run, at zero solves (p515_s56_phase1x_confirm_eval.py).
+#    CEILING (Worker's decision, logged in the ready report): CONFIRM_CEILING_H = 4 h, the CLAUDE.md threshold above
+#      which a run is the author's; the block's frozen projection is the phase's settled projection (kappa psi t_300),
+#      so a resume after a kill launches only while interrupted hours + that projection stay within 4 h (else exit 6,
+#      hours summary written, nothing launched).
+CONFIRM_STATE_SCHEMA = 'p515_s56_confirm_state_v1'
+CONFIRM_TERMINATIONS = ('confirmation_complete', 'confirmation_not_all_settled')
+CONFIRM_REVIEW_TERMINATIONS = ('confirmation_not_all_settled',)
+CONFIRM_PREDICTION_IDS = ('P-a', 'P-b', 'P-c', 'P-d')
+CONFIRM_CEILING_H = 4.0
+CONFIRM_N_PLANS_REAL = 5
+CONFIRM_FLEX_REAL = 1.0
+CONFIRM_DISK_SCAN_REL = os.path.join('data', 'SRP1', 'Results')
+CONFIRM_AUTHORITY = [
+    'TASKS.md "Order (author, 2026-11-26, on report (ii))" step 6a: 1x settled confirmation build (5 rows: '
+    'n9/n5/n7_y2030_p0.25_e0.5, n5_y2030_p0.25_e1, n9_y2030_p0.25_e1; cache root phase1x_ev_v1)',
+    'P5_15_S56_REPORT_ii.md (b5746f1f; Planner edit 438008d2) Decision 1 option (a); author "Agree on all" '
+    '(2026-11-26); Found sections 2-3',
+    'configuration: phase1x_ev_v1/phase_spec_feb487b7.json (the 1x settled configuration: stop-disabled + pricing '
+    'capture, flex_price_multiplier 1.0, rho0 x 1, K_EV 300); mapping v2 with the extended solve-count reconciliation '
+    '(4030508f) and the identity tolerance (28ce9f08)',
+    'S56_PLAN_v4_1.md section 3 (the settled rule, P.classify_settled)']
+
+
+def _is_confirm(spec):
+    return bool(((spec or {}).get('phase') or {}).get('confirmation_only'))
+
+
+def _phase_initial(spec):
+    return confirm_initial_state(spec) if _is_confirm(spec) else P.phase_initial_state(phase_config(spec))
+
+
+def _phase_stepper(spec):
+    return confirm_step if _is_confirm(spec) else P.phase_step
+
+
+def confirm_cache_source(orc, data_root, root_rel):
+    """The confirmation's cache root (section comment): a terminated phase root run under THIS harness configuration,
+    every launch verified as `continuation_source` verifies a predecessor's (contiguous, complete, spec sha, hash
+    chain, manifest = the launch's files, every manifest hash), its records indexed by exact eval key from the launch
+    records only. -> the cache source; raises Refused."""
+    absr = root_rel if os.path.isabs(root_rel) else os.path.join(data_root, root_rel)
+    rel = os.path.relpath(absr, data_root)
+    spec_path, digest, cspec = load_phase_spec(absr)
+    if P.canonical_json(cspec.get('harness')) != P.canonical_json(orc.spec.get('harness')):
+        raise Refused(f'confirmation cache root {rel}: its harness configuration differs from this spec\'s (the '
+                      f'reference and exit records must carry this spec\'s eval keys)')
+    for k in ('R', 'e_ev', 'k_ev'):
+        if (cspec.get('policy') or {}).get(k) != orc.spec['policy'][k]:
+            raise Refused(f"confirmation cache root {rel}: policy {k} {(cspec.get('policy') or {}).get(k)!r} != "
+                          f"this spec's {orc.spec['policy'][k]!r}")
+    idx, complete = _complete_indices(absr)
+    if not complete or idx != complete or complete != list(range(1, len(complete) + 1)):
+        raise Refused(f'confirmation cache root {rel}: launches {idx}, complete {complete} (needs complete launches '
+                      f'1..n and no incomplete one)')
+    rp, rm = os.path.join(absr, PHASE_RESULTS_FILE), os.path.join(absr, PHASE_RESULTS_MANIFEST)
+    if not (os.path.isfile(rp) and os.path.isfile(rm)) or load_json(rm).get(PHASE_RESULTS_FILE) != sha256_file(rp):
+        raise Refused(f'confirmation cache root {rel}: not terminated (no results with a matching manifest)')
+    res = load_json(rp)
+    if res.get('n_launches') != len(complete) or res.get('phase_spec_sha256') != digest:
+        raise Refused(f"confirmation cache root {rel}: results name {res.get('n_launches')} launches / spec "
+                      f"{str(res.get('phase_spec_sha256'))[:8]}, the root holds {len(complete)} / {digest[:8]}")
+    entries, ignored, prev = [], [], None
+    for n in complete:
+        ldir, rec_p, man_p = launch_paths(absr, n)
+        lr, man = load_json(rec_p), load_json(man_p)
+        rel_rec = os.path.relpath(rec_p, absr)
+        bad = []
+        if lr.get('phase_spec_sha256') != digest or lr.get('launch_index') != n:
+            bad.append('spec sha256 / index')
+        if lr.get('previous_launch_manifest_sha256') != prev:
+            bad.append('hash chain')
+        if man.get(rel_rec) != sha256_file(rec_p):
+            bad.append('manifest does not hold the launch record hash')
+        if set(man) != {os.path.relpath(f, absr) for f in files_under(ldir)} | {rel_rec}:
+            bad.append('manifest file set')
+        if any(not os.path.isfile(os.path.join(absr, f)) or sha256_file(os.path.join(absr, f)) != h
+               for f, h in man.items()):
+            bad.append('a manifest hash does not hold')
+        if bad:
+            raise Refused([f'confirmation cache root {rel} launch {n}: {b}' for b in bad])
+        prev = sha256_file(man_p)
+        for r in lr.get('records') or []:
+            z, depth = tuple(r['z']), r['depth']
+            ed = os.path.join(absr, r['eval_dir'])
+            if orc.eval_key(z, depth) != r['eval_key']:
+                ignored.append({'eval_dir': os.path.relpath(ed, data_root), 'reason': 'eval key is not this spec\'s '
+                                                                                     'key (another configuration)'})
+                continue
+            entries.append({'z': list(z), 'depth': depth, 'eval_dir': os.path.relpath(ed, data_root),
+                            'eval_key': r['eval_key'], 'record_sha256': r['record_sha256'], 'launch': n})
+    keys = [(tuple(e['z']), e['depth']) for e in entries]
+    if len(set(keys)) != len(keys):
+        raise Refused(f'confirmation cache root {rel}: a (z, depth) is indexed twice')
+    return {'root': rel, 'kind': 'confirmation_cache_root', 'exit_views': False, 'entries': entries,
+            'ignored': ignored,
+            'cache_phase': {'phase_spec': os.path.basename(spec_path), 'spec_sha256': digest,
+                            'phase_id': cspec.get('phase_id'), 'n_launches': len(complete),
+                            'last_launch_manifest_sha256': prev, 'results_sha256': sha256_file(rp),
+                            'termination': ((res.get('report') or {}).get('termination') or {}).get('reason')},
+            'rule': 'a terminated phase root under this harness configuration; records indexed by exact eval key from '
+                    'its verified launch records only; re-verified identical at every launch; no exit view served'}
+
+
+def verify_confirm_cache_at_launch(spec, oracle, lattice, data_root):
+    """Every --phase-run of a confirmation spec: the cache root re-verified and re-indexed EQUAL to the frozen index."""
+    src = spec['cache_sources'][0]
+    now = confirm_cache_source(oracle, data_root, src['root'])
+    if P.canonical_json(now) != P.canonical_json(src):
+        raise Refused(f"confirmation cache root {src['root']}: it no longer equals the index frozen in the spec "
+                      f"(launches / results / records changed since the freeze)")
+
+
+def confirm_disk_key_scan(data_root, scan_rel, keys):
+    """Raw-text scan of every evaluation_record.json under `scan_rel` for each of `keys` (the plans' settled eval
+    keys): a hit means a settled evaluation of a plan exists somewhere on disk. -> record (scoped claim)."""
+    absr = scan_rel if os.path.isabs(scan_rel) else os.path.join(data_root, scan_rel)
+    keys = sorted(set(keys))
+    hits, n = [], 0
+    for d, _dirs, names in sorted(os.walk(absr)):
+        if 'evaluation_record.json' not in names:
+            continue
+        n += 1
+        with open(os.path.join(d, 'evaluation_record.json')) as handle:
+            text = handle.read()
+        for k in keys:
+            if k in text:
+                hits.append({'file': os.path.relpath(os.path.join(d, 'evaluation_record.json'), data_root),
+                             'key16': k[:16]})
+    return {'scan_root': os.path.relpath(absr, data_root), 'n_evaluation_records_scanned': n,
+            'keys16': [k[:16] for k in keys], 'hits': hits,
+            'scope': 'every evaluation_record.json under the scan root, tracked or not (raw text: the full 64-hex '
+                     'key anywhere in the file); not scanned: other directories, worktrees, archives'}
+
+
+def confirm_cache_root_key_audit(spec, orc, data_root, domain):
+    """The cache-root key audit of the confirmation (the freeze collision scan excludes the declared cache root): the
+    keys of this spec carried by TRACKED artefacts inside the cache root must all be indexed entries, and none may be a
+    plan's settled key."""
+    keys = {orc.eval_key(z, d) for z in domain for d in P.DEPTHS}
+    root = os.path.realpath(os.path.join(data_root, spec['cache_sources'][0]['root'])) + os.sep
+    files = [f for f in committed_spec_files(data_root) if os.path.realpath(f).startswith(root)]
+    found = {}
+    for f in files:
+        ks = set()
+        _collect_eval_keys(load_json(f), ks)
+        for k in ks & keys:
+            found.setdefault(k, []).append(os.path.relpath(f, data_root))
+    expected = {e['eval_key'] for e in spec['cache_sources'][0]['entries']}
+    plans_settled = {p['settled_eval_key'] for p in spec['phase']['confirmation_only']['plans']}
+    return {'n_files_in_cache_root': len(files), 'n_keys_found': len(found),
+            'n_indexed': len(expected), 'n_indexed_found': len(set(found) & expected),
+            'found_not_indexed16': sorted(k[:16] for k in set(found) - expected),
+            'plans_settled_keys_found16': sorted(k[:16] for k in set(found) & plans_settled),
+            'ok': not (set(found) - expected) and not (set(found) & plans_settled),
+            'rule': 'tracked artefacts inside the cache root carry only indexed keys of this spec, and no plan\'s '
+                    'settled key'}
+
+
+def confirm_capture_checklist(H):
+    """Rule eleven for the confirmation: the 1x phase checklist plus a capture path for every quantity the task
+    requires per plan (F_set, dF_set, V_pair, status / gates, the exit-view check, the offsets, the class, the leak, the
+    P-c inputs). -> checklist; raises Refused naming the failed checks."""
+    import inspect
+    checks = dict(phase_capture_checklist(H, price_level_1x=True))
+    rep_src = inspect.getsource(confirm_terminal_report)
+    pin_src = inspect.getsource(confirm_prediction_inputs)
+    checks.update({
+        'confirmation: F_set, dF_set vs the reference settled, V_pair / A_sum / gates and the settled class per plan':
+            "'dF_set'" in rep_src and 'P.classify_settled(' in rep_src and "'V_pair'" in rep_src
+            and "'gates_pass'" in rep_src,
+        'confirmation: the exit view of each settled run against the cache root exit record, bitwise (as Q7)':
+            'P.exit_view_check(' in rep_src,
+        'confirmation: exit-to-settled offset and pair offset per plan': "'offset'" in rep_src
+                                                                         and "'pair_offset'" in rep_src,
+        'confirmation: the dF-only band and the 1x exit class per plan': "'class_dF_band'" in rep_src
+                                                                          and 'P.classify_exit(' in rep_src,
+        'confirmation: the leak per plan': "'leak_priced_loss_eur'" in rep_src,
+        'confirmation: P-c inputs per evaluation (child exit code, local-solve failures, reconciliation, settled at K)':
+            "'exit_code'" in pin_src and "'local_solve_failures'" in pin_src and "'reconciliation_holds'" in pin_src
+            and "'cycles_run'" in pin_src,
+    })
+    failed = sorted(k for k, v in checks.items() if not v)
+    if failed:
+        raise Refused(f'confirmation capture path missing: {failed}')
+    return checks
+
+
+def confirm_spec(*, phase_id, oracle, test_only, data_root, labels, cache_roots, predictions=None, test_config=None,
+                 flex_price=CONFIRM_FLEX_REAL):
+    """Build the confirmation spec (section comment). Real: oracle 'harness', not test-only, price level 1.0, exactly
+    CONFIRM_N_PLANS_REAL plans, predictions P-a..P-d, ceiling CONFIRM_CEILING_H, disk scan of data/SRP1/Results.
+    Test-only: 'stub_children' with a test config (harness, k_ev, ceiling_h, disk_scan_root, extra_knobs); the landscape
+    is the cache root's own (its spec's oracle section), so its records re-derive identically."""
+    import p515_s44_campaign_harness as H
+    flex = phase_flex_level(flex_price)
+    lattice, inst = build_lattice(data_root)
+    tc = copy.deepcopy(test_config or {})
+    if oracle not in ('stub_children', 'harness'):
+        raise Refused(f'a confirmation reads its reference from a cache root: harness oracles only, not {oracle!r}')
+    if oracle == 'harness' and (test_only or tc):
+        raise Refused('a harness confirmation is the real one: not test-only, no test config')
+    if oracle != 'harness' and not test_only:
+        raise Refused('a stub-children confirmation must be test-only')
+    if len(cache_roots) != 1:
+        raise Refused(f'a confirmation declares exactly one cache root (--cache-root), got {len(cache_roots)}')
+    labels = [str(v) for v in labels]
+    domain = enumerate_domain(lattice)
+    by_label = {lattice.label(z): z for z in domain}
+    x0 = lattice.x0()
+    bad = []
+    unknown = [v for v in labels if v not in by_label]
+    if unknown:
+        bad.append(f'labels not in the domain: {unknown}')
+    if len(set(labels)) != len(labels):
+        bad.append(f'duplicate labels: {labels}')
+    if lattice.label(x0) in labels:
+        bad.append('x0 is the reference, not a plan to confirm')
+    if not 1 <= len(labels) <= P.BLOCK:
+        bad.append(f'{len(labels)} plans: one block holds 1..{P.BLOCK}')
+    if not test_only and len(labels) != CONFIRM_N_PLANS_REAL:
+        bad.append(f'the real confirmation confirms exactly {CONFIRM_N_PLANS_REAL} plans (TASKS 6a), got {len(labels)}')
+    if not test_only and flex != CONFIRM_FLEX_REAL:
+        bad.append(f'the real confirmation runs at price level {CONFIRM_FLEX_REAL} (TASKS 6a), got {flex}')
+    if bad:
+        raise Refused(bad)
+    zs = [by_label[v] for v in labels]
+    why = {v: lattice.reasons(z) for v, z in zip(labels, zs) if lattice.reasons(z)}
+    if why:
+        raise Refused(f'inadmissible plans: {why}')
+    proj = phase_projection_inputs(data_root)
+    e_ev = float(tc.get('e_ev', proj['e_EV']))
+    k_ev = int(tc.get('k_ev', PHASE_K_EV))
+    ceiling_h = float(tc.get('ceiling_h', CONFIRM_CEILING_H))
+    if not test_only and (round(e_ev) != PHASE_E_EV_ROUNDED or k_ev != PHASE_K_EV or ceiling_h != CONFIRM_CEILING_H):
+        raise Refused('the real confirmation uses e_EV 17,494 EUR, K_EV 300 and the 4 h ceiling')
+    cabs = cache_roots[0] if os.path.isabs(cache_roots[0]) else os.path.join(data_root, cache_roots[0])
+    _cp, _cd, cspec = load_phase_spec(cabs)
+    spec = {
+        'schema': PHASE_SPEC_SCHEMA, 'phase_id': phase_id, 'search_id': phase_id,
+        'arm': 'ev_1x' if flex != PHASE_FLEX else 'ev_2x', 'frozen_utc': _utc(), 'authority': CONFIRM_AUTHORITY,
+        'test_only': bool(test_only),
+        'start': {'name': 'x0', 'z': list(x0), 'label': lattice.label(x0), 'key': lattice.key(x0),
+                  'note': 'the reference of every dF_set: its settled record is served from the cache root by exact '
+                          'eval key, never re-run'},
+        'policy': {'R': P.R_EUR, 'e_ev': e_ev, 'k_ev': k_ev, 'block': P.BLOCK,
+                   'classification': 'P.classify_settled(x settled, x0 settled) -- plan v4.1 section 3: improver '
+                                     'dF_set <= -R, worse dF_set >= R, each with V_pair <= R/4, A_sum <= R/2 and every '
+                                     'gate of both passing; otherwise unresolved; not_settled / harness_error listed. '
+                                     'Beside it the dF-only band: improver dF_set <= -R, worse >= +R, else '
+                                     'indistinguishable within R',
+                   'exit_view_check': 'record (one block: nothing runs after it; the check is reported per plan)',
+                   'note': 'R, e_EV and K_EV must equal the cache root phase\'s (checked at the freeze)'},
+        'phase': {
+            'x0': list(x0),
+            'pilot_exit_views': False,
+            'ceiling': {'ceiling_h': ceiling_h, 'raised_by_continuation': None, 'carried_h': 0.0,
+                        'projection_h': proj['projection_h'], 'projection_inputs': proj,
+                        'simulated_walls': bool(test_only and tc.get('simulated_walls', True)),
+                        'rule': ('before the block: cumulative measured hours (completed launch walls + interrupted '
+                                 'launch walls) + projected wall of the block (max(frozen settled projection, largest '
+                                 'measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 '
+                                 'with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run')},
+            'exit_codes': {'more_work': EXIT_SUSPENDED, 'complete': EXIT_TERMINATED, 'review': EXIT_REVIEW,
+                           'ceiling': EXIT_CEILING, 'refused': EXIT_REFUSED, 'crash': EXIT_FAILED},
+            'review_stops': list(CONFIRM_REVIEW_TERMINATIONS)},
+        'instance': inst, 'domain_size': DOMAIN_SIZE, 'oracle': {'kind': oracle}, 'mapping': MAPPING_PARAMETERS,
+        'cache_sources': [], 'code_sha256': code_hashes(), 'git_head': _git_head(data_root),
+        'interpreter': sys.executable,
+        'predecessors': {'unlaunched': [], 'continuation': [], 'rule': 'none (the cache root is declared as a '
+                                                                        'confirmation cache root)'}}
+    if oracle == 'harness':
+        validate_phase_predictions(predictions, CONFIRM_PREDICTION_IDS)
+        spec['harness'] = phase_harness_config(data_root, flex)
+        spec['capture_path_checklist'] = confirm_capture_checklist(H)
+        spec['predictions_recorded_before_run'] = predictions
+        spec['oracle']['precached'] = []
+    else:
+        knobs = copy.deepcopy((cspec.get('oracle') or {}).get('knobs') or {})
+        for k, v in (tc.get('extra_knobs') or {}).items():
+            knobs[k] = copy.deepcopy(v)
+        spec['oracle'].update({k: copy.deepcopy(cspec['oracle'][k]) for k in ('seed', 'target', 'alpha', 'f0')})
+        spec['oracle'].update({'knobs': knobs, 'precached': [],
+                               'note': 'SYNTHETIC VALUES -- the cache root\'s landscape (its spec\'s oracle section) '
+                                       'with the test\'s extra knobs'})
+        hc = copy.deepcopy(tc['harness'])
+        if hc['by_depth']['settled']['cap'] != k_ev:
+            raise Refused('stub confirmation: the settled cap must equal K_EV')
+        spec['harness'] = hc
+    orc = HarnessOracle(spec, lattice, lock_path=None)
+    src = confirm_cache_source(orc, data_root, cache_roots[0])
+    spec['cache_sources'] = [src]
+    idx = {(tuple(e['z']), e['depth']): e for e in src['entries']}
+    S, E = P.DEPTH_SETTLED, P.DEPTH_EXIT
+    miss = []
+    for d in (S, E):
+        if (tuple(x0), d) not in idx:
+            miss.append(f'the reference x0 has no {d} record in the cache root')
+    for v, z in zip(labels, zs):
+        if (tuple(z), S) in idx:
+            miss.append(f'{v}: a settled record already exists in the cache root ({idx[(tuple(z), S)]["eval_dir"]}): '
+                        f'nothing is re-run')
+        if (tuple(z), E) not in idx:
+            miss.append(f'{v}: no exit record in the cache root (the offsets need it)')
+    if miss:
+        raise Refused(miss)
+    plans = [{'label': v, 'z': list(z), 'key': lattice.key(tuple(z)), 'settled_eval_key': orc.eval_key(z, S),
+              'exit_eval_key': orc.eval_key(z, E), 'exit_cache_eval_dir': idx[(tuple(z), E)]['eval_dir']}
+             for v, z in zip(labels, zs)]
+    scan_rel = CONFIRM_DISK_SCAN_REL if not test_only else tc.get('disk_scan_root')
+    if not scan_rel:
+        raise Refused('a test confirmation declares disk_scan_root')
+    disk = confirm_disk_key_scan(data_root, scan_rel, [p['settled_eval_key'] for p in plans])
+    if disk['hits']:
+        raise Refused(f"settled evaluation(s) of the plans already exist on disk: {disk['hits']}")
+    spec['phase']['confirmation_only'] = {
+        'reference': {'name': 'x0', 'label': lattice.label(x0), 'z': list(x0), 'key': lattice.key(x0),
+                      'settled_eval_key': idx[(tuple(x0), S)]['eval_key'],
+                      'settled_cache_eval_dir': idx[(tuple(x0), S)]['eval_dir'],
+                      'exit_eval_key': idx[(tuple(x0), E)]['eval_key'],
+                      'exit_cache_eval_dir': idx[(tuple(x0), E)]['eval_dir']},
+        'plans': plans, 'depth': S, 'n_plans': len(plans), 'disk_key_scan': disk,
+        'rule': 'ONE settled block of exactly these plans (declared order); the reference served from the cache root; '
+                'refused if the reference settled record is absent or any plan settled record is present'}
+    if flex != PHASE_FLEX:
+        spec['phase']['price_level'] = {'flex_price_multiplier': flex, 'levels_allowed': list(PHASE_FLEX_LEVELS),
+                                        'cache_root_phase': src['cache_phase']['phase_id']}
+    if oracle == 'harness':
+        spec['cache_root_key_audit'] = confirm_cache_root_key_audit(spec, orc, data_root, domain)
+        if not spec['cache_root_key_audit']['ok']:
+            raise Refused(f"confirmation cache-root key audit: {spec['cache_root_key_audit']}")
+    return spec
+
+
+def confirm_initial_state(spec):
+    co = spec['phase']['confirmation_only']
+    cfg = {'phase_id': spec['phase_id'], 'arm': spec['arm'], 'reference_z': list(co['reference']['z']),
+           'labels': [p['label'] for p in co['plans']], 'zs': [list(p['z']) for p in co['plans']],
+           'depth': P.DEPTH_SETTLED, 'k_ev': spec['policy']['k_ev']}
+    return {'schema': CONFIRM_STATE_SCHEMA, 'config': cfg, 'stage': 'confirmation', 'pending': None, 'n_actions': 0,
+            'evaluated': [], 'log': [], 'terminated': False, 'termination': None}
+
+
+def confirm_step(state, records, env=None):
+    """The confirmation's decision function (section comment). Pure: (state, records) -> (new state, action); raises
+    Refused when the reference's settled record is missing or a plan's settled record is present before the block."""
+    state = copy.deepcopy(state)
+    if state['terminated']:
+        return state, {'kind': 'terminated', 'termination': copy.deepcopy(state['termination'])}
+    cfg = state['config']
+    S = P.DEPTH_SETTLED
+    keys = [(tuple(z), S) for z in cfg['zs']]
+    if state['pending'] is None:
+        if (tuple(cfg['reference_z']), S) not in records:
+            raise Refused('confirmation: the reference x0 settled record is not among the cached records (it is served '
+                          'from the cache root by exact eval key, never re-run)')
+        pre = [v for v, k in zip(cfg['labels'], keys) if k in records]
+        if pre:
+            raise Refused(f'confirmation: settled record(s) already present for {pre}: nothing is re-run')
+        action = {'kind': 'evaluate', 'depth': S, 'zs': [list(z) for z in cfg['zs']], 'purpose': 'settled_confirmation',
+                  'stage': 'confirmation', 'action_index': 0, 'sub_action': None}
+        state['pending'] = copy.deepcopy(action)
+        state['n_actions'] = 1
+        state['evaluated'] = [{'z': list(z), 'depth': S, 'stage': 'confirmation', 'role': 'settled_confirmation'}
+                              for z in cfg['zs']]
+        return state, action
+    missing = [v for v, k in zip(cfg['labels'], keys) if k not in records]
+    if missing:
+        raise Refused(f'confirmation: the settled block was not delivered for {missing}')
+    status = {v: records[k].get('status') for v, k in zip(cfg['labels'], keys)}
+    reason = CONFIRM_TERMINATIONS[0] if all(s == SETTLED_STATUS for s in status.values()) else CONFIRM_TERMINATIONS[1]
+    state.update(terminated=True, pending=None,
+                 termination={'reason': reason, 'stage': 'confirmation',
+                              'detail': {'settled_status': status,
+                                         'rule': 'confirmation_complete iff every plan\'s settled summary has status '
+                                                 '\'settled\'; else confirmation_not_all_settled (exit 5, review)'}})
+    return state, {'kind': 'terminated', 'termination': copy.deepcopy(state['termination'])}
+
+
+def _f_of(s):
+    return float(s['F']) if isinstance(s, dict) and _fin(s.get('F')) else None
+
+
+def _minus(a, b):
+    return a - b if a is not None and b is not None else None
+
+
+def confirm_terminal_report(spec, state, records):
+    """The confirmation's record (section comment) from the terminated state and the records. Pure."""
+    if not state.get('terminated'):
+        raise Refused('confirm_terminal_report on a confirmation that has not terminated')
+    co, pol = spec['phase']['confirmation_only'], spec['policy']
+    R, e_ev = pol['R'], pol['e_ev']
+    S, E = P.DEPTH_SETTLED, P.DEPTH_EXIT
+    rz = tuple(co['reference']['z'])
+    rs, rx = records.get((rz, S)), records.get((rz, E))
+    rF_set, rF_exit = _f_of(rs), _f_of(rx)
+    ref_ok = P.settled_incumbent_ok(rs)
+    reference = {'name': co['reference']['name'], 'label': co['reference']['label'],
+                 'status_settled': (rs or {}).get('status'), 'status_exit': (rx or {}).get('status'),
+                 'F_set': rF_set, 'F_exit': rF_exit, 'offset': _minus(rF_set, rF_exit),
+                 'read_cycle_exit': (rx or {}).get('read_cycle'), 'bar_exit': (rx or {}).get('bar'),
+                 'V': (rs or {}).get('V'), 'gates_pass': (rs or {}).get('gates_pass'),
+                 'served_as_settled': (rs or {}).get('served_as'), 'served_as_exit': (rx or {}).get('served_as'),
+                 'usable_as_reference': ref_ok,
+                 'exit_view_check': P.exit_view_check(rx, rs) if rs and rx else None}
+    rows = []
+    for p in co['plans']:
+        z = tuple(p['z'])
+        xs, xe = records.get((z, S)) or {}, records.get((z, E)) or {}
+        F_set, F_exit = _f_of(xs), _f_of(xe)
+        dF_set, dF_exit = _minus(F_set, rF_set), _minus(F_exit, rF_exit)
+        if ref_ok and xs.get('depth') == S:
+            cls = P.classify_settled(xs, rs, R)
+        else:
+            cls = {'class': None, 'reason': 'the reference is not usable or the plan has no settled summary'}
+        try:
+            cex = P.classify_exit(xe, rx, R, e_ev) if xe and rx else None
+        except P.PolicyError as error:
+            cex = {'class': None, 'e': None, 'reason': str(error)}
+        band = None if dF_set is None else ('improver' if dF_set <= -R else 'worse' if dF_set >= R
+                                            else 'indistinguishable_within_R')
+        rec = xs.get('solve_profile_reconciliation') or {}
+        leak = xs.get('leak') or {}
+        rows.append({
+            'label': p['label'], 'z': list(z), 'status_settled': xs.get('status'), 'status_exit': xe.get('status'),
+            'F_set': F_set, 'F_exit': F_exit, 'read_cycle_exit': xe.get('read_cycle'), 'bar_exit': xe.get('bar'),
+            'dF_set': dF_set, 'dF_exit': dF_exit, 'offset': _minus(F_set, F_exit),
+            'pair_offset': _minus(dF_set, dF_exit),
+            'class_settled': cls.get('class'), 'classify_settled': cls, 'class_dF_band': band,
+            'class_exit_1x': (cex or {}).get('class'), 'e_exit_1x': (cex or {}).get('e'),
+            'V': xs.get('V'), 'V_pair': cls.get('V_pair'), 'A_sum': cls.get('A_sum'), 'gates_pass': xs.get('gates_pass'),
+            'gates': xs.get('gates'), 'settled_checks': xs.get('settled_checks'),
+            'not_settled_reasons': xs.get('not_settled_reasons'), 'K': xs.get('K'), 'cycles_run': xs.get('cycles_run'),
+            'guards': xs.get('guards'), 'reconciliation_holds': rec.get('holds'), 'reconciliation_via': rec.get('via'),
+            'leak_priced_loss_eur': leak.get('priced_loss_eur'), 'leak_within_ceiling': leak.get('within_ceiling'),
+            'exit_view_check': P.exit_view_check(xe, xs) if xe and xs else None,
+            'served_as_exit': xe.get('served_as'), 'wall_s': xs.get('wall_s')})
+    num = (lambda k: [r[k] for r in rows if r[k] is not None])
+    po = [(abs(r['pair_offset']), r['label']) for r in rows if r['pair_offset'] is not None]
+    count = (lambda k: {c: sum(1 for r in rows if str(r[k]) == c) for c in sorted({str(r[k]) for r in rows})})
+    summary = {'n_plans': len(rows), 'n_settled': sum(1 for r in rows if r['status_settled'] == SETTLED_STATUS),
+               'classes_settled': count('class_settled'), 'classes_dF_band': count('class_dF_band'),
+               'n_dF_set_le_minus_R': sum(1 for v in num('dF_set') if v <= -R), 'min_dF_set': min(num('dF_set'),
+                                                                                                  default=None),
+               'n_pair_offset_positive': sum(1 for v in num('pair_offset') if v > 0),
+               'n_pair_offset_numeric': len(num('pair_offset')),
+               'max_abs_pair_offset': max(po)[0] if po else None, 'max_abs_pair_offset_label': max(po)[1] if po else None,
+               'n_exit_view_equal': sum(1 for r in rows if (r['exit_view_check'] or {}).get('equal') is True),
+               'reference_offset': reference['offset'],
+               'max_leak_priced_loss_eur': max(num('leak_priced_loss_eur'), default=None)}
+    return {'termination': state['termination'], 'reference': reference, 'rows': rows, 'summary': summary,
+            'conventions': {
+                'objective': 'F = I(x) + gross_operational_cost - TV credit (oracle mapping v2), EUR of total '
+                             'discounted planning cost; gross settlement-excluded',
+                'dF_set': 'F_set(x) - F_set(x0), both at K_EV (x0 served from the cache root)',
+                'dF_exit': 'F_exit(x) - F_exit(x0), both the cache root\'s exit runs',
+                'offset': 'F_set(x) - F_exit(x) (the settled run against the exit run of the same plan)',
+                'pair_offset': 'dF_set - dF_exit = offset(x) - offset(x0)',
+                'class_settled': 'P.classify_settled(x, x0) (plan v4.1 section 3)',
+                'class_dF_band': 'improver dF_set <= -R; worse dF_set >= +R; else indistinguishable_within_R',
+                'exit_view_check': 'P.exit_view_check(exit record, settled summary): (read_cycle, F, bar) bitwise'},
+            'evaluations_requested': len(state['evaluated']), 'log': state['log']}
+
+
+def confirm_prediction_inputs(spec, report, root, chain):
+    """The measured quantities the recorded predictions P-a..P-d and the projection read (no verdict here: the
+    evaluation script computes them against the frozen statements)."""
+    R = spec['policy']['R']
+    harness = spec['oracle']['kind'] == 'harness'
+    per, rss = [], []
+    for n in range(1, len(chain) + 1):
+        lr = load_json(launch_paths(root, n)[1])
+        for r in lr['records']:
+            ed = os.path.join(root, r['eval_dir'])
+            rp, ep = os.path.join(ed, 'evaluation_record.json'), os.path.join(ed, 'exit_code.txt')
+            rec = load_json(rp) if harness and os.path.isfile(rp) else {}
+            with open(ep) as handle:
+                code = int(handle.read().strip())
+            b = (rec.get('peak_rss') or {}).get('child_python_process_ru_maxrss')
+            if _fin(b):
+                rss.append(b / GIB)
+            per.append({'launch': n, 'z': r['z'], 'eval_dir': r['eval_dir'], 'exit_code': code,
+                        'local_solve_failures': rec.get('local_solve_failures') if harness else None,
+                        'cycles_run': rec.get('cycles_run') if harness else None,
+                        'cap': rec.get('cap') if harness else None,
+                        'peak_rss_gib': b / GIB if _fin(b) else None})
+    rows = report['rows']
+    hours = phase_hours(root, len(chain))
+    return {
+        'P-a': {'R': R, 'dF_set': {r['label']: r['dF_set'] for r in rows},
+                'n_dF_set_le_minus_R': report['summary']['n_dF_set_le_minus_R'],
+                'without_dF_set': [r['label'] for r in rows if r['dF_set'] is None],
+                'class_settled': {r['label']: r['class_settled'] for r in rows}},
+        'P-b': {'pair_offset': {r['label']: r['pair_offset'] for r in rows},
+                'n_positive': report['summary']['n_pair_offset_positive'],
+                'n_numeric': report['summary']['n_pair_offset_numeric']},
+        'P-c': {'per_evaluation': per, 'status_settled': {r['label']: r['status_settled'] for r in rows},
+                'reconciliation_holds': {r['label']: r['reconciliation_holds'] for r in rows},
+                'K': {r['label']: r['K'] for r in rows}, 'cycles_run': {r['label']: r['cycles_run'] for r in rows},
+                'guards': {r['label']: r['guards'] for r in rows}},
+        'P-d': {'abs_pair_offset': {r['label']: (abs(r['pair_offset']) if r['pair_offset'] is not None else None)
+                                    for r in rows},
+                'max_abs_pair_offset': report['summary']['max_abs_pair_offset'],
+                'argmax_label': report['summary']['max_abs_pair_offset_label']},
+        'projection': {'launch_walls_h': [p['wall_s'] / 3600.0 for p in hours['per_launch']],
+                       'cumulative_h': hours['cumulative_h'], 'interrupted_h': hours['interrupted_launches_h'],
+                       'peak_child_rss_gib': max(rss) if rss else None, 'n_records_with_rss': len(rss)}}
 
 
 # ======================================================================================================================
@@ -3708,6 +4267,11 @@ def main(argv=None):
     ap.add_argument('--phase-flex', type=float, default=PHASE_FLEX,
                     help=f'--phase-freeze: the phase\'s price level, one of {PHASE_FLEX_LEVELS} (default {PHASE_FLEX}; '
                          f'1.0 = the 1x phase, TASKS 5d)')
+    ap.add_argument('--confirm-only', action='store_true',
+                    help='--phase-freeze: a confirmation-only phase (TASKS 6a): one settled block of the --confirm-label '
+                         'plans against x0 served from the one --cache-root')
+    ap.add_argument('--confirm-label', action='append', default=[],
+                    help='--phase-freeze --confirm-only: a plan label (repeatable, in launch order)')
     ap.add_argument('--t-exit-h', type=float)
     ap.add_argument('--t-set-h', type=float)
     ap.add_argument('--psi', type=float)
@@ -3753,12 +4317,22 @@ def main(argv=None):
                     pred = dict(load_json(pp), source_file_sha256=sha256_file(pp))
                 if args.phase_test_config:
                     tc = load_json(args.phase_test_config)
-                spec = phase_spec(phase_id=args.phase_id, oracle=args.oracle, test_only=args.test_only,
-                                  data_root=data_root, predictions=pred, test_config=tc,
-                                  unlaunched_predecessors=[_split_root_sha(a) for a in args.unlaunched_predecessor],
-                                  continuation_of=[_split_root_sha(a) for a in args.continuation_of],
-                                  ceiling_h=args.ceiling_h, ceiling_note=args.ceiling_note,
-                                  pilot_exit_views=not args.no_pilot_exit_views, flex_price=args.phase_flex)
+                if args.confirm_only:   # TASKS 6a: the confirmation-only phase
+                    if args.unlaunched_predecessor or args.continuation_of or args.ceiling_h is not None or \
+                            args.ceiling_note or args.no_pilot_exit_views:
+                        raise Refused('--confirm-only takes no predecessor, continuation, ceiling or exit-view flag')
+                    spec = confirm_spec(phase_id=args.phase_id, oracle=args.oracle, test_only=args.test_only,
+                                        data_root=data_root, labels=args.confirm_label, cache_roots=args.cache_root,
+                                        predictions=pred, test_config=tc, flex_price=args.phase_flex)
+                else:
+                    if args.confirm_label:
+                        raise Refused('--confirm-label needs --confirm-only')
+                    spec = phase_spec(phase_id=args.phase_id, oracle=args.oracle, test_only=args.test_only,
+                                      data_root=data_root, predictions=pred, test_config=tc,
+                                      unlaunched_predecessors=[_split_root_sha(a) for a in args.unlaunched_predecessor],
+                                      continuation_of=[_split_root_sha(a) for a in args.continuation_of],
+                                      ceiling_h=args.ceiling_h, ceiling_note=args.ceiling_note,
+                                      pilot_exit_views=not args.no_pilot_exit_views, flex_price=args.phase_flex)
                 if args.oracle in ('stub_children', 'harness'):
                     lat_f = build_lattice(data_root)[0]
                     spec['collision_scan'] = freeze_collision_scan(spec, lat_f, root, data_root)
