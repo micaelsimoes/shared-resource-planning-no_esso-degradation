@@ -1,0 +1,61 @@
+00:15:57 OK   [F1] routing installed and idempotent; code_hashes = the driver's files + this module
+00:15:57 OK   [F1] routing delegates: a phase spec -> P.phase_step; a confirmation spec -> confirm_step; a fixed-plan spec -> fixed_step
+00:15:57 OK   [F1] price levels {1.0, 1.5, 2.0, 3.0} accepted; 2.5, a bool and a string refused
+00:15:57 OK   [F1] fixed_step: ONE settled block of exactly the plans in order (x0 among them, reference in the block); a plan settled record present -> refused; a cached reference absent -> refused
+00:15:57 OK   [F1] after the block: confirmation_complete -> exit 0; a plan not settled -> confirmation_not_all_settled -> exit 5; an undelivered block refused
+00:15:57 OK   [F1] report: the reference row (class reference, dF 0); dF_set -R / +R / +R/2 -> improver / worse / unresolved (P.classify_settled) with the dF band; V_pair == P.v_pair; no exit record -> no exit-view check, no offset
+00:15:57 OK   [F1] every pair (6 of 4 plans): dF_set = F(x) - F(ref), V_pair = P.v_pair, the class of x against ref
+00:15:59 OK   [F2] harness accepts 1.5_True (multiplier / TV) on S56 EV entries: parent validators; frozen at both depths for x0 and the unit; keys recompute; entries carry 1.5; scratch dir outside the repository, removed
+00:15:59 OK   [F2] harness accepts 3.0_True (multiplier / TV) on S56 EV entries: parent validators; frozen at both depths for x0 and the unit; keys recompute; entries carry 3; scratch dir outside the repository, removed
+00:15:59 OK   [F2] harness accepts 2.0_False (multiplier / TV) on S56 EV entries: parent validators; frozen at both depths for x0 and the unit; keys recompute; entries carry 2; scratch dir outside the repository, removed
+00:16:33 OK   [F2] the eval keys of the domain (37,042 plans x 2 depths) at 1x, 2x (i), 1.5x, 3x and 2x no-TV: 74,084 distinct each; no key shared between any two configurations
+00:16:43 OK   [F3] ladder_3x_v1: levels (3.0, TV True) at both depths; the plans in order, each I(x) <= B; reference x0 (plan); no cache source; ceiling 4 h; K 300; capture checklist all true; must-hold M embedded; disk scan 0 hits; collision scan 0
+00:16:54 OK   [F3] ladder_1p5x_v1: levels (1.5, TV True) at both depths; the plans in order, each I(x) <= B; reference x0 (plan); no cache source; ceiling 4 h; K 300; capture checklist all true; must-hold M embedded; disk scan 0 hits; collision scan 0
+00:17:04 OK   [F3] phase2x_notv_v1: levels (2.0, TV False) at both depths; the plans in order, each I(x) <= B; reference n5_y2030_p1_e4 (plan); no cache source; ceiling 4 h; K 300; capture checklist all true; must-hold M embedded; disk scan 0 hits; collision scan 0
+00:17:04 OK   [F3] no-TV: one (i) settled record per plan, located in phase2x_ev_v2 (launches 6-8), status settled, the (i) key = the record's; isolation on every plan and depth: no-TV key != (i) key, == the TV-absent key; no comparison record carries a no-TV key; never served (no cache source)
+00:17:04 OK   [F3] the ladder limitation: every 2025 1 MVA / 4 MWh single-node plan exceeds B (I = 1,271,828.03 EUR)
+00:17:11 OK   [F3] fixed_spec refuses: a no-TV spec with a cache root; comparison roots on a TV-True spec; 4 plans; level 2.5; a reference neither a plan nor cached; a plan over B; a no-TV plan without an (i) settled record (the Planner's stop); predictions without M
+00:17:11 OK   [F4] the driver file is unedited: its sha256 equals its blob at 6a249e3d and at 3639bb96 (the 6a specs' code_sha256 entry)
+00:17:11 OK   [F4] c01db7c8 froze this driver file and no fixed-plan module (its launch reads the driver alone)
+00:17:27 OK   [F4] feb487b7: rebuilt by the driver with the routing installed == the committed spec in every field except ['frozen_utc', 'code_sha256', 'git_head'] and collision_scan
+00:17:53 OK   [F4] 600bbceb: rebuilt by the driver with the routing installed == the committed spec in every field except ['frozen_utc', 'code_sha256', 'git_head'] and collision_scan
+00:18:10 OK   [F4] 18a224d1: rebuilt by the driver with the routing installed == the committed spec in every field except ['frozen_utc', 'code_sha256', 'git_head'] and collision_scan
+00:18:24 OK   [F4] c01db7c8: rebuilt by the driver with the routing installed == the committed spec in every field except ['frozen_utc', 'code_sha256', 'git_head'] and collision_scan (and ['/phase/confirmation_only/disk_key_scan/n_evaluation_records_scanned'])
+00:18:24 OK   [F4] fixed_harness_config(1.0, TV True) == the harness of feb487b7 and c01db7c8; (2.0, TV True) == that of 600bbceb and 18a224d1
+00:18:36 OK   [F4] the fixed-plan mode with 6a's declaration (1.0, TV True, the 5 labels, x0 cached from phase1x_ev_v1) gives c01db7c8's harness, plan settled / exit keys, exit dirs, reference keys and cache index
+00:18:39 OK   [F4] the 6a resume check (unchanged script, the driver alone, no routing) on the frozen 6a root: exit 0, every check (incl. no code drift) holds -- the queued 6a launch is unaffected
+00:18:47 OK   [F5] CLI freeze of a stub 3x fixed-plan spec: exit 0; the 5 plans in order; reference x0 (a plan); no cache source; the module hash in code_sha256; collision scan clean; disk scan 0 hits
+00:18:47 OK   [F5] the dry first action: ONE settled block of exactly the 5 (x0 among them)
+00:18:54 OK   [F5] the author's single-launch command: "launch 001 exit 0"; ONE launch of the 5; stderr empty; state == results state == in process; re-issued: "not re-run"
+00:18:54 OK   [F5] a bare --phase-run on the finished root: exit 0, no new launch; results: 5 rows, 10 pairs, confirmation_complete
+00:18:54 OK   [F5] the evaluation script on the stub root: exit 0; every check ok; M, L3-a, L3-b, L3-T, projection evaluated; values SYNTHETIC
+00:18:54 OK   [F5] the evaluation refuses an existing --out (exit 2)
+00:19:08 OK   [F6] the stub TV-True comparison root (2x, the 5 no-TV plans): freeze 0, run to exit 0
+00:19:16 OK   [F6] the stub no-TV spec freezes with the comparison root: 5 records located (launch 1); isolation holds on every plan; no cache source
+00:19:22 OK   [F6] the no-TV stub root runs to exit 0 (one launch, the 5 plans) and evaluates (exit 0; M, P1, P2, R-pairs, R-conv, R-soh, projection present)
+00:19:23 OK   [F6] refused (exit 2, nothing written): a no-TV spec with a cache root; a plan without a TV-True settled record in the comparison roots
+00:19:37 OK   [F7] kill at after_lock + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over
+00:19:51 OK   [F7] kill at after_launch_dir + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over
+00:20:07 OK   [F7] kill at during_evaluate + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over
+00:20:27 OK   [F7] kill at after_evaluate + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over
+00:20:47 OK   [F7] kill at after_launch_record + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over
+00:21:01 OK   [F7] kill at after_manifest + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over
+00:21:16 OK   [F7] kill at after_state_view + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over
+00:21:30 OK   [F7] kill at after_results + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over
+00:21:45 OK   [F8] a plan not settled: exit 5 (confirmation_not_all_settled, the plan named); the evaluation exits 5 (M not held, every check ok)
+00:21:52 OK   [F8] a test ceiling of 1 h against the 3.09 h settled projection: exit 6, a ceiling-stop record, nothing launched
+00:21:52 OK   [F9] no command line, nor the queue's name or contents, carries the harness hazard string
+00:21:53 OK   [F9] the module refuses driver modes other than --phase-run / --fixed-freeze (exit 2)
+00:25:35 OK   [F10] the stub 1x predecessor (cache root of the queue's step-1 stub confirmation): exit 0; 5 plans picked
+00:26:07 OK   [F10] Q0 the read-only form before the run (--check): exit 0; per step "would run" (4 phase steps with their spec, 2 calibration steps); nothing written
+00:26:32 OK   [F10] Q1 the whole queue on stub roots: freezes 0; exit 0; one UTC "exit 0" line per step (6); each phase root launch_001 logs only; both calibration records written; "queue complete"
+00:26:32 OK   [F10] Q1 re-run: exit 0; every step skipped with a message; no new log
+00:26:32 OK   [F10] Q1 --check after the run: 4 phase steps "done (skip)", both calibration records ok
+00:27:17 OK   [F10] Q2 stop on failure: step 2 exits 5 (a plan not settled) -> the queue exits 5; steps 3-6 not run (no logs, no calibration record)
+00:27:17 OK   [F10] Q2 re-run: step 1 skipped, step 2 terminated not-settled -> the queue stops again (exit 5), nothing run
+00:28:15 OK   [F10] Q3 a kill during step 1 (the queue killed with it): on re-run the queue takes the stale lock over, resumes step 1 with invocation 002 (the driver moves the interrupted launch aside), then runs steps 2-6; exit 0
+00:29:11 OK   [F10] Q4 calibration A not ok (exit 2) -> the queue stops at step 5; B not run
+00:29:43 OK   [F10] Q5 refusals before step 1 (exit 64, nothing run): disk need above free; a dirty checkout (tracked file modified); a second queue running (live lock pid)
+00:29:43 OK   [guards] SolveProfileGuard(permitted=()) verify(0) == []
+00:29:43 OK   [guards] pickle load/loads 0
+00:29:43 checks 60/60 ok; wall 825 s; failed []

@@ -1,0 +1,489 @@
+{
+ "all_checks_ok": true,
+ "cache_served": {
+  "n5_y2025_p0.25_e0.5|exit": "cache_record",
+  "n5_y2025_p0.25_e1|exit": "cache_record",
+  "n5_y2030_p0.25_e0.5|exit": "cache_record",
+  "n5_y2030_p0.25_e1|exit": "cache_record",
+  "n5_y2030_p0.5_e1__n7_y2025_p0.25_e1__n7_y2030_p0.25_e0.5__n9_y2035_p0.25_e0.5|settled": "cache_record",
+  "n5_y2030_p0.5_e1|exit": "cache_record",
+  "n5_y2030_p1_e2|exit": "cache_record",
+  "n5_y2035_p0.25_e0.5|exit": "cache_record",
+  "n5_y2035_p0.25_e1|exit": "cache_record",
+  "n7_y2025_p0.25_e0.5|exit": "cache_record",
+  "n7_y2025_p0.25_e1|exit": "cache_record",
+  "n7_y2025_p0.25_e1|settled": "cache_record",
+  "n7_y2030_p0.25_e0.5|exit": "cache_record",
+  "n7_y2030_p0.25_e1|exit": "cache_record",
+  "n7_y2035_p0.25_e0.5|exit": "cache_record",
+  "n7_y2035_p0.25_e1|exit": "cache_record",
+  "n9_y2025_p0.25_e0.5|exit": "cache_record",
+  "n9_y2025_p0.25_e1|exit": "cache_record",
+  "n9_y2030_p0.25_e0.5|exit": "cache_record",
+  "n9_y2030_p0.25_e1|exit": "cache_record",
+  "n9_y2030_p0.5_e1|exit": "cache_record",
+  "n9_y2030_p1_e2|exit": "cache_record",
+  "n9_y2035_p0.25_e0.5|exit": "cache_record",
+  "n9_y2035_p0.25_e1|exit": "cache_record",
+  "x0|exit": "cache_record",
+  "x0|settled": "cache_record"
+ },
+ "ceiling_check": {
+  "carried_h": 0.0,
+  "ceiling_h": 4.0,
+  "cumulative_h": 0.0,
+  "cumulative_plus_projected_h": 3.0935732228831774,
+  "frozen_projection_h": 3.0935732228831774,
+  "max_measured_same_depth_h": null,
+  "next_block_depth": "settled",
+  "projected_next_block_h": 3.0935732228831774,
+  "rule": "before the block: cumulative measured hours (completed launch walls + interrupted launch walls) + projected wall of the block (max(frozen settled projection, largest measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run",
+  "stop": false
+ },
+ "checks": [
+  {
+   "check": "spec name carries its hash; a confirmation spec; harness oracle; not test-only",
+   "detail": null,
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "arm ev_1x; price level 1.0 at both depths; harness == the cache root spec's (feb487b7) field for field; R, e_EV, K_EV equal to it",
+   "detail": {
+    "cache_spec": "feb487b788c9a769",
+    "policy": {
+     "R": 10000.0,
+     "e_ev": 17494.04935669899,
+     "k_ev": 300
+    }
+   },
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "the declared plans, in order; ceiling 4 h, carried 0",
+   "detail": [
+    "n9_y2030_p0.25_e0.5",
+    "n5_y2030_p0.25_e0.5",
+    "n7_y2030_p0.25_e0.5",
+    "n5_y2030_p0.25_e1",
+    "n9_y2030_p0.25_e1"
+   ],
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "predictions P-a..P-d (and the projection) embedded; source sha256 = the predictions file's",
+   "detail": "e4c638d764fc327459c889f08a116bf4fb9a3a94d05381271e27de3481c289bc",
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "capture checklist all true; collision scan 0 collisions (cache root declared); cache-root audit ok; disk scan 0 hits",
+   "detail": {
+    "audit": {
+     "found_not_indexed16": [],
+     "n_files_in_cache_root": 22,
+     "n_indexed": 26,
+     "n_indexed_found": 26,
+     "n_keys_found": 26,
+     "ok": true,
+     "plans_settled_keys_found16": [],
+     "rule": "tracked artefacts inside the cache root carry only indexed keys of this spec, and no plan's settled key"
+    },
+    "scan": {
+     "collisions": [],
+     "n_excluded_cache_roots": 22,
+     "n_excluded_own_root": 0,
+     "n_files_scanned": 376,
+     "n_keys": 74084,
+     "scope": "git ls-files data/SRP1/Results: campaign_spec_* / search_spec_* / phase_spec_* / launches/launch_*.json"
+    }
+   },
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "no code drift against the spec code_sha256",
+   "detail": [],
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "the root holds only the spec and its freeze logs",
+   "detail": [
+    "freeze_stderr.log",
+    "freeze_stdout.log",
+    "phase_spec_c01db7c8.json"
+   ],
+   "ok": true,
+   "part": "B"
+  },
+  {
+   "check": "the cache root re-verified equal to the frozen index",
+   "detail": null,
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the cache serves x0 settled and exit (cache_record, status settled / certified), the 5 plans' exit records, and no plan's settled record",
+   "detail": {
+    "n_cache": 26
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "replay of the empty chain = the initial state; first action = ONE settled block of exactly the 5 plans in the declared order (x0 not in it)",
+   "detail": {
+    "action_index": 0,
+    "depth": "settled",
+    "kind": "evaluate",
+    "purpose": "settled_confirmation",
+    "stage": "confirmation",
+    "sub_action": null,
+    "zs": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0
+     ]
+    ]
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the ceiling check before the block passes (0 h + projected settled block <= 4 h)",
+   "detail": {
+    "carried_h": 0.0,
+    "ceiling_h": 4.0,
+    "cumulative_h": 0.0,
+    "cumulative_plus_projected_h": 3.0935732228831774,
+    "frozen_projection_h": 3.0935732228831774,
+    "max_measured_same_depth_h": null,
+    "next_block_depth": "settled",
+    "projected_next_block_h": 3.0935732228831774,
+    "rule": "before the block: cumulative measured hours (completed launch walls + interrupted launch walls) + projected wall of the block (max(frozen settled projection, largest measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run",
+    "stop": false
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "memory for the block: 5 x 3.29 GiB available now (read with this session open; the author runs with the app closed)",
+   "detail": {
+    "available_gib": 21.14459228515625,
+    "concurrency": 5,
+    "hw_memsize_gib": 32.0,
+    "page_size": 16384,
+    "pages": {
+     "Anonymous pages": 500427,
+     "Pages occupied by compressor": 72135,
+     "Pages wired down": 138858
+    },
+    "pass": true,
+    "per_slot_gib": 3.29,
+    "required_gib": 16.45,
+    "rule": "hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)",
+    "utc": "2026-11-27T00:18:39.614749+00:00"
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "disk: free space >= 5 x the largest settled eval dir of the 1x root",
+   "detail": {
+    "free_gib": 77.86108779907227,
+    "need_gib": 2.6713944924995303
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "nothing written under the root by this check",
+   "detail": null,
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == []",
+   "detail": [],
+   "ok": true,
+   "part": "guards"
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": {
+    "load": 0,
+    "loads": 0
+   },
+   "ok": true,
+   "part": "guards"
+  }
+ ],
+ "disk": {
+  "free_bytes": 83602706432,
+  "need_bytes": 2868387995,
+  "settled_eval_dir_bytes_1x": [
+   305901774,
+   409894991,
+   573677599
+  ]
+ },
+ "failed_checks": [],
+ "finished_utc": "2026-11-27T00:18:39.634249+00:00",
+ "first_action": {
+  "action_index": 0,
+  "depth": "settled",
+  "kind": "evaluate",
+  "purpose": "settled_confirmation",
+  "stage": "confirmation",
+  "sub_action": null,
+  "zs": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0
+   ]
+  ]
+ },
+ "first_action_labels": [
+  "n9_y2030_p0.25_e0.5",
+  "n5_y2030_p0.25_e0.5",
+  "n7_y2030_p0.25_e0.5",
+  "n5_y2030_p0.25_e1",
+  "n9_y2030_p0.25_e1"
+ ],
+ "git_head": "223c92c24a8b064f1eb1d501c329d6a934c94b91",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "memory": {
+  "available_gib": 21.14459228515625,
+  "concurrency": 5,
+  "hw_memsize_gib": 32.0,
+  "page_size": 16384,
+  "pages": {
+   "Anonymous pages": 500427,
+   "Pages occupied by compressor": 72135,
+   "Pages wired down": 138858
+  },
+  "pass": true,
+  "per_slot_gib": 3.29,
+  "required_gib": 16.45,
+  "rule": "hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)",
+  "utc": "2026-11-27T00:18:39.614749+00:00"
+ },
+ "phase_spec": "phase_spec_c01db7c8.json",
+ "phase_spec_sha256": "c01db7c8fa4c5b9279b4a1982b59d9a117c1461c7f56c47bcb26b1e55c01da15",
+ "python": "3.11.11",
+ "root": "data/SRP1/Results/P515S56/phase1x_ev_confirm_v1",
+ "schema": "p515_s56_phase1x_confirm_resume_check_v1",
+ "script": "p515_s56_phase1x_confirm_resume_check.py",
+ "script_sha256": "140a26ea4a5891f86f904ed66a770684d25dc4c45a17ddca66b5de89cd0b34a7",
+ "solve_claim": "ZERO SOLVES, guard-verified; pickle blocked (0); nothing written outside --out",
+ "started_utc": "2026-11-27T00:18:36.984786+00:00",
+ "wall_s": 2.6493310928344727
+}
