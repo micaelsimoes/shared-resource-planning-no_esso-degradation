@@ -8,6 +8,9 @@
 #   4  phase2x_notv_v1         launch (the fixed-plan module)                                  success: exit 0
 #   5  calibration A           p515_s56_step4_calib.py --run, spec frozen_step4_calib_spec_v4_cd6e4c52.json   exit 0
 #   6  calibration B           the same, instance B (the launcher refuses B unless A's record is ok)          exit 0
+# Before each calibration launch the queue runs the launcher's own read-only `--check --spec S` (zero solves, writes
+# nothing; logs in $RESULTS/s56_overnight_queue_logs/) and stops (exit 65) when it fails: a launcher REFUSAL writes the
+# write-once launcher record, which would block that instance under spec v4 for good.
 # A step runs only if every earlier step succeeded; the queue stops at the first non-success code and prints it.
 # RE-RUNNABLE after an interruption (each launcher's own resume rules; no log is ever overwritten):
 #   - a phase step whose root holds results is DONE: skipped if it terminated 'confirmation_complete', else the queue
@@ -25,9 +28,10 @@
 # Usage (author, Terminal, Claude app closed):
 #   cd /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation && bash s56_overnight_queue.sh
 # Read-only form (zero solves, nothing written but the transient queue lock): `bash s56_overnight_queue.sh --check`
-#   runs the refusals before step 1 and prints, per step, what the queue would do (run / resume / skip / stop).
+#   runs the refusals before step 1 and prints, per step, what the queue would do (run / resume / skip / stop),
+#   including the calibration launcher's own --check as it stands now.
 # Exit: 0 every step done; otherwise the failing step's code (2 refused / 3 calibration logs without a record / the
-# launcher's code); 64 refused before step 1.
+# launcher's code); 64 refused before step 1; 65 a calibration pre-check (`--check`) failed: launcher not run.
 #
 # Environment (defaults = the real queue; the zero-solve test sets them to stub roots):
 #   S56Q_REPO, S56Q_PY, S56Q_RESULTS (parent of the four phase roots), S56Q_PHASE_EXTRA (test: --lock-path),
@@ -49,6 +53,7 @@ EVAL_MIB="${S56Q_EVAL_MIB:-550}"
 CALIB_A_MIB="${S56Q_CALIB_A_MIB:-72}"
 CALIB_B_MIB="${S56Q_CALIB_B_MIB:-292}"
 LOCK_DIR="${S56Q_LOCK_DIR:-$REPO/.s56_overnight_queue.lock.d}"
+QLOG="$RESULTS/s56_overnight_queue_logs"
 DRIVER=p515_s56_search_driver.py
 FIXED=p515_s56_fixed_plan.py
 export NLP_SOLVER_PATH=/usr/local/bin/ipopt
@@ -134,7 +139,11 @@ if [ "$CHECK_ONLY" = 1 ]; then
         k=$((k+1)); rec="$CALIB_DIR/v4_calib_${inst}_launcher.json"
         if [ -f "$rec" ]; then say "check step $k calibration $inst: record exists (ok: $(calib_record_ok "$rec"))"
         elif [ -e "$CALIB_DIR/v4_calib_${inst}_launch_stdout.log" ]; then say "check step $k calibration $inst: logs without a record (the queue would stop: exit 3)"
-        else say "check step $k calibration $inst: would run $CALIB_SCRIPT --run --spec $CALIB_SPEC --instance $inst"; fi
+        else
+            out=$("$PY" -u "$CALIB_SCRIPT" --check --spec "$CALIB_SPEC" 2>&1); prc=$?
+            say "check step $k calibration $inst: would run $CALIB_SCRIPT --run --spec $CALIB_SPEC --instance $inst after its pre-check (the launcher's --check, now: exit $prc$([ $prc -ne 0 ] && echo ' -- the queue would stop here, exit 65'))"
+            [ $prc -ne 0 ] && echo "$out" | tail -c 1500
+        fi
     done
     [ -f "$CALIB_SPEC" ] || say "check: calibration spec $CALIB_SPEC NOT FOUND"
     say "check complete: nothing run"
@@ -182,7 +191,15 @@ calib_step() {   # k instance
         say "step $k calibration $inst: logs exist without a launcher record (killed without its record): not re-run (write-once roots); queue stops"
         return 3
     fi
-    say "step $k calibration $inst: start"
+    mkdir -p "$QLOG"
+    pre="$QLOG/calib_${inst}_precheck_$(date -u +%Y%m%dT%H%M%SZ)_$$"
+    "$PY" -u "$CALIB_SCRIPT" --check --spec "$CALIB_SPEC" > "${pre}_stdout.log" 2> "${pre}_stderr.log"
+    rc=$?
+    if [ $rc -ne 0 ]; then
+        say "step $k calibration $inst: pre-check (--check, zero solves) exit $rc: launcher NOT run, nothing written in the calibration dir; refusals in ${pre}_stdout.log; queue stops"
+        return 65
+    fi
+    say "step $k calibration $inst: pre-check ok; start"
     "$PY" -u "$CALIB_SCRIPT" --run --spec "$CALIB_SPEC" --instance "$inst" > "$out" 2> "$CALIB_DIR/v4_calib_${inst}_launch_stderr.log"
     rc=$?
     say "step $k calibration $inst: exit $rc"

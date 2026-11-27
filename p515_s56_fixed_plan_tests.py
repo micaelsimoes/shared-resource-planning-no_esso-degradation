@@ -45,7 +45,8 @@ TESTS
      one UTC line per step; re-run -> every step skipped, no new log; stop on failure (a not-settled plan at step 2 ->
      exit 5, steps 3-6 not run); resume after a kill during step 1 (the driver's next invocation, then the rest); a
      calibration A failure stops before B; refusals before step 1 (disk need above free, a dirty checkout, a second
-     queue running) run nothing.
+     queue running) run nothing; the calibration pre-check (the launcher's --check) failing stops the queue (exit 65)
+     before the launcher runs; the test outputs carry none of the calibration v4 collision identifiers.
 
 Launch (attached, both streams captured):
   python -u p515_s56_fixed_plan_tests.py --out <new dir> > <dir>_stdout.log 2> <dir>_stderr.log
@@ -679,6 +680,9 @@ def f9(data_root):
 STUB_CALIB = r'''
 import json, os, sys
 a = sys.argv[1:]
+if '--check' in a:   # the launcher's read-only check (stub): fails when the test asks
+    print('stub calibration --check')
+    sys.exit(2 if os.environ.get('S56Q_TEST_CALIB_CHECK_FAIL') else 0)
 spec, inst = a[a.index('--spec') + 1], a[a.index('--instance') + 1]
 d = os.path.dirname(spec)
 fail = os.environ.get('S56Q_TEST_CALIB_FAIL', '')
@@ -731,7 +735,7 @@ def _queue_base(out_dir, tag, data_root, lat, fixed_ref, pred_root_1x, labels_1x
         rcs.append(fdrv(a2, data_root, os.path.join(lg, name)))
     cal = os.path.join(base, 'calib')
     os.makedirs(cal)
-    with open(os.path.join(cal, 'frozen_step4_calib_spec_v4_test.json'), 'w') as h:
+    with open(os.path.join(cal, 'stub_calib_spec_test.json'), 'w') as h:
         h.write('{"note": "TEST stub spec"}\n')
     sc = os.path.join(base, 'stub_calib.py')
     with open(sc, 'w') as h:
@@ -745,7 +749,7 @@ def run_queue(base, res, cal, sc, data_root, env_extra=None, git_check=None, loc
     env.pop(D.KILL_ENV, None)
     env.update({'S56Q_REPO': data_root, 'S56Q_PY': sys.executable, 'S56Q_RESULTS': res,
                 'S56Q_PHASE_EXTRA': f'--lock-path {os.path.join(base, "lock")}', 'S56Q_CALIB_DIR': cal,
-                'S56Q_CALIB_SPEC': os.path.join(cal, 'frozen_step4_calib_spec_v4_test.json'),
+                'S56Q_CALIB_SPEC': os.path.join(cal, 'stub_calib_spec_test.json'),
                 'S56Q_CALIB_SCRIPT': sc, 'S56Q_LOCK_DIR': lock_dir or os.path.join(base, 'queue_lock.d'),
                 'S56Q_NO_CAFFEINATE': '1', D.STUB_DELAY_ENV: '0.1:0.3:q'})
     if git_check:
@@ -786,7 +790,8 @@ def f10(lat, data_root, out_dir, cf, f6res):
     b, r, cal, sc, rcs = _queue_base(out_dir, 'q1_all', data_root, lat, fixed_ref, pred_root, labels_1x)
     c0, co0, _ = run_queue(b, r, cal, sc, data_root, args=('--check',))
     ck('F10', 'Q0 the read-only form before the run (--check): exit 0; per step "would run" (4 phase steps with their '
-              'spec, 2 calibration steps); nothing written', c0 == 0 and co0.count('would run') == 6
+              'spec, 2 calibration steps with the pre-check now: exit 0); nothing written', c0 == 0
+       and co0.count('would run') == 6 and co0.count('now: exit 0') == 2
        and 'check complete: nothing run' in co0 and all(v == [] for v in _logs(r).values())
        and not os.path.exists(os.path.join(cal, 'v4_calib_A_launcher.json')), co0[-1500:])
     qrc, qo, qe = run_queue(b, r, cal, sc, data_root)
@@ -844,6 +849,15 @@ def f10(lat, data_root, out_dir, cf, f6res):
     ck('F10', 'Q4 calibration A not ok (exit 2) -> the queue stops at step 5; B not run',
        qrc == 2 and 'queue stopped at step 5 (exit 2)' in qo
        and not os.path.exists(os.path.join(cal, 'v4_calib_B_launcher.json')), qo[-600:])
+    # Q6: the calibration pre-check (--check) fails -> the launcher is not run, nothing written in the calibration dir
+    b, r, cal, sc, rcs = _queue_base(out_dir, 'q6_precheck', data_root, lat, fixed_ref, pred_root, labels_1x)
+    qrc, qo, _ = run_queue(b, r, cal, sc, data_root, env_extra={'S56Q_TEST_CALIB_CHECK_FAIL': '1'})
+    ck('F10', 'Q6 the calibration pre-check (the launcher\'s --check) fails -> the queue exits 65 at step 5 after '
+              'steps 1-4; no launcher record, no launch log in the calibration dir; the pre-check logs in the queue '
+              'log dir', qrc == 65 and 'queue stopped at step 5 (exit 65)' in qo
+       and sorted(os.listdir(cal)) == ['stub_calib_spec_test.json']
+       and any(n.startswith('calib_A_precheck_') for n in os.listdir(os.path.join(r, 's56_overnight_queue_logs'))),
+       qo[-800:])
     # Q5: refusals before step 1
     b, r, cal, sc, rcs = _queue_base(out_dir, 'q5_refuse', data_root, lat, fixed_ref, pred_root, labels_1x)
     before = _logs(r)
@@ -872,6 +886,15 @@ def f10(lat, data_root, out_dir, cf, f6res):
        and _logs(r) == before and
        not os.path.exists(os.path.join(cal, 'v4_calib_A_launcher.json')), [oa[-300:], ob[-300:], oc[-300:]])
     res_all['q5'] = [oa, ob, oc]
+    idents = ('s56s4calib_v4_calib_A', 's56s4calib_v4_calib_B', 'step4_calib_v2', 'frozen_step4_calib_spec_v4_')
+    texts = [v for q in res_all.values() for v in (q.values() if isinstance(q, dict) else q)]
+    names = [n for d, ds, fs in os.walk(os.path.join(out_dir, 'f10')) for n in ds + fs]
+    ck('F10', 'the test outputs (queue stdout recorded in this file; every file and directory name of the queue test '
+              'trees) carry none of the calibration v4 collision identifiers (its launcher refuses a tracked file or a '
+              'name under P515S56 that does)', not any(i in t for i in idents for t in texts)
+       and not any(i in n for i in idents for n in names),
+       {'text_hits': [i for i in idents for t in texts if i in t][:5],
+        'name_hits': [n for n in names if any(i in n for i in idents)][:5]})
     return res_all
 
 
