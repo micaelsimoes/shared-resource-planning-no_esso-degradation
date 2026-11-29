@@ -45,9 +45,28 @@ Added for v4 (a v3 spec declares none of them, and its behaviour is unchanged ap
     (`execute_campaign`, `finish_record`) on a real frozen campaign spec in a scratch root, with the harness child
     replaced by a sleeper (never imports the model, never solves); the test driver SIGTERMs this process.
 
+SPEC v5 (P5.15 S56 order 6g, 2026-11-29; `frozen_step4_calib_spec_v5_<sha8>.json`, derived from v4 cd6e4c52 by
+`p515_s56_step4_calib_spec_v5_derive.py`; v5 = v4 with identifiers, roots and record names renamed to v5). Launcher
+change of 6g (applies to every spec version; v4 never launched):
+  * ROOT CHECK PER INSTANCE: the collision scan's root-absent check covers ONLY the instance being launched / checked
+    (`collision_scan(spec, inst)`); a sibling's existing root (A's, when B is launched after A) is not a collision. With
+    no instance (`collision_scan(spec)`, tests only) every root is checked, as in v4.
+  * B AFTER A (`b_after_a`, kept from v4 and aligned): --run --instance B is refused unless A's launcher record exists and
+    is ok by `record_ok` -- the SAME success condition as `calib_record_ok` in s56_overnight_queue.sh (no error, the
+    entry exited 0 at the cap, the post-run prefix gate held, no declared stop, no guard failure, no SIGTERM).
+  * --check (no instance) reports, per instance (`check_report`):
+      - the instance's launcher record EXISTS: status recorded_ok (not a refusal) or recorded_not_ok (a refusal); the
+        pre-launch assertions are not re-run for it (its root exists by design);
+      - else the pre-launch assertions (root check for that instance only); for B additionally `b_after_a`:
+          before A has run (no A record, A's root absent): status launchable_after_A, NOT a refusal (B's --run is still
+          refused until A's record is ok); after A completed ok: launchable; A's record not ok, or A's root present
+          without an A record (A killed without its record, or A running now): a refusal.
+    Exit 0 iff no instance has a refusal (and the guard is at 0). So the queue's pre-check (`--check`) passes before
+    step 5 (A launchable, B launchable_after_A) and before step 6 after A completed ok (A recorded_ok, B launchable).
+
 MODES:
   --check --spec S [--allow-draft]        zero solves: every pre-launch assertion (capture paths, references, hashes,
-                                          collision scan)
+                                          collision scan), per instance as above (`check_report`)
   --run --spec S --instance A|B           one campaign, attached; stdout / stderr captured by the caller (never a draft)
   --sigterm-test --spec S --out-dir D [--allow-draft] [--pre-arm-wait S]   TEST ONLY (above)
 Usage: NLP_SOLVER_PATH=/usr/local/bin/ipopt <canonical python> -u p515_s56_step4_calib.py --run --spec S --instance A \
@@ -618,7 +637,7 @@ def prelaunch(spec, inst):
                 refusals.append(f'required quantity {quantity}: capture-path check(s) {missing} do not hold')
         if not req:
             refusals.append('the spec declares no captures.required_quantities')
-        cs_checks, cs_refusals = collision_scan(spec)
+        cs_checks, cs_refusals = collision_scan(spec, inst)   # 6g: the root check covers this instance only
         checks['collision_scan'] = cs_checks
         refusals.extend(cs_refusals)
     return checks, refusals
@@ -656,20 +675,26 @@ def c9_input_checks():
     }
 
 
-def collision_scan(spec):
-    """Spec v4 (CLAUDE.md: a pre-run check over committed artefacts EXCLUDES the run's own): (1) every campaign root is
-    absent; (2) no tracked file under data/ OUTSIDE the run's own main directory contains one of the run's identifiers
-    (git grep -F); (3) no file NAME under the results tree outside the run's own main directory contains one; (4) the
-    run's main directory is not a predecessor's. Returns (checks, refusals); every refusal names its check."""
+def collision_scan(spec, inst=None):
+    """Spec v4 (CLAUDE.md: a pre-run check over committed artefacts EXCLUDES the run's own): (1) the campaign root of
+    the instance `inst` is absent (6g: only that instance's -- a sibling's existing root, A's when B is launched, is not
+    a collision; inst None, tests only: every root, as in v4); (2) no tracked file under data/ OUTSIDE the run's own main
+    directory contains one of the run's identifiers (git grep -F); (3) no file NAME under the results tree outside the
+    run's own main directory contains one; (4) the run's main directory is not a predecessor's. Returns (checks,
+    refusals); every refusal names its check."""
     cs = spec['collision_scan']
     own = os.path.normpath(spec['roots']['main_dir'])
     idents = list(cs['identifiers'])
     checks, refusals = {'own_main_dir_excluded': own, 'identifiers': idents}, []
-    for inst, root in sorted(spec['roots']['campaign_roots'][PHASE].items()):
+    roots = spec['roots']['campaign_roots'][PHASE]
+    checks['root_absent_scope'] = sorted(roots) if inst is None else [inst]
+    for i, root in sorted(roots.items()):
+        if inst is not None and i != inst:
+            continue
         ok = not os.path.exists(root)
-        checks[f'root_absent:{inst}'] = ok
+        checks[f'root_absent:{i}'] = ok
         if not ok:
-            refusals.append(f'collision scan check root_absent:{inst} failed: {root} exists')
+            refusals.append(f'collision scan check root_absent:{i} failed: {root} exists')
     cmd = ['git', 'grep', '-l', '-F'] + [x for i in idents for x in ('-e', i)] + ['--', 'data/', f':(exclude){own}']
     proc = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
     if proc.returncode not in (0, 1):
@@ -700,15 +725,78 @@ def collision_scan(spec):
     return checks, refusals
 
 
-def check(args):
-    spec, sha, rel = load_spec(args.spec, allow_draft=args.allow_draft)
+def record_ok(rec):
+    """6g: a launcher record meets the launcher's success condition -- the SAME condition as `calib_record_ok` in
+    s56_overnight_queue.sh (`finish_record`'s ok, and no SIGTERM received). A refusal record (exit 3) is not ok."""
+    rs = rec.get('result_summary') or {}
+    return (rec.get('error') is None and rs.get('all_exit_0') is True and rs.get('reached_cap') is True
+            and (rec.get('prefix_gate_post_run') or {}).get('held') is True
+            and (rec.get('monitor') or {}).get('stop_fired') is None
+            and not (rec.get('guard') or {}).get('verify_failures') and not (rec.get('sigterm') or {}).get('n_received'))
+
+
+def launcher_record_path(spec, inst):
+    return os.path.join(CALIB_DIR, f"{spec['roots']['root_tag']}_{PHASE}_{inst}_launcher.json")
+
+
+def b_after_a(spec, mode):
+    """B's sequencing on A (module docstring, 6g). mode 'run': a refusal unless A's launcher record exists and is ok
+    (`record_ok`). mode 'check': the same, except that before A has run (no A record and A's root absent) B is
+    'launchable_after_A' -- reported, not a refusal. Returns (state, refusal or None)."""
+    a_rec = launcher_record_path(spec, 'A')
+    a_root = spec['roots']['campaign_roots'][PHASE]['A']
+    state = {'a_launcher_record': os.path.relpath(os.path.abspath(a_rec), REPO), 'a_record_exists': os.path.exists(a_rec),
+             'a_root_exists': os.path.exists(a_root), 'a_record_ok': None, 'mode': mode}
+    if state['a_record_exists']:
+        state['a_record_ok'] = record_ok(_load(a_rec))
+        if state['a_record_ok']:
+            state['b'] = 'launchable (A record ok)'
+            return state, None
+        state['b'] = 'refused (A record not ok)'
+        return state, ('instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no '
+                       f'guard failure and no SIGTERM (record_ok): {state["a_launcher_record"]} is not ok')
+    if mode == 'check' and not state['a_root_exists']:
+        state['b'] = 'launchable_after_A (A has not run; --run --instance B is refused until A\'s record is ok)'
+        return state, None
+    state['b'] = 'refused (no A launcher record' + (', A\'s root exists' if state['a_root_exists'] else '') + ')'
+    return state, ('instance B runs only after instance A (no A launcher record'
+                   + (f'; A\'s root exists: {a_root}' if state['a_root_exists'] else '') + ')')
+
+
+def check_report(spec):
+    """--check (6g): per instance -- a launcher record that exists is reported (recorded_ok / recorded_not_ok, the
+    latter a refusal) without re-running the pre-launch assertions; otherwise the pre-launch assertions (the root check
+    for that instance only) and, for B, `b_after_a(spec, 'check')`. Uses the module's CALIB_DIR (set by load_spec)."""
     out = {}
     for inst in INSTANCES:
+        rp = launcher_record_path(spec, inst)
+        if os.path.exists(rp):
+            ok = record_ok(_load(rp))
+            out[inst] = {'status': 'recorded_ok' if ok else 'recorded_not_ok',
+                         'launcher_record': os.path.relpath(os.path.abspath(rp), REPO), 'n_checks': 0,
+                         'required_quantities': {}, 'collision_scan': {},
+                         'refusals': [] if ok else [f'launcher record {rp} exists and is not ok (write-once; not re-run)']}
+            continue
         checks, refusals = prelaunch(spec, inst)
-        out[inst] = {'refusals': refusals, 'n_checks': len(checks),
-                     'required_quantities': {q: v['held'] for q, v in (checks.get('required_quantities') or {}).items()},
-                     'collision_scan': {k: v for k, v in (checks.get('collision_scan') or {}).items()
-                                        if isinstance(v, bool)}}
+        entry = {'refusals': refusals, 'n_checks': len(checks),
+                 'required_quantities': {q: v['held'] for q, v in (checks.get('required_quantities') or {}).items()},
+                 'collision_scan': {k: v for k, v in (checks.get('collision_scan') or {}).items()
+                                    if isinstance(v, bool)}}
+        status = 'launchable'
+        if inst == 'B':
+            entry['b_after_a'], why = b_after_a(spec, 'check')
+            if why:
+                refusals.append(why)
+            elif not entry['b_after_a']['a_record_exists']:
+                status = 'launchable_after_A'
+        entry['status'] = status if not refusals else 'refused'
+        out[inst] = entry
+    return out
+
+
+def check(args):
+    spec, sha, rel = load_spec(args.spec, allow_draft=args.allow_draft)
+    out = check_report(spec)
     _log(f'--check {rel}: ' + json.dumps(out) + f'; guard {GUARD.counts}')
     return 0 if all(not v['refusals'] for v in out.values()) and not GUARD.verify(0) else 2
 
@@ -749,17 +837,10 @@ def run(args, handler):
     ref = rec['refusals']
     if root != os.path.join(REPO, CALIB_DIR, f"campaign_s56s4calib_{spec['roots']['root_tag']}_{PHASE}_{inst}"):
         ref.append(f'spec root {root!r} is not the absolute version-tagged root under {CALIB_DIR}')
-    if inst == 'B':
-        a_rec = os.path.join(CALIB_DIR, f"{spec['roots']['root_tag']}_{PHASE}_A_launcher.json")
-        if not os.path.exists(a_rec):
-            ref.append('instance B runs only after instance A (no A launcher record)')
-        else:
-            ar = _load(a_rec)
-            if not ((ar.get('result_summary') or {}).get('all_exit_0') is True
-                    and (ar.get('prefix_gate_post_run') or {}).get('held') is True
-                    and (ar.get('monitor') or {}).get('stop_fired') is None
-                    and not (ar.get('sigterm') or {}).get('n_received')):
-                ref.append('instance B runs only after instance A exited 0 with its prefix gate held and no stop')
+    if inst == 'B':   # 6g: the same success condition as the queue's calib_record_ok (record_ok)
+        rec['b_after_a'], why = b_after_a(spec, 'run')
+        if why:
+            ref.append(why)
     if os.environ.get('NLP_SOLVER_PATH') != SOLVER_PATH:
         ref.append(f"NLP_SOLVER_PATH is {os.environ.get('NLP_SOLVER_PATH')!r}")
     evaluator = 'p515_s56_step4_calib_evaluate.py'
