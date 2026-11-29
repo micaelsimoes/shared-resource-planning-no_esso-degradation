@@ -20,6 +20,28 @@ authority is `PLANNER_BRIEF_2026-09-13.md` with its Addenda 1–86, and the real
 
 ---
 
+# CURRENT STATE — S56 (2026-11-29): EV searches, price ladder, TV sensitivity; calibration (a) next
+
+Order and step log: `TASKS.md` (S56 section, 6a–6g and the Expert rulings of 2026-11-29). Latest reports:
+`P5_15_S56_REPORT_ii.md`, `P5_15_S56_RUN1_EVAL_REPORT.md`, `P5_15_S56_EXPERT_HANDBACK_2026-11-29.md`.
+Objective: F = I(x) + gross − TV credit (€ total discounted planning cost; settled K = 300; R = 10,000 €).
+
+- **Price ladder (headline, Expert ruling 1):** best plan vs x0 — 1× x0 ("data-based" prices), 1.5× x0 (storage
+  plans ≥ 36.6 k€ worse), 2× n5_y2030_p1_e4 (−182.4 k€), 3× the same (−408.4 k€; no full 3× phase). Storage enters
+  **between 1.5× and 2×**; dF is strongly non-linear in price, so no interpolated break-even is quoted. 2× is the
+  **reference case** for timing, staging and uncertainty — not "the baseline" without a cited source.
+- **2× selection:** {n5_y2030_p1_e4, n5_y2030_p1.25_e4} reported as **one indistinguishable set** (converter 1–1.25 MVA
+  unresolved); the 2030 timing is **budget-limited** (2025 equivalent 1.27 M€ > B = 1 M€).
+- **Resolution rule (Expert ruling 3):** V_pair is not conservative (P1 excess 0.6–1.1 k€; K175→300 drift ≤ 2.5 k€) →
+  comparisons within ≈ 3 k€ of R are reported as unresolved.
+- **TV:** convention of record (i); robust under all conventions and no-TV: the 2× plan beats x0 (no-TV −131.8 k€
+  settled), nothing beats x0 at 1×, no late cohort carried by salvage under (i)–(iv). Convention dependence and the
+  no-TV leak (97–173 €) are disclosed; formulation unchanged.
+- **Next:** calibration (a) A → B under spec v5 `3f7246f9` (author's machine, ≈ 4.1–4.8 h) → Expert's decision rule →
+  Planner prices the SP hours (full set vs 2×-only option).
+
+---
+
 # CURRENT DIRECTION — 2026-10-30 (realignment decided; Addendum 87 drafted, not yet adopted)
 
 Authority once adopted: `PLANNER_BRIEF_ADDENDUM87_DRAFT_2026-10-30.md` → Addendum 87. Analysis and plan:
