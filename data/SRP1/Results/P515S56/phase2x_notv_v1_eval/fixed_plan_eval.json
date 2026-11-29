@@ -1,0 +1,1704 @@
+{
+ "all_checks_ok": true,
+ "checks": [
+  {
+   "check": "the spec name carries its hash; a fixed-plan spec",
+   "detail": null,
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "no code drift against the spec code_sha256 (start)",
+   "detail": [],
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "the launch checks hold (cache / comparison roots re-verified equal to the freeze)",
+   "detail": null,
+   "ok": true,
+   "part": "B"
+  },
+  {
+   "check": "results manifest holds the results sha256",
+   "detail": null,
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the replayed chain plus one step: terminated, equal to the results state (byte-equal)",
+   "detail": null,
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "exactly one launch: a settled block of exactly the declared plans, in the declared order",
+   "detail": {
+    "action": {
+     "action_index": 0,
+     "depth": "settled",
+     "kind": "evaluate",
+     "purpose": "fixed_plan_settled",
+     "stage": "fixed_plan",
+     "sub_action": null,
+     "zs": [
+      [
+       0,
+       0,
+       4,
+       8,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       5,
+       8,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       4,
+       7,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       4,
+       7,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       3,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "n_launches": 1
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the report recomputed equals the results report (byte-equal)",
+   "detail": null,
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "the prediction inputs recomputed equal the results prediction inputs (byte-equal)",
+   "detail": null,
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "independent re-read: map_record(files, settled) on each eval dir equals the settled summary",
+   "detail": {
+    "n5_y2030_p0.75_e3": true,
+    "n5_y2030_p1.25_e4": true,
+    "n5_y2030_p1_e3.5": true,
+    "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": true,
+    "n5_y2030_p1_e4": true
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "every prediction id of the predictions file evaluated",
+   "detail": [],
+   "ok": true,
+   "part": "E"
+  },
+  {
+   "check": "no code drift at the end of the evaluation",
+   "detail": [],
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == []",
+   "detail": [],
+   "ok": true,
+   "part": "guards"
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": {
+    "load": 0,
+    "loads": 0
+   },
+   "ok": true,
+   "part": "guards"
+  }
+ ],
+ "code_sha256_now": {
+  "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+  "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "p515_s56_fixed_plan.py": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+  "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+  "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+  "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88"
+ },
+ "extra": {
+  "i_terminal_components": {
+   "n5_y2030_p0.75_e3": {
+    "F_i_convention": 811871051.8274286,
+    "F_noTV": 811909213.1899992,
+    "I": 708504.0645573782,
+    "K": 300,
+    "S_noTV": 274.03548097610474,
+    "TV_range_last_W": 20.784072412316164,
+    "breakdown": {
+     "gross_operational_cost_eur": 811200709.1254418,
+     "investment_cost_eur": 708504.0645573782,
+     "net_operational_recourse_eur": 811162547.7628711,
+     "terminal_value_credit_eur": 38161.36257069611,
+     "total_planning_cost_eur": 811871051.8274286
+    },
+    "gross_operational_cost": 811200709.1254418,
+    "leak_detector": {
+     "L_weighted_mwh": 0.0,
+     "max_simultaneous_mw": 0.0,
+     "priced_eur": 0.0,
+     "priced_loss_eur": 0.0
+    },
+    "per_cohort_soh": {
+     "5": {
+      "2030|2030": {
+       "e_available_mwh": 2.633940120895067,
+       "efc_per_day": 1.071871803915067,
+       "soh_cumul": 0.8779800402983556
+      },
+      "2030|2035": {
+       "e_available_mwh": 2.3220193845463872,
+       "efc_per_day": 0.9915690716039894,
+       "soh_cumul": 0.7740064615154624
+      }
+     },
+     "7": {},
+     "9": {}
+    },
+    "soh_floor": {
+     "any_active": false,
+     "cycle": 300,
+     "entries_with_cohort": [
+      {
+       "active": false,
+       "dual": 5.107815676905954e-09,
+       "es_soh_per_unit_cumul": 0.8779800402983556,
+       "node_id": 5,
+       "soh_min": 0.7,
+       "y": "1",
+       "y_inv": "1"
+      },
+      {
+       "active": false,
+       "dual": 1.2283928927956847e-08,
+       "es_soh_per_unit_cumul": 0.7740064615154624,
+       "node_id": 5,
+       "soh_min": 0.7,
+       "y": "2",
+       "y_inv": "1"
+      }
+     ],
+     "min_soh": 0.7740064615154624,
+     "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+     "source": "soh_floor_sidecar_baseline.jsonl"
+    },
+    "terminal_salvage_value": 38161.36257069611
+   },
+   "n5_y2030_p1.25_e4": {
+    "F_i_convention": 811827874.4168487,
+    "F_noTV": 811877260.022271,
+    "I": 992268.1082843702,
+    "K": 300,
+    "S_noTV": 585.8733050823212,
+    "TV_range_last_W": 29.30991675484256,
+    "breakdown": {
+     "gross_operational_cost_eur": 810884991.9139867,
+     "investment_cost_eur": 992268.1082843702,
+     "net_operational_recourse_eur": 810835606.3085643,
+     "terminal_value_credit_eur": 49385.60542236267,
+     "total_planning_cost_eur": 811827874.4168487
+    },
+    "gross_operational_cost": 810884991.9139867,
+    "leak_detector": {
+     "L_weighted_mwh": 0.0,
+     "max_simultaneous_mw": 0.0,
+     "priced_eur": 0.0,
+     "priced_loss_eur": 0.0
+    },
+    "per_cohort_soh": {
+     "5": {
+      "2030|2030": {
+       "e_available_mwh": 3.511399457760809,
+       "efc_per_day": 1.0747846717635052,
+       "soh_cumul": 0.8778498644402023
+      },
+      "2030|2035": {
+       "e_available_mwh": 3.087321022697007,
+       "efc_per_day": 1.0439669366711177,
+       "soh_cumul": 0.7718302556742518
+      }
+     },
+     "7": {},
+     "9": {}
+    },
+    "soh_floor": {
+     "any_active": false,
+     "cycle": 300,
+     "entries_with_cohort": [
+      {
+       "active": false,
+       "dual": 5.111554310259171e-09,
+       "es_soh_per_unit_cumul": 0.8778498644402023,
+       "node_id": 5,
+       "soh_min": 0.7,
+       "y": "1",
+       "y_inv": "1"
+      },
+      {
+       "active": false,
+       "dual": 1.2656089289871008e-08,
+       "es_soh_per_unit_cumul": 0.7718302556742518,
+       "node_id": 5,
+       "soh_min": 0.7,
+       "y": "2",
+       "y_inv": "1"
+      }
+     ],
+     "min_soh": 0.7718302556742518,
+     "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+     "source": "soh_floor_sidecar_baseline.jsonl"
+    },
+    "terminal_salvage_value": 49385.60542236267
+   },
+   "n5_y2030_p1_e3.5": {
+    "F_i_convention": 811849253.2499268,
+    "F_noTV": 811893057.47421,
+    "I": 850386.0864208741,
+    "K": 300,
+    "S_noTV": 397.5640585422516,
+    "TV_range_last_W": 27.424514431419084,
+    "breakdown": {
+     "gross_operational_cost_eur": 811042671.3877891,
+     "investment_cost_eur": 850386.0864208741,
+     "net_operational_recourse_eur": 810998867.1635059,
+     "terminal_value_credit_eur": 43804.22428319416,
+     "total_planning_cost_eur": 811849253.2499268
+    },
+    "gross_operational_cost": 811042671.3877891,
+    "leak_detector": {
+     "L_weighted_mwh": 0.0,
+     "max_simultaneous_mw": 0.0,
+     "priced_eur": 0.0,
+     "priced_loss_eur": 0.0
+    },
+    "per_cohort_soh": {
+     "5": {
+      "2030|2030": {
+       "e_available_mwh": 3.072520506831606,
+       "efc_per_day": 1.0744906818727635,
+       "soh_cumul": 0.8778630019518875
+      },
+      "2030|2035": {
+       "e_available_mwh": 2.7048490478522575,
+       "efc_per_day": 1.0192383152052575,
+       "soh_cumul": 0.7728140136720736
+      }
+     },
+     "7": {},
+     "9": {}
+    },
+    "soh_floor": {
+     "any_active": false,
+     "cycle": 300,
+     "entries_with_cohort": [
+      {
+       "active": false,
+       "dual": 5.11117675439089e-09,
+       "es_soh_per_unit_cumul": 0.8778630019518875,
+       "node_id": 5,
+       "soh_min": 0.7,
+       "y": "1",
+       "y_inv": "1"
+      },
+      {
+       "active": false,
+       "dual": 1.2485098354671767e-08,
+       "es_soh_per_unit_cumul": 0.7728140136720736,
+       "node_id": 5,
+       "soh_min": 0.7,
+       "y": "2",
+       "y_inv": "1"
+      }
+     ],
+     "min_soh": 0.7728140136720736,
+     "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+     "source": "soh_floor_sidecar_baseline.jsonl"
+    },
+    "terminal_salvage_value": 43804.22428319416
+   },
+   "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": {
+    "F_i_convention": 811838178.6012188,
+    "F_noTV": 811886916.0027928,
+    "I": 992268.1082843702,
+    "K": 300,
+    "S_noTV": 495.4084230661392,
+    "TV_range_last_W": 27.454010915142135,
+    "breakdown": {
+     "gross_operational_cost_eur": 810894647.8945085,
+     "investment_cost_eur": 992268.1082843702,
+     "net_operational_recourse_eur": 810845910.4929345,
+     "terminal_value_credit_eur": 48737.40157405293,
+     "total_planning_cost_eur": 811838178.6012188
+    },
+    "gross_operational_cost": 810894647.8945085,
+    "leak_detector": {
+     "L_weighted_mwh": 0.0,
+     "max_simultaneous_mw": 0.0,
+     "priced_eur": 0.0,
+     "priced_loss_eur": 0.0
+    },
+    "per_cohort_soh": {
+     "5": {
+      "2030|2030": {
+       "e_available_mwh": 3.072646739099976,
+       "efc_per_day": 1.073683615127602,
+       "soh_cumul": 0.8778990683142789
+      },
+      "2030|2035": {
+       "e_available_mwh": 2.704940361585495,
+       "efc_per_day": 1.0193822063906084,
+       "soh_cumul": 0.7728401033101414
+      }
+     },
+     "7": {},
+     "9": {
+      "2030|2030": {
+       "e_available_mwh": 0.4357648189948214,
+       "efc_per_day": 1.216730707612443,
+       "soh_cumul": 0.8715296379896428
+      },
+      "2030|2035": {
+       "e_available_mwh": 0.37860946926280065,
+       "efc_per_day": 1.2774724512820612,
+       "soh_cumul": 0.7572189385256013
+      }
+     }
+    },
+    "soh_floor": {
+     "any_active": false,
+     "cycle": 300,
+     "entries_with_cohort": [
+      {
+       "active": false,
+       "dual": 5.110140538336861e-09,
+       "es_soh_per_unit_cumul": 0.8778990683142789,
+       "node_id": 5,
+       "soh_min": 0.7,
+       "y": "1",
+       "y_inv": "1"
+      },
+      {
+       "active": false,
+       "dual": 1.248062647894711e-08,
+       "es_soh_per_unit_cumul": 0.7728401033101414,
+       "node_id": 5,
+       "soh_min": 0.7,
+       "y": "2",
+       "y_inv": "1"
+      },
+      {
+       "active": false,
+       "dual": 5.299896317547184e-09,
+       "es_soh_per_unit_cumul": 0.8715296379896428,
+       "node_id": 9,
+       "soh_min": 0.7,
+       "y": "1",
+       "y_inv": "1"
+      },
+      {
+       "active": false,
+       "dual": 1.5887925457279193e-08,
+       "es_soh_per_unit_cumul": 0.7572189385256013,
+       "node_id": 9,
+       "soh_min": 0.7,
+       "y": "2",
+       "y_inv": "1"
+      }
+     ],
+     "min_soh": 0.7572189385256013,
+     "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+     "source": "soh_floor_sidecar_baseline.jsonl"
+    },
+    "terminal_salvage_value": 48737.40157405293
+   },
+   "n5_y2030_p1_e4": {
+    "F_i_convention": 811825206.3398672,
+    "F_noTV": 811876277.829916,
+    "I": 944672.0860765042,
+    "K": 300,
+    "S_noTV": 405.4477262496948,
+    "TV_range_last_W": 25.023595731334353,
+    "breakdown": {
+     "gross_operational_cost_eur": 810931605.7438395,
+     "investment_cost_eur": 944672.0860765042,
+     "net_operational_recourse_eur": 810880534.2537907,
+     "terminal_value_credit_eur": 51071.49004881379,
+     "total_planning_cost_eur": 811825206.3398672
+    },
+    "gross_operational_cost": 810931605.7438395,
+    "leak_detector": {
+     "L_weighted_mwh": 0.0,
+     "max_simultaneous_mw": 0.0,
+     "priced_eur": 0.0,
+     "priced_loss_eur": 0.0
+    },
+    "per_cohort_soh": {
+     "5": {
+      "2030|2030": {
+       "e_available_mwh": 3.5126809392428355,
+       "efc_per_day": 1.0676167106744439,
+       "soh_cumul": 0.8781702348107089
+      },
+      "2030|2035": {
+       "e_available_mwh": 3.0971293482379907,
+       "efc_per_day": 0.9888235850738362,
+       "soh_cumul": 0.7742823370594977
+      }
+     },
+     "7": {},
+     "9": {}
+    },
+    "soh_floor": {
+     "any_active": false,
+     "cycle": 300,
+     "entries_with_cohort": [
+      {
+       "active": false,
+       "dual": 5.1023631377239365e-09,
+       "es_soh_per_unit_cumul": 0.8781702348107089,
+       "node_id": 5,
+       "soh_min": 0.7,
+       "y": "1",
+       "y_inv": "1"
+      },
+      {
+       "active": false,
+       "dual": 1.2238307885838455e-08,
+       "es_soh_per_unit_cumul": 0.7742823370594977,
+       "node_id": 5,
+       "soh_min": 0.7,
+       "y": "2",
+       "y_inv": "1"
+      }
+     ],
+     "min_soh": 0.7742823370594977,
+     "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+     "source": "soh_floor_sidecar_baseline.jsonl"
+    },
+    "terminal_salvage_value": 51071.49004881379
+   }
+  }
+ },
+ "failed_checks": [],
+ "finished_utc": "2026-11-29T22:27:01.028780+00:00",
+ "git_head": "c0f8f116075cd6eb6b21b88f13e7e36fe4aeb472",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "independent_reread": {
+  "n5_y2030_p0.75_e3": {
+   "summary_rereads_equal": true,
+   "terminal_step_F_eur": 31.92980933189392,
+   "terminal_step_gross_eur": 36.69995176792145
+  },
+  "n5_y2030_p1.25_e4": {
+   "summary_rereads_equal": true,
+   "terminal_step_F_eur": 50.692800879478455,
+   "terminal_step_gross_eur": 55.11324226856232
+  },
+  "n5_y2030_p1_e3.5": {
+   "summary_rereads_equal": true,
+   "terminal_step_F_eur": 32.25146460533142,
+   "terminal_step_gross_eur": 37.94527721405029
+  },
+  "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": {
+   "summary_rereads_equal": true,
+   "terminal_step_F_eur": 27.51324164867401,
+   "terminal_step_gross_eur": 33.32395040988922
+  },
+  "n5_y2030_p1_e4": {
+   "summary_rereads_equal": true,
+   "terminal_step_F_eur": 28.360820651054382,
+   "terminal_step_gross_eur": 36.18497657775879
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "objective_convention": {
+  "class_dF_band": "improver dF_set <= -R; worse dF_set >= +R; else indistinguishable_within_R",
+  "dF_set": "F_set(x) - F_set(reference), both at K_EV, the same price level and TV flag",
+  "exit_view_check": "only where the cache root holds an exit record of the plan",
+  "objective": "F = I(x) + gross_operational_cost - TV credit (oracle mapping v2), EUR of total discounted planning cost; gross settlement-excluded. With the TV flag False the credit is the reporting credit (not in the objective); F_noTV = I + gross in the prediction inputs",
+  "pairs": "dF_set = F_set(x) - F_set(ref) for every pair of plans (x before ref in the declared order), V_pair = P.v_pair(V_x, V_ref), class = P.classify_settled(x, ref)"
+ },
+ "oracle": "harness",
+ "pairs": [
+  {
+   "V_pair": 1492.7018908302744,
+   "class_settled_x_vs_ref": "unresolved",
+   "dF_set": -7014.510797381401,
+   "ref": "n5_y2030_p1.25_e4",
+   "x": "n5_y2030_p1_e4"
+  },
+  {
+   "V_pair": 789.946181866425,
+   "class_settled_x_vs_ref": "improver",
+   "dF_set": -25452.481643676758,
+   "ref": "n5_y2030_p1_e3.5",
+   "x": "n5_y2030_p1_e4"
+  },
+  {
+   "V_pair": 1323.6094588621743,
+   "class_settled_x_vs_ref": "improver",
+   "dF_set": -17601.209537506104,
+   "ref": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+   "x": "n5_y2030_p1_e4"
+  },
+  {
+   "V_pair": 696.7239472949078,
+   "class_settled_x_vs_ref": "improver",
+   "dF_set": -44869.240214943886,
+   "ref": "n5_y2030_p0.75_e3",
+   "x": "n5_y2030_p1_e4"
+  },
+  {
+   "V_pair": 1537.0842244401208,
+   "class_settled_x_vs_ref": "improver",
+   "dF_set": -18437.970846295357,
+   "ref": "n5_y2030_p1_e3.5",
+   "x": "n5_y2030_p1.25_e4"
+  },
+  {
+   "V_pair": 1044.230266494606,
+   "class_settled_x_vs_ref": "improver",
+   "dF_set": -10586.698740124702,
+   "ref": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+   "x": "n5_y2030_p1.25_e4"
+  },
+  {
+   "V_pair": 1443.8619898686036,
+   "class_settled_x_vs_ref": "improver",
+   "dF_set": -37854.729417562485,
+   "ref": "n5_y2030_p0.75_e3",
+   "x": "n5_y2030_p1.25_e4"
+  },
+  {
+   "V_pair": 1367.9917924720207,
+   "class_settled_x_vs_ref": "unresolved",
+   "dF_set": 7851.272106170654,
+   "ref": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+   "x": "n5_y2030_p1_e3.5"
+  },
+  {
+   "V_pair": 711.4051886946202,
+   "class_settled_x_vs_ref": "improver",
+   "dF_set": -19416.758571267128,
+   "ref": "n5_y2030_p0.75_e3",
+   "x": "n5_y2030_p1_e3.5"
+  },
+  {
+   "V_pair": 1274.7695579005033,
+   "class_settled_x_vs_ref": "improver",
+   "dF_set": -27268.030677437782,
+   "ref": "n5_y2030_p0.75_e3",
+   "x": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5"
+  }
+ ],
+ "phase_spec": "phase_spec_a025204c.json",
+ "phase_spec_sha256": "a025204c0ac5c329dc5281159f602c5ad0c0b344217b9e738f888155376c13ca",
+ "predictions_source": null,
+ "price_level": 2.0,
+ "python": "3.11.11",
+ "reference": {
+  "F_exit": null,
+  "F_set": 811831376.3532434,
+  "V": {
+   "A": 127.36130097877849,
+   "G": 119.00523602938189,
+   "PR": -38.37942025429144,
+   "S": 253.77668809890747
+  },
+  "exit_view_check": null,
+  "gates_pass": true,
+  "label": "n5_y2030_p1_e4",
+  "offset": null,
+  "served_as_settled": null,
+  "source": "plan",
+  "status_settled": "settled",
+  "usable_as_reference": true
+ },
+ "results_sha256": "806963df11bb640cc756158053ed4c4fad55d55c3a29e2c052999a48c8918466",
+ "root": "data/SRP1/Results/P515S56/phase2x_notv_v1",
+ "schema": "p515_s56_fixed_plan_eval_v1",
+ "script": "p515_s56_fixed_plan_eval.py",
+ "script_sha256": "206dd8650c3caceba4b31239bb8cf21fffddd1d7c9abc2660eb8ae396edce256",
+ "solve_claim": "ZERO SOLVES, guard-verified (SolveProfileGuard(permitted=()) before any repository import, verify(0)); pickle blocked (0); nothing written outside --out",
+ "started_utc": "2026-11-29T22:26:58.840201+00:00",
+ "summary": {
+  "classes_dF_band": {
+   "None": 1,
+   "indistinguishable_within_R": 1,
+   "worse": 3
+  },
+  "classes_settled": {
+   "reference": 1,
+   "unresolved": 1,
+   "worse": 3
+  },
+  "lowest_F_set": 811831376.3532434,
+  "lowest_F_set_label": "n5_y2030_p1_e4",
+  "max_leak_priced_loss_eur": 172.86233428742045,
+  "n_exit_records": 0,
+  "n_plans": 5,
+  "n_settled": 5
+ },
+ "table": [
+  {
+   "F_set": 811831376.3532434,
+   "I": 944672.0860765042,
+   "V_pair": null,
+   "class_dF_band": null,
+   "class_settled": "reference",
+   "dF_set": 0.0,
+   "gates_pass": true,
+   "label": "n5_y2030_p1_e4",
+   "leak_priced_loss_eur": 116.6462964830615,
+   "status_settled": "settled"
+  },
+  {
+   "F_set": 811838390.8640407,
+   "I": 992268.1082843702,
+   "V_pair": 1492.7018908302746,
+   "class_dF_band": "indistinguishable_within_R",
+   "class_settled": "unresolved",
+   "dF_set": 7014.510797381401,
+   "gates_pass": true,
+   "label": "n5_y2030_p1.25_e4",
+   "leak_priced_loss_eur": 172.86233428742045,
+   "status_settled": "settled"
+  },
+  {
+   "F_set": 811856828.834887,
+   "I": 850386.0864208741,
+   "V_pair": 789.946181866425,
+   "class_dF_band": "worse",
+   "class_settled": "worse",
+   "dF_set": 25452.481643676758,
+   "gates_pass": true,
+   "label": "n5_y2030_p1_e3.5",
+   "leak_priced_loss_eur": 115.39901690464468,
+   "status_settled": "settled"
+  },
+  {
+   "F_set": 811848977.5627809,
+   "I": 992268.1082843702,
+   "V_pair": 1323.6094588621743,
+   "class_dF_band": "worse",
+   "class_settled": "worse",
+   "dF_set": 17601.209537506104,
+   "gates_pass": true,
+   "label": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+   "leak_priced_loss_eur": 111.65459547146503,
+   "status_settled": "settled"
+  },
+  {
+   "F_set": 811876245.5934583,
+   "I": 708504.0645573782,
+   "V_pair": 696.7239472949077,
+   "class_dF_band": "worse",
+   "class_settled": "worse",
+   "dF_set": 44869.240214943886,
+   "gates_pass": true,
+   "label": "n5_y2030_p0.75_e3",
+   "leak_priced_loss_eur": 96.96234746511641,
+   "status_settled": "settled"
+  }
+ ],
+ "tv_in_objective": false,
+ "values_note": null,
+ "verdicts": {
+  "M": {
+   "held": true,
+   "note": null,
+   "per_plan": {
+    "n5_y2030_p0.75_e3": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n5_y2030_p1.25_e4": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n5_y2030_p1_e3.5": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n5_y2030_p1_e4": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    }
+   },
+   "statement": "all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300"
+  },
+  "P1": {
+   "held": false,
+   "per_plan": {
+    "n5_y2030_p0.75_e3": {
+     "V_pair_gross_S": 671.0038641755931,
+     "V_pair_standard": 601.8253313367717,
+     "gross_i": 811200709.1254418,
+     "gross_noTV": 811200915.5447103,
+     "held": true,
+     "held_with_standard_V_pair": true,
+     "lhs_minus_rhs": -464.5845956802368
+    },
+    "n5_y2030_p1.25_e4": {
+     "V_pair_gross_S": 1450.1692107032543,
+     "V_pair_standard": 1351.3798295568233,
+     "gross_i": 810884991.9139867,
+     "gross_noTV": 810887025.7761801,
+     "held": false,
+     "held_with_standard_V_pair": false,
+     "lhs_minus_rhs": 583.6929827928543
+    },
+    "n5_y2030_p1_e3.5": {
+     "V_pair_gross_S": 963.8805584200245,
+     "V_pair_standard": 882.4848664291721,
+     "gross_i": 811042671.3877891,
+     "gross_noTV": 811043515.0849358,
+     "held": true,
+     "held_with_standard_V_pair": true,
+     "lhs_minus_rhs": -120.18341171741486
+    },
+    "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": {
+     "V_pair_gross_S": 1632.393730088186,
+     "V_pair_standard": 1546.7050952157495,
+     "gross_i": 810894647.8945085,
+     "gross_noTV": 810897384.4989197,
+     "held": false,
+     "held_with_standard_V_pair": false,
+     "lhs_minus_rhs": 1104.2106812000275
+    },
+    "n5_y2030_p1_e4": {
+     "V_pair_gross_S": 968.2932026783792,
+     "V_pair_standard": 872.5246305863229,
+     "gross_i": 810931605.7438395,
+     "gross_noTV": 810931126.2542086,
+     "held": true,
+     "held_with_standard_V_pair": true,
+     "lhs_minus_rhs": -1447.7828335762024
+    }
+   },
+   "statement": "P1 gross(u_free) \u2264 gross(u_i) + V_pair"
+  },
+  "P2": {
+   "held": true,
+   "per_plan": {
+    "n5_y2030_p0.75_e3": {
+     "V_pair_gross_S": 671.0038641755931,
+     "V_pair_standard": 601.8253313367717,
+     "gross_minus_TV_i": 811162547.7628711,
+     "gross_minus_TV_noTV": 811167741.5289009,
+     "held": true,
+     "held_with_gross_S_V_pair": true,
+     "lhs_minus_rhs": 5795.591361045837
+    },
+    "n5_y2030_p1.25_e4": {
+     "V_pair_gross_S": 1450.1692107032543,
+     "V_pair_standard": 1351.3798295568233,
+     "gross_minus_TV_i": 810835606.3085643,
+     "gross_minus_TV_noTV": 810846122.7557564,
+     "held": true,
+     "held_with_gross_S_V_pair": true,
+     "lhs_minus_rhs": 11867.827021598816
+    },
+    "n5_y2030_p1_e3.5": {
+     "V_pair_gross_S": 963.8805584200245,
+     "V_pair_standard": 882.4848664291721,
+     "gross_minus_TV_i": 810998867.1635059,
+     "gross_minus_TV_noTV": 811006442.7484661,
+     "held": true,
+     "held_with_gross_S_V_pair": true,
+     "lhs_minus_rhs": 8458.069826602936
+    },
+    "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": {
+     "V_pair_gross_S": 1632.393730088186,
+     "V_pair_standard": 1546.7050952157495,
+     "gross_minus_TV_i": 810845910.4929345,
+     "gross_minus_TV_noTV": 810856709.4544965,
+     "held": true,
+     "held_with_gross_S_V_pair": true,
+     "lhs_minus_rhs": 12345.666657209396
+    },
+    "n5_y2030_p1_e4": {
+     "V_pair_gross_S": 968.2932026783792,
+     "V_pair_standard": 872.5246305863229,
+     "gross_minus_TV_i": 810880534.2537907,
+     "gross_minus_TV_noTV": 810886704.2671669,
+     "held": true,
+     "held_with_gross_S_V_pair": true,
+     "lhs_minus_rhs": 7042.538006663322
+    }
+   },
+   "statement": "P2 gross(u_free) \u2212 TV_i(u_free) \u2265 gross(u_i) \u2212 TV_i(u_i) \u2212 V_pair (TV_i(u_free) = the (i) reporting credit production still evaluates; reprice F_noTV from gross)"
+  },
+  "R-conv": {
+   "dF_reopt_vs_reference": {
+    "n5_y2030_p0.75_e3": {
+     "iii_remaining_life": 85186.17532908916,
+     "v_remaining_life_plus_converter": 98201.28062868118
+    },
+    "n5_y2030_p1.25_e4": {
+     "iii_remaining_life": 3495.5441794395447,
+     "v_remaining_life_plus_converter": -9519.561120271683
+    },
+    "n5_y2030_p1_e3.5": {
+     "iii_remaining_life": 43885.28424477577,
+     "v_remaining_life_plus_converter": 43885.28424477577
+    },
+    "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": {
+     "iii_remaining_life": 13854.266919016838,
+     "v_remaining_life_plus_converter": 839.16161942482
+    }
+   },
+   "held": null,
+   "statement": "Also (iii) and (v) re-optimised F by plan constants (identity verified by the Advisor)."
+  },
+  "R-pairs": {
+   "complete": true,
+   "held": null,
+   "pairs": [
+    {
+     "change_reopt_minus_fixed": -2513.351824402809,
+     "dF_i": -2668.0769814252853,
+     "dF_noTV_fixed": -982.1923550367355,
+     "dF_noTV_reopt": -3495.5441794395447,
+     "x": "n5_y2030_p1_e4",
+     "y": "n5_y2030_p1.25_e4"
+    },
+    {
+     "change_reopt_minus_fixed": -1323.1867775917053,
+     "dF_i": -24046.910059571266,
+     "dF_noTV_fixed": -16779.644294023514,
+     "dF_noTV_reopt": -18102.83107161522,
+     "x": "n5_y2030_p1_e4",
+     "y": "n5_y2030_p1_e3.5"
+    },
+    {
+     "change_reopt_minus_fixed": -3216.0940421819687,
+     "dF_i": -12972.261351585388,
+     "dF_noTV_fixed": -10638.17287683487,
+     "dF_noTV_reopt": -13854.266919016838,
+     "x": "n5_y2030_p1_e4",
+     "y": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5"
+    },
+    {
+     "change_reopt_minus_fixed": -685.9088994264603,
+     "dF_i": -45845.4875613451,
+     "dF_noTV_fixed": -32935.36008322239,
+     "dF_noTV_reopt": -33621.26898264885,
+     "x": "n5_y2030_p1_e4",
+     "y": "n5_y2030_p0.75_e3"
+    },
+    {
+     "change_reopt_minus_fixed": 1190.1650468111038,
+     "dF_i": -21378.83307814598,
+     "dF_noTV_fixed": -15797.451938986778,
+     "dF_noTV_reopt": -14607.286892175674,
+     "x": "n5_y2030_p1.25_e4",
+     "y": "n5_y2030_p1_e3.5"
+    },
+    {
+     "change_reopt_minus_fixed": -702.7422177791595,
+     "dF_i": -10304.184370160103,
+     "dF_noTV_fixed": -9655.980521798134,
+     "dF_noTV_reopt": -10358.722739577293,
+     "x": "n5_y2030_p1.25_e4",
+     "y": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5"
+    },
+    {
+     "change_reopt_minus_fixed": 1827.4429249763489,
+     "dF_i": -43177.410579919815,
+     "dF_noTV_fixed": -31953.167728185654,
+     "dF_noTV_reopt": -30125.724803209305,
+     "x": "n5_y2030_p1.25_e4",
+     "y": "n5_y2030_p0.75_e3"
+    },
+    {
+     "change_reopt_minus_fixed": -1892.9072645902634,
+     "dF_i": 11074.648707985878,
+     "dF_noTV_fixed": 6141.471417188644,
+     "dF_noTV_reopt": 4248.564152598381,
+     "x": "n5_y2030_p1_e3.5",
+     "y": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5"
+    },
+    {
+     "change_reopt_minus_fixed": 637.277878165245,
+     "dF_i": -21798.577501773834,
+     "dF_noTV_fixed": -16155.715789198875,
+     "dF_noTV_reopt": -15518.43791103363,
+     "x": "n5_y2030_p1_e3.5",
+     "y": "n5_y2030_p0.75_e3"
+    },
+    {
+     "change_reopt_minus_fixed": 2530.1851427555084,
+     "dF_i": -32873.22620975971,
+     "dF_noTV_fixed": -22297.18720638752,
+     "dF_noTV_reopt": -19767.00206363201,
+     "x": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+     "y": "n5_y2030_p0.75_e3"
+    }
+   ],
+   "section_3a4c_triggered": false,
+   "statement": "Reported: every pair difference among the 5 under no-TV re-optimised vs no-TV fixed-dispatch (v2 repricing) and vs (i); if any pair difference vs n5_y2030_p1_e4 changes by more than R relative to the fixed-dispatch value, \u00a73a.4(c) is triggered \u2192 to the author",
+   "vs_reference": [
+    {
+     "change": 2513.351824402809,
+     "dF_noTV_fixed": 982.1923550367355,
+     "dF_noTV_reopt": 3495.5441794395447,
+     "x": "n5_y2030_p1.25_e4"
+    },
+    {
+     "change": 1323.1867775917053,
+     "dF_noTV_fixed": 16779.644294023514,
+     "dF_noTV_reopt": 18102.83107161522,
+     "x": "n5_y2030_p1_e3.5"
+    },
+    {
+     "change": 3216.0940421819687,
+     "dF_noTV_fixed": 10638.17287683487,
+     "dF_noTV_reopt": 13854.266919016838,
+     "x": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5"
+    },
+    {
+     "change": 685.9088994264603,
+     "dF_noTV_fixed": 32935.36008322239,
+     "dF_noTV_reopt": 33621.26898264885,
+     "x": "n5_y2030_p0.75_e3"
+    }
+   ]
+  },
+  "R-soh": {
+   "held": null,
+   "per_plan": {
+    "n5_y2030_p0.75_e3": {
+     "i": {
+      "leak_detector": {
+       "L_weighted_mwh": 0.0,
+       "max_simultaneous_mw": 0.0,
+       "priced_eur": 0.0,
+       "priced_loss_eur": 0.0
+      },
+      "per_cohort_soh": {
+       "5": {
+        "2030|2030": {
+         "e_available_mwh": 2.633940120895067,
+         "efc_per_day": 1.071871803915067,
+         "soh_cumul": 0.8779800402983556
+        },
+        "2030|2035": {
+         "e_available_mwh": 2.3220193845463872,
+         "efc_per_day": 0.9915690716039894,
+         "soh_cumul": 0.7740064615154624
+        }
+       },
+       "7": {},
+       "9": {}
+      },
+      "soh_floor": {
+       "any_active": false,
+       "cycle": 300,
+       "entries_with_cohort": [
+        {
+         "active": false,
+         "dual": 5.107815676905954e-09,
+         "es_soh_per_unit_cumul": 0.8779800402983556,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.2283928927956847e-08,
+         "es_soh_per_unit_cumul": 0.7740064615154624,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        }
+       ],
+       "min_soh": 0.7740064615154624,
+       "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+       "source": "soh_floor_sidecar_baseline.jsonl"
+      }
+     },
+     "no_tv": {
+      "leak_detector": {
+       "L_weighted_mwh": 15.423286484848514,
+       "max_simultaneous_mw": 0.00723776028567669,
+       "priced_eur": 1352.9629878853432,
+       "priced_loss_eur": 96.96234746511641
+      },
+      "per_cohort_soh": {
+       "5": {
+        "2030|2030": {
+         "e_available_mwh": 2.6158093643828306,
+         "efc_per_day": 1.2075630547554022,
+         "soh_cumul": 0.871936454794277
+        },
+        "2030|2035": {
+         "e_available_mwh": 2.293003448430185,
+         "efc_per_day": 1.1029030029541764,
+         "soh_cumul": 0.7643344828100617
+        }
+       },
+       "7": {},
+       "9": {}
+      },
+      "soh_floor": {
+       "any_active": false,
+       "cycle": 300,
+       "entries_with_cohort": [
+        {
+         "active": false,
+         "dual": 5.287356275004655e-09,
+         "es_soh_per_unit_cumul": 0.871936454794277,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.4130683005694934e-08,
+         "es_soh_per_unit_cumul": 0.7643344828100617,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        }
+       ],
+       "min_soh": 0.7643344828100617,
+       "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+       "source": "soh_floor_sidecar_baseline.jsonl"
+      }
+     }
+    },
+    "n5_y2030_p1.25_e4": {
+     "i": {
+      "leak_detector": {
+       "L_weighted_mwh": 0.0,
+       "max_simultaneous_mw": 0.0,
+       "priced_eur": 0.0,
+       "priced_loss_eur": 0.0
+      },
+      "per_cohort_soh": {
+       "5": {
+        "2030|2030": {
+         "e_available_mwh": 3.511399457760809,
+         "efc_per_day": 1.0747846717635052,
+         "soh_cumul": 0.8778498644402023
+        },
+        "2030|2035": {
+         "e_available_mwh": 3.087321022697007,
+         "efc_per_day": 1.0439669366711177,
+         "soh_cumul": 0.7718302556742518
+        }
+       },
+       "7": {},
+       "9": {}
+      },
+      "soh_floor": {
+       "any_active": false,
+       "cycle": 300,
+       "entries_with_cohort": [
+        {
+         "active": false,
+         "dual": 5.111554310259171e-09,
+         "es_soh_per_unit_cumul": 0.8778498644402023,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.2656089289871008e-08,
+         "es_soh_per_unit_cumul": 0.7718302556742518,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        }
+       ],
+       "min_soh": 0.7718302556742518,
+       "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+       "source": "soh_floor_sidecar_baseline.jsonl"
+      }
+     },
+     "no_tv": {
+      "leak_detector": {
+       "L_weighted_mwh": 32.68108746815785,
+       "max_simultaneous_mw": 0.012062936456467561,
+       "priced_eur": 2412.0325714523756,
+       "priced_loss_eur": 172.86233428742045
+      },
+      "per_cohort_soh": {
+       "5": {
+        "2030|2030": {
+         "e_available_mwh": 3.4777993134639784,
+         "efc_per_day": 1.2636663660101193,
+         "soh_cumul": 0.8694498283659946
+        },
+        "2030|2035": {
+         "e_available_mwh": 3.0379701040224107,
+         "efc_per_day": 1.1716413356024438,
+         "soh_cumul": 0.7594925260056027
+        }
+       },
+       "7": {},
+       "9": {}
+      },
+      "soh_floor": {
+       "any_active": false,
+       "cycle": 300,
+       "entries_with_cohort": [
+        {
+         "active": false,
+         "dual": 5.3649468031602005e-09,
+         "es_soh_per_unit_cumul": 0.8694498283659946,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.5280746616065927e-08,
+         "es_soh_per_unit_cumul": 0.7594925260056027,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        }
+       ],
+       "min_soh": 0.7594925260056027,
+       "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+       "source": "soh_floor_sidecar_baseline.jsonl"
+      }
+     }
+    },
+    "n5_y2030_p1_e3.5": {
+     "i": {
+      "leak_detector": {
+       "L_weighted_mwh": 0.0,
+       "max_simultaneous_mw": 0.0,
+       "priced_eur": 0.0,
+       "priced_loss_eur": 0.0
+      },
+      "per_cohort_soh": {
+       "5": {
+        "2030|2030": {
+         "e_available_mwh": 3.072520506831606,
+         "efc_per_day": 1.0744906818727635,
+         "soh_cumul": 0.8778630019518875
+        },
+        "2030|2035": {
+         "e_available_mwh": 2.7048490478522575,
+         "efc_per_day": 1.0192383152052575,
+         "soh_cumul": 0.7728140136720736
+        }
+       },
+       "7": {},
+       "9": {}
+      },
+      "soh_floor": {
+       "any_active": false,
+       "cycle": 300,
+       "entries_with_cohort": [
+        {
+         "active": false,
+         "dual": 5.11117675439089e-09,
+         "es_soh_per_unit_cumul": 0.8778630019518875,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.2485098354671767e-08,
+         "es_soh_per_unit_cumul": 0.7728140136720736,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        }
+       ],
+       "min_soh": 0.7728140136720736,
+       "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+       "source": "soh_floor_sidecar_baseline.jsonl"
+      }
+     },
+     "no_tv": {
+      "leak_detector": {
+       "L_weighted_mwh": 17.329434005748244,
+       "max_simultaneous_mw": 0.009650348773365333,
+       "priced_eur": 1610.2188405299235,
+       "priced_loss_eur": 115.39901690464468
+      },
+      "per_cohort_soh": {
+       "5": {
+        "2030|2030": {
+         "e_available_mwh": 3.0471347210038613,
+         "efc_per_day": 1.2374724108976682,
+         "soh_cumul": 0.8706099202868175
+        },
+        "2030|2035": {
+         "e_available_mwh": 2.6656835283710616,
+         "efc_per_day": 1.1427845467163176,
+         "soh_cumul": 0.7616238652488748
+        }
+       },
+       "7": {},
+       "9": {}
+      },
+      "soh_floor": {
+       "any_active": false,
+       "cycle": 300,
+       "entries_with_cohort": [
+        {
+         "active": false,
+         "dual": 5.328466851626159e-09,
+         "es_soh_per_unit_cumul": 0.8706099202868175,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.4752242458015043e-08,
+         "es_soh_per_unit_cumul": 0.7616238652488748,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        }
+       ],
+       "min_soh": 0.7616238652488748,
+       "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+       "source": "soh_floor_sidecar_baseline.jsonl"
+      }
+     }
+    },
+    "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": {
+     "i": {
+      "leak_detector": {
+       "L_weighted_mwh": 0.0,
+       "max_simultaneous_mw": 0.0,
+       "priced_eur": 0.0,
+       "priced_loss_eur": 0.0
+      },
+      "per_cohort_soh": {
+       "5": {
+        "2030|2030": {
+         "e_available_mwh": 3.072646739099976,
+         "efc_per_day": 1.073683615127602,
+         "soh_cumul": 0.8778990683142789
+        },
+        "2030|2035": {
+         "e_available_mwh": 2.704940361585495,
+         "efc_per_day": 1.0193822063906084,
+         "soh_cumul": 0.7728401033101414
+        }
+       },
+       "7": {},
+       "9": {
+        "2030|2030": {
+         "e_available_mwh": 0.4357648189948214,
+         "efc_per_day": 1.216730707612443,
+         "soh_cumul": 0.8715296379896428
+        },
+        "2030|2035": {
+         "e_available_mwh": 0.37860946926280065,
+         "efc_per_day": 1.2774724512820612,
+         "soh_cumul": 0.7572189385256013
+        }
+       }
+      },
+      "soh_floor": {
+       "any_active": false,
+       "cycle": 300,
+       "entries_with_cohort": [
+        {
+         "active": false,
+         "dual": 5.110140538336861e-09,
+         "es_soh_per_unit_cumul": 0.8778990683142789,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.248062647894711e-08,
+         "es_soh_per_unit_cumul": 0.7728401033101414,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 5.299896317547184e-09,
+         "es_soh_per_unit_cumul": 0.8715296379896428,
+         "node_id": 9,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.5887925457279193e-08,
+         "es_soh_per_unit_cumul": 0.7572189385256013,
+         "node_id": 9,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        }
+       ],
+       "min_soh": 0.7572189385256013,
+       "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+       "source": "soh_floor_sidecar_baseline.jsonl"
+      }
+     },
+     "no_tv": {
+      "leak_detector": {
+       "L_weighted_mwh": 19.243986233693793,
+       "max_simultaneous_mw": 0.009650349128569666,
+       "priced_eur": 1557.9710996018343,
+       "priced_loss_eur": 111.65459547146503
+      },
+      "per_cohort_soh": {
+       "5": {
+        "2030|2030": {
+         "e_available_mwh": 3.047157341586077,
+         "efc_per_day": 1.2373265787440635,
+         "soh_cumul": 0.8706163833103078
+        },
+        "2030|2035": {
+         "e_available_mwh": 2.6657394652987145,
+         "efc_per_day": 1.142518159645673,
+         "soh_cumul": 0.7616398472282041
+        }
+       },
+       "7": {},
+       "9": {
+        "2030|2030": {
+         "e_available_mwh": 0.42969090132240256,
+         "efc_per_day": 1.4924733621033106,
+         "soh_cumul": 0.8593818026448051
+        },
+        "2030|2035": {
+         "e_available_mwh": 0.3709042948007724,
+         "efc_per_day": 1.4056456853930055,
+         "soh_cumul": 0.7418085896015448
+        }
+       }
+      },
+      "soh_floor": {
+       "any_active": false,
+       "cycle": 300,
+       "entries_with_cohort": [
+        {
+         "active": false,
+         "dual": 5.328265006813057e-09,
+         "es_soh_per_unit_cumul": 0.8706163833103078,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.4748417496933489e-08,
+         "es_soh_per_unit_cumul": 0.7616398472282041,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 5.703846913771809e-09,
+         "es_soh_per_unit_cumul": 0.8593818026448051,
+         "node_id": 9,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 2.1744103872008788e-08,
+         "es_soh_per_unit_cumul": 0.7418085896015448,
+         "node_id": 9,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        }
+       ],
+       "min_soh": 0.7418085896015448,
+       "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+       "source": "soh_floor_sidecar_baseline.jsonl"
+      }
+     }
+    },
+    "n5_y2030_p1_e4": {
+     "i": {
+      "leak_detector": {
+       "L_weighted_mwh": 0.0,
+       "max_simultaneous_mw": 0.0,
+       "priced_eur": 0.0,
+       "priced_loss_eur": 0.0
+      },
+      "per_cohort_soh": {
+       "5": {
+        "2030|2030": {
+         "e_available_mwh": 3.5126809392428355,
+         "efc_per_day": 1.0676167106744439,
+         "soh_cumul": 0.8781702348107089
+        },
+        "2030|2035": {
+         "e_available_mwh": 3.0971293482379907,
+         "efc_per_day": 0.9888235850738362,
+         "soh_cumul": 0.7742823370594977
+        }
+       },
+       "7": {},
+       "9": {}
+      },
+      "soh_floor": {
+       "any_active": false,
+       "cycle": 300,
+       "entries_with_cohort": [
+        {
+         "active": false,
+         "dual": 5.1023631377239365e-09,
+         "es_soh_per_unit_cumul": 0.8781702348107089,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.2238307885838455e-08,
+         "es_soh_per_unit_cumul": 0.7742823370594977,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        }
+       ],
+       "min_soh": 0.7742823370594977,
+       "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+       "source": "soh_floor_sidecar_baseline.jsonl"
+      }
+     },
+     "no_tv": {
+      "leak_detector": {
+       "L_weighted_mwh": 23.969589315882306,
+       "max_simultaneous_mw": 0.00965034967204768,
+       "priced_eur": 1627.6227416241115,
+       "priced_loss_eur": 116.6462964830615
+      },
+      "per_cohort_soh": {
+       "5": {
+        "2030|2030": {
+         "e_available_mwh": 3.488955713542225,
+         "efc_per_day": 1.2007495574622347,
+         "soh_cumul": 0.8722389283855563
+        },
+        "2030|2035": {
+         "e_available_mwh": 3.0584431361712627,
+         "efc_per_day": 1.1026164133869387,
+         "soh_cumul": 0.7646107840428157
+        }
+       },
+       "7": {},
+       "9": {}
+      },
+      "soh_floor": {
+       "any_active": false,
+       "cycle": 300,
+       "entries_with_cohort": [
+        {
+         "active": false,
+         "dual": 5.278070985594179e-09,
+         "es_soh_per_unit_cumul": 0.8722389283855563,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "1",
+         "y_inv": "1"
+        },
+        {
+         "active": false,
+         "dual": 1.4070254594247064e-08,
+         "es_soh_per_unit_cumul": 0.7646107840428157,
+         "node_id": 5,
+         "soh_min": 0.7,
+         "y": "2",
+         "y_inv": "1"
+        }
+       ],
+       "min_soh": 0.7646107840428157,
+       "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+       "source": "soh_floor_sidecar_baseline.jsonl"
+      }
+     }
+    }
+   },
+   "statement": "Report realized SoH_T, whether the floor binds, and the cohort complementarity diagnostic beside the (i) runs'."
+  },
+  "projection": {
+   "held": true,
+   "launch_walls_h": [
+    2.6940710263782077
+   ],
+   "peak_child_rss_gib": 2.80810546875,
+   "rss_within": true,
+   "statement": "Projections: 2.48\u20132.72 h per launch (measured settled walls at 1\u00d7/2\u00d7); RSS \u2264 3.29 GiB.",
+   "wall_within": true
+  }
+ },
+ "wall_s": 2.18845796585083
+}

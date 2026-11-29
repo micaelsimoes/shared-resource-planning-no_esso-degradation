@@ -1,0 +1,23 @@
+22:26:56 OK   [A] the spec name carries its hash; a fixed-plan spec
+22:26:56 OK   [A] no code drift against the spec code_sha256 (start)
+22:26:56 OK   [B] the launch checks hold (cache / comparison roots re-verified equal to the freeze)
+22:26:58 OK   [C] results manifest holds the results sha256
+22:26:58 OK   [C] the replayed chain plus one step: terminated, equal to the results state (byte-equal)
+22:26:58 OK   [C] exactly one launch: a settled block of exactly the declared plans, in the declared order
+22:26:58 OK   [D] the report recomputed equals the results report (byte-equal)
+22:26:58 OK   [D] the prediction inputs recomputed equal the results prediction inputs (byte-equal)
+22:26:58 OK   [D] independent re-read: map_record(files, settled) on each eval dir equals the settled summary
+22:26:58 OK   [E] every prediction id of the predictions file evaluated
+22:26:58 OK   [A] no code drift at the end of the evaluation
+22:26:58 OK   [guards] SolveProfileGuard(permitted=()) verify(0) == []
+22:26:58 OK   [guards] pickle load/loads 0
+22:26:58 x0: settled F_set 749409557.7465997 dF_set 0.0 V_pair None class reference / None; leak 0.0
+22:26:58 n7_y2025_p0.25_e1: settled F_set 749446200.0392296 dF_set 36642.2926299572 V_pair 54.44381264556726 class worse / worse; leak 0.0
+22:26:58 n5_y2030_p1_e4: settled F_set 749459175.6862447 dF_set 49617.939645051956 V_pair 399.6951158478892 class worse / worse; leak 0.0
+22:26:58 n5_y2030_p1.25_e4: settled F_set 749471054.0533173 dF_set 61496.3067176342 V_pair 597.5519727860259 class worse / worse; leak 0.0
+22:26:58 n9_y2030_p1_e4: settled F_set 749470458.1978636 dF_set 60900.45126390457 V_pair 151.43893288764843 class worse / worse; leak 0.0
+22:26:58 M: held True -- all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300
+22:26:58 L15-a: held True -- held-out check of a two-point fit: the unit's dF_set at 1.5× lies within ±R of the linear interpolation between its 1× (+78,737.79 € vs 1× x0, `phase1x_ev_v1` pool) and 2× (−21,852 € pilot/2× value; cite the exact record) settled values
+22:26:58 L15-b: held None -- n5_y2030_p1_e4's dF_set sign at 1.5× recorded, no direction predicted; break-even price estimates per plan reported with the held-out errors (CLAUDE.md: validate a fit only on points it did not use)
+22:26:58 projection: held True -- Projections: 2.48–2.72 h per launch (measured settled walls at 1×/2×); RSS ≤ 3.29 GiB.
+22:26:58 checks 13/13 ok; record sha256 5542e635e126d5ee3151b4cbc21fd21d39898b3d9cdbe292154a7014e62cf639
