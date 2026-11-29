@@ -1,0 +1,1205 @@
+{
+ "authority": [
+  "TASKS.md \"Expert rulings on handback 3 (2026-11-23)\" item 1 (decision 1 (a) approved, (b) beside as diagnostic only; caps 140 / 320; prefix 46 / 107 bitwise; decision rule; capture interface V upper-bound multipliers); item 2 (M1 tolerance adopted); item 3 (P7 re-defined, diagnostic only)",
+  "P5_15_S56_STEP4_EXPERT_HANDBACK_3.md decision 1",
+  "Planner task 2026-11-23 (calibration re-run)",
+  "TASKS.md \"Order (author, 2026-11-26, on report (ii))\" item 6b and the \"Deferred to idle time\" line (new roots; C6 -> C9 fraction-at-limit; launcher SIGTERM handler; caps 140/320; Expert frozen decision rule)",
+  "Planner task 2026-11-26 (calibration (a) spec v4 build), C9 comparison option d_recorded_only (Planner)"
+ ],
+ "cap": {
+  "calib": {
+   "A": 140,
+   "B": 320
+  }
+ },
+ "captures": {
+  "capture_path_assertion": "before launch the launcher asserts a capture path for every quantity in required_quantities (each mapped to named checks of p515_s56_step4_calib.prelaunch; a missing path refuses the launch, naming the quantity), plus v3's list (the main launcher checklist, the two harness key paths, the post hoc sources and functions, the prefix references and their hashes, the NL identity check)",
+  "every_cycle_live": "the interface V upper-limit multipliers, both sides (v_multiplier_capture); the C9 inputs (vmag_sqr per entry and side, the header's per-block v_max_pu) are in the same sidecar",
+  "every_cycle_post_hoc": "e_b, price_b, o1, o2 with the dual split (P / Q / V, expectation and deviation), and Delta P / Q / V omega-RMS and max per block: computed POST HOC from the per-cycle capture (s56_cycle_capture.jsonl, interface_duals_per_cycle.jsonl) with the imported post-diagnostic / evaluator functions (decision_rule.operational)",
+  "required_quantities": {
+   "C9_inputs": [
+    "interface_v_multiplier_path",
+    "c9_inputs"
+   ],
+   "e_b": [
+    "post_hoc_capture_paths.e_b_source_q_blocks",
+    "main_launcher_capture_path_checklist"
+   ],
+   "interface_V_upper_multipliers": [
+    "interface_v_multiplier_path"
+   ],
+   "interface_dP_omega_rms": [
+    "post_hoc_capture_paths.mismatch_dP_dQ_dV_function",
+    "post_hoc_capture_paths.v_base_function"
+   ],
+   "o1": [
+    "post_hoc_capture_paths.o1_price_source_settlement_parts"
+   ],
+   "o2": [
+    "post_hoc_capture_paths.o2_dual_split_sources",
+    "post_hoc_capture_paths.o2_dual_split_function",
+    "post_hoc_capture_paths.interface_dual_deviation_fields"
+   ],
+   "per_cycle_records": [
+    "post_hoc_capture_paths.cycle_wall_s_per_cycle",
+    "per_cycle_records"
+   ],
+   "tail_depth_rule": [
+    "post_hoc_capture_paths.tail_depth_rule"
+   ],
+   "terminal_step_to_threshold": [
+    "post_hoc_capture_paths.terminal_step_to_threshold"
+   ]
+  }
+ },
+ "cites": {
+  "c9_derivation": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/c9_derivation/c9_derivation_20261126T223120.json",
+   "sha256": "0b5cac81fde7aae8d4a7f7bc4ddcb85dc3fbcaf39573c773590c43613ddef766"
+  },
+  "d3_tolerance_spec_ff466289": {
+   "path": "data/SRP1/Results/P515S56/step4_diag_v1/frozen_step4_diag_spec_v2_ff466289.json",
+   "sha256": "ff4662895b10382d92b710b7862f1684e71eb8f9cb7370d29c3056c4e8defed4"
+  },
+  "design": {
+   "governs": "its \"Status: ruled (2026-11-23)\" paragraph governs where the design text conflicts",
+   "path": "S56_STEP4_DESIGN.md",
+   "sha256": "cc1ea169c61d8f33d1f33b2bc51c5747da338ed9d56a986bbabf592ed849d885"
+  },
+  "diag_results": {
+   "path": "data/SRP1/Results/P515S56/step4_diag_v1/run_v1/step4_diag_results.json",
+   "sha256": "d4e023beb6bebd8b0d1d9f408ca09f555d5fa1dbc4dcb0b2a34e07e75c947118"
+  },
+  "diag_spec_ff466289": {
+   "path": "data/SRP1/Results/P515S56/step4_diag_v1/frozen_step4_diag_spec_v2_ff466289.json",
+   "sha256": "ff4662895b10382d92b710b7862f1684e71eb8f9cb7370d29c3056c4e8defed4"
+  },
+  "evaluator_step4": {
+   "path": "p515_s56_step4_main_evaluate.py",
+   "sha256": "cb24ec1123dd4e9d2817c5dc7eb7a6b8f2fd1d774eeb9f30bac20c4087fddd85"
+  },
+  "handback_3": {
+   "path": "P5_15_S56_STEP4_EXPERT_HANDBACK_3.md",
+   "sha256": "8c5003fc27a8ba519833531b7fb7844279d12d349bb20f7d62bbc2a21ba904b0"
+  },
+  "harness_checks_compare": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v1/harness_checks/stub/compare_20261123T185032.json",
+   "sha256": "b4b680b4e8e672da83222e2d5a60e9e8e68f921760d66dba682940f6bfd6285f"
+  },
+  "harness_checks_manifest": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v1/harness_checks_manifest_sha256.json",
+   "sha256": "7706cab2e82d22fc9c088860e8562b6fe4e10d46d7e51a914a4e2447e59be7c8"
+  },
+  "harness_checks_nokey": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v1/harness_checks/nokey/nokey_check.json",
+   "sha256": "7287ec517233d279606784de7506c716642baec12b8ffe419aa7181b17d9aabe"
+  },
+  "harness_recheck_v4_compare": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/harness_checks_v4/stub/compare_20261126T222235.json",
+   "sha256": "4b1ae9b5f26e8b2a052331cd83503a4c0b0d7f4649eecef8ea31fd9168e5ef7f"
+  },
+  "plan_v4": {
+   "path": "S56_PLAN_v4.md",
+   "sections": [
+    "3",
+    "7 (row 4)"
+   ],
+   "sha256": "fbf13f46ac0210e54053982058b314ddf629b0cdbba1dfbda36c403203dd1790"
+  },
+  "postdiag_script": {
+   "path": "p515_s56_step4_postdiag.py",
+   "sha256": "20eb85808b66209a4fc1716e4ee68c707fee79e50f1c40e2331fb0db4f934a71"
+  },
+  "smoke_evaluation": {
+   "path": "data/SRP1/Results/P515S56/step4_smoke_v1/smoke_evaluation_20261123T135123.json",
+   "sha256": "5aea08d66a951bcb02d6bbfdb07654e6572ad5c222e4f93f388f50ea1fd7d317"
+  },
+  "smoke_launcher": {
+   "path": "p515_s56_step4_smoke.py",
+   "reused_by_import": [
+    "arm_options",
+    "coupling_gates_literals",
+    "capture_path_checklist",
+    "root_path",
+    "SMOKE_DIR",
+    "DIAG_SPEC"
+   ],
+   "sha256": "2a9d2981cbeb33bc11356f9cbc1be56bb1b5971b3476248ce775595897257a48"
+  },
+  "smoke_spec_v2": {
+   "path": "data/SRP1/Results/P515S56/step4_smoke_v1/frozen_step4_smoke_spec_v2_e36c29bd.json",
+   "sha256": "e36c29bdd7791a4639156d2fa0aa6d5bb28bbf02bc586a416199a057d8859795"
+  },
+  "spec_v3": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v1/frozen_step4_calib_spec_v3_0b3a0989.json",
+   "sha256": "0b3a09898e16e90dab640667d4ee554f4eb2936f28d188d2ed5d73085f8d1610"
+  },
+  "step4_main_evaluation": {
+   "path": "data/SRP1/Results/P515S56/step4_main_v2/step4_main_evaluation_20261123T163553.json",
+   "sha256": "95a4c7d640cd1c4f8eb16f872f7082f725b5327f94f71929d84e8ddc216d6c9b"
+  },
+  "step4_main_v2_manifest": {
+   "path": "data/SRP1/Results/P515S56/step4_main_v2/step4_main_v2_manifest_sha256.json",
+   "sha256": "59bf89daebb7d454783763da817a6c11ec69cc0a1952763a89b3d00c61b545af"
+  },
+  "step4_main_v2_spec": {
+   "path": "data/SRP1/Results/P515S56/step4_main_v2/frozen_step4_main_spec_v2_7ca210fb.json",
+   "sha256": "7ca210fbcd645cc3f3d46554ce7efbdbf2abcedcd183aa825a8eaf160794ccb0"
+  },
+  "step4_postdiag_report": {
+   "path": "P5_15_S56_STEP4_POSTDIAG_REPORT.md",
+   "sha256": "bb3d731293848ca161d1a526a014f21ed285b801c210248d10d191323067240f"
+  },
+  "step4_postdiag_results": {
+   "path": "data/SRP1/Results/P515S56/step4_postdiag_v1/postdiag_results_20261123T170607.json",
+   "sha256": "bbd1aae1dab8a351883d5181f1dc81ee6d29cc0c5baf5ecaa9b6395c49fd41b4"
+  },
+  "step4_postdiag_spec": {
+   "path": "data/SRP1/Results/P515S56/step4_postdiag_v1/frozen_step4_postdiag_spec_v1_72f4d80e.json",
+   "sha256": "72f4d80edf82bf429c36f186145df9316bdf4f91a99e2063455db6efbc4218c6"
+  },
+  "step4_result_report": {
+   "path": "P5_15_S56_STEP4_RESULT_REPORT.md",
+   "sha256": "c8001921e078b8ca1d001d35f5d4f4212dd4d23823b156e0d952d7ca7c5579d5"
+  },
+  "stopped_A_note": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v1/STOPPED_BY_PLANNER_NOTE.md",
+   "sha256": "6a2c8884cde887eb3ae8615183444bf645c000db33d0d61ae279147212d22844"
+  },
+  "tasks": {
+   "items": "Order (author, 2026-11-26, on report (ii)) item 6b; \"Deferred to idle time\" line; \"Expert rulings on handback 3 (2026-11-23)\" items 1-3",
+   "path": "TASKS.md",
+   "sha256_at_freeze": "83d33a92be1be245070c6ad3fa45ca17204724445ab8d9a558116986aa287c29"
+  }
+ },
+ "collision_scan": {
+  "excluded": "the run's own main dir (roots.main_dir): its spec, build evidence and records",
+  "how": "p515_s56_step4_calib.collision_scan, run by --check and before every --run; refusals name the check",
+  "identifiers": [
+   "zq6g663eeff35933_after_A_ok_A",
+   "zq6g663eeff35933_after_A_ok_B",
+   "zq6g663eeff35933_after_A_ok_main"
+  ],
+  "name_scan_root": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_after_A_ok",
+  "predecessor_main_dirs": [
+   "data/SRP1/Results/P515S56/step4_calib_v1",
+   "data/SRP1/Results/P515S56/step4_main_v1",
+   "data/SRP1/Results/P515S56/step4_main_v2"
+  ],
+  "searched": "tracked files under data/ (git grep -F, every file type) outside the run's own main dir; file and directory NAMES under data/SRP1/Results/P515S56 on disk (tracked or not) outside it; the campaign roots' existence. Not searched: contents of untracked files, other branches, .claude/worktrees/. The V-1 eval key is NOT an identifier: it equals step 4 main's by design (the prefix gate's premise); eval dirs live under the new roots"
+ },
+ "concurrency_per_campaign": 1,
+ "coupling_gates_literals_source": {
+  "path": "p515_s56_coupling_gates.py",
+  "sha256": "b46faf10bd2ffa0072061d6c19829bbcd08083c7b9ada9bb3fb38dc7ea61b3fb"
+ },
+ "decision_rule": {
+  "K_old": {
+   "A": 46,
+   "B": 107
+  },
+  "c9": {
+   "comparison": {
+    "kind": "recorded_only",
+    "option": "d_recorded_only",
+    "sides": [
+     "tso",
+     "dso"
+    ]
+   },
+   "derivation": {
+    "evidence": {
+     "path": "data/SRP1/Results/P515S56/step4_calib_v2/c9_derivation/c9_derivation_20261126T223120.json",
+     "sha256": "0b5cac81fde7aae8d4a7f7bc4ddcb85dc3fbcaf39573c773590c43613ddef766"
+    },
+    "production_depth_counts": {
+     "A": {
+      "dso": [
+       0
+      ],
+      "tso": [
+       0
+      ]
+     },
+     "B": {
+      "dso": [
+       0
+      ],
+      "tso": [
+       0
+      ]
+     }
+    },
+    "step4_n_entries": {
+     "A": {
+      "dso": 648,
+      "tso": 648
+     },
+     "B": {
+      "dso": 1296,
+      "tso": 1296
+     }
+    },
+    "step4_reference_counts_at_K_old": {
+     "A": {
+      "dso": 0,
+      "tso": 24
+     },
+     "B": {
+      "dso": 0,
+      "tso": 24
+     }
+    },
+    "stopped_A_cross_check_max_abs_v_diff_pu": {
+     "dso": 2.7549197367804368e-08,
+     "tso": 9.535700895568766e-09
+    },
+    "stopped_A_cross_check_mismatches": {
+     "1.1e-06": 0,
+     "1e-08": 0
+    },
+    "tail_depth_counts_constant": {
+     "A": {
+      "dso": [
+       0
+      ],
+      "tso": [
+       24
+      ]
+     },
+     "B": {
+      "dso": [
+       0
+      ],
+      "tso": [
+       24
+      ]
+     }
+    },
+    "tail_depth_min_margin_pu": {
+     "A": {
+      "dso": 1.9832552111687107e-07,
+      "tso": 3.0106384052430712e-09
+     },
+     "B": {
+      "dso": 2.079647580810473e-07,
+      "tso": 8.424902775416854e-09
+     }
+    }
+   },
+   "evaluated_at": "the terminal cycle of the multiplier sidecar (the cap), as v3's C6 / C9",
+   "functions": {
+    "capture_beside": "p515_s56_step4_calib_evaluate.py:c9_from_capture",
+    "sidecar": "p515_s56_step4_calib_evaluate.py:c9_side"
+   },
+   "option_summary": "no prediction: the at-limit count and fraction are recorded per (instance, side) at the cap, with step 4's values beside; nothing is held or failed",
+   "quantity": "fraction (and count) of interface V entries at the upper limit, per (instance, side)",
+   "tolerance_form": "v_max_pu - v <= tolerance_rel x max(1, |v_max_pu|), v = sqrt(vmag_sqr)",
+   "tolerance_rel": 1e-08,
+   "tolerance_source": {
+    "path": "data/SRP1/Results/P515S56/step4_diag_v1/frozen_step4_diag_spec_v2_ff466289.json",
+    "sha256": "ff4662895b10382d92b710b7862f1684e71eb8f9cb7370d29c3056c4e8defed4",
+    "text": "D3_boxes: a value is outside when -margin > 1e-8 x max(1, |bound|) (d3.bound_tol_rel, IPOPT default bound_relax_factor)"
+   }
+  },
+  "operational": {
+   "C1": "held iff the prefix gate (prefix_gate) held on A and on B (live and post-run)",
+   "C10": "evaluated only if A enters and stays: held iff L_2025|Winter in [3e-5, 2.5e-4] MW",
+   "C2": "held iff 2025|Winter enters and stays with k_in <= 100 and |e_b(140)| <= 150 EUR",
+   "C3": "recorded: the 2035|Summer decision-rule verdict (enters and stays, or not), no direction predicted",
+   "C4": "held iff |price_b(cap)| <= 50 EUR on 2025|Winter (k = 140) and on 2035|Summer (k = 320)",
+   "C5": "held iff, per run, evaluation record peak_rss.child_python_process_ru_maxrss <= 4 GiB and the mean of per_cycle_record cycle_wall_s over every cycle lies in [18, 26] s (A) / [38, 52] s (B)",
+   "C6": "RETIRED as a prediction in v4 (TASKS order 6b: production-depth IPOPT returns V multipliers 1e-4-3e-3 on entries below 1.1 pu, so a nonzero fraction does not discriminate). Recorded beside, not deciding, formula unchanged: per instance and side (tso, dso), at the terminal cycle (the cap) of the multiplier sidecar, entries = every (block, scenario, period): m = |row_dual| + |zU_vmag_sqr| + |zU_vmag| / (2 sqrt(vmag_sqr)) + |zU_e| / (2 |e|) (the upper-limit multipliers expressed on vmag_sqr; None -> 0); \"nonzero\" iff m >= 1e-3 x max m over that side's entries at that cycle; the nonzero fraction, the absolute-threshold fractions, the joint table and the carrying component",
+   "C7": "held iff o1_2025|Winter(140) in [40, 110] EUR",
+   "C8": "held iff o2_2025|Winter(140) in [80, 130] EUR",
+   "C9": "per instance and side (tso = the TN interface bus of each DN, dso = the DN reference bus), at the terminal cycle of the multiplier sidecar (the cap), entries = every (block, scenario, period); v = sqrt(vmag_sqr) (pu); AT THE LIMIT iff v_max_pu - v <= 1e-8 x max(1, |v_max_pu|) (the frozen D-3 tolerance of ff466289: IPOPT's default bound_relax_factor), v_max_pu from the sidecar header per block and side; n_at_limit and fraction = n_at_limit / n_entries (p515_s56_step4_calib_evaluate.c9_side). Compared: no held / failed: recorded per (instance, side) with the step 4 reference counts beside. Recorded beside (not deciding): the terminal cycle's tail-depth flag; the same count from the per-cycle capture (c9_from_capture); v3's 1.1e-6 fraction; the multiplier of the at-limit and other entries and the complementarity product m x margin",
+   "M1": "F1 identities every cycle, adopted tolerance (Expert ruling 2): (i) |priced_residual_price_part + T| <= 64 u (sum_agents |w s_total| + |priced_residual_price_part|), (ii) |(gross_contracted_excluded - gross) - D| <= 64 u (sum_agents (|Q_full| + |Q_contracted| + |w s_total| + |w s_contracted|) + |gross_contracted_excluded| + |gross|), u = 2^-53, floor 1e-6 EUR on each bound; (iii) gauge |sum_s omega_s mu_s| <= 1e-9 x max|mu| per cycle / agent / kind; (iv) V-1 pin total == 0.0 every cycle. Recorded, not a stop",
+   "Q_b_and_e_b": "Q_b(k) = the run's s56_cycle_capture.jsonl q_blocks.per_year_day[b].settlement_excluded_in_full (EUR of total discounted cost); e_b(k) = Q_b(k) - w_b x C_central (ii_central_and_allowance)",
+   "R_eff": "R_eff_b = 4 x min over k in [K_old_b, cap] of |e_b(k)| x Sigma_12 w / w_b, K_old = 46 (A), 107 (B) (step 4 main V-1 certification cycles); Sigma_12 w = ii_central_and_allowance.sum_12_w",
+   "enters_and_stays": "k_in exists and cap - k_in >= 20",
+   "interface_mismatch": "per block b and cycle k, p515_s56_step4_main_evaluate.capture_scenario_mismatch (imported, unchanged): dX_s = (xbar_T + d_T,s) - (xbar_D + d_D,s) from the capture's expectation + deviation copies (P MW, Q MVAr, V kV); omega-RMS = sqrt(sum_s omega_s x mean over the block's nodes and periods of dX_s^2); max = max |dX_s|",
+   "k_in": "the smallest tail-depth cycle k0 such that |e_b(k)| <= allowance_b for EVERY cycle k in [k0, cap] (every cycle, tail-depth or not); evaluable only when the run reached the cap (cycles_run == cap); otherwise \"not evaluable\" with the cycle the run stopped at",
+   "measured_level": "L_b = max over k in [k_in, cap] of the block's Delta P omega-RMS; beside: the same max of Delta Q and Delta V omega-RMS, and the Delta P / Q / V max-abs over those cycles",
+   "price_o1_o2": "price_b(k) = -sum over the block's agents of weight x settlement_total_unweighted (capture); dual_b(k) = the TSO-side dual terms (expectation P / Q / V + omega-weighted deviation P / Q / V) of p515_s56_step4_postdiag.channel_parts (imported, unchanged), recorded split; o1 = e_b - price_b; o2 = e_b - price_b + dual_b (diagnostic only, Expert ruling 3)",
+   "proposal": "both calibration blocks enter and stay -> proposed criterion: interface Delta P omega-RMS <= max(L_2025|Winter, L_2035|Summer) MW (a proposal; no production change)",
+   "record_certification_fields": "the evaluation record's certification / status fields are computed by the harness from the trajectory under required_consecutive_cycles 10 (structural); with the stop disabled they are recorded, never read as a stop or a certification of this run",
+   "solve_identity": "per run: solve_profile.identity_holds True, base_solves == per_round x (cycles_run + 1), blocked 0, exit 0",
+   "tables": "e_b, o1, o2 (with its dual split), price_b, Delta P / Q / V omega-RMS at k_in, at k = 20, 40, ... and at the cap, per block (2025|Summer beside, merged-only)",
+   "tail_depth_cycle": "iii_tail_depth_only.tail_depth_cycle, on the run's network_ipopt_solve_records.jsonl",
+   "terminal_settling_bar": "p515_s56_step4_main_evaluate.settling_bar (imported, unchanged; spec v2 operational S_b) on the series e_b over the run's tail-depth cycles (last W = 20, h = 3)",
+   "terminal_step_to_threshold": "the evaluation record rule_ten.terminal_step_over_threshold and the terminal Boyd ratio max per channel"
+  },
+  "verbatim": "Calibration blocks: 2025|Winter (A) and 2035|Summer (B). 2025|Summer (B) is reported, merged-only, not deciding.\nFor each calibration block:\n- Entry cycle: k_in is the smallest tail-depth cycle such that |e_b(k)| <= allowance (228.64 EUR or 187.56 EUR) for every cycle k from k_in to the cap.\n- \"Enters and stays\" requires that k_in exists and that cap - k_in >= 20.\n- Measured level: max over k >= k_in of the interface Delta P omega-RMS. Report Delta Q and Delta V beside it.\nOutcomes:\n- If both calibration blocks enter and stay: the report proposes an added stopping criterion, interface Delta P omega-RMS <= the larger of the two measured levels. It is a proposal only; no production change.\n- Otherwise: the report states \"R not demonstrated at this stopping depth\", with R_eff = 4 x min_{k >= K_old} |e_b(k)| x Sigma_12 w / w_b per block, and the terminal e_b with its settling bar. Nothing touches R.\no2 is reported beside, as a diagnostic only (Expert ruling 3: P7 is re-defined as Q - price + dual, diagnostic only). Report the terminal-step-to-threshold ratio as usual."
+ },
+ "evaluation": {
+  "output": "data/SRP1/Results/P515S56/step4_calib_v2",
+  "script": "p515_s56_step4_calib_evaluate.py (zero-solve; spec-driven: v4 C6 retired, C9 per decision_rule.c9; committed with the evidence)"
+ },
+ "failure_policy": "stops (stops): a non-bitwise prefix, a harness fault, the B 4.5 h projection. Everything else (C1-C10, M1, the decision-rule verdict) is recorded, never re-run or tuned; v4: an external SIGTERM (stops.sigterm) ends the run as stopped, recorded; B is then refused (A must exit 0 with no stop and no SIGTERM)",
+ "harness": {
+  "commit_of_calibration_keys": "091b7745",
+  "commit_of_pinned_capture_key": "a662c9bf",
+  "commits_since_v3": [
+   "8948db26",
+   "dcea9628",
+   "12d3efc2",
+   "a8889d4b"
+  ],
+  "drift_note": "harness commits since v3 add the S56 EV-plan keys / settled key / pricing capture (default absent; option-off identity recorded by their own gates). No production module changed since v3 (git log c330ec3b..HEAD on the harness production file list). The V-1 eval key under this harness equals step 4 main's on A and B (zero-solve scratch freeze, P5_15_S56_CALIB_V4_READY_REPORT.md), and the live prefix gate checks the trajectory",
+  "path": "p515_s44_campaign_harness.py",
+  "predecessor_sha256_in_v3": "c5c477075ce39fbed6f66bb2f7c1c6378cc35c961a425cdd83a8ffdf64326aa5",
+  "sha256": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29"
+ },
+ "i_arms_instances_cap": {
+  "alpha": {
+   "how": "interface_deviation_premium not declared: admm_parameters default {'alpha': 0.0}; model_construction_helpers.add_scenario_commitment_terms builds row 18 only when premium_alpha > 0, so row18_charge_reactive is inert",
+   "value": 0.0
+  },
+  "arms": {
+   "V1": {
+    "aa": "forced off by production under the option",
+    "init_identity_group": "voltage_pin_not_constructed",
+    "options": {
+     "interface_coupling": {
+      "per_scenario_interface_coupling": true,
+      "per_scenario_voltage_mode": "per_scenario",
+      "row18_charge_reactive": false
+     },
+     "s56_certification_stop_disabled": true,
+     "s56_interface_v_multiplier_capture": true
+    },
+    "q_primary": "settlement_excluded_in_full",
+    "role": "calibration arm; formulation of record (Expert ruling 2); certification stop disabled to the declared cap (Expert decision 1 (a))"
+   }
+  },
+  "cap": {
+   "A": 140,
+   "B": 320
+  },
+  "configuration": {
+   "arm_label": "s39_D",
+   "case_file_anderson_acceleration": {
+    "enabled": true,
+    "memory": 5,
+    "regularization": 1e-10,
+    "reject_policy": "keep_memory"
+   },
+   "convergence_depth_tail": {
+    "compl_inf_tol": 1e-06,
+    "enabled": true
+   },
+   "ess_ageing_baseline": {
+    "calendar_life_years": 15,
+    "calendar_retention_per_year": 0.985,
+    "calibration": {
+     "cycles_n": 10000,
+     "eol_retention_r": 0.8,
+     "reference_dod_d": 0.8,
+     "status": "ACTIVE"
+    },
+    "cycle_life_nominal": 10000,
+    "depth_of_discharge_nominal": 0.8,
+    "minimum_soh": 0.7
+   },
+   "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+   "note": "S56 step 4 smoke: the G-f / step 4 build configuration (p515_s56_coupling_gates.py literals) on the derived instance; no row 18 declaration (production default alpha 0.0), no model variant, no flex variant, no NRF, no rho0 scale, no post-certification",
+   "overrides": {}
+  },
+  "execution_order": "instance A (one campaign, one entry, concurrency 1), then instance B (likewise), serially: one campaign lock per checkout. B is refused unless A exited 0 at its cap, its prefix gate held and no stop fired",
+  "instances": {
+   "A": {
+    "blocks": [
+     "2025|Winter"
+    ],
+    "derived_instance": {
+     "case_path": "data/SRP1/Results/P515S56/step4_instances_v1/SRP1__s56_step4_2025_Winter.json",
+     "case_sha256": "92e6283bdb1dafcb328ec951095ebf2173d314754e7f946c0c2210694ca7537e",
+     "changes_vs_source": [
+      {
+       "from": {
+        "2025": 5,
+        "2030": 5,
+        "2035": 5
+       },
+       "key": "Years",
+       "to": {
+        "2025": 5
+       }
+      },
+      {
+       "from": {
+        "Autumn": 91,
+        "Spring": 92,
+        "Summer": 91,
+        "Winter": 91
+       },
+       "key": "Days",
+       "to": {
+        "Winter": 91
+       }
+      }
+     ],
+     "instance_label": "s56_step4_2025_Winter",
+     "scenario_checksum": "58801929487a64d03c390d0a1cfeaa4a4955b3e6064b6a546f762ad05be2cb4e",
+     "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+     "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+    },
+    "n_days": 1,
+    "n_years": 1,
+    "record": {
+     "path": "data/SRP1/Results/P515S56/step4_instances_v1/step4_instances.json",
+     "sha256": "2d95b73d30b4572abb0459efa0b817866142473038c0d50db20c2dd16d95d425"
+    },
+    "w_b_own": {
+     "2025|Winter": 455.0
+    }
+   },
+   "B": {
+    "blocks": [
+     "2025|Summer",
+     "2035|Summer"
+    ],
+    "derived_instance": {
+     "case_path": "data/SRP1/Results/P515S56/step4_instances_v2/SRP1__s56_step4_2025_2035_Summer.json",
+     "case_sha256": "b1cd5440e70fb8cde8694b12f9e897037dcb072c4551fe97753e3785a1b6a00c",
+     "changes_vs_source": [
+      {
+       "from": {
+        "2025": 5,
+        "2030": 5,
+        "2035": 5
+       },
+       "key": "Years",
+       "to": {
+        "2025": 5,
+        "2035": 5
+       }
+      },
+      {
+       "from": {
+        "Autumn": 91,
+        "Spring": 92,
+        "Summer": 91,
+        "Winter": 91
+       },
+       "key": "Days",
+       "to": {
+        "Summer": 91
+       }
+      }
+     ],
+     "instance_label": "s56_step4_2025_2035_Summer",
+     "scenario_checksum": "ade7456c3d110e4cbc9aec7f701feb431854bd03ec1dc8f37601fc164721ed1a",
+     "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+     "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+    },
+    "n_days": 1,
+    "n_years": 2,
+    "record": {
+     "path": "data/SRP1/Results/P515S56/step4_instances_v2/step4_instance_b.json",
+     "sha256": "94e3c5ab6489c611207782ae40f4efe38f8f3383f87512c0db47bf4768b6a70d"
+    },
+    "w_b_own": {
+     "2025|Summer": 455.0,
+     "2035|Summer": 373.2584764431956
+    }
+   }
+  },
+  "required_consecutive_cycles": 10,
+  "runs": [
+   {
+    "arm": "V1",
+    "campaign_root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/campaign_zq6g663eeff35933_id0_",
+    "cap": 140,
+    "instance": "A",
+    "label": "x0_V1_calib",
+    "phase": "calib"
+   },
+   {
+    "arm": "V1",
+    "campaign_root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/campaign_zq6g663eeff35933_id1_",
+    "cap": 320,
+    "instance": "B",
+    "label": "x0_V1_calib",
+    "phase": "calib"
+   }
+  ],
+  "sigma_fixed_expected": 93635360.0,
+  "stopping": "production's per-cycle convergence (every Boyd channel passes and every local solve succeeded), its consecutive count, the convergence-depth tail (active in cycle k+1 iff cycle k converged; not sticky) and every other production rule are UNCHANGED; only the certificate length is raised to 10**9 by the harness key s56_certification_stop_disabled (stop_key), so each run ends at its cap (A 140, B 320) or at a declared stop (stops). Production's rho freeze backstop (freeze_backstop_cycle 200) applies unchanged and falls inside B's cap",
+  "v2_declaration": "V-2 is not run in v3 (V-1 only).",
+  "x0": {
+   "investment_year": 2025,
+   "label": "x0",
+   "map": {
+    "5": [
+     0.0,
+     0.0
+    ],
+    "7": [
+     0.0,
+     0.0
+    ],
+    "9": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "ii_central_and_allowance": {
+  "R_eur": 10000.0,
+  "R_over_4_eur": 2500.0,
+  "allowance_rule": "e_b <= (R/4) x w_b / Sigma_12 w (S56_PLAN_v4 section 3)",
+  "blocks": {
+   "2025|Summer": {
+    "C_central_eur_per_day": 185674.155753,
+    "D1_floor_eur": null,
+    "allowance_eur": null,
+    "allowance_formula_value": null,
+    "calibrated": false,
+    "delta_pin_eur_per_day": null,
+    "instance": "B",
+    "w_b": 455.0,
+    "w_b_C_central_eur": 84481740.867615
+   },
+   "2025|Winter": {
+    "C_central_eur_per_day": 175188.67874987266,
+    "D1_floor_eur": {
+     "production_depth": 597.67,
+     "tail_depth": 45.67
+    },
+    "allowance_eur": 228.64,
+    "allowance_formula_value": 228.6388788256071,
+    "calibrated": true,
+    "delta_pin_eur_per_day": 0.4056,
+    "instance": "A",
+    "w_b": 455.0,
+    "w_b_C_central_eur": 79710848.83119206
+   },
+   "2035|Summer": {
+    "C_central_eur_per_day": 153017.21416429273,
+    "D1_floor_eur": {
+     "production_depth": 499.03,
+     "tail_depth": 40.58
+    },
+    "allowance_eur": 187.56,
+    "allowance_formula_value": 187.5635155299484,
+    "calibrated": true,
+    "delta_pin_eur_per_day": 4.8856,
+    "instance": "B",
+    "w_b": 373.2584764431956,
+    "w_b_C_central_eur": 57114972.228546076
+   }
+  },
+  "central": {
+   "2025|Summer": {
+    "C_central_eur_per_day": 185674.155753,
+    "role": "reported, not calibrated",
+    "source": "step 3 v2 S3-2 merged-default solution (185,674.1557530493 EUR/day); Planner ruling at 98b7f597: labelled merged-only (bias +0.035 EUR/day on 26 pairs), not used for calibration",
+    "status": "MERGED-ONLY"
+   },
+   "2025|Winter": {
+    "C_central_eur_per_day": 175188.67874987266,
+    "C_central_hex": "0x1.562a56e1469cap+17",
+    "source": "data/SRP1/Results/P515S56/step4_diag_v1/run_v1/step4_diag_results.json central.2025|Winter (run_v1 singles + S3-1 single 02)"
+   },
+   "2035|Summer": {
+    "C_central_eur_per_day": 153017.21416429273,
+    "C_central_hex": "0x1.2adc9b69bc4cap+17",
+    "source": "data/SRP1/Results/P515S56/step4_diag_v1/run_v1/step4_diag_results.json central.2035|Summer (step 3 run_v1 singles)"
+   }
+  },
+  "sum_12_w": 4975.0943752117555
+ },
+ "iii_tail_depth_only": {
+  "cross_check": "the S56 capture line of cycle k (read after the cycle's solves) records the options in force for the NEXT cycle's solves; recorded beside, never used to classify",
+  "rule": "calibration and acceptance on tail-depth cycles only (Expert X4-2 (a)); the production-depth floor (D-1: +597.67 EUR 2025|Winter, +499.03 EUR 2035|Summer, one-signed) is reported as a limitation",
+  "tail_depth_cycle": "cycle k (k >= 1) is tail-depth iff every record of round k in the run's network_ipopt_solve_records.jsonl (agents TSO, DSO5, DSO7, DSO9; every attempt) has compl_inf_tol_in_force == 1e-6, and there is at least one such record"
+ },
+ "kind": "addendum",
+ "labels": {
+  "calib": {
+   "V1": "x0_V1_calib"
+  }
+ },
+ "launcher": "p515_s56_step4_calib.py",
+ "measured_vs_projected": "every reported value is labelled measured, fitted or projected",
+ "memory_rule": "record vm_stat (free + inactive GiB) before each campaign and during it (at the cycle-40 look and at least hourly while a campaign runs)",
+ "nl_identity_check": {
+  "compare": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v1/harness_checks/stub/compare_20261123T185032.json",
+   "sha256": "b4b680b4e8e672da83222e2d5a60e9e8e68f921760d66dba682940f6bfd6285f"
+  },
+  "manifest": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v1/harness_checks_manifest_sha256.json",
+   "sha256": "7706cab2e82d22fc9c088860e8562b6fe4e10d46d7e51a914a4e2447e59be7c8"
+  },
+  "nokey": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v1/harness_checks/nokey/nokey_check.json",
+   "sha256": "7287ec517233d279606784de7506c716642baec12b8ffe419aa7181b17d9aabe"
+  },
+  "v4_recheck_current_harness": {
+   "compare": {
+    "path": "data/SRP1/Results/P515S56/step4_calib_v2/harness_checks_v4/stub/compare_20261126T222235.json",
+    "sha256": "4b1ae9b5f26e8b2a052331cd83503a4c0b0d7f4649eecef8ea31fd9168e5ef7f"
+   },
+   "what": "the v3 zero-solve stub checks (--stub-run --keys off / on, --compare) re-run on the current harness (the v3 checks script, unchanged): keys off vs on identical except the declared field, NL identical, multiplier capture = stub values bitwise; and the NL hashes compared with v3's stub runs"
+  },
+  "what": "zero-solve, instance A, stubbed solves with synthetic suffix values, keys off vs on: NL of every block at ADMM cycles 1-3 identical (12/12); diagnostics cycles 1-10 identical except required_consecutive_cycles; off certifies at 10, on runs to the cap; multiplier capture = stub values bitwise; option-off identity (nokey) 21/21"
+ },
+ "not_permitted": [
+  "production edits",
+  "other arms",
+  "any continuation beyond the caps",
+  "any run not in this spec",
+  "cap changes",
+  "overwriting committed artifacts (the step 4 evaluator / post-diagnostics are not re-run onto their outputs)",
+  "detached runs (screen, nohup, shell backgrounding)",
+  "pgrep -f wait loops",
+  "writes into .claude/worktrees/",
+  "touching TASKS.md",
+  "touching step4_db_resolve_v1/ or cohort_t8_binding_v1/",
+  "writes into step4_calib_v1/ (v3's main dir: the v3 A root, the stopped A partial, the stale-lock copy)",
+  "launching from a draft spec"
+ ],
+ "objective_convention": "Q in EUR of total discounted cost. Coupled arms: primary gross_operational_cost = settlement excluded in full (pin excluded, salvage separate), contracted-excluded beside it. Pinned arms: gross_operational_cost = contracted settlement and pin excluded. C_central: step 3 gross EUR/day (settlement weight 0, no row 18, no pin, no salvage). e_b(k) = Q_b(k) - w_b C_central and D_b = w_b C_central - Q_pin,b in EUR of total discounted cost",
+ "predecessor": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/frozen_step4_calib_spec_v4_cd6e4c52.json",
+  "relation": "spec v4 cd6e4c52 (committed 00751859; NEVER launched: no v4 campaign root and no v4 launcher record exist; the overnight queue run 1 stopped at its read-only pre-check, exit 65). v5 is v4 with the root tag, the campaign roots, the campaign ids, the record / log names and the collision-scan identifiers renamed to v5, the code pins re-read, and why_v5; every other v4 key is verbatim. The main dir step4_calib_v2/ is shared with v4 (v4's spec and build evidence stay there, unchanged)",
+  "sha256": "cd6e4c52ae852bbcfff5e21d233b8d9230f1becb337cca0392b5e00277546472"
+ },
+ "prefix_gate": {
+  "equality": "canonical json.dumps(sort_keys=True) of each line / record with the excluded keys removed recursively; floats compare by their JSON repr (exact round trip)",
+  "excluded_keys_declared_in_advance": [
+   "cycle_wall_s",
+   "rss_bytes",
+   "ru_maxrss_bytes",
+   "response_capture_s",
+   "capture_s",
+   "log_path",
+   "log_bytes",
+   "utc",
+   "pid",
+   "timestamp_utc",
+   "wall_s"
+  ],
+  "excluded_keys_source": "spec v2 m3 (unchanged): timing / process / path / byte-count fields only",
+  "files": {
+   "interface_duals_per_cycle.jsonl": "every cycle line with cycle <= P, header excluded (live and after)",
+   "network_ipopt_solve_records_append.jsonl": "every record of rounds 0..P in file order (live and after)",
+   "per_cycle_record.jsonl": "every line with cycle <= P (after the run)",
+   "s56_cycle_capture.jsonl": "every cycle line with cycle <= P, header excluded (live and after)"
+  },
+  "note_required_consecutive_cycles": "production's in-memory diagnostics row field required_consecutive_cycles records the certificate length in force (10**9 in v3); it is not a per_cycle_record field and is not compared",
+  "on_difference": "the run is stopped (stops) and reported",
+  "prefix_cycles": {
+   "A": 46,
+   "B": 107
+  },
+  "reference": {
+   "A": {
+    "eval_dir": "data/SRP1/Results/P515S56/step4_main_v2/campaign_s56s4main_v2_main_A/evals/a918ba210411acec_x0_v1_main",
+    "eval_key": "a918ba210411acece96b1c22bb4f948e603d3a77c789c454ca306d895e9913eb",
+    "files_sha256": {
+     "interface_duals_per_cycle.jsonl": "9f60aa4fefdd0090ded83259f5f65ed0df324aa5a7743181b090bc4bd9fd1722",
+     "network_ipopt_solve_records_append.jsonl": "c0e19c5260907199151b5b62b4c7630f1f384f5910de4f605f0c8be1f040345d",
+     "per_cycle_record.jsonl": "13b696eeb7184f823d52f5d76c03c79ff91d19f4d87c977f36cac3ae038d4d56",
+     "s56_cycle_capture.jsonl": "38e92197b98467eaa98a296faa295842cf4ad3b009ba10d92e4818589c04b6c0"
+    },
+    "manifest_class": {
+     "interface_duals_per_cycle.jsonl": "committed",
+     "network_ipopt_solve_records_append.jsonl": "hash-recorded only",
+     "per_cycle_record.jsonl": "committed",
+     "s56_cycle_capture.jsonl": "committed"
+    }
+   },
+   "B": {
+    "eval_dir": "data/SRP1/Results/P515S56/step4_main_v2/campaign_s56s4main_v2_main_B/evals/917aa06e2a2e1b55_x0_v1_main",
+    "eval_key": "917aa06e2a2e1b5574004b2be26037d1274973541a2bd34bac888e7f7f4f5e13",
+    "files_sha256": {
+     "interface_duals_per_cycle.jsonl": "ee8b2c63b036d111ff8fe22b0b5f601072a415565d5887a1418c4e4a1e33a91b",
+     "network_ipopt_solve_records_append.jsonl": "4954deca37eea2bdb298a8f98b06e460a289c0b506c1f37791dc0c1142423715",
+     "per_cycle_record.jsonl": "6c2a5be1bf88f4ee28a270608c15e064a8967734a54f08257c1df775c3169a06",
+     "s56_cycle_capture.jsonl": "762a8d281a4335185bb337d7ad5b314762d988b3b9208beb4fa221ddd6a0fc9a"
+    },
+    "manifest_class": {
+     "interface_duals_per_cycle.jsonl": "committed",
+     "network_ipopt_solve_records_append.jsonl": "hash-recorded only",
+     "per_cycle_record.jsonl": "committed",
+     "s56_cycle_capture.jsonl": "committed"
+    }
+   }
+  },
+  "what": "cycles 1..46 (A) / 1..107 (B) of the v3 run must reproduce step 4 main's V-1 per-cycle records bitwise, with the declared keys excluded; this also checks that the merged cohort code (7636fa7c) leaves the x0 coupled path unchanged"
+ },
+ "roots": {
+  "campaign_roots": {
+   "calib": {
+    "A": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_after_A_ok/root_inst_A",
+    "B": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_after_A_ok/root_inst_B"
+   }
+  },
+  "main_dir": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_after_A_ok",
+  "root_tag": "v5"
+ },
+ "solves": {
+  "evaluate": 0,
+  "expected_base_at_cap": {
+   "A": 987,
+   "B": 3531
+  },
+  "launcher_parent": 0,
+  "per_round": {
+   "A": 7,
+   "B": 11
+  },
+  "per_run": "per_round x (cycles_run + 1) + every recovery retry actually attempted (credited per failure event by the solve_profile identity)"
+ },
+ "stage": "P5.15 S56 validation step 4 CALIBRATION RE-RUN, spec v4 (Expert decision 1 (a); TASKS order 6b): arm V-1 only on instance A (2025|Winter) and instance B ({2025, 2035} x Summer); x0, alpha 0; certification stop disabled; caps A 140, B 320; prefix 1..46 / 1..107 bitwise against step 4 main V-1; frozen decision rule; interface V upper-bound multipliers captured; C9 fraction-at-limit; SIGTERM-safe launcher record; new roots under step4_calib_v2/",
+ "stop_key": {
+  "eval_key": "not keyed (W98 rule: the cap and the certificate length are spec-level); V-1 eval key = step 4 main's",
+  "harness_commit": "091b7745",
+  "how": "harness wrapper over production _capture_convergence_depth_tail_baseline (called once before cycle 1 when the tail is enabled): minimum_consecutive_converged_cycles 10 -> 10**9; restored after the run; no production edit",
+  "key": "s56_certification_stop_disabled",
+  "reads_of_the_parameter": {
+   "admm_parameters.py": {
+    "23": "default 2",
+    "396": "loaded from the case file",
+    "515-516": "validated >= 1"
+   },
+   "other_production_modules": "none (asserted before any solve by the harness, module-wide scan)",
+   "shared_resources_planning.py": {
+    "3474": "convergence = (consecutive_converged_cycles >= admm_parameters.minimum_consecutive_converged_cycles)  [the stop test]",
+    "3600": "'required_consecutive_cycles': admm_parameters.minimum_consecutive_converged_cycles,  [diagnostics row, reporting]",
+    "3774": "f'{admm_parameters.minimum_consecutive_converged_cycles} | '  [INFO print, reporting]",
+    "8774": "docstring text only (REMOVED: ...)"
+   }
+  },
+  "threshold": 1000000000
+ },
+ "stops": {
+  "harness_fault": "an exception, a guard mismatch, a child exit != 0",
+  "prefix": "a prefix item differs (live monitor, SIGINT to the launcher: the harness interrupt path)",
+  "projection": {
+   "at_cycle": 20,
+   "definition": "t(k) = the time the launcher monitor observed cycle k's capture line; mean s/cycle = (t(20) - t(1)) / 19; projection = (t(1) - t_launch) + mean x (cap - 1), t_launch = the mtime of the child's launch.json; projection > 4.5 h stops B",
+   "instances": [
+    "B"
+   ],
+   "limit_h": 4.5
+  },
+  "sigterm": "an external SIGTERM to the launcher (v4 SigtermHandler): the harness interrupt path (SIGTERM and reap the child, records so far kept), the lock released if this process holds it, the monitor stopped, the launcher record written with the signal times, exit 143. A second SIGTERM is recorded only; one before the launch prevents the launch. SIGKILL cannot be handled (no record; the lock would stay, as in v3)"
+ },
+ "v_continuation": {
+  "status": "none: no continuation beyond the caps (not permitted in v3)"
+ },
+ "v_multiplier_capture": {
+  "file": "s56_interface_v_multipliers.jsonl",
+  "finding_row_or_bound": "the interface V upper limit is a constraint ROW voltage_magnitude_upper_cons (vmag_sqr - slack_up <= v_max^2) on both sides; on the TSO interface bus (PQ) the slack is fixed at 0 in the ADMM model and the vmag / vmag_sqr bounds are relaxed (1.15 / 1.3225), so the row carries the limit alone; on the DSO reference bus the slack is bounded [0, 0] AND vmag <= 1.1, vmag_sqr <= 1.21 are hard variable bounds (and e <= 1.1501), so the limit is held by the row and two coincident bounds (degenerate). All are captured: row dual (model.dual) and ipopt_zU_out of vmag_sqr, vmag, e, with vmag_sqr and e",
+  "harness_commit": "091b7745",
+  "how": "read from the import suffixes production already declares and loads after every solve; pure reads; no NL / solve change (nl_identity_check)",
+  "key": "s56_interface_v_multiplier_capture"
+ },
+ "version": 5,
+ "vi_predictions": {
+  "M1_adopted_tolerance": "decision_rule.operational.M1 (recorded, not a stop)",
+  "also_record": [
+   "terminal-step-to-threshold ratio and terminal Boyd ratios",
+   "local-solve failures",
+   "solve-count identity",
+   "peak RSS (child, IPOPT)",
+   "mean and per-cycle wall",
+   "vm_stat before, hourly, after",
+   "the evaluation record certification fields (structural; not a stop)",
+   "the SIGTERM record (signal times) when a signal arrived",
+   "C9 beside fields (capture count, v3 fraction, multipliers, m x margin)"
+  ],
+  "changed_in_v4": {
+   "C6": {
+    "basis": "TASKS order 6b; the stopped v3 A sidecar (production depth: multiplier median 1e-3-1e-2 on entries below the limit)",
+    "on_failure": "not applicable (retired)",
+    "text": "RETIRED in v4 (not a prediction): the multiplier statistics are recorded beside. v3 text: the V upper-bound multipliers are nonzero (the bound is active) on at least 90 % of interface entries at the terminal cycle."
+   },
+   "C9": {
+    "basis": "step 4 main V-1 records (zero solves, data/SRP1/Results/P515S56/step4_calib_v2/c9_derivation/c9_derivation_20261126T223120.json): at the old exit the at-limit counts within 1e-8 x max(1, 1.1) were A tso 24/648, dso 0/648; B tso 24/1296, dso 0/1296, the SAME on every tail-depth cycle (A {'tso': [24], 'dso': [0]}, B {'tso': [24], 'dso': [0]}) and 0 on every production-depth cycle; the DSO side's smallest tail-depth margin is 1.98e-07 / 2.08e-07 pu (> the tolerance); on the stopped v3 A (cycles 1-38) the sidecar and the capture classify every entry alike",
+    "on_failure": "recorded, not a stop (as v3's C9); reported with the beside fields",
+    "text": "no prediction: the at-limit count and fraction within 1e-8 x max(1, |v_max|) are recorded per (instance, side) at the cap, with step 4's old-exit counts beside."
+   }
+  },
+  "classification": {
+   "must_hold_stop": {
+    "B_projection": "stops.projection (> 4.5 h)",
+    "C1": "the prefix is bitwise (stops.prefix: a difference stops the run)",
+    "harness_fault": "stops.harness_fault",
+    "sigterm": "stops.sigterm (external)"
+   },
+   "recorded_not_stop": [
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "M1",
+    "the decision-rule verdict"
+   ],
+   "retired": [
+    "C6"
+   ]
+  },
+  "recorded": {
+   "C1": "the prefix is bitwise on both instances.",
+   "C10": "if A enters and stays: its measured level (max over k >= k_in of the 2025|Winter Delta P omega-RMS) lies in [3e-5, 2.5e-4] MW. Basis: handback 3, ~1.2-1.3e-4 MW at the allowance's resolution; 9.4e-4 MW at the old exit.",
+   "C2": "A enters and stays, with k_in <= 100 and terminal |e_b(140)| <= 150 EUR. Basis: o1 decays ~0.93 per cycle; price -> 0; the o2 limit was fitted at 95-109 EUR.",
+   "C3": "on B 2035|Summer, the outcome is recorded as competing, with no directional prediction: enters and stays, or not.",
+   "C4": "price_b -> |price_b| <= 50 EUR by the cap on both calibration blocks.",
+   "C5": "peak child RSS <= 4 GiB; mean s/cycle A 18-26, B 38-52.",
+   "C6": "RETIRED in v4 (not a prediction): the multiplier statistics are recorded beside. v3 text: the V upper-bound multipliers are nonzero (the bound is active) on at least 90 % of interface entries at the terminal cycle.",
+   "C7": "A 2025|Winter: o1(140) in [40, 110] EUR. Basis: D1 o1 limit estimates 62.5 (held-out fit), 66.4 (settling_bar), 84.1 (LSQ3) EUR, r ~0.91.",
+   "C8": "A 2025|Winter: o2(140) in [80, 130] EUR. Basis: D1 o2 limit estimates 95.1, 97.2, 108.6 EUR, r ~0.85-0.86.",
+   "C9": "no prediction: the at-limit count and fraction within 1e-8 x max(1, |v_max|) are recorded per (instance, side) at the cap, with step 4's old-exit counts beside. Basis: step 4 main V-1 records (zero solves, data/SRP1/Results/P515S56/step4_calib_v2/c9_derivation/c9_derivation_20261126T223120.json): at the old exit the at-limit counts within 1e-8 x max(1, 1.1) were A tso 24/648, dso 0/648; B tso 24/1296, dso 0/1296, the SAME on every tail-depth cycle (A {'tso': [24], 'dso': [0]}, B {'tso': [24], 'dso': [0]}) and 0 on every production-depth cycle; the DSO side's smallest tail-depth margin is 1.98e-07 / 2.08e-07 pu (> the tolerance); on the stopped v3 A (cycles 1-38) the sidecar and the capture classify every entry alike."
+  },
+  "recorded_failure": "failed predictions are recorded; the stops are only those of stops",
+  "unchanged_verbatim_from_v3": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C7",
+   "C8",
+   "C10",
+   "M1"
+  ]
+ },
+ "why_v2": {
+  "changed": [
+   "version",
+   "predecessor",
+   "why_v2",
+   "roots",
+   "i_arms_instances_cap.runs[*].campaign_root",
+   "v_continuation.how (root name only)"
+  ],
+  "derivation_script": "p515_s56_step4_main_spec_v2_derive.py",
+  "killed_attempt_note": {
+   "path": "data/SRP1/Results/P515S56/step4_main_v1/killed_attempt_v1_note.json",
+   "sha256": "8a89c1d3a7475eda7f4cd6263453a562f96e941297558248c588d600c0a1866e"
+  },
+  "launcher_change": "p515_s56_step4_main.py takes MAIN_DIR, ROOT_TAG and the absolute campaign roots from this spec's roots block (apply_spec_roots); nothing else changed. Launcher records, logs, vm_stat snapshots and look-40 files go to roots.main_dir",
+  "reason": "relaunch of the step 4 main run (author authorization 2026-11-23, inside the existing 10-20 h). The v1 attempt (instance B, step4_main_v1/campaign_s56s4main_v1_main_B, launched 14:47:08 UTC) was killed by the Claude session exit before cycle 1; its root is preserved and committed (4e6bb1d3), so v1's roots cannot be reused (write-once)",
+  "unchanged": "everything else, verbatim from v1 (arms, instances, predictions, cap, cycle-40 look, continuation)"
+ },
+ "why_v3": {
+  "changed_in_i_arms_instances_cap": [
+   "i_arms_instances_cap.arms",
+   "i_arms_instances_cap.cap",
+   "i_arms_instances_cap.runs",
+   "i_arms_instances_cap.execution_order",
+   "i_arms_instances_cap.stopping",
+   "i_arms_instances_cap.v2_declaration"
+  ],
+  "changed_top_level": [
+   "version",
+   "predecessor",
+   "why_v3",
+   "stage",
+   "authority",
+   "cites",
+   "roots",
+   "cap",
+   "labels",
+   "launcher",
+   "harness",
+   "solves",
+   "concurrency_per_campaign",
+   "failure_policy",
+   "not_permitted",
+   "iv_cycle40_look",
+   "v_continuation",
+   "vi_predictions",
+   "m3",
+   "prefix_gate",
+   "stops",
+   "captures",
+   "decision_rule",
+   "nl_identity_check",
+   "stop_key",
+   "v_multiplier_capture",
+   "evaluation"
+  ],
+  "derivation_script": "p515_s56_step4_calib_spec_v3_derive.py",
+  "reason": "Expert handback 3 decision 1 (a) APPROVED (TASKS.md \"Expert rulings on handback 3 (2026-11-23)\" item 1): the per-block allowance cannot be reached at production certification; re-run V-1 with the certification stop disabled to a declared cap",
+  "unchanged_checked_equal": [
+   "ii_central_and_allowance",
+   "iii_tail_depth_only",
+   "objective_convention",
+   "memory_rule",
+   "measured_vs_projected",
+   "kind",
+   "coupling_gates_literals_source",
+   "i_arms_instances_cap.alpha",
+   "i_arms_instances_cap.configuration",
+   "i_arms_instances_cap.instances",
+   "i_arms_instances_cap.required_consecutive_cycles",
+   "i_arms_instances_cap.sigma_fixed_expected",
+   "i_arms_instances_cap.x0"
+  ]
+ },
+ "why_v4": {
+  "changed_deep": [
+   "decision_rule.operational.C6",
+   "decision_rule.operational.C9",
+   "decision_rule.c9",
+   "stops.sigterm"
+  ],
+  "changed_in_i_arms_instances_cap": [
+   "i_arms_instances_cap.runs"
+  ],
+  "changed_top_level": [
+   "version",
+   "predecessor",
+   "why_v4",
+   "stage",
+   "authority",
+   "cites",
+   "roots",
+   "harness",
+   "failure_policy",
+   "not_permitted",
+   "captures",
+   "collision_scan",
+   "nl_identity_check",
+   "vi_predictions",
+   "evaluation"
+  ],
+  "derivation_script": "p515_s56_step4_calib_spec_v4_derive.py",
+  "differences_v3_to_v4": [
+   "roots: main_dir step4_calib_v1 -> step4_calib_v2, root_tag v3 -> v4, campaign roots campaign_s56s4calib_v4_calib_A / _B (and i_arms_instances_cap.runs[*].campaign_root)",
+   "decision_rule.operational.C6: the nonzero-multiplier prediction is RETIRED; its statistics are recorded beside, formula unchanged",
+   "decision_rule.operational.C9 + decision_rule.c9: tolerance 1e-6 x max(1, v_max) -> the frozen D-3 tolerance 1e-8 x max(1, |v_max|); comparison [0.10, 0.40] -> decision_rule.c9.comparison (option d_recorded_only)",
+   "vi_predictions: C6 retired, C9 re-written with basis and on_failure; classification must-hold (stop) vs recorded; C1-C5, C7, C8, C10 and M1 verbatim",
+   "stops.sigterm (new): an external SIGTERM -> the harness interrupt path, lock released, launcher record written, exit 143; the run is reported as stopped by an external signal",
+   "failure_policy: + the SIGTERM stop",
+   "captures: + required_quantities (the launcher refuses, naming the quantity, when a capture path is missing)",
+   "collision_scan (new): identifiers, name-scan root, predecessor main dirs, what is searched",
+   "not_permitted: + writes into step4_calib_v1/ (v3 root and the stopped A partial)",
+   "harness: the current harness sha256 (4 harness commits since v3, EV-plan keys only, default absent); the calibration entry's eval key is re-checked at zero solves",
+   "nl_identity_check: v3's evidence kept; + the v4 zero-solve re-check on the current harness",
+   "cites: + v3 spec, the stopped-A note, the C9 derivation, the v4 harness re-check; v3's cites verbatim",
+   "evaluation.output: step4_calib_v2",
+   "stage, authority: v4 wording"
+  ],
+  "kept_from_v3_explicitly": [
+   "caps A 140 / B 320",
+   "prefix 46 / 107 bitwise and its excluded keys",
+   "the frozen decision rule (verbatim)",
+   "M1 at the adopted tolerance (v3 text)",
+   "o2 = Q - price + dual, diagnostic only (v3 text)",
+   "the B 4.5 h projection stop",
+   "C1-C5, C7, C8, C10",
+   "serial A then B, one lock per checkout"
+  ],
+  "reason": "TASKS.md order 6b (author, 2026-11-26, on report (ii)): calibration (a) re-run spec v4 -- new roots (v3's A root exists); C6 re-defined -> C9 fraction-at-limit as the discriminating test, since production-depth IPOPT returns V multipliers 1e-4-3e-3 on entries below 1.1 pu; launcher SIGTERM handler so the monitor record survives an external kill; caps 140 / 320 and the Expert's frozen decision rule unchanged",
+  "unchanged_checked_equal": [
+   "ii_central_and_allowance",
+   "iii_tail_depth_only",
+   "objective_convention",
+   "memory_rule",
+   "measured_vs_projected",
+   "kind",
+   "coupling_gates_literals_source",
+   "cap",
+   "labels",
+   "launcher",
+   "solves",
+   "concurrency_per_campaign",
+   "v_continuation",
+   "prefix_gate",
+   "stop_key",
+   "v_multiplier_capture",
+   "i_arms_instances_cap.alpha",
+   "i_arms_instances_cap.arms",
+   "i_arms_instances_cap.cap",
+   "i_arms_instances_cap.configuration",
+   "i_arms_instances_cap.execution_order",
+   "i_arms_instances_cap.instances",
+   "i_arms_instances_cap.required_consecutive_cycles",
+   "i_arms_instances_cap.sigma_fixed_expected",
+   "i_arms_instances_cap.stopping",
+   "i_arms_instances_cap.v2_declaration",
+   "i_arms_instances_cap.x0",
+   "decision_rule.verbatim",
+   "decision_rule.K_old",
+   "stops.prefix",
+   "stops.harness_fault",
+   "stops.projection"
+  ]
+ },
+ "why_v5": {
+  "allowed_change_categories": {
+   "<code pin>.sha256": "pins",
+   "collision_scan\\.identifiers\\.\\d+": "identifiers",
+   "i_arms_instances_cap\\.runs\\.\\d+\\.campaign_root": "roots",
+   "predecessor(\\..+)?": "predecessor",
+   "roots\\.campaign_roots\\.calib\\.(A|B)": "roots",
+   "roots\\.root_tag": "roots",
+   "version": "predecessor",
+   "why_v5(\\..+)?": "predecessor"
+  },
+  "code_pins_repinned": {
+   "cites.evaluator_step4": {
+    "changed": false,
+    "path": "p515_s56_step4_main_evaluate.py",
+    "v4": "cb24ec1123dd4e9d2817c5dc7eb7a6b8f2fd1d774eeb9f30bac20c4087fddd85",
+    "v5": "cb24ec1123dd4e9d2817c5dc7eb7a6b8f2fd1d774eeb9f30bac20c4087fddd85"
+   },
+   "cites.postdiag_script": {
+    "changed": false,
+    "path": "p515_s56_step4_postdiag.py",
+    "v4": "20eb85808b66209a4fc1716e4ee68c707fee79e50f1c40e2331fb0db4f934a71",
+    "v5": "20eb85808b66209a4fc1716e4ee68c707fee79e50f1c40e2331fb0db4f934a71"
+   },
+   "cites.smoke_launcher": {
+    "changed": false,
+    "path": "p515_s56_step4_smoke.py",
+    "v4": "2a9d2981cbeb33bc11356f9cbc1be56bb1b5971b3476248ce775595897257a48",
+    "v5": "2a9d2981cbeb33bc11356f9cbc1be56bb1b5971b3476248ce775595897257a48"
+   },
+   "coupling_gates_literals_source": {
+    "changed": false,
+    "path": "p515_s56_coupling_gates.py",
+    "v4": "b46faf10bd2ffa0072061d6c19829bbcd08083c7b9ada9bb3fb38dc7ea61b3fb",
+    "v5": "b46faf10bd2ffa0072061d6c19829bbcd08083c7b9ada9bb3fb38dc7ea61b3fb"
+   },
+   "harness": {
+    "changed": false,
+    "path": "p515_s44_campaign_harness.py",
+    "v4": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+    "v5": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29"
+   }
+  },
+  "code_sha256_at_freeze": {
+   "p515_s56_step4_calib.py": "5920a19d58f0998cf06ce595a932d71570aae7041fd8e5a7b49635d42498c086",
+   "p515_s56_step4_calib_evaluate.py": "71b8cb898263a3bf63c1bcdb5e90b15ff7fc32611ea2646097e1847dc1617b65",
+   "p515_s56_step4_calib_spec_v5_derive.py": "4dda0b239323246ff9aeec511edc4f637df4d47e299c35a7cd816b9751c70b1b"
+  },
+  "derivation_script": "p515_s56_step4_calib_spec_v5_derive.py",
+  "git_head_at_freeze": "a0ad7a8bf10fca9e602ab3c5d47970a61c3455b6",
+  "kept_from_v4_explicitly": [
+   "caps A 140 / B 320",
+   "instances A (2025|Winter) and B ({2025, 2035} x Summer)",
+   "prefix 46 / 107 bitwise and its excluded keys",
+   "C9 recorded only (option d)",
+   "the Expert's frozen decision rule (verbatim)",
+   "required quantities",
+   "every prediction (C1-C10, M1)",
+   "B projection stop 4.5 h at cycle 20",
+   "SIGTERM handling (stops.sigterm)",
+   "serial A then B, one lock per checkout",
+   "main dir step4_calib_v2/",
+   "the v4-worded prose, verbatim"
+  ],
+  "launcher_change_6g": "p515_s56_step4_calib.py: collision_scan(spec, inst) checks only the launched / checked instance's campaign root absent; B is refused at --run unless A's launcher record exists and is ok by record_ok (= calib_record_ok of s56_overnight_queue.sh: no error, exit 0 at the cap, post-run prefix gate held, no declared stop, no guard failure, no SIGTERM); --check reports per instance: an existing record as recorded_ok / recorded_not_ok (refusal), otherwise the pre-launch assertions, and for B before A has run (no A record, A root absent) launchable_after_A (not a refusal), after A ok launchable, A record not ok or A root without a record: refused. collision_scan.searched (\"the campaign roots' existence\") is read per instance: each launch checks its own root",
+  "non_code_pins_checked_on_disk": [
+   "cites.c9_derivation",
+   "cites.d3_tolerance_spec_ff466289",
+   "cites.design",
+   "cites.diag_results",
+   "cites.diag_spec_ff466289",
+   "cites.handback_3",
+   "cites.harness_checks_compare",
+   "cites.harness_checks_manifest",
+   "cites.harness_checks_nokey",
+   "cites.harness_recheck_v4_compare",
+   "cites.plan_v4",
+   "cites.smoke_evaluation",
+   "cites.smoke_spec_v2",
+   "cites.spec_v3",
+   "cites.step4_main_evaluation",
+   "cites.step4_main_v2_manifest",
+   "cites.step4_main_v2_spec",
+   "cites.step4_postdiag_report",
+   "cites.step4_postdiag_results",
+   "cites.step4_postdiag_spec",
+   "cites.step4_result_report",
+   "cites.stopped_A_note",
+   "decision_rule.c9.derivation.evidence",
+   "decision_rule.c9.tolerance_source",
+   "i_arms_instances_cap.instances.A.record",
+   "i_arms_instances_cap.instances.B.record",
+   "nl_identity_check.compare",
+   "nl_identity_check.manifest",
+   "nl_identity_check.nokey",
+   "nl_identity_check.v4_recheck_current_harness.compare",
+   "predecessor",
+   "why_v2.killed_attempt_note"
+  ],
+  "reason": "TASKS.md order 6g (2026-11-29): v4 cannot launch -- (a) committed 6f tests-v1 files (fixed_plan_tests_v1/fixed_plan_tests.json, manifest_sha256.json) and five untracked stubs (fixed_plan_tests_v1/f10/*/calib/frozen_step4_calib_spec_v4_test.json) carry the v4 identifier frozen_step4_calib_spec_v4_, so the v4 collision scan refuses A and B (tracked_artefacts, file_names); (b) the v4 launcher checked every campaign root absent, so B was refused once A had run. (a): avoided by renaming to v5 (no file deleted or moved); (b): fixed in the launcher",
+  "renamed": {
+   "campaign_ids": {
+    "A": [
+     "s56s4calib_v4_calib_A",
+     "zq6g663eeff35933_id0_"
+    ],
+    "B": [
+     "s56s4calib_v4_calib_B",
+     "zq6g663eeff35933_id1_"
+    ]
+   },
+   "campaign_roots": {
+    "A": [
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v4_calib_A",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/campaign_zq6g663eeff35933_id0_"
+    ],
+    "B": [
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v4_calib_B",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/campaign_zq6g663eeff35933_id1_"
+    ]
+   },
+   "collision_scan_identifiers": [
+    [
+     "s56s4calib_v4_calib_A",
+     "s56s4calib_v4_calib_B",
+     "step4_calib_v2",
+     "frozen_step4_calib_spec_v4_"
+    ],
+    [
+     "zq6g663eeff35933_id0_",
+     "zq6g663eeff35933_id1_",
+     "step4_calib_v2",
+     "zq6g663eeff35933_id2_"
+    ]
+   ],
+   "launcher_records": {
+    "A": [
+     "v4_calib_A_launcher.json",
+     "v5_calib_A_launcher.json"
+    ],
+    "B": [
+     "v4_calib_B_launcher.json",
+     "v5_calib_B_launcher.json"
+    ]
+   },
+   "root_tag": [
+    "v4",
+    "v5"
+   ],
+   "spec_file_prefix": [
+    "frozen_step4_calib_spec_v4_",
+    "zq6g663eeff35933_id2_"
+   ]
+  },
+  "tasks_sha256_at_freeze": "b5412ad115762b15cd32ba282d0e4f3aa909a29f1e9a0ff76819a4a83be86cf4",
+  "v4_records_absent_at_freeze": {
+   "A": true,
+   "B": true
+  },
+  "v4_roots_absent_at_freeze": {
+   "A": true,
+   "B": true
+  }
+ }
+}

@@ -6,11 +6,13 @@
 #   2  ladder_3x_v1            launch (the fixed-plan module p515_s56_fixed_plan.py)          success: exit 0
 #   3  ladder_1p5x_v1          launch (the fixed-plan module)                                  success: exit 0
 #   4  phase2x_notv_v1         launch (the fixed-plan module)                                  success: exit 0
-#   5  calibration A           p515_s56_step4_calib.py --run, spec frozen_step4_calib_spec_v4_cd6e4c52.json   exit 0
+#   5  calibration A           p515_s56_step4_calib.py --run, spec frozen_step4_calib_spec_v5_3f7246f9.json   exit 0
 #   6  calibration B           the same, instance B (the launcher refuses B unless A's record is ok)          exit 0
+#   (6g, 2026-11-29: spec v4 cd6e4c52 -> v5 3f7246f9; record / log names v5_calib_<inst>_*, CALIB_TAG. The launcher's
+#   --check passes B before A has run (launchable_after_A) and after A's record is ok (A recorded_ok, B launchable).)
 # Before each calibration launch the queue runs the launcher's own read-only `--check --spec S` (zero solves, writes
 # nothing; logs in $RESULTS/s56_overnight_queue_logs/) and stops (exit 65) when it fails: a launcher REFUSAL writes the
-# write-once launcher record, which would block that instance under spec v4 for good.
+# write-once launcher record, which would block that instance under its spec for good.
 # A step runs only if every earlier step succeeded; the queue stops at the first non-success code and prints it.
 # RE-RUNNABLE after an interruption (each launcher's own resume rules; no log is ever overwritten):
 #   - a phase step whose root holds results is DONE: skipped if it terminated 'confirmation_complete', else the queue
@@ -35,7 +37,7 @@
 #
 # Environment (defaults = the real queue; the zero-solve test sets them to stub roots):
 #   S56Q_REPO, S56Q_PY, S56Q_RESULTS (parent of the four phase roots), S56Q_PHASE_EXTRA (test: --lock-path),
-#   S56Q_CALIB_DIR, S56Q_CALIB_SPEC, S56Q_CALIB_SCRIPT, S56Q_GIT_CHECK_DIR, S56Q_EVAL_MIB, S56Q_CALIB_A_MIB,
+#   S56Q_CALIB_DIR, S56Q_CALIB_SPEC, S56Q_CALIB_TAG, S56Q_CALIB_SCRIPT, S56Q_GIT_CHECK_DIR, S56Q_EVAL_MIB, S56Q_CALIB_A_MIB,
 #   S56Q_CALIB_B_MIB, S56Q_LOCK_DIR, S56Q_NO_CAFFEINATE (test only: run without caffeinate)
 set -u
 CHECK_ONLY=0
@@ -46,7 +48,8 @@ PY="${S56Q_PY:-/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python}"
 RESULTS="${S56Q_RESULTS:-data/SRP1/Results/P515S56}"
 PHASE_EXTRA="${S56Q_PHASE_EXTRA:-}"
 CALIB_DIR="${S56Q_CALIB_DIR:-data/SRP1/Results/P515S56/step4_calib_v2}"
-CALIB_SPEC="${S56Q_CALIB_SPEC:-$CALIB_DIR/frozen_step4_calib_spec_v4_cd6e4c52.json}"
+CALIB_SPEC="${S56Q_CALIB_SPEC:-$CALIB_DIR/frozen_step4_calib_spec_v5_3f7246f9.json}"
+CALIB_TAG="${S56Q_CALIB_TAG:-v5}"   # the spec's root tag: launcher records / logs ${CALIB_TAG}_calib_<inst>_*
 CALIB_SCRIPT="${S56Q_CALIB_SCRIPT:-p515_s56_step4_calib.py}"
 GIT_CHECK_DIR="${S56Q_GIT_CHECK_DIR:-$REPO}"
 EVAL_MIB="${S56Q_EVAL_MIB:-550}"
@@ -99,7 +102,7 @@ ok = (r.get("error") is None and rs.get("all_exit_0") is True and rs.get("reache
 print(1 if ok else 0)' "$1"
 }
 phase_done() { [ "$(phase_reason "$RESULTS/$1")" = "confirmation_complete" ]; }
-calib_done() { [ -f "$CALIB_DIR/v4_calib_${1}_launcher.json" ] && [ "$(calib_record_ok "$CALIB_DIR/v4_calib_${1}_launcher.json")" = 1 ]; }
+calib_done() { [ -f "$CALIB_DIR/${CALIB_TAG}_calib_${1}_launcher.json" ] && [ "$(calib_record_ok "$CALIB_DIR/${CALIB_TAG}_calib_${1}_launcher.json")" = 1 ]; }
 
 # ---- refusals before step 1 ------------------------------------------------------------------------------------------
 dirty=$(git -C "$GIT_CHECK_DIR" status --porcelain --untracked-files=no 2>&1)
@@ -136,9 +139,9 @@ if [ "$CHECK_ONLY" = 1 ]; then
         else say "check step $k $name: would run $script launch 001 (spec $(ls "$root" | grep '^phase_spec_' | tr '\n' ' '))"; fi
     done
     for inst in A B; do
-        k=$((k+1)); rec="$CALIB_DIR/v4_calib_${inst}_launcher.json"
+        k=$((k+1)); rec="$CALIB_DIR/${CALIB_TAG}_calib_${inst}_launcher.json"
         if [ -f "$rec" ]; then say "check step $k calibration $inst: record exists (ok: $(calib_record_ok "$rec"))"
-        elif [ -e "$CALIB_DIR/v4_calib_${inst}_launch_stdout.log" ]; then say "check step $k calibration $inst: logs without a record (the queue would stop: exit 3)"
+        elif [ -e "$CALIB_DIR/${CALIB_TAG}_calib_${inst}_launch_stdout.log" ]; then say "check step $k calibration $inst: logs without a record (the queue would stop: exit 3)"
         else
             out=$("$PY" -u "$CALIB_SCRIPT" --check --spec "$CALIB_SPEC" 2>&1); prc=$?
             say "check step $k calibration $inst: would run $CALIB_SCRIPT --run --spec $CALIB_SPEC --instance $inst after its pre-check (the launcher's --check, now: exit $prc$([ $prc -ne 0 ] && echo ' -- the queue would stop here, exit 65'))"
@@ -178,7 +181,7 @@ phase_step() {   # k name script
     return $rc
 }
 calib_step() {   # k instance
-    local k="$1" inst="$2" rec="$CALIB_DIR/v4_calib_${2}_launcher.json" out="$CALIB_DIR/v4_calib_${2}_launch_stdout.log" rc
+    local k="$1" inst="$2" rec="$CALIB_DIR/${CALIB_TAG}_calib_${2}_launcher.json" out="$CALIB_DIR/${CALIB_TAG}_calib_${2}_launch_stdout.log" rc
     if [ -f "$rec" ]; then
         if [ "$(calib_record_ok "$rec")" = 1 ]; then
             say "step $k calibration $inst: launcher record exists and is ok: skipped"
@@ -200,7 +203,7 @@ calib_step() {   # k instance
         return 65
     fi
     say "step $k calibration $inst: pre-check ok; start"
-    "$PY" -u "$CALIB_SCRIPT" --run --spec "$CALIB_SPEC" --instance "$inst" > "$out" 2> "$CALIB_DIR/v4_calib_${inst}_launch_stderr.log"
+    "$PY" -u "$CALIB_SCRIPT" --run --spec "$CALIB_SPEC" --instance "$inst" > "$out" 2> "$CALIB_DIR/${CALIB_TAG}_calib_${inst}_launch_stderr.log"
     rc=$?
     say "step $k calibration $inst: exit $rc"
     return $rc

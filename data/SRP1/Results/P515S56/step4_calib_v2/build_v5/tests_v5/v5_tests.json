@@ -1,0 +1,862 @@
+{
+ "schema": "p515_s56_step4_calib_v5_tests_v1",
+ "utc_start": "2026-11-29T22:35:26.335025+00:00",
+ "spec": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/frozen_step4_calib_spec_v5_3f7246f9.json",
+  "sha256": "3f7246f96cf2b97d3fe7ac481a08f728cee86f6aea043bb4d9a3ebaa064449cf"
+ },
+ "script": "p515_s56_step4_calib_v5_tests.py",
+ "script_sha256": "4356da7170ef74bcd9a6061934a45ab85918fe779a11db2a18c04185edec9794",
+ "launcher_sha256": "5920a19d58f0998cf06ce595a932d71570aae7041fd8e5a7b49635d42498c086",
+ "evaluator_sha256": "71b8cb898263a3bf63c1bcdb5e90b15ff7fc32611ea2646097e1847dc1617b65",
+ "derive_sha256": "4dda0b239323246ff9aeec511edc4f637df4d47e299c35a7cd816b9751c70b1b",
+ "queue_sha256": "f41045e605ba9a988294d3aa3f9806b56f783e6e6e64e7ddae61ba8b8fe317a4",
+ "git_head": "a0ad7a8bf10fca9e602ab3c5d47970a61c3455b6",
+ "scratch_dir": "/private/tmp/claude-501/-Users-micaelsimoes-Projects-share-resource-planning-no-esso-degradation/e2b75b66-5876-478c-8406-61146cba3204/scratchpad/tests_v5_scratch",
+ "errors": {},
+ "checks": {
+  "W1.version_5": true,
+  "W1.predecessor_v4_cd6e4c52": true,
+  "W1.diff_only_allowed_categories": true,
+  "W1.changed_paths_outside_why_v5_as_expected": true,
+  "W1.byte_equal_v4:cap": true,
+  "W1.byte_equal_v4:decision_rule": true,
+  "W1.byte_equal_v4:vi_predictions": true,
+  "W1.byte_equal_v4:stops": true,
+  "W1.byte_equal_v4:prefix_gate": true,
+  "W1.byte_equal_v4:captures": true,
+  "W1.byte_equal_v4:objective_convention": true,
+  "W1.byte_equal_v4:ii_central_and_allowance": true,
+  "W1.byte_equal_v4:iii_tail_depth_only": true,
+  "W1.byte_equal_v4:solves": true,
+  "W1.byte_equal_v4:stop_key": true,
+  "W1.byte_equal_v4:v_multiplier_capture": true,
+  "W1.byte_equal_v4:failure_policy": true,
+  "W1.byte_equal_v4:not_permitted": true,
+  "W1.byte_equal_v4:stage": true,
+  "W1.byte_equal_v4:authority": true,
+  "W1.byte_equal_v4:evaluation": true,
+  "W1.byte_equal_v4:nl_identity_check": true,
+  "W1.byte_equal_v4:why_v4": true,
+  "W1.byte_equal_v4:i_arms_instances_cap.instances": true,
+  "W1.byte_equal_v4:i_arms_instances_cap.arms": true,
+  "W1.byte_equal_v4:i_arms_instances_cap.configuration": true,
+  "W1.byte_equal_v4:i_arms_instances_cap.cap": true,
+  "W1.byte_equal_v4:collision_scan.name_scan_root": true,
+  "W1.byte_equal_v4:collision_scan.predecessor_main_dirs": true,
+  "W1.byte_equal_v4:collision_scan.searched": true,
+  "W1.byte_equal_v4:roots.main_dir": true,
+  "W1.caps_140_320": true,
+  "W1.c9_recorded_only": true,
+  "W1.projection_4.5h_cycle_20": true,
+  "W1.roots_v5": true,
+  "W1.identifiers_v5": true,
+  "W1.derivation_script_v5": true,
+  "W1.build_diff_equals_recomputed": true,
+  "W2.check_exit_0": true,
+  "W2.A_launchable": true,
+  "W2.B_launchable_after_A": true,
+  "W2.required_quantities_all_held": true,
+  "W2.root_scope_per_instance": true,
+  "W2.scans_pass": true,
+  "W3.A_refused_root_absent_A": true,
+  "W3.check_report_A_refused": true,
+  "W5.absent.run_refused": true,
+  "W5.absent.check_refused_A_root_present": true,
+  "W5.absent.check_report_B_refused": true,
+  "W4.B_root_check_passes_with_A_root_present": true,
+  "W7.no_instance_checks_every_root_as_v4": true,
+  "W5.record_ok_equals_queue_calib_record_ok:ok": true,
+  "W4.run_mode_B_allowed_with_A_record_ok": true,
+  "W4.check_mode_B_allowed_with_A_record_ok": true,
+  "W4.check_report_A_recorded_ok_B_launchable": true,
+  "W6.B_refused_root_absent_B": true,
+  "W6.check_report_B_refused": true,
+  "W5.not_ok.error.refused_run_and_check": true,
+  "W5.record_ok_equals_queue_calib_record_ok:error": true,
+  "W5.not_ok.error.check_report_A_recorded_not_ok_B_refused": true,
+  "W5.not_ok.exit_not_0.refused_run_and_check": true,
+  "W5.record_ok_equals_queue_calib_record_ok:exit_not_0": true,
+  "W5.not_ok.exit_not_0.check_report_A_recorded_not_ok_B_refused": true,
+  "W5.not_ok.cap_not_reached.refused_run_and_check": true,
+  "W5.record_ok_equals_queue_calib_record_ok:cap_not_reached": true,
+  "W5.not_ok.cap_not_reached.check_report_A_recorded_not_ok_B_refused": true,
+  "W5.not_ok.prefix_not_held.refused_run_and_check": true,
+  "W5.record_ok_equals_queue_calib_record_ok:prefix_not_held": true,
+  "W5.not_ok.prefix_not_held.check_report_A_recorded_not_ok_B_refused": true,
+  "W5.not_ok.stop_fired.refused_run_and_check": true,
+  "W5.record_ok_equals_queue_calib_record_ok:stop_fired": true,
+  "W5.not_ok.stop_fired.check_report_A_recorded_not_ok_B_refused": true,
+  "W5.not_ok.guard_failure.refused_run_and_check": true,
+  "W5.record_ok_equals_queue_calib_record_ok:guard_failure": true,
+  "W5.not_ok.guard_failure.check_report_A_recorded_not_ok_B_refused": true,
+  "W5.not_ok.sigterm.refused_run_and_check": true,
+  "W5.record_ok_equals_queue_calib_record_ok:sigterm": true,
+  "W5.not_ok.sigterm.check_report_A_recorded_not_ok_B_refused": true,
+  "W5.not_ok.refusal_record.refused_run_and_check": true,
+  "W5.record_ok_equals_queue_calib_record_ok:refusal_record": true,
+  "W5.not_ok.refusal_record.check_report_A_recorded_not_ok_B_refused": true,
+  "W5.before_A.check_mode_pending_not_refusal": true,
+  "W5.before_A.run_mode_refused": true,
+  "W7.own_main_dir_excluded_from_name_scan": true,
+  "W7.sibling_flagged_by_name": true,
+  "W8.real_tree.v4_fails_tracked_and_names": true,
+  "W8.real_tree.v5_passes": true,
+  "W8.copy.v4_fails_tracked_and_names": true,
+  "W8.copy.v5_passes": true,
+  "W9.before_A.exit_0": true,
+  "W9.before_A.status": true,
+  "W9.after_A_ok.exit_0": true,
+  "W9.after_A_ok.status": true,
+  "W9.A_root_without_record.exit_2": true,
+  "W9.A_root_without_record.status": true,
+  "W9.A_record_not_ok.exit_2": true,
+  "W9.A_record_not_ok.status": true,
+  "W10.run_calls_b_after_a_run_mode": true,
+  "W10.prelaunch_passes_instance_to_collision_scan": true,
+  "W10.check_uses_check_report": true,
+  "W10.run_record_path_equals_launcher_record_path": true,
+  "W11.dryrun_exit_0": true,
+  "W11.equal_v4_frozen_dryrun:instances": true,
+  "W11.equal_v4_frozen_dryrun:predictions": true,
+  "W11.equal_v4_frozen_dryrun:decision_rule_verdict": true,
+  "W11.guard_zero": true,
+  "W12.real_v5_roots_records_logs_absent_before_and_after": true,
+  "W12.step4_calib_v1_unchanged": true,
+  "W13.no_synthetic_file_carries_a_v5_identifier": true
+ },
+ "detail": {
+  "W1.changed_paths_outside_why_v5": [
+   "collision_scan.identifiers.0",
+   "collision_scan.identifiers.1",
+   "collision_scan.identifiers.3",
+   "i_arms_instances_cap.runs.0.campaign_root",
+   "i_arms_instances_cap.runs.1.campaign_root",
+   "predecessor.path",
+   "predecessor.relation",
+   "predecessor.sha256",
+   "roots.campaign_roots.calib.A",
+   "roots.campaign_roots.calib.B",
+   "roots.root_tag",
+   "version"
+  ],
+  "W1.n_changed_paths": 120,
+  "W1.diff_only_allowed_categories": [],
+  "W1.changed_paths_outside_why_v5_as_expected": [],
+  "W1.pins_changed": [],
+  "W1.projection_4.5h_cycle_20": {
+   "at_cycle": 20,
+   "definition": "t(k) = the time the launcher monitor observed cycle k's capture line; mean s/cycle = (t(20) - t(1)) / 19; projection = (t(1) - t_launch) + mean x (cap - 1), t_launch = the mtime of the child's launch.json; projection > 4.5 h stops B",
+   "instances": [
+    "B"
+   ],
+   "limit_h": 4.5
+  },
+  "W2.payload": {
+   "A": {
+    "refusals": [],
+    "n_checks": 9,
+    "required_quantities": {
+     "C9_inputs": true,
+     "e_b": true,
+     "interface_V_upper_multipliers": true,
+     "interface_dP_omega_rms": true,
+     "o1": true,
+     "o2": true,
+     "per_cycle_records": true,
+     "tail_depth_rule": true,
+     "terminal_step_to_threshold": true
+    },
+    "collision_scan": {
+     "root_absent:A": true,
+     "tracked_artefacts": true,
+     "file_names": true,
+     "main_dir_not_a_predecessor": true
+    },
+    "status": "launchable"
+   },
+   "B": {
+    "refusals": [],
+    "n_checks": 9,
+    "required_quantities": {
+     "C9_inputs": true,
+     "e_b": true,
+     "interface_V_upper_multipliers": true,
+     "interface_dP_omega_rms": true,
+     "o1": true,
+     "o2": true,
+     "per_cycle_records": true,
+     "tail_depth_rule": true,
+     "terminal_step_to_threshold": true
+    },
+    "collision_scan": {
+     "root_absent:B": true,
+     "tracked_artefacts": true,
+     "file_names": true,
+     "main_dir_not_a_predecessor": true
+    },
+    "b_after_a": {
+     "a_launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/v5_calib_A_launcher.json",
+     "a_record_exists": false,
+     "a_root_exists": false,
+     "a_record_ok": null,
+     "mode": "check",
+     "b": "launchable_after_A (A has not run; --run --instance B is refused until A's record is ok)"
+    },
+    "status": "launchable_after_A"
+   }
+  },
+  "W2.check_exit_0": 0,
+  "W2.A_launchable": [],
+  "W2.B_launchable_after_A": [
+   "launchable_after_A",
+   []
+  ],
+  "W3.A_refused_root_absent_A": [
+   "collision scan check root_absent:A failed: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/root_inst_A exists"
+  ],
+  "W3.check_report_A_refused": {
+   "refusals": [
+    "collision scan check root_absent:A failed: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/root_inst_A exists"
+   ],
+   "n_checks": 9,
+   "required_quantities": {
+    "C9_inputs": true,
+    "e_b": true,
+    "interface_V_upper_multipliers": true,
+    "interface_dP_omega_rms": true,
+    "o1": true,
+    "o2": true,
+    "per_cycle_records": true,
+    "tail_depth_rule": true,
+    "terminal_step_to_threshold": true
+   },
+   "collision_scan": {
+    "root_absent:A": false,
+    "tracked_artefacts": true,
+    "file_names": true,
+    "main_dir_not_a_predecessor": true
+   },
+   "status": "refused"
+  },
+  "W5.absent.run_refused": [
+   {
+    "a_launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records/v5_calib_A_launcher.json",
+    "a_record_exists": false,
+    "a_root_exists": true,
+    "a_record_ok": null,
+    "mode": "run",
+    "b": "refused (no A launcher record, A's root exists)"
+   },
+   "instance B runs only after instance A (no A launcher record; A's root exists: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/root_inst_A)"
+  ],
+  "W5.absent.check_refused_A_root_present": [
+   {
+    "a_launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records/v5_calib_A_launcher.json",
+    "a_record_exists": false,
+    "a_root_exists": true,
+    "a_record_ok": null,
+    "mode": "check",
+    "b": "refused (no A launcher record, A's root exists)"
+   },
+   "instance B runs only after instance A (no A launcher record; A's root exists: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/root_inst_A)"
+  ],
+  "W5.absent.check_report_B_refused": {
+   "refusals": [
+    "instance B runs only after instance A (no A launcher record; A's root exists: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/root_inst_A)"
+   ],
+   "n_checks": 9,
+   "required_quantities": {
+    "C9_inputs": true,
+    "e_b": true,
+    "interface_V_upper_multipliers": true,
+    "interface_dP_omega_rms": true,
+    "o1": true,
+    "o2": true,
+    "per_cycle_records": true,
+    "tail_depth_rule": true,
+    "terminal_step_to_threshold": true
+   },
+   "collision_scan": {
+    "root_absent:B": true,
+    "tracked_artefacts": true,
+    "file_names": true,
+    "main_dir_not_a_predecessor": true
+   },
+   "b_after_a": {
+    "a_launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records/v5_calib_A_launcher.json",
+    "a_record_exists": false,
+    "a_root_exists": true,
+    "a_record_ok": null,
+    "mode": "check",
+    "b": "refused (no A launcher record, A's root exists)"
+   },
+   "status": "refused"
+  },
+  "W4.B_root_check_passes_with_A_root_present": [
+   [
+    "B"
+   ],
+   []
+  ],
+  "W7.no_instance_checks_every_root_as_v4": [
+   "collision scan check root_absent:A failed: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/root_inst_A exists"
+  ],
+  "W4.run_mode_B_allowed_with_A_record_ok": [
+   {
+    "a_launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records/v5_calib_A_launcher.json",
+    "a_record_exists": true,
+    "a_root_exists": true,
+    "a_record_ok": true,
+    "mode": "run",
+    "b": "launchable (A record ok)"
+   },
+   null
+  ],
+  "W4.check_mode_B_allowed_with_A_record_ok": [
+   {
+    "a_launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records/v5_calib_A_launcher.json",
+    "a_record_exists": true,
+    "a_root_exists": true,
+    "a_record_ok": true,
+    "mode": "check",
+    "b": "launchable (A record ok)"
+   },
+   null
+  ],
+  "W4.check_report": {
+   "A": {
+    "status": "recorded_ok",
+    "launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records/v5_calib_A_launcher.json",
+    "n_checks": 0,
+    "required_quantities": {},
+    "collision_scan": {},
+    "refusals": []
+   },
+   "B": {
+    "refusals": [],
+    "n_checks": 9,
+    "required_quantities": {
+     "C9_inputs": true,
+     "e_b": true,
+     "interface_V_upper_multipliers": true,
+     "interface_dP_omega_rms": true,
+     "o1": true,
+     "o2": true,
+     "per_cycle_records": true,
+     "tail_depth_rule": true,
+     "terminal_step_to_threshold": true
+    },
+    "collision_scan": {
+     "root_absent:B": true,
+     "tracked_artefacts": true,
+     "file_names": true,
+     "main_dir_not_a_predecessor": true
+    },
+    "b_after_a": {
+     "a_launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records/v5_calib_A_launcher.json",
+     "a_record_exists": true,
+     "a_root_exists": true,
+     "a_record_ok": true,
+     "mode": "check",
+     "b": "launchable (A record ok)"
+    },
+    "status": "launchable"
+   }
+  },
+  "W4.check_report_A_recorded_ok_B_launchable": [
+   {
+    "status": "recorded_ok",
+    "launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records/v5_calib_A_launcher.json",
+    "n_checks": 0,
+    "required_quantities": {},
+    "collision_scan": {},
+    "refusals": []
+   },
+   []
+  ],
+  "W6.B_refused_root_absent_B": [
+   "collision scan check root_absent:B failed: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/root_inst_B exists"
+  ],
+  "W6.check_report_B_refused": [
+   "collision scan check root_absent:B failed: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/root_inst_B exists"
+  ],
+  "W5.not_ok.error.refused_run_and_check": [
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_error/v5_calib_A_launcher.json is not ok",
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_error/v5_calib_A_launcher.json is not ok"
+  ],
+  "W5.record_ok_equals_queue_calib_record_ok:error": false,
+  "W5.not_ok.error.check_report_A_recorded_not_ok_B_refused": [
+   {
+    "status": "recorded_not_ok",
+    "launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_error/v5_calib_A_launcher.json",
+    "n_checks": 0,
+    "required_quantities": {},
+    "collision_scan": {},
+    "refusals": [
+     "launcher record /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_error/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+    ]
+   },
+   "refused"
+  ],
+  "W5.not_ok.exit_not_0.refused_run_and_check": [
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_exit_not_0/v5_calib_A_launcher.json is not ok",
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_exit_not_0/v5_calib_A_launcher.json is not ok"
+  ],
+  "W5.record_ok_equals_queue_calib_record_ok:exit_not_0": false,
+  "W5.not_ok.exit_not_0.check_report_A_recorded_not_ok_B_refused": [
+   {
+    "status": "recorded_not_ok",
+    "launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_exit_not_0/v5_calib_A_launcher.json",
+    "n_checks": 0,
+    "required_quantities": {},
+    "collision_scan": {},
+    "refusals": [
+     "launcher record /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_exit_not_0/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+    ]
+   },
+   "refused"
+  ],
+  "W5.not_ok.cap_not_reached.refused_run_and_check": [
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_cap_not_reached/v5_calib_A_launcher.json is not ok",
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_cap_not_reached/v5_calib_A_launcher.json is not ok"
+  ],
+  "W5.record_ok_equals_queue_calib_record_ok:cap_not_reached": false,
+  "W5.not_ok.cap_not_reached.check_report_A_recorded_not_ok_B_refused": [
+   {
+    "status": "recorded_not_ok",
+    "launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_cap_not_reached/v5_calib_A_launcher.json",
+    "n_checks": 0,
+    "required_quantities": {},
+    "collision_scan": {},
+    "refusals": [
+     "launcher record /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_cap_not_reached/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+    ]
+   },
+   "refused"
+  ],
+  "W5.not_ok.prefix_not_held.refused_run_and_check": [
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_prefix_not_held/v5_calib_A_launcher.json is not ok",
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_prefix_not_held/v5_calib_A_launcher.json is not ok"
+  ],
+  "W5.record_ok_equals_queue_calib_record_ok:prefix_not_held": false,
+  "W5.not_ok.prefix_not_held.check_report_A_recorded_not_ok_B_refused": [
+   {
+    "status": "recorded_not_ok",
+    "launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_prefix_not_held/v5_calib_A_launcher.json",
+    "n_checks": 0,
+    "required_quantities": {},
+    "collision_scan": {},
+    "refusals": [
+     "launcher record /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_prefix_not_held/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+    ]
+   },
+   "refused"
+  ],
+  "W5.not_ok.stop_fired.refused_run_and_check": [
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_stop_fired/v5_calib_A_launcher.json is not ok",
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_stop_fired/v5_calib_A_launcher.json is not ok"
+  ],
+  "W5.record_ok_equals_queue_calib_record_ok:stop_fired": false,
+  "W5.not_ok.stop_fired.check_report_A_recorded_not_ok_B_refused": [
+   {
+    "status": "recorded_not_ok",
+    "launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_stop_fired/v5_calib_A_launcher.json",
+    "n_checks": 0,
+    "required_quantities": {},
+    "collision_scan": {},
+    "refusals": [
+     "launcher record /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_stop_fired/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+    ]
+   },
+   "refused"
+  ],
+  "W5.not_ok.guard_failure.refused_run_and_check": [
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_guard_failure/v5_calib_A_launcher.json is not ok",
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_guard_failure/v5_calib_A_launcher.json is not ok"
+  ],
+  "W5.record_ok_equals_queue_calib_record_ok:guard_failure": false,
+  "W5.not_ok.guard_failure.check_report_A_recorded_not_ok_B_refused": [
+   {
+    "status": "recorded_not_ok",
+    "launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_guard_failure/v5_calib_A_launcher.json",
+    "n_checks": 0,
+    "required_quantities": {},
+    "collision_scan": {},
+    "refusals": [
+     "launcher record /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_guard_failure/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+    ]
+   },
+   "refused"
+  ],
+  "W5.not_ok.sigterm.refused_run_and_check": [
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_sigterm/v5_calib_A_launcher.json is not ok",
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_sigterm/v5_calib_A_launcher.json is not ok"
+  ],
+  "W5.record_ok_equals_queue_calib_record_ok:sigterm": false,
+  "W5.not_ok.sigterm.check_report_A_recorded_not_ok_B_refused": [
+   {
+    "status": "recorded_not_ok",
+    "launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_sigterm/v5_calib_A_launcher.json",
+    "n_checks": 0,
+    "required_quantities": {},
+    "collision_scan": {},
+    "refusals": [
+     "launcher record /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_sigterm/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+    ]
+   },
+   "refused"
+  ],
+  "W5.not_ok.refusal_record.refused_run_and_check": [
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_refusal_record/v5_calib_A_launcher.json is not ok",
+   "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_refusal_record/v5_calib_A_launcher.json is not ok"
+  ],
+  "W5.record_ok_equals_queue_calib_record_ok:refusal_record": false,
+  "W5.not_ok.refusal_record.check_report_A_recorded_not_ok_B_refused": [
+   {
+    "status": "recorded_not_ok",
+    "launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_refusal_record/v5_calib_A_launcher.json",
+    "n_checks": 0,
+    "required_quantities": {},
+    "collision_scan": {},
+    "refusals": [
+     "launcher record /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_refusal_record/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+    ]
+   },
+   "refused"
+  ],
+  "W5.before_A.check_mode_pending_not_refusal": [
+   {
+    "a_launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records/v5_calib_A_launcher.json",
+    "a_record_exists": false,
+    "a_root_exists": false,
+    "a_record_ok": null,
+    "mode": "check",
+    "b": "launchable_after_A (A has not run; --run --instance B is refused until A's record is ok)"
+   },
+   null
+  ],
+  "W5.before_A.run_mode_refused": [
+   {
+    "a_launcher_record": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records/v5_calib_A_launcher.json",
+    "a_record_exists": false,
+    "a_root_exists": false,
+    "a_record_ok": null,
+    "mode": "run",
+    "b": "refused (no A launcher record)"
+   },
+   "instance B runs only after instance A (no A launcher record)"
+  ],
+  "W7.own_main_dir_excluded_from_name_scan": [],
+  "W7.sibling_flagged_by_name": [
+   "collision scan check file_names failed: ['data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/namescan/sibling/zq6g6536bccd7cd2_outside_own.txt']"
+  ],
+  "W7.token": "zq6g6536bccd7cd2",
+  "W8.real_tree.v4_fails_tracked_and_names": [
+   [
+    "data/SRP1/Results/P515S56/fixed_plan_tests_v1/fixed_plan_tests.json",
+    "data/SRP1/Results/P515S56/fixed_plan_tests_v1/manifest_sha256.json"
+   ],
+   [
+    "collision scan check tracked_artefacts failed: ['data/SRP1/Results/P515S56/fixed_plan_tests_v1/fixed_plan_tests.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/manifest_sha256.json']",
+    "collision scan check file_names failed: ['data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q1_all/calib/frozen_step4_calib_spec_v4_test.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q2_fail/calib/frozen_step4_calib_spec_v4_test.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q3_kill/calib/frozen_step4_calib_spec_v4_test.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q4_calib/calib/frozen_step4_calib_spec_v4_test.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q5_refuse/calib/frozen_step4_calib_spec_v4_test.json']"
+   ]
+  ],
+  "W8.real_tree.v5_passes": [],
+  "W8.real_tree.v4_refusals": [
+   "collision scan check tracked_artefacts failed: ['data/SRP1/Results/P515S56/fixed_plan_tests_v1/fixed_plan_tests.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/manifest_sha256.json']",
+   "collision scan check file_names failed: ['data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q1_all/calib/frozen_step4_calib_spec_v4_test.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q2_fail/calib/frozen_step4_calib_spec_v4_test.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q3_kill/calib/frozen_step4_calib_spec_v4_test.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q4_calib/calib/frozen_step4_calib_spec_v4_test.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q5_refuse/calib/frozen_step4_calib_spec_v4_test.json']"
+  ],
+  "W8.copy": {
+   "v4": {
+    "tracked_artefacts": false,
+    "file_names": false,
+    "refusals": [
+     "collision scan check tracked_artefacts failed: ['data/SRP1/Results/P515S56/fixed_plan_tests_v1/fixed_plan_tests.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/manifest_sha256.json']",
+     "collision scan check file_names failed: ['/private/tmp/claude-501/-Users-micaelsimoes-Projects-share-resource-planning-no-esso-degradation/e2b75b66-5876-478c-8406-61146cba3204/scratchpad/tests_v5_scratch/copy_repo/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q1_all/calib/frozen_step4_calib_spec_v4_test.json']"
+    ]
+   },
+   "v5": {
+    "tracked_artefacts": true,
+    "file_names": true,
+    "refusals": []
+   }
+  },
+  "W8.copy.v4_fails_tracked_and_names": {
+   "tracked_artefacts": false,
+   "file_names": false,
+   "refusals": [
+    "collision scan check tracked_artefacts failed: ['data/SRP1/Results/P515S56/fixed_plan_tests_v1/fixed_plan_tests.json', 'data/SRP1/Results/P515S56/fixed_plan_tests_v1/manifest_sha256.json']",
+    "collision scan check file_names failed: ['/private/tmp/claude-501/-Users-micaelsimoes-Projects-share-resource-planning-no-esso-degradation/e2b75b66-5876-478c-8406-61146cba3204/scratchpad/tests_v5_scratch/copy_repo/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q1_all/calib/frozen_step4_calib_spec_v4_test.json']"
+   ]
+  },
+  "W8.copy.v5_passes": {
+   "tracked_artefacts": true,
+   "file_names": true,
+   "refusals": []
+  },
+  "W9.before_A.exit_0": {
+   "exit": 0,
+   "status": {
+    "A": "launchable",
+    "B": "launchable_after_A"
+   },
+   "refusals": {
+    "A": [],
+    "B": []
+   }
+  },
+  "W9.before_A.status": {
+   "exit": 0,
+   "status": {
+    "A": "launchable",
+    "B": "launchable_after_A"
+   },
+   "refusals": {
+    "A": [],
+    "B": []
+   }
+  },
+  "W9.after_A_ok.exit_0": {
+   "exit": 0,
+   "status": {
+    "A": "recorded_ok",
+    "B": "launchable"
+   },
+   "refusals": {
+    "A": [],
+    "B": []
+   }
+  },
+  "W9.after_A_ok.status": {
+   "exit": 0,
+   "status": {
+    "A": "recorded_ok",
+    "B": "launchable"
+   },
+   "refusals": {
+    "A": [],
+    "B": []
+   }
+  },
+  "W9.A_root_without_record.exit_2": {
+   "exit": 2,
+   "status": {
+    "A": "refused",
+    "B": "refused"
+   },
+   "refusals": {
+    "A": [
+     "collision scan check root_absent:A failed: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_root_without_record/root_inst_A exists"
+    ],
+    "B": [
+     "instance B runs only after instance A (no A launcher record; A's root exists: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_root_without_record/root_inst_A)"
+    ]
+   }
+  },
+  "W9.A_root_without_record.status": {
+   "exit": 2,
+   "status": {
+    "A": "refused",
+    "B": "refused"
+   },
+   "refusals": {
+    "A": [
+     "collision scan check root_absent:A failed: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_root_without_record/root_inst_A exists"
+    ],
+    "B": [
+     "instance B runs only after instance A (no A launcher record; A's root exists: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_root_without_record/root_inst_A)"
+    ]
+   }
+  },
+  "W9.A_record_not_ok.exit_2": {
+   "exit": 2,
+   "status": {
+    "A": "recorded_not_ok",
+    "B": "refused"
+   },
+   "refusals": {
+    "A": [
+     "launcher record data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_record_not_ok/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+    ],
+    "B": [
+     "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_record_not_ok/v5_calib_A_launcher.json is not ok"
+    ]
+   }
+  },
+  "W9.A_record_not_ok.status": {
+   "exit": 2,
+   "status": {
+    "A": "recorded_not_ok",
+    "B": "refused"
+   },
+   "refusals": {
+    "A": [
+     "launcher record data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_record_not_ok/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+    ],
+    "B": [
+     "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_record_not_ok/v5_calib_A_launcher.json is not ok"
+    ]
+   }
+  },
+  "W9": {
+   "before_A": {
+    "exit": 0,
+    "status": {
+     "A": "launchable",
+     "B": "launchable_after_A"
+    },
+    "refusals": {
+     "A": [],
+     "B": []
+    }
+   },
+   "after_A_ok": {
+    "exit": 0,
+    "status": {
+     "A": "recorded_ok",
+     "B": "launchable"
+    },
+    "refusals": {
+     "A": [],
+     "B": []
+    }
+   },
+   "A_root_without_record": {
+    "exit": 2,
+    "status": {
+     "A": "refused",
+     "B": "refused"
+    },
+    "refusals": {
+     "A": [
+      "collision scan check root_absent:A failed: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_root_without_record/root_inst_A exists"
+     ],
+     "B": [
+      "instance B runs only after instance A (no A launcher record; A's root exists: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_root_without_record/root_inst_A)"
+     ]
+    }
+   },
+   "A_record_not_ok": {
+    "exit": 2,
+    "status": {
+     "A": "recorded_not_ok",
+     "B": "refused"
+    },
+    "refusals": {
+     "A": [
+      "launcher record data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_record_not_ok/v5_calib_A_launcher.json exists and is not ok (write-once; not re-run)"
+     ],
+     "B": [
+      "instance B runs only after instance A exited 0 at its cap with its prefix gate held, no stop, no guard failure and no SIGTERM (record_ok): data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_record_not_ok/v5_calib_A_launcher.json is not ok"
+     ]
+    }
+   }
+  },
+  "W11.dryrun_exit_0": 0,
+  "W11.spec_version_fields": [
+   "5"
+  ],
+  "W11": {
+   "v4_dryrun": {
+    "path": "data/SRP1/Results/P515S56/step4_calib_v2/build_v4/tests_frozen/dryrun_step4_v4.json",
+    "sha256": "e0521a1b19be281442b06922a49719651038d6db68b7aaa1211f6f5456d4a2d2"
+   },
+   "v5_dryrun": {
+    "path": "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/dryrun_step4_v5.json",
+    "sha256": "047a11478174f4fb24842f12e7d81d3f9aca9e0b63ed69f0ab37f292967688cb"
+   },
+   "v4_script_sha256": "71b8cb898263a3bf63c1bcdb5e90b15ff7fc32611ea2646097e1847dc1617b65",
+   "v5_script_sha256": "71b8cb898263a3bf63c1bcdb5e90b15ff7fc32611ea2646097e1847dc1617b65"
+  },
+  "W12": {
+   "before": {
+    "roots": {
+     "A": false,
+     "B": false
+    },
+    "records": {
+     "A": false,
+     "B": false
+    },
+    "logs": []
+   },
+   "after": {
+    "roots": {
+     "A": false,
+     "B": false
+    },
+    "records": {
+     "A": false,
+     "B": false
+    },
+    "logs": []
+   }
+  },
+  "W12.real_v5_roots_records_logs_absent_before_and_after": {
+   "before": {
+    "roots": {
+     "A": false,
+     "B": false
+    },
+    "records": {
+     "A": false,
+     "B": false
+    },
+    "logs": []
+   },
+   "after": {
+    "roots": {
+     "A": false,
+     "B": false
+    },
+    "records": {
+     "A": false,
+     "B": false
+    },
+    "logs": []
+   }
+  },
+  "W13.no_synthetic_file_carries_a_v5_identifier": [],
+  "W13.n_synthetic_paths": 24
+ },
+ "n_checks": 109,
+ "n_passed": 109,
+ "failed": [],
+ "synthetic_paths": [
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_error/v5_calib_A_launcher.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_exit_not_0/v5_calib_A_launcher.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_cap_not_reached/v5_calib_A_launcher.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_prefix_not_held/v5_calib_A_launcher.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_stop_fired/v5_calib_A_launcher.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_guard_failure/v5_calib_A_launcher.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_sigterm/v5_calib_A_launcher.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/records_variant_refusal_record/v5_calib_A_launcher.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/namescan/own_main/sub/zq6g6536bccd7cd2_inside_own.txt",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/namescan/sibling/zq6g6536bccd7cd2_outside_own.txt",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_before_A",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_before_A/draft_step4_calib_spec_v5_008bf554.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_after_A_ok",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_after_A_ok/root_inst_A",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_after_A_ok/v5_calib_A_launcher.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_after_A_ok/draft_step4_calib_spec_v5_7c1e70b9.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_root_without_record",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_root_without_record/root_inst_A",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_root_without_record/draft_step4_calib_spec_v5_e3c5b468.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_record_not_ok",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_record_not_ok/root_inst_A",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_record_not_ok/v5_calib_A_launcher.json",
+  "data/SRP1/Results/P515S56/step4_calib_v2/build_v5/tests_v5/synthetic/e2e_A_record_not_ok/draft_step4_calib_spec_v5_ef88cbed.json"
+ ],
+ "guard": {
+  "counts": {
+   "permitted_solve": 0,
+   "permitted_exec": 0,
+   "blocked_solve": 0,
+   "blocked_exec": 0
+  },
+  "verify_failures": []
+ },
+ "utc_end": "2026-11-29T22:36:37.172078+00:00"
+}
