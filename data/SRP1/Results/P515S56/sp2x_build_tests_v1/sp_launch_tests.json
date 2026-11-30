@@ -1,0 +1,705 @@
+{
+ "baseline_refusal_names_main_checkout": [
+  "harness_preconditions",
+  "provenance"
+ ],
+ "checks": {
+  "T0: the specs load (name = sha8, kinds real / smoke)": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 real/n5_y2030_p1_e4: keys and I(x) recomputed by a zero-solve harness freeze equal the spec": {
+   "detail": {
+    "candidate_key": true,
+    "canonical": true,
+    "eval_dir": true,
+    "eval_key": true,
+    "s56_investment": true
+   },
+   "ok": true
+  },
+  "T1 real/n5_y2030_p1_e4: options and configuration reconstructed from the probe build equal the spec": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 real/n7_y2025_p0.25_e1: keys and I(x) recomputed by a zero-solve harness freeze equal the spec": {
+   "detail": {
+    "candidate_key": true,
+    "canonical": true,
+    "eval_dir": true,
+    "eval_key": true,
+    "s56_investment": true
+   },
+   "ok": true
+  },
+  "T1 real/n7_y2025_p0.25_e1: options and configuration reconstructed from the probe build equal the spec": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 real/x0: keys and I(x) recomputed by a zero-solve harness freeze equal the spec": {
+   "detail": {
+    "candidate_key": true,
+    "canonical": true,
+    "eval_dir": true,
+    "eval_key": true,
+    "s56_investment": true
+   },
+   "ok": true
+  },
+  "T1 real/x0: options and configuration reconstructed from the probe build equal the spec": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 real: cap": {
+   "detail": 300,
+   "ok": true
+  },
+  "T1 real: code pins equal the working tree (647 root *.py)": {
+   "detail": [],
+   "ok": true
+  },
+  "T1 real: entries and their launch order": {
+   "detail": [
+    "x0",
+    "n5_y2030_p1_e4",
+    "n7_y2025_p0.25_e1"
+   ],
+   "ok": true
+  },
+  "T1 real: file name carries the sha8 of its content and the content re-serialises identically": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 real: inputs hash to the spec": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 real: instance prefixes 71d34849 / 73d0a230 and equal to the probe declaration": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 real: predictions file hashes to the spec pin": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 real: the smoke spec named by the real spec hashes to its pin and is the smoke spec under test": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 smoke/x0: keys and I(x) recomputed by a zero-solve harness freeze equal the spec": {
+   "detail": {
+    "candidate_key": true,
+    "canonical": true,
+    "eval_dir": true,
+    "eval_key": true,
+    "s56_investment": true
+   },
+   "ok": true
+  },
+  "T1 smoke/x0: options and configuration reconstructed from the probe build equal the spec": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 smoke: cap": {
+   "detail": 3,
+   "ok": true
+  },
+  "T1 smoke: code pins equal the working tree (647 root *.py)": {
+   "detail": [],
+   "ok": true
+  },
+  "T1 smoke: entries and their launch order": {
+   "detail": [
+    "x0"
+   ],
+   "ok": true
+  },
+  "T1 smoke: file name carries the sha8 of its content and the content re-serialises identically": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 smoke: inputs hash to the spec": {
+   "detail": null,
+   "ok": true
+  },
+  "T1 smoke: instance prefixes 71d34849 / 73d0a230 and equal to the probe declaration": {
+   "detail": null,
+   "ok": true
+  },
+  "T10: normal sample -> no trigger": {
+   "detail": null,
+   "ok": true
+  },
+  "T10: swap used 17 GiB -> trigger": {
+   "detail": null,
+   "ok": true
+  },
+  "T10: swap-out 2 GiB since launch -> FLAG only, no trigger": {
+   "detail": [
+    {
+     "flag": "swapout",
+     "swapout_delta_gib": 2.0,
+     "utc": "x"
+    }
+   ],
+   "ok": true
+  },
+  "T10: swapusage parser": {
+   "detail": null,
+   "ok": true
+  },
+  "T10: tree RSS 28.5 GiB -> trigger": {
+   "detail": null,
+   "ok": true
+  },
+  "T11: consecutive_converged_cycles removed -> refuses naming k_star and would_certify_291_300": {
+   "detail": [
+    "required quantity k_star: capture-path check(s) ['trajectory_fields.consecutive_converged_cycles'] do not hold",
+    "required quantity would_certify_291_300: capture-path check(s) ['trajectory_fields.consecutive_converged_cycles'] do not hold"
+   ],
+   "ok": true
+  },
+  "T11: cycle_wall_s removed -> refuses naming per_cycle_trajectory and live_per_cycle_record": {
+   "detail": [
+    "required quantity live_per_cycle_record: capture-path check(s) ['response_fields'] do not hold",
+    "required quantity per_cycle_trajectory: capture-path check(s) ['response_fields'] do not hold"
+   ],
+   "ok": true
+  },
+  "T11: every required quantity has its capture path on the code as committed": {
+   "detail": {
+    "errors": {},
+    "refusals": []
+   },
+   "ok": true
+  },
+  "T11: restored -> holds again": {
+   "detail": [],
+   "ok": true
+  },
+  "T11: the spec required quantities are the launcher map": {
+   "detail": null,
+   "ok": true
+  },
+  "T12/guards: zero solves in this process (every installed guard at 0)": {
+   "detail": {
+    "own": {
+     "counts": {
+      "blocked_exec": 0,
+      "blocked_solve": 0,
+      "permitted_exec": 0,
+      "permitted_solve": 0
+     },
+     "label": "P5.15 S56 SP launcher (this process never solves)",
+     "verify_0": []
+    },
+    "p515_s56_ev_harness_tests": {
+     "counts": {
+      "blocked_exec": 0,
+      "blocked_solve": 0,
+      "permitted_exec": 0,
+      "permitted_solve": 0
+     },
+     "label": "P5.15 S56 EV harness tests (this process never solves)",
+     "verify_0": []
+    },
+    "p515_s56_memory_probe": {
+     "counts": {
+      "blocked_exec": 0,
+      "blocked_solve": 0,
+      "permitted_exec": 0,
+      "permitted_solve": 0
+     },
+     "label": "P5.15 S56 memory probe launcher (this process never solves)",
+     "verify_0": []
+    },
+    "p515_s56_step4_calib": {
+     "counts": {
+      "blocked_exec": 0,
+      "blocked_solve": 0,
+      "permitted_exec": 0,
+      "permitted_solve": 0
+     },
+     "label": "P5.15 S56 step 4 calibration launcher (this process never solves)",
+     "verify_0": []
+    },
+    "p515_s56_step4_main": {
+     "counts": {
+      "blocked_exec": 0,
+      "blocked_solve": 0,
+      "permitted_exec": 0,
+      "permitted_solve": 0
+     },
+     "label": "P5.15 S56 step 4 main launcher (this process never solves)",
+     "verify_0": []
+    },
+    "p515_s56_step4_smoke": {
+     "counts": {
+      "blocked_exec": 0,
+      "blocked_solve": 0,
+      "permitted_exec": 0,
+      "permitted_solve": 0
+     },
+     "label": "P5.15 S56 step 4 smoke launcher (this process never solves)",
+     "verify_0": []
+    },
+    "tests": {
+     "counts": {
+      "blocked_exec": 0,
+      "blocked_solve": 0,
+      "permitted_exec": 0,
+      "permitted_solve": 0
+     },
+     "label": "P5.15 S56 SP launcher tests (this process never solves)",
+     "verify_0": []
+    }
+   },
+   "ok": true
+  },
+  "T12: no frozen identifier of the real or smoke roots in any test output": {
+   "detail": [],
+   "ok": true
+  },
+  "T2 real/n5_y2030_p1_e4: options differ from the probe entry only by the plan and the stop key": {
+   "detail": [
+    "s56_certification_stop_disabled",
+    "s56_staged_investment"
+   ],
+   "ok": true
+  },
+  "T2 real/n7_y2025_p0.25_e1: options differ from the probe entry only by the plan and the stop key": {
+   "detail": [
+    "s56_certification_stop_disabled",
+    "s56_staged_investment"
+   ],
+   "ok": true
+  },
+  "T2 real/x0: options differ from the probe entry only by the plan and the stop key": {
+   "detail": [
+    "s56_certification_stop_disabled",
+    "s56_staged_investment"
+   ],
+   "ok": true
+  },
+  "T2 smoke/x0: options differ from the probe entry only by the plan and the stop key": {
+   "detail": [
+    "s56_certification_stop_disabled",
+    "s56_staged_investment"
+   ],
+   "ok": true
+  },
+  "T2: smoke x0 options equal real x0 options; caps 3 / 300; eval keys differ (the cap is keyed)": {
+   "detail": null,
+   "ok": true
+  },
+  "T3 real/n5_y2030_p1_e4: I(x) = 944672.0860765042 equals the EV record bitwise (944672.0860765042), label n5_y2030_p1_e4": {
+   "detail": {
+    "ev": 944672.0860765042,
+    "got": 944672.0860765042,
+    "labels": [
+     "n5_y2030_p1_e4",
+     "n5_y2030_p1_e4"
+    ]
+   },
+   "ok": true
+  },
+  "T3 real/n5_y2030_p1_e4: the staged plan injected is the declared plan": {
+   "detail": null,
+   "ok": true
+  },
+  "T3 real/n7_y2025_p0.25_e1: I(x) = 317957.0085035586 equals the EV record bitwise (317957.0085035586), label n7_y2025_p0.25_e1": {
+   "detail": {
+    "ev": 317957.0085035586,
+    "got": 317957.0085035586,
+    "labels": [
+     "n7_y2025_p0.25_e1",
+     "n7_y2025_p0.25_e1"
+    ]
+   },
+   "ok": true
+  },
+  "T3 real/n7_y2025_p0.25_e1: the staged plan injected is the declared plan": {
+   "detail": null,
+   "ok": true
+  },
+  "T3 real/x0: I(x) = 0.0 equals the EV record bitwise (0.0), label x0": {
+   "detail": {
+    "ev": 0.0,
+    "got": 0.0,
+    "labels": [
+     "x0",
+     "x0"
+    ]
+   },
+   "ok": true
+  },
+  "T3 real/x0: the staged plan injected is the declared plan": {
+   "detail": null,
+   "ok": true
+  },
+  "T3 smoke/x0: I(x) = 0.0 equals the EV record bitwise (0.0), label x0": {
+   "detail": {
+    "ev": 0.0,
+    "got": 0.0,
+    "labels": [
+     "x0",
+     "x0"
+    ]
+   },
+   "ok": true
+  },
+  "T3 smoke/x0: the staged plan injected is the declared plan": {
+   "detail": null,
+   "ok": true
+  },
+  "T4 CLI: --run without --wall-ceiling-h exits 3 naming wall_ceiling, nothing written in the main dir": {
+   "detail": {
+    "rc": 3,
+    "stdout_tail": "10:51:00 [S56 SP launch] REFUSED before anything is written (zero solves): wall_ceiling: --wall-ceiling-h (author-named) is required for this launch; refused without it\n"
+   },
+   "ok": true
+  },
+  "T4 real: a ceiling argument is accepted": {
+   "detail": null,
+   "ok": true
+  },
+  "T4 real: no ceiling argument -> refusal naming wall_ceiling": {
+   "detail": "wall_ceiling: --wall-ceiling-h (author-named) is required for this launch; refused without it",
+   "ok": true
+  },
+  "T4 smoke: an argument is refused (the spec fixes it)": {
+   "detail": null,
+   "ok": true
+  },
+  "T4 smoke: the spec fixes the ceiling (1.5 h)": {
+   "detail": null,
+   "ok": true
+  },
+  "T5/T6 baseline (main checkout): no code_drift, no root_absent refusal; provenance refuses (not the clone)": {
+   "detail": [
+    "harness_preconditions",
+    "provenance"
+   ],
+   "ok": true
+  },
+  "T5: an altered pin -> code_drift refusal naming the file": {
+   "detail": [
+    "code_drift",
+    "harness_preconditions",
+    "provenance"
+   ],
+   "ok": true
+  },
+  "T6: an existing campaign root -> root_absent and the harness precondition refuse": {
+   "detail": [
+    "collision scan check root_absent",
+    "harness_preconditions",
+    "provenance",
+    "root_absent"
+   ],
+   "ok": true
+  },
+  "T7: a live p515_s4 process -> harness_preconditions refusal naming it (positive control)": {
+   "detail": [
+    "harness_preconditions",
+    "provenance"
+   ],
+   "ok": true
+  },
+  "T7: another copy of this launcher with --run -> other_copies refusal": {
+   "detail": [
+    "harness_preconditions",
+    "other_copies",
+    "provenance"
+   ],
+   "ok": true
+  },
+  "T7: the sleeper gone -> no forbidden-process refusal (negative control)": {
+   "detail": [],
+   "ok": true
+  },
+  "T8 SIGHUP: exit 129, record written with the signal, lock released, sleeper reaped": {
+   "detail": {
+    "error_head": "Terminated: SIGHUP received at 2026-11-30T10:51:28.921562+00:00",
+    "lock_released": true,
+    "rc": 129,
+    "record_written": true,
+    "signal": "SIGHUP",
+    "sleeper_alive_after": false
+   },
+   "ok": true
+  },
+  "T8 SIGTERM: exit 143, record written with the signal, lock released, sleeper reaped": {
+   "detail": {
+    "error_head": "Terminated: SIGTERM received at 2026-11-30T10:51:24.134256+00:00",
+    "lock_released": true,
+    "rc": 143,
+    "record_written": true,
+    "signal": "SIGTERM",
+    "sleeper_alive_after": false
+   },
+   "ok": true
+  },
+  "T9: Boyd ratios parsed per channel": {
+   "detail": null,
+   "ok": true
+  },
+  "T9: IPOPT iterations per solve captured (n 48, sum 48 x (10 + k))": {
+   "detail": null,
+   "ok": true
+  },
+  "T9: cycle convergence from stable >= 1 (False at 15, True at 16)": {
+   "detail": null,
+   "ok": true
+  },
+  "T9: live prefix gate fires on a changed cycle-2 capture line": {
+   "detail": [
+    "prefix differs: [{'file': 's56_cycle_capture.jsonl', 'position': 1, 'reference_id': 2, 'id': 2, 'differing_top_level_keys': ['q_blocks']}]"
+   ],
+   "ok": true
+  },
+  "T9: live prefix gate held on an identical reference (3 + 3 + 144 items compared, 0 mismatches)": {
+   "detail": {
+    "interface_duals_per_cycle.jsonl": 3,
+    "network_ipopt_solve_records_append.jsonl": 144,
+    "s56_cycle_capture.jsonl": 3
+   },
+   "ok": true
+  },
+  "T9: one live line per cycle, cycles 1..60 in order": {
+   "detail": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "ok": true
+  },
+  "T9: production cycle wall and child RSS from the response line; observation times recorded": {
+   "detail": null,
+   "ok": true
+  },
+  "T9: projection stop fires at cycle 20 (projection > ceiling), the elapsed stop does not": {
+   "detail": [
+    "projection 1.76 h > ceiling 0.10 h at cycle 20",
+    "projection 1.67 h > ceiling 0.10 h at cycle 21",
+    "projection 1.60 h > ceiling 0.10 h at cycle 22"
+   ],
+   "ok": true
+  },
+  "T9: reports at cycles 20 and 50 with projected wall, RSS plateau, disk projection, residual trends": {
+   "detail": [
+    20,
+    50
+   ],
+   "ok": true
+  },
+  "T9: tail flag from the round records (False at 29, True at 30), 48 records per round": {
+   "detail": null,
+   "ok": true
+  },
+  "T9: tree RSS, child CPU, outside processes, vm and disk fields present": {
+   "detail": null,
+   "ok": true
+  },
+  "T9: would-certify from stable >= 10 (False at 24, True at 25)": {
+   "detail": null,
+   "ok": true
+  }
+ },
+ "error": null,
+ "git_head": "2609b96a9fa397a37be4f5c35e91aab428f7164d",
+ "guards": {
+  "own": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 SP launcher (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_ev_harness_tests": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 EV harness tests (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_memory_probe": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 memory probe launcher (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_step4_calib": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 step 4 calibration launcher (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_step4_main": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 step 4 main launcher (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_step4_smoke": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 step 4 smoke launcher (this process never solves)",
+   "verify_0": []
+  },
+  "tests": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 SP launcher tests (this process never solves)",
+   "verify_0": []
+  }
+ },
+ "identifier_scan": {
+  "n_identifiers": 8,
+  "what": "campaign ids and campaign root names of both specs (the collision-scan identifiers)"
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "launcher_sha256": "98717bacab98c8d393b1fb3d5d5960a0a7c333a6b1d0ef6aabd7759bc1792378",
+ "schema": "p515_s56_sp_launch_tests_v1",
+ "signals": {
+  "HUP": {
+   "error_head": "Terminated: SIGHUP received at 2026-11-30T10:51:28.921562+00:00",
+   "lock_released": true,
+   "rc": 129,
+   "record_written": true,
+   "signal": "SIGHUP",
+   "sleeper_alive_after": false
+  },
+  "TERM": {
+   "error_head": "Terminated: SIGTERM received at 2026-11-30T10:51:24.134256+00:00",
+   "lock_released": true,
+   "rc": 143,
+   "record_written": true,
+   "signal": "SIGTERM",
+   "sleeper_alive_after": false
+  }
+ },
+ "specs": {
+  "real": {
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/frozen_sp2x_spec_v1_bcc4162a.json",
+   "sha256": "bcc4162a11272c8b0f7871b5c7bf9a602ac2aeaf3eb0ba91ed943892df9b3492"
+  },
+  "smoke": {
+   "path": "data/SRP1/Results/P515S56/sp2x_smoke_v1/frozen_sp2x_smoke_spec_v1_f2cc8aa4.json",
+   "sha256": "f2cc8aa43a7e857a002d2a8c5d96c22684b89e076d463266c1db8e4930508b76"
+  }
+ },
+ "summary": {
+  "failed": [],
+  "n_checks": 73,
+  "n_pass": 73
+ },
+ "synthetic": {
+  "changed_cycle_2": {
+   "compared": {
+    "interface_duals_per_cycle.jsonl": 3,
+    "network_ipopt_solve_records_append.jsonl": 144,
+    "s56_cycle_capture.jsonl": 3
+   },
+   "errors": [],
+   "fires": [
+    "prefix differs: [{'file': 's56_cycle_capture.jsonl', 'position': 1, 'reference_id': 2, 'id': 2, 'differing_top_level_keys': ['q_blocks']}]"
+   ],
+   "mismatches": 1,
+   "n_lines": 6,
+   "reports": []
+  },
+  "identical": {
+   "compared": {
+    "interface_duals_per_cycle.jsonl": 3,
+    "network_ipopt_solve_records_append.jsonl": 144,
+    "s56_cycle_capture.jsonl": 3
+   },
+   "errors": [],
+   "fires": [
+    "projection 1.76 h > ceiling 0.10 h at cycle 20",
+    "projection 1.67 h > ceiling 0.10 h at cycle 21",
+    "projection 1.60 h > ceiling 0.10 h at cycle 22",
+    "projection 2.02 h > ceiling 0.10 h at cycle 23",
+    "projection 1.94 h > ceiling 0.10 h at cycle 24",
+    "projection 1.86 h > ceiling 0.10 h at cycle 25",
+    "projection 1.78 h > ceiling 0.10 h at cycle 26",
+    "projection 1.71 h > ceiling 0.10 h at cycle 27",
+    "projection 1.65 h > ceiling 0.10 h at cycle 28",
+    "projection 2.01 h > ceiling 0.10 h at cycle 29",
+    "projection 1.94 h > ceiling 0.10 h at cycle 30",
+    "projection 1.88 h > ceiling 0.10 h at cycle 31",
+    "projection 1.82 h > ceiling 0.10 h at cycle 32",
+    "projection 1.76 h > ceiling 0.10 h at cycle 33",
+    "projection 1.71 h > ceiling 0.10 h at cycle 34",
+    "projection 2.00 h > ceiling 0.10 h at cycle 35",
+    "projection 1.94 h > ceiling 0.10 h at cycle 36",
+    "projection 1.88 h > ceiling 0.10 h at cycle 37",
+    "projection 1.83 h > ceiling 0.10 h at cycle 38",
+    "projection 1.79 h > ceiling 0.10 h at cycle 39",
+    "projection 1.74 h > ceiling 0.10 h at cycle 40",
+    "projection 1.98 h > ceiling 0.10 h at cycle 41",
+    "projection 1.93 h > ceiling 0.10 h at cycle 42",
+    "projection 1.89 h > ceiling 0.10 h at cycle 43",
+    "projection 1.84 h > ceiling 0.10 h at cycle 44",
+    "projection 1.80 h > ceiling 0.10 h at cycle 45",
+    "projection 1.76 h > ceiling 0.10 h at cycle 46",
+    "projection 1.97 h > ceiling 0.10 h at cycle 47",
+    "projection 1.92 h > ceiling 0.10 h at cycle 48",
+    "projection 1.88 h > ceiling 0.10 h at cycle 49",
+    "projection 1.85 h > ceiling 0.10 h at cycle 50",
+    "projection 1.81 h > ceiling 0.10 h at cycle 51",
+    "projection 1.77 h > ceiling 0.10 h at cycle 52",
+    "projection 1.74 h > ceiling 0.10 h at cycle 53",
+    "projection 1.94 h > ceiling 0.10 h at cycle 54",
+    "projection 1.91 h > ceiling 0.10 h at cycle 55",
+    "projection 1.87 h > ceiling 0.10 h at cycle 56",
+    "projection 1.84 h > ceiling 0.10 h at cycle 57",
+    "projection 1.81 h > ceiling 0.10 h at cycle 58",
+    "projection 1.78 h > ceiling 0.10 h at cycle 59",
+    "projection 1.75 h > ceiling 0.10 h at cycle 60"
+   ],
+   "mismatches": 0,
+   "n_lines": 60,
+   "reports": [
+    20,
+    50
+   ]
+  }
+ },
+ "tests_sha256": "6f135b73a93cbe76a10bdf5d41d8f48fdf921cbaa76999b687d7014bd2bc8356",
+ "utc_start": "2026-11-30T10:50:58.724462+00:00"
+}
