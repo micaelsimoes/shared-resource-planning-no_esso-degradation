@@ -98,6 +98,7 @@ the current machine and must pass the repository provenance checks.
 ## Repository rules
 
 - `.env` must never be committed.
+- Result files over about 50 MB stay out of git (author, 2026-11-30): hash-record them in the manifest instead.
 - `data/` result and diagram directories are intentionally untracked.
 - Never use `git add .` or `git add -A`.
 - Stage files explicitly by filename.

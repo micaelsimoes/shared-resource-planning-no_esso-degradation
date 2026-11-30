@@ -37,8 +37,11 @@ Objective: F = I(x) + gross − TV credit (€ total discounted planning cost; s
 - **TV:** convention of record (i); robust under all conventions and no-TV: the 2× plan beats x0 (no-TV −131.8 k€
   settled), nothing beats x0 at 1×, no late cohort carried by salvage under (i)–(iv). Convention dependence and the
   no-TV leak (97–173 €) are disclosed; formulation unchanged.
-- **Next:** calibration (a) A → B under spec v5 `3f7246f9` (author's machine, ≈ 4.1–4.8 h) → Expert's decision rule →
-  Planner prices the SP hours (full set vs 2×-only option).
+- **Calibration (a)** (spec v5 `3f7246f9`, 2026-11-30): both blocks entered the allowance but did not settle; the frozen
+  ΔP ω-RMS proposal was insufficient on A. **Expert: no SP stopping criterion; every SP evaluation runs to K = 300.**
+- **Next (author decision 2026-11-30):** SP at 2× only, three runs in order x0 → n5_y2030_p1_e4 → n7_y2025_p0.25_e1,
+  each launch named by the author, re-priced after the first (projected 25.6–37.7 h each); wait-and-see bracket at 2×
+  concurrently if memory allows. Result files > ≈ 50 MB stay out of git.
 
 ---
 
