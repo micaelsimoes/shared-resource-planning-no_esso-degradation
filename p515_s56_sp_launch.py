@@ -26,9 +26,9 @@ REUSED BY IMPORT (never reimplemented):
                                formulation edit; no V-multiplier capture; no rho0_scale.
 
 SPECS (one launcher, two frozen specs; `--freeze`):
-  real   data/SRP1/Results/P515S56/sp2x_v1/frozen_sp2x_spec_v1_<sha8>.json        entries x0, n5_y2030_p1_e4,
-         n7_y2025_p0.25_e1; cap 300; predictions sp2x_v1_predictions.json (sha256 pinned in the spec)
-  smoke  data/SRP1/Results/P515S56/sp2x_smoke_v1/frozen_sp2x_smoke_spec_v1_<sha8>.json   the exact x0 entry at cap 3
+  real   data/SRP1/Results/P515S56/sp2x_v1/frozen_sp2x_spec_v2_<sha8>.json        entries x0, n5_y2030_p1_e4,
+         n7_y2025_p0.25_e1; cap 300; predictions sp2x_v2_predictions.json (sha256 pinned in the spec)
+  smoke  data/SRP1/Results/P515S56/sp2x_smoke_v1/frozen_sp2x_smoke_spec_v2_<sha8>.json   the exact x0 entry at cap 3
          (the cap is in the eval key of an S56 EV-plan entry, so no collision); its cycles 1-3 are the live bitwise
          prefix reference of the real x0 run.
 
@@ -100,13 +100,31 @@ LP_SOLVER_PATH = '/Users/micaelsimoes/coin-or/dist/bin/clp'
 INTERPRETER = '/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python'
 GRID = 'srp1grid'
 GIB = float(2 ** 30)
+# Spec VERSION 2 (supersedes v1 real bcc4162a / smoke f2cc8aa4, never launched): the v1 preflight in the pinned clone
+# refused on `s56_investment_equals_spec`, because `s56_investment.lattice_instance_sha256` hashes
+# p516_lattice.describe(), whose 'sources' carry ABSOLUTE paths, so it differs per checkout (eval key, candidate key and
+# I(x) were equal). v2 compares s56_investment without that field and records both values (`investment_view`). The
+# main dirs stay sp2x_v1 / sp2x_smoke_v1 (the roots the order names; v1's specs stay there, unchanged); the campaign ids,
+# roots, spec and predictions names carry v2.
+VERSION = 2
 KINDS = {
-    'real': {'main_dir': os.path.join(RES_REL, 'sp2x_v1'), 'spec_prefix': 'frozen_sp2x_spec_v1_',
-             'campaign_tag': 's56sp2x_v1', 'cap': 300, 'entries': ('x0', 'n5_y2030_p1_e4', 'n7_y2025_p0.25_e1'),
-             'predictions': 'sp2x_v1_predictions.json'},
-    'smoke': {'main_dir': os.path.join(RES_REL, 'sp2x_smoke_v1'), 'spec_prefix': 'frozen_sp2x_smoke_spec_v1_',
-              'campaign_tag': 's56sp2xsmoke_v1', 'cap': 3, 'entries': ('x0',), 'predictions': None},
+    'real': {'main_dir': os.path.join(RES_REL, 'sp2x_v1'), 'spec_prefix': f'frozen_sp2x_spec_v{VERSION}_',
+             'campaign_tag': f's56sp2x_v{VERSION}', 'cap': 300,
+             'entries': ('x0', 'n5_y2030_p1_e4', 'n7_y2025_p0.25_e1'),
+             'predictions': f'sp2x_v{VERSION}_predictions.json',
+             'predecessor': {'name': 'frozen_sp2x_spec_v1_bcc4162a.json',
+                             'sha256': 'bcc4162a11272c8b0f7871b5c7bf9a602ac2aeaf3eb0ba91ed943892df9b3492'}},
+    'smoke': {'main_dir': os.path.join(RES_REL, 'sp2x_smoke_v1'), 'spec_prefix': f'frozen_sp2x_smoke_spec_v{VERSION}_',
+              'campaign_tag': f's56sp2xsmoke_v{VERSION}', 'cap': 3, 'entries': ('x0',), 'predictions': None,
+              'predecessor': {'name': 'frozen_sp2x_smoke_spec_v1_f2cc8aa4.json',
+                              'sha256': 'f2cc8aa43a7e857a002d2a8c5d96c22684b89e076d463266c1db8e4930508b76'}},
 }
+PATH_DEPENDENT_INVESTMENT_FIELDS = ('lattice_instance_sha256',)
+
+
+def investment_view(inv):
+    """s56_investment without its checkout-path-dependent field(s) (see VERSION 2 above)."""
+    return {k: v for k, v in (inv or {}).items() if k not in PATH_DEPENDENT_INVESTMENT_FIELDS}
 DRAFT_PREFIX = 'draft_'
 # the three fixed plans, as staged plans (every other node-year zero); x0 and the unit are the EV harness tests' forms
 N5_Y2030_P1_E4 = {'5': {'2030': [1.0, 4.0]}}
@@ -971,7 +989,18 @@ def freeze(args):
     per_round = (1 + 3) * 3 * 4 + 3
     stops = {'tree_rss_gib': STOP_TREE_RSS_GIB, 'swap_used_gib': STOP_SWAP_USED_GIB, 'swapout_flag_gib': FLAG_SWAPOUT_GIB}
     spec = {
-        'schema': SPEC_SCHEMA, 'kind': kind, 'version': 1, 'draft': draft,
+        'schema': SPEC_SCHEMA, 'kind': kind, 'version': VERSION, 'draft': draft,
+        'predecessor': {'path': os.path.join(K['main_dir'], K['predecessor']['name']),
+                        'sha256': K['predecessor']['sha256'],
+                        'sha256_verified_at_freeze': _sha(os.path.join(HERE, K['main_dir'], K['predecessor']['name']))
+                        == K['predecessor']['sha256'],
+                        'relation': ('v1 (committed e6170060) NEVER launched: its preflight in the pinned clone '
+                                     's56_sp_clone_e6170060 refused on s56_investment_equals_spec only -- '
+                                     's56_investment.lattice_instance_sha256 hashes p516_lattice.describe(), whose '
+                                     "'sources' carry absolute paths, so it differs per checkout (eval key, candidate "
+                                     'key and I(x) equal). v2 = v1 with the launcher fix (investment_view), the code '
+                                     'pins re-read, the campaign ids / roots / spec and predictions names carrying v2. '
+                                     'Every other key is built by the same code from the same inputs')},
         'stage': (f"P5.15 S56 order 7b: SP fixed-plan evaluation at 2x, {'the 3-cycle SMOKE of the x0 entry' if kind == 'smoke' else 'three entries, one launch each, x0 first'}; "
                   f'certification stop disabled to the cap {cap}; concurrency 1; zero-solve launcher'),
         'authority': authority,
@@ -1045,7 +1074,7 @@ def freeze(args):
         'prefix_gate': (None if kind == 'smoke' else {
             'entries': ['x0'], 'prefix_cycles': PREFIX_CYCLES,
             'reference': {'kind': 'smoke', 'entry': 'x0',
-                          'resolution': 'the smoke spec (sp2x_smoke_v1, the only frozen_sp2x_smoke_spec_v1_* file) '
+                          'resolution': f"the smoke spec (sp2x_smoke_v1, the only {KINDS['smoke']['spec_prefix']}* file) "
                                         'and its x0 launcher record (must be record_ok); the eval dir from that '
                                         'record; the reference file hashes recorded at launch'},
             'excluded_keys_declared_in_advance': list(PREFIX_EXCLUDED_KEYS),
@@ -1123,7 +1152,7 @@ def freeze(args):
 def predictions_doc(x0_entry):
     return {
         'schema': 'p515_s56_sp2x_predictions_v1', 'utc': _utc(),
-        'scope': 'the real x0 entry (sp2x_v1), run alone (concurrency 1, no other campaign on the machine)',
+        'scope': f'the real x0 entry (spec v{VERSION}, main dir sp2x_v1), run alone (concurrency 1, no other campaign on the machine)',
         'source': 'Advisor design review (TASKS S56 item 7a), Planner-accepted; recorded before any SP run to K = 300',
         'instance': {'eval_key_expected': x0_entry['expected']['eval_key'],
                      'plan': x0_entry['staged_plan'], 'lattice_label': 'x0'},
@@ -1482,8 +1511,12 @@ def preflight(args):
                                               spec['required_consecutive_cycles'], spec['authority'])
         checks['eval_key_equals_spec'] = facts['eval_key'] == e['expected']['eval_key']
         checks['candidate_key_equals_spec'] = facts['candidate_key'] == e['expected']['candidate_key']
-        checks['s56_investment_equals_spec'] = json.dumps(facts['s56_investment'], sort_keys=True) == json.dumps(
-            e['expected']['s56_investment'], sort_keys=True)
+        checks['s56_investment_equals_spec'] = json.dumps(investment_view(facts['s56_investment']),
+                                                          sort_keys=True) == json.dumps(
+            investment_view(e['expected']['s56_investment']), sort_keys=True)
+        checks['s56_investment_path_dependent_fields'] = {
+            f: {'spec': (e['expected']['s56_investment'] or {}).get(f), 'here': (facts['s56_investment'] or {}).get(f)}
+            for f in PATH_DEPENDENT_INVESTMENT_FIELDS}
         for k in ('eval_key_equals_spec', 'candidate_key_equals_spec', 's56_investment_equals_spec'):
             if not checks[k]:
                 refusals.append(f'{k}: False')

@@ -107,7 +107,10 @@ def t1_t2_t3(ck, real, real_sha, smoke, smoke_sha, args, H, T, M, out):
                                                e['label'], e['options'], S._cfg_of(spec, name), spec['cap'],
                                                spec['required_consecutive_cycles'], spec['authority'])
             same = {k: json.dumps(facts[k], sort_keys=True) == json.dumps(e['expected'][k], sort_keys=True)
-                    for k in ('candidate_key', 'eval_key', 'eval_dir', 'canonical', 's56_investment')}
+                    for k in ('candidate_key', 'eval_key', 'eval_dir', 'canonical')}
+            same['s56_investment_without_path_dependent_fields'] = json.dumps(
+                S.investment_view(facts['s56_investment']), sort_keys=True) == json.dumps(
+                S.investment_view(e['expected']['s56_investment']), sort_keys=True)
             ck(f'T1 {kind}/{name}: keys and I(x) recomputed by a zero-solve harness freeze equal the spec', all(
                 same.values()), same)
             d2, cfg, req, opts = S.construct(name, spec['cap'], H, T, M)
@@ -132,6 +135,11 @@ def t1_t2_t3(ck, real, real_sha, smoke, smoke_sha, args, H, T, M, out):
                                                                          evi['lattice_label']]})
             ck(f'T3 {kind}/{name}: the staged plan injected is the declared plan',
                e['options'][H.S56_STAGED_INVESTMENT_KEY] == S.plan_of(name, T) == e['staged_plan'])
+    for kind, spec in (('real', real), ('smoke', smoke)):
+        pd = spec['predecessor']
+        ck(f'T1 {kind}: version {S.VERSION}; the predecessor v1 spec is preserved and hashes to the recorded sha256',
+           spec['version'] == S.VERSION and S._sha(os.path.join(REPO, pd['path'])) == pd['sha256']
+           and pd['sha256_verified_at_freeze'] is True)
     pr = real['predictions']
     ck('T1 real: predictions file hashes to the spec pin', S._sha(os.path.join(REPO, pr['path'])) == pr['sha256'])
     ss = real['prefix_gate']['reference']['smoke_spec']
