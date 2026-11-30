@@ -33,6 +33,8 @@ Definitions (every one stated operationally; k = ADMM cycle, 1..cap; b = block; 
         (beside: production's own field, aggregated over the instance's blocks; not the spec's per-block quantity)
     S6  raised certification length (handback 3 option): N_min = the smallest N >= 10 with
         first{k: cert_N(k)} >= stay_calib; the rule's stop cycle = first{k: cert_N_min(k)}
+    S7  (r2) the SMALLER level added to S0, every block: cert_10(k) and max_b dP_b(k) <= L_min,
+        L_min = min(L_2025|Winter, L_2035|Summer) (the alternative to the frozen proposal's larger level)
     oracle  k_in_calib (the decision rule's own entry cycle; needs the whole run to the cap, so not a stopping rule)
   at each stop cycle s, per block: e_b(s), |e_b(s)| / allowance_b (calibrated blocks), inside = |e_b(s)| <= allowance_b,
     stays = s >= stay_b, price_b(s), o1_b(s); step(s); s / K_old; s / 300; measured wall to s = sum_{j<=s} cycle_wall_s(j)
@@ -89,7 +91,7 @@ from datetime import datetime, timezone  # noqa: E402
 import gate_result_io as GRIO  # noqa: E402
 
 SCRIPT = os.path.basename(os.path.abspath(__file__))
-SCHEMA = 'p515_s56_calib_v5_supplement_v1'
+SCHEMA = 'p515_s56_calib_v5_supplement_v1'   # r2 (adds S7; S0-S6 unchanged from r1, 64e67962)
 CALIBRATED = {'A': '2025|Winter', 'B': '2035|Summer'}
 CERT_N = 10
 K_SP = 300
@@ -167,7 +169,7 @@ def at_cycle(s, series, blocks, inst, K_old, rows, decisions):
     return out
 
 
-def instance(inst, ev, spec, verdict):
+def instance(inst, ev, spec, verdict, levels):
     res = ev['instances'][inst]
     cap = res['cap']
     K_old = spec['decision_rule']['K_old'][inst]
@@ -221,8 +223,10 @@ def instance(inst, ev, spec, verdict):
                 n_min, s6 = N, kN
                 break
     rules['S6_raised_certification_length'] = s6
+    L_min = min(levels.values())
+    rules['S7_min_level_plus_cert_every_block'] = first(ks, lambda k: cert[k] and dpmax[k] <= L_min)
     rules['oracle_k_in'] = d['k_in']
-    out = {'cap': cap, 'K_old': K_old, 'calibrated_block': cal, 'L_star_MW': L_star, 'L_own_MW': L_own,
+    out = {'cap': cap, 'K_old': K_old, 'calibrated_block': cal, 'L_star_MW': L_star, 'L_own_MW': L_own, 'L_min_MW': L_min,
            'stay_from_cycle': stay, 'k_in': d['k_in'], 'S6_N_min': n_min,
            'rules': {name: at_cycle(s, series, blocks, inst, K_old, rows, decisions) for name, s in rules.items()}}
     # the calibrated block's excursion after entry
@@ -302,7 +306,7 @@ def main():
                           'ev_exit_read_cycles': EV_EXIT_CYCLES},
            'definitions': __doc__, 'instances': {}}
     for inst in ('A', 'B'):
-        res['instances'][inst] = instance(inst, ev, spec, verdict)
+        res['instances'][inst] = instance(inst, ev, spec, verdict, lv)
     res['checks'] = CHECKS
     res['guard'] = {'counts': dict(GUARD.counts), 'verify_failures': GUARD.verify(0), 'pickle_counts': PICKLE_COUNTS}
     ok = all(c['held'] for c in CHECKS) and not res['guard']['verify_failures'] and not any(PICKLE_COUNTS.values())
