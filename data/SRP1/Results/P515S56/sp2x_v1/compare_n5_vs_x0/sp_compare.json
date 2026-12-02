@@ -1,0 +1,940 @@
+{
+ "K": 300,
+ "all_checks_ok": true,
+ "checks": [
+  {
+   "check": "SP x0 evaluator output: all_checks_ok",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "SP n5 evaluator output: all_checks_ok",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "both runs at the same cap K and frozen spec",
+   "detail": [
+    300,
+    300
+   ],
+   "ok": true
+  },
+  {
+   "check": "SP x0: breakdown F == evaluator F_K",
+   "detail": [
+    808187368.2342727,
+    808187368.2342727
+   ],
+   "ok": true
+  },
+  {
+   "check": "SP n5: breakdown F == evaluator F_K",
+   "detail": [
+    808024388.6102808,
+    808024388.6102808
+   ],
+   "ok": true
+  },
+  {
+   "check": "SP: dF == dI + dgross - dTV (identity tolerance)",
+   "detail": [
+    4.825415089726448e-08,
+    1.1484506602755735e-05
+   ],
+   "ok": true
+  },
+  {
+   "check": "EV: dF == dI + dgross - dTV (identity tolerance)",
+   "detail": [
+    4.147295840084553e-08,
+    1.1538751890110991e-05
+   ],
+   "ok": true
+  },
+  {
+   "check": "EV dF_set reproduces the reported -182,404.11",
+   "detail": -182404.10968244076,
+   "ok": true
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == []",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": {
+    "load": 0,
+    "loads": 0
+   },
+   "ok": true
+  }
+ ],
+ "class_at_R": {
+  "R": 10000.0,
+  "R_over_4": 2500.0,
+  "S_pair": 1905.8356050252914,
+  "S_pair_le_R_over_4": true,
+  "abs_dF_ge_R": true,
+  "class_on_computable_terms": "improver",
+  "expert_band": {
+   "abs_dF_minus_R": 152979.62399196625,
+   "within_3k_of_R": false
+  },
+  "margin_R_over_4_minus_S_pair": 594.1643949747086,
+  "not_computable": [
+   "PR",
+   "G",
+   "A",
+   "gates (settled view refuses SP dirs: no s56_pricing_terminal.json)"
+  ],
+  "production_priced_residual_pr_beside": {
+   "n5": 4706.898275287393,
+   "note": "production per-cycle priced_residual_pr (P-deviation price only; harness: \"mixed-convention reporting field, read by no acceptance test\") -- NOT the plan section 3 PR",
+   "x0": 2534.1142974135123
+  }
+ },
+ "dF_EV_beside": {
+  "F": -182404.10968244076,
+  "I": 944672.0860765042,
+  "TV": 51071.49004881379,
+  "by_year": {
+   "2025": 8.784123009070754,
+   "2030": -553476.5113706775,
+   "2035": -522536.97846305
+  },
+  "by_year_network": {
+   "2025|DSO5": -102.46945866011083,
+   "2025|DSO7": -2661.5462300740182,
+   "2025|DSO9": 115.77370514720678,
+   "2025|TSO": 2657.026106595993,
+   "2030|DSO5": -151610.2566339895,
+   "2030|DSO7": -115124.0133003816,
+   "2030|DSO9": -136367.900645677,
+   "2030|TSO": -150374.3407906294,
+   "2035|DSO5": -171074.5132520944,
+   "2035|DSO7": -100019.96908223256,
+   "2035|DSO9": -168526.26465304196,
+   "2035|TSO": -82916.23147568107
+  },
+  "components": {
+   "detector_penalty_total": -12.59922180119247,
+   "flexibility_cost_internal": -845364.8599353433,
+   "generation_cost": -230627.24655354023
+  },
+  "dgross_component_sum": -1076004.7057106846,
+  "flexibility_per_dso_active_down": {
+   "5": -322780.9397419691,
+   "7": -217805.52861275524,
+   "9": -304778.39159327745
+  },
+  "gross": -1076004.7057101727,
+  "recombination_abs_diff": 4.147295840084553e-08,
+  "recombination_dI_plus_dgross_minus_dTV": -182404.10968248223,
+  "recombination_tolerance": 1.1538751890110991e-05,
+  "settlement_deviation_tso": 0.0,
+  "settlement_total": 81.60849571228027
+ },
+ "dF_SP": {
+  "F": -162979.62399196625,
+  "I": 944672.0860765042,
+  "TV": 44428.71373458468,
+  "by_year": {
+   "2025": -41.22385958582163,
+   "2030": -536396.76968107,
+   "2035": -526785.0027934164
+  },
+  "by_year_network": {
+   "2025|DSO5": -58.287930427119136,
+   "2025|DSO7": -102.43009931966662,
+   "2025|DSO9": -25.765355436131358,
+   "2025|TSO": 145.2595255970955,
+   "2030|DSO5": -155015.74405307323,
+   "2030|DSO7": -95087.90538928658,
+   "2030|DSO9": -129295.75447245315,
+   "2030|TSO": -156997.36576625705,
+   "2035|DSO5": -167647.2538838908,
+   "2035|DSO7": -102256.29333738238,
+   "2035|DSO9": -133093.1246739328,
+   "2035|TSO": -123788.3308982104
+  },
+  "components": {
+   "detector_penalty_total": -21.371465547257685,
+   "flexibility_cost_internal": -782567.7520175278,
+   "generation_cost": -280633.8728507757
+  },
+  "dgross_component_sum": -1063222.9963338508,
+  "flexibility_per_dso_active_down": {
+   "5": -322702.4239195362,
+   "7": -197446.62882754952,
+   "9": -262414.64444208145
+  },
+  "gross": -1063222.9963338375,
+  "recombination_abs_diff": 4.825415089726448e-08,
+  "recombination_dI_plus_dgross_minus_dTV": -162979.623991918,
+  "recombination_tolerance": 1.1484506602755735e-05,
+  "settlement_deviation_tso": -41335.40731155127,
+  "settlement_total": -2576.7575447559357
+ },
+ "dF_SP_minus_dF_EV": 19424.48569047451,
+ "dF_SP_minus_dF_EV_note": "difference of two within-model differences; its resolution is not determined (no SP replicate; e_EV does not transfer); sign not predicted (N5)",
+ "failures_n5": {
+  "by_agent_node_year_day_class": {
+   "DSO|5|2030|Autumn|recovered_tier1": {
+    "cycles": [
+     102
+    ],
+    "n": 1
+   },
+   "DSO|5|2030|Spring|recovered_tier1": {
+    "cycles": [
+     25,
+     155,
+     182,
+     205,
+     265
+    ],
+    "n": 5
+   },
+   "DSO|5|2030|Summer|recovered_tier1": {
+    "cycles": [
+     201,
+     269
+    ],
+    "n": 2
+   },
+   "DSO|5|2035|Autumn|recovered_tier1": {
+    "cycles": [
+     36,
+     44,
+     50,
+     63,
+     68,
+     69,
+     130,
+     131,
+     132,
+     133,
+     134,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     153,
+     202
+    ],
+    "n": 27
+   },
+   "DSO|5|2035|Autumn|recovered_tier2": {
+    "cycles": [
+     65
+    ],
+    "n": 1
+   },
+   "DSO|5|2035|Spring|recovered_tier1": {
+    "cycles": [
+     15
+    ],
+    "n": 1
+   },
+   "DSO|5|2035|Winter|recovered_tier1": {
+    "cycles": [
+     15,
+     30
+    ],
+    "n": 2
+   },
+   "TSO|None|2030|Winter|recovered_tier1": {
+    "cycles": [
+     46
+    ],
+    "n": 1
+   },
+   "TSO|None|2035|Autumn|recovered_tier1": {
+    "cycles": [
+     61,
+     78,
+     284
+    ],
+    "n": 3
+   },
+   "TSO|None|2035|Spring|recovered_tier1": {
+    "cycles": [
+     14
+    ],
+    "n": 1
+   },
+   "TSO|None|2035|Spring|recovered_tier2": {
+    "cycles": [
+     21
+    ],
+    "n": 1
+   },
+   "TSO|None|2035|Winter|recovered_tier1": {
+    "cycles": [
+     16,
+     52,
+     61
+    ],
+    "n": 3
+   }
+  },
+  "evaluator_failures": {
+   "esso_recovery_events_lines": 0,
+   "local_solve_failures": 0,
+   "n_blocks": 48,
+   "n_esso_recovery_events": 0,
+   "network_failure_classes": {
+    "indeterminate": 0,
+    "not_attempted": 0,
+    "recovered": 48,
+    "recovered_tier1": 46,
+    "recovered_tier2": 2,
+    "unrecovered": 0
+   },
+   "solve_profile": {
+    "base_solves": 15351,
+    "derivation": "(1 + n_dso) * n_years * n_days + n_esso_nodes, per cycle, from the planning object",
+    "expected_solves": 15401,
+    "identity": "observed == base + sum over network-failure events of [recovery_attempted] + [tier2_attempted]; unsupported when an ESSO recovery event or an 'indeterminate' network event exists",
+    "identity_holds": true,
+    "n_days": 4,
+    "n_dso": 3,
+    "n_esso_nodes": 3,
+    "n_years": 3,
+    "observed": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 15401,
+     "permitted_solve": 15401
+    },
+    "reconciliation_supported": true,
+    "recovered_only_identity": {
+     "expected": 15401,
+     "holds": true,
+     "note": "pre-W35 rule, REPORTED not gated: credits retries only to RECOVERED blocks, so an unrecovered block's attempts go uncounted (78a9b230)"
+    },
+    "retry_solves_credited": 50,
+    "rounds": 301,
+    "rounds_note": "one initialization round + cycles_run ADMM cycles",
+    "solves_per_cycle": 51
+   },
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "unrecovered": 0
+  },
+  "ipopt_non_optimal_by_cycle": {
+   "0": 7,
+   "14": 2,
+   "15": 2,
+   "16": 2,
+   "21": 2,
+   "25": 1,
+   "30": 1,
+   "36": 1,
+   "44": 1,
+   "46": 2,
+   "50": 1,
+   "52": 2,
+   "61": 4,
+   "63": 1,
+   "65": 2,
+   "68": 1,
+   "69": 1,
+   "78": 2,
+   "102": 1,
+   "130": 1,
+   "131": 1,
+   "132": 1,
+   "133": 1,
+   "134": 1,
+   "136": 1,
+   "137": 1,
+   "138": 1,
+   "139": 1,
+   "140": 1,
+   "141": 1,
+   "142": 1,
+   "143": 1,
+   "144": 1,
+   "145": 1,
+   "146": 1,
+   "147": 1,
+   "148": 1,
+   "149": 1,
+   "153": 1,
+   "155": 1,
+   "182": 1,
+   "201": 1,
+   "202": 1,
+   "205": 1,
+   "265": 1,
+   "269": 1,
+   "284": 2
+  },
+  "ipopt_non_primary_attempts_by_cycle": {
+   "14": 1,
+   "15": 2,
+   "16": 1,
+   "21": 2,
+   "25": 1,
+   "30": 1,
+   "36": 1,
+   "44": 1,
+   "46": 1,
+   "50": 1,
+   "52": 1,
+   "61": 2,
+   "63": 1,
+   "65": 2,
+   "68": 1,
+   "69": 1,
+   "78": 1,
+   "102": 1,
+   "130": 1,
+   "131": 1,
+   "132": 1,
+   "133": 1,
+   "134": 1,
+   "136": 1,
+   "137": 1,
+   "138": 1,
+   "139": 1,
+   "140": 1,
+   "141": 1,
+   "142": 1,
+   "143": 1,
+   "144": 1,
+   "145": 1,
+   "146": 1,
+   "147": 1,
+   "148": 1,
+   "149": 1,
+   "153": 1,
+   "155": 1,
+   "182": 1,
+   "201": 1,
+   "202": 1,
+   "205": 1,
+   "265": 1,
+   "269": 1,
+   "284": 1
+  },
+  "n_events": 48,
+  "primary_terminations": [
+   "maxIterations"
+  ]
+ },
+ "finished_utc": "2026-12-02T07:41:48.273367+00:00",
+ "formulas": "P5.15 S56 run-2 evaluation -- the SP n5 COMPARISON: zero-solve scoring of the run-2 predictions N1-N8, the within-SP\nresult dF_SP = F_SP(n5_y2030_p1_e4) - F_SP(x0) with its resolution and decomposition (EV pair beside), and the projected\nre-pricing of run 3 (n7_y2025_p0.25_e1) from the two measured SP runs. Read-only on every input; writes only --out (a\nNEW directory; refuses when it exists).\n\nWhy a separate script: the committed SP evaluator `p515_s56_sp_eval.py` (f0a01f40) evaluates ONE run and scores the\nP1-P8 schema; the run-2 predictions use the N1-N8 schema (`sp2x_v2_predictions_n5_v1.json`) and the result is a\ndifference of two runs. The evaluator ran unchanged on n5 (`sp2x_v1/eval_n5_y2030_p1_e4/`); this script reads its\noutput and the x0 output (`sp2x_v1/eval_x0/`) and the two runs' production artefacts.\n\nINPUTS (relative to the repository root; each listed with bytes and sha256 in the output):\n  SP x0 / n5 evaluator outputs  sp2x_v1/eval_x0/sp_eval.json, sp2x_v1/eval_n5_y2030_p1_e4/sp_eval.json\n  SP x0 / n5 eval dirs          <sp2x_v1>/<instance.eval_dir_rel>/ s56_cost_breakdown.json, component_levels_terminal.json\n                                (n5 also network_failures_s39_D.jsonl)\n  EV x0 / n5 settled (beside)   pilot_ev_v1 launch_001 x0_i1 (the x0 F_set 812,007,610.45 of P4), phase2x_ev_v2\n                                launch_006 n5_y2030_p1_e4 settled (F_set 811,825,206.34; dF_EV -182,404.11)\n  predictions                   sp2x_v1/sp2x_v2_predictions_n5_v1.json (Planner, recorded before the n5 launch)\n  n7 preflight                  sp2x_v1/preflight/<ts>_n7_y2025_p0_25_e1/preflight.json (main copy)\n\nFORMULAS (objective convention: EUR of total discounted cost; gross = production gross_operational_cost, settlement-\nexcluded in full on the coupled arm; F = I + gross(K) - TV(K); K = 300):\n  dF_SP           = F_n5(K) - F_x0(K); dI, dgross, dTV likewise (dF = dI + dgross - dTV, checked to\n                    D.identity_tolerance of the six summands)\n  dgross by component = d of component_levels_terminal.totals_weighted {generation_cost, flexibility_cost_internal,\n                    detector_penalty_total}; per (year, network) d of sum over blocks of weighted (generation +\n                    flexibility_internal + detector); gross == generation + flexibility_internal + detector is checked per\n                    run to D.identity_tolerance (N1)\n  d settlement    = d of s56_cost_breakdown.recourse_components.interface_settlement_deviation_tso (the price-exchange\n                    covariance term; not part of gross, which excludes the settlement in full), and of\n                    interface_settlement_total\n  resolution      = terminal step |F(K) - F(K-1)| of each run, bar_K (max step over the last W = 10) of each run, S (max\n                    - min F over the last W) of each run (all from the evaluator outputs); |dF| / sum of bars, |dF| / sum\n                    of S; per-cycle dF(k) = F_n5(k) - F_x0(k) over k in [k_lo, K], k_lo = max(k*_x0, k*_n5): min, max,\n                    range; dF at the exit views (F_n5(k*_n5) - F_x0(k*_x0)); tail drift F(K) - F(200) of each run and\n                    the least-squares slope of F over the stated windows; d of the 2025 blocks (no storage in 2025 in\n                    either plan) as an observed same-problem difference\n  class at R      = plan section 3 settled rule restricted to the terms computable on the SP path: |dF| >= R and\n                    S(n5) + S(x0) <= R/4 (R = P.R_EUR); PR, G, A and gates are NOT computable (the settled view refuses\n                    SP dirs: no s56_pricing_terminal.json), so the class is reported as 'on the computable terms only';\n                    Expert ruling 3 band: |dF| within 3,000 EUR of R -> unresolved\n  re-pricing      = PROJECTED. Measured r_SP(n5) = mean cycle_wall_s(2..K) n5 / x0; SP/EV factor f = r_SP(n5) /\n                    r_EV(n5) for each same-launch EV n5 ratio (eval_x0 repricing table); n7 central r = r_EV(n7) x f over\n                    every (EV n7 ratio, f) pair; bracket [min EV n7 ratio, max(central max, SP probe max ratio)];\n                    wall(r) = x0 fixed + r x x0 scalable (the 7b-3 formula); disk low = x0 P8 x r_low, high = n5 P8 x\n                    r_high / r_SP(n5); RSS = max(x0, n5 peak tree RSS) x SP probe RSS ratio\nGuards: SolveProfileGuard(permitted=()) installed before any repository import, verify(0); pickle load/loads blocked.\nExit: 0 every check holds; 3 a check failed; 2 refused.\n",
+ "git_head": "97e2b3c77d745fcdb04f585d9725c333ce35b37f",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "inputs": {
+  "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/component_levels_terminal.json": {
+   "bytes": 103002,
+   "sha256": "9f6c147ce29137de8d14b75b2f156d72ee4c8d86da5098bb8915c0ae016f4718"
+  },
+  "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/s56_cost_breakdown.json": {
+   "bytes": 27198,
+   "sha256": "639364a80c8ffd500ae27ab3e42c215063e389f8c3932e6ea93ec83bf23e3b7e"
+  },
+  "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/component_levels_terminal.json": {
+   "bytes": 101823,
+   "sha256": "a23d470792d40513142b9f6d2d010b68ce6923a38716dfd93d090549f11fbbee"
+  },
+  "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/s56_cost_breakdown.json": {
+   "bytes": 15913,
+   "sha256": "8e8a92c5b0ca4289ef2e46451fc334e9fc28080727f4e73b08743e74af65d7d6"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/component_levels_terminal.json": {
+   "bytes": 103828,
+   "sha256": "9cf3bff7b050a86834b21be0fe0bd769eb8541491356f3503461c60f94c9054c"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/network_failures_s39_D.jsonl": {
+   "bytes": 40195,
+   "sha256": "6a5f28a230b577df8ed4ecfcb4c351aa2ce2b24d82f0820b2205e92a67f1409e"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/s56_cost_breakdown.json": {
+   "bytes": 27876,
+   "sha256": "a1d77eaf39404e19bf2f6c546f199ffd05fcecb2e4e404588b7025ae77592173"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/component_levels_terminal.json": {
+   "bytes": 102641,
+   "sha256": "e4a3f86f2d06058d7006986ccbce1cc64b2239babf35926f515918c23c4ab4da"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/s56_cost_breakdown.json": {
+   "bytes": 16753,
+   "sha256": "eabb7da0ce544c33b2acd538408c67f9c1c5452428755a4e395fabed480a1924"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/eval_n5_y2030_p1_e4/sp_eval.json": {
+   "bytes": 411543,
+   "sha256": "9e4345cbd9bb7ab1038eae0e087a5af2f87d748a85396d122003b4667a7b6eb5"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/eval_x0/sp_eval.json": {
+   "bytes": 419514,
+   "sha256": "dd0d5bd9011845dbab9a0b8f8ca371e96c45290f0422e81e7b2f4c5f07bd0d52"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/preflight/20261202T073815_n7_y2025_p0_25_e1/preflight.json": {
+   "bytes": 8024,
+   "sha256": "ae71fa693b391ad9e531590764736b5e4a4db2fc8cbabaab7d161c9f1f5d06c3"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/sp2x_v2_predictions_n5_v1.json": {
+   "bytes": 2834,
+   "sha256": "53d5dfae7f23b50790852d43e4c8664f93d50fbf646eb458947dc7f7501f166f"
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "levels": {
+  "EV_n5": {
+   "F": 811825206.3398672,
+   "I": 944672.0860765042,
+   "TV": 51071.49004881379,
+   "by_year_network": {
+    "2025|DSO5": 14896627.26257809,
+    "2025|DSO7": 15813545.637951918,
+    "2025|DSO9": 17924405.406907693,
+    "2025|TSO": 294538617.4946953,
+    "2030|DSO5": 19941708.46993914,
+    "2030|DSO7": 16856951.404095918,
+    "2030|DSO9": 23248611.794239677,
+    "2030|TSO": 177679283.33616596,
+    "2035|DSO5": 34872336.63950532,
+    "2035|DSO7": 30238260.923359834,
+    "2035|DSO9": 39621091.1879566,
+    "2035|TSO": 125300166.18644401
+   },
+   "components": {
+    "detector_penalty_total": -13025.166330658429,
+    "flexibility_cost_internal": 213425960.69048116,
+    "generation_cost": 597518670.2196889
+   },
+   "components_identity_tolerance": 5.762200715341953e-06,
+   "components_sum": 810931605.7438394,
+   "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+   "flexibility_per_dso_active_down": {
+    "5": 69715182.03078362,
+    "7": 62913261.323087595,
+    "9": 80798611.74806349
+   },
+   "gross": 810931605.7438395,
+   "gross_minus_components_sum": 1.1920928955078125e-07,
+   "interface_settlement_deviation_tso": 0.0,
+   "interface_settlement_total": 87.72250580787659,
+   "leak_detector_priced_loss_eur": 0.0,
+   "q_convention": null
+  },
+  "EV_x0": {
+   "F": 812007610.4495497,
+   "I": 0.0,
+   "TV": 0.0,
+   "by_year_network": {
+    "2025|DSO5": 14896729.73203675,
+    "2025|DSO7": 15816207.184181992,
+    "2025|DSO9": 17924289.633202545,
+    "2025|TSO": 294535960.4685887,
+    "2030|DSO5": 20093318.72657313,
+    "2030|DSO7": 16972075.4173963,
+    "2030|DSO9": 23384979.694885354,
+    "2030|TSO": 177829657.6769566,
+    "2035|DSO5": 35043411.15275741,
+    "2035|DSO7": 30338280.892442066,
+    "2035|DSO9": 39789617.45260964,
+    "2035|TSO": 125383082.4179197
+   },
+   "components": {
+    "detector_penalty_total": -13012.567108857236,
+    "flexibility_cost_internal": 214271325.5504165,
+    "generation_cost": 597749297.4662424
+   },
+   "components_identity_tolerance": 5.769846009569106e-06,
+   "components_sum": 812007610.44955,
+   "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+   "flexibility_per_dso_active_down": {
+    "5": 70037962.9705256,
+    "7": 63131066.85170035,
+    "9": 81103390.13965677
+   },
+   "gross": 812007610.4495497,
+   "gross_minus_components_sum": -3.5762786865234375e-07,
+   "interface_settlement_deviation_tso": 0.0,
+   "interface_settlement_total": 6.1140100955963135,
+   "leak_detector_priced_loss_eur": 0.0,
+   "q_convention": null
+  },
+  "SP_n5": {
+   "F": 808024388.6102808,
+   "I": 944672.0860765042,
+   "TV": 44428.71373458468,
+   "by_year_network": {
+    "2025|DSO5": 13576315.821808925,
+    "2025|DSO7": 14177419.569496054,
+    "2025|DSO9": 16582131.468188517,
+    "2025|TSO": 297899684.9817051,
+    "2030|DSO5": 18965577.452983495,
+    "2030|DSO7": 17738975.53264406,
+    "2030|DSO9": 22002422.22051176,
+    "2030|TSO": 177495953.83341426,
+    "2035|DSO5": 33681028.281940274,
+    "2035|DSO7": 30282591.699284837,
+    "2035|DSO9": 38123038.120053716,
+    "2035|TSO": 126599006.25590779
+   },
+   "components": {
+    "detector_penalty_total": -12974.936215435655,
+    "flexibility_cost_internal": 205141872.9595527,
+    "generation_cost": 601995247.2146016
+   },
+   "components_identity_tolerance": 5.735146367487471e-06,
+   "components_sum": 807124145.2379389,
+   "eval_dir": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x",
+   "flexibility_per_dso_active_down": {
+    "5": 66227415.38634806,
+    "7": 62203461.729600206,
+    "9": 76712066.77302061
+   },
+   "gross": 807124145.2379389,
+   "gross_minus_components_sum": 0.0,
+   "interface_settlement_deviation_tso": 6494239.7898625685,
+   "interface_settlement_total": -5544.881106138229,
+   "leak_detector_priced_loss_eur": 0.0,
+   "q_convention": "settlement_excluded_in_full"
+  },
+  "SP_x0": {
+   "F": 808187368.2342727,
+   "I": 0.0,
+   "TV": 0.0,
+   "by_year_network": {
+    "2025|DSO5": 13576374.109739352,
+    "2025|DSO7": 14177521.999595374,
+    "2025|DSO9": 16582157.233543953,
+    "2025|TSO": 297899539.72217953,
+    "2030|DSO5": 19120593.197036568,
+    "2030|DSO7": 17834063.438033346,
+    "2030|DSO9": 22131717.974984214,
+    "2030|TSO": 177652951.1991805,
+    "2035|DSO5": 33848675.535824165,
+    "2035|DSO7": 30384847.99262222,
+    "2035|DSO9": 38256131.24472765,
+    "2035|TSO": 126722794.586806
+   },
+   "components": {
+    "detector_penalty_total": -12953.564749888397,
+    "flexibility_cost_internal": 205924440.71157023,
+    "generation_cost": 602275881.0874524
+   },
+   "components_identity_tolerance": 5.742700717546061e-06,
+   "components_sum": 808187368.2342728,
+   "eval_dir": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x",
+   "flexibility_per_dso_active_down": {
+    "5": 66550117.8102676,
+    "7": 62400908.358427756,
+    "9": 76974481.41746269
+   },
+   "gross": 808187368.2342727,
+   "gross_minus_components_sum": -1.1920928955078125e-07,
+   "interface_settlement_deviation_tso": 6535575.19717412,
+   "interface_settlement_total": -2968.1235613822937,
+   "leak_detector_priced_loss_eur": 0.0,
+   "q_convention": "settlement_excluded_in_full"
+  }
+ },
+ "objective_convention": "EUR of total discounted cost; gross = production gross_operational_cost, settlement-excluded in full on the coupled arm; F = I + gross(K) - TV(K)",
+ "predictions_scored": {
+  "N1_identity": {
+   "measured": {
+    "F_identity_abs_diff": [
+     0.0,
+     0.0
+    ],
+    "n5_gross_minus_components": 0.0,
+    "tolerances": [
+     5.742700717546061e-06,
+     5.735146367487471e-06
+    ],
+    "x0_gross_minus_components": -1.1920928955078125e-07
+   },
+   "outcome": "HELD",
+   "role": "must hold (harness/identity); failure = harness fault",
+   "statement": "gross == generation + flexibility_internal + detector (to D.identity_tolerance) on both runs; |total - (I + gross - TV)| == 0 on both",
+   "text": "gross = generation_cost + flexibility_cost_internal + detector penalties exactly (as on x0); F = I + gross - TV exactly"
+  },
+  "N2_investment": {
+   "measured": {
+    "I": 944672.0860765042,
+    "TV": 44428.71373458468
+   },
+   "outcome": "HELD",
+   "role": "must hold",
+   "statement": "I == 944672.0860765042 (float equality) and TV(K) > 0",
+   "text": "I(x) = 944,672.0860765042 EUR (bitwise, as the EV records); TV(K) > 0"
+  },
+  "N3_mechanism": {
+   "measured": {
+    "n5": 6494239.7898625685,
+    "x0": 6535575.19717412
+   },
+   "outcome": "HELD",
+   "role": "recorded, non-stopping (mechanism check)",
+   "statement": "interface_settlement_deviation_tso > 0",
+   "text": "interface_settlement_deviation_tso > 0 (price-exchange covariance negative, as on x0: +6,535,575)"
+  },
+  "N4_settlement": {
+   "measured": {
+    "n5": -5544.881106138229,
+    "x0": -2968.1235613822937
+   },
+   "outcome": "HELD",
+   "role": "recorded, non-stopping; low confidence",
+   "statement": "|SP interface_settlement_total| <= 10,000 EUR",
+   "text": "SP settlement total within +/-10,000 EUR of zero (x0: -2,968)"
+  },
+  "N5_result_sign": {
+   "measured": -162979.62399196625,
+   "outcome": "HELD",
+   "role": "the study's result; reported, NON-STOPPING (no queued run depends on it); within ~3 kEUR of R unresolved (Expert ruling 3)",
+   "statement": "dF_SP(n5 - x0) < 0",
+   "text": "Delta F_SP(n5 - x0) < 0 (the 2x selected plan beats x0 under SP); magnitude not predicted; sign of Delta F_SP - Delta F_EV not predicted"
+  },
+  "N6_certification": {
+   "measured": {
+    "k_star": 188,
+    "production_certified": true,
+    "streak_resets_after_convergence": [
+     284
+    ],
+    "would_certify_each_of_last_W": false
+   },
+   "outcome": "HELD",
+   "role": "certification-status prediction; fallback = uncertified reporting form (Addendum 62)",
+   "statement": "k* <= 300 (certifies by 300)",
+   "text": "certifies by 300 (k* <= 300)"
+  },
+  "N7_resources": {
+   "measured": {
+    "child_wall_h": 19.219855799410077,
+    "disk_gib": 3.318318876437843,
+    "parts": {
+     "disk_3.1_3.6_gib": true,
+     "rss_le_16.5_gib": true,
+     "wall_18.8_20.7_h": true
+    },
+    "peak_tree_rss_gib": 15.5999755859375
+   },
+   "outcome": "HELD",
+   "role": "resource projection; misses recorded, not stops (Planner ruling 2026-12-01)",
+   "statement": "wall 18.8-20.7 h; peak tree RSS <= 16.5 GiB; disk 3.1-3.6 GiB",
+   "text": "child wall 18.8-20.7 h; peak tree RSS <= 16.5 GiB; disk 3.1-3.6 GiB"
+  },
+  "N8_failures": {
+   "measured": {
+    "esso_recovery_events": 0,
+    "leak_priced_loss_eur": 0.0,
+    "local_solve_failures": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 48,
+     "recovered_tier1": 46,
+     "recovered_tier2": 2,
+     "unrecovered": 0
+    },
+    "unrecovered": 0
+   },
+   "outcome": "HELD",
+   "role": "N8 unrecovered failures must hold; leak recorded",
+   "statement": "0 unrecovered failures; ESSO recovery events reported; leak <= 25 EUR",
+   "text": "0 unrecovered failures; ESSO recovery events reported; leak <= 25 EUR"
+  }
+ },
+ "repricing_n7": {
+  "disk": {
+   "free_after_n7_gib_range": [
+    28.468425003857178,
+    28.912234343941336
+   ],
+   "free_gib_n7_preflight": 32.04574203491211,
+   "launcher_min_free_gib_at_launch": 21.0,
+   "margin_over_refusal_gib": 11.04574203491211,
+   "n7_preflight_refusals": [],
+   "n7_preflight_status": "launchable",
+   "n7_preflight_zero_solves": true
+  },
+  "ev_same_launch_n5_ratios": [
+   1.0491957610290186,
+   1.0476774245653797
+  ],
+  "ev_same_launch_n7_ratios": [
+   1.0733247478931518,
+   1.0737143164528924,
+   1.0699784963910395,
+   1.0811684080974364
+  ],
+  "held_out_check_of_7b3_method_on_n5": {
+   "n5_inside_7b3_projection": true,
+   "n5_measured_h": 19.219855799410077,
+   "n5_projected_7b3_h": [
+    18.843904566215723,
+    20.71991799950599
+   ],
+   "n5_projection_at_measured_r_h": 19.23680662083953
+  },
+  "label": "PROJECTED (measured SP x0 and n5 phases; EV same-launch ratios; SP probe), not measured",
+  "measured": {
+   "n5": {
+    "child_wall_h": 19.219855799410077,
+    "disk_gib": 3.318318876437843,
+    "fixed_s": 824.9813716411591,
+    "mean_cycle_2_K_s": 226.8135877293488,
+    "peak_tree_rss_gib": 15.5999755859375,
+    "scalable_s": 68366.49950623512
+   },
+   "x0": {
+    "child_wall_h": 17.99705486615499,
+    "disk_gib": 2.9285707157105207,
+    "fixed_s": 845.9494814872742,
+    "mean_cycle_2_K_s": 212.0153982033299,
+    "peak_tree_rss_gib": 15.881942749023438,
+    "scalable_s": 63943.448036670685
+   }
+  },
+  "n7_bracket_r": [
+   1.0699784963910395,
+   1.153296507789854
+  ],
+  "n7_central_r": [
+   1.0909885351716369,
+   1.1039958113488837
+  ],
+  "n7_projected_disk_gib": [
+   3.1335076909707733,
+   3.5773170310549327
+  ],
+  "n7_projected_peak_tree_rss_gib": 15.922485979960149,
+  "n7_projected_wall_h": {
+   "bracket": [
+    19.240017740506318,
+    20.71991799950599
+   ],
+   "central": [
+    19.61319949689953,
+    19.844235632549086
+   ]
+  },
+  "r_SP_n5_over_x0_mean_cycle": 1.0697977111635397,
+  "r_SP_n5_over_x0_scalable": 1.069171300662859,
+  "sp_over_ev_factor_n5": [
+   1.0196359448825025,
+   1.02111364250054
+  ],
+  "sp_probe_max_ratio": 1.153296507789854,
+  "wall_ceiling_x0_n5_h": 30.0
+ },
+ "resolution": {
+  "S_eur": {
+   "n5": 1893.413985133171,
+   "x0": 12.421619892120361
+  },
+  "abs_dF_over_sum_S": 85.5160978009976,
+  "abs_dF_over_sum_bars": 378.84852525207447,
+  "bar_K_eur": {
+   "n5": 424.8554290533066,
+   "x0": 5.341900825500488
+  },
+  "dF_2025_blocks_EV": 8.784123009070754,
+  "dF_2025_blocks_SP": -41.22385958582163,
+  "dF_exit_views": -155727.0959932804,
+  "e_EV_not_transferred": {
+   "e_EV": 17494.05,
+   "note": "measured on EV pair offsets with AA on; SP runs AA off under the coupling; no SP replicate exists -- not applied"
+  },
+  "exit_view_F": {
+   "n5": 808030936.9111204,
+   "x0": 808186664.0071137
+  },
+  "exit_view_bar": {
+   "n5": 6912.6160497665405,
+   "x0": 7167.190217971802
+  },
+  "k_star": {
+   "n5": 188,
+   "x0": 209
+  },
+  "least_squares_slope_eur_per_cycle": {
+   "n5_200_283_pre_lapse": -61.674054870522674,
+   "n5_251_300": -41.91403173861669,
+   "n5_289_300_post_lapse": -219.75483620875366,
+   "x0_200_283": -11.760643654036429,
+   "x0_251_300": -0.1121200889814086
+  },
+  "per_cycle_dF": {
+   "argmax": 284,
+   "argmin": 287,
+   "last_W": {
+    "291": -161092.38837695122,
+    "292": -161517.1014456749,
+    "293": -161896.80576705933,
+    "294": -162201.80998575687,
+    "295": -162438.76465308666,
+    "296": -162622.19760847092,
+    "297": -162758.41620731354,
+    "298": -162863.98374032974,
+    "299": -162935.8074555397,
+    "300": -162979.62399196625
+   },
+   "last_W_range": 1887.23561501503,
+   "max": -153868.28426241875,
+   "min": -164447.1214249134,
+   "range": 10578.83716249466,
+   "window": [
+    209,
+    300
+   ]
+  },
+  "sum_S": 1905.8356050252914,
+  "sum_bars": 430.19732987880707,
+  "sum_terminal_steps": 47.30707359313965,
+  "tail_drift_F_K_minus_F_200": {
+   "n5": -6652.558090686798,
+   "x0": -7252.536968708038
+  },
+  "terminal_step_eur": {
+   "n5": 45.56180500984192,
+   "x0": 1.7452685832977295
+  },
+  "terminal_step_over_threshold": {
+   "n5": 0.0005645266694840809,
+   "x0": 2.1594850997756987e-05
+  }
+ },
+ "schema": "p515_s56_sp_n5_compare_v1",
+ "script": "p515_s56_sp_n5_compare.py",
+ "script_sha256": "e537c910c1dd46ff7a23b0eb81a22e8deff318f1bf1afd088e34ff02ed708753",
+ "solve_claim": "ZERO SOLVES, guard-verified (SolveProfileGuard(permitted=()) before any repository import, verify(0)); pickle blocked (0); nothing written outside --out",
+ "started_utc": "2026-12-02T07:41:48.250913+00:00"
+}
