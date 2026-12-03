@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_ms_accounting.py", line 896, in <module>
+    sys.exit(main_out(a.out) if a.out else main_manifest(a.manifest))
+             ^^^^^^^^^^^^^^^
+  File "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_ms_accounting.py", line 858, in main_out
+    gate_result_io.dump(out, fh, indent=1, sort_keys=False)
+  File "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/gate_result_io.py", line 142, in dump
+    check(obj, default=default)
+  File "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/gate_result_io.py", line 131, in check
+    raise StringFlagError(flags)
+gate_result_io.StringFlagError: refusing to write a string-typed flag (22 value(s)): $.families.ev2x_pilot.summary.tv_in_objective[0] = 'True'; $.families.ev2x_phase_v2.summary.tv_in_objective[0] = 'True'; $.families.ev2x_phase_v3.summary.tv_in_objective[0] = 'True'; $.families.ev1x_phase.summary.tv_in_objective[0] = 'True'; $.families.ev1x_confirm.summary.tv_in_objective[0] = 'True'; $.families.ladder_1p5x.summary.tv_in_objective[0] = 'True'; $.families.ladder_3x.summary.tv_in_objective[0] = 'True'; $.families.notv_2x.summary.tv_in_objective[0] = 'False'; $.families.degr_ladder_2x.summary.tv_in_objective[0] = 'True'; $.families.sp_smoke.summary.tv_in_objective[0] = 'True' (+12 more). Write a JSON boolean (bool(x)), not its text.
