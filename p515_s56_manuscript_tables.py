@@ -16,9 +16,12 @@ TABLES
                                                         evaluator output; REFUSES while absent (D1d not done)
   T4 SP vs EV at 2x                                     built here
   T5 TV-convention disclosure                           built here
-  T6 discount-rate table                                table_T6: reads data/SRP1/Results/P515S56/discount_repricing_v1/;
-                                                        REFUSES while absent (D2 not done)
-  --tables T1,T2,T4,T5 emits that subset. Default: all six (refused while T3 / T6 inputs are absent).
+  T6 discount-rate table (2x EV, fixed operation)       built here (D3 part 2) from
+                                                        data/SRP1/Results/P515S56/discount_repricing_v1/discount_repricing.json
+                                                        (D2, commit 864a1b37); REFUSES while that file is absent
+  --tables T1,T2,T4,T5,T6 emits that subset. Default: all six (refused while the T3 input is absent).
+  --predecessor <tables.json>: records the predecessor output's path and sha256 in tables.json and diffs every cell
+  against it (D3 part 2: v2 records v1).
 
 RULES IMPLEMENTED
   * Every number is read from a committed artefact: each source cell records {path, sha256, key_path}; every input file
@@ -47,15 +50,29 @@ every difference is B - A as written):
   TV fixed dispatch  = I, gross and the SoH path of the recorded (i) run; only the credit changes (tv_repricing v1/v2);
                        labels E exact / O one-sided / I indicative and the bounds are tv_repricing_v2's (ruling R-a)
   dF(n5 - x0) bounds = -(bounds of the recorded comparison x0 - n5), reversed
+  reopt (iii)/(v)    = dF_c*(x - y) = dF_noTV*(x - y) + [dF_c^fixed(x - y) - dF_noTV^fixed(x - y)], c in {(iii), (v)}: the
+                       added term is the plan constant -(TV_c(x) - TV_c(y)), SoH-independent under (iii)/(v) (the R-conv
+                       identity of phase2x_notv_v1; Advisor); for y = x0 (no storage) TV_c(x0) = 0. Not formed under (ii)
+                       (its credit min(rlf, headroom) depends on the SoH path)
+  T6 (D2 output, 2x EV, operation fixed at the 2 % settled dispatch; rate r in {0, 2, 5, 8 %}):
+                       F(x; r) = I(x; r) + gross(x; r) - TV(x; r) (read); dF(x - x0; r) = F(x; r) - F(x0; r);
+                       Value(x; r) = gross(x0; r) - gross(x; r) + TV(x; r); Value - I = -dF; value/I = Value / I(x; r)
 Guards: SolveProfileGuard(permitted=()) installed before any other import, verify(0); pickle load/loads blocked; no
 production module is imported (checked at the end on sys.modules).
 
-Launch (attached, both streams captured):
+Launch (attached, both streams captured). v1 (part 1, commit f5921d5d):
   python -u p515_s56_manuscript_tables.py --tables T1,T2,T4,T5 --out data/SRP1/Results/P515S56/manuscript_tables_v1 \\
       > data/SRP1/Results/P515S56/manuscript_tables_v1_stdout.log 2> data/SRP1/Results/P515S56/manuscript_tables_v1_stderr.log
   python -u p515_s56_manuscript_tables.py --manifest data/SRP1/Results/P515S56/manuscript_tables_v1 \\
       > data/SRP1/Results/P515S56/manuscript_tables_v1_manifest_stdout.log \\
       2> data/SRP1/Results/P515S56/manuscript_tables_v1_manifest_stderr.log
+v2 (part 2: T6 built; T5 corrections):
+  python -u p515_s56_manuscript_tables.py --tables T1,T2,T4,T5,T6 --out data/SRP1/Results/P515S56/manuscript_tables_v2 \\
+      --predecessor data/SRP1/Results/P515S56/manuscript_tables_v1/tables.json \\
+      > data/SRP1/Results/P515S56/manuscript_tables_v2_stdout.log 2> data/SRP1/Results/P515S56/manuscript_tables_v2_stderr.log
+  python -u p515_s56_manuscript_tables.py --manifest data/SRP1/Results/P515S56/manuscript_tables_v2 \\
+      > data/SRP1/Results/P515S56/manuscript_tables_v2_manifest_stdout.log \\
+      2> data/SRP1/Results/P515S56/manuscript_tables_v2_manifest_stderr.log
 Exit: 0 every check holds; 3 a check failed (outputs written, all_checks_ok false); 2 refused (nothing written).
 """
 import os
@@ -95,7 +112,7 @@ from datetime import datetime, timezone  # noqa: E402
 import gate_result_io  # noqa: E402  (the one writer for check-bearing JSON; stdlib only)
 
 SCRIPT = os.path.basename(os.path.abspath(__file__))
-SCHEMA = 'p515_s56_manuscript_tables_v1'
+SCHEMA = 'p515_s56_manuscript_tables_v2'   # v2: T6, T5 corrections, predecessor record
 REPO = CODE_ROOT
 REL = 'data/SRP1/Results/P515S56'
 ALL_TABLES = ('T1', 'T2', 'T3', 'T4', 'T5', 'T6')
@@ -127,7 +144,10 @@ P = {
     'sp_n5': f'{REL}/sp2x_v1/eval_n5_y2030_p1_e4/sp_eval.json',
     'sp_n7': f'{REL}/sp2x_v1/eval_n7_y2025_p0.25_e1/sp_eval.json',
     'spc3': f'{REL}/sp2x_v1/compare_n7_three_run/sp_compare.json',
+    'notv_pred': f'{REL}/phase2x_notv_v1_predictions.json',
+    'd2': f'{REL}/discount_repricing_v1/discount_repricing.json',
 }
+D2_REPORT = 'P5_15_S56_DISCOUNT_REPRICING_REPORT.md'
 SP_KEYS = {X0: 'sp_x0', C1: 'sp_n5', UNIT: 'sp_n7'}
 T3_GLOB = f'{REL}/degr_ladder_2x_v1*'
 T6_DIR = f'{REL}/discount_repricing_v1'
@@ -144,6 +164,12 @@ FORMULAS = {
     'headroom': 'B - I(x)',
     'decomposition': 'dX = X(B) - X(A); dF = dI + dgen + dflex + ddet + dother - dTV',
     'negate_bounds': 'dF(n5 - x0) = -dF(x0 - n5); bounds [lo, hi] -> [-hi, -lo]',
+    'reopt_plan_constant': 'dF_c*(x - y) = dF_noTV*(x - y) + [dF_c^fixed(x - y) - dF_noTV^fixed(x - y)], c in {(iii), (v)}; '
+                           'the added term = -(TV_c(x) - TV_c(y)), SoH-independent under (iii)/(v); TV_c(x0) = 0',
+    'T6_dF': 'dF(x - x0; r) = F(x; r) - F(x0; r) (D2 fixed-operation levels at rate r)',
+    'T6_value': 'Value(x; r) = gross(x0; r) - gross(x; r) + TV(x; r)',
+    'T6_value_minus_I': 'Value(x; r) - I(x; r) (= -dF(x - x0; r))',
+    'T6_value_to_cost': 'Value(x; r) / I(x; r)',
 }
 CHECKS = []
 REPRO = []
@@ -764,13 +790,49 @@ def tv2_comparison(x, ref, where, conv):
     return ['phases', '2x', 'comparisons', conv, hits[0]], lst[hits[0]]
 
 
+# D3 part 2: qualifiers removed from the displayed convention definitions (recorded source text kept in the cell)
+DEF_CUTS = {'v_remaining_life_plus_converter': ('INFORMATION ONLY: ', ' at fixed dispatch'),
+            'no_tv': (', fixed dispatch',)}
+
+
+def reopt_by_plan_constant(which, conv, check_only=False):
+    """dF_c* = dF_noTV* + [dF_c^fixed - dF_noTV^fixed] for c in {(iii), (v)} (FORMULAS['reopt_plan_constant']).
+    which = 'n5x0' (n5_y2030_p1_e4 - x0) or 'pair' (n5_y2030_p1.25_e4 - n5_y2030_p1_e4)."""
+    fixed_c, fixed_n, reopt_n = (f'T5.{which}.fixed.{conv}', f'T5.{which}.fixed.no_tv', f'T5.{which}.reopt.no_tv')
+    const = fx_cell(f'T5.{which}.const.{conv}', f'{fixed_c} - {fixed_n} (= -(TV_c(x) - TV_c(y)), SoH-independent)',
+                    {'fixed_c': fixed_c, 'fixed_noTV': fixed_n}, V(fixed_c) - V(fixed_n), model='EV')
+    cid = f'T5.{which}.reopt_formula.{conv}' if check_only else f'T5.{which}.reopt.{conv}'
+    fx_cell(cid, FORMULAS['reopt_plan_constant'], {'reopt_noTV': reopt_n, 'constant': const},
+            V(reopt_n) + V(const), model='EV',
+            note=None if check_only else 'D3 part 2: formed by the formula that fills the re-optimised pair cells')
+    if not check_only:
+        CELLS[cid]['label'] = 're-optimised (no-TV run + plan constant)'
+    return cid
+
+
 def table_T5():
     tv1 = jload(P['tv1'])
     tv2 = jload(P['tv2'])
     defs = []
     for conv in CONVS:
-        src_cell(f'T5.def.{conv}', P['tv2'], ['conventions', conv])
-        defs.append(f'{CONV_HEAD[conv]}: {V(f"T5.def.{conv}")}')
+        c = src_cell(f'T5.def.{conv}', P['tv2'], ['conventions', conv])
+        # D3 part 2 (Planner): the definition text describes the convention only; whether a value is fixed-dispatch or
+        # re-optimised is said by the row labels. The recorded source text is kept in the cell; the displayed text
+        # removes the recorded status / dispatch qualifiers, each of which must occur exactly once in the source text.
+        cuts = DEF_CUTS.get(conv, ())
+        txt = V(c)
+        for cut in cuts:
+            ck(f'T5 definition {conv}: qualifier {cut!r} occurs exactly once in the source text',
+               txt.count(cut) == 1, txt)
+            txt = txt.replace(cut, '', 1)
+        if cuts:
+            CELLS[c]['display'] = txt
+            CELLS[c]['display_rule'] = ('source text with the recorded qualifiers removed (the definition describes '
+                                        'the convention only; rows say fixed dispatch vs re-optimised)')
+            CELLS[c]['removed'] = list(cuts)
+        ck(f'T5 definition {conv}: displayed text names neither "fixed dispatch" nor "INFORMATION ONLY"',
+           'fixed dispatch' not in txt and 'INFORMATION ONLY' not in txt, txt)
+        defs.append(f'{CONV_HEAD[conv]}: {txt}')
     # per-evaluation table (v1) entry of the settled selected plan
     pet = tv1['per_evaluation_table']
     n5k = [k for k, r in enumerate(pet) if r['label'] == C1 and r['depth'] == 'settled' and r['multiplier'] == 2.0]
@@ -810,13 +872,25 @@ def table_T5():
                          note="x0's no-TV value read from its (i) record (no x0 no-TV run)")
             CELLS[c]['label'] = 're-optimised (settled no-TV run)'
             ck('T5 no-TV re-optimised dF(n5 - x0) == T2 no-TV dF', abs(V(c) - V(f'T2.noTV.dF_x0.{C1}')) <= 1e-6)
+        elif conv in ('iii_remaining_life', 'v_remaining_life_plus_converter'):
+            c = None          # filled below, after the no-TV cell exists (same formula as the pair cells)
         else:
-            c = text_cell(f'T5.n5x0.reopt.{conv}', '—', reason='not computed: no committed artefact states the '
-                          're-optimised value against x0 under this convention (the R-conv identity was evaluated '
-                          'for pairs against n5_y2030_p1_e4 only; no run under (ii))')
-        if CELLS[c]['kind'] != 'text':
+            c = text_cell(f'T5.n5x0.reopt.{conv}', '—', reason='not formed: the (ii) credit min(remaining-life '
+                          'fraction, SoH headroom) depends on the SoH path, so it is not a plan constant; no '
+                          're-optimisation under (ii) was run')
+        if c is not None and CELLS[c]['kind'] != 'text':
             class_cell(f'T5.n5x0.reopt.{conv}.class', c)
         r2.append(c)
+    for k, conv in enumerate(CONVS):
+        if conv in ('iii_remaining_life', 'v_remaining_life_plus_converter'):
+            r2[k] = reopt_by_plan_constant('n5x0', conv)
+            class_cell(f'T5.n5x0.reopt.{conv}.class', r2[k])
+            # the added term is -(n5 credit under c) (x0 holds no storage: TV_c(x0) = 0); cross-check against the
+            # credit tv_repricing_v1 recorded for the same record
+            tvc = src_cell(f'T5.TVc.{conv}.{C1}', P['tv1'], ['per_evaluation_table', n5k[0], 'tv', conv], model='EV')
+            const = V(f'T5.n5x0.const.{conv}')
+            ck(f'T5 n5-x0 plan constant {conv} == -TV_{conv}(n5_y2030_p1_e4) (tv_repricing_v1 credit; x0 credit 0)',
+               abs(const + V(tvc)) <= 1e-6, {'constant': const, 'TV_c': V(tvc)})
     rows.append({'label': 'ΔF(n5_y2030_p1_e4 − x0), re-optimised', 'cells': r2, 'kind': 'reopt'})
     # row 3: dF(p1.25 - p1), fixed dispatch
     r3 = []
@@ -840,6 +914,7 @@ def table_T5():
     # row 4: pair re-optimised
     nt = jload(P['notv'])
     r4 = []
+    pending_pair_formula_checks = []
     for conv in CONVS:
         if conv in ('i_product', 'iv_product_plus_converter'):
             c = fx_cell(f'T5.pair.reopt.{conv}', 'exact: equal to the fixed-dispatch value (the (i) runs; converter '
@@ -850,6 +925,7 @@ def table_T5():
                          ['verdicts', 'R-conv', 'dF_reopt_vs_reference', C125, conv],
                          note='no-TV settled run + the plan constants (R-conv identity)')
             CELLS[c]['label'] = 're-optimised (no-TV run + plan constants)'
+            pending_pair_formula_checks.append(conv)
         elif conv == 'no_tv':
             c = fx_cell('T5.pair.reopt.no_tv', 'equal to T2.pair.noTV', {'pair': 'T2.pair.noTV'}, V('T2.pair.noTV'))
             CELLS[c]['label'] = 're-optimised (settled no-TV run)'
@@ -858,6 +934,20 @@ def table_T5():
         if CELLS[c]['kind'] != 'text':
             class_cell(f'T5.pair.reopt.{conv}.class', c)
         r4.append(c)
+    # the formula that fills the n5 - x0 cells reproduces the already-filled (sourced) pair cells
+    pred = jload(P['notv_pred'])
+    for conv in pending_pair_formula_checks:
+        f = reopt_by_plan_constant('pair', conv, check_only=True)
+        ck(f'T5 formula reproduces the sourced pair cell {conv}: no-TV re-optimised pair + (fixed {conv} - fixed no-TV) '
+           f'== R-conv dF_reopt_vs_reference (tolerance 1e-6 EUR)', abs(V(f) - V(f'T5.pair.reopt.{conv}')) <= 1e-6,
+           {'formula': V(f), 'sourced': V(f'T5.pair.reopt.{conv}'), 'diff': V(f) - V(f'T5.pair.reopt.{conv}')})
+        pc = src_cell(f'T5.pair.const_recorded.{conv}', P['notv_pred'],
+                      ['derived_from_existing_data', 'plan_constants_iii_v_vs_n5_y2030_p1_e4', C125, conv])
+        ck(f'T5 pair plan constant {conv} (fixed {conv} - fixed no-TV) == the constant phase2x_notv_v1 recorded '
+           f'before its run (tolerance 1e-6 EUR)', abs(V(f'T5.pair.const.{conv}') - V(pc)) <= 1e-6,
+           {'mine': V(f'T5.pair.const.{conv}'), 'recorded': V(pc)})
+    ck('T5 phase2x_notv_v1 predictions: reference n5_y2030_p1_e4', pred['reference'] == C1
+       or (isinstance(pred['reference'], dict) and pred['reference'].get('label') == C1), pred['reference'])
     rows.append({'label': 'ΔF(n5_y2030_p1.25_e4 − n5_y2030_p1_e4), re-optimised', 'cells': r4, 'kind': 'reopt'})
     # row 5: 1x best-plan verdict
     pp = tv2['phases']['1x']['per_pricing']
@@ -895,8 +985,11 @@ def table_T5():
         'Labels: E exact ((i), and (iv) since the converter residual is a plan constant, so the (i) runs are the '
         're-optimised (iv) runs); O one-sided (one side carries a late cohort; the re-optimised value lies in the '
         'bracket shown); I indicative (both sides carry a late cohort; not interpretable near a threshold).',
-        'Re-optimised: the settled run with TV out of the objective; (iii) and (v) add plan constants to it (their '
-        'credit does not depend on the state of health). x0\'s value without TV is read from its (i) record.',
+        'Re-optimised: the settled run with TV out of the objective. (iii) and (v) add a plan constant to it, because '
+        'their credit does not depend on the state of health: ΔF_c(re-optimised) = ΔF_noTV(re-optimised) + '
+        '[ΔF_c(fixed dispatch) − ΔF_noTV(fixed dispatch)], where the added term equals −(TV_c(x) − TV_c(y)); x0 holds '
+        'no storage, so its credit is 0. The same formula reproduces the pair cells (checked). (ii) is not formed: its '
+        'credit depends on the state-of-health path. x0\'s value without TV is read from its (i) record.',
         'Robust under every convention: the 2× selected plan beats x0 (at both ends of every bracket). '
         f'Convention-dependent: the converter size — under (iv) ΔF(n5_y2030_p1.25_e4 − n5_y2030_p1_e4) = '
         f'{show("T5.pair.fixed.iv_product_plus_converter", 2, True)} € (exact), under (v) re-optimised '
@@ -913,9 +1006,9 @@ def table_T5():
             'columns': ['quantity', *[CONV_HEAD[c] for c in CONVS]], 'rows': rows, 'footnotes': foot}
 
 
-# ---- T3 / T6 (inputs produced by D1d / D2; not yet present) --------------------------------------------------------
-T3_IMPLEMENTED = False      # D3 part 2: set True once table_T3 builds from the D1d evaluator output
-T6_IMPLEMENTED = False      # D3 part 2: set True once table_T6 builds from the D2 repricing output
+# ---- T3 (input produced by D1d; not yet present) / T6 (D2 output) ---------------------------------------------------
+T3_IMPLEMENTED = False      # set True once table_T3 builds from the D1d evaluator output
+T6_IMPLEMENTED = True       # D3 part 2: table_T6 builds from the D2 repricing output (discount_repricing_v1)
 
 
 def t3_inputs():
@@ -933,18 +1026,250 @@ def table_T3():
     found = t3_inputs()
     if not found:
         raise Refused(f'T3 (degradation ladder) requested, but no evaluator output exists under {T3_GLOB}_eval/ '
-                      f'(step D1d not done). Emit the available subset with --tables T1,T2,T4,T5.')
+                      f'(step D1d not done). Emit the available subset with --tables T1,T2,T4,T5,T6.')
     raise Refused(f'T3 inputs now exist ({found}); the T3 builder is to be written against the evaluator\'s schema '
                   f'(D3 part 2). Nothing written.')
 
 
-def table_T6():
-    found = t6_inputs()
-    if not found:
-        raise Refused(f'T6 (discount-rate table) requested, but {T6_DIR}/ holds no JSON output (step D2 not done). '
+def t6_precheck():
+    if P['d2'] not in t6_inputs():
+        raise Refused(f'T6 (discount-rate table) requested, but {P["d2"]} is absent (step D2 not done). '
                       f'Emit the available subset with --tables T1,T2,T4,T5.')
-    raise Refused(f'T6 inputs now exist ({found}); the T6 builder is to be written against the repricing\'s schema '
-                  f'(D3 part 2). Nothing written.')
+
+
+D2_PLANS = ('x0', 'unit', 'n5')
+PCT = {0.0: '0', 0.02: '2', 0.05: '5', 0.08: '8'}
+
+
+def table_T6():
+    """Discount-rate table, 2x reference case, EV, operation fixed at the 2 % settled dispatch (D2 output). Form of the
+    manuscript's tab:res_year_ladder (b) (Value, Value - I) with value/I beside (Planner ruling 3 on D2)."""
+    t6_precheck()
+    rel = P['d2']
+    d2 = jload(rel)
+    res = d2['result']
+    ck('T6 D2 output: all_pass true, 115/115 checks, no failed check, no error, guards 0 and pickle 0',
+       d2['all_pass'] is True and d2['n_checks'] == 115 and d2['failed_checks'] == [] and d2['error'] is None
+       and all(all(v == 0 for v in g['counts'].values()) and g['verify_0_failures'] == []
+               for g in d2['solve_profile_guards'].values())
+       and d2['pickle_guard'] == {'load': 0, 'loads': 0})
+    ck('T6 D2 output: rates [0, 0.02, 0.05, 0.08]; production rate 0.02 == the tables\' r',
+       d2['rates'] == [0.0, 0.02, 0.05, 0.08] and d2['production_rate'] == 0.02 == V('r_disc'))
+    lab = {k: res['instance'][k]['label'] for k in D2_PLANS}
+    ck('T6 D2 instance labels: x0, n7_y2025_p0.25_e1, n5_y2030_p1_e4; 2x; 300 cycles; one case',
+       lab == {'x0': X0, 'unit': UNIT, 'n5': C1}
+       and all(res['instance'][k]['flex_price_multiplier'] == 2.0 and res['instance'][k]['cycles_run'] == V('K')
+               for k in D2_PLANS)
+       and len({res['instance'][k]['case_sha256'] for k in D2_PLANS}) == 1, lab)
+    # instance identity: the D2 records are the 2x settled records of T1 (same eval dirs)
+    sbl = jload(P['ladder15'])['extra']['settled_by_level']['2.0']
+    same = {k: res['instance'][k]['eval_dir'] == sbl[lab[k]]['eval_dir'] for k in D2_PLANS}
+    ck('T6 instance: each D2 record is the 2x settled record T1 reads (same eval dir)', all(same.values()),
+       {k: (res['instance'][k]['eval_dir'], sbl[lab[k]]['eval_dir']) for k in D2_PLANS})
+    instance = {lab[k]: {f: res['instance'][k][f] for f in ('eval_key', 'record_sha256', 'eval_dir', 'case',
+                                                           'case_sha256', 'candidate_key')} for k in D2_PLANS}
+    B = src_cell('T6.B', P['case_ess'], ['budget'], note='case file budget B (EUR)')
+    rows, ratio_go, over_B = [], {}, []
+    for i, row in enumerate(res['table']):
+        r = row['rate']
+        rp = PCT[r]
+        for k in D2_PLANS:
+            kp = ['result', 'table', i, 'plans', k]
+            cid = {f: src_cell(f'T6.{f}.{rp}.{lab[k]}', rel, kp + [f], model='EV') for f in ('I', 'gross', 'TV', 'F')}
+            ck(f'T6 r={rp} % {lab[k]}: F == I + gross - TV (tolerance 1e-6 EUR)',
+               abs(V(cid['I']) + V(cid['gross']) - V(cid['TV']) - V(cid['F'])) <= 1e-6)
+            inb = src_cell(f'T6.I_within_budget.{rp}.{lab[k]}', rel, kp + ['I_within_budget'])
+            ck(f'T6 r={rp} % {lab[k]}: recorded I_within_budget == (I <= B)', V(inb) == (V(cid['I']) <= V(B)))
+            if not V(inb):
+                over_B.append((rp, lab[k]))
+                CELLS[cid['I']]['display'] = f'{fmt(V(cid["I"]), 2)} ‡'
+            if r == 0.02 and f'T1.F.2.0.{lab[k]}' in CELLS:
+                ck(f'T6 r=2 % {lab[k]}: F == T1 settled F_set at 2x (tolerance 1e-6 EUR)',
+                   abs(V(cid['F']) - V(f'T1.F.2.0.{lab[k]}')) <= 1e-6, {'T6': V(cid['F']),
+                                                                       'T1': V(f'T1.F.2.0.{lab[k]}')})
+            plan_txt = text_cell(f'T6.plan.{rp}.{lab[k]}', lab[k])
+            if k == 'x0':
+                dash = [text_cell(f'T6.{f}.{rp}.{X0}', '—', reason='reference plan') for f in
+                        ('dF', 'class', 'value', 'vmi', 'ratio')]
+                rows.append({'label': f'{rp} %', 'cells': [plan_txt, cid['I'], cid['gross'], cid['TV'], cid['F'],
+                                                          *dash[:2], *dash[2:]]})
+                continue
+            x0F, x0g = f'T6.F.{rp}.{X0}', f'T6.gross.{rp}.{X0}'
+            dF = fx_cell(f'T6.dF.{rp}.{lab[k]}', FORMULAS['T6_dF'], {'F_x': cid['F'], 'F_x0': x0F},
+                         V(cid['F']) - V(x0F))
+            val = fx_cell(f'T6.value.{rp}.{lab[k]}', FORMULAS['T6_value'],
+                          {'gross_x0': x0g, 'gross_x': cid['gross'], 'TV_x': cid['TV']},
+                          V(x0g) - V(cid['gross']) + V(cid['TV']))
+            vmi = fx_cell(f'T6.vmi.{rp}.{lab[k]}', FORMULAS['T6_value_minus_I'], {'value': val, 'I': cid['I']},
+                          V(val) - V(cid['I']))
+            rat = fx_cell(f'T6.ratio.{rp}.{lab[k]}', FORMULAS['T6_value_to_cost'], {'value': val, 'I': cid['I']},
+                          V(val) / V(cid['I']))
+            CELLS[rat]['display'] = f'{V(rat):.4f}'
+            rgo = src_cell(f'T6.aux.ratio_gross_only.{rp}.{lab[k]}', rel, kp + ['value_to_cost_gross_only'], model='EV')
+            ratio_go[(rp, lab[k])] = rgo
+            rec = row['plans'][k]
+            ck(f'T6 r={rp} % {lab[k]}: dF, Value, Value - I, value/I == D2 recorded (tolerance 1e-6 EUR / 1e-12); '
+               f'Value - I == -dF (1e-6 EUR)',
+               abs(V(dF) - rec['dF_vs_x0']) <= 1e-6 and abs(V(val) - rec['value']) <= 1e-6
+               and abs(V(vmi) - rec['value_minus_I']) <= 1e-6 and abs(V(rat) - rec['value_to_cost']) <= 1e-12
+               and abs(V(vmi) + V(dF)) <= 1e-6,
+               {'dF': (V(dF), rec['dF_vs_x0']), 'value': (V(val), rec['value']),
+                'vmi': (V(vmi), rec['value_minus_I']), 'ratio': (V(rat), rec['value_to_cost'])})
+            cmp_key = f'{k}_minus_x0'
+            ck(f'T6 r={rp} % {lab[k]} - x0: dF == D2 comparisons[{cmp_key}].dF (tolerance 1e-6 EUR)',
+               abs(V(dF) - row['comparisons'][cmp_key]['dF']) <= 1e-6)
+            cl = class_cell(f'T6.class.{rp}.{lab[k]}', dF)
+            if V(dF) > 0:
+                CELLS[cl]['one_sided'] = True
+                CELLS[cl]['display'] = f'{V(cl)} §'
+            rows.append({'label': f'{rp} %', 'cells': [plan_txt, cid['I'], cid['gross'], cid['TV'], cid['F'], dF, cl,
+                                                      val, vmi, rat]})
+    ck('T6 budget: exactly one plan-rate above B, n5_y2030_p1_e4 at 0 %', over_B == [('0', C1)], over_B)
+    # every |dF| beyond R + band (D2 report states it); resolution bars far below R
+    allf = [V(f'T6.dF.{PCT[r]}.{lab[k]}') for r in d2['rates'] for k in ('unit', 'n5')]
+    ck('T6 every |dF vs x0| >= R + BAND', all(abs(x) >= V('R') + V('BAND') for x in allf), allf)
+    # ---- aux cells (in tables.json; reproduced against the D2 report; not rendered in the main table)
+    aux = []
+    for i, row in enumerate(res['table']):
+        rp = PCT[row['rate']]
+        aux.append(diff_cell(f'T6.aux.n5_minus_unit.{rp}', f'T6.F.{rp}.{C1}', f'T6.F.{rp}.{UNIT}', model='EV'))
+        ck(f'T6 aux r={rp} %: n5 - unit dF == D2 comparisons n5_minus_unit (1e-6 EUR)',
+           abs(V(aux[-1]) - row['comparisons']['n5_minus_unit']['dF']) <= 1e-6)
+        for cmp_key in ('unit_minus_x0', 'n5_minus_x0'):
+            aux.append(src_cell(f'T6.aux.pairbar.{cmp_key}.{rp}', rel,
+                                ['result', 'table', i, 'comparisons', cmp_key, 'resolution_bar_sum_conservative']))
+    for cmp_key in ('unit_minus_x0', 'n5_minus_x0'):
+        ids = {PCT[r]: f'T6.aux.pairbar.{cmp_key}.{PCT[r]}' for r in d2['rates']}
+        aux.append(fx_cell(f'T6.aux.pairbar_max.{cmp_key}', 'max over r of the conservative pair bar', ids,
+                           max(V(c) for c in ids.values())))
+    for k in D2_PLANS:
+        aux.append(src_cell(f'T6.aux.bar.{lab[k]}', rel, ['result', 'bars', 'bar_per_record', k]))
+        aux.append(src_cell(f'T6.aux.tstep_ratio.{lab[k]}', rel,
+                            ['result', 'bars', 'terminal_steps', k, 'terminal_step_over_threshold']))
+    for rk in res['tv_terminal_discount_by_rate']:
+        aux.append(src_cell(f'T6.aux.discT.{PCT[float(rk)]}', rel, ['result', 'tv_terminal_discount_by_rate', rk]))
+    coh = res['undiscounted_inputs']['n5']['TV_cohorts_at_2pct']
+    ck('T6 aux: n5 has exactly one TV cohort (node 5, 2030)', len(coh) == 1 and coh[0]['node'] == '5'
+       and coh[0]['investment_year'] == 2030)
+    for f in ('expected_energy_cost_installation_year_eur_per_mwh', 'soh_terminal', 'residual_energy_mwh'):
+        aux.append(src_cell(f'T6.aux.n5_cohort.{f}', rel, ['result', 'undiscounted_inputs', 'n5', 'TV_cohorts_at_2pct',
+                                                            0, f]))
+    aux.append(src_cell('T6.aux.I_undiscounted.n5', rel, ['result', 'undiscounted_inputs', 'n5',
+                                                          'I_undiscounted_per_cohort', '5|2030',
+                                                          'undiscounted_expected_cost_eur'], model='EV'))
+    ck('T6 aux: I(n5; 0 %) == undiscounted I of the 2030 cohort (1e-6 EUR)',
+       abs(V('T6.aux.I_undiscounted.n5') - V(f'T6.I.0.{C1}')) <= 1e-6)
+    for cmp_key in ('unit_minus_x0', 'n5_minus_x0'):
+        for j, e in enumerate(res['decomposition'][cmp_key]):
+            rp = PCT[e['rate']]
+            base = ['result', 'decomposition', cmp_key, j]
+            aux.append(src_cell(f'T6.aux.dec.{cmp_key}.{rp}.dI', rel, base + ['dI'], model='EV'))
+            aux.append(src_cell(f'T6.aux.dec.{cmp_key}.{rp}.minus_dTV', rel, base + ['minus_dTV'], model='EV'))
+            for y in ('2025', '2030', '2035'):
+                aux.append(src_cell(f'T6.aux.dec.{cmp_key}.{rp}.dgross_{y}', rel, base + ['dgross_by_year', y],
+                                    model='EV'))
+            parts = (V(f'T6.aux.dec.{cmp_key}.{rp}.dI') + V(f'T6.aux.dec.{cmp_key}.{rp}.minus_dTV')
+                     + sum(V(f'T6.aux.dec.{cmp_key}.{rp}.dgross_{y}') for y in ('2025', '2030', '2035')))
+            x = 'n7_y2025_p0.25_e1' if cmp_key == 'unit_minus_x0' else C1
+            ck(f'T6 aux decomposition {cmp_key} r={rp} %: dI - dTV + sum_y dgross_y == T6 dF (1e-4 EUR)',
+               abs(parts - V(f'T6.dF.{rp}.{x}')) <= 1e-4, {'parts': parts, 'dF': V(f'T6.dF.{rp}.{x}')})
+            if rp == '2':
+                for y, kinds in e['dgross_by_year_and_kind'].items():
+                    for kind in kinds:
+                        aux.append(src_cell(f'T6.aux.net.{cmp_key}.{y}.{kind}', rel,
+                                            base + ['dgross_by_year_and_kind', y, kind], model='EV'))
+    be = {}
+    for cmp_key in ('unit_minus_x0', 'n5_minus_x0', 'n5_minus_unit'):
+        src_cell(f'T6.be.{cmp_key}.roots', rel, ['result', 'break_even', cmp_key, 'roots_fixed_operation'])
+        src_cell(f'T6.be.{cmp_key}.roots_in_grid', rel, ['result', 'break_even', cmp_key, 'roots_within_0_to_8pct'])
+        be[cmp_key] = V(f'T6.be.{cmp_key}.roots')
+    ck('T6 break-even: unit - x0 one root inside the grid; n5 - x0 one root, outside the grid; n5 - unit none',
+       len(be['unit_minus_x0']) == 1 and V('T6.be.unit_minus_x0.roots_in_grid') == be['unit_minus_x0']
+       and len(be['n5_minus_x0']) == 1 and V('T6.be.n5_minus_x0.roots_in_grid') == [] and be['n5_minus_x0'][0] > 0.08
+       and be['n5_minus_unit'] == [], be)
+    for cmp_key in ('unit_minus_x0', 'n5_minus_x0'):
+        fx_cell(f'T6.be.{cmp_key}.pct', '100 x the single fixed-operation root', {'roots': f'T6.be.{cmp_key}.roots'},
+                100.0 * be[cmp_key][0])
+    # signs, as the footnote states them (computed, then checked against D2's recorded signs)
+    sg = {cmp_key: {PCT[r]: ('−' if V(f'T6.dF.{PCT[r]}.{x}') < 0 else '+') for r in d2['rates']}
+          for cmp_key, x in (('unit_minus_x0', UNIT), ('n5_minus_x0', C1))}
+    ck('T6 signs of dF vs x0 == D2 break_even signs_at_rates',
+       all(sg[c][PCT[float(r)]] == ('−' if v == '-' else '+')
+           for c in sg for r, v in res['break_even'][c]['signs_at_rates'].items()), sg)
+    ck('T6 signs: n5 - x0 negative at every rate; unit - x0 negative at 0 and 2 %, positive at 5 and 8 %',
+       set(sg['n5_minus_x0'].values()) == {'−'}
+       and sg['unit_minus_x0'] == {'0': '−', '2': '−', '5': '+', '8': '+'}, sg)
+    # ---- footnotes, each with its sources in D2's output (and the D2 report where the JSON does not state it)
+    d2s = INPUTS[rel]['sha256']
+    rep_sha = sha256(os.path.join(REPO, D2_REPORT))
+
+    def S(*kp):
+        return {'path': rel, 'sha256': d2s, 'key_path': kp_text(list(kp))}
+    be_u, be_n = V('T6.be.unit_minus_x0.pct'), V('T6.be.n5_minus_x0.pct')
+    foot, fsrc = [], []
+    foot.append(
+        'Fixed operation: each rate re-weights the settled 2 % evaluation of each plan — dispatch, interface flows, '
+        'storage throughput, state-of-health path and terminal state of health are held at the 2 % record; only the '
+        'discount weights of the operating cost, the investment cost and the terminal credit change. The rate enters '
+        'the operating problem only through objective weights (the budget row constrains the plan, not its operation), '
+        'so the 2 % operation is feasible at every rate and F(r) at fixed '
+        'operation is an upper bound on each plan\'s re-optimised F(r). x0 holds no storage: its operation separates '
+        'by year and representative day, so its reweighting is exact. ΔF(x − x0) at fixed operation therefore bounds '
+        'the re-optimised ΔF from above: n5_y2030_p1_e4 − x0 is negative at every rate and remains negative after '
+        're-optimisation; n7_y2025_p0.25_e1 − x0 is negative at 0 and 2 % and remains negative there; its positive '
+        'values at 5 and 8 % (§) are one-sided and do not establish the sign after re-optimisation; its '
+        f'fixed-operation break-even rate, {be_u:.3f} %, is a lower bound on the re-optimised one. The separability '
+        'premise for x0 (no constraint row couples years or days) was inspected, not exhaustively verified. The bound '
+        'refers to a global re-optimisation; the 2 % operation is the settled ADMM iterate, not an exact optimum.')
+    fsrc.append([S('result', 'caveat_fixed_operation'), S('result', 'break_even', 'unit_minus_x0'),
+                 S('result', 'break_even', 'n5_minus_x0', 'signs_at_rates'),
+                 {'path': D2_REPORT, 'sha256': rep_sha, 'section': 'Not confirmed, item 1 (premise inspected, not '
+                  'exhaustively); Planner ruling 1 on D2, TASKS.md D2 line (commit 36bf821c)'}])
+    foot.append(
+        f'‡ I(n5_y2030_p1_e4; 0 %) = {fmt(V(f"T6.I.0.{C1}"), 2)} € > B = {fmt(V(B), 0)} € (case file): the plan is not '
+        'admissible to a search at 0 %; it is priced here at fixed operation as ordered. Every other entry has '
+        'I(r) ≤ B.')
+    fsrc.append([S('result', 'table', 0, 'plans', 'n5', 'I'), S('result', 'table', 0, 'plans', 'n5', 'I_within_budget'),
+                 S('result', 'budget_note'),
+                 {'path': P['case_ess'], 'sha256': INPUTS[P['case_ess']]['sha256'], 'key_path': '/budget'}])
+    foot.append(
+        'n5_y2030_p1_e4 − x0 keeps its sign on the grid; its closed-form fixed-operation ΔF(r) crosses zero at '
+        f'{be_n:.2f} %, outside the grid (fixed operation).')
+    fsrc.append([S('result', 'break_even', 'n5_minus_x0'), S('result', 'break_even_note')])
+    foot.append(
+        'Value = gross(x0) − gross(x) + TV(x) = I − ΔF, so Value − I = −ΔF; value/I = Value / I(r). I(r) is discounted '
+        'from the installation year (constant in r for the 2025 unit; (1 + r)^−5 for the 2030 plan); TV(r) depends on '
+        'r only through the terminal discount (1 + r)^−15.')
+    fsrc.append([S('result', 'formula', 'value'), S('result', 'formula', 'I'), S('result', 'formula', 'TV')])
+    foot.append(
+        'The discount-rate rows of the earlier manuscript table (tab:res_year_ladder, panel (b)) are a different '
+        'instance — single scenario, data-based prices (1×), the objective '
+        'before the present formulation — and are not compared with these rows. The definition of Value is the same; '
+        'for n5_y2030_p1_e4, installed in 2030, I(r) is discounted from 2030 and Value includes TV(r).')
+    fsrc.append([S('result', 'old_tables', 'new_vs_old_definition'), S('result', 'old_tables', 'manuscript'),
+                 S('result', 'old_tables', 'definition_common')])
+    foot.append(
+        f'Classes at R = {fmt(V("R"), 0)} € with the 3 k€ band, on the fixed-operation ΔF vs x0 (§: one-sided, note 1). '
+        f'Every |ΔF| exceeds R + 3 k€; the conservative resolution bars of the differences are at most '
+        f'{fmt(V("T6.aux.pairbar_max.n5_minus_x0"), 2)} € (n5_y2030_p1_e4 − x0) and '
+        f'{fmt(V("T6.aux.pairbar_max.unit_minus_x0"), 2)} € (n7_y2025_p0.25_e1 − x0).')
+    fsrc.append([S('result', 'bars'), S('result', 'table', 0, 'comparisons')])
+    conv = ('Objective convention: F(r) = I(x; r) + gross(r) − TV(r), € of total discounted planning cost at rate r; '
+            'gross = operational cost with the interface settlement excluded in full; TV = terminal-value credit, '
+            'convention (i); 2× reference case, expected-profile (EV) model; operation fixed at the settled 2 % '
+            f'evaluations (K = {V("K")}); the production rate is 2 %, the other rates are a sensitivity; ΔF = F(x) − '
+            'F(x0) at the same rate.')
+    return {'id': 'T6', 'title': 'Discount-rate sensitivity at 2× (reference case), fixed operation',
+            'caption': 'Table 6. Total planning cost of x0, the reference unit n7_y2025_p0.25_e1 and the selected plan '
+                       'n5_y2030_p1_e4 at four discount rates, with ΔF against x0, the value of storage (Value), its '
+                       'margin over investment (Value − I) and value/I; expected-profile model at 2×, operation fixed '
+                       'at the settled 2 % evaluations.',
+            'convention': conv,
+            'columns': ['r', 'plan', 'I, €', 'gross, €', 'TV, €', 'F, €', 'ΔF vs x0, €', 'class', 'Value, €',
+                        'Value − I, €', 'value/I'],
+            'rows': rows, 'footnotes': foot, 'footnote_sources': fsrc, 'instance': instance,
+            'aux_cells': aux,
+            'source_commit': '864a1b37 (D2); Planner rulings 36bf821c'}
 
 
 BUILDERS = {'T1': table_T1, 'T2': table_T2, 'T3': table_T3, 'T4': table_T4, 'T5': table_T5, 'T6': table_T6}
@@ -1069,9 +1394,108 @@ def reproduction(tables):
             log(f'{"PASS" if ok else "FAIL"} repro T5.1x.{conv}: expected {n}, generator {got}')
 
 
+    if 'T6' in tables:
+        reproduction_T6()
+
+
+def repro_text(cid, report, reported, mine, note=None):
+    """Reproduction entry whose generator text is built by the caller (a whole table line, or a non-decimal format):
+    ok iff `reported` is found verbatim in `report` and `mine` == `reported`."""
+    rtxt = open(os.path.join(REPO, report), encoding='utf-8').read()
+    found = reported in rtxt
+    ok = found and mine == reported
+    REPRO.append({'cell': cid, 'report': report, 'report_sha256': sha256(os.path.join(REPO, report)),
+                  'reported_text': reported, 'decimals': None, 'negated': False, 'generator_text': mine,
+                  'generator_value': V(cid) if cid in CELLS else None, 'found_in_report': found,
+                  'match': mine == reported, 'ok': ok, 'note': note})
+    log(f'{"PASS" if ok else "FAIL"} repro {cid}: report {reported!r} vs generator {mine!r}'
+        + ('' if found else f' (NOT FOUND in {report})'))
+    return ok
+
+
+def reproduction_T6():
+    """Every value of P5_15_S56_DISCOUNT_REPRICING_REPORT.md sections 2 and 4 that T6, its footnotes or its aux cells
+    carry: the section-4 table line by line (each line rebuilt from the generator's cells), the n5 - unit row, the
+    bars, the break-even rates, the decomposition table line by line, the 2 % network split, the TV inputs."""
+    D = D2_REPORT
+    for r in ('0', '2', '5', '8'):
+        for lab in (X0, UNIT, C1):
+            Ic = f'T6.I.{r}.{lab}'
+            Itxt = fmt(V(Ic), 2) + (' (**> B**)' if CELLS[Ic].get('display', '').endswith('‡') else '')
+            cells = [Itxt, fmt(V(f'T6.gross.{r}.{lab}'), 2), fmt(V(f'T6.TV.{r}.{lab}'), 2),
+                     fmt(V(f'T6.F.{r}.{lab}'), 2)]
+            if lab == X0:
+                cells += ['—'] * 4
+            else:
+                cells += [f'**{fmt(V(f"T6.dF.{r}.{lab}"), 2, True)}**', fmt(V(f'T6.value.{r}.{lab}'), 2),
+                          f'{V(f"T6.ratio.{r}.{lab}"):.4f}', f'{V(f"T6.aux.ratio_gross_only.{r}.{lab}"):.4f}']
+            line = '| ' + ' | '.join([f'{r} %', lab] + cells) + ' |'
+            repro_text(f'T6.row.{r}.{lab}', D, line, line, note='section 4 table line rebuilt from the generator '
+                       'cells (I, gross, TV, F, dF, Value, value/I, value/I gross-only)')
+            if lab != X0:
+                repro(f'T6.vmi.{r}.{lab}', D, fmt(V(f'T6.dF.{r}.{lab}'), 2, True), 2, negate=True,
+                      note='Value - I = -dF; the report prints dF')
+    t = ' / '.join(fmt(V(f'T6.aux.n5_minus_unit.{r}'), 2, True) for r in ('0', '2', '5', '8'))
+    repro_text('T6.aux.n5_minus_unit', D, f'**n5 − unit ΔF:** {t} €', f'**n5 − unit ΔF:** {t} €')
+    t = (f'x0 {fmt(V(f"T6.aux.bar.{X0}"), 2)} €, unit {fmt(V(f"T6.aux.bar.{UNIT}"), 2)} €, '
+         f'n5 {fmt(V(f"T6.aux.bar.{C1}"), 2)} €')
+    repro_text('T6.aux.bar', D, t, t)
+    for key, nm in (('unit_minus_x0', 'unit − x0'), ('n5_minus_x0', 'n5 − x0')):
+        t = (f'{nm}: {fmt(V(f"T6.aux.pairbar.{key}.2"), 2)} € at 2 %, at most '
+             f'{fmt(V(f"T6.aux.pairbar_max.{key}"), 2)} €')
+        repro_text(f'T6.aux.pairbar.{key}', D, t, t)
+
+    def e1(v):
+        m, e = f'{v:.1e}'.split('e')
+        return f'{m}e{int(e)}'
+    t = (f'x0 {e1(V(f"T6.aux.tstep_ratio.{X0}"))}, unit {e1(V(f"T6.aux.tstep_ratio.{UNIT}"))}, '
+         f'n5 {e1(V(f"T6.aux.tstep_ratio.{C1}"))}')
+    repro_text('T6.aux.tstep_ratio', D, f'Terminal step / threshold: {t}.', f'Terminal step / threshold: {t}.')
+    t = f'**r\\* = {V("T6.be.unit_minus_x0.pct"):.3f} %**'
+    repro_text('T6.be.unit_minus_x0.pct', D, t, t)
+    t = f'the closed form crosses at {V("T6.be.n5_minus_x0.pct"):.2f} %'
+    repro_text('T6.be.n5_minus_x0.pct', D, t, t)
+    t = f'I(n5_y2030_p1_e4; 0 %) = {fmt(V(f"T6.I.0.{C1}"), 2)} € > B = {fmt(V("T6.B"), 0)} €'
+    repro_text(f'T6.I.0.{C1}', D, t, t, note='budget note (Blocked 2 of the D2 report)')
+    repro('T6.aux.I_undiscounted.n5', D, '1,042,994.32', 2)
+    repro(f'T6.I.2.{UNIT}', D, '317,957.01', 2)
+    t = ' / '.join(['1'] + [f'{V(f"T6.aux.discT.{r}"):.6f}' for r in ('2', '5', '8')])
+    ok0 = V('T6.aux.discT.0') == 1.0
+    repro_text('T6.aux.discT', D, f'disc_T at 0 / 2 / 5 / 8 % = {t}.',
+               f'disc_T at 0 / 2 / 5 / 8 % = {t}.' if ok0 else 'disc_T(0) != 1')
+    repro('T6.aux.n5_cohort.expected_energy_cost_installation_year_eur_per_mwh', D, '208,198.72', 2)
+    t = (f'SoH_T {V("T6.aux.n5_cohort.soh_terminal"):.5f}, residual '
+         f'{V("T6.aux.n5_cohort.residual_energy_mwh"):.5f} MWh')
+    repro_text('T6.aux.n5_cohort', D, t, t)
+    for key, nm, x in (('unit_minus_x0', 'unit − x0', UNIT), ('n5_minus_x0', 'n5 − x0', C1)):
+        for r in ('0', '2', '5', '8'):
+            b = f'T6.aux.dec.{key}.{r}'
+            mdtv = V(f'{b}.minus_dTV')
+            cells = [fmt(V(f'{b}.dI'), 2), '0' if mdtv == 0 else fmt(mdtv, 2, True)]
+            cells += [fmt(V(f'{b}.dgross_{y}'), 2, True) for y in ('2025', '2030', '2035')]
+            cells += [fmt(V(f'T6.dF.{r}.{x}'), 2, True)]
+            line = '| ' + ' | '.join([f'{nm}, {r} %'] + cells) + ' |'
+            repro_text(f'{b}', D, line, line, note='section 4 decomposition line rebuilt from the generator cells')
+
+    def k(cid):
+        return fmt(V(cid) / 1000.0, 1, True)
+    t = ('unit − x0: TSO ' + ' / '.join(k(f'T6.aux.net.unit_minus_x0.{y}.TSO') for y in ('2025', '2030', '2035'))
+         + ' k€ in 2025 / 2030 / 2035')
+    repro_text('T6.aux.net.unit_minus_x0.TSO', D, t, t)
+    for y in ('2030', '2035'):
+        t = (f'n5 − x0, {y}: ' + ', '.join(f'{kind} {k(f"T6.aux.net.n5_minus_x0.{y}.{kind}")}'
+                                         for kind in ('TSO', 'DSO5', 'DSO7', 'DSO9')) + ' k€.')
+        repro_text(f'T6.aux.net.n5_minus_x0.{y}', D, t, t)
+    t = (f'The smallest are n5 − x0 at 8 % ({fmt(abs(V(f"T6.dF.8.{C1}")), 0)} €) and unit − x0 at 2 % '
+         f'({fmt(abs(V(f"T6.dF.2.{UNIT}")), 0)} €)')
+    repro_text(f'T6.dF.8.{C1}', D, t, t, note='smallest |dF| (euro)')
+    repro(f'T6.dF.2.{C1}', D, '−182,404.11', 2)
+    repro(f'T6.dF.2.{UNIT}', D, '−21,851.61', 2)
+
+
 # ---- rendering ----------------------------------------------------------------------------------------------------
 SIGNED_PREFIXES = ('T1.dF.', 'T1.n.', 'T2.dF_x0.', 'T2.pair.', 'T2.noTV.dF_x0.', 'T4.dF.', 'T4.dec.', 'T5.n5x0.',
-                   'T5.pair.')
+                   'T5.pair.', 'T6.dF.', 'T6.vmi.')
 
 
 def render_cell(c, kind=None):
@@ -1181,12 +1605,66 @@ def write_manifest(out_rel):
     return ok
 
 
+# ---- predecessor record and cell diff (D3 part 2) -----------------------------------------------------------------
+def _cell_core(c):
+    return {k: c.get(k) for k in ('value', 'kind', 'model', 'text', 'formula', 'operands', 'source', 'display', 'label',
+                                  'bounds', 'reason', 'note')}
+
+
+def predecessor_record(rel, built):
+    """Record the predecessor tables.json (path, sha256, git status) and diff every cell id against it. Checks: the
+    predecessor is tracked and clean; every T1 / T2 / T4 / common cell is unchanged in value and source."""
+    info = register(rel)
+    prev = json.load(open(os.path.join(REPO, rel)))
+    pc, nc = prev['cells'], CELLS
+    added = sorted(set(nc) - set(pc))
+    removed = sorted(set(pc) - set(nc))
+    changed = {}
+    for cid in sorted(set(pc) & set(nc)):
+        a, b = _cell_core(pc[cid]), json.loads(gate_result_io.dumps(_cell_core(nc[cid])))
+        diff = {k: {'v1': a[k], 'v2': b[k]} for k in a if a[k] != b[k]}
+        if diff:
+            changed[cid] = diff
+    ck('predecessor tables.json is git-tracked with the working-tree blob equal to HEAD',
+       info['git_tracked'] and info['equals_head_blob'], {k: info.get(k) for k in ('git_tracked', 'equals_head_blob')})
+    outside = [c for c in added + removed + list(changed) if not c.startswith(('T5.', 'T6.'))]
+    ck('predecessor diff: every added, removed or changed cell is a T5 or T6 cell (T1, T2, T4 and the common '
+       'constants unchanged in value, source and display)', outside == [], outside)
+    tdiff = {}
+    for t in prev['tables']:
+        nb = [b for b in built if b['id'] == t['id']]
+        if not nb:
+            tdiff[t['id']] = 'not emitted in this version'
+            continue
+        nb = nb[0]
+        fd = {i: {'v1': x, 'v2': y} for i, (x, y) in enumerate(zip(t.get('footnotes', []), nb.get('footnotes', [])))
+              if x != y}
+        tdiff[t['id']] = {'footnotes_changed': fd,
+                          'n_footnotes': [len(t.get('footnotes', [])), len(nb.get('footnotes', []))],
+                          'caption_changed': t.get('caption') != nb.get('caption'),
+                          'convention_changed': t.get('convention') != nb.get('convention'),
+                          'rows_changed': json.loads(gate_result_io.dumps(strip_rows(nb['rows']))) != t.get('rows')
+                          if 'rows' in nb else None}
+    ck('predecessor diff: T1, T2, T4 footnotes, captions, conventions and rows unchanged',
+       all(tdiff.get(t) and not tdiff[t]['footnotes_changed'] and not tdiff[t]['caption_changed']
+           and not tdiff[t]['convention_changed'] and not tdiff[t]['rows_changed'] for t in ('T1', 'T2')
+           if t in tdiff) and ('T4' not in tdiff or (not tdiff['T4']['footnotes_changed']
+                                                     and not tdiff['T4']['caption_changed'])),
+       {t: tdiff.get(t) for t in ('T1', 'T2', 'T4')})
+    log(f'predecessor {rel}: {len(added)} cells added, {len(removed)} removed, {len(changed)} changed')
+    return {'path': rel, 'sha256': info['sha256'], 'git_blob_head': info.get('git_blob_head'),
+            'schema': prev.get('schema'), 'git_head': prev.get('git_head'),
+            'cells_added': added, 'cells_removed': removed, 'cells_changed': changed, 'tables': tdiff}
+
+
 # ---- main ---------------------------------------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--out', default=f'{REL}/manuscript_tables_v1')
     ap.add_argument('--tables', default=','.join(ALL_TABLES))
     ap.add_argument('--manifest', default=None, help='write the sha256 manifest of an existing output dir and exit')
+    ap.add_argument('--predecessor', default=None, help='tables.json of the previous version: its path and sha256 are '
+                    'recorded and every cell is diffed against it')
     a = ap.parse_args()
     started = datetime.now(timezone.utc).isoformat()
     os.chdir(REPO)
@@ -1207,8 +1685,10 @@ def main():
         # refuse T3 / T6 BEFORE any work: while their inputs are absent, or while their builder is not implemented
         if 'T3' in want and not (t3_inputs() and T3_IMPLEMENTED):
             table_T3()
-        if 'T6' in want and not (t6_inputs() and T6_IMPLEMENTED):
-            table_T6()
+        if 'T6' in want:
+            t6_precheck()
+        if a.predecessor and not os.path.isfile(os.path.join(REPO, a.predecessor)):
+            raise Refused(f'--predecessor {a.predecessor} does not exist')
         common()
         built = []
         if any(t in want for t in ('T2', 'T4')) and 'T1' not in want:
@@ -1217,6 +1697,7 @@ def main():
             log(f'building {t}')
             built.append(BUILDERS[t]())
         reproduction(want)
+        pred = predecessor_record(a.predecessor, built) if a.predecessor else None
         md_probe = render_md(built, {'script_sha256': '0' * 64, 'git_head': '0' * 8, 'finished_utc': started})
         ck('no table text uses the word "baseline" (Expert ruling 1)', 'baseline' not in md_probe.lower())
         ck('every source input is git-tracked with the working-tree blob equal to HEAD, or hash-recorded in a '
@@ -1242,9 +1723,10 @@ def main():
         'schema': SCHEMA, 'script': SCRIPT, 'script_sha256': meta['script_sha256'], 'git_head': head,
         'interpreter': sys.executable, 'started_utc': started, 'finished_utc': finished,
         'tables_emitted': [t['id'] for t in built],
-        'tables_not_emitted': {t: ('T3: degradation-ladder evaluator output absent (D1d)' if t == 'T3' else
-                                   'T6: discount repricing output absent (D2)') for t in ALL_TABLES
-                               if t not in [b['id'] for b in built] and t in ('T3', 'T6')},
+        'tables_not_emitted': {t: ('degradation-ladder evaluator output absent (D1d); builder a refusing stub'
+                                   if t == 'T3' else 'not requested') for t in ALL_TABLES
+                               if t not in [b['id'] for b in built]},
+        'predecessor': pred,
         'objective_convention': convention_line(),
         'formulas': FORMULAS,
         'tables': [dict({k: v for k, v in t.items() if k not in ('rows', 'sub')},
