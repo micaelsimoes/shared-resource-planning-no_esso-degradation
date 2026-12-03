@@ -177,7 +177,7 @@ Author's six points: (1) option (a) per-scenario coupling, P/Q/V consistent per 
 ## Manuscript-pass questions (author + Expert, 2026-12-03) — zero solves; one report; no run without the author's named order
 
 Items 1–10 (figures (a) stored energy of the unit, 2025/2035 days, 10/90 % limits; (b) SoH under the three T3 aging settings; closure-slack gate scope; wall-clock per evaluation; per-scenario channel penalties; scenario probabilities; coordination benchmark instance; settings 7a–f; ε^F rule and physical limits; Appendix C numerical record; supplement list). Tables v4 unchanged.
-- [ ] **Q-A figures** (Worker, plotting from records only) — **active**
+- [x] **Q-A figures** — `ac194b17`, `492912b3` (`P5_15_S56_MS_FIGURES_REPORT.md`; `ms_figures_v1/`; 19/19 checks, guards 0, PDFs reproducible bitwise): **item 1 confirmed** — (a) 4 seasonal stored-energy panels of the unit, 2025/2035, TSO-side schedule at K = 300 (DSO/ESSO agree ≤ 1.1e-5 MWh), 10/90 % of AVAILABLE energy (`definitions.py:38–40`, `model_construction_helpers.py:902/910`, available = rated × end-of-block SoH); (b) end-of-block SoH under the three T3 settings with the 0.70 floor (segments join end-of-block values only). Style = `manuscript_review/fig_storage_profiles.py`. **Planner: accepted** (previews inspected); caption points in the report
 - [ ] **Q-B configuration/code facts** (items 2, 4, 5, 7a–c, 7f, 8; Worker, read-only) — **active**
 - [ ] **Q-C records/accounting** (items 3, 6, 7d–e, 9, 10; Worker, read-only) — **active**
 - [ ] **Report** `P5_15_S56_MANUSCRIPT_PASS_ANSWERS.md` (each item confirmed / corrected / not available, with source file) → **STOP**
