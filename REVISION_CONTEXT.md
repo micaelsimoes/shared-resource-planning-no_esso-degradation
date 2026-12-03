@@ -20,7 +20,7 @@ authority is `PLANNER_BRIEF_2026-09-13.md` with its Addenda 1–86, and the real
 
 ---
 
-# CURRENT STATE — S56 (2026-11-29): EV searches, price ladder, TV sensitivity; calibration (a) next
+# CURRENT STATE — S56 (2026-12-03): EV and SP results in; degradation ladder and discount repricing, then numbers frozen
 
 Order and step log: `TASKS.md` (S56 section, 6a–6g and the Expert rulings of 2026-11-29). Latest reports:
 `P5_15_S56_REPORT_ii.md`, `P5_15_S56_RUN1_EVAL_REPORT.md`, `P5_15_S56_EXPERT_HANDBACK_2026-11-29.md`.
@@ -43,8 +43,13 @@ Objective: F = I(x) + gross − TV credit (€ total discounted planning cost; s
   −182.4 k€), reference unit −10.0 k€ (unresolved at R; EV −21.9 k€); n7 − n5 +153.0 k€; ranking as in EV. SP and EV
   levels are never differenced (prices vary by scenario with scenario-adaptive recourse → SP − EV unsigned; x0 SP is
   3.82 M€ below EV). Walls 18.0–19.7 h per evaluation.
-- **Next:** author decisions on the dependence stress test (≈ 37–39 h) and the 2× wait-and-see bracket (build + disk
-  via solver-log compression); Expert confirmation of the SP reporting forms. Result files > ≈ 50 MB stay out of git.
+- **Author decisions (2026-12-03):** dependence stress test and wait-and-see bracket **not run** — independence of the
+  price and operation scenario families, and the scenario-common storage schedule, are stated as limitations. The
+  Expert confirmed the four SP reporting forms.
+- **Numbers freeze after one item:** (D1) degradation ladder in the corrected EV model at 2× — reference unit with no
+  ageing and with cycling only, against its settled baseline record (≈ 2.5 h, author's Terminal); (D2) zero-solve
+  discount-rate repricing (0/2/5/8 %) of x0, the unit and the selected plan at fixed operation. Then the six manuscript
+  tables only. **No further runs without the author's named order.** Result files > ≈ 50 MB stay out of git.
 
 ---
 
