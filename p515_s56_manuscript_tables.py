@@ -23,9 +23,10 @@ TABLES
                                                         (D2, commit 864a1b37); REFUSES while that file is absent
   --tables T1,T2,T4,T5,T6 emits that subset. Default: all six (refused while the T3 input is absent).
   --predecessor <tables.json>: records the predecessor output's path and sha256 in tables.json and diffs every cell
-  against it (D3 part 2: v2 records v1; D3 part 3: v3 records v2). The checks are those of the CURRENT version: v3
-  admits only added T3 cells, display-only changes of the T5 convention-definition cells, and text equal to the
-  predecessor's text under TEXT_CLEANUP (the v1 -> v2 checks are recorded in v2's tables.json, commit 3e3f4a11).
+  against it (D3 part 2: v2 records v1; D3 part 3: v3 records v2; v4 records v3). The checks are those of the CURRENT
+  version: v4 admits no added or removed cell, every cell value identical, display changes only on the two T6 unit
+  class cells at 5 and 8 %, T3's row labels and column header relabelled, and text equal to the predecessor's text
+  under V4_TEXT_EDITS (the v2 -> v3 checks are recorded in v3's tables.json, commit 74f9cdc5; v1 -> v2 in v2's).
 
 MANUSCRIPT-FACING TEXT (D3 part 3, Planner ruling): captions, conventions and notes carry no internal plan reference
 (plan section / step / addendum identifiers) and no ruling attribution. TEXT_CLEANUP lists every substring removed from
@@ -95,6 +96,18 @@ v3 (part 3: T3 built; manuscript-facing text cleanup):
   python -u p515_s56_manuscript_tables.py --manifest data/SRP1/Results/P515S56/manuscript_tables_v3 \\
       > data/SRP1/Results/P515S56/manuscript_tables_v3_manifest_stdout.log \\
       2> data/SRP1/Results/P515S56/manuscript_tables_v3_manifest_stderr.log
+v4 (D3 v4 emit, TASKS.md fefd1673: two display rulings, every value identical to v3):
+  Expert, T6: the reference unit's class cells at 5 and 8 % are one-sided -> displayed "not established (fixed
+  operation)" (cell value = the face-value classifier output, unchanged); its break-even is stated "at least 3.3 %"
+  (the sourced 3.335 % stays in tables.json); notes 1 and 6 of T6 adjusted to match (V4_TEXT_EDITS).
+  Author, T3: row labels "Cycling and calendar aging" / "Cycling aging only" / "No aging"; T3's caption, column header
+  and notes use the same labels and the "aging" spelling (V4_TEXT_EDITS). The predecessor diff admits exactly these.
+  python -u p515_s56_manuscript_tables.py --out data/SRP1/Results/P515S56/manuscript_tables_v4 \\
+      --predecessor data/SRP1/Results/P515S56/manuscript_tables_v3/tables.json \\
+      > data/SRP1/Results/P515S56/manuscript_tables_v4_stdout.log 2> data/SRP1/Results/P515S56/manuscript_tables_v4_stderr.log
+  python -u p515_s56_manuscript_tables.py --manifest data/SRP1/Results/P515S56/manuscript_tables_v4 \\
+      > data/SRP1/Results/P515S56/manuscript_tables_v4_manifest_stdout.log \\
+      2> data/SRP1/Results/P515S56/manuscript_tables_v4_manifest_stderr.log
 Exit: 0 every check holds; 3 a check failed (outputs written, all_checks_ok false); 2 refused (nothing written).
 """
 import os
@@ -134,7 +147,7 @@ from datetime import datetime, timezone  # noqa: E402
 import gate_result_io  # noqa: E402  (the one writer for check-bearing JSON; stdlib only)
 
 SCRIPT = os.path.basename(os.path.abspath(__file__))
-SCHEMA = 'p515_s56_manuscript_tables_v3'   # v3: T3, manuscript-facing text cleanup (v2: T6, T5 corrections, predecessor)
+SCHEMA = 'p515_s56_manuscript_tables_v4'   # v4: T6 unit 5/8 % class display, T3 labels (v3: T3, text cleanup; v2: T6)
 REPO = CODE_ROOT
 REL = 'data/SRP1/Results/P515S56'
 ALL_TABLES = ('T1', 'T2', 'T3', 'T4', 'T5', 'T6')
@@ -200,6 +213,9 @@ FORMULAS = {
     'T3_k': 'k = N D / (-ln R): N cycles to end of life at depth of discharge D, end-of-life retention R (declared '
             'calibration)',
     'T3_ladder_step': 'Value - I of the upper row minus Value - I of the lower row (= F_set(lower) - F_set(upper), same x0)',
+    'T6_break_even_display': 'displayed "at least {floor(10 r*) / 10:.1f} %", r* = T6.be.unit_minus_x0.pct (the single '
+                             'fixed-operation root, a lower bound on the re-optimised break-even); the floor keeps the '
+                             'displayed figure a lower bound (v4, Expert ruling on T6, TASKS.md fefd1673)',
 }
 CHECKS = []
 REPRO = []
@@ -1043,8 +1059,10 @@ def table_T5():
 T3_IMPLEMENTED = True       # D3 part 3: table_T3 builds from the D1d evaluator output and its supplement
 T6_IMPLEMENTED = True       # D3 part 2: table_T6 builds from the D2 repricing output (discount_repricing_v1)
 T3_ARMS = ('baseline', 'cycling_only', 'no_ageing')   # the evaluator's arm keys (record labels; never displayed)
-T3_ROW = {'baseline': 'cycling and calendar ageing (case file)', 'cycling_only': 'cycling ageing only',
-          'no_ageing': 'no ageing'}
+T3_ROW = {'baseline': 'Cycling and calendar aging', 'cycling_only': 'Cycling aging only',   # v4: author's labels
+          'no_ageing': 'No aging'}                                                       # (TASKS.md fefd1673)
+T3_ROW_V3 = {'baseline': 'cycling and calendar ageing (case file)', 'cycling_only': 'cycling ageing only',
+             'no_ageing': 'no ageing'}   # v3's labels: used only by the v4 predecessor check
 
 
 def t3_inputs():
@@ -1223,10 +1241,10 @@ def table_T3():
     foot, fsrc = [], []
 
     foot.append(
-        f'Ageing settings. Cycling and calendar ageing (case file): cycling-ageing calibration C2, k = '
+        f'Aging settings. Cycling and calendar aging: cycling-aging calibration C2, k = '
         f'{fmt(V(kc), 0)} (k = N·D/(−ln R) with N = {V(Nc):,} cycles at depth of discharge {V(Dc)} to retention '
-        f'{V(Rc)}), calendar retention φ_cal = {V(phi_case)} per year, minimum SoH {V(smin):.2f}. Cycling ageing only: '
-        f'the same calibration and minimum SoH, φ_cal = 1 (no calendar fade). No ageing: no capacity fade '
+        f'{V(Rc)}), calendar retention φ_cal = {V(phi_case)} per year, minimum SoH {V(smin):.2f}. Cycling aging only: '
+        f'the same calibration and minimum SoH, φ_cal = 1 (no calendar fade). No aging: no capacity fade '
         f'(degradation fixed at zero, φ_cal = 1, SoH = 1). The rows differ from each other only in these settings: '
         f'same plan, instance, flexibility price (2×), terminal-value convention and K.')
     fsrc.append([S('ess_ageing_baseline_declared'), S('variants'), SM('arms', UNIT),
@@ -1243,13 +1261,13 @@ def table_T3():
         f'Value = gross(x0) − gross(x) + TV(x) against the settled x0 evaluation at the same price level; Value − I = '
         f'−ΔF(x − x0), the margin over the investment cost I = {fmt(V("T3.I.baseline"), 2)} €. Classes at R = '
         f'{fmt(V("R"), 0)} € with the 3 k€ band; the resolution bars of the differences against x0 are at most '
-        f'{fmt(V(vmax), 2)} €. Steps of the ladder: {fmt(V(s1), 2, True)} € (cycling ageing only against the case-file '
-        f'ageing; bar {fmt(V(v1), 2)} €) and {fmt(V(s2), 2, True)} € (no ageing against cycling ageing only; bar '
+        f'{fmt(V(vmax), 2)} €. Steps of the ladder: {fmt(V(s1), 2, True)} € (cycling aging only against cycling and '
+        f'calendar aging; bar {fmt(V(v1), 2)} €) and {fmt(V(s2), 2, True)} € (no aging against cycling aging only; bar '
         f'{fmt(V(v2), 2)} €). Every evaluation settled at K = {V("K")} with its terminal step at most '
         f'{e2(V(rmax))} of its stopping threshold.')
     fsrc.append([S('table'), SS('ladder_differences'), SS('convergence')])
     foot.append(
-        'x0 holds no storage: its built model is identical under the three ageing settings (checked on the storage '
+        'x0 holds no storage: its built model is identical under the three aging settings (checked on the storage '
         'operators\' models and over two ADMM cycles), so one settled x0 evaluation is the reference of every row.')
     fsrc.append([SM('x0_variant_identity'), S('x0', 'eval_key'), S('x0', 'record_sha256')])
     foot.append(
@@ -1259,20 +1277,25 @@ def table_T3():
         f'is at the minimum SoH ({V(smin):.2f}), "never" if none.')
     fsrc.append([S('old_table_definitions'), S('pv_weights')])
     foot.append(
-        'The earlier ageing table (data-based prices, 1×, the model before the present formulation) is a different '
+        'The earlier aging table (data-based prices, 1×, the model before the present formulation) is a different '
         'instance and is not compared with these rows.')
     fsrc.append([{'path': pred_rel, 'sha256': INPUTS[pred_rel]['sha256'], 'key_path': '/basis/old_ladder_1x_pre_S56'}])
     return {'id': 'T3', 'title': 'Degradation ladder at 2× (reference case)',
             'caption': 'Table 3. Value of the reference storage unit n7_y2025_p0.25_e1 (0.25 MVA / 1 MWh at node 7, '
-                       'installed 2025) against x0 under three ageing settings, expected-profile model at 2× '
+                       'installed 2025) against x0 under three aging settings, expected-profile model at 2× '
                        f'(reference case), settled at K = {V("K")}.',
             'convention': convention_line('Value = gross(x0) − gross(x) + TV(x); Value − I = −ΔF(x − x0).'),
-            'columns': ['ageing', 'Value, €', 'Value − I, €', 'class vs x0', 'EFC/day (PV-weighted)',
+            'columns': ['aging', 'Value, €', 'Value − I, €', 'class vs x0', 'EFC/day (PV-weighted)',
                         'AE (PV-weighted)', 'min SoH', 'floor binds'],
             'rows': rows, 'footnotes': foot, 'footnote_sources': fsrc, 'instance': instance,
             'aux_cells': sorted(c for c in CELLS if c.startswith('T3.aux.') or c.startswith('T3.step.')),
             'source_commit': '4bdb46f5 (D1d evidence, evaluator v2 and supplement); evaluator fix c636748f; '
-                             'supplement 51a23c50; D1a models 3b8d68db/df727f28'}
+                             'supplement 51a23c50; D1a models 3b8d68db/df727f28',
+            'display_rulings': [{'version': 'v4', 'source': 'TASKS.md, commit fefd1673 (author, T3 labels)',
+                                 'ruling': 'row labels "Cycling and calendar aging" / "Cycling aging only" / "No aging" '
+                                           '(no "case file"); caption, column header and notes use these labels and '
+                                           'the "aging" spelling; values unchanged',
+                                 'v3_row_labels': dict(T3_ROW_V3), 'v4_row_labels': dict(T3_ROW)}]}
 
 
 def t6_precheck():
@@ -1282,12 +1305,14 @@ def t6_precheck():
 
 
 D2_PLANS = ('x0', 'unit', 'n5')
+T6_ONE_SIDED_DISPLAY = 'not established (fixed operation)'   # v4: Expert ruling on T6 (TASKS.md fefd1673)
 PCT = {0.0: '0', 0.02: '2', 0.05: '5', 0.08: '8'}
 
 
 def table_T6():
     """Discount-rate table, 2x reference case, EV, operation fixed at the 2 % settled dispatch (D2 output). Form of the
     manuscript's tab:res_year_ladder (b) (Value, Value - I) with value/I beside (Planner ruling 3 on D2)."""
+    import math
     t6_precheck()
     rel = P['d2']
     d2 = jload(rel)
@@ -1364,8 +1389,15 @@ def table_T6():
                abs(V(dF) - row['comparisons'][cmp_key]['dF']) <= 1e-6)
             cl = class_cell(f'T6.class.{rp}.{lab[k]}', dF)
             if V(dF) > 0:
+                # v4 (Expert ruling on T6, TASKS.md fefd1673): a positive fixed-operation dF vs x0 is one-sided (an upper
+                # bound on the re-optimised dF), so the class is not established; the cell value stays the face-value
+                # classifier output (v3: displayed f'{value} §')
                 CELLS[cl]['one_sided'] = True
-                CELLS[cl]['display'] = f'{V(cl)} §'
+                CELLS[cl]['display'] = T6_ONE_SIDED_DISPLAY
+                CELLS[cl]['display_rule'] = ('v4: one-sided (fixed-operation dF > 0 bounds the re-optimised dF from '
+                                             'above) -> displayed "not established (fixed operation)"; value = '
+                                             'face-value report_class, unchanged (Expert ruling on T6, TASKS.md '
+                                             'fefd1673)')
             rows.append({'label': f'{rp} %', 'cells': [plan_txt, cid['I'], cid['gross'], cid['TV'], cid['F'], dF, cl,
                                                       val, vmi, rat]})
     ck('T6 budget: exactly one plan-rate above B, n5_y2030_p1_e4 at 0 %', over_B == [('0', C1)], over_B)
@@ -1450,6 +1482,9 @@ def table_T6():
     def S(*kp):
         return {'path': rel, 'sha256': d2s, 'key_path': kp_text(list(kp))}
     be_u, be_n = V('T6.be.unit_minus_x0.pct'), V('T6.be.n5_minus_x0.pct')
+    be_u_lb = math.floor(10.0 * be_u) / 10.0     # FORMULAS['T6_break_even_display'] (v4)
+    ck('T6 note 1 break-even display: floor(10 r*)/10 <= r* and reads 3.3 (Expert ruling: "at least 3.3 %")',
+       be_u_lb <= be_u and f'{be_u_lb:.1f}' == '3.3', [be_u, be_u_lb])
     foot, fsrc = [], []
     foot.append(
         'Fixed operation: each rate re-weights the settled 2 % evaluation of each plan — dispatch, interface flows, '
@@ -1461,14 +1496,18 @@ def table_T6():
         'by year and representative day, so its reweighting is exact. ΔF(x − x0) at fixed operation therefore bounds '
         'the re-optimised ΔF from above: n5_y2030_p1_e4 − x0 is negative at every rate and remains negative after '
         're-optimisation; n7_y2025_p0.25_e1 − x0 is negative at 0 and 2 % and remains negative there; its positive '
-        'values at 5 and 8 % (§) are one-sided and do not establish the sign after re-optimisation; its '
-        f'fixed-operation break-even rate, {be_u:.3f} %, is a lower bound on the re-optimised one. The separability '
+        'values at 5 and 8 % are one-sided and do not establish the sign after re-optimisation; its break-even rate is '
+        f'at least {be_u_lb:.1f} % (the fixed-operation break-even is a lower bound on the re-optimised one). The '
+        'separability '
         'premise for x0 (no constraint row couples years or days) was inspected, not exhaustively verified. The bound '
         'refers to a global re-optimisation; the 2 % operation is the settled ADMM iterate, not an exact optimum.')
     fsrc.append([S('result', 'caveat_fixed_operation'), S('result', 'break_even', 'unit_minus_x0'),
                  S('result', 'break_even', 'n5_minus_x0', 'signs_at_rates'),
                  {'path': D2_REPORT, 'sha256': rep_sha, 'section': 'Not confirmed, item 1 (premise inspected, not '
-                  'exhaustively); Planner ruling 1 on D2, TASKS.md D2 line (commit 36bf821c)'}])
+                  'exhaustively); Planner ruling 1 on D2, TASKS.md D2 line (commit 36bf821c)'},
+                 {'cell': 'T6.be.unit_minus_x0.pct', 'formula': FORMULAS['T6_break_even_display'],
+                  'note': 'v4: break-even displayed as "at least 3.3 %" (Expert ruling on T6, TASKS.md fefd1673); the '
+                          'sourced root stays in the cell'}])
     foot.append(
         f'‡ I(n5_y2030_p1_e4; 0 %) = {fmt(V(f"T6.I.0.{C1}"), 2)} € > B = {fmt(V(B), 0)} € (case file): the plan is not '
         'admissible to a search at 0 %; it is priced here at fixed operation as ordered. Every other entry has '
@@ -1493,7 +1532,8 @@ def table_T6():
     fsrc.append([S('result', 'old_tables', 'new_vs_old_definition'), S('result', 'old_tables', 'manuscript'),
                  S('result', 'old_tables', 'definition_common')])
     foot.append(
-        f'Classes at R = {fmt(V("R"), 0)} € with the 3 k€ band, on the fixed-operation ΔF vs x0 (§: one-sided, note 1). '
+        f'Classes at R = {fmt(V("R"), 0)} € with the 3 k€ band, on the fixed-operation ΔF vs x0; where that ΔF is '
+        f'positive it is one-sided (note 1), and the class is "{T6_ONE_SIDED_DISPLAY}". '
         f'Every |ΔF| exceeds R + 3 k€; the conservative resolution bars of the differences are at most '
         f'{fmt(V("T6.aux.pairbar_max.n5_minus_x0"), 2)} € (n5_y2030_p1_e4 − x0) and '
         f'{fmt(V("T6.aux.pairbar_max.unit_minus_x0"), 2)} € (n7_y2025_p0.25_e1 − x0).')
@@ -1513,7 +1553,13 @@ def table_T6():
                         'Value − I, €', 'value/I'],
             'rows': rows, 'footnotes': foot, 'footnote_sources': fsrc, 'instance': instance,
             'aux_cells': aux,
-            'source_commit': '864a1b37 (D2); Planner rulings 36bf821c'}
+            'source_commit': '864a1b37 (D2); Planner rulings 36bf821c',
+            'display_rulings': [{'version': 'v4', 'source': 'TASKS.md, commit fefd1673 (Expert ruling on T6)',
+                                 'ruling': 'reading confirmed; the reference unit\'s 5 % and 8 % class cells are '
+                                           'one-sided -> "not established (fixed operation)", not "worse"; break-even '
+                                           'stated as "at least 3.3 %"; values unchanged',
+                                 'cells': sorted(c for c in CELLS if c.startswith('T6.class.')
+                                                 and CELLS[c].get('one_sided'))}]}
 
 
 BUILDERS = {'T1': table_T1, 'T2': table_T2, 'T3': table_T3, 'T4': table_T4, 'T5': table_T5, 'T6': table_T6}
@@ -1889,35 +1935,69 @@ def _cell_core(c):
                                   'bounds', 'reason', 'note')}
 
 
+# v4 (D3 v4 emit, TASKS.md fefd1673): the only displayed-text changes admitted against v3. Each (old, new) must occur
+# exactly once in the predecessor's field; the field must then equal the new text exactly.
+T6_V3_ONE_SIDED_DISPLAY = 'worse §'
+V4_TEXT_EDITS = {
+    ('T3', 'caption'): [('three ageing settings', 'three aging settings')],
+    ('T3', 'footnote 1'): [('Ageing settings. Cycling and calendar ageing (case file): cycling-ageing calibration',
+                            'Aging settings. Cycling and calendar aging: cycling-aging calibration'),
+                           ('Cycling ageing only:', 'Cycling aging only:'),
+                           ('No ageing: no capacity fade', 'No aging: no capacity fade')],
+    ('T3', 'footnote 3'): [('(cycling ageing only against the case-file ageing;',
+                            '(cycling aging only against cycling and calendar aging;'),
+                           ('(no ageing against cycling ageing only;', '(no aging against cycling aging only;')],
+    ('T3', 'footnote 4'): [('three ageing settings', 'three aging settings')],
+    ('T3', 'footnote 6'): [('The earlier ageing table', 'The earlier aging table')],
+    ('T6', 'footnote 1'): [(' at 5 and 8 % (§) are one-sided', ' at 5 and 8 % are one-sided'),
+                           ('its fixed-operation break-even rate, 3.335 %, is a lower bound on the re-optimised one.',
+                            'its break-even rate is at least 3.3 % (the fixed-operation break-even is a lower bound on '
+                            'the re-optimised one).')],
+    ('T6', 'footnote 6'): [(' on the fixed-operation ΔF vs x0 (§: one-sided, note 1).',
+                            ' on the fixed-operation ΔF vs x0; where that ΔF is positive it is one-sided (note 1), and '
+                            'the class is "not established (fixed operation)".')],
+}
+V4_COLUMN_EDITS = {'T3': {0: ('ageing', 'aging')}}
+
+
 def predecessor_record(rel, built):
     """Record the predecessor tables.json (path, sha256, git status) and diff every cell id and every table text field
-    against it. v3 checks (D3 part 3): the predecessor is tracked and clean; every added cell is a T3 cell, none is
-    removed, and the only changed cells are T5 convention-definition cells whose display changed by TEXT_CLEANUP alone
-    (value and source unchanged); for every predecessor table, columns, rows and aux cells are identical and every text
-    field (title, caption, convention, sub-table titles, notes) equals the predecessor's under TEXT_CLEANUP."""
+    against it. v4 checks (D3 v4 emit; v3's checks against v2 are recorded in v3's tables.json): the predecessor is
+    tracked and clean; no cell added or removed; every cell value identical; the only changed cells are the T6 class
+    cells of the reference unit at 5 and 8 %, whose display alone changed ('worse §' -> 'not established (fixed
+    operation)'); every table keeps its aux cells, note count and rows (T3's row labels mapped v3 -> v4), columns
+    identical except V4_COLUMN_EDITS; every text field equals the predecessor's under V4_TEXT_EDITS, each edit used
+    exactly once; the predecessor text already carries no TEXT_CLEANUP entry and every table's cleanup provenance is
+    unchanged."""
     info = register(rel)
     prev = json.load(open(os.path.join(REPO, rel)))
     pc, nc = prev['cells'], CELLS
     added = sorted(set(nc) - set(pc))
     removed = sorted(set(pc) - set(nc))
-    changed = {}
+    changed, value_diff = {}, []
     for cid in sorted(set(pc) & set(nc)):
         a, b = _cell_core(pc[cid]), json.loads(gate_result_io.dumps(_cell_core(nc[cid])))
         diff = {k: {'prev': a[k], 'new': b[k]} for k in a if a[k] != b[k]}
         if diff:
             changed[cid] = diff
+        if a['value'] != b['value']:
+            value_diff.append(cid)
     ck('predecessor tables.json is git-tracked with the working-tree blob equal to HEAD',
        info['git_tracked'] and info['equals_head_blob'], {k: info.get(k) for k in ('git_tracked', 'equals_head_blob')})
-    bad_added = [c for c in added if not c.startswith('T3.')]
-    bad_changed = [c for c, d in changed.items()
-                   if not (c.startswith('T5.def.') and set(d) == {'display'}
-                           and clean_text(d['display']['prev']) == d['display']['new'])]
-    ck('predecessor diff: every added cell is a T3 cell; no cell removed; the only changed cells are T5 '
-       'convention-definition cells whose displayed text changed by TEXT_CLEANUP alone (value and source unchanged)',
-       bad_added == [] and removed == [] and bad_changed == [],
-       {'bad_added': bad_added, 'removed': removed, 'bad_changed': bad_changed})
+    ck('predecessor diff: no cell added, no cell removed', added == [] and removed == [],
+       {'added': added, 'removed': removed})
+    ck(f'predecessor diff: every cell value identical to the predecessor ({len(set(pc) & set(nc))} cells)',
+       value_diff == [], value_diff)
+    want = {f'T6.class.{r}.{UNIT}' for r in ('5', '8')}
+    ok_changed = (set(changed) == want and all(
+        set(changed[c]) == {'display'} and changed[c]['display']['prev'] == T6_V3_ONE_SIDED_DISPLAY
+        and changed[c]['display']['new'] == T6_ONE_SIDED_DISPLAY for c in want))
+    ck('predecessor diff: the only changed cells are T6 n7_y2025_p0.25_e1 class at 5 and 8 %, display alone '
+       f'({T6_V3_ONE_SIDED_DISPLAY!r} -> {T6_ONE_SIDED_DISPLAY!r}); value and every other field unchanged',
+       ok_changed, changed)
     tdiff, text_bad, struct_bad = {}, [], []
-    used = {old: 0 for old, _ in TEXT_CLEANUP}
+    used = {k: 0 for k in V4_TEXT_EDITS}
+    once_bad = []
     for t in prev['tables']:
         nb = [b for b in built if b['id'] == t['id']]
         if not nb:
@@ -1932,34 +2012,62 @@ def predecessor_record(rel, built):
         if 'sub' in t:
             pairs += [(f'sub {i} title', x['title'], y['title']) for i, (x, y) in enumerate(zip(t['sub'], nb['sub']))]
         for f, x, y in pairs:
-            for old in used:
-                used[old] += (x or '').count(old)
+            exp = x
+            for old, new in V4_TEXT_EDITS.get((t['id'], f), []):
+                used[(t['id'], f)] += 1
+                if (x or '').count(old) != 1:
+                    once_bad.append((t['id'], f, old))
+                exp = (exp or '').replace(old, new)
             if x != y:
-                fields[f] = {'prev': x, 'new': y, 'equal_under_cleanup': clean_text(x) == y}
-            if clean_text(x or '') != (y or ''):
+                fields[f] = {'prev': x, 'new': y, 'equal_under_v4_edits': exp == y}
+            if (exp or '') != (y or ''):
                 text_bad.append(f'{t["id"]} {f}')
+        cols_exp = list(t.get('columns') or [])
+        for i, (old, new) in V4_COLUMN_EDITS.get(t['id'], {}).items():
+            if cols_exp[i] != old:
+                struct_bad.append(f'{t["id"]} column {i}')
+            cols_exp[i] = new
+        rows_prev = t.get('rows')
+        if t['id'] == 'T3' and rows_prev is not None:
+            lab = {T3_ROW_V3[a]: T3_ROW[a] for a in T3_ARMS}
+            rows_prev = [dict(r, label=lab[r['label']]) if r['label'] in lab else dict(r, label=None)
+                         for r in rows_prev]
         same_struct = (len(t.get('footnotes', [])) == len(nb.get('footnotes', []))
-                       and t.get('columns') == nb.get('columns') and t.get('aux_cells') == nb.get('aux_cells'))
+                       and (t.get('columns') is None or cols_exp == nb.get('columns'))
+                       and t.get('aux_cells') == nb.get('aux_cells')
+                       and t.get('provenance') == json.loads(gate_result_io.dumps(nb.get('provenance'))))
         if 'rows' in t:
-            same_struct = same_struct and json.loads(gate_result_io.dumps(strip_rows(nb['rows']))) == t['rows']
+            same_struct = same_struct and json.loads(gate_result_io.dumps(strip_rows(nb['rows']))) == rows_prev
         if 'sub' in t:
             same_struct = same_struct and len(t['sub']) == len(nb['sub']) and all(
                 x['columns'] == y['columns'] and json.loads(gate_result_io.dumps(strip_rows(y['rows']))) == x['rows']
                 for x, y in zip(t['sub'], nb['sub']))
         if not same_struct:
             struct_bad.append(t['id'])
-        tdiff[t['id']] = {'text_fields_changed': fields, 'columns_rows_aux_identical': same_struct}
-    ck('predecessor diff: every predecessor table emitted with identical columns, rows, aux cells and note count',
-       struct_bad == [], struct_bad)
-    ck('predecessor diff: every text field equals the predecessor text under TEXT_CLEANUP (no other text change)',
+        tdiff[t['id']] = {'text_fields_changed': fields, 'columns_rows_aux_provenance_identical': same_struct,
+                          'columns_prev': t.get('columns'), 'columns_new': nb.get('columns'),
+                          'row_labels_prev': [r['label'] for r in t.get('rows', [])],
+                          'row_labels_new': [r['label'] for r in nb.get('rows', [])]}
+    ck('predecessor diff: every predecessor table emitted with identical aux cells, note count, cleanup provenance, '
+       'rows (T3 labels mapped v3 -> v4) and columns (except V4_COLUMN_EDITS)', struct_bad == [], struct_bad)
+    ck('predecessor diff: every text field equals the predecessor text under V4_TEXT_EDITS (no other text change)',
        text_bad == [], text_bad)
-    ck('TEXT_CLEANUP: every entry occurs in the predecessor\'s displayed text (no stale rule)',
-       all(n >= 1 for n in used.values()), used)
-    log(f'predecessor {rel}: {len(added)} cells added, {len(removed)} removed, {len(changed)} changed (display only)')
+    ck('V4_TEXT_EDITS: every edit applies to an emitted field and its old text occurs exactly once there',
+       all(n >= 1 for n in used.values()) and once_bad == [], {'unused': [k for k, n in used.items() if n == 0],
+                                                               'not_once': once_bad})
+    ptext = json.dumps([[t.get(f) for f in ('title', 'caption', 'convention')] + t.get('footnotes', [])
+                        + [s['title'] for s in t.get('sub', [])] for t in prev['tables']], ensure_ascii=False)
+    ck('TEXT_CLEANUP: the predecessor\'s displayed text already carries no entry (v3 cleaned it)',
+       all(old not in ptext for old, _ in TEXT_CLEANUP), [old for old, _ in TEXT_CLEANUP if old in ptext])
+    log(f'predecessor {rel}: {len(added)} cells added, {len(removed)} removed, {len(changed)} changed (display only); '
+        f'{sum(len(v["text_fields_changed"]) for v in tdiff.values() if isinstance(v, dict))} text fields changed')
     return {'path': rel, 'sha256': info['sha256'], 'git_blob_head': info.get('git_blob_head'),
             'schema': prev.get('schema'), 'git_head': prev.get('git_head'),
-            'cells_added': added, 'cells_removed': removed, 'cells_changed': changed, 'tables': tdiff,
-            'text_cleanup_occurrences_in_predecessor': used}
+            'cells_added': added, 'cells_removed': removed, 'cells_changed': changed,
+            'cells_value_differs': value_diff, 'tables': tdiff,
+            'v4_text_edits': [{'table': k[0], 'field': k[1], 'old': o, 'new': n} for k, v in V4_TEXT_EDITS.items()
+                              for o, n in v],
+            'v4_column_edits': {k: {str(i): list(e) for i, e in v.items()} for k, v in V4_COLUMN_EDITS.items()}}
 
 
 # ---- manuscript-facing text (D3 part 3, Planner ruling) --------------------------------------------------------------
@@ -2056,6 +2164,26 @@ def main():
         pred = predecessor_record(a.predecessor, built) if a.predecessor else None
         md_probe = render_md(built, {'script_sha256': '0' * 64, 'git_head': '0' * 8, 'finished_utc': started})
         ck('no table text uses the word "baseline" (Expert ruling 1)', 'baseline' not in md_probe.lower())
+        if 'T6' in want:      # v4: Expert ruling on T6 (TASKS.md fefd1673)
+            t6md = md_probe.split('\n## T6.', 1)[1]
+            unit_rows = {r: [ln for ln in t6md.split('\n') if ln.startswith(f'| {r} % | {UNIT} |')] for r in PCT.values()}
+            cls = {r: render_cell(f'T6.class.{r}.{UNIT}') for r in PCT.values()}
+            ck('T6 n7_y2025_p0.25_e1 class at 5 and 8 % reads exactly "not established (fixed operation)" (cell and '
+               'rendered row); at 0 and 2 % "improver"; n5_y2030_p1_e4 "improver" at every rate',
+               cls['5'] == cls['8'] == 'not established (fixed operation)' and cls['0'] == cls['2'] == 'improver'
+               and all(len(v) == 1 for v in unit_rows.values())
+               and all('| not established (fixed operation) |' in unit_rows[r][0] for r in ('5', '8'))
+               and all(render_cell(f'T6.class.{r}.{C1}') == 'improver' for r in PCT.values()), cls)
+            ck('T6 displayed text: no "§", no "worse", no "3.335"; note 1 states "at least 3.3 %"',
+               '§' not in t6md and 'worse' not in t6md and '3.335' not in t6md and 'at least 3.3 %' in t6md)
+        if 'T3' in want:      # v4: author's T3 labels (TASKS.md fefd1673)
+            t3md = md_probe.split('\n## T3.', 1)[1].split('\n## ', 1)[0]
+            ck('T3 displayed text: row labels exactly "Cycling and calendar aging" / "Cycling aging only" / "No aging"; '
+               'no "ageing", no "case file" / "case-file"',
+               all(f'\n| {lab} | ' in t3md for lab in ('Cycling and calendar aging', 'Cycling aging only', 'No aging'))
+               and 'ageing' not in t3md.lower()
+               and 'case file' not in t3md and 'case-file' not in t3md,
+               [w for w in ('ageing', 'case file', 'case-file') if w in t3md.lower()])
         import re
         body = md_probe.split('\n## ', 1)[1] if '\n## ' in md_probe else md_probe
         hits = sorted({m.group(0) for pat in INTERNAL_REF_PATTERNS for m in re.finditer(pat, body)})
