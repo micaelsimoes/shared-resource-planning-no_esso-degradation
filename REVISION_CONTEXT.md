@@ -20,7 +20,7 @@ authority is `PLANNER_BRIEF_2026-09-13.md` with its Addenda 1–86, and the real
 
 ---
 
-# CURRENT STATE — S56 (2026-12-03): numbers frozen; six manuscript tables emitted
+# CURRENT STATE — S56 (2026-12-03): CLOSED — numbers frozen; final manuscript tables v4
 
 Order and step log: `TASKS.md` (S56 section, 6a–6g and the Expert rulings of 2026-11-29). Latest reports:
 `P5_15_S56_REPORT_ii.md`, `P5_15_S56_RUN1_EVAL_REPORT.md`, `P5_15_S56_EXPERT_HANDBACK_2026-11-29.md`.
@@ -51,7 +51,10 @@ Objective: F = I(x) + gross − TV credit (€ total discounted planning cost; s
   cycling only +68.4 k€, no ageing +111.8 k€ (EFC/day 0.85 / 1.23 / 1.35; min SoH 0.70 / 0.83 / 1.0). Discount rate
   at 2×, fixed operation (one-sided vs x0): selected plan beats x0 at 0/2/5/8 % (−273.8 / −182.4 / −85.7 / −22.7 k€);
   unit −60.0 / −21.9 / +23.8 / +59.0 k€ (break-even ≥ 3.3 %); I(selected; 0 %) > B. **No further runs without the
-  author's named order.** Open: Expert confirmation of the T6 one-sided reading. Result files > ≈ 50 MB stay out of git.
+  author's named order.** T6 reading confirmed by the Expert (unit's 5/8 % cells 'not established (fixed operation)';
+  break-even 'at least 3.3 %'); T3 labels 'Cycling and calendar aging' / 'Cycling aging only' / 'No aging'. **Final
+  tables: `manuscript_tables_v4/tables.md`** (values identical to v3). Note wording is the manuscript pass's.
+  Result files > ≈ 50 MB stay out of git.
 
 ---
 
