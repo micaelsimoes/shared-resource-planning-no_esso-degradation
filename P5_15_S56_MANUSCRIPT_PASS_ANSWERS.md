@@ -108,3 +108,18 @@ There are no production, harness, table or formulation changes.
 - **Pyomo version per run** is not recorded.
 - **IPOPT version of the SP runs.** Their solver dirs are in the clone, so it rests on the recorded solver path.
 - **The ESSO's own hourly stored energy (1a)** is held only in a pickle. The plotted network-side schedule agrees with a rebuild from the ESSO capture within 1.1e-5 MWh.
+
+## Corrections (2026-12-03, after the manuscript number audit `bbb77b1f`)
+
+Three statements in this report were wrong or unsupported. The manuscript (Overleaf `c4003d2`) carries all three.
+
+- **Decision 1, "at one DN5 point": not established.**
+  - The records give the maximum per DN, not its block, scenario or hour.
+  - Correct form: "in the DN connected at node 5".
+- **Decision 1, RMS "2.6–3.9 kW": wrong.**
+  - The cycle-300 values are 2.558 / 3.847 / 2.560 kW.
+  - Correct form: **2.6–3.8 kW**.
+- **Item 7f, "HSL 2.2.3": wrong quantity.**
+  - 2.2.3 is the ThirdParty-HSL build wrapper's `COINHSL_VERSION`, read from a header outside the repository.
+  - The committed installation record names the HSL source as **CoinHSL 2023.11.17**
+    (`data/SRP1/Results/P515S53/w159_closing_reads/w159_closing_reads.json`).
