@@ -1,0 +1,56 @@
+{
+ "block": [
+  "unit_no_ageing",
+  "unit_cycling_only"
+ ],
+ "launch_index": 1,
+ "lock": {
+  "campaign_id": "s56degr_ladder_2x_v1_l001",
+  "campaign_spec_sha256": "3f81fdbffe1c905ed215ea4c90b25e1d3ee40b0caad13eee6ce5e5b58010b727",
+  "pid": 42137,
+  "search_root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/degr_ladder_2x_v1",
+  "started_utc": "2026-12-03T11:38:18.174518+00:00"
+ },
+ "pilot_spec_sha256": "5303388aeb57f90ee3dfcad27c511c443cd11470b8d513042889177e23f39915",
+ "previous_launch_manifest_sha256": null,
+ "real_launch_preflight": {
+  "harness_preconditions": [],
+  "memory": {
+   "available_gib": 20.5506591796875,
+   "concurrency": 2,
+   "hw_memsize_gib": 32.0,
+   "page_size": 16384,
+   "pages": {
+    "Anonymous pages": 492640,
+    "Pages occupied by compressor": 88243,
+    "Pages wired down": 169461
+   },
+   "pass": true,
+   "per_slot_gib": 3.29,
+   "required_gib": 6.58,
+   "rule": "hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)",
+   "utc": "2026-12-03T11:38:18.268496+00:00"
+  },
+  "note": "the campaign lock is held by this driver (O_EXCL) when this runs; the lock-file check of check_campaign_preconditions is pointed at an absent path for that reason",
+  "refusals": [],
+  "utc": "2026-12-03T11:38:18.268522+00:00"
+ },
+ "records": [
+  {
+   "eval_dir": "launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing",
+   "eval_key": "2885372a6cee37efb4f5aefa47dc9b059ff7d3437f87303cd7608a52734737ba",
+   "exit_code": "0",
+   "label": "unit_no_ageing",
+   "record_sha256": "34c9c2be1868ff2be0582acac2a36a7656f917f6170a9f1e64d2eb840df10865"
+  },
+  {
+   "eval_dir": "launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only",
+   "eval_key": "3e0720b9bf8e1e2e3216c6c0069aaed6ebd08acea8b9496e69ff9b47c1fa982c",
+   "exit_code": "0",
+   "label": "unit_cycling_only",
+   "record_sha256": "d745049ae0f48a68f001a30914a4053004bba7c1dd58dd4df0ac14f562e601d2"
+  }
+ ],
+ "schema": "p515_s56_pilot_launch_v1",
+ "wall_s": 8476.490468263626
+}

@@ -1,0 +1,909 @@
+{
+ "F_identity": {
+  "F_K": 890819080.8402545,
+  "F_series_K_equals_total": true,
+  "I": 0.0,
+  "I_equals_record_investment": true,
+  "TV_K": 0.0,
+  "breakdown_objective_convention": {
+   "gross_operational_cost": "production _get_operational_recourse_components gross_operational_cost, q_convention 'settlement_excluded_in_full'",
+   "net": "gross_operational_cost - terminal value credit (salvage)",
+   "total": "investment cost I(x) + net",
+   "units": "EUR of total discounted cost"
+  },
+  "capture_identity_tolerance_eur": 6.329650267675323e-06,
+  "capture_q_sum_K": 890819080.8402545,
+  "capture_q_sum_abs_diff_eur": 0.0,
+  "cost_breakdown_checks": {
+   "flex_split_readback_ok": true,
+   "flex_split_reconciles_with_total_flex_cost": true,
+   "kappa_built_iff_tv_declared": true,
+   "kappa_equals_a_over_sigma_where_built": true,
+   "leak_within_ceiling": true
+  },
+  "gross_K": 890819080.8402545,
+  "gross_equals_launcher_terminal_gross": true,
+  "gross_equals_record_terminal_gross": true,
+  "gross_equals_row_K_gross": true,
+  "gross_equals_row_K_settlement_excluded_in_full": true,
+  "identity_abs_diff_eur": 0.0,
+  "leak_detector": {
+   "L_weighted_mwh": 0.0,
+   "ceiling_applies_to": "priced_loss_eur",
+   "ceiling_eur": 25.0,
+   "ceiling_source": "Expert ruling 4 (handback 3): lambda L priced <= 1 % of R/4, R = 10,000 EUR; priced as the conversion loss (Planner decision, TASKS.md 8f2a878a)",
+   "definition": "L = sum w_(y,d) min(pch, pdch) dt over (node, active cohort, block, day, hour); w = _get_admm_block_weight(TSO, y, d); pibar = model_construction_helpers.expected_market_price(TSO block, t); DECIDING: priced_loss_eur = sum w |pibar| (1/eta_dch - eta_ch) min(pch, pdch) dt (Planner decision, conversion loss); beside, not deciding: priced_eur = sum w |pibar| min(pch, pdch) dt (full L)",
+   "max_simultaneous_mw": 0.0,
+   "per_node": {
+    "5": {
+     "L_weighted_mwh": 0.0,
+     "max_mw": 0.0,
+     "priced_eur": 0.0
+    },
+    "7": {
+     "L_weighted_mwh": 0.0,
+     "max_mw": 0.0,
+     "priced_eur": 0.0
+    },
+    "9": {
+     "L_weighted_mwh": 0.0,
+     "max_mw": 0.0,
+     "priced_eur": 0.0
+    }
+   },
+   "priced_eur": 0.0,
+   "priced_loss_eur": 0.0,
+   "within_ceiling": true
+  },
+  "net_K": 890819080.8402545,
+  "objective_convention": "EUR of total discounted cost; gross = production gross_operational_cost, settlement-excluded in full on the coupled arm; F = I + gross(K) - TV(K); net = gross - TV",
+  "total_planning_cost_eur": 890819080.8402545
+ },
+ "all_checks_ok": true,
+ "boyd_at_K": {
+  "argmax": "boyd_pf_dual_ratio",
+  "boyd_all_pass": false,
+  "boyd_ess_dual_ratio": 6.3920867924734826e-24,
+  "boyd_ess_primal_ratio": 3.7383248299018715e-22,
+  "boyd_pf_dual_ratio": 1258.925196787271,
+  "boyd_pf_primal_ratio": 275.27075685095576,
+  "boyd_v_dual_ratio": 9.591059302327569,
+  "boyd_v_primal_ratio": 95.3041417015036,
+  "max_ratio": 1258.925196787271,
+  "rho_ess_after": 0.010000000000000004,
+  "rho_freeze_active": false,
+  "rho_pf_after": 0.08800000000000004,
+  "rho_v_after": 0.025987500000000028
+ },
+ "capture_header": {
+  "capture_arm": "coupled",
+  "deviation_kinds": [
+   "p",
+   "q",
+   "v"
+  ],
+  "deviation_scenarios": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "deviation_units": {
+   "p": "MW",
+   "q": "MVAr",
+   "v": "kV"
+  },
+  "first_cycle": 1,
+  "header": true,
+  "line_fields": [
+   "cycle",
+   "captured",
+   "error",
+   "primal_expectation",
+   "primal_deviation",
+   "dual_expectation_v",
+   "rho",
+   "tail_compl_inf_tol",
+   "q_blocks",
+   "capture_s"
+  ],
+  "line_fields_added": [
+   "voltage_pin"
+  ],
+  "n_blocks": 36,
+  "n_network_blocks": 48,
+  "n_periods": 24,
+  "q_primary_convention": "settlement_excluded_in_full",
+  "schema": "s56_cycle_capture_v1",
+  "sources": {
+   "dual_expectation_v": "dual_vars['vmag'][side]['current']",
+   "other_duals": "interface_duals_per_cycle.jsonl (same call point)",
+   "primal_deviation": "consensus_vars['interface_dev'][side]['current']",
+   "primal_expectation": "consensus_vars['pf' | 'vmag'][side]['current']",
+   "read_point": "get_admm_boyd_residual_metrics (after the cycle dual updates, before AA)"
+  },
+  "tail_holders": [
+   "TSO",
+   "DSO5",
+   "DSO7",
+   "DSO9"
+  ],
+  "voltage_pin_source": "shared_resources_planning._get_operational_voltage_pin_blocks (weighted) and the block models' scenario_voltage_pin_weight / scenario_voltage_pin"
+ },
+ "certification": {
+  "consecutive_converged_cycles_K": 0,
+  "first_converged_cycle": null,
+  "k_star": null,
+  "last_window": null,
+  "last_window_rows": {},
+  "live_would_certify_last_window": {
+   "1": false,
+   "2": false,
+   "3": false
+  },
+  "production_recorded_certification": {
+   "cap": 3,
+   "certification_cycle": null,
+   "certified": false,
+   "cycles_run": 3,
+   "local_solve_failures_total": 0,
+   "required_consecutive_cycles": 10,
+   "terminal_consecutive_converged_cycles": 0,
+   "terminal_cycle_convergence": false
+  },
+  "required": 10,
+  "stop_disabled_summary": {
+   "calls": 1,
+   "errors": [],
+   "length_before": 10,
+   "length_set": 1000000000,
+   "ok": true,
+   "restored_to": 10,
+   "threshold": 1000000000
+  },
+  "streak_resets_after_convergence": [],
+  "would_certify_each_of_last_window": false
+ },
+ "checks": [
+  {
+   "check": "launcher record_ok (L.record_ok)",
+   "detail": {
+    "error": null,
+    "refusals": []
+   },
+   "ok": true
+  },
+  {
+   "check": "cycles 1..K present in per_cycle_record",
+   "detail": [
+    3,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "live per-cycle record has cycles 1..K",
+   "detail": 3,
+   "ok": true
+  },
+  {
+   "check": "capture has cycles 1..K, all captured",
+   "detail": 3,
+   "ok": true
+  },
+  {
+   "check": "solve records: rounds 0..K",
+   "detail": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "D.guards_exact all True",
+   "detail": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "tail_state_matches_declaration": true
+   },
+   "ok": true
+  },
+  {
+   "check": "D.f_series: recourse == gross - TV on every cycle",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "terminal ratio == row objective_change_ratio == rule_ten",
+   "detail": [
+    2706.4825968154237,
+    2706.4825968154237,
+    2706.4825968154237
+   ],
+   "ok": true
+  },
+  {
+   "check": "total == I + gross - TV exactly",
+   "detail": 0.0,
+   "ok": true
+  },
+  {
+   "check": "identity: F_series_K_equals_total",
+   "detail": true,
+   "ok": true
+  },
+  {
+   "check": "identity: gross_equals_row_K_gross",
+   "detail": true,
+   "ok": true
+  },
+  {
+   "check": "identity: gross_equals_row_K_settlement_excluded_in_full",
+   "detail": true,
+   "ok": true
+  },
+  {
+   "check": "identity: gross_equals_record_terminal_gross",
+   "detail": true,
+   "ok": true
+  },
+  {
+   "check": "identity: gross_equals_launcher_terminal_gross",
+   "detail": true,
+   "ok": true
+  },
+  {
+   "check": "identity: I_equals_record_investment",
+   "detail": true,
+   "ok": true
+  },
+  {
+   "check": "capture q_sum == gross on every cycle (within D.identity_tolerance)",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "IPOPT per-cycle (n, sum) records == live record",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == [] (this module and the launcher module)",
+   "detail": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": {
+    "load": 0,
+    "loads": 0
+   },
+   "ok": true
+  }
+ ],
+ "disk": {
+  "P8_eval_plus_ipopt_logs_bytes": 180905684,
+  "P8_eval_plus_ipopt_logs_gib": 0.16848154738545418,
+  "all_written_bytes": 181163614,
+  "all_written_gib": 0.16872176341712475,
+  "campaign_root": {
+   "apparent_bytes": 143707674,
+   "apparent_gib": 0.13383820094168186,
+   "du_kib": 140528,
+   "files": 106,
+   "rel": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0"
+  },
+  "clone_only_inventory_bytes": 37208065,
+  "clone_only_inventory_n_files": 60,
+  "disk_root": "/Users/micaelsimoes/Projects/s56_sp_clone_6b73641b",
+  "eval_dir": {
+   "apparent_bytes": 143697619,
+   "apparent_gib": 0.1338288364931941,
+   "du_kib": 140508,
+   "files": 103,
+   "rel": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x"
+  },
+  "free_gib_before_launch": 27.901241302490234,
+  "free_gib_now": 26.23627471923828,
+  "ipopt_log_dir": {
+   "apparent_bytes": 37208065,
+   "apparent_gib": 0.034652710892260075,
+   "du_kib": 36456,
+   "files": 60,
+   "rel": "data/SRP1/Results/P56A/evals/p515s44_s56sp2xsmoke_v2_x0_9ef7f0648f5ba856_run/logs"
+  },
+  "live_last_disk": {
+   "eval_dir_bytes": 15752998,
+   "free_bytes": 31576317952,
+   "log_dir_bytes": 37208065
+  },
+  "main_dir_run_files": {
+   "run_x0_launch_stderr.log": 0,
+   "run_x0_launch_stdout.log": 4121,
+   "s56sp2xsmoke_v2_x0_launcher.json": 34644,
+   "s56sp2xsmoke_v2_x0_launcher_pid.txt": 6,
+   "s56sp2xsmoke_v2_x0_live_per_cycle.jsonl": 5124,
+   "s56sp2xsmoke_v2_x0_samples.jsonl": 203980
+  },
+  "precheck_working_dir": {
+   "apparent_bytes": 0,
+   "apparent_gib": 0.0,
+   "du_kib": 0,
+   "files": 0,
+   "rel": "data/SRP1/Results/P56A/evals/p515s44_s56sp2xsmoke_v2_x0_9ef7f0648f5ba856_precheck"
+  },
+  "run_working_dir": {
+   "apparent_bytes": 37208065,
+   "apparent_gib": 0.034652710892260075,
+   "du_kib": 36456,
+   "files": 60,
+   "rel": "data/SRP1/Results/P56A/evals/p515s44_s56sp2xsmoke_v2_x0_9ef7f0648f5ba856_run"
+  }
+ },
+ "exit_view_at_k_star": null,
+ "failures": {
+  "esso_recovery_events_lines": 0,
+  "local_solve_failures": 0,
+  "n_blocks": 0,
+  "n_esso_recovery_events": 0,
+  "network_failure_classes": {
+   "indeterminate": 0,
+   "not_attempted": 0,
+   "recovered": 0,
+   "recovered_tier1": 0,
+   "recovered_tier2": 0,
+   "unrecovered": 0
+  },
+  "solve_profile": {
+   "base_solves": 204,
+   "derivation": "(1 + n_dso) * n_years * n_days + n_esso_nodes, per cycle, from the planning object",
+   "expected_solves": 204,
+   "identity": "observed == base + sum over network-failure events of [recovery_attempted] + [tier2_attempted]; unsupported when an ESSO recovery event or an 'indeterminate' network event exists",
+   "identity_holds": true,
+   "n_days": 4,
+   "n_dso": 3,
+   "n_esso_nodes": 3,
+   "n_years": 3,
+   "observed": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 204,
+    "permitted_solve": 204
+   },
+   "reconciliation_supported": true,
+   "recovered_only_identity": {
+    "expected": 204,
+    "holds": true,
+    "note": "pre-W35 rule, REPORTED not gated: credits retries only to RECOVERED blocks, so an unrecovered block's attempts go uncounted (78a9b230)"
+   },
+   "retry_solves_credited": 0,
+   "rounds": 4,
+   "rounds_note": "one initialization round + cycles_run ADMM cycles",
+   "solves_per_cycle": 51
+  },
+  "solve_profile_reconciliation": {
+   "failed": [],
+   "holds": true,
+   "via": "harness_identity"
+  },
+  "unrecovered": 0
+ },
+ "finished_utc": "2026-12-01T10:01:26.601785+00:00",
+ "formulas": "P5.15 S56 order 7b-3 -- the SP EVALUATOR: zero-solve evaluation of one SP fixed-plan launch (p515_s56_sp_launch.py,\n2x flexibility price, certification stop disabled, cap K), from its preserved artefacts. Read-only on every input root;\nwrites only --out (a NEW directory; refuses when it exists).\n\nINPUTS (each file is read from --main-dir when present there, else from the same relative path under --fallback-dir --\nthe pinned clone, where files > 50 MB stay; every file read is listed with its root, bytes and sha256):\n  <main>/<cid>_launcher.json                 the launcher record (record_ok = the launcher's own `record_ok`)\n  <main>/<cid>_live_per_cycle.jsonl          the live per-cycle record (tree RSS, IPOPT sums, would_certify flags)\n  <main>/<cid>_samples.jsonl                 the 5 s tree samples\n  <eval>/ per_cycle_record.jsonl, evaluation_record.json, convergence_depth_tail_state.json, s56_cost_breakdown.json,\n          exit_code.txt, esso_recovery_events_*.jsonl     (read by D.read_eval_files)\n  <eval>/ s56_cycle_capture.jsonl            (q_blocks per_year_day, tail_compl_inf_tol, rho; streamed line by line)\n  <eval>/ network_ipopt_solve_records.jsonl  (IPOPT iterations / exits / compl_inf_tol_in_force per network solve)\n  <eval> = <main>/relpath(record.campaign.eval_dir, dirname(record.campaign.root)).\n\nREUSED BY IMPORT (the EV evaluator's functions; never reimplemented):\n  p515_s56_search_driver (D): read_eval_files, f_series (F(k) = I + recourse(k), recourse == gross - TV checked per\n  cycle), would_be_certification_cycle, bar_at, triangle_bound, guards_exact, solve_profile_reconciliation,\n  map_record (the EXIT view, called with read_cycle = k*), identity_tolerance, write_once_json (the shared gate writer).\n  p515_s56_sp_launch (L): record_ok (the launcher's definition of an ok launch).\n  ADAPTED (stated): the EV SETTLED view (D.map_record at depth 'settled') cannot read an SP eval dir -- it requires\n  s56_pricing_terminal.json, which the SP harness path does not write (map_record returns harness_error \"missing\n  ['pricing']\"). Its S is an inline expression of map_record (no function to call), so it is evaluated here on the\n  series D.f_series returns, with map_record's own formula:  S(K) = max - min of F(k) over k in [max(1, K-W+1), K],\n  W = D.MAPPING_PARAMETERS['W'] = 10. The test suite checks this expression equals map_record's V['S'] bitwise on an\n  EV settled record. The settled checks are restated with map_record's definitions; the SP stop-disabled flag is\n  `s56_certification_stop_disabled` (EV: `s56_settled_stop_disabled`).\n\nFORMULAS (K = evaluation_record.cap, W = 10, required = certification.required_consecutive_cycles):\n  k*                  = D.would_be_certification_cycle(rows, required): the first cycle with\n                        consecutive_converged_cycles >= required (production's certification rule, as recorded)\n  would_certify_291_300 (generally: the last W cycles) = for every k in [K-W+1, K]: consecutive_converged_cycles(k)\n                        >= required AND cycle_convergence(k) is True; the live record's would_certify flags beside\n  exit view at k*     = D.map_record(files, 'exit', read_cycle=k*): F(k*), bar_F(k*) = max |F(k) - F(k-1)| over the W\n                        cycles ending at k*, triangle bound\n  tail depth          = convergence_depth_tail_state.json per_cycle[k].active (tail engaged at cycle k), its first\n                        active cycle, the count, whether each of the last W cycles is active; per cycle the max and min\n                        of compl_inf_tol_in_force over that round's network solve records; the first cycle from which\n                        every record ran at compl_inf_tol_tail; IPOPT floor_status counts over the last W cycles\n  S                   = as above; bar_K = D.bar_at(F, K, W); triangle_K = D.triangle_bound(rows, K, W)\n  settled checks      = reached_K (cycles_run == K == len(rows)), last_W_at_tail_depth, would_have_certified_each_of_\n                        last_W (cycle_convergence), guards_exact_and_no_local_failure (all D.guards_exact),\n                        stop_disabled_declared (s56_certification_stop_disabled is True), K_at_least_W\n  terminal step       = row K objective_change_abs; threshold = row K objective_tolerance; ratio = step / threshold\n                        (checked equal to the row's objective_change_ratio and to evaluation_record.rule_ten); |F(K) -\n                        F(K-1)| from D.f_series beside\n  Boyd at K           = row K boyd_{v,pf,ess}_{primal,dual}_ratio, boyd_all_pass, rho_{v,pf,ess}_after\n  F                   = I + gross(K) - TV(K); I = evaluation_record.s56_investment.investment_cost_eur; gross(K) = row K\n                        gross_operational_cost (= gross_operational_cost_settlement_excluded_in_full on the coupled\n                        arm, checked); TV(K) = row K terminal_salvage_value. Identity: |total_planning_cost_eur (cost\n                        breakdown) - (I + gross - TV)| == 0, F(K) of D.f_series == total; gross(K) == record\n                        terminal_gross_operational_cost == launcher results.terminal_gross_operational_cost\n  gross per cycle     = row k gross_operational_cost; beside it Q_capture(k) = sum over the 12 (year|day) blocks of\n                        s56_cycle_capture q_blocks.per_year_day[*].settlement_excluded_in_full, checked |gross -\n                        Q_capture| <= D.identity_tolerance(those 12 summands)\n  RSS                 = child RSS per cycle (row rss_bytes, production), tree RSS at the cycle INFO line (live), tree\n                        RSS samples per phase (build: child create -> first IPOPT; init: -> init_round_drained; cycle k:\n                        INFO(k-1) -> INFO(k); terminal: INFO(K) -> child end). Plateau, two stated measures:\n                        peak_reached_cycle = the first cycle whose in-cycle sample max reaches >= (1 - 0.02) x the\n                        run's in-cycle sample max; windowed table = per 25-cycle window max tree sample and median\n                        child RSS; growth_after_50 = max in-cycle tree sample over cycles 51..K minus over 1..50\n  walls               = row k cycle_wall_s (production): mean over 2..K, over the tail-active cycles, over 1..50 and\n                        K-49..K, median 2..K; build / init / terminal from the launcher record walls; child wall =\n                        results.wall_s_parent_view (P1's quantity); other_s = child wall - (build + init + sum_k wall_k\n                        + terminal)\n  IPOPT               = network_ipopt_solve_records.jsonl grouped by `round` (round 0 = initialisation, round k = cycle\n                        k): n, sum / median / max iterations, non-'Optimal Solution Found.' exits, non-primary\n                        attempts; the live record's per-cycle sum checked equal (ESSO solves are not in these records)\n  disk                = under --disk-root (the checkout the run ran in): apparent bytes (sum of file sizes) and du -sk\n                        of the IPOPT log dir (record.ipopt_log_dir), the precheck working dir, the campaign root, the\n                        eval dir, and the launcher's main-dir run files; P8's quantity = eval dir + IPOPT log dir\n                        (apparent bytes); df -k free now\nPREDICTIONS (--predictions): each scored HELD / FAILED with its numbers (module function `score_predictions`); a failed\n  margin or sign prediction is flagged (CLAUDE.md stop condition); certification-status carries its fallback.\nRE-PRICING (--repricing, real spec only): projected SP walls of the spec's other entries, from this run's measured\n  phases and EV evidence on plan / x0 wall ratios (mean cycle_wall_s over cycles 2..300, same launch, so same\n  contention), plus the SP memory probe (staged 4-cohort plan) over the smoke x0 at cycles 1-2. PROJECTED, not measured:\n    wall(r) = build + terminal + other + r x (init + sum_k wall_k),  r in [r_low, r_high],\n    r_low = min of the plan's same-launch EV ratios, r_high = max(the plan's same-launch EV ratios, SP probe ratios);\n    disk(r) = r x (x0 P8 disk) + ESSO-capture bound (probe bytes per cycle x (K + 1)).\n\nGuards: SolveProfileGuard(permitted=()) installed before any repository import, verify(0); pickle load/loads blocked.\nExit: 0 every check holds; 3 a check failed; 2 refused (--out exists or an input is missing).\nObjective convention: EUR of total discounted cost; gross settlement-excluded in full; F = I + gross(K) - TV(K).\n",
+ "git_head": "38e638d0284a10ce4b0a36da21a35899760427e4",
+ "gross_milestones": {
+  "first_cycle_gross_below_1.0000e+09": 3,
+  "first_cycle_gross_below_8.0850e+08": null,
+  "first_cycle_gross_below_8.0900e+08": null,
+  "first_cycle_gross_below_8.1000e+08": null,
+  "first_cycle_gross_below_8.1200e+08": null,
+  "first_cycle_gross_below_8.2000e+08": null,
+  "first_cycle_gross_below_9.0000e+08": 3
+ },
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "launcher_module_verify_0": [],
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "inputs": {
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/convergence_depth_tail_state.json": {
+   "bytes": 2764,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/convergence_depth_tail_state.json",
+   "root": "main",
+   "sha256": "f43836a3a1f97ac65a6b5bbc9781d06ab64afbfc8b9cacd1daa59c9527b6b2c1"
+  },
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/esso_recovery_events_s39_D.jsonl": {
+   "bytes": 0,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/esso_recovery_events_s39_D.jsonl",
+   "root": "main",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/evaluation_record.json": {
+   "bytes": 149500,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/evaluation_record.json",
+   "root": "main",
+   "sha256": "b007640e006fd44bafdbe68107b2cf89909f24815667084f931944ff9c822f86"
+  },
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/exit_code.txt": {
+   "bytes": 2,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/exit_code.txt",
+   "root": "main",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/network_ipopt_solve_records.jsonl": {
+   "bytes": 142443,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/network_ipopt_solve_records.jsonl",
+   "root": "main",
+   "sha256": "b9920a0769a9662d634289ce6d51aced060422f697916051f2337cc5ae4c8f21"
+  },
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/per_cycle_record.jsonl": {
+   "bytes": 11728,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/per_cycle_record.jsonl",
+   "root": "main",
+   "sha256": "3961b83e73974903e64a58c6471cc89e2966eb7ef626cdf82cc65cfc110ed01c"
+  },
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/s56_cost_breakdown.json": {
+   "bytes": 16749,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/s56_cost_breakdown.json",
+   "root": "main",
+   "sha256": "6ed612a380aa21d4b5fa1c99d8ec54dab934153353ffdfe383e01eca10631c3a"
+  },
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/s56_cycle_capture.jsonl": {
+   "bytes": 3396684,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/s56_cycle_capture.jsonl",
+   "root": "main",
+   "sha256": "3283adab4e791f84acf2f356d98f25b669c381db1e406009c007e3ab0d7a452c"
+  },
+  "s56sp2xsmoke_v2_x0_launcher.json": {
+   "bytes": 34644,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/s56sp2xsmoke_v2_x0_launcher.json",
+   "root": "main",
+   "sha256": "aec44ab5eb843aabf13f471f52685d30cc559d9d428e991644ed29e96a5ef318"
+  },
+  "s56sp2xsmoke_v2_x0_live_per_cycle.jsonl": {
+   "bytes": 5124,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/s56sp2xsmoke_v2_x0_live_per_cycle.jsonl",
+   "root": "main",
+   "sha256": "2c9377a2d3fe1a95ce16164c211f12a586b6ed1e7c7b7c49f316051fe7db976e"
+  },
+  "s56sp2xsmoke_v2_x0_samples.jsonl": {
+   "bytes": 203980,
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_smoke_v1/s56sp2xsmoke_v2_x0_samples.jsonl",
+   "root": "main",
+   "sha256": "fe141da0baec937f5f4d2e9cd7eb9640dd6dab3f0e3f04e4f17f30c86f0f7f27"
+  }
+ },
+ "instance": {
+  "campaign_id": "s56sp2xsmoke_v2_x0",
+  "campaign_spec": {
+   "path": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/campaign_spec_s56sp2xsmoke_v2_x0_d465af75.json",
+   "sha256": "d465af75e56eb90c34dd692159cab3ee59ae5e5916a946197424a290856c19ec"
+  },
+  "candidate_key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+  "cap": 3,
+  "case": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+  "eval_dir_rel": "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x",
+  "eval_key": "9ef7f0648f5ba856c416b57a90954efb950906e4cb6a5de21eac7739de7f9f32",
+  "frozen_spec": {
+   "path": "data/SRP1/Results/P515S56/sp2x_smoke_v1/frozen_sp2x_smoke_spec_v2_69045da1.json",
+   "sha256": "69045da138c965c21c1cb2163ee5a456ffeae25e3f8aa1efdb54522ba220f4ac"
+  },
+  "lattice_label": "x0",
+  "launcher_git_head": "6b73641ba37a1e8bb903b741391fad0e116dcd27",
+  "staged_plan": {
+   "5": {
+    "2025": [
+     0.0,
+     0.0
+    ],
+    "2030": [
+     0.0,
+     0.0
+    ],
+    "2035": [
+     0.0,
+     0.0
+    ]
+   },
+   "7": {
+    "2025": [
+     0.0,
+     0.0
+    ],
+    "2030": [
+     0.0,
+     0.0
+    ],
+    "2035": [
+     0.0,
+     0.0
+    ]
+   },
+   "9": {
+    "2025": [
+     0.0,
+     0.0
+    ],
+    "2030": [
+     0.0,
+     0.0
+    ],
+    "2035": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "ipopt_by_cycle": {
+  "0": {
+   "iterations_missing": 0,
+   "max": 113,
+   "median": 26.0,
+   "n": 48,
+   "non_optimal": 0,
+   "non_primary_attempts": 0,
+   "sum": 2021
+  },
+  "1": {
+   "iterations_missing": 0,
+   "max": 270,
+   "median": 63.5,
+   "n": 48,
+   "non_optimal": 0,
+   "non_primary_attempts": 0,
+   "sum": 3677
+  },
+  "2": {
+   "iterations_missing": 0,
+   "max": 136,
+   "median": 57.0,
+   "n": 48,
+   "non_optimal": 0,
+   "non_primary_attempts": 0,
+   "sum": 2881
+  },
+  "3": {
+   "iterations_missing": 0,
+   "max": 70,
+   "median": 51.0,
+   "n": 48,
+   "non_optimal": 0,
+   "non_primary_attempts": 0,
+   "sum": 2231
+  }
+ },
+ "objective_convention": "EUR of total discounted cost; gross = production gross_operational_cost, settlement-excluded in full on the coupled arm; F = I + gross(K) - TV(K); net = gross - TV",
+ "rss": {
+  "child_rss_gib_by_cycle": {
+   "1": 12.424789428710938,
+   "2": 12.77349853515625,
+   "3": 13.119354248046875
+  },
+  "growth_after_50_gib": null,
+  "in_cycle_tree_max_cycle": 2,
+  "in_cycle_tree_max_gib": 14.77703857421875,
+  "peak_reached_cycle": 2,
+  "peak_reached_definition": "first cycle whose in-cycle tree sample max >= (1 - 0.02) x the run in-cycle max",
+  "peak_rss_record": {
+   "child_python_process_ru_maxrss": 16361537536,
+   "production_state_peak_rss_ru_maxrss": 15516286976,
+   "semantics": "child_python_process = RUSAGE_SELF of the evaluation process at record time (the evaluation's own peak); production_state = the same measure taken by production at the end of run_operational_planning; solver_subprocesses = RUSAGE_CHILDREN max over the IPOPT executables this evaluation launched; when a post-certification step ran, child_python_process includes it (the ADMM run alone is production_state)",
+   "solver_subprocesses_max_ru_maxrss": 375914496,
+   "units": "bytes on macOS/BSD, kilobytes on Linux (ru_maxrss)"
+  },
+  "phase_peaks": {
+   "1": {
+    "max_tree_rss_gib": 14.189773559570312,
+    "n_samples": 81
+   },
+   "2": {
+    "max_tree_rss_gib": 14.77703857421875,
+    "n_samples": 54
+   },
+   "3": {
+    "max_tree_rss_gib": 14.715866088867188,
+    "n_samples": 44
+   },
+   "build": {
+    "max_tree_rss_gib": 1.769500732421875,
+    "n_samples": 26
+   },
+   "init_round": {
+    "max_tree_rss_gib": 8.303573608398438,
+    "n_samples": 32
+   },
+   "terminal_phase": {
+    "max_tree_rss_gib": 15.50799560546875,
+    "n_samples": 115
+   }
+  },
+  "record_memory": {
+   "harness_child_lifetime_max_phys_footprint_gib": 12.736675329506397,
+   "max_compressor_occupied_gib": 1.7047882080078125,
+   "max_concurrent_ipopt": 1,
+   "max_swap_used_gib": 0.000244140625,
+   "max_swapout_delta_bytes": 0,
+   "min_free_plus_inactive_gib": 13.442779541015625,
+   "peak_single_process": {
+    "footprint": 13675901000,
+    "kind": "harness_child",
+    "lifetime_max_footprint": 13675901000,
+    "name": "python3.11",
+    "pid": 59652,
+    "rss": 16361537536,
+    "rss_gib": 15.237869262695312,
+    "t": 1796038282.168818,
+    "utc": "2026-11-30T11:31:22.183893+00:00"
+   },
+   "peak_tree_footprint": {
+    "free_plus_inactive_gib": 13.676742553710938,
+    "t": 1796038282.168818,
+    "tree_footprint": 13862859808,
+    "tree_footprint_gib": 12.910794287919998,
+    "tree_rss": 16651583488,
+    "utc": "2026-11-30T11:31:22.183893+00:00"
+   },
+   "peak_tree_rss_gib": 15.50799560546875,
+   "peak_tree_rss_utc": "2026-11-30T11:31:22.183893+00:00"
+  },
+  "record_peak_tree_rss_gib": 15.50799560546875,
+  "terminal_phase_tree_max_gib": 15.50799560546875,
+  "tree_rss_gib_at_info_line": {
+   "1": 12.9837646484375,
+   "2": 13.077880859375,
+   "3": 13.38555908203125
+  },
+  "windows": [
+   {
+    "cycles": [
+     1,
+     3
+    ],
+    "max_in_cycle_tree_gib": 14.77703857421875,
+    "median_child_rss_gib": 12.77349853515625
+   }
+  ]
+ },
+ "schema": "p515_s56_sp_eval_v1",
+ "script": "p515_s56_sp_eval.py",
+ "script_sha256": "be8c12bebb6481b400457513e85d8f9844758f389dc2b24607703a056889a969",
+ "settled_view": {
+  "S_definition": "max - min F over [max(1, K-W+1), K] (D.map_record formula; S on D.f_series output)",
+  "S_eur": 1698523566.6006567,
+  "S_window_cycles": 3,
+  "W": 10,
+  "bar_K_eur": 1367957914.12788,
+  "bar_K_steps": [
+   1367957914.12788,
+   330565652.47277665
+  ],
+  "settled_checks": {
+   "K_at_least_W": false,
+   "guards_exact_and_no_local_failure": true,
+   "last_W_at_tail_depth": false,
+   "reached_K": true,
+   "stop_disabled_declared": true,
+   "would_have_certified_each_of_last_W": false
+  },
+  "settled_status_restated": "not_settled",
+  "settled_view_adaptation": "D.map_record(depth settled) refuses SP dirs: s56_pricing_terminal.json is not written on the SP path (PR/A/G and gates therefore not computed)",
+  "triangle_bound_K_eur": 1367957914.12788
+ },
+ "solve_claim": "ZERO SOLVES, guard-verified (SolveProfileGuard(permitted=()) before any repository import, verify(0)); pickle blocked (0); nothing written outside --out",
+ "started_utc": "2026-12-01T10:01:26.487024+00:00",
+ "tail_depth": {
+  "active_contiguous_to_K": false,
+  "capture_tail_compl_inf_tol_at_K": {
+   "DSO5": null,
+   "DSO7": null,
+   "DSO9": null,
+   "TSO": 0.0005
+  },
+  "compl_inf_tol_in_force_by_cycle": {
+   "0": {
+    "max": 0.0005,
+    "min": 0.0001,
+    "n": 48,
+    "n_with_value": 48
+   },
+   "1": {
+    "max": 0.0005,
+    "min": 0.0001,
+    "n": 48,
+    "n_with_value": 48
+   },
+   "2": {
+    "max": 0.0005,
+    "min": 0.0001,
+    "n": 48,
+    "n_with_value": 48
+   },
+   "3": {
+    "max": 0.0005,
+    "min": 0.0001,
+    "n": 48,
+    "n_with_value": 48
+   }
+  },
+  "compl_inf_tol_tail": 1e-06,
+  "first_active_cycle": null,
+  "first_cycle_from_which_every_record_ran_at_tail_tol": null,
+  "floor_status_counts_last_W": {},
+  "last_W_at_tail_depth": false,
+  "live_tail_engaged_last_window": {
+   "1": false,
+   "2": false,
+   "3": false
+  },
+  "n_active_cycles": 0
+ },
+ "terminal_step": {
+  "F_series_step_eur": 330565652.47277665,
+  "ratio": 2706.4825968154237,
+  "row_objective_change_ratio": 2706.4825968154237,
+  "rule_ten": {
+   "boyd_terminal_ratio_max_per_channel": {
+    "ess": 3.7383248299018715e-22,
+    "pf": 1258.925196787271,
+    "v": 95.3041417015036
+   },
+   "reported_not_gated": true,
+   "terminal_objective_change_abs": 330565652.47277665,
+   "terminal_objective_tolerance": 122138.47333130313,
+   "terminal_step_over_threshold": 2706.4825968154237
+  },
+  "step_eur": 330565652.47277665,
+  "threshold_eur": 122138.47333130313
+ },
+ "trajectory": [
+  {
+   "F_eur": 2589342647.4409113,
+   "S_last_W_eur": null,
+   "TV_eur": 0.0,
+   "boyd_all_pass": false,
+   "boyd_max_ratio": 21979.279706503712,
+   "capture_abs_diff_eur": 0.0,
+   "capture_q_sum_eur": 2589342647.4409113,
+   "child_rss_gib": 12.424789428710938,
+   "compl_inf_tol_in_force_max": 0.0005,
+   "consecutive_converged_cycles": 0,
+   "cycle": 1,
+   "cycle_convergence": false,
+   "cycle_wall_s": 391.9613947868347,
+   "gross_eur": 2589342647.4409113,
+   "ipopt_iterations_sum": 3677,
+   "ipopt_non_optimal": 0,
+   "live_would_certify": false,
+   "local_solves_ok": true,
+   "objective_change_ratio": null,
+   "rho_pf_after": 0.1980000000000002,
+   "rho_v_after": 0.011549999999999998,
+   "step_F_eur": null,
+   "tail_active": false,
+   "tree_rss_gib_info_line": 12.9837646484375
+  },
+  {
+   "F_eur": 1221384733.3130312,
+   "S_last_W_eur": null,
+   "TV_eur": 0.0,
+   "boyd_all_pass": false,
+   "boyd_max_ratio": 7482.304991673232,
+   "capture_abs_diff_eur": 2.384185791015625e-07,
+   "capture_q_sum_eur": 1221384733.3130314,
+   "child_rss_gib": 12.77349853515625,
+   "compl_inf_tol_in_force_max": 0.0005,
+   "consecutive_converged_cycles": 0,
+   "cycle": 2,
+   "cycle_convergence": false,
+   "cycle_wall_s": 271.89301800727844,
+   "gross_eur": 1221384733.3130312,
+   "ipopt_iterations_sum": 2881,
+   "ipopt_non_optimal": 0,
+   "live_would_certify": false,
+   "local_solves_ok": true,
+   "objective_change_ratio": 5283.031643107777,
+   "rho_pf_after": 0.13199999999999992,
+   "rho_v_after": 0.01732500000000001,
+   "step_F_eur": 1367957914.12788,
+   "tail_active": false,
+   "tree_rss_gib_info_line": 13.077880859375
+  },
+  {
+   "F_eur": 890819080.8402545,
+   "S_last_W_eur": null,
+   "TV_eur": 0.0,
+   "boyd_all_pass": false,
+   "boyd_max_ratio": 1258.925196787271,
+   "capture_abs_diff_eur": 0.0,
+   "capture_q_sum_eur": 890819080.8402545,
+   "child_rss_gib": 13.119354248046875,
+   "compl_inf_tol_in_force_max": 0.0005,
+   "consecutive_converged_cycles": 0,
+   "cycle": 3,
+   "cycle_convergence": false,
+   "cycle_wall_s": 218.5201380252838,
+   "gross_eur": 890819080.8402545,
+   "ipopt_iterations_sum": 2231,
+   "ipopt_non_optimal": 0,
+   "live_would_certify": false,
+   "local_solves_ok": true,
+   "objective_change_ratio": 2706.4825968154237,
+   "rho_pf_after": 0.08800000000000004,
+   "rho_v_after": 0.025987500000000028,
+   "step_F_eur": 330565652.47277665,
+   "tail_active": false,
+   "tree_rss_gib_info_line": 13.38555908203125
+  }
+ ],
+ "wall_s": 0.1147921085357666,
+ "walls": {
+  "all_cycles_present": true,
+  "build_s": 135.06836009025574,
+  "child_wall_h": 0.4926495283179813,
+  "child_wall_s_parent_view": 1773.5383019447327,
+  "cycle_1_s": 391.9613947868347,
+  "definition": "production per_cycle_record cycle_wall_s",
+  "init_round_s": 161.09598588943481,
+  "mean_2_to_K": 245.20657801628113,
+  "mean_first_50": 294.1248502731323,
+  "mean_last_50": 294.1248502731323,
+  "mean_pre_tail_2_to_first_active_minus_1": null,
+  "mean_tail_active": null,
+  "median_2_to_K": 245.20657801628113,
+  "n_tail_active": 0,
+  "other_definition": "child wall - (build + init + sum of cycle walls + terminal): time outside the production cycle clock (between rounds, hooks)",
+  "other_s": 13.987531185150146,
+  "sum_cycles_s": 882.374550819397,
+  "terminal_phase_s": 581.011873960495
+ }
+}

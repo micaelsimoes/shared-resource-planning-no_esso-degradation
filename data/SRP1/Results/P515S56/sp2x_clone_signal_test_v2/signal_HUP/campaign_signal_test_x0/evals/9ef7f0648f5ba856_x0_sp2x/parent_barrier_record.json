@@ -1,0 +1,121 @@
+{
+ "schema": "p515_s44_evaluation_record_v2",
+ "campaign_id": "signal_test_x0",
+ "campaign_spec_path": "../share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/sp2x_clone_signal_test_v2/signal_HUP/campaign_signal_test_x0/campaign_spec_signal_test_x0_6e27ed20.json",
+ "campaign_spec_sha256": "6e27ed204eb2ad7da4f93e7ae0ebdbc4cbb3f77b438eb1b9c28a6edb6af27b50",
+ "candidate_label": "x0_sp2x",
+ "candidate_canonical": {
+  "schema": "v2",
+  "nodes": {
+   "5": {
+    "2025": [
+     0.0,
+     0.0
+    ],
+    "2030": [
+     0.0,
+     0.0
+    ],
+    "2035": [
+     0.0,
+     0.0
+    ]
+   },
+   "7": {
+    "2025": [
+     0.0,
+     0.0
+    ],
+    "2030": [
+     0.0,
+     0.0
+    ],
+    "2035": [
+     0.0,
+     0.0
+    ]
+   },
+   "9": {
+    "2025": [
+     0.0,
+     0.0
+    ],
+    "2030": [
+     0.0,
+     0.0
+    ],
+    "2035": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "candidate_key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+ "eval_key": "9ef7f0648f5ba856c416b57a90954efb950906e4cb6a5de21eac7739de7f9f32",
+ "status": "harness_error",
+ "barrier": true,
+ "barrier_cause": "child exited with code -15 and wrote no evaluation_record.json",
+ "stderr_tail": [],
+ "stdout_tail": [],
+ "synthesized_by_parent": true,
+ "anderson_acceleration_effective_in_child": null,
+ "case_file_sha256_in_child": null,
+ "convergence_depth_tail_declared_in_spec": {
+  "enabled": true,
+  "compl_inf_tol": 1e-06
+ },
+ "convergence_depth_per_round_append_recovered": null,
+ "ess_ageing_baseline": {
+  "calendar_life_years": 15,
+  "calendar_retention_per_year": 0.985,
+  "cycle_life_nominal": 10000,
+  "depth_of_discharge_nominal": 0.8,
+  "minimum_soh": 0.7,
+  "calibration": {
+   "status": "ACTIVE",
+   "cycles_n": 10000,
+   "reference_dod_d": 0.8,
+   "eol_retention_r": 0.8
+  }
+ },
+ "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+ "ess_params_sha256_in_child": null,
+ "flex_price_multiplier": 2.0,
+ "flex_price_label": "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+ "derived_instance": {
+  "case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+  "case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1",
+  "changes_vs_source": [
+   {
+    "from": 1,
+    "key": "NumMarketScenarios",
+    "to": 3
+   },
+   {
+    "from": 1,
+    "key": "TransmissionNetwork[case9].num_operation_scenarios",
+    "to": 3
+   },
+   {
+    "from": 1,
+    "key": "DistributionNetworks[case33_1].num_operation_scenarios",
+    "to": 3
+   },
+   {
+    "from": 1,
+    "key": "DistributionNetworks[case33_2].num_operation_scenarios",
+    "to": 3
+   },
+   {
+    "from": 1,
+    "key": "DistributionNetworks[case33_3].num_operation_scenarios",
+    "to": 3
+   }
+  ],
+  "instance_label": "s56_srp1grid_3x3",
+  "scenario_checksum": "73d0a230a0d53d24d214e13774206844acce824dfbb84bb2d07e16f8ed6333f7",
+  "source_case_path": "data/SRP1/SRP1.json",
+  "source_case_sha256": "61a794a7ce7a3fb983f2e92128eec446dd7dbb17ad75a3b3b1c5735f8bd4e4ef"
+ }
+}

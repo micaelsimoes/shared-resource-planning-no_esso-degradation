@@ -1,0 +1,175 @@
+{
+ "authority": "TASKS.md \"Order (author, 2026-11-26, on report (ii))\" step 6f; \"Author decisions (2026-11-26, later)\"; predictions stated by the Planner before the run (statements copied verbatim; evaluated_as added by the Worker from phase_results.json fields -- readings for the Planner to confirm; all RECORDED, NON-STOPPING except M, the must-hold type)",
+ "derived_from_existing_data": {
+  "R_eur": 10000.0,
+  "budget_eur": 1000000.0,
+  "dF_set_1x_unit_vs_x0": 78737.78733992577,
+  "dF_set_2x_n5_y2030_p1_e4_vs_x0": -182404.10968244076,
+  "dF_set_2x_unit_vs_x0": -21851.60880291462,
+  "formulas": {
+   "dF_set_1x_unit_vs_x0": "F_set(n7_y2025_p0.25_e1) - F_set(x0), phase1x_ev_v1 pool members (launch records named above)",
+   "dF_set_2x_n5_y2030_p1_e4_vs_x0": "F_set(n5_y2030_p1_e4, phase2x_ev_v2 launch 6) - F_set(x0, pilot x0_i1); both = the phase2x_ev_v3 pool members' F_set",
+   "dF_set_2x_unit_vs_x0": "F_set(pilot unit_i1) - F_set(pilot x0_i1) (phase2x_ev_v3 pool members)"
+  },
+  "investment_cost_eur": {
+   "n5_y2030_p1.25_e4": 992268.1082843702,
+   "n5_y2030_p1_e4": 944672.0860765042,
+   "n7_y2025_p0.25_e1": 317957.0085035586,
+   "n9_y2030_p1_e4": 944672.0860765042,
+   "x0": 0.0
+  },
+  "note": "values read from committed records before the run; they inform the predictions and the evaluation, they are not predictions themselves",
+  "phase1x_results_sha256": "ee346a211993aa4b1c610fb579c63bbae6310a3826e6b4b333d04fe88208457e",
+  "phase2x_v3_results_sha256": "2f8778b5ed573492d5d8bd4e2bf31c1113c61b946a56bc65c20c20d85f2a898c",
+  "settled_1x": {
+   "n7_y2025_p0.25_e1": {
+    "F_set": 665321216.5949967,
+    "eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/353293e6343e38d7_n7_y2025_p0_25_e1__settled__ev_1x",
+    "launch": 7,
+    "record_sha256": "58a1442b6771f592b4a63cc8710ca4690c66484ec58e0f5c2a8324518e23bb5b",
+    "root": "data/SRP1/Results/P515S56/phase1x_ev_v1"
+   },
+   "x0": {
+    "F_set": 665242478.8076568,
+    "eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/cad9c4b0c8e61a8a_x0__settled__ev_1x",
+    "launch": 7,
+    "record_sha256": "478fae831b250e52c64a7c3d375cebaa6da640abe30792557f345c7ff1e85a08",
+    "root": "data/SRP1/Results/P515S56/phase1x_ev_v1"
+   }
+  },
+  "settled_2x": {
+   "n5_y2030_p1_e4": {
+    "F_set": 811825206.3398672,
+    "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+    "launch": 6,
+    "record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+    "root": "data/SRP1/Results/P515S56/phase2x_ev_v2",
+    "source": null
+   },
+   "n7_y2025_p0.25_e1": {
+    "F_set": 811985758.8407468,
+    "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+    "launch": null,
+    "record_sha256": "6627f0e1440898c3f38813be09f295bb912494976632ee8e9e7deb88244f906a",
+    "root": null,
+    "source": "pilot_ev_v1 unit_i1 (cache record in phase2x v2/v3)"
+   },
+   "x0": {
+    "F_set": 812007610.4495497,
+    "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+    "launch": null,
+    "record_sha256": "d135656e548a1a2c7f9dcab972df480421611541e475e014c0d8d5db32dcea6b",
+    "root": null,
+    "source": "pilot_ev_v1 x0_i1, served as cache record in phase2x_ev_v2/v3 (phase_spec_600bbceb.json cache_sources[0])"
+   }
+  }
+ },
+ "launch": "ladder_3x_v1",
+ "limitations": {
+  "reading": "every 2025 1 MVA / 4 MWh single-node plan exceeds B = 1,000,000 EUR (I = 1,271,828.03 EUR); the 2035 1 MVA / 4 MWh plans are within B (I = 791,958.06 EUR) but are not in the ladder (at 2x n5_y2035_p1_e4 was worse than n5_y2030_p1_e4 by +169,397 EUR, P5_15_S56_TV_REPRICING_V2_REPORT.md section 5)",
+  "statement": "State as a limitation that the ladder holds no 2025/2035 1 MVA plan (2025 at 1 MVA/4 MWh exceeds B — verify I(x) and say so).",
+  "verified_investment_cost_eur": {
+   "n5_y2025_p1_e4": {
+    "exceeds_B": true,
+    "investment_cost_eur": 1271828.0340142343,
+    "reasons": [
+     "budget: I(x) = 1271828.03 > B = 1e+06"
+    ]
+   },
+   "n5_y2035_p1_e4": {
+    "exceeds_B": false,
+    "investment_cost_eur": 791958.0613973888,
+    "reasons": []
+   },
+   "n7_y2025_p1_e4": {
+    "exceeds_B": true,
+    "investment_cost_eur": 1271828.0340142343,
+    "reasons": [
+     "budget: I(x) = 1271828.03 > B = 1e+06"
+    ]
+   },
+   "n7_y2035_p1_e4": {
+    "exceeds_B": false,
+    "investment_cost_eur": 791958.0613973888,
+    "reasons": []
+   },
+   "n9_y2025_p1_e4": {
+    "exceeds_B": true,
+    "investment_cost_eur": 1271828.0340142343,
+    "reasons": [
+     "budget: I(x) = 1271828.03 > B = 1e+06"
+    ]
+   },
+   "n9_y2035_p1_e4": {
+    "exceeds_B": false,
+    "investment_cost_eur": 791958.0613973888,
+    "reasons": []
+   }
+  }
+ },
+ "objective_convention": "F = I(x) + gross_operational_cost - TV credit, EUR of total discounted planning cost (oracle mapping p515_s56_oracle_mapping_v2, cost-breakdown schema v2); gross settlement-excluded. dF_set = F_set(x) - F_set(reference) at K_EV = 300, the same price level and TV flag",
+ "plans": [
+  "x0",
+  "n7_y2025_p0.25_e1",
+  "n5_y2030_p1_e4",
+  "n5_y2030_p1.25_e4",
+  "n9_y2030_p1_e4"
+ ],
+ "predictions": {
+  "L3-T": {
+   "decision_role": "a frozen trigger: when it fires, a full 3x phase is PROPOSED to the author (no run follows automatically; recorded, NON-STOPPING for the queue)",
+   "evaluated_as": "fires iff [F_set(n9_y2030_p1_e4) - F_set(n5_y2030_p1_e4) <= -R] or [F_set(n5_y2030_p1_e4) - F_set(x0) > -R], R = 10,000 EUR, settled at 3x (report.pairs / rows); \"beats by >= R\" read on the dF values (the statement's text); the plan v4.1 section 3 class P.classify_settled of each pair (V_pair <= R/4, A_sum <= R/2, gates) reported beside. Recorded separately: F_set(n5_y2030_p1.25_e4) - F_set(n5_y2030_p1_e4) <= -R -> \"same family, budget-limited\" (no trigger)",
+   "on_failure": "the trigger fires -> a full 3x phase is proposed to the author in the report",
+   "statement": "frozen trigger for a full 3× phase: proposed to the author iff, at 3× settled, n9_y2030_p1_e4 beats n5_y2030_p1_e4 by ≥ R, or n5_y2030_p1_e4 does not beat x0 by ≥ R. (n5_y2030_p1.25_e4 beating p1_e4 by ≥ R is recorded as \"same family, budget-limited\" and does not trigger.)",
+   "threshold": {
+    "R_eur": 10000.0
+   }
+  },
+  "L3-a": {
+   "decision_role": "none (recorded, NON-STOPPING)",
+   "evaluated_as": "report.rows[n5_y2030_p1_e4].dF_set (= F_set(n5_y2030_p1_e4) - F_set(x0), both settled at 3x in this launch) < dF_set_2x_n5_y2030_p1_e4_vs_x0 = -182404.10968244076 EUR (derived_from_existing_data); a row without a numeric dF_set is not held",
+   "on_failure": "recorded; reported to the Planner",
+   "statement": "dF_set(n5_y2030_p1_e4 vs x0) < −182,404 € (its 2× value)",
+   "threshold": {
+    "dF_set_below_eur": -182404.10968244076
+   }
+  },
+  "L3-b": {
+   "decision_role": "none (recorded, NON-STOPPING)",
+   "evaluated_as": "report.rows[n7_y2025_p0.25_e1].dF_set < dF_set_2x_unit_vs_x0 = -21851.60880291462 EUR (the 2x pilot value, derived_from_existing_data)",
+   "on_failure": "recorded; reported to the Planner",
+   "statement": "dF_set(unit vs x0) < −21,852 €",
+   "threshold": {
+    "dF_set_below_eur": -21851.60880291462
+   }
+  },
+  "M": {
+   "decision_role": "MUST HOLD",
+   "evaluated_as": "for each of the 5 settled evaluations: exit_code.txt == 0 (and summary guards.child_exit_0); evaluation_record.local_solve_failures == 0; summary solve_profile_reconciliation.holds is True (the harness identity, or the extended ESSO-recovery reconciliation of 4030508f); summary status == \"settled\" with K == cycles_run == 300 (evaluation_record cycles_run == cap == 300)",
+   "on_failure": "STOP for the Planner (the run itself exits 5, confirmation_not_all_settled, whenever any of the 5 summaries is not \"settled\"; the queue stops at a non-zero exit)",
+   "statement": "all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300",
+   "threshold": {
+    "K_EV": 300,
+    "child_exit_code": 0,
+    "local_solve_failures_total": 0
+   }
+  },
+  "projection": {
+   "decision_role": "none (a projection, recorded, NON-STOPPING)",
+   "evaluated_as": "prediction_inputs.projection.launch_walls_h (the one launch's measured wall) against [2.48, 2.72] h; peak_child_rss_gib = max evaluation_record.peak_rss.child_python_process_ru_maxrss / 2^30 <= 3.29",
+   "on_failure": "recorded",
+   "statement": "Projections: 2.48–2.72 h per launch (measured settled walls at 1×/2×); RSS ≤ 3.29 GiB.",
+   "threshold": {
+    "peak_child_rss_gib_max": 3.29,
+    "wall_h": [
+     2.48,
+     2.72
+    ]
+   }
+  }
+ },
+ "price_level": 3.0,
+ "reference": "x0",
+ "schema": "p515_s56_fixed_plan_predictions_v1",
+ "tv_in_objective": true
+}

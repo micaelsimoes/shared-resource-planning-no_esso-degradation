@@ -1,0 +1,834 @@
+{
+ "schema": "p515_s56_ms_number_audit_summary_v1",
+ "script": "p515_s56_ms_number_audit.py",
+ "script_sha256": "d6ed5e8ab8905cdf4c14e89a22c9ffb3997b6ce9886a6d0ba4c94c94c4c6afc7",
+ "git_head": "8178917ff740a31372b093d74bd8bab21d999ede",
+ "utc": "2026-12-03T16:48:22.681439+00:00",
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "objective_convention": "Values in EUR are of total discounted cost at 2 % over the 15-year horizon. Tables v4 convention: F = I + gross_operational_cost(K) - TV(K), K = 300, R = 10,000 EUR, reporting band 3 kEUR; Delta F relative to x0 (no storage) unless stated. Benchmark rows (main.tex 1382-1421, 1760) are Q of the SRP1 single-scenario instance at 1x (pre-S56 W101 configuration, report_v3), not comparable with F. Appendix B.2 central-check differences are e_b = Q_b - w_b C_central (EUR of discounted cost of one block) and, for the benchmark realization, EUR per day.",
+ "manuscript": {
+  "path": "manuscript/6a67305f25e8348fb71380c3",
+  "head": "c4003d29168977cf5c0c369cb0fd9f59ceec12e2",
+  "pinned_head": "c4003d29168977cf5c0c369cb0fd9f59ceec12e2",
+  "head_ok": true,
+  "status_porcelain": [
+   "?? .DS_Store"
+  ],
+  "files": {
+   "cover_letter.tex": {
+    "sha256": "6830a8b6987fa4a5d1f738beafd2d858d4cb2e2e50be56d4b6a12c6c56cca5e6",
+    "bytes": 3569,
+    "audited": false,
+    "equals_head_blob": true
+   },
+   "highlights.tex": {
+    "sha256": "931bf2e316f75b65a2ef45777c86934c73e6eaf980049285ee5e3af50fea29ed",
+    "bytes": 587,
+    "audited": true,
+    "equals_head_blob": true
+   },
+   "main.tex": {
+    "sha256": "8ef11e70f533f1cc30c55c3b20943138d1698cdc101c9c514abd02c50b278164",
+    "bytes": 129991,
+    "audited": true,
+    "equals_head_blob": true
+   },
+   "main_latexdiff.tex": {
+    "sha256": "18c37907f2e8cbee837f4ae50491ca86688581aa55cc1f23c5e8ac67b7d6f43a",
+    "bytes": 335110,
+    "audited": false,
+    "equals_head_blob": true
+   },
+   "response_to_reviewers_draft.tex": {
+    "sha256": "e0065c5efb66d501ef720702b18a73ae8b8bf88d52dbb0678b1473a05189e3d4",
+    "bytes": 42769,
+    "audited": false,
+    "equals_head_blob": true
+   },
+   "section2_expert_draft.tex": {
+    "sha256": "7e347dc830d1d9a8f0c6892a963a534d63d90846c6508108821e9cfac9bcabd1",
+    "bytes": 38755,
+    "audited": false,
+    "equals_head_blob": true
+   }
+  },
+  "audited_clean": true
+ },
+ "sections": [
+  {
+   "file": "main.tex",
+   "lines": [
+    140,
+    157
+   ],
+   "name": "Abstract",
+   "policy": "all"
+  },
+  {
+   "file": "main.tex",
+   "lines": [
+    169,
+    175
+   ],
+   "name": "Highlights (main.tex)",
+   "policy": "all"
+  },
+  {
+   "file": "highlights.tex",
+   "lines": [
+    1,
+    17
+   ],
+   "name": "Highlights (highlights.tex)",
+   "policy": "all"
+  },
+  {
+   "file": "main.tex",
+   "lines": [
+    198,
+    356
+   ],
+   "name": "Nomenclature",
+   "policy": "settings"
+  },
+  {
+   "file": "main.tex",
+   "lines": [
+    357,
+    424
+   ],
+   "name": "1 Introduction",
+   "policy": "settings"
+  },
+  {
+   "file": "main.tex",
+   "lines": [
+    425,
+    1183
+   ],
+   "name": "2 Framework (methods)",
+   "policy": "settings"
+  },
+  {
+   "file": "main.tex",
+   "lines": [
+    1184,
+    1365
+   ],
+   "name": "3 Case Study",
+   "policy": "settings"
+  },
+  {
+   "file": "main.tex",
+   "lines": [
+    1366,
+    1749
+   ],
+   "name": "4 Results",
+   "policy": "all"
+  },
+  {
+   "file": "main.tex",
+   "lines": [
+    1750,
+    1786
+   ],
+   "name": "5 Conclusions",
+   "policy": "all"
+  },
+  {
+   "file": "main.tex",
+   "lines": [
+    1787,
+    2217
+   ],
+   "name": "Appendix A (coordination)",
+   "policy": "settings"
+  },
+  {
+   "file": "main.tex",
+   "lines": [
+    2218,
+    2247
+   ],
+   "name": "Appendix B.1 (search settings)",
+   "policy": "all"
+  },
+  {
+   "file": "main.tex",
+   "lines": [
+    2248,
+    2262
+   ],
+   "name": "Appendix B.2 (Numerical Record)",
+   "policy": "all"
+  }
+ ],
+ "section_delimiting": "line ranges fixed from the LaTeX structure of main.tex at c4003d2 (see SECTIONS in the script); the author's \"Appendix C (Numerical Record)\" is subsection B.2 (\\label{app:results_record}, main.tex 2248-2262) of the LaTeX, which has appendices A and B only",
+ "rounding_rule": "half-up on the absolute value at the written precision (decimals of the written token; n x 10^{e}: the units of 10^{e}); exact equality within 1e-9 relative = match",
+ "n_tokens": 735,
+ "n_audited": 541,
+ "n_excluded": 194,
+ "counts_by_verdict": {
+  "match": 360,
+  "rounding": 174,
+  "mismatch": 2,
+  "not in records": 5
+ },
+ "counts_by_section": {
+  "Abstract": {
+   "match": 9,
+   "rounding": 2,
+   "mismatch": 0,
+   "not in records": 1
+  },
+  "Highlights (main.tex)": {
+   "match": 5,
+   "rounding": 1,
+   "mismatch": 0,
+   "not in records": 1
+  },
+  "Highlights (highlights.tex)": {
+   "match": 5,
+   "rounding": 1,
+   "mismatch": 0,
+   "not in records": 1
+  },
+  "Nomenclature": {
+   "match": 1,
+   "rounding": 0,
+   "mismatch": 0,
+   "not in records": 0
+  },
+  "1 Introduction": {
+   "match": 1,
+   "rounding": 0,
+   "mismatch": 0,
+   "not in records": 0
+  },
+  "2 Framework (methods)": {
+   "match": 6,
+   "rounding": 4,
+   "mismatch": 0,
+   "not in records": 0
+  },
+  "3 Case Study": {
+   "match": 124,
+   "rounding": 22,
+   "mismatch": 0,
+   "not in records": 0
+  },
+  "4 Results": {
+   "match": 137,
+   "rounding": 126,
+   "mismatch": 0,
+   "not in records": 0
+  },
+  "5 Conclusions": {
+   "match": 11,
+   "rounding": 3,
+   "mismatch": 0,
+   "not in records": 0
+  },
+  "Appendix A (coordination)": {
+   "match": 24,
+   "rounding": 5,
+   "mismatch": 1,
+   "not in records": 2
+  },
+  "Appendix B.1 (search settings)": {
+   "match": 24,
+   "rounding": 0,
+   "mismatch": 0,
+   "not in records": 0
+  },
+  "Appendix B.2 (Numerical Record)": {
+   "match": 13,
+   "rounding": 10,
+   "mismatch": 1,
+   "not in records": 0
+  }
+ },
+ "exclusions_by_category": {
+  "E1_markup": 39,
+  "E4_identifier_or_index": 11,
+  "E3_math_index": 24,
+  "E3_math": 44,
+  "E2_xref": 49,
+  "E5_noquant": 27
+ },
+ "exclusions_by_category_and_section": {
+  "E1_markup": {
+   "Abstract": 1,
+   "Nomenclature": 24,
+   "3 Case Study": 4,
+   "4 Results": 8,
+   "Highlights (highlights.tex)": 2
+  },
+  "E4_identifier_or_index": {
+   "Nomenclature": 5,
+   "2 Framework (methods)": 5,
+   "Appendix A (coordination)": 1
+  },
+  "E3_math_index": {
+   "Nomenclature": 2,
+   "2 Framework (methods)": 13,
+   "Appendix A (coordination)": 9
+  },
+  "E3_math": {
+   "Nomenclature": 2,
+   "2 Framework (methods)": 12,
+   "3 Case Study": 1,
+   "4 Results": 4,
+   "Appendix A (coordination)": 25
+  },
+  "E2_xref": {
+   "1 Introduction": 19,
+   "2 Framework (methods)": 7,
+   "3 Case Study": 12,
+   "4 Results": 6,
+   "Appendix A (coordination)": 5
+  },
+  "E5_noquant": {
+   "1 Introduction": 1,
+   "2 Framework (methods)": 9,
+   "4 Results": 7,
+   "Appendix A (coordination)": 10
+  }
+ },
+ "exclusion_rules": {
+  "E1_markup": "LaTeX layout parameters (lengths, column counts, counters, document options); auto by extractor rule or by hand",
+  "E2_xref": "auto (extractor rule): cross-references, citation keys/years, figure file names and widths, supplementary section labels",
+  "E3_math": "constants and indices inside formulas and notation: (1+r), 1/e, 2S^ref, k+1, t-1, 365 in a definition, squares, x = 0 meaning the plan without storage",
+  "E4_identifier_or_index": "auto (extractor rule): digits glued to a letter, backslash or underscore (y_0, 0.71\\textwidth)",
+  "E5_noquant": "number words that state structure or definition, not a setting or measured value, in sections whose policy is \"settings\", plus the same in Results (\"the two plans reported as one set\", \"one test system\", \"the two models\")",
+  "E3_math_index": "auto (extractor rule): digits after ^ or inside _{ } / ^{ } (exponents, superscript and subscript indices: ^2, SoC^0, u^{0})"
+ },
+ "rounding_by_unit": {
+  "kEUR": 95,
+  "pct": 20,
+  "h": 9,
+  "kEUR/MVA": 10,
+  "kEUR/MWh": 10,
+  "cycles": 2,
+  "MEUR": 4,
+  "GWh": 2,
+  "EFC/day": 6,
+  "fraction": 5,
+  "MWh": 3,
+  "kW": 3,
+  "GB": 1,
+  "EUR": 2,
+  "rel": 2
+ },
+ "rounding_rows_in_units_other_than_kEUR_pct_h": 50,
+ "mismatches": [
+  {
+   "id": "main.tex:2159:202",
+   "section": "Appendix A (coordination)",
+   "text": "3.9",
+   "record_id": "SP_PRMS_HI",
+   "record_scaled": "3.847039472",
+   "record_rounded": "3.8",
+   "unit": "kW",
+   "source": "formula: max(a, b, c) with a=SP_PRMS_X0, b=SP_PRMS_SEL, c=SP_PRMS_REF",
+   "note": "",
+   "context": "n-square value over all blocks, scenarios and hours is 2.6--3.9~kW."
+  },
+  {
+   "id": "main.tex:2259:117",
+   "section": "Appendix B.2 (Numerical Record)",
+   "text": "0.13",
+   "record_id": "OLD_CHECK_MAXABS",
+   "record_scaled": "0.1245406888",
+   "record_rounded": "0.12",
+   "unit": "EUR",
+   "source": "formula: max(abs(a), abs(b), abs(c), abs(d)) with a=OLD_CHECK_D_SPRING, b=OLD_CHECK_D_SUMMER, c=OLD_CHECK_D_AUTUMN, d=OLD_CHECK_D_WINTER",
+   "note": "\"within\": true as an upper bound (0.1245 <= 0.13); the record rounds to 0.12",
+   "context": "enchmark, the four representative days of 2025 agree within 0.13~\\euro{} per day."
+  }
+ ],
+ "not_in_records": [
+  {
+   "id": "main.tex:153:64",
+   "section": "Abstract",
+   "text": "[X]",
+   "record_id": "PLACEHOLDER",
+   "note": "",
+   "context": "Battery aging reduces the operating value of storage by [X]\\%.",
+   "provenance": {
+    "searched": "the token is the literal placeholder [X]; the nearest recorded quantity is the T3 combined aging reduction of the reference unit's value, 20.93 % (PCT_BOTH), which the Conclusions quote as 21 %",
+    "nearest_recorded": {
+     "record_id": "PCT_BOTH",
+     "value": 20.927327828514887
+    },
+    "system_file": null
+   }
+  },
+  {
+   "id": "main.tex:174:32",
+   "section": "Highlights (main.tex)",
+   "text": "[X]",
+   "record_id": "PLACEHOLDER",
+   "note": "",
+   "context": "\\item Battery aging removes [X]\\% of the reference unit's operating value",
+   "provenance": {
+    "searched": "the token is the literal placeholder [X]; the nearest recorded quantity is the T3 combined aging reduction of the reference unit's value, 20.93 % (PCT_BOTH), which the Conclusions quote as 21 %",
+    "nearest_recorded": {
+     "record_id": "PCT_BOTH",
+     "value": 20.927327828514887
+    },
+    "system_file": null
+   }
+  },
+  {
+   "id": "main.tex:2159:83",
+   "section": "Appendix A (coordination)",
+   "text": "one",
+   "record_id": "SP_MAX_POINT_COUNT",
+   "note": "",
+   "context": "s, the largest interface mismatch settles at 110--124~kW at one point of the DN connected at node~5, while its root-mean-sq",
+   "provenance": {
+    "searched": "sp2x_v1 per_cycle_record.jsonl of the three SP runs (only the max and the omega-RMS of the TN-DN P mismatch, overall and per DN, are recorded -- no block/scenario/hour location); git grep 'argmax|max_location' in sp2x_v1: the only hits are argmax_rms_block of the scenario-deviation dispersion (multiscenario_terminal.json, g_s39_D.json, leak_classification_s39_D.jsonl, evaluation_record.json), which is not the TN-DN mismatch; P5_15_S56_MANUSCRIPT_PASS_ANSWERS.md Decision 1 option (b) (location of the maximum not done)",
+    "nearest_recorded": null,
+    "system_file": null
+   }
+  },
+  {
+   "id": "main.tex:2209:85",
+   "section": "Appendix A (coordination)",
+   "text": "2.2.3",
+   "record_id": "HSL_VERSION",
+   "note": "",
+   "context": "olved with IPOPT~3.14.18 through Pyomo~6.9.5, using the HSL~2.2.3 MA97 linear solver for the network models and MA57 for the",
+   "provenance": {
+    "searched": "git grep (tracked files, branch feature/derivative-free-planning) for 'coinhsl' (case-insensitive) and '2.2.3': no committed artefact records an HSL version 2.2.3 -- the '2.2.3' hits in committed JSON are manuscript section numbers (w177b3r_checks, w178c_letter_checks, w182c, w189_p2_structure, w190a_structure) and pandas_version (P54R/provenance_REJECTED); 2.2.3 appears only in report prose (P5_15_S56_MS_CONFIG_FACTS_REPORT.md, P5_15_S56_MANUSCRIPT_PASS_ANSWERS.md, TASKS.md), read from /usr/local/include/coin-or/hsl/CoinHslConfig.h (outside the repository; it is the COINHSL_VERSION of the ThirdParty-HSL build wrapper). The committed record of the HSL installation is data/SRP1/Results/P515S53/w159_closing_reads/w159_closing_reads.json, which identifies the HSL source as coinhsl-2023.11.17 (CoinHSL.v2023.11.17 binary archive; /usr/local/lib/libcoinhsl.2.dylib current version 5.5.0)",
+    "nearest_recorded": null,
+    "system_file": {
+     "path": "/usr/local/include/coin-or/hsl/CoinHslConfig.h",
+     "exists": true,
+     "note": "outside the repository; read for information only, not a committed record",
+     "value": "2.2.3"
+    }
+   }
+  },
+  {
+   "id": "highlights.tex:14:32",
+   "section": "Highlights (highlights.tex)",
+   "text": "[X]",
+   "record_id": "PLACEHOLDER",
+   "note": "",
+   "context": "\\item Battery aging removes [X]\\% of the reference unit's operating value",
+   "provenance": {
+    "searched": "the token is the literal placeholder [X]; the nearest recorded quantity is the T3 combined aging reduction of the reference unit's value, 20.93 % (PCT_BOTH), which the Conclusions quote as 21 %",
+    "nearest_recorded": {
+     "record_id": "PCT_BOTH",
+     "value": 20.927327828514887
+    },
+    "system_file": null
+   }
+  }
+ ],
+ "bound_rows": [
+  {
+   "id": "main.tex:1447:219",
+   "text": "200",
+   "record_id": "LINE_MISS_SEL",
+   "record_scaled": "238.0232295",
+   "compare": "lt",
+   "bound": "written lt record: True",
+   "note": "bound \"more than 200\": holds for the selected plan (238.0, LINE_MISS_SEL) and the 1.25 MVA plan (255.0, LINE_MISS_P125); the reference unit, also a reduction at 3x, misses by 55.5 (LINE_MISS_REF)"
+  }
+ ],
+ "relative_difference_base": {
+  "written": {
+   "A": "2\\times10^{-7}",
+   "B": "2\\times10^{-6}"
+  },
+  "numerators": {
+   "A": 16.709244713187218,
+   "B": 114.74030991643667,
+   "key": "/instances/{A,B}/blocks/<block>/decision/terminal/e_b",
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+   "sha256": "20d4b06428f50da167bc87fe4ca0a3211967672a5b1aadf486867626dd317a23"
+  },
+  "candidates": {
+   "block_discounted_central_cost (w_b * C_central of the same block)": {
+    "A": {
+     "base_eur": 79710848.83119206,
+     "base_key": "/instances/A/blocks/2025|Winter/w_b_C_central_eur",
+     "relative": 2.0962321889926528e-07,
+     "rounds_to_written": true
+    },
+    "B": {
+     "base_eur": 57114972.228546076,
+     "base_key": "/instances/B/blocks/2035|Summer/w_b_C_central_eur",
+     "relative": 2.008935756062391e-06,
+     "rounds_to_written": true
+    },
+    "both_round_to_written": true
+   },
+   "per_day: (e_b / w_b) / (C_central per day = w_b_C_central_eur / w_b)": {
+    "A": {
+     "base_eur": 175188.67874987266,
+     "base_key": "w_b_C_central_eur / w_b",
+     "relative": 2.0962321889926528e-07,
+     "rounds_to_written": true
+    },
+    "B": {
+     "base_eur": 153017.21416429273,
+     "base_key": "w_b_C_central_eur / w_b",
+     "relative": 2.008935756062391e-06,
+     "rounds_to_written": true
+    },
+    "both_round_to_written": true
+   },
+   "instance_total_central (sum of w_b C_central over the instance blocks, incl. merged-only)": {
+    "A": {
+     "base_eur": 79710848.83119206,
+     "base_key": "sum /instances/A/blocks/*/w_b_C_central_eur",
+     "relative": 2.0962321889926528e-07,
+     "rounds_to_written": true
+    },
+    "B": {
+     "base_eur": 141596713.09616107,
+     "base_key": "sum /instances/B/blocks/*/w_b_C_central_eur",
+     "relative": 8.103317330432261e-07,
+     "rounds_to_written": false
+    },
+    "both_round_to_written": false
+   },
+   "full_horizon_F(x0)_EV_1x (tables v4 T1.F.1.0.x0)": {
+    "A": {
+     "base_eur": 665242478.8076568,
+     "base_key": "tables v4 /cells/T1.F.1.0.x0/value",
+     "relative": 2.511752518139841e-08,
+     "rounds_to_written": false
+    },
+    "B": {
+     "base_eur": 665242478.8076568,
+     "base_key": "tables v4 /cells/T1.F.1.0.x0/value",
+     "relative": 1.724789284684447e-07,
+     "rounds_to_written": false
+    },
+    "both_round_to_written": false
+   }
+  },
+  "cross_check_ms_accounting": {
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "sha256": "576152797734455f4174d21a7f3a66fb3b3d555de7b41791a35a8a780701a63c",
+   "A|2025|Winter/e_b_cap_rel": 2.0962321889926528e-07,
+   "B|2035|Summer/e_b_cap_rel": 2.008935756062391e-06
+  },
+  "answer": "relative to the central (centralized AC OPF) cost of the same block: e_b / (w_b C_central), the block-weighted discounted central cost (equivalently, the per-day difference over the per-day central cost C_central). Instance A = 2025|Winter (base 79,710,848.83 EUR), instance B = 2035|Summer (base 57,114,972.23 EUR)."
+ },
+ "inputs": {
+  "data/SRP1/MarketData/SRP1_market_data.xlsx": {
+   "sha256": "f8da8b9a97dbe066f67af5a5f873a9a48ab4666af15020027251840e78a94578",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P510/provenance.json": {
+   "sha256": "46ad75a2f370b3d7c66ac6a26771ab01ec09be1baa8c6b8b5c23cb395b259368",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json": {
+   "sha256": "bf6dbf7247a922020c58e7b9502f63539c0bbf048447c3e33bbbf202c152694a",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S53/w130_benchmark_addendum/w130_benchmark_addendum.json": {
+   "sha256": "bb71dee7b639f6246a05e4ee024a77c9a5eea167dc63118a53d99d8f70d70d63",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S55/a89_w184_w185_claims/a89_w184_w185_claims.json": {
+   "sha256": "6aa72591c889626d2589a19b30ebcad705278c7650b822e54f0cb24a623759df",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S55/central_check/run_v1/central_check_results.json": {
+   "sha256": "e512da819fcf2625eaed412f7b99c1281bed47275608b807f6f3476581ea7ba1",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/diag_neighbourhood_residual_v2/neighbourhood_sizes.json": {
+   "sha256": "fb35ab5b8d864a693ee8a09bbb29858da4f05e706ce17b2f80a233fa430d0b19",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/discount_repricing_v1/discount_repricing.json": {
+   "sha256": "2446d5e307960677f54b0b8437e2780c5df244dccc89cad7131b02fc5c72cae0",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json": {
+   "sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/manuscript_tables_v4/tables.json": {
+   "sha256": "026cd6201340e9d9b6f935972b6493819dc8787b706e95e05e27b1f078bc9111",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json": {
+   "sha256": "576152797734455f4174d21a7f3a66fb3b3d555de7b41791a35a8a780701a63c",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json": {
+   "sha256": "974409da74bc99261930b20bd891dd77901f08118cbb995378d117c0b4895144",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/phase1x_ev_confirm_v1_eval/confirm_eval.json": {
+   "sha256": "55538e0e3f8f93f2e2218ed7b96ee8b12e85960e2e2049de8000255a78ab858e",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/phase1x_ev_v1/phase_spec_feb487b7.json": {
+   "sha256": "feb487b788c9a769113a1e24e32c4db8e8c296375553168aa12bcee118d8c0ac",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json": {
+   "sha256": "600bbceb98b8d88a3a487f95ba8201bd037759b7696e1c182bc4c21a423facd7",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/pilot_ev_v1/pilot_spec_92547279.json": {
+   "sha256": "925472791ffd817746dec8556f3cc84b31d0b10ef21b7914a92bf3b11c6f83d1",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json": {
+   "sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/per_cycle_record.jsonl": {
+   "sha256": "d22075b0ed6e84dd077ffcef277754f41c392dd08b5d8140a55c2911e7d52458",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n7_y2025_p0_25_e1/evals/8b2ac9681cd3d207_n7_y2025_p0_25_e1_sp2x/per_cycle_record.jsonl": {
+   "sha256": "bcd83be2bc6ab03d420b3df097e191f432f51162968fe6101ef935cc250ce291",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/per_cycle_record.jsonl": {
+   "sha256": "c1a7d5c91d191f6a28ca694941c8ac59672d41b24108d931e14678d7ac4bfc16",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json": {
+   "sha256": "20d4b06428f50da167bc87fe4ca0a3211967672a5b1aadf486867626dd317a23",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/SRP1.json": {
+   "sha256": "61a794a7ce7a3fb983f2e92128eec446dd7dbb17ad75a3b3b1c5735f8bd4e4ef",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/SRP1_params.json": {
+   "sha256": "dbfdb2a07d12bfedab5e66bf94b3df98e5ab0305616652b4083266476972006b",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/SharedESS/SRP1_ESS_Params.json": {
+   "sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_1/case33_1_2025.json": {
+   "sha256": "5cde824b69378604cf0415fae51c70b62c4b961bfdbcb24a526fc57c4a3612db",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_1/case33_1_2030.json": {
+   "sha256": "0114453432afd3aa88e3ed7f187a0f165e2cf52c6070be2995a48305e5d7310e",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_1/case33_1_2035.json": {
+   "sha256": "674b2d00809d93afc1c3443d525c899b939f357806282f735d3821bc6d094185",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_1/case33_1_operational_data.xlsx": {
+   "sha256": "e4ddc6d95cfd6237bb486e2ffca9c42e0efbd30a8b211eca5357502619dccc43",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_1/case33_1_params.json": {
+   "sha256": "8e9e5a536fd1ef2bca5694274a68795d1099884ef23f2134e7db7d3a58c80b8e",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_2/case33_2_2025.json": {
+   "sha256": "8d6bd989f05925b7671d70fe6e97da930ce3a3d37684110fdbe3107c3348e1a8",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_2/case33_2_2030.json": {
+   "sha256": "e4065145c214b1b54c8e3375665e9d5c480810f830ae427f0a02e4e67922ce2f",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_2/case33_2_2035.json": {
+   "sha256": "6888045f33a07f33a515db369dafbca0854f0adb2bdfacdf996158b224185047",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_2/case33_2_operational_data.xlsx": {
+   "sha256": "44c8893a331899b1668f5af37228eaaf3bbd7e05fa13500f9b78345a15fcd720",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_2/case33_2_params.json": {
+   "sha256": "31b5fedf87b96724dc5676566fd87f1c21dc02ecfb8d2bd9fdf280a9b7be35ff",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_3/case33_3_2025.json": {
+   "sha256": "c9f430ce32b0b9599d929cf42e39e7683929a6f5e6bad739954524eb1bf652af",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_3/case33_3_2030.json": {
+   "sha256": "de8aa07d29d4be872d0b7afd5f4603b5d95091c3d554bf4493c6b982a6d1b11b",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_3/case33_3_2035.json": {
+   "sha256": "f73ae82b1b240a8d4c41775e17cde951692e37e0f79c557e896d01f6d299da60",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_3/case33_3_operational_data.xlsx": {
+   "sha256": "866bcfc7afb24ee9a06277e550acc5a2d73549e81877cc7fc1480f7e5ecd8f45",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case33_3/case33_3_params.json": {
+   "sha256": "a19bd5b9d18a26deff44dc62a351f2e6c193012c3f7075d12cade4f230760c49",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case9/case9_2025.json": {
+   "sha256": "d5f7f579a56676b85fba980ff96e85a15620ae72c85f67f7551426a13ee0034f",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case9/case9_2030.json": {
+   "sha256": "c7f279992066189620332f1c5a9738d0cf0a80ce355487bfef52b2ec4792c55d",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case9/case9_2035.json": {
+   "sha256": "14f53b046f62a56846b4249bebaad526dd8f69c83c79efd602436a9c48c91e0b",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "data/SRP1/case9/case9_params.json": {
+   "sha256": "f3eff0502c606a9076af19969ec3705c2e6204fa4d9172a218345e986dbbf4ab",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "definitions.py": {
+   "sha256": "7e5719af129df111db1b403feeffe0b566d0b7f2e72915829e16bf143a9321af",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "p515_s56_ms_number_audit_mapping.json": {
+   "sha256": "79b79dcb115fd228a42dc56d8ce5b753720b73790dfec6c5c47123664e5dfaf5",
+   "git_tracked": false,
+   "equals_head_blob": false,
+   "manifest": null
+  },
+  "p515_s56_ms_number_audit_records.json": {
+   "sha256": "9006f322e99d5a727698815af942381240d21699666d3ba41dfda6549d7f3349",
+   "git_tracked": false,
+   "equals_head_blob": false,
+   "manifest": null
+  },
+  "p515_s56_search_policy.py": {
+   "sha256": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "p516_lattice.py": {
+   "sha256": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  },
+  "shared_energy_storage.py": {
+   "sha256": "d45c72d0db9a3743f3c26765f124ba7fbec44733ecb0d2d28b83b7e6a451f088",
+   "git_tracked": true,
+   "equals_head_blob": true,
+   "manifest": null
+  }
+ },
+ "checks": {
+  "manuscript_head_pinned": true,
+  "manuscript_audited_files_clean": true,
+  "mapping_joins_tokens_exactly": true,
+  "every_mapped_record_resolved": true,
+  "guard_zero_solves": true,
+  "guard_failures": [],
+  "pickle_load_calls": 0,
+  "inputs_committed_or_manifested": true,
+  "inputs_not_committed_or_manifested": [],
+  "relative_base_unique": true
+ },
+ "ok": true
+}

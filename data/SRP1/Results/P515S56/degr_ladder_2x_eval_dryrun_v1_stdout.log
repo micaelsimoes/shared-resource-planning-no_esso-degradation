@@ -1,0 +1,17 @@
+10:12:30 OK   the old weights w_y = 1/1.02**(y-2025) equal the instance DiscountFactor's (bitwise)
+10:12:31 OK   x0: record identity (eval key = the D1a composition for (x0, x0); candidate key; model variant as declared)
+10:12:31 OK   x0: exit 0, settled at K = cycles_run = 300, gates pass
+10:12:31 OK   x0: F_set (map_record) == I + gross - TV at K (the convention-(i) reconstruction)
+10:12:31 OK   baseline: record identity (eval key = the D1a composition for (n7_y2025_p0.25_e1, baseline); candidate key; model variant as declared)
+10:12:31 OK   baseline: exit 0, settled at K = cycles_run = 300, gates pass
+10:12:31 OK   baseline: F_set (map_record) == I + gross - TV at K (the convention-(i) reconstruction)
+10:12:31 OK   x0: no storage investment (I = 0) and TV(x0) = 0
+10:12:31 OK   baseline: margin = value_i - I equals -(F_set(x) - F_set(x0)) (relative 1e-9)
+10:12:31 OK   baseline: value_i equals the task form gross(x0) - gross(x) + TV(x) (TV(x0) = 0)
+10:12:31 OK   baseline: ageing columns computed from preserved artefacts (one live cohort, node 7 / 2025; three blocks; E_rated = 1 MWh derived; D solved = D from own throughput <= 1e-9)
+10:12:31 OK   baseline: min SoH (breakdown) equals the SoH-floor sidecar minimum at K (1e-9)
+10:12:31 OK   baseline: the old source (ageing_trajectory_terminal) agrees with the breakdown per block (efc_per_day, SoH_used, SoH_end <= 1e-9)
+10:12:31 OK   dry run: the baseline dF_set(unit - x0) reproduces the committed 2x phase value (float equality)
+10:12:31 OK   zero solves: every guard verified at 0; pickle load / loads 0
+10:12:31      baseline: value_i 339,808.62  value_noTV 339,808.62  I 317,957.01  margin 21,851.61  V_pair 48.573219906549184  class improver  EFC/day(pv) 0.8527507716201435  AE(pv) 0.7974691253864192  min SoH 0.6999999900004371  floor 2035
+10:12:31 15/15 checks hold

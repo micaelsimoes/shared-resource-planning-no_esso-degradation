@@ -1,0 +1,286 @@
+{
+ "checks": {
+  "candidate_key_equals_spec": true,
+  "capture_paths": {
+   "_errors": {},
+   "bar_window_is_W": true,
+   "certification_stop_path": true,
+   "cost_breakdown": {
+    "gross_operational_cost_eur": true,
+    "investment_cost_eur": true,
+    "leak_detector": true,
+    "terminal_value_credit_eur": true,
+    "total_planning_cost_eur": true
+   },
+   "coupling_fields": {
+    "gross_operational_cost_settlement_excluded_in_full": true,
+    "interface_coupling_aa_forced_off": true,
+    "interface_coupling_active": true
+   },
+   "cycle_capture_path": true,
+   "evaluator_functions": {
+    "bar_at": true,
+    "f_series": true,
+    "would_be_certification_cycle": true
+   },
+   "gross_settlement_excluded_in_full": true,
+   "live_sources": {
+    "boyd_print": true,
+    "cycle_info_print": true,
+    "parser_matches_probe_log": true,
+    "stable_cycles_print": true
+   },
+   "record_fields": {
+    "certification": true,
+    "cycles_run": true,
+    "per_cycle_record": true,
+    "rule_ten": true,
+    "solve_profile": true
+   },
+   "response_fields": {
+    "cycle_wall_s": true,
+    "file_name": true,
+    "response_cycle": true,
+    "rss_bytes": true
+   },
+   "tail": {
+    "append_file_written_per_round": true,
+    "compl_inf_tol_in_force_recorded": true,
+    "iterations_recorded": true,
+    "tail_state_file_written": true
+   },
+   "trajectory_fields": {
+    "boyd_all_pass": true,
+    "boyd_ess_dual_ratio": true,
+    "boyd_ess_primal_ratio": true,
+    "boyd_pf_dual_ratio": true,
+    "boyd_pf_primal_ratio": true,
+    "boyd_v_dual_ratio": true,
+    "boyd_v_primal_ratio": true,
+    "consecutive_converged_cycles": true,
+    "cycle": true,
+    "cycle_convergence": true,
+    "gross_operational_cost": true,
+    "local_solves_ok": true,
+    "objective_change_abs": true,
+    "objective_change_ratio": true,
+    "objective_tolerance": true,
+    "recourse": true,
+    "terminal_salvage_value": true
+   }
+  },
+  "code_drift": [],
+  "collision_scan": {
+   "file_names": true,
+   "main_dir_not_a_predecessor": true,
+   "root_absent:n5_y2030_p1_e4": true,
+   "tracked_artefacts": true
+  },
+  "disk_free_gib": 26.238849639892578,
+  "ev_plan_capture_path": true,
+  "eval_key_equals_spec": true,
+  "guards_zero": true,
+  "harness_preconditions": [],
+  "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+  "ipopt": {
+   "path": "/usr/local/bin/ipopt",
+   "realpath": "/usr/local/bin/ipopt",
+   "sha256": "b316abbe38cd851d9a9a87a6a1a1714a4334304c9539df1976d2f7101360ff05",
+   "version": "Ipopt 3.14.18 (aarch64-apple-darwin24.5.0), ASL(20241111)"
+  },
+  "launcher_record_absent": true,
+  "other_copies_of_this_launcher": [],
+  "provenance": {
+   "export": {
+    "clean": true,
+    "export_commit": "6b73641ba37a1e8bb903b741391fad0e116dcd27",
+    "method": "git clone --shared --no-checkout <main checkout> <dest>; git checkout --detach <commit> (the p515_s56_memory_probe --export method; no overlay: the launcher is tracked at the commit)",
+    "utc": "2026-11-30T10:59:14.070825+00:00"
+   },
+   "git_head": "6b73641ba37a1e8bb903b741391fad0e116dcd27",
+   "git_status_tracked": "",
+   "here": "/Users/micaelsimoes/Projects/s56_sp_clone_6b73641b",
+   "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+   "lp_solver_path_env": "/Users/micaelsimoes/coin-or/dist/bin/clp",
+   "nlp_solver_path_env": "/usr/local/bin/ipopt"
+  },
+  "reconstruction": {
+   "cfg_equal": true,
+   "derived_equal": true,
+   "options_diff_vs_probe": [
+    "s56_certification_stop_disabled",
+    "s56_staged_investment"
+   ],
+   "options_equal": true,
+   "required_equal": true
+  },
+  "required_quantities": {
+   "S_over_last_W": {
+    "checks": [
+     "trajectory_fields.recourse",
+     "trajectory_fields.gross_operational_cost",
+     "trajectory_fields.terminal_salvage_value",
+     "evaluator_functions.f_series",
+     "bar_window_is_W"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "k_star": {
+    "checks": [
+     "trajectory_fields.consecutive_converged_cycles",
+     "evaluator_functions.would_be_certification_cycle",
+     "certification_stop_path"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "live_per_cycle_record": {
+    "checks": [
+     "live_sources",
+     "response_fields",
+     "tail.append_file_written_per_round"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "per_cycle_trajectory": {
+    "checks": [
+     "record_fields.per_cycle_record",
+     "response_fields",
+     "cycle_capture_path",
+     "coupling_fields"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "tail_depth": {
+    "checks": [
+     "tail.append_file_written_per_round",
+     "tail.compl_inf_tol_in_force_recorded",
+     "tail.tail_state_file_written"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "terminal_step_to_threshold": {
+    "checks": [
+     "trajectory_fields.objective_change_abs",
+     "trajectory_fields.objective_tolerance",
+     "trajectory_fields.objective_change_ratio",
+     "record_fields.rule_ten"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "total_planning_cost_eur": {
+    "checks": [
+     "cost_breakdown",
+     "gross_settlement_excluded_in_full"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "would_certify_291_300": {
+    "checks": [
+     "trajectory_fields.cycle_convergence",
+     "trajectory_fields.local_solves_ok",
+     "trajectory_fields.consecutive_converged_cycles",
+     "tail.tail_state_file_written"
+    ],
+    "held": true,
+    "missing": []
+   }
+  },
+  "root_absent": true,
+  "s56_investment_equals_spec": true,
+  "s56_investment_path_dependent_fields": {
+   "lattice_instance_sha256": {
+    "here": "67552260ab825bc53d14fc8c8a7d3dc93589e2c1dcb27b118c01656fd19e6961",
+    "spec": "e83214570d47b3eb217ffa3a46ef45153802e768d3509284dac00d7eb886d6f7"
+   }
+  },
+  "sequence": {
+   "exists": true,
+   "ok": true,
+   "record": "data/SRP1/Results/P515S56/sp2x_v1/s56sp2x_v2_x0_launcher.json",
+   "requires": "x0 launcher record ok"
+  },
+  "wall_ceiling_note": "wall_ceiling: --wall-ceiling-h (author-named) is required for this launch; refused without it",
+  "wall_ceiling_s": null
+ },
+ "entry": "n5_y2030_p1_e4",
+ "guards": {
+  "own": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 SP launcher (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_ev_harness_tests": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 EV harness tests (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_memory_probe": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 memory probe launcher (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_step4_calib": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 step 4 calibration launcher (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_step4_main": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 step 4 main launcher (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_step4_smoke": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 step 4 smoke launcher (this process never solves)",
+   "verify_0": []
+  }
+ },
+ "kind": "real",
+ "refusals": [],
+ "schema": "p515_s56_sp_launch_v1_preflight",
+ "script_sha256": "362a2c9c41181bfa54c60693780aeecbcc5d3448e61b7b2451990c2f58a8eef2",
+ "spec": {
+  "path": "data/SRP1/Results/P515S56/sp2x_v1/frozen_sp2x_spec_v2_754cf849.json",
+  "sha256": "754cf8491dda5ef297087e95bb3608b4978141eff1c53abd6c1d29f9e557f64e"
+ },
+ "status": "launchable",
+ "utc": "2026-12-01T10:02:22.949463+00:00",
+ "zero_solves": true
+}

@@ -1,0 +1,729 @@
+{
+ "exit": {
+  "child_exit_code": 0,
+  "cycles_run": 3,
+  "error": null,
+  "guards_any_failure": false,
+  "launcher_exit_code_shell": 0,
+  "monitor_fires": [],
+  "record_ok": true,
+  "refusals": [],
+  "signals": 0,
+  "status": "not_certified"
+ },
+ "inputs_sha256": {
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/evaluation_record.json": "b007640e006fd44bafdbe68107b2cf89909f24815667084f931944ff9c822f86",
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/per_cycle_record.jsonl": "3961b83e73974903e64a58c6471cc89e2966eb7ef626cdf82cc65cfc110ed01c",
+  "campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/s56_cost_breakdown.json": "6ed612a380aa21d4b5fa1c99d8ec54dab934153353ffdfe383e01eca10631c3a",
+  "s56sp2xsmoke_v2_x0_launcher.json": "aec44ab5eb843aabf13f471f52685d30cc559d9d428e991644ed29e96a5ef318",
+  "s56sp2xsmoke_v2_x0_live_per_cycle.jsonl": "2c9377a2d3fe1a95ce16164c211f12a586b6ed1e7c7b7c49f316051fe7db976e",
+  "s56sp2xsmoke_v2_x0_samples.jsonl": "fe141da0baec937f5f4d2e9cd7eb9640dd6dab3f0e3f04e4f17f30c86f0f7f27"
+ },
+ "instance": {
+  "campaign": {
+   "eval_dir": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x",
+   "eval_key": "9ef7f0648f5ba856c416b57a90954efb950906e4cb6a5de21eac7739de7f9f32",
+   "label": "x0_sp2x",
+   "root": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0",
+   "spec": {
+    "path": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/campaign_spec_s56sp2xsmoke_v2_x0_d465af75.json",
+    "sha256": "d465af75e56eb90c34dd692159cab3ee59ae5e5916a946197424a290856c19ec"
+   },
+   "working_dir_ids": {
+    "precheck": "p515s44_s56sp2xsmoke_v2_x0_9ef7f0648f5ba856_precheck",
+    "run": "p515s44_s56sp2xsmoke_v2_x0_9ef7f0648f5ba856_run"
+   }
+  },
+  "campaign_id": "s56sp2xsmoke_v2_x0",
+  "entry": "x0",
+  "eval_dir": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x",
+  "spec": {
+   "path": "data/SRP1/Results/P515S56/sp2x_smoke_v1/frozen_sp2x_smoke_spec_v2_69045da1.json",
+   "sha256": "69045da138c965c21c1cb2163ee5a456ffeae25e3f8aa1efdb54522ba220f4ac"
+  }
+ },
+ "ipopt_logs": {
+  "inventory": "run_x0_ipopt_logs_sha256.json",
+  "n_files": 60,
+  "total_bytes": 37208065
+ },
+ "memory": {
+  "by_phase": {
+   "build": {
+    "max_compressor_gib": 1.7047882080078125,
+    "max_tree_rss_gib": 1.769500732421875,
+    "n_samples": 26
+   },
+   "cycle_1": {
+    "max_compressor_gib": 1.69537353515625,
+    "max_tree_rss_gib": 14.189773559570312,
+    "n_samples": 81
+   },
+   "cycle_2": {
+    "max_compressor_gib": 1.68572998046875,
+    "max_tree_rss_gib": 14.77703857421875,
+    "n_samples": 54
+   },
+   "cycle_3": {
+    "max_compressor_gib": 1.6800689697265625,
+    "max_tree_rss_gib": 14.715866088867188,
+    "n_samples": 44
+   },
+   "init_round": {
+    "max_compressor_gib": 1.7046051025390625,
+    "max_tree_rss_gib": 8.303573608398438,
+    "n_samples": 32
+   },
+   "terminal_phase": {
+    "max_compressor_gib": 1.6764068603515625,
+    "max_tree_rss_gib": 15.50799560546875,
+    "n_samples": 115
+   }
+  },
+  "child_ru_maxrss_gib": 15.237869262695312,
+  "max_compressor_gib": 1.7047882080078125,
+  "max_concurrent_ipopt": 1,
+  "max_swap_used_gib": 0.000244140625,
+  "max_swapout_delta_bytes": 0,
+  "min_free_plus_inactive_gib": 13.442779541015625,
+  "n_samples": 354,
+  "peak_single_process": {
+   "footprint": 13675901000,
+   "kind": "harness_child",
+   "lifetime_max_footprint": 13675901000,
+   "name": "python3.11",
+   "pid": 59652,
+   "rss": 16361537536,
+   "rss_gib": 15.237869262695312,
+   "t": 1796038282.168818,
+   "utc": "2026-11-30T11:31:22.183893+00:00"
+  },
+  "peak_tree_footprint_gib": 12.910794287919998,
+  "peak_tree_rss_gib": 15.50799560546875,
+  "peak_tree_rss_utc": "2026-11-30T11:31:22.183893+00:00",
+  "production_state_ru_maxrss_gib": 14.450668334960938,
+  "sp_flags": [],
+  "sp_triggered": null
+ },
+ "per_cycle": [
+  {
+   "boyd": {
+    "ESS": {
+     "dual_ratio": 3.7219351135370053e-23,
+     "primal_ratio": 5.2636111158366884e-21
+    },
+    "PF": {
+     "dual_ratio": 21979.279706503712,
+     "primal_ratio": 9743.231065725933
+    },
+    "V": {
+     "dual_ratio": 80.7645614554784,
+     "primal_ratio": 920.0023672799597
+    }
+   },
+   "boyd_all_pass": false,
+   "child_cpu_over_wall": 0.5070372187344593,
+   "child_rss_gib": 12.424789428710938,
+   "child_ru_maxrss_gib": 13.7789306640625,
+   "compressor_gib": 1.68572998046875,
+   "consecutive_converged_cycles": 0,
+   "cycle": 1,
+   "cycle_convergence": false,
+   "cycle_wall_s_production": 391.9613947868347,
+   "eval_dir_bytes": 4292073,
+   "eval_dir_bytes_delta": null,
+   "gross_operational_cost_eur": 2589342647.4409113,
+   "gross_settlement_excluded_in_full_eur": 2589342647.4409113,
+   "info_line_interval_s": null,
+   "interface_coupling_aa_forced_off": true,
+   "interface_coupling_active": true,
+   "ipopt_iterations": [
+    29,
+    33,
+    32,
+    30,
+    30,
+    40,
+    33,
+    29,
+    43,
+    32,
+    32,
+    31,
+    61,
+    64,
+    59,
+    51,
+    64,
+    51,
+    53,
+    47,
+    60,
+    66,
+    44,
+    270,
+    151,
+    221,
+    112,
+    70,
+    78,
+    148,
+    59,
+    75,
+    74,
+    65,
+    136,
+    194,
+    64,
+    74,
+    63,
+    90,
+    72,
+    135,
+    39,
+    92,
+    70,
+    65,
+    192,
+    54
+   ],
+   "ipopt_network_solves": {
+    "max": 270,
+    "median": 64,
+    "n": 48,
+    "non_optimal": 0,
+    "non_primary_attempts": 0,
+    "sum": 3677
+   },
+   "local_solves_ok": true,
+   "log_bytes_per_ipopt_iteration": null,
+   "log_dir_bytes": 19881799,
+   "log_dir_bytes_delta": null,
+   "objective_change_abs": null,
+   "objective_tolerance": null,
+   "rho_after": {
+    "ESS": 0.010000000000000004,
+    "PF": 0.1980000000000002,
+    "V": 0.011549999999999998
+   },
+   "swap_used_bytes": 262144.0,
+   "swapout_delta_bytes": 0,
+   "tail_engaged": false,
+   "terminal_step_to_threshold_ratio": null,
+   "tree_rss_gib_at_info_line": 12.9837646484375,
+   "tree_rss_peak_gib_so_far": 14.189773559570312,
+   "would_certify": false
+  },
+  {
+   "boyd": {
+    "ESS": {
+     "dual_ratio": 2.8183869505395424e-23,
+     "primal_ratio": 1.2778100663683754e-21
+    },
+    "PF": {
+     "dual_ratio": 7482.304991673232,
+     "primal_ratio": 376.12831163274177
+    },
+    "V": {
+     "dual_ratio": 31.45818269108107,
+     "primal_ratio": 295.8702137785065
+    }
+   },
+   "boyd_all_pass": false,
+   "child_cpu_over_wall": 0.46039558160984534,
+   "child_rss_gib": 12.77349853515625,
+   "child_ru_maxrss_gib": 14.257110595703125,
+   "compressor_gib": 1.6800689697265625,
+   "consecutive_converged_cycles": 0,
+   "cycle": 2,
+   "cycle_convergence": false,
+   "cycle_wall_s_production": 271.89301800727844,
+   "eval_dir_bytes": 7340077,
+   "eval_dir_bytes_delta": 3048004,
+   "gross_operational_cost_eur": 1221384733.3130312,
+   "gross_settlement_excluded_in_full_eur": 1221384733.3130312,
+   "info_line_interval_s": 270.62852716445923,
+   "interface_coupling_aa_forced_off": true,
+   "interface_coupling_active": true,
+   "ipopt_iterations": [
+    26,
+    30,
+    31,
+    25,
+    25,
+    28,
+    27,
+    24,
+    38,
+    27,
+    26,
+    26,
+    48,
+    53,
+    58,
+    52,
+    55,
+    56,
+    49,
+    53,
+    55,
+    103,
+    58,
+    61,
+    77,
+    84,
+    68,
+    98,
+    62,
+    71,
+    47,
+    80,
+    65,
+    67,
+    122,
+    77,
+    66,
+    53,
+    57,
+    110,
+    64,
+    57,
+    47,
+    61,
+    136,
+    71,
+    102,
+    105
+   ],
+   "ipopt_network_solves": {
+    "max": 136,
+    "median": 57,
+    "n": 48,
+    "non_optimal": 0,
+    "non_primary_attempts": 0,
+    "sum": 2881
+   },
+   "local_solves_ok": true,
+   "log_bytes_per_ipopt_iteration": 3383.1096841374524,
+   "log_dir_bytes": 29628538,
+   "log_dir_bytes_delta": 9746739,
+   "objective_change_abs": 1367957914.12788,
+   "objective_tolerance": 258934.26474409114,
+   "rho_after": {
+    "ESS": 0.010000000000000004,
+    "PF": 0.13199999999999992,
+    "V": 0.01732500000000001
+   },
+   "swap_used_bytes": 262144.0,
+   "swapout_delta_bytes": 0,
+   "tail_engaged": false,
+   "terminal_step_to_threshold_ratio": 5283.031643107777,
+   "tree_rss_gib_at_info_line": 13.077880859375,
+   "tree_rss_peak_gib_so_far": 14.77703857421875,
+   "would_certify": false
+  },
+  {
+   "boyd": {
+    "ESS": {
+     "dual_ratio": 6.3920867924734826e-24,
+     "primal_ratio": 3.7383248299018715e-22
+    },
+    "PF": {
+     "dual_ratio": 1258.925196787271,
+     "primal_ratio": 275.27075685095576
+    },
+    "V": {
+     "dual_ratio": 9.591059302327569,
+     "primal_ratio": 95.3041417015036
+    }
+   },
+   "boyd_all_pass": false,
+   "child_cpu_over_wall": 0.4553033335211176,
+   "child_rss_gib": 13.119354248046875,
+   "child_ru_maxrss_gib": 14.450668334960938,
+   "compressor_gib": 1.6764068603515625,
+   "consecutive_converged_cycles": 0,
+   "cycle": 3,
+   "cycle_convergence": false,
+   "cycle_wall_s_production": 218.5201380252838,
+   "eval_dir_bytes": 15752998,
+   "eval_dir_bytes_delta": 8412921,
+   "gross_operational_cost_eur": 890819080.8402545,
+   "gross_settlement_excluded_in_full_eur": 890819080.8402545,
+   "info_line_interval_s": 220.51191091537476,
+   "interface_coupling_aa_forced_off": true,
+   "interface_coupling_active": true,
+   "ipopt_iterations": [
+    25,
+    22,
+    26,
+    21,
+    21,
+    23,
+    22,
+    20,
+    33,
+    26,
+    23,
+    20,
+    57,
+    44,
+    45,
+    42,
+    58,
+    56,
+    40,
+    46,
+    52,
+    57,
+    47,
+    46,
+    64,
+    50,
+    58,
+    46,
+    58,
+    62,
+    60,
+    59,
+    55,
+    62,
+    60,
+    52,
+    60,
+    70,
+    59,
+    49,
+    57,
+    51,
+    53,
+    49,
+    65,
+    51,
+    51,
+    58
+   ],
+   "ipopt_network_solves": {
+    "max": 70,
+    "median": 51,
+    "n": 48,
+    "non_optimal": 0,
+    "non_primary_attempts": 0,
+    "sum": 2231
+   },
+   "local_solves_ok": true,
+   "log_bytes_per_ipopt_iteration": 3397.3675481846703,
+   "log_dir_bytes": 37208065,
+   "log_dir_bytes_delta": 7579527,
+   "objective_change_abs": 330565652.47277665,
+   "objective_tolerance": 122138.47333130313,
+   "rho_after": {
+    "ESS": 0.010000000000000004,
+    "PF": 0.08800000000000004,
+    "V": 0.025987500000000028
+   },
+   "swap_used_bytes": 262144.0,
+   "swapout_delta_bytes": 0,
+   "tail_engaged": false,
+   "terminal_step_to_threshold_ratio": 2706.4825968154237,
+   "tree_rss_gib_at_info_line": 13.38555908203125,
+   "tree_rss_peak_gib_so_far": 14.77703857421875,
+   "would_certify": false
+  }
+ ],
+ "probe_comparison": {
+  "build_s": 131.7,
+  "child_rss_gib_after_cycle": [
+   12.38238525390625,
+   12.806106567382812
+  ],
+  "cycle_wall_s": [
+   452.0477077960968,
+   307.57364892959595
+  ],
+  "peak_tree_rss_gib": 15.03,
+  "source": "P5_15_S56_MEMORY_PROBE_REPORT.md (srp1grid, cap 2, staged 4-cohort plan, not x0) and sp2x_v2_predictions.json P1/P2 basis"
+ },
+ "projections_real_x0": {
+  "caveat": "three cycles; s/cycle fell 392 -> 272 -> 219 s with IPOPT iterations 3677 -> 2881 -> 2231; no steady state is identified by this run",
+  "disk": {
+   "log_rate_cycle_2": {
+    "log_bytes_per_cycle": 9746739,
+    "projected_bytes": 3907280966.2940516,
+    "projected_gib": 3.638938969275031
+   },
+   "log_rate_cycle_3": {
+    "log_bytes_per_cycle": 7579527,
+    "projected_bytes": 3259284578.2940516,
+    "projected_gib": 3.0354453048613403
+   }
+  },
+  "disk_formula": "log_c1 (init + cycle 1) + (REAL_CAP-1) x log_bytes_per_cycle + once (eval-dir files not appended per cycle, incl. terminal xlsx) + REAL_CAP x eval_bytes_per_cycle (per-cycle files: bytes / rounds) + REAL_CAP x live-record bytes/line + samples (projected wall / 5 s x bytes/sample)",
+  "disk_inputs": {
+   "eval_bytes_per_cycle": 2765188.166666667,
+   "eval_root_bytes_at_end": 143707674,
+   "live_record_bytes_per_cycle": 1708.0,
+   "log_c1": 19881799,
+   "once_bytes": 134476770,
+   "per_cycle_files": {
+    "aa_per_cycle.jsonl": {
+     "bytes": 990,
+     "bytes_per_cycle": 330.0,
+     "rounds_divisor": 3
+    },
+    "ess_entry_stride_baseline.jsonl": {
+     "bytes": 227097,
+     "bytes_per_cycle": 75699.0,
+     "rounds_divisor": 3
+    },
+    "interface_duals_per_cycle.jsonl": {
+     "bytes": 3448009,
+     "bytes_per_cycle": 862002.25,
+     "rounds_divisor": 4
+    },
+    "leak_classification_s39_D.jsonl": {
+     "bytes": 8463,
+     "bytes_per_cycle": 2115.75,
+     "rounds_divisor": 4
+    },
+    "network_ipopt_solve_records.jsonl": {
+     "bytes": 142443,
+     "bytes_per_cycle": 35610.75,
+     "rounds_divisor": 4
+    },
+    "network_ipopt_solve_records_append.jsonl": {
+     "bytes": 142443,
+     "bytes_per_cycle": 35610.75,
+     "rounds_divisor": 4
+    },
+    "per_cycle_record.jsonl": {
+     "bytes": 11728,
+     "bytes_per_cycle": 3909.3333333333335,
+     "rounds_divisor": 3
+    },
+    "per_cycle_response.jsonl": {
+     "bytes": 2778,
+     "bytes_per_cycle": 926.0,
+     "rounds_divisor": 3
+    },
+    "pf_entry_stride_s39_D.jsonl": {
+     "bytes": 1832314,
+     "bytes_per_cycle": 610771.3333333334,
+     "rounds_divisor": 3
+    },
+    "recourse_jump_sidecar_baseline.jsonl": {
+     "bytes": 8415,
+     "bytes_per_cycle": 2805.0,
+     "rounds_divisor": 3
+    },
+    "s56_cycle_capture.jsonl": {
+     "bytes": 3396684,
+     "bytes_per_cycle": 1132228.0,
+     "rounds_divisor": 3
+    },
+    "soh_floor_sidecar_baseline.jsonl": {
+     "bytes": 9540,
+     "bytes_per_cycle": 3180.0,
+     "rounds_divisor": 3
+    }
+   },
+   "sample_bytes": 576.2146892655368
+  },
+  "fixed_s": {
+   "build_s": 135.06836009025574,
+   "init_round_s": 161.09598588943481,
+   "sum": 877.1762199401855,
+   "terminal_phase_s": 581.011873960495
+  },
+  "wall": {
+   "cycle_3_only": {
+    "projected_h": 18.453671563201482,
+    "projected_s": 66433.21762752533,
+    "s_per_cycle": 218.5201380252838
+   },
+   "mean_cycles_2_3": {
+    "projected_h": 20.677541562451257,
+    "projected_s": 74439.14962482452,
+    "s_per_cycle": 245.20657801628113
+   }
+  },
+  "wall_formula": "REAL_CAP x s_per_cycle + build_s + init_round_s + terminal_phase_s (all measured on the smoke)"
+ },
+ "required_quantities_prelaunch": {
+  "S_over_last_W": {
+   "checks": [
+    "trajectory_fields.recourse",
+    "trajectory_fields.gross_operational_cost",
+    "trajectory_fields.terminal_salvage_value",
+    "evaluator_functions.f_series",
+    "bar_window_is_W"
+   ],
+   "held": true,
+   "missing": []
+  },
+  "k_star": {
+   "checks": [
+    "trajectory_fields.consecutive_converged_cycles",
+    "evaluator_functions.would_be_certification_cycle",
+    "certification_stop_path"
+   ],
+   "held": true,
+   "missing": []
+  },
+  "live_per_cycle_record": {
+   "checks": [
+    "live_sources",
+    "response_fields",
+    "tail.append_file_written_per_round"
+   ],
+   "held": true,
+   "missing": []
+  },
+  "per_cycle_trajectory": {
+   "checks": [
+    "record_fields.per_cycle_record",
+    "response_fields",
+    "cycle_capture_path",
+    "coupling_fields"
+   ],
+   "held": true,
+   "missing": []
+  },
+  "tail_depth": {
+   "checks": [
+    "tail.append_file_written_per_round",
+    "tail.compl_inf_tol_in_force_recorded",
+    "tail.tail_state_file_written"
+   ],
+   "held": true,
+   "missing": []
+  },
+  "terminal_step_to_threshold": {
+   "checks": [
+    "trajectory_fields.objective_change_abs",
+    "trajectory_fields.objective_tolerance",
+    "trajectory_fields.objective_change_ratio",
+    "record_fields.rule_ten"
+   ],
+   "held": true,
+   "missing": []
+  },
+  "total_planning_cost_eur": {
+   "checks": [
+    "cost_breakdown",
+    "gross_settlement_excluded_in_full"
+   ],
+   "held": true,
+   "missing": []
+  },
+  "would_certify_291_300": {
+   "checks": [
+    "trajectory_fields.cycle_convergence",
+    "trajectory_fields.local_solves_ok",
+    "trajectory_fields.consecutive_converged_cycles",
+    "tail.tail_state_file_written"
+   ],
+   "held": true,
+   "missing": []
+  }
+ },
+ "schema": "p515_s56_sp_smoke_summary_v1",
+ "script_sha256": "def72ef953a30c1ac0ac641f17e962276201db48ff6b9860e1c3dbad8359f1d5",
+ "solve_identity": {
+  "declared": 204,
+  "identity_holds": true,
+  "local_solve_failures": 0,
+  "network_failures_classes": {
+   "indeterminate": 0,
+   "not_attempted": 0,
+   "recovered": 0,
+   "recovered_tier1": 0,
+   "recovered_tier2": 0,
+   "unrecovered": 0
+  },
+  "observed": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 204,
+   "permitted_solve": 204
+  },
+  "retry_solves_credited": 0
+ },
+ "terminal": {
+  "cost_breakdown_checks": {
+   "flex_split_readback_ok": true,
+   "flex_split_reconciles_with_total_flex_cost": true,
+   "kappa_built_iff_tv_declared": true,
+   "kappa_equals_a_over_sigma_where_built": true,
+   "leak_within_ceiling": true
+  },
+  "gross_equals_per_cycle_settlement_excluded_in_full_at_K": true,
+  "gross_equals_record_terminal_gross": true,
+  "gross_operational_cost_eur": 890819080.8402545,
+  "identity": "total_planning_cost_eur == I + gross(K) - TV(K)",
+  "identity_abs_diff_eur": 0.0,
+  "investment_cost_eur": 0.0,
+  "leak_detector": {
+   "L_weighted_mwh": 0.0,
+   "ceiling_applies_to": "priced_loss_eur",
+   "ceiling_eur": 25.0,
+   "ceiling_source": "Expert ruling 4 (handback 3): lambda L priced <= 1 % of R/4, R = 10,000 EUR; priced as the conversion loss (Planner decision, TASKS.md 8f2a878a)",
+   "definition": "L = sum w_(y,d) min(pch, pdch) dt over (node, active cohort, block, day, hour); w = _get_admm_block_weight(TSO, y, d); pibar = model_construction_helpers.expected_market_price(TSO block, t); DECIDING: priced_loss_eur = sum w |pibar| (1/eta_dch - eta_ch) min(pch, pdch) dt (Planner decision, conversion loss); beside, not deciding: priced_eur = sum w |pibar| min(pch, pdch) dt (full L)",
+   "max_simultaneous_mw": 0.0,
+   "per_node": {
+    "5": {
+     "L_weighted_mwh": 0.0,
+     "max_mw": 0.0,
+     "priced_eur": 0.0
+    },
+    "7": {
+     "L_weighted_mwh": 0.0,
+     "max_mw": 0.0,
+     "priced_eur": 0.0
+    },
+    "9": {
+     "L_weighted_mwh": 0.0,
+     "max_mw": 0.0,
+     "priced_eur": 0.0
+    }
+   },
+   "priced_eur": 0.0,
+   "priced_loss_eur": 0.0,
+   "within_ceiling": true
+  },
+  "net_operational_recourse_eur": 890819080.8402545,
+  "objective_convention": {
+   "gross_operational_cost": "production _get_operational_recourse_components gross_operational_cost, q_convention 'settlement_excluded_in_full'",
+   "net": "gross_operational_cost - terminal value credit (salvage)",
+   "total": "investment cost I(x) + net",
+   "units": "EUR of total discounted cost"
+  },
+  "rule_ten": {
+   "boyd_terminal_ratio_max_per_channel": {
+    "ess": 3.7383248299018715e-22,
+    "pf": 1258.925196787271,
+    "v": 95.3041417015036
+   },
+   "reported_not_gated": true,
+   "terminal_objective_change_abs": 330565652.47277665,
+   "terminal_objective_tolerance": 122138.47333130313,
+   "terminal_step_over_threshold": 2706.4825968154237
+  },
+  "terminal_value_credit_eur": 0.0,
+  "total_planning_cost_eur": 890819080.8402545
+ },
+ "utc": "2026-11-30T11:38:10.422621+00:00",
+ "walls": {
+  "build_definition": "harness child creation -> first IPOPT process (the probe definition)",
+  "build_s": 135.06836009025574,
+  "child_wall_s_parent_view": 1773.5383019447327,
+  "init_round_definition": "first IPOPT process -> production drained round 0 (convergence_depth_append_events)",
+  "init_round_drained_utc": "2026-11-30T11:08:53.785790+00:00",
+  "init_round_s": 161.09598588943481,
+  "last_cycle_observed": 3,
+  "launcher_wall_s": 1784.7741339206696,
+  "terminal_phase_definition": "observation of the last cycle INFO line -> the harness child end (harness timeline); includes the post-run hooks, record and models; None if interrupted",
+  "terminal_phase_s": 581.011873960495
+ },
+ "zero_solves": true
+}

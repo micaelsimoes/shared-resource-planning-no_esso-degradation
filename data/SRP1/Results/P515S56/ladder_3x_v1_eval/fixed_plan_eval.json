@@ -1,0 +1,564 @@
+{
+ "all_checks_ok": true,
+ "checks": [
+  {
+   "check": "the spec name carries its hash; a fixed-plan spec",
+   "detail": null,
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "no code drift against the spec code_sha256 (start)",
+   "detail": [],
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "the launch checks hold (cache / comparison roots re-verified equal to the freeze)",
+   "detail": null,
+   "ok": true,
+   "part": "B"
+  },
+  {
+   "check": "results manifest holds the results sha256",
+   "detail": null,
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the replayed chain plus one step: terminated, equal to the results state (byte-equal)",
+   "detail": null,
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "exactly one launch: a settled block of exactly the declared plans, in the declared order",
+   "detail": {
+    "action": {
+     "action_index": 0,
+     "depth": "settled",
+     "kind": "evaluate",
+     "purpose": "fixed_plan_settled",
+     "stage": "fixed_plan",
+     "sub_action": null,
+     "zs": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       4,
+       8,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       5,
+       8,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       8,
+       0,
+       0
+      ]
+     ]
+    },
+    "n_launches": 1
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the report recomputed equals the results report (byte-equal)",
+   "detail": null,
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "the prediction inputs recomputed equal the results prediction inputs (byte-equal)",
+   "detail": null,
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "independent re-read: map_record(files, settled) on each eval dir equals the settled summary",
+   "detail": {
+    "n5_y2030_p1.25_e4": true,
+    "n5_y2030_p1_e4": true,
+    "n7_y2025_p0.25_e1": true,
+    "n9_y2030_p1_e4": true,
+    "x0": true
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "every prediction id of the predictions file evaluated",
+   "detail": [],
+   "ok": true,
+   "part": "E"
+  },
+  {
+   "check": "no code drift at the end of the evaluation",
+   "detail": [],
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == []",
+   "detail": [],
+   "ok": true,
+   "part": "guards"
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": {
+    "load": 0,
+    "loads": 0
+   },
+   "ok": true,
+   "part": "guards"
+  }
+ ],
+ "code_sha256_now": {
+  "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+  "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "p515_s56_fixed_plan.py": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+  "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+  "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+  "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88"
+ },
+ "extra": {},
+ "failed_checks": [],
+ "finished_utc": "2026-11-29T22:26:52.958180+00:00",
+ "git_head": "c0f8f116075cd6eb6b21b88f13e7e36fe4aeb472",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "independent_reread": {
+  "n5_y2030_p1.25_e4": {
+   "summary_rereads_equal": true,
+   "terminal_step_F_eur": 46.128053069114685,
+   "terminal_step_gross_eur": 46.91179704666138
+  },
+  "n5_y2030_p1_e4": {
+   "summary_rereads_equal": true,
+   "terminal_step_F_eur": 53.331772208213806,
+   "terminal_step_gross_eur": 54.96013808250427
+  },
+  "n7_y2025_p0.25_e1": {
+   "summary_rereads_equal": true,
+   "terminal_step_F_eur": 22.23571228981018,
+   "terminal_step_gross_eur": 22.23571228981018
+  },
+  "n9_y2030_p1_e4": {
+   "summary_rereads_equal": true,
+   "terminal_step_F_eur": 20.057955384254456,
+   "terminal_step_gross_eur": 20.917935013771057
+  },
+  "x0": {
+   "summary_rereads_equal": true,
+   "terminal_step_F_eur": 10.962166905403137,
+   "terminal_step_gross_eur": 10.962166905403137
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "objective_convention": {
+  "class_dF_band": "improver dF_set <= -R; worse dF_set >= +R; else indistinguishable_within_R",
+  "dF_set": "F_set(x) - F_set(reference), both at K_EV, the same price level and TV flag",
+  "exit_view_check": "only where the cache root holds an exit record of the plan",
+  "objective": "F = I(x) + gross_operational_cost - TV credit (oracle mapping v2), EUR of total discounted planning cost; gross settlement-excluded. With the TV flag False the credit is the reporting credit (not in the objective); F_noTV = I + gross in the prediction inputs",
+  "pairs": "dF_set = F_set(x) - F_set(ref) for every pair of plans (x before ref in the declared order), V_pair = P.v_pair(V_x, V_ref), class = P.classify_settled(x, ref)"
+ },
+ "oracle": "harness",
+ "pairs": [
+  {
+   "V_pair": 239.95968638908408,
+   "class_settled_x_vs_ref": "worse",
+   "dF_set": 83300.62576794624,
+   "ref": "n7_y2025_p0.25_e1",
+   "x": "x0"
+  },
+  {
+   "V_pair": 597.4072807184231,
+   "class_settled_x_vs_ref": "worse",
+   "dF_set": 408424.9788068533,
+   "ref": "n5_y2030_p1_e4",
+   "x": "x0"
+  },
+  {
+   "V_pair": 818.8066604645758,
+   "class_settled_x_vs_ref": "worse",
+   "dF_set": 407236.0807696581,
+   "ref": "n5_y2030_p1.25_e4",
+   "x": "x0"
+  },
+  {
+   "V_pair": 291.78007231766554,
+   "class_settled_x_vs_ref": "worse",
+   "dF_set": 391120.89879500866,
+   "ref": "n9_y2030_p1_e4",
+   "x": "x0"
+  },
+  {
+   "V_pair": 635.7501675145354,
+   "class_settled_x_vs_ref": "worse",
+   "dF_set": 325124.35303890705,
+   "ref": "n5_y2030_p1_e4",
+   "x": "n7_y2025_p0.25_e1"
+  },
+  {
+   "V_pair": 853.8552181539815,
+   "class_settled_x_vs_ref": "worse",
+   "dF_set": 323935.45500171185,
+   "ref": "n5_y2030_p1.25_e4",
+   "x": "n7_y2025_p0.25_e1"
+  },
+  {
+   "V_pair": 330.1229591137778,
+   "class_settled_x_vs_ref": "worse",
+   "dF_set": 307820.2730270624,
+   "ref": "n9_y2030_p1_e4",
+   "x": "n7_y2025_p0.25_e1"
+  },
+  {
+   "V_pair": 1214.597141590027,
+   "class_settled_x_vs_ref": "unresolved",
+   "dF_set": -1188.8980371952057,
+   "ref": "n5_y2030_p1.25_e4",
+   "x": "n5_y2030_p1_e4"
+  },
+  {
+   "V_pair": 683.1054708467227,
+   "class_settled_x_vs_ref": "improver",
+   "dF_set": -17304.080011844635,
+   "ref": "n9_y2030_p1_e4",
+   "x": "n5_y2030_p1_e4"
+  },
+  {
+   "V_pair": 908.9699331892695,
+   "class_settled_x_vs_ref": "improver",
+   "dF_set": -16115.18197464943,
+   "ref": "n9_y2030_p1_e4",
+   "x": "n5_y2030_p1.25_e4"
+  }
+ ],
+ "phase_spec": "phase_spec_a856b252.json",
+ "phase_spec_sha256": "a856b2529ecb6b3d875f9dd8e77153c8fcbd6186aa58818229b4603db98a596e",
+ "predictions_source": null,
+ "price_level": 3.0,
+ "python": "3.11.11",
+ "reference": {
+  "F_exit": null,
+  "F_set": 875787430.0568277,
+  "V": {
+   "A": 26.54825329158151,
+   "G": 0.0,
+   "PR": -15.741859282161258,
+   "S": 100.8083997964859
+  },
+  "exit_view_check": null,
+  "gates_pass": true,
+  "label": "x0",
+  "offset": null,
+  "served_as_settled": null,
+  "source": "plan",
+  "status_settled": "settled",
+  "usable_as_reference": true
+ },
+ "results_sha256": "3d05cc0b8633c12cb92bb8f2ecca4fec6ca24719b5a7bc70529b6fe0e3d60d7b",
+ "root": "data/SRP1/Results/P515S56/ladder_3x_v1",
+ "schema": "p515_s56_fixed_plan_eval_v1",
+ "script": "p515_s56_fixed_plan_eval.py",
+ "script_sha256": "206dd8650c3caceba4b31239bb8cf21fffddd1d7c9abc2660eb8ae396edce256",
+ "solve_claim": "ZERO SOLVES, guard-verified (SolveProfileGuard(permitted=()) before any repository import, verify(0)); pickle blocked (0); nothing written outside --out",
+ "started_utc": "2026-11-29T22:26:51.104443+00:00",
+ "summary": {
+  "classes_dF_band": {
+   "None": 1,
+   "improver": 4
+  },
+  "classes_settled": {
+   "improver": 4,
+   "reference": 1
+  },
+  "lowest_F_set": 875379005.0780208,
+  "lowest_F_set_label": "n5_y2030_p1_e4",
+  "max_leak_priced_loss_eur": 0.0,
+  "n_exit_records": 0,
+  "n_plans": 5,
+  "n_settled": 5
+ },
+ "table": [
+  {
+   "F_set": 875787430.0568277,
+   "I": 0.0,
+   "V_pair": null,
+   "class_dF_band": null,
+   "class_settled": "reference",
+   "dF_set": 0.0,
+   "gates_pass": true,
+   "label": "x0",
+   "leak_priced_loss_eur": 0.0,
+   "status_settled": "settled"
+  },
+  {
+   "F_set": 875704129.4310597,
+   "I": 317957.0085035586,
+   "V_pair": 239.95968638908408,
+   "class_dF_band": "improver",
+   "class_settled": "improver",
+   "dF_set": -83300.62576794624,
+   "gates_pass": true,
+   "label": "n7_y2025_p0.25_e1",
+   "leak_priced_loss_eur": 0.0,
+   "status_settled": "settled"
+  },
+  {
+   "F_set": 875379005.0780208,
+   "I": 944672.0860765042,
+   "V_pair": 597.4072807184231,
+   "class_dF_band": "improver",
+   "class_settled": "improver",
+   "dF_set": -408424.9788068533,
+   "gates_pass": true,
+   "label": "n5_y2030_p1_e4",
+   "leak_priced_loss_eur": 0.0,
+   "status_settled": "settled"
+  },
+  {
+   "F_set": 875380193.976058,
+   "I": 992268.1082843702,
+   "V_pair": 818.8066604645758,
+   "class_dF_band": "improver",
+   "class_settled": "improver",
+   "dF_set": -407236.0807696581,
+   "gates_pass": true,
+   "label": "n5_y2030_p1.25_e4",
+   "leak_priced_loss_eur": 0.0,
+   "status_settled": "settled"
+  },
+  {
+   "F_set": 875396309.1580327,
+   "I": 944672.0860765042,
+   "V_pair": 291.78007231766554,
+   "class_dF_band": "improver",
+   "class_settled": "improver",
+   "dF_set": -391120.89879500866,
+   "gates_pass": true,
+   "label": "n9_y2030_p1_e4",
+   "leak_priced_loss_eur": 0.0,
+   "status_settled": "settled"
+  }
+ ],
+ "tv_in_objective": true,
+ "values_note": null,
+ "verdicts": {
+  "L3-T": {
+   "classes_beside": {
+    "n5_p1.25_vs_n5_p1_e4": {
+     "V_pair": 1214.597141590027,
+     "class": "unresolved",
+     "dF_set": -1188.8980371952057,
+     "ref": "n5_y2030_p1.25_e4",
+     "x": "n5_y2030_p1_e4"
+    },
+    "n5_p1_e4_vs_x0": {
+     "V_pair": 597.4072807184231,
+     "class": "worse",
+     "dF_set": 408424.9788068533,
+     "ref": "n5_y2030_p1_e4",
+     "x": "x0"
+    },
+    "n9_vs_n5_p1_e4": {
+     "V_pair": 683.1054708467227,
+     "class": "improver",
+     "dF_set": -17304.080011844635,
+     "ref": "n9_y2030_p1_e4",
+     "x": "n5_y2030_p1_e4"
+    }
+   },
+   "complete": true,
+   "fires": false,
+   "held": null,
+   "n5_p1.25_e4_minus_n5_p1_e4": 1188.8980371952057,
+   "n5_p1_e4_minus_x0": -408424.9788068533,
+   "n9_minus_n5_p1_e4": 17304.080011844635,
+   "note": "a trigger, not a prediction: fires -> a full 3x phase is proposed to the author",
+   "same_family_budget_limited": false,
+   "statement": "frozen trigger for a full 3\u00d7 phase: proposed to the author iff, at 3\u00d7 settled, n9_y2030_p1_e4 beats n5_y2030_p1_e4 by \u2265 R, or n5_y2030_p1_e4 does not beat x0 by \u2265 R. (n5_y2030_p1.25_e4 beating p1_e4 by \u2265 R is recorded as \"same family, budget-limited\" and does not trigger.)"
+  },
+  "L3-a": {
+   "held": true,
+   "statement": "dF_set(n5_y2030_p1_e4 vs x0) < \u2212182,404 \u20ac (its 2\u00d7 value)",
+   "threshold": -182404.10968244076,
+   "value": -408424.9788068533
+  },
+  "L3-b": {
+   "held": true,
+   "statement": "dF_set(unit vs x0) < \u221221,852 \u20ac",
+   "threshold": -21851.60880291462,
+   "value": -83300.62576794624
+  },
+  "M": {
+   "held": true,
+   "note": null,
+   "per_plan": {
+    "n5_y2030_p1.25_e4": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n5_y2030_p1_e4": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n7_y2025_p0.25_e1": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n9_y2030_p1_e4": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "x0": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    }
+   },
+   "statement": "all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300"
+  },
+  "projection": {
+   "held": false,
+   "launch_walls_h": [
+    2.472636538611518
+   ],
+   "peak_child_rss_gib": 2.7702178955078125,
+   "rss_within": true,
+   "statement": "Projections: 2.48\u20132.72 h per launch (measured settled walls at 1\u00d7/2\u00d7); RSS \u2264 3.29 GiB.",
+   "wall_within": false
+  }
+ },
+ "wall_s": 1.8536219596862793
+}

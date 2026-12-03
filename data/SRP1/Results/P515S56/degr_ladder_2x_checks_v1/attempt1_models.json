@@ -1,0 +1,134 @@
+{
+ "arms": {},
+ "checks": {
+  "EV derived instance installed with one injection; checksum = the declaration": {
+   "detail": null,
+   "ok": true
+  }
+ },
+ "derived_installed": {
+  "case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+  "case_sha256_in_child": "45e8e700a547de22b2c9cd2f9373c4307da30764461e647424eca7eb2d1594b3",
+  "instance_label": "s56_srp1grid_3x3_ev",
+  "scenario_checksum_in_child": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de"
+ },
+ "error": "RuntimeError: S44 campaign child: configuration not as frozen (case file D + cap): ['num_max_iters_is_spec_cap']",
+ "ess_ageing_baseline_declared": {
+  "calendar_life_years": 15,
+  "calendar_retention_per_year": 0.985,
+  "calibration": {
+   "cycles_n": 10000,
+   "eol_retention_r": 0.8,
+   "reference_dod_d": 0.8,
+   "status": "ACTIVE"
+  },
+  "cycle_life_nominal": 10000,
+  "depth_of_discharge_nominal": 0.8,
+  "minimum_soh": 0.7
+ },
+ "ev_injection_at_read": {
+  "assertion_post_read": {
+   "combined_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+   "expected_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+   "failures": [],
+   "n_a5_checked": 2376,
+   "n_arrays_read": 7728,
+   "n_injected_checked": 5352,
+   "n_mismatches": 0,
+   "n_network_market_arrays_bad": 0,
+   "ok": true,
+   "point": "post_read",
+   "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729",
+   "scenario_dimensions": {
+    "num_market_scenarios": 1,
+    "num_oper_scenarios": {
+     "DSO5": 1,
+     "DSO7": 1,
+     "DSO9": 1,
+     "TSO": 1
+    }
+   }
+  },
+  "hook_calls": 1,
+  "inject_counts": [
+   {
+    "n_a5_kept": 2376,
+    "n_injected": 5352
+   }
+  ],
+  "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+ },
+ "finished_utc": "2026-12-03T09:56:49.784556+00:00",
+ "guards": {
+  "own": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 D1a degradation-ladder checks (this process never solves)",
+   "verify_0": []
+  },
+  "p515_s56_ev_harness_tests": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 EV harness tests (this process never solves)",
+   "verify_0": []
+  }
+ },
+ "plans": [
+  "n7_y2025_p0.25_e1",
+  "x0"
+ ],
+ "provenance": {
+  "dirty_tracked": [],
+  "driver_sha256": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "git_head": "c2c1812430ca8e66af9485d09740a6bf502dab1f",
+  "harness_sha256": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+  "nlp_solver_path": "/usr/local/bin/ipopt",
+  "production_sha256": {
+   "shared_energy_storage_data.py": "0c3f032e32d3917e56f02ff5e693caf44e462ba94159b0b01d70f4d2a3f9f9df",
+   "shared_energy_storage_parameters.py": "8aba50cdd05376358453d4838f28e414a1106cc1c1dd1a540073d05bc25b3935",
+   "shared_resources_planning.py": "c6e874d29f99572119b0e10b8ae3c3bd928a1c31a6b60e6be39f6548befb923e"
+  },
+  "script_sha256": "ab20c0f7ad5097aa3b75deba5eb4ff4968afd1e6a01a3ce51834e036351aec8f"
+ },
+ "schema": "p515_s56_degr_ladder_checks_v1_models",
+ "scratch": "/private/tmp/claude-501/-Users-micaelsimoes-Projects-share-resource-planning-no-esso-degradation/e2b75b66-5876-478c-8406-61146cba3204/scratchpad/models_r1",
+ "started_utc": "2026-12-03T09:56:35.264225+00:00",
+ "summary": {
+  "all_pass": true,
+  "failed": [],
+  "n_checks": 1,
+  "n_pass": 1
+ },
+ "traceback": "Traceback (most recent call last):\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_degr_ladder_checks.py\", line 368, in models_mode\n    planning, sed, candidate, holder, report, inv_year = _child_like(\n                                                         ^^^^^^^^^^^^\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_degr_ladder_checks.py\", line 278, in _child_like\n    hook(planning=planning, sed=sed, candidate=candidate, report=report)\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s44_campaign_harness.py\", line 5628, in hook\n    raise RuntimeError(f'S44 campaign child: configuration not as frozen (case file D + cap): {missing}')\nRuntimeError: S44 campaign child: configuration not as frozen (case file D + cap): ['num_max_iters_is_spec_cap']\n",
+ "variants": {
+  "baseline": null,
+  "control": {
+   "ageing_enabled": true,
+   "available_energy_soh_point": "end",
+   "calendar_retention_per_year": 0.985,
+   "eol_retention_r": 0.8
+  },
+  "cycling_only": {
+   "ageing_enabled": true,
+   "available_energy_soh_point": "end",
+   "calendar_retention_per_year": 1.0,
+   "eol_retention_r": 0.8
+  },
+  "no_ageing": {
+   "ageing_enabled": false,
+   "available_energy_soh_point": "end",
+   "calendar_retention_per_year": 0.985,
+   "eol_retention_r": 0.8
+  }
+ },
+ "zero_solve_verified": true
+}

@@ -1,0 +1,887 @@
+{
+ "schema": "s56_cost_breakdown_v2",
+ "objective_convention": {
+  "units": "EUR of total discounted cost",
+  "gross_operational_cost": "production _get_operational_recourse_components gross_operational_cost, q_convention 'contracted settlement and pin excluded (option off)'",
+  "net": "gross_operational_cost - terminal value credit (salvage)",
+  "total": "investment cost I(x) + net"
+ },
+ "investment_cost_eur": 708504.0645573782,
+ "gross_operational_cost_eur": 811200915.5447103,
+ "terminal_value_credit_eur": 33174.01580941728,
+ "net_operational_recourse_eur": 811167741.5289009,
+ "total_planning_cost_eur": 811876245.5934583,
+ "flexibility_cost_eur": {
+  "definition": "sum over blocks w_b sum_s pi_s sum_(priced load, hour) cost_flex[s_m][t] baseMVA flex_<p|q>_down; w_b = _get_admm_block_weight (years x days x annualisation); EUR of total discounted cost",
+  "active_down_eur": {
+   "TSO": 0.0,
+   "DSO": 213634199.5607309
+  },
+  "reactive_down_eur": {
+   "TSO": 0.0,
+   "DSO": -1093.7210591107305
+  },
+  "per_dso": {
+   "5": {
+    "flex_p_down": 69791082.9229256,
+    "flex_q_down": -364.8043727254957
+   },
+   "7": {
+    "flex_p_down": 62970470.263755396,
+    "flex_q_down": -364.11250298927314
+   },
+   "9": {
+    "flex_p_down": 80872646.3740499,
+    "flex_q_down": -364.8041833959616
+   }
+  },
+  "max_rel_diff_vs_flex_cost_scenario_expression": 1.8516226440306645e-15,
+  "reconciliation_with_total_flex_cost": {
+   "TSO": {
+    "total_flex_cost_weighted": 0.0,
+    "split_sum": 0.0,
+    "rel_diff": 0.0
+   },
+   "DSO": {
+    "total_flex_cost_weighted": 213633105.83967173,
+    "split_sum": 213633105.8396718,
+    "rel_diff": 2.79004719521903e-16
+   }
+  },
+  "reconciles": true,
+  "split_readback": {
+   "flex_price_multiplier": 2.0,
+   "rel_tol": 1e-15,
+   "scope": "free flex Vars of every DSO flex_cost_scenario Expression (standard repn)",
+   "per_family": {
+    "flex_p_down": {
+     "n_coefficients": 27648,
+     "n_equal_applied": 27648,
+     "n_within_tol_of_m_original": 27648
+    },
+    "flex_q_down": {
+     "n_coefficients": 27648,
+     "n_equal_applied": 27648,
+     "n_within_tol_of_m_original": 27648
+    }
+   },
+   "ok": true
+  }
+ },
+ "flexibility_cost_reactive_down_eur": -1093.7210591107305,
+ "flex_price_split_readback": {
+  "flex_price_multiplier": 2.0,
+  "rel_tol": 1e-15,
+  "scope": "free flex Vars of every DSO flex_cost_scenario Expression (standard repn)",
+  "per_family": {
+   "flex_p_down": {
+    "n_coefficients": 27648,
+    "n_equal_applied": 27648,
+    "n_within_tol_of_m_original": 27648
+   },
+   "flex_q_down": {
+    "n_coefficients": 27648,
+    "n_equal_applied": 27648,
+    "n_within_tol_of_m_original": 27648
+   }
+  },
+  "ok": true
+ },
+ "esso_slack_totals": {
+  "esso_slack_penalty_in_force": 10000.0,
+  "totals": {
+   "p": {
+    "sum": -1.727984290906523e-05,
+    "max_abs": -9.99990889873043e-09,
+    "n_nodes_with_pair": 3,
+    "priced_in_esso_objective": -0.1727984290906523
+   },
+   "q": {
+    "sum": -3.839965090909069e-06,
+    "max_abs": 0.0,
+    "n_nodes_with_pair": 3,
+    "priced_in_esso_objective": -0.038399650909090685
+   }
+  },
+  "per_node": {
+   "5": {
+    "p": {
+     "max_abs": -9.99990889873043e-09,
+     "sum": -5.759947636337971e-06,
+     "max_net_abs": 3.8354822643113727e-16,
+     "n": 288
+    },
+    "q": {
+     "max_abs": 0.0,
+     "sum": -3.839965090909069e-06,
+     "max_net_abs": 2.076130196971126e-17,
+     "n": 288
+    }
+   },
+   "7": {
+    "p": {
+     "max_abs": -9.999909090909091e-09,
+     "sum": -5.75994763636363e-06,
+     "max_net_abs": 0.0,
+     "n": 288
+    },
+    "q": {
+     "max_abs": 0.0,
+     "sum": 0.0,
+     "max_net_abs": 0.0,
+     "n": 288
+    }
+   },
+   "9": {
+    "p": {
+     "max_abs": -9.999909090909091e-09,
+     "sum": -5.75994763636363e-06,
+     "max_net_abs": 0.0,
+     "n": 288
+    },
+    "q": {
+     "max_abs": 0.0,
+     "sum": 0.0,
+     "max_net_abs": 0.0,
+     "n": 288
+    }
+   }
+  },
+  "units": "MW / MVAr summed over (block, day, hour); priced = penalty x sum (ESSO objective)"
+ },
+ "leak_detector": {
+  "definition": "L = sum w_(y,d) min(pch, pdch) dt over (node, active cohort, block, day, hour); w = _get_admm_block_weight(TSO, y, d); pibar = model_construction_helpers.expected_market_price(TSO block, t); DECIDING: priced_loss_eur = sum w |pibar| (1/eta_dch - eta_ch) min(pch, pdch) dt (Planner decision, conversion loss); beside, not deciding: priced_eur = sum w |pibar| min(pch, pdch) dt (full L)",
+  "L_weighted_mwh": 15.423286484848514,
+  "priced_eur": 1352.9629878853432,
+  "priced_loss_eur": 96.96234746511641,
+  "ceiling_applies_to": "priced_loss_eur",
+  "max_simultaneous_mw": 0.00723776028567669,
+  "ceiling_eur": 25.0,
+  "ceiling_source": "Expert ruling 4 (handback 3): lambda L priced <= 1 % of R/4, R = 10,000 EUR; priced as the conversion loss (Planner decision, TASKS.md 8f2a878a)",
+  "within_ceiling": false,
+  "per_node": {
+   "5": {
+    "L_weighted_mwh": 15.423286484848514,
+    "priced_eur": 1352.9629878853432,
+    "max_mw": 0.00723776028567669
+   },
+   "7": {
+    "L_weighted_mwh": 0.0,
+    "priced_eur": 0.0,
+    "max_mw": 0.0
+   },
+   "9": {
+    "L_weighted_mwh": 0.0,
+    "priced_eur": 0.0,
+    "max_mw": 0.0
+   }
+  }
+ },
+ "per_cohort_throughput": {
+  "5": {
+   "2030|2030": {
+    "D_solved": 0.06147054162062121,
+    "D_from_own_throughput": 0.0614705416206212,
+    "abs_diff": 1.3877787807814457e-17,
+    "avg_throughput_mwh_per_day": 7.245378328532413,
+    "efc_per_day": 1.2075630547554022,
+    "soh_cumul": 0.871936454794277,
+    "e_available_mwh": 2.6158093643828306
+   },
+   "2030|2035": {
+    "D_solved": 0.05614286117782496,
+    "D_from_own_throughput": 0.05614286117782497,
+    "abs_diff": 1.3877787807814457e-17,
+    "avg_throughput_mwh_per_day": 6.6174180177250586,
+    "efc_per_day": 1.1029030029541764,
+    "soh_cumul": 0.7643344828100617,
+    "e_available_mwh": 2.293003448430185
+   }
+  },
+  "7": {},
+  "9": {}
+ },
+ "exit_certificate_e6": {
+  "summary": {
+   "closure_residual_max_abs_mwh": 0.0,
+   "energy_balance_residual_max_mwh": 4.842169556661492e-16,
+   "window_margin_min_mwh": -9.935904654589933e-09,
+   "circle_margin_min_mva": -6.615310965685239e-09,
+   "energy_accounting_residual_max_abs_mwh": 1.1657341758564144e-15,
+   "within_cohort_simultaneity_max_mwh": 0.01071716167782366,
+   "inter_cohort_gross_transfer_max_mwh": 0.01071716167782366,
+   "n_block_days": 8,
+   "soc_sources": [
+    "variable"
+   ],
+   "q_slack_max_abs_mvar": 0.0,
+   "q_slack_sum_mvar": -3.839965090909069e-06,
+   "p_slack_max_abs_mw": -9.99990889873043e-09,
+   "p_slack_sum_mw": -1.727984290906523e-05
+  },
+  "per_node": {
+   "5": {
+    "slacks": {
+     "p": {
+      "max_abs": -9.99990889873043e-09,
+      "sum": -5.759947636337971e-06,
+      "max_net_abs": 3.8354822643113727e-16,
+      "n": 288
+     },
+     "q": {
+      "max_abs": 0.0,
+      "sum": -3.839965090909069e-06,
+      "max_net_abs": 2.076130196971126e-17,
+      "n": 288
+     }
+    },
+    "block_day": {
+     "2030|Spring": {
+      "cohorts": [
+       "1"
+      ],
+      "n_active": 1,
+      "per_cohort": {
+       "1": {
+        "e_available_mwh": 2.6158093643828306,
+        "s_rated_mva": 0.75,
+        "soc_source": "variable",
+        "within_cohort_simultaneity_mwh": 0.005258791424895693,
+        "within_cohort_simultaneity_max_mw": 0.005088956204847403,
+        "energy_balance_residual_max_mwh": 4.741730242660649e-16,
+        "window_margin_min_mwh": -9.923990074156563e-09,
+        "window_fraction_min": 0.09999999622441966,
+        "window_fraction_max": 0.9000000037938507,
+        "circle_margin_min_mva": -6.559457199628582e-09,
+        "closure_residual_mwh": 0.0,
+        "throughput_stored_side_mwh": 4.196250872618013
+       }
+      },
+      "efficiencies_common": true,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "inter_cohort_gross_transfer_mwh": 0.005258791424895693,
+      "inter_cohort_transfer_net_of_within_mwh": 0.0,
+      "conversion_loss_mwh": 0.0003768800521175252,
+      "transfer_hourly_max_mw": 0.005088956204847403,
+      "energy_accounting": {
+       "grid_into_cohorts_mwh": 0.14881549486397994,
+       "conversion_losses_mwh": 0.1488154948639793,
+       "stored_change_mwh": 0.0,
+       "residual_mwh": 6.38378239159465e-16
+      }
+     },
+     "2030|Summer": {
+      "cohorts": [
+       "1"
+      ],
+      "n_active": 1,
+      "per_cohort": {
+       "1": {
+        "e_available_mwh": 2.6158093643828306,
+        "s_rated_mva": 0.75,
+        "soc_source": "variable",
+        "within_cohort_simultaneity_mwh": 0.0055980755117278095,
+        "within_cohort_simultaneity_max_mw": 0.004900423411871162,
+        "energy_balance_residual_max_mwh": 2.220446049250313e-16,
+        "window_margin_min_mwh": -9.935904654589933e-09,
+        "window_fraction_min": 0.09999999620159451,
+        "window_fraction_max": 0.9000000037981206,
+        "circle_margin_min_mva": -6.58864462987907e-09,
+        "closure_residual_mwh": 0.0,
+        "throughput_stored_side_mwh": 5.897744047205407
+       }
+      },
+      "efficiencies_common": true,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "inter_cohort_gross_transfer_mwh": 0.0055980755117278095,
+      "inter_cohort_transfer_net_of_within_mwh": 0.0,
+      "conversion_loss_mwh": 0.0004011954116738269,
+      "transfer_hourly_max_mw": 0.004900423411871162,
+      "energy_accounting": {
+       "grid_into_cohorts_mwh": 0.2091571084782127,
+       "conversion_losses_mwh": 0.20915710847821256,
+       "stored_change_mwh": 0.0,
+       "residual_mwh": 1.3877787807814457e-16
+      }
+     },
+     "2030|Autumn": {
+      "cohorts": [
+       "1"
+      ],
+      "n_active": 1,
+      "per_cohort": {
+       "1": {
+        "e_available_mwh": 2.6158093643828306,
+        "s_rated_mva": 0.75,
+        "soc_source": "variable",
+        "within_cohort_simultaneity_mwh": -1.8587294977296345e-07,
+        "within_cohort_simultaneity_max_mw": 0.0,
+        "energy_balance_residual_max_mwh": 4.530870075838123e-16,
+        "window_margin_min_mwh": -9.918359467064874e-09,
+        "window_fraction_min": 0.09999999621524719,
+        "window_fraction_max": 0.9000000037916982,
+        "circle_margin_min_mva": -6.612858483023842e-09,
+        "closure_residual_mwh": 0.0,
+        "throughput_stored_side_mwh": 9.051269311792199
+       }
+      },
+      "efficiencies_common": true,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "inter_cohort_gross_transfer_mwh": -1.8587294977296345e-07,
+      "inter_cohort_transfer_net_of_within_mwh": 0.0,
+      "conversion_loss_mwh": -1.3320894733729066e-08,
+      "transfer_hourly_max_mw": -1.8325870377945188e-09,
+      "energy_accounting": {
+       "grid_into_cohorts_mwh": 0.32099346837696197,
+       "conversion_losses_mwh": 0.3209934683769608,
+       "stored_change_mwh": 0.0,
+       "residual_mwh": 1.1657341758564144e-15
+      }
+     },
+     "2030|Winter": {
+      "cohorts": [
+       "1"
+      ],
+      "n_active": 1,
+      "per_cohort": {
+       "1": {
+        "e_available_mwh": 2.6158093643828306,
+        "s_rated_mva": 0.75,
+        "soc_source": "variable",
+        "within_cohort_simultaneity_mwh": -2.0859993663151037e-07,
+        "within_cohort_simultaneity_max_mw": 0.0,
+        "energy_balance_residual_max_mwh": 2.220446049250313e-16,
+        "window_margin_min_mwh": -9.865844585732475e-09,
+        "window_fraction_min": 0.09999999628519225,
+        "window_fraction_max": 0.9000000037716223,
+        "circle_margin_min_mva": -6.615310965685239e-09,
+        "closure_residual_mwh": 0.0,
+        "throughput_stored_side_mwh": 9.869755977633972
+       }
+      },
+      "efficiencies_common": true,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "inter_cohort_gross_transfer_mwh": -2.0859993663151037e-07,
+      "inter_cohort_transfer_net_of_within_mwh": 0.0,
+      "conversion_loss_mwh": -1.4949662125258266e-08,
+      "transfer_hourly_max_mw": -7.1662335127515684e-09,
+      "energy_accounting": {
+       "grid_into_cohorts_mwh": 0.35002021199031835,
+       "conversion_losses_mwh": 0.3500202119903184,
+       "stored_change_mwh": 0.0,
+       "residual_mwh": -5.551115123125783e-17
+      }
+     },
+     "2035|Spring": {
+      "cohorts": [
+       "1"
+      ],
+      "n_active": 1,
+      "per_cohort": {
+       "1": {
+        "e_available_mwh": 2.293003448430185,
+        "s_rated_mva": 0.75,
+        "soc_source": "variable",
+        "within_cohort_simultaneity_mwh": 0.003137603912460104,
+        "within_cohort_simultaneity_max_mw": 0.0011292371050741722,
+        "energy_balance_residual_max_mwh": 4.440892098500626e-16,
+        "window_margin_min_mwh": -9.888681873349014e-09,
+        "window_fraction_min": 0.09999999570198241,
+        "window_fraction_max": 0.9000000043125456,
+        "circle_margin_min_mva": -6.579269018480716e-09,
+        "closure_residual_mwh": 0.0,
+        "throughput_stored_side_mwh": 3.6753468302710903
+       }
+      },
+      "efficiencies_common": true,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "inter_cohort_gross_transfer_mwh": 0.003137603912460104,
+      "inter_cohort_transfer_net_of_within_mwh": 0.0,
+      "conversion_loss_mwh": 0.00022486161372630779,
+      "transfer_hourly_max_mw": 0.0011292371050741722,
+      "energy_accounting": {
+       "grid_into_cohorts_mwh": 0.13034219686734583,
+       "conversion_losses_mwh": 0.13034219686734605,
+       "stored_change_mwh": 0.0,
+       "residual_mwh": -2.220446049250313e-16
+      }
+     },
+     "2035|Summer": {
+      "cohorts": [
+       "1"
+      ],
+      "n_active": 1,
+      "per_cohort": {
+       "1": {
+        "e_available_mwh": 2.293003448430185,
+        "s_rated_mva": 0.75,
+        "soc_source": "variable",
+        "within_cohort_simultaneity_mwh": 0.01071716167782366,
+        "within_cohort_simultaneity_max_mw": 0.007237737572567889,
+        "energy_balance_residual_max_mwh": 3.2707330225277553e-16,
+        "window_margin_min_mwh": -9.927023619793474e-09,
+        "window_fraction_min": 0.09999999567073324,
+        "window_fraction_max": 0.9000000043106006,
+        "circle_margin_min_mva": -6.5813842153872315e-09,
+        "closure_residual_mwh": 0.0,
+        "throughput_stored_side_mwh": 4.00595013929309
+       }
+      },
+      "efficiencies_common": true,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "inter_cohort_gross_transfer_mwh": 0.01071716167782366,
+      "inter_cohort_transfer_net_of_within_mwh": 0.0,
+      "conversion_loss_mwh": 0.0007680632535773634,
+      "transfer_hourly_max_mw": 0.007237737572567889,
+      "energy_accounting": {
+       "grid_into_cohorts_mwh": 0.14206668535224937,
+       "conversion_losses_mwh": 0.14206668535224995,
+       "stored_change_mwh": 0.0,
+       "residual_mwh": -5.828670879282072e-16
+      }
+     },
+     "2035|Autumn": {
+      "cohorts": [
+       "1"
+      ],
+      "n_active": 1,
+      "per_cohort": {
+       "1": {
+        "e_available_mwh": 2.293003448430185,
+        "s_rated_mva": 0.75,
+        "soc_source": "variable",
+        "within_cohort_simultaneity_mwh": 0.007851510154684927,
+        "within_cohort_simultaneity_max_mw": 0.00723776028567669,
+        "energy_balance_residual_max_mwh": 4.842169556661492e-16,
+        "window_margin_min_mwh": -9.923090155128378e-09,
+        "window_fraction_min": 0.09999999567244866,
+        "window_fraction_max": 0.9000000043186347,
+        "circle_margin_min_mva": -6.559857990140472e-09,
+        "closure_residual_mwh": 0.0,
+        "throughput_stored_side_mwh": 8.626216220418716
+       }
+      },
+      "efficiencies_common": true,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "inter_cohort_gross_transfer_mwh": 0.007851510154684927,
+      "inter_cohort_transfer_net_of_within_mwh": 0.0,
+      "conversion_loss_mwh": 0.0005626915610857539,
+      "transfer_hourly_max_mw": 0.00723776028567669,
+      "energy_accounting": {
+       "grid_into_cohorts_mwh": 0.30591942060041644,
+       "conversion_losses_mwh": 0.30591942060041677,
+       "stored_change_mwh": 0.0,
+       "residual_mwh": -3.3306690738754696e-16
+      }
+     },
+     "2035|Winter": {
+      "cohorts": [
+       "1"
+      ],
+      "n_active": 1,
+      "per_cohort": {
+       "1": {
+        "e_available_mwh": 2.293003448430185,
+        "s_rated_mva": 0.75,
+        "soc_source": "variable",
+        "within_cohort_simultaneity_mwh": 0.00752830832348567,
+        "within_cohort_simultaneity_max_mw": 0.0072377511760526375,
+        "energy_balance_residual_max_mwh": 3.3306690738754696e-16,
+        "window_margin_min_mwh": -9.915391174786237e-09,
+        "window_fraction_min": 0.09999999567859018,
+        "window_fraction_max": 0.9000000043241938,
+        "circle_margin_min_mva": -6.612800751426562e-09,
+        "closure_residual_mwh": 0.0,
+        "throughput_stored_side_mwh": 10.194489333526722
+       }
+      },
+      "efficiencies_common": true,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "inter_cohort_gross_transfer_mwh": 0.00752830832348567,
+      "inter_cohort_transfer_net_of_within_mwh": 0.0,
+      "conversion_loss_mwh": 0.0005395287631831404,
+      "transfer_hourly_max_mw": 0.0072377511760526375,
+      "energy_accounting": {
+       "grid_into_cohorts_mwh": 0.3615365289415667,
+       "conversion_losses_mwh": 0.36153652894156674,
+       "stored_change_mwh": 0.0,
+       "residual_mwh": -5.551115123125783e-17
+      }
+     }
+    }
+   },
+   "7": {
+    "slacks": {
+     "p": {
+      "max_abs": -9.999909090909091e-09,
+      "sum": -5.75994763636363e-06,
+      "max_net_abs": 0.0,
+      "n": 288
+     },
+     "q": {
+      "max_abs": 0.0,
+      "sum": 0.0,
+      "max_net_abs": 0.0,
+      "n": 288
+     }
+    },
+    "block_day": {}
+   },
+   "9": {
+    "slacks": {
+     "p": {
+      "max_abs": -9.999909090909091e-09,
+      "sum": -5.75994763636363e-06,
+      "max_net_abs": 0.0,
+      "n": 288
+     },
+     "q": {
+      "max_abs": 0.0,
+      "sum": 0.0,
+      "max_net_abs": 0.0,
+      "n": 288
+     }
+    },
+    "block_day": {}
+   }
+  },
+  "network": {
+   "closure_slack_max_mwh": 0.0,
+   "sess_comp_inactive_total": 1344,
+   "per_block": {
+    "TSO|2025|Spring": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 72,
+     "sess_comp_built": 72
+    },
+    "TSO|2025|Summer": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 72,
+     "sess_comp_built": 72
+    },
+    "TSO|2025|Autumn": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 72,
+     "sess_comp_built": 72
+    },
+    "TSO|2025|Winter": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 72,
+     "sess_comp_built": 72
+    },
+    "TSO|2030|Spring": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 48,
+     "sess_comp_built": 72
+    },
+    "TSO|2030|Summer": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 48,
+     "sess_comp_built": 72
+    },
+    "TSO|2030|Autumn": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 48,
+     "sess_comp_built": 72
+    },
+    "TSO|2030|Winter": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 48,
+     "sess_comp_built": 72
+    },
+    "TSO|2035|Spring": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 48,
+     "sess_comp_built": 72
+    },
+    "TSO|2035|Summer": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 48,
+     "sess_comp_built": 72
+    },
+    "TSO|2035|Autumn": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 48,
+     "sess_comp_built": 72
+    },
+    "TSO|2035|Winter": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 6,
+     "sess_comp_inactive": 48,
+     "sess_comp_built": 72
+    },
+    "DSO5|2025|Spring": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO5|2025|Summer": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO5|2025|Autumn": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO5|2025|Winter": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO5|2030|Spring": {
+     "closure_slack_max_mwh": -9.99908203733846e-07,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 0,
+     "sess_comp_built": 24
+    },
+    "DSO5|2030|Summer": {
+     "closure_slack_max_mwh": -9.999083091145332e-07,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 0,
+     "sess_comp_built": 24
+    },
+    "DSO5|2030|Autumn": {
+     "closure_slack_max_mwh": -9.99908864942492e-07,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 0,
+     "sess_comp_built": 24
+    },
+    "DSO5|2030|Winter": {
+     "closure_slack_max_mwh": -9.999088821239783e-07,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 0,
+     "sess_comp_built": 24
+    },
+    "DSO5|2035|Spring": {
+     "closure_slack_max_mwh": -9.9990835368245e-07,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 0,
+     "sess_comp_built": 24
+    },
+    "DSO5|2035|Summer": {
+     "closure_slack_max_mwh": -9.999083609391562e-07,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 0,
+     "sess_comp_built": 24
+    },
+    "DSO5|2035|Autumn": {
+     "closure_slack_max_mwh": -9.999087143066746e-07,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 0,
+     "sess_comp_built": 24
+    },
+    "DSO5|2035|Winter": {
+     "closure_slack_max_mwh": -9.999088714473702e-07,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 0,
+     "sess_comp_built": 24
+    },
+    "DSO7|2025|Spring": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2025|Summer": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2025|Autumn": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2025|Winter": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2030|Spring": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2030|Summer": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2030|Autumn": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2030|Winter": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2035|Spring": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2035|Summer": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2035|Autumn": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO7|2035|Winter": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2025|Spring": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2025|Summer": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2025|Autumn": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2025|Winter": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2030|Spring": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2030|Summer": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2030|Autumn": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2030|Winter": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2035|Spring": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2035|Summer": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2035|Autumn": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    },
+    "DSO9|2035|Winter": {
+     "closure_slack_max_mwh": 0.0,
+     "closure_slack_entries": 2,
+     "sess_comp_inactive": 24,
+     "sess_comp_built": 24
+    }
+   }
+  }
+ },
+ "salvage_objective_kappa": {
+  "5": null,
+  "7": null,
+  "9": null
+ },
+ "priced_residual_pr": {
+  "value_terminal_cycle": null,
+  "label": "mixed-convention reporting field, read by no acceptance test",
+  "note": "present only on entries declaring the per-scenario coupling"
+ },
+ "recourse_components": {
+  "gross_operational_cost": 811200915.5447103,
+  "gross_operational_cost_including_settlement": 811200930.4865738,
+  "interface_settlement_tso": -1295630351.9461985,
+  "interface_settlement_total": 14.941863536834717,
+  "interface_settlement_contracted_tso": -1295630351.9461985,
+  "interface_settlement_contracted_total": 14.941863536834717,
+  "interface_settlement_deviation_tso": 0.0,
+  "interface_settlement_deviation_total": 0.0,
+  "interface_settlement_covariance_total": 0.0,
+  "interface_settlement_identity_residual": 14.941863536834717,
+  "voltage_pin_tso": 0.0,
+  "voltage_pin_total": 0.0,
+  "terminal_salvage_value": 33174.01580941728,
+  "net_operational_recourse": 811167741.5289009,
+  "detector_penalty_total": -13023.724039963923,
+  "economic_recourse_all_D_excluded": 811180765.2529408,
+  "economic_recourse_voltage_excluded": 811179797.5803673
+ },
+ "checks": {
+  "flex_split_reconciles_with_total_flex_cost": true,
+  "flex_split_readback_ok": true,
+  "kappa_equals_a_over_sigma_where_built": true,
+  "kappa_built_iff_tv_declared": true,
+  "leak_within_ceiling": false
+ }
+}
