@@ -58,8 +58,9 @@ Objective: F = I(x) + gross − TV credit (€ total discounted planning cost; s
   and SoH produced from records (`ms_figures_v1/`); corrections — exit cap 300 (not 500), penalty-freezing rule, ε^F =
   max of three terms (17,494.05 €, settled side at K 175), physical-limit gates on settled EV runs only. **SP runs end with
   a per-scenario interface mismatch plateau of 110–124 kW at one DN5 point** (RMS 2.6–3.9 kW; priced-residual
-  differences ≤ 2.2 k€ ≪ 163 k€; cause not diagnosed) — disclosure with the Expert. No centralized check with storage
-  (step 5 never run). Result files > ≈ 50 MB stay out of git.
+  differences ≤ 2.2 k€ ≪ 163 k€; cause not diagnosed) — **disclosed as stated (Expert, 2026-12-03), no location run**;
+  physical-limit gates stated as settled-EV only. No centralized check with storage — **stated as a limitation; step 5
+  not ordered. S56 closed; no further runs.** Result files > ≈ 50 MB stay out of git.
 
 ---
 
