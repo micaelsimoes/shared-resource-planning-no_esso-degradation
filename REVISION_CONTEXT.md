@@ -39,9 +39,12 @@ Objective: F = I(x) + gross − TV credit (€ total discounted planning cost; s
   no-TV leak (97–173 €) are disclosed; formulation unchanged.
 - **Calibration (a)** (spec v5 `3f7246f9`, 2026-11-30): both blocks entered the allowance but did not settle; the frozen
   ΔP ω-RMS proposal was insufficient on A. **Expert: no SP stopping criterion; every SP evaluation runs to K = 300.**
-- **Next (author decision 2026-11-30):** SP at 2× only, three runs in order x0 → n5_y2030_p1_e4 → n7_y2025_p0.25_e1,
-  each launch named by the author, re-priced after the first (projected 25.6–37.7 h each); wait-and-see bracket at 2×
-  concurrently if memory allows. Result files > ≈ 50 MB stay out of git.
+- **SP at 2× (done 2026-12-03; `P5_15_S56_SP_REPORT.md`):** within-SP ΔF vs x0 — n5_y2030_p1_e4 **−163.0 k€** (EV
+  −182.4 k€), reference unit −10.0 k€ (unresolved at R; EV −21.9 k€); n7 − n5 +153.0 k€; ranking as in EV. SP and EV
+  levels are never differenced (prices vary by scenario with scenario-adaptive recourse → SP − EV unsigned; x0 SP is
+  3.82 M€ below EV). Walls 18.0–19.7 h per evaluation.
+- **Next:** author decisions on the dependence stress test (≈ 37–39 h) and the 2× wait-and-see bracket (build + disk
+  via solver-log compression); Expert confirmation of the SP reporting forms. Result files > ≈ 50 MB stay out of git.
 
 ---
 
