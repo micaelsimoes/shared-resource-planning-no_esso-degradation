@@ -54,7 +54,12 @@ Objective: F = I(x) + gross − TV credit (€ total discounted planning cost; s
   author's named order.** T6 reading confirmed by the Expert (unit's 5/8 % cells 'not established (fixed operation)';
   break-even 'at least 3.3 %'); T3 labels 'Cycling and calendar aging' / 'Cycling aging only' / 'No aging'. **Final
   tables: `manuscript_tables_v4/tables.md`** (values identical to v3). Note wording is the manuscript pass's.
-  Result files > ≈ 50 MB stay out of git.
+- **Manuscript-pass answers (2026-12-03; `P5_15_S56_MANUSCRIPT_PASS_ANSWERS.md`):** figures of the unit's stored energy
+  and SoH produced from records (`ms_figures_v1/`); corrections — exit cap 300 (not 500), penalty-freezing rule, ε^F =
+  max of three terms (17,494.05 €, settled side at K 175), physical-limit gates on settled EV runs only. **SP runs end with
+  a per-scenario interface mismatch plateau of 110–124 kW at one DN5 point** (RMS 2.6–3.9 kW; priced-residual
+  differences ≤ 2.2 k€ ≪ 163 k€; cause not diagnosed) — disclosure with the Expert. No centralized check with storage
+  (step 5 never run). Result files > ≈ 50 MB stay out of git.
 
 ---
 
