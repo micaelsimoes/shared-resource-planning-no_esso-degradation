@@ -314,10 +314,22 @@ def main(argv=None):
                abs(margin + dF) <= 1e-9 * max(1.0, abs(margin)), [margin, -dF])
             ck(f'{r["label"]}: value_i equals the task form gross(x0) - gross(x) + TV(x) (TV(x0) = 0)',
                v_i == v_task or abs(v_i - v_task) <= 1e-6, [v_i, v_task])
+            # Scoped per arm (D1d fix): the D-consistency clause compares D solved with the CYCLING-LAW D from the
+            # cohort's own throughput; the no_ageing arm's D row is 'D == 0' by design (D1a check 1), so for an arm
+            # whose variant has ageing_enabled False the clause is D solved == 0 exactly in every block instead.
+            ageing_off = (r['model_variant_arm'] or {}).get('ageing_enabled') is False
+            d_clause = ((lambda b: b['D_solved'] == 0.0) if ageing_off
+                        else (lambda b: b['D_abs_diff_own_throughput'] <= 1e-9))
             ck(f'{r["label"]}: ageing columns computed from preserved artefacts (one live cohort, node 7 / 2025; '
-               f'three blocks; E_rated = 1 MWh derived; D solved = D from own throughput <= 1e-9)',
+               f'three blocks; E_rated = 1 MWh derived; '
+               + ('D solved == 0 exactly (ageing off: D row is D == 0)' if ageing_off
+                  else 'D solved = D from own throughput <= 1e-9') + ')',
                'error' not in ag and all(abs(b['e_rated_mwh_derived'] - 1.0) <= 1e-9 for b in ag['blocks'])
-               and all(b['D_abs_diff_own_throughput'] <= 1e-9 for b in ag['blocks']), ag.get('error'))
+               and all(d_clause(b) for b in ag['blocks']),
+               ag.get('error') or {'ageing_off': ageing_off,
+                                   'D_solved': [b['D_solved'] for b in ag.get('blocks') or []],
+                                   'D_abs_diff_own_throughput': [b['D_abs_diff_own_throughput']
+                                                                 for b in ag.get('blocks') or []]})
             ck(f'{r["label"]}: min SoH (breakdown) equals the SoH-floor sidecar minimum at K (1e-9)',
                _fin(ag.get('min_soh')) and _fin(ag['sidecar'].get('min_soh'))
                and abs(ag['min_soh'] - ag['sidecar']['min_soh']) <= 1e-9 and ag['sidecar']['cycle'] == r['K'],
