@@ -168,7 +168,7 @@ Author's six points: (1) option (a) per-scenario coupling, P/Q/V consistent per 
 - [ ] **D1b. Predictions** (Planner, committed before launch) → **command to the author** (≈ 2.5 h, under 4 h)
 - [ ] **D1c. Run (author)** → **D1d. evaluation** (value, value − I, EFC/day, min SoH; TV convention stated)
 - [ ] **D2. Discount-rate repricing, zero-solve** (Worker): x0, n7_y2025_p0.25_e1, n5_y2030_p1_e4 at 2× from their settled records, r ∈ {0, 2, 5, 8 %}, fixed operation (W153 method); I(r), TV(r) from the code — **active (Worker)**
-- [ ] **D3. Manuscript tables** (six; Planner, after D1d and D2) → **STOP — numbers frozen; report to the author**
+- [ ] **D3. Manuscript tables** — generator `p515_s56_manuscript_tables.py` (Worker, zero solves; every cell traced to a committed artefact + sha256, formulas stored): T1 price ladder, T2 selected plan + set + budget note, T4 SP vs EV, T5 TV conventions now — **active (Worker)**; T3 degradation ladder after D1d, T6 discount after D2 → **STOP — numbers frozen; report to the author**
 - [x] **Expert handback** `P5_15_S56_EXPERT_HANDBACK_2026-11-29.md`: decisions — (1) 2× baseline framing, (2) no-TV leak: disclose vs row-tolerance option, (3) P1 reading, (4) TV convention disclosure + (iv) exactness on the converter ruling; SP hours after calibration (a)
 - **Expert rulings on the 2026-11-29 handback (`b033eacb`), received 2026-11-29 (verbatim in substance):**
   1. **Framing (a) as amended.** Headline = the price ladder: storage enters the plan **between 1.5× and 2×** (break-even stated only so). **2× is the reference case** for the timing, staging and uncertainty analysis (where a plan exists); 1× keeps the label **"data-based"**. **Do not call 2× the baseline** unless a source for that price level is cited
