@@ -20,7 +20,7 @@ authority is `PLANNER_BRIEF_2026-09-13.md` with its Addenda 1–86, and the real
 
 ---
 
-# CURRENT STATE — S56 (2026-12-03): EV and SP results in; degradation ladder and discount repricing, then numbers frozen
+# CURRENT STATE — S56 (2026-12-03): numbers frozen; six manuscript tables emitted
 
 Order and step log: `TASKS.md` (S56 section, 6a–6g and the Expert rulings of 2026-11-29). Latest reports:
 `P5_15_S56_REPORT_ii.md`, `P5_15_S56_RUN1_EVAL_REPORT.md`, `P5_15_S56_EXPERT_HANDBACK_2026-11-29.md`.
@@ -46,10 +46,12 @@ Objective: F = I(x) + gross − TV credit (€ total discounted planning cost; s
 - **Author decisions (2026-12-03):** dependence stress test and wait-and-see bracket **not run** — independence of the
   price and operation scenario families, and the scenario-common storage schedule, are stated as limitations. The
   Expert confirmed the four SP reporting forms.
-- **Numbers freeze after one item:** (D1) degradation ladder in the corrected EV model at 2× — reference unit with no
-  ageing and with cycling only, against its settled baseline record (≈ 2.5 h, author's Terminal); (D2) zero-solve
-  discount-rate repricing (0/2/5/8 %) of x0, the unit and the selected plan at fixed operation. Then the six manuscript
-  tables only. **No further runs without the author's named order.** Result files > ≈ 50 MB stay out of git.
+- **Numbers FROZEN (2026-12-03; `P5_15_S56_FROZEN_NUMBERS_REPORT.md`; tables `manuscript_tables_v3/`, every cell
+  sourced).** Degradation ladder at 2× (reference unit, EV, settled; Value − I vs x0): case-file ageing +21.9 k€,
+  cycling only +68.4 k€, no ageing +111.8 k€ (EFC/day 0.85 / 1.23 / 1.35; min SoH 0.70 / 0.83 / 1.0). Discount rate
+  at 2×, fixed operation (one-sided vs x0): selected plan beats x0 at 0/2/5/8 % (−273.8 / −182.4 / −85.7 / −22.7 k€);
+  unit −60.0 / −21.9 / +23.8 / +59.0 k€ (break-even ≥ 3.3 %); I(selected; 0 %) > B. **No further runs without the
+  author's named order.** Open: Expert confirmation of the T6 one-sided reading. Result files > ≈ 50 MB stay out of git.
 
 ---
 
