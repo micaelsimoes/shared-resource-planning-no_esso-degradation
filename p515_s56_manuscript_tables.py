@@ -12,8 +12,10 @@ TABLES
   T1 price ladder (EV, settled)                         built here
   T2 selected plan at 2x, its indistinguishable set,
      the budget note                                    built here
-  T3 degradation ladder (2x EV)                         table_T3: reads data/SRP1/Results/P515S56/degr_ladder_2x_v1*
-                                                        evaluator output; REFUSES while absent (D1d not done)
+  T3 degradation ladder (2x EV)                         built here (D3 part 3) from the D1d evaluator output
+                                                        data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json
+                                                        and its supplement degr_ladder_2x_d1d_supplement_v1/ (commit
+                                                        4bdb46f5); REFUSES while either is absent
   T4 SP vs EV at 2x                                     built here
   T5 TV-convention disclosure                           built here
   T6 discount-rate table (2x EV, fixed operation)       built here (D3 part 2) from
@@ -21,7 +23,15 @@ TABLES
                                                         (D2, commit 864a1b37); REFUSES while that file is absent
   --tables T1,T2,T4,T5,T6 emits that subset. Default: all six (refused while the T3 input is absent).
   --predecessor <tables.json>: records the predecessor output's path and sha256 in tables.json and diffs every cell
-  against it (D3 part 2: v2 records v1).
+  against it (D3 part 2: v2 records v1; D3 part 3: v3 records v2). The checks are those of the CURRENT version: v3
+  admits only added T3 cells, display-only changes of the T5 convention-definition cells, and text equal to the
+  predecessor's text under TEXT_CLEANUP (the v1 -> v2 checks are recorded in v2's tables.json, commit 3e3f4a11).
+
+MANUSCRIPT-FACING TEXT (D3 part 3, Planner ruling): captions, conventions and notes carry no internal plan reference
+(plan section / step / addendum identifiers) and no ruling attribution. TEXT_CLEANUP lists every substring removed from
+the displayed text of the predecessor; each removed attribution is kept in the table's `provenance` in tables.json.
+The T5 convention definitions drop their plan-section pointers through DEF_CUTS (the recorded source text stays in the
+cell's value).
 
 RULES IMPLEMENTED
   * Every number is read from a committed artefact: each source cell records {path, sha256, key_path}; every input file
@@ -54,6 +64,11 @@ every difference is B - A as written):
                        added term is the plan constant -(TV_c(x) - TV_c(y)), SoH-independent under (iii)/(v) (the R-conv
                        identity of phase2x_notv_v1; Advisor); for y = x0 (no storage) TV_c(x0) = 0. Not formed under (ii)
                        (its credit min(rlf, headroom) depends on the SoH path)
+  T3 (D1d output, 2x EV, settled, plan n7_y2025_p0.25_e1, each row against the same settled x0 record):
+                       Value(x) = value_i = gross(x0) - gross(x) + TV(x) (read); Value - I = Value - I(x) (checked equal
+                       to the evaluator's margin and to -dF_set(x - x0)); class = report_class(dF_set(x - x0));
+                       EFC/day, AE (PV-weighted), min SoH, floor binds read; k = N D / (-ln R) of the declared
+                       calibration (checked against the D1a k)
   T6 (D2 output, 2x EV, operation fixed at the 2 % settled dispatch; rate r in {0, 2, 5, 8 %}):
                        F(x; r) = I(x; r) + gross(x; r) - TV(x; r) (read); dF(x - x0; r) = F(x; r) - F(x0; r);
                        Value(x; r) = gross(x0; r) - gross(x; r) + TV(x; r); Value - I = -dF; value/I = Value / I(x; r)
@@ -73,6 +88,13 @@ v2 (part 2: T6 built; T5 corrections):
   python -u p515_s56_manuscript_tables.py --manifest data/SRP1/Results/P515S56/manuscript_tables_v2 \\
       > data/SRP1/Results/P515S56/manuscript_tables_v2_manifest_stdout.log \\
       2> data/SRP1/Results/P515S56/manuscript_tables_v2_manifest_stderr.log
+v3 (part 3: T3 built; manuscript-facing text cleanup):
+  python -u p515_s56_manuscript_tables.py --out data/SRP1/Results/P515S56/manuscript_tables_v3 \\
+      --predecessor data/SRP1/Results/P515S56/manuscript_tables_v2/tables.json \\
+      > data/SRP1/Results/P515S56/manuscript_tables_v3_stdout.log 2> data/SRP1/Results/P515S56/manuscript_tables_v3_stderr.log
+  python -u p515_s56_manuscript_tables.py --manifest data/SRP1/Results/P515S56/manuscript_tables_v3 \\
+      > data/SRP1/Results/P515S56/manuscript_tables_v3_manifest_stdout.log \\
+      2> data/SRP1/Results/P515S56/manuscript_tables_v3_manifest_stderr.log
 Exit: 0 every check holds; 3 a check failed (outputs written, all_checks_ok false); 2 refused (nothing written).
 """
 import os
@@ -112,7 +134,7 @@ from datetime import datetime, timezone  # noqa: E402
 import gate_result_io  # noqa: E402  (the one writer for check-bearing JSON; stdlib only)
 
 SCRIPT = os.path.basename(os.path.abspath(__file__))
-SCHEMA = 'p515_s56_manuscript_tables_v2'   # v2: T6, T5 corrections, predecessor record
+SCHEMA = 'p515_s56_manuscript_tables_v3'   # v3: T3, manuscript-facing text cleanup (v2: T6, T5 corrections, predecessor)
 REPO = CODE_ROOT
 REL = 'data/SRP1/Results/P515S56'
 ALL_TABLES = ('T1', 'T2', 'T3', 'T4', 'T5', 'T6')
@@ -146,10 +168,14 @@ P = {
     'spc3': f'{REL}/sp2x_v1/compare_n7_three_run/sp_compare.json',
     'notv_pred': f'{REL}/phase2x_notv_v1_predictions.json',
     'd2': f'{REL}/discount_repricing_v1/discount_repricing.json',
+    'd1d': f'{REL}/degr_ladder_2x_eval_v2/degr_ladder_eval.json',
+    'd1d_supp': f'{REL}/degr_ladder_2x_d1d_supplement_v1/degr_ladder_supplement.json',
+    'd1a_models': f'{REL}/degr_ladder_2x_checks_v1/models.json',
+    'd1_pred': f'{REL}/degr_ladder_2x_v1_predictions.json',
 }
 D2_REPORT = 'P5_15_S56_DISCOUNT_REPRICING_REPORT.md'
+D1D_REPORT = 'P5_15_S56_DEGR_LADDER_RESULT_REPORT.md'
 SP_KEYS = {X0: 'sp_x0', C1: 'sp_n5', UNIT: 'sp_n7'}
-T3_GLOB = f'{REL}/degr_ladder_2x_v1*'
 T6_DIR = f'{REL}/discount_repricing_v1'
 GROSS_COMPONENTS = ('generation_cost', 'flexibility_cost_internal', 'load_curtailment_cost', 'res_curtailment_penalty',
                     'ess_usage_cost', 'detector_penalty_total')
@@ -170,6 +196,10 @@ FORMULAS = {
     'T6_value': 'Value(x; r) = gross(x0; r) - gross(x; r) + TV(x; r)',
     'T6_value_minus_I': 'Value(x; r) - I(x; r) (= -dF(x - x0; r))',
     'T6_value_to_cost': 'Value(x; r) / I(x; r)',
+    'T3_value_minus_I': 'Value(x) - I(x), Value = value_i = gross(x0) - gross(x) + TV(x) (D1d evaluator); = -dF_set(x - x0)',
+    'T3_k': 'k = N D / (-ln R): N cycles to end of life at depth of discharge D, end-of-life retention R (declared '
+            'calibration)',
+    'T3_ladder_step': 'Value - I of the upper row minus Value - I of the lower row (= F_set(lower) - F_set(upper), same x0)',
 }
 CHECKS = []
 REPRO = []
@@ -791,8 +821,10 @@ def tv2_comparison(x, ref, where, conv):
 
 
 # D3 part 2: qualifiers removed from the displayed convention definitions (recorded source text kept in the cell)
-DEF_CUTS = {'v_remaining_life_plus_converter': ('INFORMATION ONLY: ', ' at fixed dispatch'),
-            'no_tv': (', fixed dispatch',)}
+# D3 part 3: the plan-section pointers are removed as well (manuscript-facing text; Planner ruling)
+DEF_CUTS = {'v_remaining_life_plus_converter': ('INFORMATION ONLY: ', ' at fixed dispatch',
+                                                ' (plan v4.1 section 3a.2 convention)'),
+            'no_tv': (', fixed dispatch', ' (section 3a.4(a))')}
 
 
 def reopt_by_plan_constant(which, conv, check_only=False):
@@ -828,10 +860,11 @@ def table_T5():
         if cuts:
             CELLS[c]['display'] = txt
             CELLS[c]['display_rule'] = ('source text with the recorded qualifiers removed (the definition describes '
-                                        'the convention only; rows say fixed dispatch vs re-optimised)')
+                                        'the convention only; rows say fixed dispatch vs re-optimised) and, from v3, '
+                                        'the internal plan-section pointer removed (manuscript-facing text)')
             CELLS[c]['removed'] = list(cuts)
-        ck(f'T5 definition {conv}: displayed text names neither "fixed dispatch" nor "INFORMATION ONLY"',
-           'fixed dispatch' not in txt and 'INFORMATION ONLY' not in txt, txt)
+        ck(f'T5 definition {conv}: displayed text names neither "fixed dispatch" nor "INFORMATION ONLY" nor a plan '
+           f'section', 'fixed dispatch' not in txt and 'INFORMATION ONLY' not in txt and 'section' not in txt, txt)
         defs.append(f'{CONV_HEAD[conv]}: {txt}')
     # per-evaluation table (v1) entry of the settled selected plan
     pet = tv1['per_evaluation_table']
@@ -1006,15 +1039,16 @@ def table_T5():
             'columns': ['quantity', *[CONV_HEAD[c] for c in CONVS]], 'rows': rows, 'footnotes': foot}
 
 
-# ---- T3 (input produced by D1d; not yet present) / T6 (D2 output) ---------------------------------------------------
-T3_IMPLEMENTED = False      # set True once table_T3 builds from the D1d evaluator output
+# ---- T3 (D1d output) / T6 (D2 output) ------------------------------------------------------------------------------
+T3_IMPLEMENTED = True       # D3 part 3: table_T3 builds from the D1d evaluator output and its supplement
 T6_IMPLEMENTED = True       # D3 part 2: table_T6 builds from the D2 repricing output (discount_repricing_v1)
+T3_ARMS = ('baseline', 'cycling_only', 'no_ageing')   # the evaluator's arm keys (record labels; never displayed)
+T3_ROW = {'baseline': 'cycling and calendar ageing (case file)', 'cycling_only': 'cycling ageing only',
+          'no_ageing': 'no ageing'}
 
 
 def t3_inputs():
-    hits = sorted(h for h in glob.glob(os.path.join(REPO, T3_GLOB))
-                  if glob.glob(os.path.join(h, '**', '*.json'), recursive=True) and h.endswith('_eval'))
-    return [os.path.relpath(h, REPO) for h in hits]
+    return [P[k] for k in ('d1d', 'd1d_supp') if os.path.isfile(os.path.join(REPO, P[k]))]
 
 
 def t6_inputs():
@@ -1022,13 +1056,223 @@ def t6_inputs():
     return sorted(os.path.relpath(p, REPO) for p in glob.glob(os.path.join(d, '*.json'))) if os.path.isdir(d) else []
 
 
+def t3_precheck():
+    if len(t3_inputs()) != 2:
+        raise Refused(f'T3 (degradation ladder) requested, but {P["d1d"]} and/or {P["d1d_supp"]} is absent (step D1d '
+                      f'not done). Emit the available subset with --tables T1,T2,T4,T5,T6.')
+
+
+def e2(v):
+    """2-significant-decimal scientific text in the T4 note's form: leading minus U+2212, exponent without zero padding
+    (e.g. −5.06e-36, 1.52e-4)."""
+    m, e = f'{v:.2e}'.split('e')
+    return f'{m.replace("-", "−")}e{int(e)}'
+
+
 def table_T3():
-    found = t3_inputs()
-    if not found:
-        raise Refused(f'T3 (degradation ladder) requested, but no evaluator output exists under {T3_GLOB}_eval/ '
-                      f'(step D1d not done). Emit the available subset with --tables T1,T2,T4,T5,T6.')
-    raise Refused(f'T3 inputs now exist ({found}); the T3 builder is to be written against the evaluator\'s schema '
-                  f'(D3 part 2). Nothing written.')
+    """Degradation ladder at 2x (reference case), EV, settled: the reference unit n7_y2025_p0.25_e1 under the case-file
+    ageing (cycling + calendar), cycling ageing only and no ageing, each against the same settled x0 record (D1d
+    evaluator output + supplement, commit 4bdb46f5). Form of the earlier manuscript ageing table (Value, Value - I,
+    EFC/day, AE, floor binds) with the class vs x0 and min SoH added."""
+    import math
+    t3_precheck()
+    rel, srel, mrel = P['d1d'], P['d1d_supp'], P['d1a_models']
+    ev, sp, md = jload(rel), jload(srel), jload(mrel)
+    ck('T3 D1d evaluator: 30/30 checks, none failed, no error, not a dry run, every guard verified at 0, pickle 0',
+       ev['n_checks'] == 30 and ev['n_failed'] == 0 and 'error' not in ev and ev['dry_run'] is False
+       and all(not g['verify_0'] for g in ev['guards'].values()) and ev['pickle_counts'] == {'load': 0, 'loads': 0},
+       {k: ev.get(k) for k in ('n_checks', 'n_failed', 'dry_run')})
+    ck('T3 D1d supplement: 25/25 checks, none failed, guard verified at 0, pickle 0; predictions M, S1, S2 HELD',
+       sp['n_checks'] == 25 and sp['n_failed'] == 0 and not sp['guard_verify_0']
+       and sp['pickle_counts'] == {'load': 0, 'loads': 0}
+       and all(sp['predictions_scored'][k]['outcome'] == 'HELD' for k in ('M', 'S1', 'S2')),
+       {k: sp['predictions_scored'][k]['outcome'] for k in sp['predictions_scored']})
+    ck('T3 supplement read this evaluator output (sha256 recorded in the supplement == the input)',
+       sp['inputs']['eval']['path'] == rel and sp['inputs']['eval']['sha256'] == INPUTS[rel]['sha256'])
+    ck('T3 D1a models check: 65/65, all pass', md['summary']['all_pass'] is True and md['summary']['n_pass'] == 65)
+    idx = {t['arm']: i for i, t in enumerate(ev['table'])}
+    ridx = {r['label']: i for i, r in enumerate(ev['rows'])}
+    ck('T3 evaluator rows: exactly the arms baseline, no_ageing, cycling_only, plan n7_y2025_p0.25_e1',
+       sorted(idx) == sorted(T3_ARMS) and sorted(ridx) == sorted(T3_ARMS)
+       and all(t['plan'] == UNIT for t in ev['table']), sorted(idx))
+    # instance identity: the case-file row and x0 are the 2x settled records T1 reads
+    sbl = jload(P['ladder15'])['extra']['settled_by_level']['2.0']
+    dfx = jload(P['ladder15'])['extra']['dF_set_vs_x0_by_level']['2.0']
+    b_row, x_row = ev['rows'][ridx['baseline']], ev['x0']
+    ck('T3 instance: the case-file row and x0 are the 2x settled records of T1 (same eval dirs, same F_set)',
+       b_row['eval_dir'] == sbl[UNIT]['eval_dir'] and x_row['eval_dir'] == sbl[X0]['eval_dir']
+       and b_row['F_set'] == sbl[UNIT]['F_set'] and x_row['F_set'] == sbl[X0]['F_set'],
+       {'baseline': (b_row['eval_dir'], sbl[UNIT]['eval_dir']), 'x0': (x_row['eval_dir'], sbl[X0]['eval_dir'])})
+    ck('T3 case-file row: dF_set(unit - x0) == the 2x ladder value (float equality)',
+       ev['table'][idx['baseline']]['dF_set_vs_x0'] == dfx[UNIT], [ev['table'][idx['baseline']]['dF_set_vs_x0'],
+                                                                   dfx[UNIT]])
+    instance = {T3_ROW[a]: {f: ev['rows'][ridx[a]][f] for f in ('eval_dir', 'eval_key', 'record_sha256',
+                                                                'candidate_key', 'model_variant_record')}
+                for a in T3_ARMS}
+    instance['x0 (reference)'] = {f: x_row[f] for f in ('eval_dir', 'eval_key', 'record_sha256', 'candidate_key')}
+    # ageing settings: declared calibration, k by formula (checked against D1a), per-arm phi / D-row form from D1a
+    cal = ['ess_ageing_baseline_declared', 'calibration']
+    Nc = src_cell('T3.cal.cycles_n', rel, cal + ['cycles_n'], note='cycles to end of life (declared calibration)')
+    Dc = src_cell('T3.cal.reference_dod_d', rel, cal + ['reference_dod_d'], note='reference depth of discharge')
+    Rc = src_cell('T3.cal.eol_retention_r', rel, cal + ['eol_retention_r'], note='end-of-life retention')
+    phi_case = src_cell('T3.cal.calendar_retention_per_year', rel, ['ess_ageing_baseline_declared',
+                                                                     'calendar_retention_per_year'])
+    smin = src_cell('T3.cal.minimum_soh', rel, ['ess_ageing_baseline_declared', 'minimum_soh'])
+    kc = fx_cell('T3.k', FORMULAS['T3_k'], {'N': Nc, 'D': Dc, 'R': Rc}, V(Nc) * V(Dc) / (-math.log(V(Rc))))
+    kd = src_cell('T3.k_D1a', mrel, ['k_from_formula'], note='k of the D1a model check (same formula)')
+    ck('T3 k = N D / (-ln R) equals the D1a k (relative 1e-12) and rounds to 35,851',
+       abs(V(kc) - V(kd)) <= 1e-12 * V(kd) and round(V(kc)) == 35851, [V(kc), V(kd)])
+    arm_set = {}
+    for a in T3_ARMS:
+        base = ['arms', UNIT, a, 'esso', '7', 'cohorts', '2025', 'triples']
+        trip = dig(md, base)
+        arm_set[a] = {'phi': src_cell(f'T3.set.phi.{a}', mrel, base + ['0', 'phi']),
+                      'd_row_form': src_cell(f'T3.set.d_row_form.{a}', mrel, base + ['0', 'd_row_form']),
+                      'k': src_cell(f'T3.set.k.{a}', mrel, base + ['0', 'k']),
+                      'floor': src_cell(f'T3.set.floor_lower.{a}', mrel, base + ['0', 'floor_lower'])}
+        ck(f'T3 settings {a}: the same phi, D-row form, k and floor in every block of the live cohort; rows active',
+           len({(t['phi'], t['d_row_form'], t['k'], t['floor_lower']) for t in trip.values()}) == 1
+           and all(all(t['rows_active_D_SoH_floor']) for t in trip.values()), trip)
+        if ev['variants'][a] is not None:
+            src_cell(f'T3.set.variant.{a}', rel, ['variants', a])
+    ck('T3 settings: case file phi 0.985 with the cycling law at k; cycling only phi 1 with the same law and k; no '
+       'ageing phi 1 and D == 0; floor 0.70 in every arm (= declared minimum SoH)',
+       V(arm_set['baseline']['phi']) == V(phi_case) == 0.985
+       and V(arm_set['baseline']['d_row_form']) == V(arm_set['cycling_only']['d_row_form']) == 'D * 2kE == 365 n avg'
+       and V(arm_set['baseline']['k']) == V(arm_set['cycling_only']['k']) == V(kd)
+       and V(arm_set['cycling_only']['phi']) == 1.0 and V(arm_set['no_ageing']['phi']) == 1.0
+       and V(arm_set['no_ageing']['d_row_form']) == 'D == 0'
+       and all(V(arm_set[a]['floor']) == V(smin) == 0.7 for a in T3_ARMS),
+       {a: {k: V(c) for k, c in arm_set[a].items()} for a in T3_ARMS})
+    ck('T3 variants: case-file row has none; cycling only = calendar retention 1, ageing on; no ageing = ageing off',
+       ev['variants']['baseline'] is None and ev['variants']['cycling_only']['calendar_retention_per_year'] == 1.0
+       and ev['variants']['cycling_only']['ageing_enabled'] is True
+       and ev['variants']['no_ageing']['ageing_enabled'] is False, ev['variants'])
+    xi = src_cell('T3.x0_variant_identity', mrel, ['x0_variant_identity'])
+    ck('T3 x0 unchanged by the ageing settings: ESSO NL and two stubbed ADMM cycles identical in every variant',
+       all(v['esso_nl_identical'] is True and v['stub_admm_nl_and_diagnostics_identical'] is True
+           for v in V(xi).values()) and {'no_ageing', 'cycling_only'} <= set(V(xi)), V(xi))
+    # rows
+    rows, tv_ids, vp_ids = [], {}, {}
+    for a in T3_ARMS:
+        i = idx[a]
+        kp = ['table', i]
+        val = src_cell(f'T3.value.{a}', rel, kp + ['value_i'], model='EV')
+        Ic = src_cell(f'T3.I.{a}', rel, kp + ['I'], model='EV')
+        vmi = fx_cell(f'T3.vmi.{a}', FORMULAS['T3_value_minus_I'], {'value': val, 'I': Ic}, V(val) - V(Ic))
+        mrec = src_cell(f'T3.aux.margin_recorded.{a}', rel, kp + ['margin_value_minus_I'], model='EV')
+        dF = src_cell(f'T3.dF.{a}', rel, kp + ['dF_set_vs_x0'], model='EV')
+        ck(f'T3 {a}: Value - I == evaluator margin (1e-6 EUR) == -dF_set(x - x0) (1e-6 EUR)',
+           abs(V(vmi) - V(mrec)) <= 1e-6 and abs(V(vmi) + V(dF)) <= 1e-6, [V(vmi), V(mrec), V(dF)])
+        vno = src_cell(f'T3.aux.value_noTV.{a}', rel, kp + ['value_noTV'], model='EV')
+        tv_ids[a] = src_cell(f'T3.TV.{a}', rel, kp + ['TV'], model='EV')
+        ck(f'T3 {a}: |TV| < 1 EUR and Value with TV == Value without TV (exactly)',
+           abs(V(tv_ids[a])) < 1.0 and V(vno) == V(val), [V(tv_ids[a]), V(val), V(vno)])
+        cl = class_cell(f'T3.class.{a}', dF)
+        fr = src_cell(f'T3.aux.frozen_class.{a}', rel, kp + ['class_settled_vs_x0'])
+        ck(f'T3 {a}: report class == the frozen settled classifier class', V(cl) == V(fr), [V(cl), V(fr)])
+        vp_ids[a] = src_cell(f'T3.aux.Vpair.{a}', rel, kp + ['V_pair'])
+        efc = src_cell(f'T3.efc.{a}', rel, kp + ['EFC_per_day_pv'])
+        ae = src_cell(f'T3.ae.{a}', rel, kp + ['AE_pv'])
+        ms = src_cell(f'T3.minsoh.{a}', rel, kp + ['min_soh'])
+        fl = src_cell(f'T3.floor.{a}', rel, kp + ['floor_binds'])
+        for c, dp in ((efc, 4), (ae, 4), (ms, 4)):
+            CELLS[c]['display'] = f'{V(c):.{dp}f}'
+        CELLS[fl]['display'] = str(V(fl))
+        src_cell(f'T3.aux.gross.{a}', rel, kp + ['gross'], model='EV')
+        for j, y in enumerate(('2025', '2030', '2035')):
+            src_cell(f'T3.aux.block.{a}.{y}.efc_per_day', rel, kp + ['per_block', j, 'efc_per_day'])
+            src_cell(f'T3.aux.block.{a}.{y}.soh_end', rel, kp + ['per_block', j, 'soh_end'])
+            ck(f'T3 {a}: per-block entry {j} is block year {y}', ev['table'][i]['per_block'][j]['block_year'] == int(y))
+        src_cell(f'T3.aux.tstep_ratio.{a}', srel, ['convergence', a, 'terminal_step_over_threshold'])
+        src_cell(f'T3.aux.k_star.{a}', srel, ['convergence', a, 'k_star'])
+        rows.append({'label': T3_ROW[a], 'cells': [val, vmi, cl, efc, ae, ms, fl]})
+    src_cell(f'T3.aux.tstep_ratio.{X0}', srel, ['convergence', X0, 'terminal_step_over_threshold'])
+    ck('T3 no-ageing row: SoH 1 in every block (1e-9), AE 1, floor never',
+       all(abs(V(f'T3.aux.block.no_ageing.{y}.soh_end') - 1.0) <= 1e-9 for y in ('2025', '2030', '2035'))
+       and V('T3.ae.no_ageing') == 1.0 and V('T3.floor.no_ageing') == 'never')
+    # ladder steps (aux; in a note), each against the supplement's difference and bar
+    steps = {}
+    for up, lo in (('cycling_only', 'baseline'), ('no_ageing', 'cycling_only')):
+        key = f'{up} - {lo}'
+        st = fx_cell(f'T3.step.{up}_minus_{lo}', FORMULAS['T3_ladder_step'],
+                     {'upper': f'T3.vmi.{up}', 'lower': f'T3.vmi.{lo}'}, V(f'T3.vmi.{up}') - V(f'T3.vmi.{lo}'))
+        sd = src_cell(f'T3.aux.step_recorded.{up}_minus_{lo}', srel, ['ladder_differences', key, 'margin_difference'])
+        vp = src_cell(f'T3.aux.step_Vpair.{up}_minus_{lo}', srel, ['ladder_differences', key, 'V_pair'])
+        ck(f'T3 ladder step {key}: == the supplement difference (1e-6 EUR); > 0 and |step| > R + 3 kEUR',
+           abs(V(st) - V(sd)) <= 1e-6 and V(st) > V('R') + V('BAND'), [V(st), V(sd)])
+        steps[(up, lo)] = (st, vp)
+    vmax = fx_cell('T3.aux.Vpair_max', 'max over the rows of V_pair(x, x0)', {a: vp_ids[a] for a in T3_ARMS},
+                   max(V(c) for c in vp_ids.values()))
+    rmax = fx_cell('T3.aux.tstep_ratio_max', 'max over the rows and x0 of the terminal step / threshold',
+                   {a: f'T3.aux.tstep_ratio.{a}' for a in T3_ARMS + (X0,)},
+                   max(V(f'T3.aux.tstep_ratio.{a}') for a in T3_ARMS + (X0,)))
+    # footnotes, each with its sources
+    es, ss, ms_ = INPUTS[rel]['sha256'], INPUTS[srel]['sha256'], INPUTS[mrel]['sha256']
+
+    def S(*kp):
+        return {'path': rel, 'sha256': es, 'key_path': kp_text(list(kp))}
+
+    def SS(*kp):
+        return {'path': srel, 'sha256': ss, 'key_path': kp_text(list(kp))}
+
+    def SM(*kp):
+        return {'path': mrel, 'sha256': ms_, 'key_path': kp_text(list(kp))}
+    pred_rel = P['d1_pred']
+    register(pred_rel)
+    foot, fsrc = [], []
+
+    foot.append(
+        f'Ageing settings. Cycling and calendar ageing (case file): cycling-ageing calibration C2, k = '
+        f'{fmt(V(kc), 0)} (k = N·D/(−ln R) with N = {V(Nc):,} cycles at depth of discharge {V(Dc)} to retention '
+        f'{V(Rc)}), calendar retention φ_cal = {V(phi_case)} per year, minimum SoH {V(smin):.2f}. Cycling ageing only: '
+        f'the same calibration and minimum SoH, φ_cal = 1 (no calendar fade). No ageing: no capacity fade '
+        f'(degradation fixed at zero, φ_cal = 1, SoH = 1). The rows differ from each other only in these settings: '
+        f'same plan, instance, flexibility price (2×), terminal-value convention and K.')
+    fsrc.append([S('ess_ageing_baseline_declared'), S('variants'), SM('arms', UNIT),
+                 SM('k_from_formula'),
+                 {'path': pred_rel, 'sha256': INPUTS[pred_rel]['sha256'],
+                  'key_path': '/basis/old_ladder_1x_pre_S56', 'note': 'source of the calibration label C2'}])
+    foot.append(
+        f'TV(K) of n7_y2025_p0.25_e1 is numerically zero in every row ({e2(V(tv_ids["baseline"]))}, '
+        f'{e2(V(tv_ids["cycling_only"]))} and {e2(V(tv_ids["no_ageing"]))} €, in row order), so Value is the same '
+        f'with and without the terminal credit.')
+    fsrc.append([S('table', idx[a], 'TV') for a in T3_ARMS] + [S('table', idx[a], 'value_noTV') for a in T3_ARMS])
+    (s1, v1), (s2, v2) = steps[('cycling_only', 'baseline')], steps[('no_ageing', 'cycling_only')]
+    foot.append(
+        f'Value = gross(x0) − gross(x) + TV(x) against the settled x0 evaluation at the same price level; Value − I = '
+        f'−ΔF(x − x0), the margin over the investment cost I = {fmt(V("T3.I.baseline"), 2)} €. Classes at R = '
+        f'{fmt(V("R"), 0)} € with the 3 k€ band; the resolution bars of the differences against x0 are at most '
+        f'{fmt(V(vmax), 2)} €. Steps of the ladder: {fmt(V(s1), 2, True)} € (cycling ageing only against the case-file '
+        f'ageing; bar {fmt(V(v1), 2)} €) and {fmt(V(s2), 2, True)} € (no ageing against cycling ageing only; bar '
+        f'{fmt(V(v2), 2)} €). Every evaluation settled at K = {V("K")} with its terminal step at most '
+        f'{e2(V(rmax))} of its stopping threshold.')
+    fsrc.append([S('table'), SS('ladder_differences'), SS('convergence')])
+    foot.append(
+        'x0 holds no storage: its built model is identical under the three ageing settings (checked on the storage '
+        'operators\' models and over two ADMM cycles), so one settled x0 evaluation is the reference of every row.')
+    fsrc.append([SM('x0_variant_identity'), S('x0', 'eval_key'), S('x0', 'record_sha256')])
+    foot.append(
+        'EFC/day: equivalent full cycles per day, average daily throughput / (2 × rated energy); AE: available '
+        'energy / rated energy; both PV-weighted over the 2025, 2030 and 2035 blocks with weights 1/1.02^(y − 2025). '
+        'min SoH: the lowest end-of-block state of health; floor binds: the first block year whose end-of-block SoH '
+        f'is at the minimum SoH ({V(smin):.2f}), "never" if none.')
+    fsrc.append([S('old_table_definitions'), S('pv_weights')])
+    foot.append(
+        'The earlier ageing table (data-based prices, 1×, the model before the present formulation) is a different '
+        'instance and is not compared with these rows.')
+    fsrc.append([{'path': pred_rel, 'sha256': INPUTS[pred_rel]['sha256'], 'key_path': '/basis/old_ladder_1x_pre_S56'}])
+    return {'id': 'T3', 'title': 'Degradation ladder at 2× (reference case)',
+            'caption': 'Table 3. Value of the reference storage unit n7_y2025_p0.25_e1 (0.25 MVA / 1 MWh at node 7, '
+                       'installed 2025) against x0 under three ageing settings, expected-profile model at 2× '
+                       f'(reference case), settled at K = {V("K")}.',
+            'convention': convention_line('Value = gross(x0) − gross(x) + TV(x); Value − I = −ΔF(x − x0).'),
+            'columns': ['ageing', 'Value, €', 'Value − I, €', 'class vs x0', 'EFC/day (PV-weighted)',
+                        'AE (PV-weighted)', 'min SoH', 'floor binds'],
+            'rows': rows, 'footnotes': foot, 'footnote_sources': fsrc, 'instance': instance,
+            'aux_cells': sorted(c for c in CELLS if c.startswith('T3.aux.') or c.startswith('T3.step.')),
+            'source_commit': '4bdb46f5 (D1d evidence, evaluator v2 and supplement); evaluator fix c636748f; '
+                             'supplement 51a23c50; D1a models 3b8d68db/df727f28'}
 
 
 def t6_precheck():
@@ -1394,6 +1638,8 @@ def reproduction(tables):
             log(f'{"PASS" if ok else "FAIL"} repro T5.1x.{conv}: expected {n}, generator {got}')
 
 
+    if 'T3' in tables:
+        reproduction_T3()
     if 'T6' in tables:
         reproduction_T6()
 
@@ -1411,6 +1657,38 @@ def repro_text(cid, report, reported, mine, note=None):
     log(f'{"PASS" if ok else "FAIL"} repro {cid}: report {reported!r} vs generator {mine!r}'
         + ('' if found else f' (NOT FOUND in {report})'))
     return ok
+
+
+def reproduction_T3():
+    """Every T3 value (and its notes' values) against P5_15_S56_DEGR_LADDER_RESULT_REPORT.md: Value, Value - I, I, the
+    ageing-column table line of each row rebuilt from the generator's cells (EFC/day, AE, min SoH, floor binds, per-block
+    EFC/day and SoH_end), V_pair, the ladder steps and their bars, TV, the terminal-ratio maximum and k."""
+    D = D1D_REPORT
+    for a, v, m in (('baseline', '339,808.62', '+21,851.61'), ('cycling_only', '386,319.21', '+68,362.20'),
+                    ('no_ageing', '429,742.17', '+111,785.16')):
+        repro(f'T3.value.{a}', D, v, 2)
+        repro(f'T3.vmi.{a}', D, m, 2)
+    repro('T3.I.baseline', D, '317,957.01', 2)
+    for a, t in (('baseline', '48.57'), ('cycling_only', '71.80'), ('no_ageing', '101.18')):
+        repro(f'T3.aux.Vpair.{a}', D, t, 2)
+    for a in ('baseline', 'cycling_only', 'no_ageing'):
+        ys = ('2025', '2030', '2035')
+        line = ('| ' + ' | '.join([a, f'{V(f"T3.efc.{a}"):.4f}', f'{V(f"T3.ae.{a}"):.4f}', f'{V(f"T3.minsoh.{a}"):.5f}',
+                                   str(V(f'T3.floor.{a}')),
+                                   ' / '.join(f'{V(f"T3.aux.block.{a}.{y}.efc_per_day"):.4f}' for y in ys),
+                                   ' / '.join(f'{V(f"T3.aux.block.{a}.{y}.soh_end"):.4f}' for y in ys)]) + ' |')
+        repro_text(f'T3.ageing_row.{a}', D, line, line, note='ageing-columns table line rebuilt from the generator '
+                   'cells (EFC/day, AE, min SoH at 5 dp, floor binds, per-block EFC/day and SoH_end)')
+    for key, t, b in (('cycling_only_minus_baseline', '+46,510.59', '65.05'),
+                      ('no_ageing_minus_cycling_only', '+43,422.96', '105.14')):
+        repro(f'T3.step.{key}', D, t, 2)
+        repro(f'T3.aux.step_Vpair.{key}', D, b, 2)
+    repro_text('T3.TV.baseline', D, e2(V('T3.TV.baseline')), e2(V('T3.TV.baseline')), note='values table')
+    t = f'{e2(V("T3.TV.no_ageing"))} / {e2(V("T3.TV.cycling_only"))}'
+    repro_text('T3.TV.ladder_arms', D, t, t, note='Q6 line (no ageing / cycling only)')
+    repro_text('T3.aux.tstep_ratio_max', D, f'**{e2(V("T3.aux.tstep_ratio_max"))}**',
+               f'**{e2(V("T3.aux.tstep_ratio_max"))}**', note='x0 terminal step / threshold, the maximum')
+    repro('T3.k', D, '35,851.36', 2)
 
 
 def reproduction_T6():
@@ -1494,7 +1772,7 @@ def reproduction_T6():
 
 
 # ---- rendering ----------------------------------------------------------------------------------------------------
-SIGNED_PREFIXES = ('T1.dF.', 'T1.n.', 'T2.dF_x0.', 'T2.pair.', 'T2.noTV.dF_x0.', 'T4.dF.', 'T4.dec.', 'T5.n5x0.',
+SIGNED_PREFIXES = ('T3.vmi.', 'T3.step.', 'T1.dF.', 'T1.n.', 'T2.dF_x0.', 'T2.pair.', 'T2.noTV.dF_x0.', 'T4.dF.', 'T4.dec.', 'T5.n5x0.',
                    'T5.pair.', 'T6.dF.', 'T6.vmi.')
 
 
@@ -1612,8 +1890,11 @@ def _cell_core(c):
 
 
 def predecessor_record(rel, built):
-    """Record the predecessor tables.json (path, sha256, git status) and diff every cell id against it. Checks: the
-    predecessor is tracked and clean; every T1 / T2 / T4 / common cell is unchanged in value and source."""
+    """Record the predecessor tables.json (path, sha256, git status) and diff every cell id and every table text field
+    against it. v3 checks (D3 part 3): the predecessor is tracked and clean; every added cell is a T3 cell, none is
+    removed, and the only changed cells are T5 convention-definition cells whose display changed by TEXT_CLEANUP alone
+    (value and source unchanged); for every predecessor table, columns, rows and aux cells are identical and every text
+    field (title, caption, convention, sub-table titles, notes) equals the predecessor's under TEXT_CLEANUP."""
     info = register(rel)
     prev = json.load(open(os.path.join(REPO, rel)))
     pc, nc = prev['cells'], CELLS
@@ -1622,39 +1903,113 @@ def predecessor_record(rel, built):
     changed = {}
     for cid in sorted(set(pc) & set(nc)):
         a, b = _cell_core(pc[cid]), json.loads(gate_result_io.dumps(_cell_core(nc[cid])))
-        diff = {k: {'v1': a[k], 'v2': b[k]} for k in a if a[k] != b[k]}
+        diff = {k: {'prev': a[k], 'new': b[k]} for k in a if a[k] != b[k]}
         if diff:
             changed[cid] = diff
     ck('predecessor tables.json is git-tracked with the working-tree blob equal to HEAD',
        info['git_tracked'] and info['equals_head_blob'], {k: info.get(k) for k in ('git_tracked', 'equals_head_blob')})
-    outside = [c for c in added + removed + list(changed) if not c.startswith(('T5.', 'T6.'))]
-    ck('predecessor diff: every added, removed or changed cell is a T5 or T6 cell (T1, T2, T4 and the common '
-       'constants unchanged in value, source and display)', outside == [], outside)
-    tdiff = {}
+    bad_added = [c for c in added if not c.startswith('T3.')]
+    bad_changed = [c for c, d in changed.items()
+                   if not (c.startswith('T5.def.') and set(d) == {'display'}
+                           and clean_text(d['display']['prev']) == d['display']['new'])]
+    ck('predecessor diff: every added cell is a T3 cell; no cell removed; the only changed cells are T5 '
+       'convention-definition cells whose displayed text changed by TEXT_CLEANUP alone (value and source unchanged)',
+       bad_added == [] and removed == [] and bad_changed == [],
+       {'bad_added': bad_added, 'removed': removed, 'bad_changed': bad_changed})
+    tdiff, text_bad, struct_bad = {}, [], []
+    used = {old: 0 for old, _ in TEXT_CLEANUP}
     for t in prev['tables']:
         nb = [b for b in built if b['id'] == t['id']]
         if not nb:
             tdiff[t['id']] = 'not emitted in this version'
+            struct_bad.append(t['id'])
             continue
         nb = nb[0]
-        fd = {i: {'v1': x, 'v2': y} for i, (x, y) in enumerate(zip(t.get('footnotes', []), nb.get('footnotes', [])))
-              if x != y}
-        tdiff[t['id']] = {'footnotes_changed': fd,
-                          'n_footnotes': [len(t.get('footnotes', [])), len(nb.get('footnotes', []))],
-                          'caption_changed': t.get('caption') != nb.get('caption'),
-                          'convention_changed': t.get('convention') != nb.get('convention'),
-                          'rows_changed': json.loads(gate_result_io.dumps(strip_rows(nb['rows']))) != t.get('rows')
-                          if 'rows' in nb else None}
-    ck('predecessor diff: T1, T2, T4 footnotes, captions, conventions and rows unchanged',
-       all(tdiff.get(t) and not tdiff[t]['footnotes_changed'] and not tdiff[t]['caption_changed']
-           and not tdiff[t]['convention_changed'] and not tdiff[t]['rows_changed'] for t in ('T1', 'T2')
-           if t in tdiff) and ('T4' not in tdiff or (not tdiff['T4']['footnotes_changed']
-                                                     and not tdiff['T4']['caption_changed'])),
-       {t: tdiff.get(t) for t in ('T1', 'T2', 'T4')})
-    log(f'predecessor {rel}: {len(added)} cells added, {len(removed)} removed, {len(changed)} changed')
+        fields = {}
+        pairs = [(f, t.get(f), nb.get(f)) for f in ('title', 'caption', 'convention')]
+        pairs += [(f'footnote {i + 1}', x, y) for i, (x, y) in enumerate(zip(t.get('footnotes', []),
+                                                                            nb.get('footnotes', [])))]
+        if 'sub' in t:
+            pairs += [(f'sub {i} title', x['title'], y['title']) for i, (x, y) in enumerate(zip(t['sub'], nb['sub']))]
+        for f, x, y in pairs:
+            for old in used:
+                used[old] += (x or '').count(old)
+            if x != y:
+                fields[f] = {'prev': x, 'new': y, 'equal_under_cleanup': clean_text(x) == y}
+            if clean_text(x or '') != (y or ''):
+                text_bad.append(f'{t["id"]} {f}')
+        same_struct = (len(t.get('footnotes', [])) == len(nb.get('footnotes', []))
+                       and t.get('columns') == nb.get('columns') and t.get('aux_cells') == nb.get('aux_cells'))
+        if 'rows' in t:
+            same_struct = same_struct and json.loads(gate_result_io.dumps(strip_rows(nb['rows']))) == t['rows']
+        if 'sub' in t:
+            same_struct = same_struct and len(t['sub']) == len(nb['sub']) and all(
+                x['columns'] == y['columns'] and json.loads(gate_result_io.dumps(strip_rows(y['rows']))) == x['rows']
+                for x, y in zip(t['sub'], nb['sub']))
+        if not same_struct:
+            struct_bad.append(t['id'])
+        tdiff[t['id']] = {'text_fields_changed': fields, 'columns_rows_aux_identical': same_struct}
+    ck('predecessor diff: every predecessor table emitted with identical columns, rows, aux cells and note count',
+       struct_bad == [], struct_bad)
+    ck('predecessor diff: every text field equals the predecessor text under TEXT_CLEANUP (no other text change)',
+       text_bad == [], text_bad)
+    ck('TEXT_CLEANUP: every entry occurs in the predecessor\'s displayed text (no stale rule)',
+       all(n >= 1 for n in used.values()), used)
+    log(f'predecessor {rel}: {len(added)} cells added, {len(removed)} removed, {len(changed)} changed (display only)')
     return {'path': rel, 'sha256': info['sha256'], 'git_blob_head': info.get('git_blob_head'),
             'schema': prev.get('schema'), 'git_head': prev.get('git_head'),
-            'cells_added': added, 'cells_removed': removed, 'cells_changed': changed, 'tables': tdiff}
+            'cells_added': added, 'cells_removed': removed, 'cells_changed': changed, 'tables': tdiff,
+            'text_cleanup_occurrences_in_predecessor': used}
+
+
+# ---- manuscript-facing text (D3 part 3, Planner ruling) --------------------------------------------------------------
+# Each entry: (substring removed from the displayed text, its provenance kept in tables.json). Applied to every table's
+# title, caption, convention, sub-table titles and notes after the build; the T5 definitions drop the last two through
+# DEF_CUTS (their cells keep the recorded source text), so those two occur only in the predecessor's text.
+TEXT_CLEANUP = (
+    (' (Expert ruling 3, 2026-11-29)', 'Expert ruling 3 (2026-11-29 handback): comparisons within ~3 kEUR of R are '
+                                       'reported unresolved (reporting rule; the frozen classifiers are unchanged)'),
+    (' (Expert ruling 1, 2026-11-29)', 'Expert ruling 1 (2026-11-29): headline = storage enters between 1.5x and 2x; '
+                                       'no interpolated break-even'),
+    (' (Expert ruling 4, 2026-11-29)', 'Expert ruling 4 (2026-11-29): n5_y2030_p1_e4 and n5_y2030_p1.25_e4 are one '
+                                       'indistinguishable set at 2x'),
+    (' (Expert-confirmed reporting form (i))', 'Expert-confirmed reporting form (i) for the SP vs EV table'),
+    (' (plan v4.1 section 3a.2 convention)', 'convention (v) as defined in S56_PLAN_v4_1.md section 3a.2'),
+    (' (section 3a.4(a))', 'no-TV convention as defined in S56_PLAN_v4_1.md section 3a.4(a)'),
+)
+INTERNAL_REF_PATTERNS = (r'[Ee]xpert', r'[Rr]uling', r'[Pp]lanner', r'[Aa]ddendum', r'\bplan v\d', r'\bsection \d',
+                         r'\bTASKS\b', r'\bstep [A-Z0-9]', r'\bD[123][a-d]?\b', r'\bW\d{2,3}\b')
+
+
+def clean_text(t):
+    for old, _prov in TEXT_CLEANUP:
+        t = t.replace(old, '')
+    return t
+
+
+def apply_text_cleanup(built):
+    """Remove TEXT_CLEANUP substrings from every displayed text field; record what was removed, where, and its
+    provenance in the table's `provenance` (tables.json only)."""
+    for t in built:
+        prov = []
+
+        def one(where, text):
+            for old, why in TEXT_CLEANUP:
+                n = text.count(old)
+                if n:
+                    prov.append({'field': where, 'removed_text': old.strip(), 'occurrences': n, 'provenance': why})
+            return clean_text(text)
+        for f in ('title', 'caption', 'convention'):
+            if t.get(f):
+                t[f] = one(f, t[f])
+        t['footnotes'] = [one(f'footnote {i + 1}', x) for i, x in enumerate(t.get('footnotes', []))]
+        for i, s in enumerate(t.get('sub', [])):
+            s['title'] = one(f'sub {i} title', s['title'])
+        defs = [{'cell': c, 'removed_from_display': CELLS[c].get('removed')} for c in sorted(CELLS)
+                if c.startswith(f'{t["id"]}.def.') and CELLS[c].get('removed')]
+        t['provenance'] = {'removed_from_displayed_text': prov, 'definition_cells_display_cuts': defs,
+                           'rule': 'manuscript-facing text carries no internal plan reference and no ruling '
+                                   'attribution (Planner ruling, D3 part 3); attributions are kept here'}
 
 
 # ---- main ---------------------------------------------------------------------------------------------------------
@@ -1683,8 +2038,8 @@ def main():
         if os.path.exists(out_abs):
             raise Refused(f'--out {a.out} exists (write-once)')
         # refuse T3 / T6 BEFORE any work: while their inputs are absent, or while their builder is not implemented
-        if 'T3' in want and not (t3_inputs() and T3_IMPLEMENTED):
-            table_T3()
+        if 'T3' in want:
+            t3_precheck()
         if 'T6' in want:
             t6_precheck()
         if a.predecessor and not os.path.isfile(os.path.join(REPO, a.predecessor)):
@@ -1696,10 +2051,16 @@ def main():
         for t in want:
             log(f'building {t}')
             built.append(BUILDERS[t]())
+        apply_text_cleanup(built)      # manuscript-facing text (D3 part 3); attributions kept in each table's provenance
         reproduction(want)
         pred = predecessor_record(a.predecessor, built) if a.predecessor else None
         md_probe = render_md(built, {'script_sha256': '0' * 64, 'git_head': '0' * 8, 'finished_utc': started})
         ck('no table text uses the word "baseline" (Expert ruling 1)', 'baseline' not in md_probe.lower())
+        import re
+        body = md_probe.split('\n## ', 1)[1] if '\n## ' in md_probe else md_probe
+        hits = sorted({m.group(0) for pat in INTERNAL_REF_PATTERNS for m in re.finditer(pat, body)})
+        ck('manuscript-facing text: no internal plan reference or ruling attribution in any table title, caption, '
+           'convention, cell or note (patterns INTERNAL_REF_PATTERNS)', hits == [], hits)
         ck('every source input is git-tracked with the working-tree blob equal to HEAD, or hash-recorded in a '
            'manifest', all(i['equals_head_blob'] or i['manifest'] for i in INPUTS.values()),
            {k: v for k, v in INPUTS.items() if not (v['equals_head_blob'] or v['manifest'])})
@@ -1723,9 +2084,10 @@ def main():
         'schema': SCHEMA, 'script': SCRIPT, 'script_sha256': meta['script_sha256'], 'git_head': head,
         'interpreter': sys.executable, 'started_utc': started, 'finished_utc': finished,
         'tables_emitted': [t['id'] for t in built],
-        'tables_not_emitted': {t: ('degradation-ladder evaluator output absent (D1d); builder a refusing stub'
-                                   if t == 'T3' else 'not requested') for t in ALL_TABLES
-                               if t not in [b['id'] for b in built]},
+        'tables_not_emitted': {t: 'not requested' for t in ALL_TABLES if t not in [b['id'] for b in built]},
+        'text_cleanup': {'rule': 'TEXT_CLEANUP substrings removed from displayed text; provenance per table',
+                         'entries': [{'removed_text': o.strip(), 'provenance': w} for o, w in TEXT_CLEANUP],
+                         'internal_ref_patterns': list(INTERNAL_REF_PATTERNS)},
         'predecessor': pred,
         'objective_convention': convention_line(),
         'formulas': FORMULAS,
