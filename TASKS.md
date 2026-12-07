@@ -194,7 +194,8 @@ One LaTeX document (supplement.tex → PDF) + data package (zip of CSVs, README,
 - [ ] **Sup-A: S1–S4 parts** (Worker) — **active**
 - [ ] **Sup-B: S5–S8 parts** (Worker) — **active**
 - [ ] **Sup-C: assembly** (gen_supplement.py v6 mode, supplement.tex, zip, README, SHA256SUMS; v5 regenerates byte for byte; compile) — after A and B
-- [ ] **TeX engine:** none installed (no pdflatex / tectonic / latexmk) — **author action** (install, or compile on Overleaf)
+- [x] **TeX engine:** Tectonic 0.17.0 installed by the author (`/opt/homebrew/bin/tectonic`)
+- Note (2026-12-07): the first Sup-A / Sup-B Workers were cut off when the session ended and left nothing (no commits, no build dir); both relaunched with the same briefs plus a per-part compile test
 - [ ] Report to the author: PDF, zip, section/table map → **STOP**
 - [x] **Expert handback** `P5_15_S56_EXPERT_HANDBACK_2026-11-29.md`: decisions — (1) 2× baseline framing, (2) no-TV leak: disclose vs row-tolerance option, (3) P1 reading, (4) TV convention disclosure + (iv) exactness on the converter ruling; SP hours after calibration (a)
 - **Expert rulings on the 2026-11-29 handback (`b033eacb`), received 2026-11-29 (verbatim in substance):**
