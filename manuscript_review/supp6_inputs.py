@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Supplementary material v6, sections S1-S4 (input data and numerical settings). ZERO SOLVES.
 
-WHAT IT WRITES (only under the output directory, default manuscript_review/supplement_v6_build/parts/inputs/):
+WHAT IT WRITES (only under the output directory, default manuscript_review/supplement_v6_build/parts/inputs_v2/;
+the first build, parts/inputs/ (d906a2f9), is kept unchanged and is reproduced by this script at that commit):
     s1.tex ... s4.tex     LaTeX fragments, each starting with \\section{...}; labels sec:supp-s1 ... and tab:supp-...
                           (cross-references by \\ref, never a hard-coded "S1" / "Table S3"). Packages used: booktabs,
                           longtable, graphicx, amsmath, amssymb, array, caption. Figures are included by bare file name
@@ -33,10 +34,10 @@ HOW THE NUMBERS ARE OBTAINED (nothing is typed; values that come from a document
 GUARDS. SolveProfileGuard(permitted=()) installed BEFORE any project import; pickle.load / pickle.loads blocked for the
 whole run; every guard (this script's and those installed by the imported modules) verified at exactly 0 solves and
 0 process launches. Refuses to run beside another copy of itself. Run attached with both streams captured:
-    mkdir -p manuscript_review/supplement_v6_build/parts/inputs && \\
+    mkdir -p manuscript_review/supplement_v6_build/parts/inputs_v2 && \\
     /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u manuscript_review/supp6_inputs.py \\
-        > manuscript_review/supplement_v6_build/parts/inputs/build_stdout.log \\
-        2> manuscript_review/supplement_v6_build/parts/inputs/build_stderr.log
+        > manuscript_review/supplement_v6_build/parts/inputs_v2/build_stdout.log \\
+        2> manuscript_review/supplement_v6_build/parts/inputs_v2/build_stderr.log
 Exit: 0 = written and every check holds; 1 = precondition, guard or check failure.
 """
 import os
@@ -92,6 +93,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import cm  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
 
 import pyomo.version as PYOMO_VERSION  # noqa: E402
 import gate_result_io as GRIO  # noqa: E402
@@ -111,7 +113,9 @@ pickle.load, pickle.loads = _blocked_load, _blocked_loads   # re-bound after the
 #  constants
 # ======================================================================================================================
 SCRIPT_REL = os.path.join('manuscript_review', 'supp6_inputs.py')
-OUT_DEFAULT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'inputs')
+# inputs_v2 (Sup-C2): euro sign in the LaTeX and the figure axes, figure legend = the drawing; parts/inputs/ kept
+OUT_DEFAULT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'inputs_v2')
+EURO_PROVIDE = r'\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence'
 LAUNCH_LOGS = {'build_stdout.log', 'build_stderr.log'}
 
 INST = os.path.join('data', 'SRP1', 'Results', 'P515S56', 'instances_v1')
@@ -378,7 +382,9 @@ def plot_seasons(path, panels, ylabel, quantities):
         ax.set_xlabel('Hour', fontsize=12)
     for ax in axes[:, 0]:
         ax.set_ylabel(ylabel, fontsize=12)
-    handles = [Line2D([0], [0], color=c, linewidth=2.4, label=lbl) for lbl, c in quantities]
+    # legend = the drawing: the colour names the quantity (a colour patch, not a line); the line style names the
+    # profile, drawn in neutral grey (thin dotted / dashed / dash-dotted: scenarios 1-3; thick solid: expected profile)
+    handles = [Patch(facecolor=c, edgecolor=c, label=lbl) for lbl, c in quantities]
     handles += [Line2D([0], [0], color='0.35', linestyle=SCEN_STYLES[s], linewidth=1.1, label=f'Scenario {s + 1}')
                 for s in range(N_SCEN)]
     handles += [Line2D([0], [0], color='0.35', linestyle='-', linewidth=2.4, label='Expected profile')]
@@ -568,8 +574,8 @@ def build(out_dir):
              ('probability', '', 'scenario probability (empty for the expected profile)', sp_read_src, None)]
             + hour_cols('EUR/MWh', 'price', sp_read_src + ev_read_src, mean_formula + ' (expected rows)'))
     fig_rel = {}
-    for price, kk, ylabel, col in (('energy', 'energy', 'Wholesale energy price, [EUR/MWh]', 0),
-                                    ('flexibility', 'flex', 'Flexibility price, [EUR/MWh]', 1)):
+    for price, kk, ylabel, col in (('energy', 'energy', 'Wholesale energy price, [€/MWh]', 0),
+                                    ('flexibility', 'flex', 'Flexibility price, [€/MWh]', 1)):
         panels = {d: [(price.capitalize(), sp_A(('market', kk, FIG_YEAR, d)), ev_A(('market', kk, FIG_YEAR, d)))]
                   for d in DAYS}
         rel = f'figures/S1_{price}_prices_{FIG_YEAR}.pdf'
@@ -1153,8 +1159,8 @@ def build(out_dir):
     _ck('resolution R = 10 kEUR in both', R == R_sp == 10000.0, 10000.0, [R, R_sp])
     srow(G, '$R$, $\\varepsilon^{\\text{F}}$', 'R, eps_F', 'Comparison resolution; error allowance at the stopping-rule depth',
          'Comparison resolution; error allowance at the stopping-rule depth',
-         f'{R / 1000:g}~kEUR; {e_ev / 1000:.2f}~kEUR', f'{R / 1000:g} kEUR; {e_ev / 1000:.2f} kEUR',
-         f'{R / 1000:g}~kEUR; not used', f'{R / 1000:g} kEUR; not used', sources=[src_R, src_e, src_R_sp])
+         f'{R / 1000:g}~k\\euro{{}}; {e_ev / 1000:.2f}~k\\euro{{}}', f'{R / 1000:g} kEUR; {e_ev / 1000:.2f} kEUR',
+         f'{R / 1000:g}~k\\euro{{}}; not used', f'{R / 1000:g} kEUR; not used', sources=[src_R, src_e, src_R_sp])
     mp = {k: jget(PHASE_SPEC, f'/mapping/{k}') for k in ('interface_p_ceiling_mw', 'esso_slack_tol', 'tau_cl_pu')}
     nc, src_nc = jget(SP_COMPARE, '/class_at_R/not_computable')
     _ck('acceptance limits 12.5 kW, 1e-5, tau^Cl 1e-5 (expected-profile phase); not computed for the scenario set',
@@ -1193,7 +1199,7 @@ def build(out_dir):
         all(p.slacks.shared_ess.day_balance for p in [p_sp.transmission_network.params] + [p_sp.distribution_networks[k].params for _n, k in ADNS]),
         True, None)
     srow(G, '$c^{\\text{Cl}}$', 'c_Cl', 'Price of the daily closure slacks in the network models',
-         'Price of the daily closure slacks in the network models', f'{tex_int(DEF.PENALTY_SHARED_ESS_BALANCE)}~EUR/MWh',
+         'Price of the daily closure slacks in the network models', f'{tex_int(DEF.PENALTY_SHARED_ESS_BALANCE)}~\\euro{{}}/MWh',
          f'{fmt(DEF.PENALTY_SHARED_ESS_BALANCE)} EUR/MWh',
          sources=[code_line('definitions.py', r'^PENALTY_SHARED_ESS_BALANCE = '),
                   code_line('model_construction_helpers.py', r'total \+= base \* PENALTY_SHARED_ESS_BALANCE')]
@@ -1459,6 +1465,8 @@ def build(out_dir):
         'The same parameter files are used for the expected-profile evaluations and for the evaluations under the '
         'scenario set; the second and third columns differ only where the configuration of the evaluations differs.',
         '', tab_s4, ''])
+    first, rest = s4.split('\n', 1)
+    s4 = first + '\n' + EURO_PROVIDE + '\n' + rest     # the results fragments' line, after the \section line
     texs = {'s1.tex': s1, 's2.tex': s2, 's3.tex': s3, 's4.tex': s4}
     for name, t in texs.items():
         files[name] = (t + '\n').encode('utf-8')
@@ -1481,6 +1489,14 @@ def build(out_dir):
     _ck('no preamble commands, subfigures or resizebox in the fragments', not pkgs_cmds, set(), pkgs_cmds)
     for name in texs:
         _ck(f'{name} starts with \\section', texs[name].startswith('\\section{'), True, texs[name][:30])
+        qp = GS.v6_quote_paren_faults(texs[name])
+        _ck(f'{name}: every line balances its LaTeX quotes and parentheses', not qp, [], qp[:10])
+    missed = [t for t in GS.V6_QP_PLANTS if not GS.v6_quote_paren_faults(t)]
+    _ck('quote / parenthesis balance check: every planted defect flagged (negative control)', not missed, [], missed)
+    eur = [(n, m.start()) for n, t in texs.items() for m in re.finditer(r'EUR', t)]
+    _ck('no "EUR" in the LaTeX fragments (the euro sign is \\euro, as in S5-S8)', not eur, [], eur)
+    _ck('\\euro defined by the fragment that uses it (\\providecommand, as in S5-S8)',
+        all(EURO_PROVIDE in t for t in texs.values() if '\\euro' in t.replace(EURO_PROVIDE, '')), True, None)
     figs_in_tex = set(re.findall(r'\\includegraphics\[[^\]]*\]\{([^}]+)\}', all_tex))
     figs_made = {os.path.basename(r) for r in fig_rel.values()}
     _ck('every generated figure is included exactly once and nothing else is included',

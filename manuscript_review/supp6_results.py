@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Supplementary material v6, results part: sections S5-S8 as LaTeX fragments, CSVs, provenance and checks. ZERO SOLVES.
 
-WHAT IT WRITES (into --out, default manuscript_review/supplement_v6_build/parts/results/; the directory must be absent
+WHAT IT WRITES (into --out, default manuscript_review/supplement_v6_build/parts/results_v2/; the directory must be absent
 or hold only this builder's logs directory -- an existing build is never overwritten):
     s5.tex  coordination benchmark: costs per solver start (original-submission formulation, draw 0, data-based prices)
     s6.tex  screening results at 1x and 2x: the marginal-value table at the stopping-rule (exit) depth, with class
@@ -71,7 +71,9 @@ import p515_s56_search_policy as P  # noqa: E402  (stdlib only)
 
 REPO = CODE_ROOT
 os.chdir(REPO)
-DEFAULT_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'results')
+# results_v2 (Sup-C2): the S7 closing quote fixed at this writer; the first build, parts/results/ (3dd2f21c), is kept
+# unchanged and is reproduced by this script at that commit
+DEFAULT_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'results_v2')
 MS_DIR = os.path.join('manuscript', '6a67305f25e8348fb71380c3')
 MS_HEAD = '15a7c1d'
 S56 = 'data/SRP1/Results/P515S56'
@@ -181,6 +183,31 @@ def check(cid, text, ok, detail=None):
     if not ok:
         print(f'CHECK FAILED {cid}: {text} :: {json.dumps(detail, default=str)[:600]}', flush=True)
     return ok
+
+
+QP_TOKEN = re.compile(r"\\.|``|''|[()]")
+QP_PLANTS = ("None = No aging; ``no credit = re-optimized (then $F$).", 'a (b', 'a) b', "``a (b'' c)", "x'' y")
+
+
+def quote_paren_faults(tex):
+    """Unbalanced LaTeX quotes (``...'') and parentheses, line by line, in nesting order: a closer must match the last
+    opener of its line and every opener must be closed on its line. Escaped characters (\\(, \\), \\%, ...) are
+    skipped. Returns [(line, fault, context)]; empty when every line balances."""
+    out = []
+    for i, ln in enumerate(tex.split('\n'), 1):
+        stack = []
+        for m in QP_TOKEN.finditer(ln):
+            t = m.group(0)
+            if t.startswith('\\'):
+                continue
+            if t in ('``', '('):
+                stack.append((t, m.start()))
+            elif stack and stack[-1][0] == {"''": '``', ')': '('}[t]:
+                stack.pop()
+            else:
+                out.append((i, f'unmatched {t}', ln[max(0, m.start() - 50):m.start() + 30]))
+        out += [(i, f'unclosed {t}', ln[max(0, p - 30):p + 60]) for t, p in stack]
+    return out
 
 
 def feq(a, b, tol=1e-6):
@@ -1165,7 +1192,7 @@ def s7_latex(rows):
          'A plan is written as cohorts node--year--MVA/MWh joined by +; for example, 5--2030--1/4 is the selected '
          'plan (1~MVA/4~MWh at node~5, installed in 2030) and 7--2025--0.25/1 the reference investment. '
          'Setting: aging setting and terminal credit; C\\&C = Cycling and calendar aging, Cyc = Cycling aging '
-         'only, None = No aging; ``no credit'' = re-optimized without the terminal credit (then $F = I + Q$ and '
+         'only, None = No aging; ``no credit\'\' = re-optimized without the terminal credit (then $F = I + Q$ and '
          '$C^{\\text{Salvage}}$ is not in the objective).', '',
          r'{\scriptsize\setlength{\tabcolsep}{3pt}',
          r'\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{3.3cm}lrrrr@{}}',
@@ -2231,6 +2258,13 @@ def main():
             fh.write(txt)
         check(f'fragment_starts_with_section::{name}', 'fragment starts with \\section{', txt.startswith('\\section{'))
         check(f'no_hard_coded_table_number::{name}', 'no hard-coded "Table S<n>"', not re.search(r'(Table|Section|Sect\.)[~ ]?S\d', txt))
+        qp = quote_paren_faults(txt)
+        if name == 's5.tex':
+            missed = [t for t in QP_PLANTS if not quote_paren_faults(t)]
+            check('quotes_and_parentheses_negative_control', 'the balance check flags every planted defect (the S7 '
+                  'unclosed quote of the first build among them)', not missed, missed)
+        check(f'quotes_and_parentheses_balanced::{name}', 'every line balances its LaTeX quotes (``...\'\') and '
+              'parentheses, in nesting order', not qp, qp[:10])
     terminology_check(out)
     # S8 count by section
     by_sec = {}

@@ -67,7 +67,7 @@ beside another copy of itself. Run it attached with both streams captured:
     supplement_v5.
   version 6 (P5.15 S56 Sup-C, the author's order of 2026-12-07; main_v6): the same command with supplement_v6. A
     different product: the supplementary material as one LaTeX document. The eight section fragments of the committed
-    parts (manuscript_review/supplement_v6_build/parts/inputs s1-s4, results s5-s8), copied unchanged with the 12
+    parts (manuscript_review/supplement_v6_build/parts/inputs_v2 s1-s4, results_v2 s5-s8; V6_PART_DIRS), copied unchanged with the 12
     figures, plus a generated supplement.tex (title read from main.tex at the Overleaf clone), compiled with Tectonic
     (--only-cached, SOURCE_DATE_EPOCH fixed) to supplement.pdf; the data package SRP1_supplement_v6_<sha8>.zip holds the
     24 part CSVs, a generated README.md (columns from the parts' provenance) and SHA256SUMS.txt, built as above. The PDF
@@ -75,6 +75,9 @@ beside another copy of itself. Run it attached with both streams captured:
     against the manuscript's numbered citations; a terminology scan (with a negative control) covers supplement.tex,
     the fragments, the README and every CSV header. Writes out_dir/: supplement.tex, s1-s8.tex, figures/,
     supplement.pdf, logs/ (aux, TeX log, Tectonic stdout / stderr), the zip and supplement_v6_record.json.
+  ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
+    again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
+    reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
 Exit: 0 = written and every check holds; 1 = precondition or guard fault (nothing written).
 """
 import argparse
@@ -1054,6 +1057,11 @@ def build_zip(members):
 #  from the compiled .aux and checked against a static count of the fragments.
 # ======================================================================================================================
 V6_PARTS = os.path.join(MR, 'supplement_v6_build', 'parts')
+# Sup-C2 (Planner ruling (a), fix at the writer): the parts re-emitted by their fixed builders into NEW directories --
+# inputs_v2 (euro sign in S1-S4, figure legend = the drawing), results_v2 (the S7 closing quote). The first builds,
+# parts/inputs (d906a2f9) and parts/results (3dd2f21c), are kept unchanged and are no longer read.
+V6_PART_DIRS = {'inputs': 'inputs_v2', 'results': 'results_v2'}
+V6_PART_SUPERSEDED = {'inputs': 'inputs', 'results': 'results'}
 V6_FRAGMENTS = (('inputs', 's1.tex'), ('inputs', 's2.tex'), ('inputs', 's3.tex'), ('inputs', 's4.tex'),
                 ('results', 's5.tex'), ('results', 's6.tex'), ('results', 's7.tex'), ('results', 's8.tex'))
 V6_EXPECTED_COUNTS = {'section': 8, 'table': 12, 'figure': 12, 'csv': 24}   # Sup-A: 4 tables, 12 figures; Sup-B: 8 tables
@@ -1161,6 +1169,8 @@ V6_README_CONVENTIONS = (
     '- Plans: converter rating (MVA) / energy capacity (MWh) at a node in an installation year; cohorts of one plan '
     'are joined by +.',
 )
+V6_QP_TOKEN = re.compile(r"\\.|``|''|[()]")
+V6_QP_PLANTS = ("None = No aging; ``no credit = re-optimized (then $F$).", 'a (b', 'a) b', "``a (b'' c)", "x'' y")
 V6_TOK = re.compile(r'\\(section|caption|label|includegraphics|begin|end)(\[[^\]]*\])?\{')
 V6_AUX_RX = re.compile(r'^\\newlabel\{([^}]*)\}\{\{([^}]*)\}\{([^}]*)\}', re.M)
 V6_MS_REF_RX = re.compile(r'(Sections?|Tables?|Figures?|Fig\.)~(S\d+)')
@@ -1208,6 +1218,27 @@ def v6_structure(fragment, tex):
             else:
                 stray.append(arg)
     return items, stray
+
+
+def v6_quote_paren_faults(tex):
+    """Unbalanced LaTeX quotes (``...'') and parentheses, line by line, in nesting order: a closer must match the last
+    opener of its line and every opener must be closed on its line; escaped characters are skipped. [(line, fault,
+    context)], empty when every line balances. Also used by the S1-S4 builder (supp6_inputs.py)."""
+    out = []
+    for i, ln in enumerate(tex.split('\n'), 1):
+        stack = []
+        for m in V6_QP_TOKEN.finditer(ln):
+            t = m.group(0)
+            if t.startswith('\\'):
+                continue
+            if t in ('``', '('):
+                stack.append((t, m.start()))
+            elif stack and stack[-1][0] == {"''": '``', ')': '('}[t]:
+                stack.pop()
+            else:
+                out.append((i, f'unmatched {t}', ln[max(0, m.start() - 50):m.start() + 30]))
+        out += [(i, f'unclosed {t}', ln[max(0, p - 30):p + 60]) for t, p in stack]
+    return out
 
 
 def v6_short(text, n=110):
@@ -1394,7 +1425,7 @@ def main_v6(out_dir, version, predecessor, canonical):
         if not ok:
             _log(f'CHECK FAILED: {name}: {detail}')
 
-    part_rel = {p: os.path.join(V6_PARTS, p) for p in ('inputs', 'results')}
+    part_rel = {p: os.path.join(V6_PARTS, V6_PART_DIRS[p]) for p in ('inputs', 'results')}
     frag_rel = [os.path.join(part_rel[p], f) for p, f in V6_FRAGMENTS]
     fig_names = sorted(os.listdir(os.path.join(REPO, part_rel['inputs'], V6_FIG_DIR)))
     fig_rel = [os.path.join(part_rel['inputs'], V6_FIG_DIR, f) for f in fig_names]
@@ -1445,6 +1476,8 @@ def main_v6(out_dir, version, predecessor, canonical):
               not re.search(r'\\documentclass|\\usepackage|\\begin\{document\}', t))
         check(f'{f}: no hard-coded S number (Table / Section / Figure S<n>)',
               not re.search(r'(?:Tables?|Sections?|Figures?|Fig\.)[~ ]S\d', t))
+        qp = v6_quote_paren_faults(t)
+        check(f'{f}: every line balances its LaTeX quotes and parentheses', not qp, qp[:10])
         its, st = v6_structure(f, t)
         items += its
         strays += [(f, s) for s in st]
@@ -1452,6 +1485,10 @@ def main_v6(out_dir, version, predecessor, canonical):
           strays)
     labels = [i['label'] for i in items]
     check('labels unique across the eight fragments', len(labels) == len(set(labels)))
+    qp_missed = [t for t in V6_QP_PLANTS if not v6_quote_paren_faults(t)]
+    check('quote / parenthesis balance check: every planted defect flagged (negative control)', not qp_missed, qp_missed)
+    check('front matter balances its LaTeX quotes and parentheses', not v6_quote_paren_faults(V6_FRONT_MATTER),
+          v6_quote_paren_faults(V6_FRONT_MATTER))
     counters = {'section': 0, 'table': 0, 'figure': 0}
     for it in items:
         counters[it['kind']] += 1
@@ -1648,6 +1685,9 @@ def main_v6(out_dir, version, predecessor, canonical):
         with open(os.path.join(out_dir, name), 'xb') as h:
             h.write(files[name])
     part_commits = {p: _git('log', '-1', '--format=%H', '--', part_rel[p]) for p in ('inputs', 'results')}
+    superseded = {p: {'dir': os.path.join(V6_PARTS, V6_PART_SUPERSEDED[p]),
+                      'commit': _git('log', '-1', '--format=%H', '--', os.path.join(V6_PARTS, V6_PART_SUPERSEDED[p])),
+                      'read': False} for p in ('inputs', 'results')}
     record = {
         'stage': 'P5.15 S56 Sup-C: supplement v6 assembly (LaTeX document S1-S8 + data package), the author\'s order '
                  'of 2026-12-07',
@@ -1672,7 +1712,8 @@ def main_v6(out_dir, version, predecessor, canonical):
                        'clone_head': _git('rev-parse', 'HEAD', cwd=os.path.join(REPO, MS_CLONE)),
                        'main_tex_sha256': {MS_PARTS_REV: _sha_bytes(ms_parts), MS_CURRENT_REV: _sha_bytes(ms_now)},
                        'title': title, 'references_at_overleaf_head': ms_refs},
-        'parts': {'commits': part_commits, 'files_sha256': {f: _sha(f) for f in sorted(inputs)}},
+        'parts': {'dirs': part_rel, 'commits': part_commits, 'superseded_first_builds': superseded,
+                  'files_sha256': {f: _sha(f) for f in sorted(inputs)}},
         'terminology_scan': {'patterns': [[n, rx.pattern if n != 'function name' else
                                             f'{len(v6_def_names())} def names of the project .py files'] for n, rx in pats],
                              'texts': [t[0] for t in texts], 'hits': hits, 'negative_control': ctrl},
@@ -1695,8 +1736,34 @@ def main_v6(out_dir, version, predecessor, canonical):
 # ======================================================================================================================
 #  main
 # ======================================================================================================================
+def _version_records():
+    recs = []
+    for d in sorted(os.listdir(os.path.join(REPO, MR))):
+        full = os.path.join(REPO, MR, d)
+        if d == 'supplement' or re.fullmatch(r'supplement_v\d+', d):
+            for f in os.listdir(full) if os.path.isdir(full) else []:
+                m = re.fullmatch(r'supplement_v(\d+)_record\.json', f)
+                if m:
+                    recs.append((int(m.group(1)), os.path.join(full, f)))
+    return recs
+
+
 def resolve_out_dir(args):
     scratch = None
+    if args.regenerate_version is not None:     # an earlier version again, into scratch only (never canonical)
+        if not args.out_dir or args.force_new_version:
+            raise SystemExit('refused: --regenerate-version needs --out-dir and excludes --force-new-version')
+        scratch = os.path.abspath(args.out_dir)
+        if scratch == REPO or scratch.startswith(REPO + os.sep):
+            raise SystemExit('refused: --out-dir must be outside the repository (scratch copies only)')
+        recs = dict(_version_records())
+        n = args.regenerate_version
+        if n < 2 or n not in recs or n - 1 not in recs:
+            raise SystemExit(f'refused: --regenerate-version {n}: no committed record of version {n} and {n - 1}')
+        with open(recs[n - 1], encoding='utf-8') as h:
+            prev = json.load(h)
+        return scratch, n, {'version': n - 1, 'record': os.path.relpath(recs[n - 1], REPO), 'zip': prev['zip']['name'],
+                            'zip_sha256': prev['zip']['sha256']}, False
     if args.out_dir:
         scratch = os.path.abspath(args.out_dir)
         if scratch == REPO or scratch.startswith(REPO + os.sep):
@@ -1706,14 +1773,7 @@ def resolve_out_dir(args):
     canon = os.path.join(REPO, CANONICAL_DIR)
     if not args.force_new_version:
         return canon, 1, None, True
-    recs = []
-    for d in sorted(os.listdir(os.path.join(REPO, MR))):
-        full = os.path.join(REPO, MR, d)
-        if d == 'supplement' or re.fullmatch(r'supplement_v\d+', d):
-            for f in os.listdir(full) if os.path.isdir(full) else []:
-                m = re.fullmatch(r'supplement_v(\d+)_record\.json', f)
-                if m:
-                    recs.append((int(m.group(1)), os.path.join(full, f)))
+    recs = _version_records()
     if not recs:
         raise SystemExit('refused: --force-new-version but no earlier version record found')
     prev_v, prev_rec = max(recs)
@@ -1733,6 +1793,9 @@ def main():
                                       '--force-new-version it writes the next version\'s bytes there instead')
     ap.add_argument('--force-new-version', action='store_true',
                     help='write the next version into manuscript_review/supplement_v<N>/ (never overwrites)')
+    ap.add_argument('--regenerate-version', type=int,
+                    help='with --out-dir only: write the committed version N (>= 2) again into the scratch directory, '
+                         'predecessor = the committed record of N - 1 (byte-for-byte reproduction check)')
     args = ap.parse_args()
     copies = other_copies('gen_supplement.py')
     if copies:
