@@ -28,6 +28,11 @@ Launch (attached, both streams captured):
       > <logs>/supp6_results_stdout.log 2> <logs>/supp6_results_stderr.log
   optional: --out DIR (scratch copy for the determinism check), --compile-test SCRATCH_DIR (tectonic compile of the
   four fragments inside a throwaway wrapper written to SCRATCH_DIR, outside the repository; result in checks.json).
+  results_v3 (supplement v7, the author's order of 2026-12-07): --numbered-locations-at 6ecb61b writes
+  manuscript_review/supplement_v6_build/parts/results_v3/ -- Table S12's "Where in the paper" column as the paper's
+  section and table numbers at 6ecb61b (NUM_*), the locations added at 6ecb61b (NUM_ADDED), the S8 page layout
+  (S12_LAYOUT, \\newgeometry) and the measured column widths (S12_COLSPEC); s5-s7 and every CSV are asserted
+  byte-identical to results_v2. Without the option the run reproduces results_v2 byte for byte.
 Exit: 0 every check holds; 3 a check failed (outputs written); 2 refused (nothing written).
 """
 import os
@@ -76,6 +81,75 @@ os.chdir(REPO)
 DEFAULT_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'results_v2')
 MS_DIR = os.path.join('manuscript', '6a67305f25e8348fb71380c3')
 MS_HEAD = '15a7c1d'
+# ---- results_v3 (supplement v7, the author's order of 2026-12-07): the "Where in the paper" column of Table S12 in the
+# form of the paper's section and table numbers at a later Overleaf commit (--numbered-locations-at). Off by default:
+# the default run reproduces results_v2 byte for byte. With the option, the record of the build is unchanged -- every
+# CSV (S8_pairwise_comparisons.csv's where_in_paper and written_in_paper included), the D-numbering and the checks at
+# MS_HEAD -- and every S8 location is located AGAIN at NUM_HEAD, its value as written checked again there, and given
+# its section number (and table number when inside a table environment); only s8.tex shows that form.
+NUM_HEAD = None
+V7_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'results_v3')
+V7_IDENTICAL = ('s5.tex', 's6.tex', 's7.tex')     # with every CSV: byte-identical to DEFAULT_OUT (results_v2)
+# the paper's structure at NUM_HEAD, as the author mapped it (sections: number -> (title, line of the heading);
+# tables: number -> (label, section number)); the numbering derived from the source must equal it
+NUM_EXPECTED = {'6ecb61b': {
+    'sections': {'1': ('Introduction', 357), '3.3': ('Experimental Design and Evaluation', 1326),
+                 '4': ('Results', 1359), '4.1': ('Value of Coordination', 1371),
+                 '4.2': ('Flexibility Prices and Selected Plan', 1430), '4.3': ('Effect of Battery Degradation', 1526),
+                 '4.4': ('Evaluation Under Operational Uncertainty', 1600),
+                 '4.5': ('Terminal Value and Discount Rate', 1646), '4.6': ('Scope and Limitations', 1716),
+                 '5': ('Conclusions', 1740), 'A.5': ('Numerical Acceptance and Comparison Criteria', 2113),
+                 'B.2': ('Numerical Record', 2236)},
+    'tables': {1: ('tab:res_capacity_summary', '3.1'), 2: ('tab:investment_cost', '3.2'),
+               3: ('tab:ageing_calibrations', '3.2'), 4: ('tab:res_benchmark', '4.1'),
+               5: ('tab:res_value_ladder', '4.2'), 6: ('tab:res_selected_plan', '4.2'), 7: ('tab:res_ageing', '4.3'),
+               8: ('tab:res_stochastic', '4.4'), 9: ('tab:res_tv_conventions', '4.5'),
+               10: ('tab:res_discount_rate', '4.5')}}}
+# search keys whose text the paper changed between MS_HEAD and NUM_HEAD (anchors only: the values are unchanged)
+NUM_ANCHOR = {'6ecb61b': {
+    'Lower TN generation costs account for 77.2': 'Lower TSO costs account for 77.2',
+    '0.25~MVA/1~MWh, node~7, 2025$^{\\text{a}}$ &': '0.25/1, node~7, 2025$^{\\text{a}}$ &',
+    '0.25~MVA/1~MWh, node~7, 2025$^{\\text{a}}$ & $+78.7$': '0.25/1, node~7, 2025$^{\\text{a}}$ & $+78.7$',
+    '1~MVA/4~MWh, node~5, 2030$^{\\text{b}}$ &': '1/4, node~5, 2030$^{\\text{b}}$ &',
+    '1.25~MVA/4~MWh, node~5, 2030 & --- &': '1.25/4, node~5, 2030 & --- &',
+    '1~MVA/4~MWh, node~9, 2030 & --- &': '1/4, node~9, 2030 & --- &',
+    '1~MVA plan $-$ no storage   & $-182.4$': '1~MVA $-$ no storage & $-182.4$',
+    '1.25~MVA $-$ 1~MVA plan     & $+2.7$': '1.25~MVA $-$ 1~MVA & $+2.7$',
+    'Lowest-cost plan & none & none & node~5, 1~MVA & node~5, 1~MVA':
+        'Lowest-cost plan & none & none & 1/4, node~5 & 1/4, node~5'}}
+# written forms the paper changed (non-numeric only: each must belong to a location whose comparison is 'none')
+NUM_WRITTEN = {'6ecb61b': {('Lowest-cost plan & none & none & node~5, 1~MVA & node~5, 1~MVA', 'node~5, 1~MVA'):
+                           '1/4, node~5'}}
+# locations that exist at NUM_HEAD only (Planner ruling 3, supplement v7): text that NUM_HEAD added and that restates an
+# S8 difference; they join the S12 column only (the CSV keeps MS_HEAD's where_in_paper and written_in_paper). Each is
+# located once at NUM_HEAD, shown absent at MS_HEAD, and checked as written: here no value is written (comparison
+# 'none'), so the class word written is checked against the class of the comparison instead.
+NUM_ADDED = {'6ecb61b': (
+    {'id': 'F6.n5_y2030_p1.25_e4', 'no': 'D34', 'file': 'main.tex',
+     'anchor': 'indistinguishable from its 1.25~MVA variant', 'written': 'indistinguishable', 'comparison': 'none',
+     'class_written': 'indistinguishable',
+     'why': 'Section 4.2 text: at three times the prices the selected plan is "indistinguishable from its 1.25~MVA '
+            'variant" -- the class of the comparison 1.25 MVA/4 MWh at node 5 in 2030 minus the selected plan at 3x; '
+            'no value is written, so the written class is checked instead of a value'},)}
+# Table S12 page layout (Planner ruling 1, supplement v7): narrower equal side margins on the S8 pages only, through
+# \newgeometry (geometry is already loaded by the supplement's preamble, margin=1in); top and bottom margins unchanged.
+# v6 (default): no layout lines. The margin is the largest at which every S12 row measures at most three lines
+# (manuscript_review/supp7_measure_s12.py).
+S12_LAYOUT = {None: ((), ()),
+              '6ecb61b': ((r'\newgeometry{left=1.49cm,right=1.49cm,top=1in,bottom=1in}',), (r'\restoregeometry',))}
+# Table S12 column specification: v6 (default) and the widths measured for v7 (every row at most three lines)
+S12_COLSPEC = {None: (r'{\scriptsize\setlength{\tabcolsep}{2pt}',
+                      r'\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{3.25cm}r>{\raggedright\arraybackslash}'
+                      r'p{1.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}'),
+               # v7: the smallest width (0.01 cm steps) at which each column holds every row in at most three lines
+               # and no word is wider than the column (\hfuzz=0pt) -- Comparison 7.48, V or terms 1.91, Class 2.07
+               # ('indistinguishable', 58.79 pt), Where 3.10 cm -- at the largest side margin (0.01 cm steps) whose
+               # text width holds the table: 1.49 cm (512.72 pt >= 512.61 pt; 1.50 cm: 512.15 pt). The spare width,
+               # 0.11 pt, is below the 0.01 cm step, so Comparison keeps 7.48 cm
+               '6ecb61b': (r'{\scriptsize\setlength{\tabcolsep}{2pt}',
+                           r'\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{7.48cm}r>{\raggedright'
+                           r'\arraybackslash}p{1.91cm}>{\raggedright\arraybackslash}p{2.07cm}>{\raggedright'
+                           r'\arraybackslash}p{3.10cm}@{}}')}
 S56 = 'data/SRP1/Results/P515S56'
 TABLES_V4 = f'{S56}/manuscript_tables_v4/tables.json'
 ACCOUNTING = f'{S56}/ms_accounting_v1/ms_accounting.json'
@@ -1310,6 +1384,115 @@ def ms_load():
         SECTION_OF[i] = (name, in_table)
         if s.startswith(r'\end{table'):
             in_table = False
+    if NUM_HEAD:
+        num_load()
+
+
+# ---- results_v3: section and table numbers at NUM_HEAD ---------------------------------------------------------------
+NUM_TEX = {}           # file -> lines at NUM_HEAD
+NUM_OF = {}            # line of main.tex at NUM_HEAD -> (section number / 'Abstract' / 'Highlights' / None, table no.)
+NUM_HEADINGS = {}      # section number -> (title, line) at NUM_HEAD
+
+
+def num_load():
+    """main.tex and highlights.tex at NUM_HEAD; the section and table numbering derived from the source by counting the
+    unstarred \\section / \\subsection commands (letters after \\appendix) and the table environments, comments
+    skipped; checked against the author's mapping NUM_EXPECTED."""
+    blobs = {}
+    for f in ('main.tex', 'highlights.tex'):
+        raw = git_show(f'{NUM_HEAD}:{f}')
+        NUM_TEX[f] = raw.decode('utf-8').split('\n')
+        blob = subprocess.run(['git', '-C', MS_DIR, 'rev-parse', f'{NUM_HEAD}:{f}'], check=True, capture_output=True,
+                              text=True).stdout.strip()
+        blobs[f] = {'git': f'{NUM_HEAD}:{f}', 'blob': blob, 'sha256': hashlib.sha256(raw).hexdigest(),
+                    'lines': len(NUM_TEX[f])}
+    head = subprocess.run(['git', '-C', MS_DIR, 'rev-parse', NUM_HEAD], check=True, capture_output=True,
+                          text=True).stdout.strip()
+    hd = re.compile(r'^\\(section|subsection)(\*?)\{(.*)\}\s*$')
+    sec = sub = 0
+    appendix = in_abs = in_hl = False
+    cur, table, n_tab = None, None, 0
+    headings, tables = {}, {}
+    for i, line in enumerate(NUM_TEX['main.tex'], 1):
+        s = re.sub(r'(?<!\\)%.*$', '', line).strip()
+        if s.startswith(r'\begin{abstract}'):
+            in_abs = True
+        if s.startswith(r'\begin{highlights}'):
+            in_hl = True
+        if s == r'\appendix':
+            appendix, sec = True, 0
+        m = hd.match(s)
+        if m:
+            title = re.sub(r'\\textcolor\{blue\}\{(.*)\}', r'\1', m.group(3))
+            if m.group(2):
+                cur = None                                  # unstarred numbering only; starred headings carry none
+            elif m.group(1) == 'section':
+                sec, sub = sec + 1, 0
+                cur = chr(64 + sec) if appendix else str(sec)
+            else:
+                sub += 1
+                cur = f'{chr(64 + sec) if appendix else sec}.{sub}'
+            if cur:
+                headings[cur] = (title, i)
+        if re.match(r'\\begin\{table\*?\}', s):
+            n_tab += 1
+            table = n_tab
+            tables[n_tab] = {'line': i, 'section': cur, 'label': None}
+        lab = re.search(r'\\label\{(tab:[^}]*)\}', s)
+        if lab and table:
+            tables[table]['label'] = lab.group(1)
+        NUM_OF[i] = ('Abstract' if in_abs else 'Highlights' if in_hl else cur, table)
+        if re.match(r'\\end\{table\*?\}', s):
+            table = None
+        if s.startswith(r'\end{abstract}'):
+            in_abs = False
+        if s.startswith(r'\end{highlights}'):
+            in_hl = False
+    exp = NUM_EXPECTED[NUM_HEAD]
+    got_secs = {k: headings.get(k) for k in exp['sections']}
+    check(f'num_sections@{NUM_HEAD}', 'section numbers derived from main.tex = the author\'s mapping (title and line '
+          'of each heading)', got_secs == exp['sections'], {k: [got_secs[k], exp['sections'][k]] for k in got_secs
+                                                            if got_secs[k] != exp['sections'][k]})
+    got_tabs = {k: (v['label'], v['section']) for k, v in tables.items()}
+    check(f'num_tables@{NUM_HEAD}', 'table numbers derived from main.tex (table environments in source order) = the '
+          'author\'s mapping (label and section of each table), no other table', got_tabs == exp['tables'],
+          [got_tabs, exp['tables']])
+    NUM_HEADINGS.update(headings)
+    PROV['inputs']['manuscript_numbered_locations'] = {
+        'rev': NUM_HEAD, 'head_full': head, 'files': blobs,
+        'numbering': {'rule': 'unstarred \\section / \\subsection counted in source order (letters after \\appendix); '
+                              'table environments counted in source order; comments skipped; abstract and highlights '
+                              'environments named', 'sections': {k: list(v) for k, v in headings.items()},
+                      'tables': {str(k): v for k, v in tables.items()}},
+        'anchor_changes': NUM_ANCHOR[NUM_HEAD],
+        'written_changes': [[a, w, n] for (a, w), n in NUM_WRITTEN[NUM_HEAD].items()]}
+
+
+def num_entry(fname, line):
+    """the location in the paper's form: 'Abstract', 'Highlights', '4.4' (text) or '4.4, Table~8' (inside a table)."""
+    if fname == 'highlights.tex':
+        return 'Highlights', 'Highlights', None
+    sec, tab = NUM_OF.get(line, (None, None)) if line else (None, None)
+    if sec is None:
+        return None, sec, tab
+    if sec in ('Abstract', 'Highlights'):
+        return sec, sec, tab
+    s = f'App.~{sec}' if sec[0].isalpha() else sec
+    return (f'{s}, Table~{tab}' if tab else s), sec, tab
+
+
+def num_locate(fname, anchor, written):
+    a = NUM_ANCHOR[NUM_HEAD].get(anchor, anchor)
+    w = NUM_WRITTEN[NUM_HEAD].get((anchor, written), written)
+    lines = NUM_TEX[fname]
+    hits = [i for i, ln in enumerate(lines, 1) if a in ln]
+    ok = len(hits) == 1 and w in lines[hits[0] - 1]
+    ln = hits[0] if hits else None
+    entry, sec, tab = num_entry(fname, ln)
+    check(f'ms_anchor@{NUM_HEAD}::{fname}:{a[:40]}', f'anchor found once at {NUM_HEAD} with the written value {w!r}, '
+          f'in a numbered place of the paper', ok and entry is not None, {'hits': hits, 'entry': entry})
+    return {'rev': NUM_HEAD, 'file': fname, 'line': ln, 'section_number': sec, 'table_number': tab, 'entry': entry,
+            'anchor': a, 'written': w}
 
 
 def locate(fname, anchor, written):
@@ -1323,7 +1506,10 @@ def locate(fname, anchor, written):
         sec, tab = 'Highlights', False
     else:
         sec, tab = SECTION_OF.get(ln, ('?', False))
-    return {'file': fname, 'line': ln, 'section': sec, 'in_table': tab, 'written': written, 'anchor': anchor}
+    res = {'file': fname, 'line': ln, 'section': sec, 'in_table': tab, 'written': written, 'anchor': anchor}
+    if NUM_HEAD:
+        res['numbered'] = num_locate(fname, anchor, written)
+    return res
 
 
 def parse_written(w):
@@ -1371,6 +1557,12 @@ def add_pair(pid, comp, value, unit_written, locs, *, model, price, operands, te
         check(f'ms_written::{pid}:{loc["line"]}:{w}', f'{w!r} as written agrees with the record value', ok,
               {'value': value, 'unit': u})
         loc['agrees'] = ok
+        if NUM_HEAD:
+            n = loc['numbered']
+            n['agrees'] = written_ok(value, n['written'], u, cm)
+            n['comparison'] = cm
+            check(f'ms_written@{NUM_HEAD}::{pid}:{n["line"]}:{n["written"]}', f'{n["written"]!r} as written at '
+                  f'{NUM_HEAD} agrees with the record value', n['agrees'], {'value': value, 'unit': u})
         L.append(loc)
     if v4 is not None:
         cell = J(TABLES_V4)['cells'][v4]
@@ -1519,6 +1711,16 @@ def build_s8(out):
                  cls='n/a', prov={'value': pband})
         S8[-1]['locations'] = [{'file': 'main.tex', 'line': qline[0] + 1 if qline else None, 'section': sec,
                                 'in_table': tab, 'written': w, 'anchor': nxt, 'agrees': agrees}]
+        if NUM_HEAD:     # the same cell at NUM_HEAD: the line after the Q of the arrangement, starting with the range
+            ql = [i for i, ln in enumerate(NUM_TEX['main.tex'], 1) if anchor_prev in ln]
+            nx = NUM_TEX['main.tex'][ql[0]].strip() if len(ql) == 1 else ''
+            ok_n = len(ql) == 1 and nx.startswith('& ' + w)
+            entry, nsec, ntab = num_entry('main.tex', ql[0] + 1 if ql else None)
+            check(f'ms_table_cell@{NUM_HEAD}::{pid}', 'the range is the cell after the Q of the arrangement in the '
+                  'benchmark table', ok_n and entry is not None, {'q_line': ql, 'next': nx, 'entry': entry})
+            S8[-1]['locations'][0]['numbered'] = {
+                'rev': NUM_HEAD, 'file': 'main.tex', 'line': ql[0] + 1 if ql else None, 'section_number': nsec,
+                'table_number': ntab, 'entry': entry, 'anchor': nx, 'written': w}
     # ---------------- 1x ----------------
     x1 = e(price=1.0, label=X0)
     conf = J(CONFIRM)
@@ -1973,6 +2175,114 @@ def build_s8(out):
 MS_QUANTITIES = []
 
 
+def num_order_key(n):
+    """paper order of a location: abstract, highlights, then main.tex by line."""
+    if n['entry'] == 'Abstract':
+        return 0, n['line']
+    if n['entry'] == 'Highlights':
+        return 1, (n['line'] or 0) + (0 if n['file'] == 'main.tex' else 10 ** 6)
+    return 2, n['line']
+
+
+def num_where():
+    """results_v3: every S8 location at NUM_HEAD -- present, its value as written checked there, in the order of the
+    D-numbering -- and the S8 'Where in the paper' entries: one per location, no repeats, in paper order."""
+    missing, recheck = [], []
+    for s in S8:
+        for l in s['locations']:
+            n = l.get('numbered')
+            if n is None:
+                missing.append([s['id'], l.get('line')])
+                continue
+            if 'agrees' not in n:     # located outside add_pair: the written token must be the one checked at MS_HEAD
+                same = n['written'] == l['written']
+                n['agrees'] = bool(l['agrees']) and same
+                recheck.append(s['id'])
+                check(f'ms_written@{NUM_HEAD}::{s["id"]}:{n["line"]}:{n["written"]}',
+                      f'{n["written"]!r} as written at {NUM_HEAD} is the token checked against the record at {MS_HEAD}',
+                      n['agrees'], {'written_at_ms_head': l['written'], 'agrees_at_ms_head': l['agrees']})
+            elif n['written'] != l['written']:
+                check(f'num_written_change_nonnumeric::{s["id"]}:{n["line"]}', 'a written form changed between the '
+                      'two revisions only where the comparison is none (no value compared)', n.get('comparison') == 'none',
+                      [l['written'], n['written'], n.get('comparison')])
+    check(f'num_every_location@{NUM_HEAD}', f'every S8 location located again at {NUM_HEAD}', not missing, missing)
+    # the same place of the paper at both revisions: the section title of the number at NUM_HEAD is the section name
+    # recorded at MS_HEAD, and both agree on whether the location lies inside a table environment
+    moved = []
+    for s in S8:
+        for l in s['locations']:
+            n = l.get('numbered')
+            if n is None:
+                continue
+            sec = n['section_number']
+            name = sec if sec in ('Abstract', 'Highlights') else NUM_HEADINGS.get(sec, ('?',))[0].replace('--', '-')
+            if name != l['section'] or bool(n['table_number']) != bool(l['in_table']):
+                moved.append([s['id'], l['line'], l['section'], l['in_table'], n['line'], n['entry']])
+    check(f'num_same_place@{NUM_HEAD}', f'every location lies in the same section, inside or outside a table, at '
+          f'{MS_HEAD} and {NUM_HEAD}', not moved, moved[:20])
+    if missing:          # the build fails (exit 3); the column is marked rather than guessed
+        for s in S8:
+            s['where_numbered'] = ['?']
+        return
+    for q in MS_QUANTITIES:
+        n = q.get('numbered')
+        check(f'ms_quantity@{NUM_HEAD}::{q["id"]}', f'quantity stated with the comparisons: located at {NUM_HEAD} with '
+              f'the token checked against the record at {MS_HEAD}', n is not None and n['entry'] is not None and
+              n['written'] == q['written'] and bool(q['agrees']), {'numbered': n, 'agrees': q['agrees']})
+    by_no = sorted(S8, key=lambda s: int(s['no'][1:]))
+    order_n = sorted(S8, key=lambda s: (min([l['numbered']['line'] or 10 ** 6 for l in s['locations']] or [10 ** 6]),
+                                        s['id']))
+    check(f'num_order@{NUM_HEAD}', f'order of first appearance at {NUM_HEAD} = the D-numbering (same sort key as at '
+          f'{MS_HEAD})', [s['id'] for s in order_n] == [s['id'] for s in by_no],
+          [[a['id'], b['id']] for a, b in zip(order_n, by_no) if a['id'] != b['id']][:10])
+    # locations that exist at NUM_HEAD only (NUM_ADDED): S12 column only; the D-numbering above stays MS_HEAD's
+    by_id = {s['id']: s for s in S8}
+    for a in NUM_ADDED[NUM_HEAD]:
+        s = by_id.get(a['id'])
+        check(f'num_added_row@{NUM_HEAD}::{a["id"]}', 'the comparison of an added location exists and carries the '
+              'D-number declared with it', s is not None and s['no'] == a['no'], [a['no'], s and s['no']])
+        if s is None:
+            continue
+        absent = [i for i, ln in enumerate(MAIN_TEX if a['file'] == 'main.tex' else HIGHLIGHTS_TEX, 1)
+                  if a['anchor'] in ln]
+        check(f'num_added_absent@{MS_HEAD}::{a["id"]}', f'the added location\'s anchor does not occur at {MS_HEAD} '
+              f'(a location of {NUM_HEAD} only)', not absent, absent)
+        n = num_locate(a['file'], a['anchor'], a['written'])
+        n['comparison'] = a['comparison']
+        n['added_at'] = NUM_HEAD
+        n['why'] = a['why']
+        n['agrees'] = written_ok(s['value'], n['written'], s['unit_written'], a['comparison']) and \
+            a['class_written'] == s['class'] and a['class_written'] in NUM_TEX[a['file']][(n['line'] or 1) - 1]
+        check(f'ms_written@{NUM_HEAD}::{a["id"]}:{n["line"]}:{n["written"]}', f'added location: no value written '
+              f'(comparison none); the class written {a["class_written"]!r} = the class of the comparison',
+              n['agrees'], {'class': s['class'], 'class_written': a['class_written']})
+        s.setdefault('numbered_added', []).append(n)
+    rows = []
+    for s in by_no:
+        ns = sorted([l['numbered'] for l in s['locations']] + s.get('numbered_added', []), key=num_order_key)
+        entries = []
+        for n in ns:
+            if n['entry'] not in entries:
+                entries.append(n['entry'])
+        s['where_numbered'] = entries
+        rows.append({'no': s['no'], 'id': s['id'], 'entries': entries,
+                     'locations': [[n['file'], n['line'], n['entry'], n['written']] + (['added at ' + n['added_at']]
+                                                                                       if n.get('added_at') else [])
+                                   for n in ns]})
+    check(f'num_entries@{NUM_HEAD}', 'every comparison has at least one location entry; none empty; plain text only',
+          all(r['entries'] and all(e and re.fullmatch(r'[A-Za-z0-9.,~ ]+', e) for e in r['entries']) for r in rows),
+          [[r['no'], r['entries']] for r in rows if not (r['entries'] and all(r['entries']))])
+    PROV['s8_where_numbered'] = {
+        'rev': NUM_HEAD, 'form': "'Abstract', 'Highlights', '<section>' for the text, '<section>, Table~<n>' inside a "
+                                "table environment, 'App.~<A.n>' in the appendices; one entry per location, no "
+                                "repeats, in paper order (abstract, highlights, then main.tex by line)",
+        'csv_where_in_paper': f'unchanged: subsection names at {MS_HEAD} (the CSVs are byte-identical to results_v2)',
+        'rows': rows, 'rechecked_outside_add_pair': sorted(set(recheck)),
+        'added_locations': [dict(a, line=n['line'], entry=n['entry'], agrees=n['agrees']) for s in by_no
+                            for a, n in zip([x for x in NUM_ADDED[NUM_HEAD] if x['id'] == s['id']],
+                                            s.get('numbered_added', []))]}
+
+
 def s8_csv_and_latex(out):
     rows, prov = [], []
     for i, s in enumerate(sorted(S8, key=lambda s: (min([l['line'] or 10 ** 6 for l in s['locations']] or [10 ** 6]),
@@ -2039,9 +2349,11 @@ def s8_csv_and_latex(out):
             'class': 'class in the terms of the paper (improvement, worse, indistinguishable, unresolved, not '
                      'established (fixed operation), not classified)', 'note': 'remarks'}
     write_csv(out, 'S8_pairwise_comparisons.csv', cols, rows, prov, desc)
+    if NUM_HEAD:
+        num_where()
     # LaTeX
     head = (r'No. & Comparison & $\Delta$ (k\euro{}) & $V$ or terms (\euro{}) & Class & Where in the paper \\')
-    L = [r'\section{Pairwise comparisons}', r'\label{sec:supp-pairs}', '',
+    L = [*S12_LAYOUT[NUM_HEAD][0], r'\section{Pairwise comparisons}', r'\label{sec:supp-pairs}', '',
          'This section lists every difference reported in the paper, in order of first appearance, with its '
          'operands (rows of Table~\\ref{tab:supp-record-costs}, E-numbers, or the benchmark of '
          'Section~\\ref{sec:supp-benchmark}), its value from the records, the numerical variation '
@@ -2056,9 +2368,7 @@ def s8_csv_and_latex(out):
          'static arrangement across its three solver starts (starts), the reproducibility band of the coordinated '
          'cost (repr.) and, for the coordinated arrangement with the NRF prohibition, the settling ranges of the two '
          'coordinated evaluations and the resulting resolution threshold (three times the larger range).', '',
-         r'{\scriptsize\setlength{\tabcolsep}{2pt}',
-         r'\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{3.25cm}r>{\raggedright\arraybackslash}p{1.5cm}'
-         r'>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}',
+         *S12_COLSPEC[NUM_HEAD],
          r'\caption{Pairwise comparisons reported in the paper. $\Delta F$ in k\euro{} of total discounted planning '
          r'cost (2\,\%), $F = I + Q - C^{\text{Salvage}}$, unless the comparison states another quantity '
          r'(\% or GWh). $V = \nu(\boldsymbol{x}) + \nu(\boldsymbol{x}^{\prime}) + |\Pi(\boldsymbol{x}) - '
@@ -2085,8 +2395,9 @@ def s8_csv_and_latex(out):
         terms = s['terms_txt']
         terms = terms.replace('nu sum', r'$\Sigma\nu$').replace('V = ', '$V$ = ')
         cls = {'n/a': '---'}.get(s['class'], s['class'])
-        L.append(' & '.join([s['no'], comp, val, terms, cls, esc('; '.join(s['where']))]) + r' \\')
-    L += [r'\end{longtable}}', '']
+        where = '; '.join(s['where_numbered']) if NUM_HEAD else esc('; '.join(s['where']))
+        L.append(' & '.join([s['no'], comp, val, terms, cls, where]) + r' \\')
+    L += [r'\end{longtable}}', *S12_LAYOUT[NUM_HEAD][1], '']
     return '\n'.join(L) + '\n'
 
 
@@ -2194,6 +2505,8 @@ def compile_test(out, scratch):
     wrapper = '\n'.join([r'\documentclass{article}', r'\usepackage{booktabs}', r'\usepackage{longtable}',
                          r'\usepackage{graphicx}', r'\usepackage{amsmath}', r'\usepackage{amssymb}',
                          r'\usepackage{array}', r'\usepackage{caption}',
+                         # results_v3: the S8 page layout (\newgeometry) needs the supplement's geometry package
+                         *([r'\usepackage[a4paper,margin=1in]{geometry}'] if S12_LAYOUT[NUM_HEAD][0] else []),
                          r'\renewcommand{\thesection}{S\arabic{section}}', r'\renewcommand{\thetable}{S\arabic{table}}',
                          r'\begin{document}'] + [r'\setcounter{section}{4}'] +
                         [r'\input{' + os.path.abspath(os.path.join(out, f)) + '}' for f in
@@ -2201,8 +2514,8 @@ def compile_test(out, scratch):
     wp = os.path.join(scratch, 'wrapper.tex')
     with open(wp, 'w') as fh:
         fh.write(wrapper)
-    res = subprocess.run(['/opt/homebrew/bin/tectonic', '--keep-logs', '--outdir', scratch, wp], capture_output=True,
-                         text=True)
+    res = subprocess.run(['/opt/homebrew/bin/tectonic', '--only-cached', '--keep-logs', '--outdir', scratch, wp],
+                         capture_output=True, text=True)      # --only-cached: no network fetch (supplement v7)
     log = ''
     lp = os.path.join(scratch, 'wrapper.log')
     if os.path.isfile(lp):
@@ -2228,10 +2541,15 @@ def compile_test(out, scratch):
 # ======================================================================================================================
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out', default=DEFAULT_OUT)
+    ap.add_argument('--out', default=None, help=f'default {DEFAULT_OUT}; with --numbered-locations-at {V7_OUT}')
     ap.add_argument('--compile-test', default=None)
+    ap.add_argument('--numbered-locations-at', choices=sorted(NUM_EXPECTED), default=None,
+                    help='results_v3 (supplement v7): the S8 "Where in the paper" column as section and table numbers '
+                         'of the paper at this Overleaf commit; every other output must equal results_v2 byte for byte')
     a = ap.parse_args()
-    out = a.out
+    global NUM_HEAD
+    NUM_HEAD = a.numbered_locations_at
+    out = a.out or (V7_OUT if NUM_HEAD else DEFAULT_OUT)
     if os.path.exists(out) and set(os.listdir(out)) - {'logs'}:
         print(f'REFUSED: {out} exists and holds more than the logs directory; nothing written', flush=True)
         return 2
@@ -2252,11 +2570,15 @@ def main():
     s8 = s8_csv_and_latex(out)
     print(f'S8 built: {len(S8)} comparisons', flush=True)
     for name, txt in (('s5.tex', s5), ('s6.tex', s6), ('s7.tex', s7), ('s8.tex', s8)):
-        first, rest = txt.split('\n', 1)
-        txt = first + '\n' + EURO_PROVIDE + '\n' + rest
+        # results_v3: the S8 page-layout line (S12_LAYOUT) precedes the section; none in the default build
+        lead = ''.join(x + '\n' for x in S12_LAYOUT[NUM_HEAD][0]) if name == 's8.tex' else ''
+        assert txt.startswith(lead)
+        first, rest = txt[len(lead):].split('\n', 1)
+        txt = lead + first + '\n' + EURO_PROVIDE + '\n' + rest
         with open(os.path.join(out, name), 'w', encoding='utf-8') as fh:
             fh.write(txt)
-        check(f'fragment_starts_with_section::{name}', 'fragment starts with \\section{', txt.startswith('\\section{'))
+        check(f'fragment_starts_with_section::{name}', 'fragment starts with \\section{' +
+              (' after its page-layout line' if lead else ''), txt[len(lead):].startswith('\\section{'))
         check(f'no_hard_coded_table_number::{name}', 'no hard-coded "Table S<n>"', not re.search(r'(Table|Section|Sect\.)[~ ]?S\d', txt))
         qp = quote_paren_faults(txt)
         if name == 's5.tex':
@@ -2276,6 +2598,25 @@ def main():
     for r in rows:
         k = f"{r['model']}|{r['_key'][0]}|{r['price_multiplier']}"
         summary['s7_by_family'][k] = summary['s7_by_family'].get(k, 0) + 1
+    if NUM_HEAD:
+        by_num = {}
+        for s in S8:
+            for w in s['where_numbered']:
+                by_num[w] = by_num.get(w, 0) + 1
+        summary['s8_by_location_numbered'] = {'rev': NUM_HEAD, 'counts': by_num}
+        # every output but s8.tex, checks.json, provenance.json and the logs: byte-identical to results_v2
+        ref = DEFAULT_OUT
+        names = list(V7_IDENTICAL) + [os.path.join('csv', f) for f in sorted(os.listdir(os.path.join(ref, 'csv')))]
+        mine = sorted(os.path.join('csv', f) for f in os.listdir(os.path.join(out, 'csv')))
+        check('v7_csv_set_equals_results_v2', 'the CSV file set equals results_v2', mine == names[len(V7_IDENTICAL):],
+              [mine, names[len(V7_IDENTICAL):]])
+        for f in names:
+            same = os.path.isfile(os.path.join(out, f)) and sha256_file(os.path.join(out, f)) == \
+                sha256_file(os.path.join(ref, f))
+            check(f'v7_identical_to_results_v2::{f}', f'{f} byte-identical to {ref}', same,
+                  {'reference_sha256': sha256_file(os.path.join(ref, f))})
+        PROV['v7_identical_to_results_v2'] = {'reference': ref, 'files': {f: sha256_file(os.path.join(ref, f))
+                                                                          for f in names}}
     if a.compile_test:
         summary['compile_test'] = compile_test(out, a.compile_test)
     GUARD.verify(0)

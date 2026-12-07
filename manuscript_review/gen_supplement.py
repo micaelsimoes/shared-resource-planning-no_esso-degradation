@@ -75,6 +75,11 @@ beside another copy of itself. Run it attached with both streams captured:
     against the manuscript's numbered citations; a terminology scan (with a negative control) covers supplement.tex,
     the fragments, the README and every CSV header. Writes out_dir/: supplement.tex, s1-s8.tex, figures/,
     supplement.pdf, logs/ (aux, TeX log, Tectonic stdout / stderr), the zip and supplement_v6_record.json.
+  version 7 (P5.15 S56 Sup-v7, the author's order of 2026-12-07): the same command with supplement_v7. The v6 assembly
+    (main_v6) on results_v3 (V_ASSEMBLY[7]): Table S12's "Where in the paper" column in the paper's section and table
+    numbers at Overleaf 6ecb61b, the S8 pages with narrower side margins; the title and the numbered supplement
+    references read at 6ecb61b, whose expected map adds Section S4 and Sections S6-S8. Version 6 keeps its own
+    configuration (V_ASSEMBLY[6]), so it regenerates byte for byte.
   ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
     again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
     reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
@@ -1074,6 +1079,21 @@ MS_PARTS_REV = '15a7c1d'      # the manuscript revision the parts were built aga
 MS_CURRENT_REV = 'f836bf5'    # the Overleaf HEAD at assembly: title and supplement references read here
 V6_MS_CITED = {('section', 'S1'): 'sec:supp-s1', ('section', 'S2'): 'sec:supp-s2', ('section', 'S3'): 'sec:supp-s3',
                ('table', 'S5'): 'tab:supp-benchmark-starts'}    # what the manuscript's numbered citations must resolve to
+# The assembly of each LaTeX version: part directories, the manuscript revision whose title and numbered supplement
+# references are read, the expected reference map, the superseded part directories (recorded, not read), the stage.
+# Version 7 (Sup-v7, the author's order of 2026-12-07): results_v3 (Table S12 locations as the paper's section and
+# table numbers at 6ecb61b, S8 page layout); 6ecb61b cites Section S4 (main.tex l. 2198) and Sections S6, S7, S8
+# (l. 2211) besides v6's four. Version 6 is unchanged, so --regenerate-version 6 reproduces it.
+V_ASSEMBLY = {
+    6: {'parts': V6_PART_DIRS, 'ms_rev': MS_CURRENT_REV, 'cited': V6_MS_CITED, 'superseded': V6_PART_SUPERSEDED,
+        'stage': 'P5.15 S56 Sup-C: supplement v6 assembly (LaTeX document S1-S8 + data package), the author\'s order '
+                 'of 2026-12-07'},
+    7: {'parts': {'inputs': 'inputs_v2', 'results': 'results_v3'}, 'ms_rev': '6ecb61b',
+        'cited': {**V6_MS_CITED, ('section', 'S4'): 'sec:supp-s4', ('section', 'S6'): 'sec:supp-screening',
+                  ('section', 'S7'): 'sec:supp-record', ('section', 'S8'): 'sec:supp-pairs'},
+        'superseded': {'inputs': 'inputs', 'results': 'results_v2'}, 'csv_as_predecessor': True,
+        'stage': 'P5.15 S56 Sup-v7: supplement v7 assembly (v6 on results_v3: Table S12 locations as the paper\'s '
+                 'section and table numbers at Overleaf 6ecb61b, S8 page layout), the author\'s order of 2026-12-07'}}
 V6_TABLE_CSV_EXTRA = {'tab:supp-numerical-settings': 'S4_numerical_settings.csv'}   # its plain-text form (Sup-A note)
 V6_UNIT_SUFFIX = (('_eur', 'EUR'), ('_pct', '%'), ('_GWh', 'GWh'), ('_MWh', 'MWh'), ('_kW', 'kW'), ('_MVA', 'MVA'),
                   ('_MW', 'MW'), ('_h', 'h'))    # results-part columns carry no unit field: unit from the name suffix
@@ -1382,7 +1402,7 @@ def v6_title(tex):
     return t[0]
 
 
-def v6_ms_references(tex, by_kind_num):
+def v6_ms_references(tex, by_kind_num, cited=V6_MS_CITED):
     out = []
     for i, ln in enumerate(tex.splitlines(), 1):
         if ln.lstrip().startswith('%'):
@@ -1395,7 +1415,7 @@ def v6_ms_references(tex, by_kind_num):
                 it = by_kind_num.get((kind, num))
                 res.append({'cited': f'{word}~{num}', 'kind': kind, 'number': num,
                             'resolves_to': it['label'] if it else None, 'title': v6_short(it['text']) if it else None,
-                            'expected': V6_MS_CITED.get((kind, num))})
+                            'expected': cited.get((kind, num))})
             out.append({'line': i, 'text': ln.strip(), 'numbered_refs': res})
     return out
 
@@ -1425,7 +1445,12 @@ def main_v6(out_dir, version, predecessor, canonical):
         if not ok:
             _log(f'CHECK FAILED: {name}: {detail}')
 
-    part_rel = {p: os.path.join(V6_PARTS, V6_PART_DIRS[p]) for p in ('inputs', 'results')}
+    if version not in V_ASSEMBLY:
+        _log(f'refused: no assembly configured for version {version} (V_ASSEMBLY)')
+        return 1
+    conf = V_ASSEMBLY[version]
+    ms_rev = conf['ms_rev']
+    part_rel = {p: os.path.join(V6_PARTS, conf['parts'][p]) for p in ('inputs', 'results')}
     frag_rel = [os.path.join(part_rel[p], f) for p, f in V6_FRAGMENTS]
     fig_names = sorted(os.listdir(os.path.join(REPO, part_rel['inputs'], V6_FIG_DIR)))
     fig_rel = [os.path.join(part_rel['inputs'], V6_FIG_DIR, f) for f in fig_names]
@@ -1498,9 +1523,9 @@ def main_v6(out_dir, version, predecessor, canonical):
     check('the figures included are exactly the 12 figure files', used_figs == fig_names, [used_figs, fig_names])
 
     # ---- manuscript: title, references -------------------------------------------------------------------------------
-    ms_now, ms_parts = v6_ms_text(MS_CURRENT_REV), v6_ms_text(MS_PARTS_REV)
+    ms_now, ms_parts = v6_ms_text(ms_rev), v6_ms_text(MS_PARTS_REV)
     title = v6_title(ms_now.decode('utf-8'))
-    check(f'title identical at {MS_PARTS_REV} and {MS_CURRENT_REV}', title == v6_title(ms_parts.decode('utf-8')))
+    check(f'title identical at {MS_PARTS_REV} and {ms_rev}', title == v6_title(ms_parts.decode('utf-8')))
 
     # ---- assemble in a temporary directory and compile ---------------------------------------------------------------
     tex_bytes = v6_supplement_tex(title)
@@ -1550,11 +1575,11 @@ def main_v6(out_dir, version, predecessor, canonical):
           all(it['number'] == it['static_number'] for it in items),
           [(it['label'], it['number'], it['static_number']) for it in items if it['number'] != it['static_number']])
     by_kind_num = {(it['kind'], it['number']): it for it in items}
-    for (kind, num), lab in sorted(V6_MS_CITED.items()):
+    for (kind, num), lab in sorted(conf['cited'].items()):
         got = by_kind_num.get((kind, num), {}).get('label')
         check(f'the manuscript\'s {kind} {num} is {lab}', got == lab, got)
-    ms_refs = v6_ms_references(ms_now.decode('utf-8'), by_kind_num)
-    check(f'every numbered supplement reference in main.tex at {MS_CURRENT_REV} resolves as expected',
+    ms_refs = v6_ms_references(ms_now.decode('utf-8'), by_kind_num, conf['cited'])
+    check(f'every numbered supplement reference in main.tex at {ms_rev} resolves as expected',
           all(r['resolves_to'] == r['expected'] and r['expected'] for x in ms_refs for r in x['numbered_refs']),
           [r for x in ms_refs for r in x['numbered_refs']])
 
@@ -1638,6 +1663,12 @@ def main_v6(out_dir, version, predecessor, canonical):
     check('README names every CSV and every column',
           all(f'`{f}`' in rd for f in csv_rel) and
           all(f'`{c[0]}`' in rd or re.fullmatch(r'h\d\d', c[0]) for f in csv_rel for c in columns[f]))
+    if conf.get('csv_as_predecessor'):      # Sup-v7 (author item 3): the data package's CSVs = the predecessor's
+        prev_members = {m['name']: m['sha256'] for m in _json(predecessor['record'])['members']}
+        check('every CSV byte-identical to the predecessor\'s data package (sha256 of its record)',
+              sorted(f for f in prev_members if f.endswith('.csv')) == sorted(csv_rel) and
+              all(prev_members.get(f) == _sha_bytes(csv_bytes_[f]) for f in csv_rel),
+              [f for f in csv_rel if prev_members.get(f) != _sha_bytes(csv_bytes_[f])])
     members = dict(csv_bytes_)
     members[README_NAME] = readme_bytes
     members['SHA256SUMS.txt'] = ''.join(f'{_sha_bytes(members[n])}  {n}\n' for n in sorted(members)).encode('utf-8')
@@ -1685,12 +1716,11 @@ def main_v6(out_dir, version, predecessor, canonical):
         with open(os.path.join(out_dir, name), 'xb') as h:
             h.write(files[name])
     part_commits = {p: _git('log', '-1', '--format=%H', '--', part_rel[p]) for p in ('inputs', 'results')}
-    superseded = {p: {'dir': os.path.join(V6_PARTS, V6_PART_SUPERSEDED[p]),
-                      'commit': _git('log', '-1', '--format=%H', '--', os.path.join(V6_PARTS, V6_PART_SUPERSEDED[p])),
+    superseded = {p: {'dir': os.path.join(V6_PARTS, conf['superseded'][p]),
+                      'commit': _git('log', '-1', '--format=%H', '--', os.path.join(V6_PARTS, conf['superseded'][p])),
                       'read': False} for p in ('inputs', 'results')}
     record = {
-        'stage': 'P5.15 S56 Sup-C: supplement v6 assembly (LaTeX document S1-S8 + data package), the author\'s order '
-                 'of 2026-12-07',
+        'stage': conf['stage'],
         'version': version, 'predecessor': predecessor,
         'zip': {'name': zname, 'sha256': zsha, 'bytes': len(zbytes), 'compression': 'ZIP_STORED',
                 'entry_date_time': list(ZIP_DATE), 'entry_mode': oct(ZIP_MODE >> 16), 'entries_sorted': True,
@@ -1708,9 +1738,9 @@ def main_v6(out_dir, version, predecessor, canonical):
         'map': [{k: it.get(k) for k in ('kind', 'number', 'static_number', 'label', 'page', 'fragment', 'file')}
                 | {'title_or_caption_short': v6_short(it['text']), 'csv': sorted(f for f in csv_rel
                                                                                   if it in shown[f])} for it in items],
-        'manuscript': {'clone': MS_CLONE, 'parts_built_at': MS_PARTS_REV, 'overleaf_head_at_assembly': MS_CURRENT_REV,
+        'manuscript': {'clone': MS_CLONE, 'parts_built_at': MS_PARTS_REV, 'overleaf_head_at_assembly': ms_rev,
                        'clone_head': _git('rev-parse', 'HEAD', cwd=os.path.join(REPO, MS_CLONE)),
-                       'main_tex_sha256': {MS_PARTS_REV: _sha_bytes(ms_parts), MS_CURRENT_REV: _sha_bytes(ms_now)},
+                       'main_tex_sha256': {MS_PARTS_REV: _sha_bytes(ms_parts), ms_rev: _sha_bytes(ms_now)},
                        'title': title, 'references_at_overleaf_head': ms_refs},
         'parts': {'dirs': part_rel, 'commits': part_commits, 'superseded_first_builds': superseded,
                   'files_sha256': {f: _sha(f) for f in sorted(inputs)}},
