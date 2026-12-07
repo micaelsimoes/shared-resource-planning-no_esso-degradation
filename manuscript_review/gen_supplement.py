@@ -65,6 +65,16 @@ beside another copy of itself. Run it attached with both streams captured:
   version 4 (W189a-v4, Addendum 91 amendment: README prose v3, round-9c names): the same command with supplement_v4.
   version 5 (W189a-v5, Amendment 2 to Addendum 91, ruling 1: description wording; prose v3): the same command with
     supplement_v5.
+  version 6 (P5.15 S56 Sup-C, the author's order of 2026-12-07; main_v6): the same command with supplement_v6. A
+    different product: the supplementary material as one LaTeX document. The eight section fragments of the committed
+    parts (manuscript_review/supplement_v6_build/parts/inputs s1-s4, results s5-s8), copied unchanged with the 12
+    figures, plus a generated supplement.tex (title read from main.tex at the Overleaf clone), compiled with Tectonic
+    (--only-cached, SOURCE_DATE_EPOCH fixed) to supplement.pdf; the data package SRP1_supplement_v6_<sha8>.zip holds the
+    24 part CSVs, a generated README.md (columns from the parts' provenance) and SHA256SUMS.txt, built as above. The PDF
+    is not in the zip. The section / table / figure map is read from the .aux, checked against a static count and
+    against the manuscript's numbered citations; a terminology scan (with a negative control) covers supplement.tex,
+    the fragments, the README and every CSV header. Writes out_dir/: supplement.tex, s1-s8.tex, figures/,
+    supplement.pdf, logs/ (aux, TeX log, Tectonic stdout / stderr), the zip and supplement_v6_record.json.
 Exit: 0 = written and every check holds; 1 = precondition or guard fault (nothing written).
 """
 import argparse
@@ -79,6 +89,7 @@ import os
 import pickle
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -1035,6 +1046,653 @@ def build_zip(members):
 
 
 # ======================================================================================================================
+#  version 6 (P5.15 S56 Sup-C, the author's order of 2026-12-07): the supplementary material as ONE LaTeX document
+#  (sections S1-S8, compiled to supplement.pdf) plus its data package (the 24 CSVs, README.md, SHA256SUMS.txt).
+#  Versions <= 5 never reach this code: main() dispatches on the version number after resolve_out_dir, so v2-v5
+#  regenerate byte for byte. The section fragments, figures and CSVs are the committed parts of Sup-A (inputs, S1-S4)
+#  and Sup-B (results, S5-S8), copied unchanged; nothing here edits them. Table / figure / section numbers are read
+#  from the compiled .aux and checked against a static count of the fragments.
+# ======================================================================================================================
+V6_PARTS = os.path.join(MR, 'supplement_v6_build', 'parts')
+V6_FRAGMENTS = (('inputs', 's1.tex'), ('inputs', 's2.tex'), ('inputs', 's3.tex'), ('inputs', 's4.tex'),
+                ('results', 's5.tex'), ('results', 's6.tex'), ('results', 's7.tex'), ('results', 's8.tex'))
+V6_EXPECTED_COUNTS = {'section': 8, 'table': 12, 'figure': 12, 'csv': 24}   # Sup-A: 4 tables, 12 figures; Sup-B: 8 tables
+V6_TEX, V6_PDF, V6_LOG_DIR, V6_FIG_DIR = 'supplement.tex', 'supplement.pdf', 'logs', 'figures'
+TECTONIC = '/opt/homebrew/bin/tectonic'
+V6_SOURCE_DATE_EPOCH = '315532800'      # 1980-01-01 00:00:00 UTC, the date of every zip entry
+V6_OVERFULL_LIMIT_PT = 10.0
+MS_CLONE = os.path.join('manuscript', '6a67305f25e8348fb71380c3')     # the Overleaf clone, read only (git show)
+MS_PARTS_REV = '15a7c1d'      # the manuscript revision the parts were built against
+MS_CURRENT_REV = 'f836bf5'    # the Overleaf HEAD at assembly: title and supplement references read here
+V6_MS_CITED = {('section', 'S1'): 'sec:supp-s1', ('section', 'S2'): 'sec:supp-s2', ('section', 'S3'): 'sec:supp-s3',
+               ('table', 'S5'): 'tab:supp-benchmark-starts'}    # what the manuscript's numbered citations must resolve to
+V6_TABLE_CSV_EXTRA = {'tab:supp-numerical-settings': 'S4_numerical_settings.csv'}   # its plain-text form (Sup-A note)
+V6_UNIT_SUFFIX = (('_eur', 'EUR'), ('_pct', '%'), ('_GWh', 'GWh'), ('_MWh', 'MWh'), ('_kW', 'kW'), ('_MVA', 'MVA'),
+                  ('_MW', 'MW'), ('_h', 'h'))    # results-part columns carry no unit field: unit from the name suffix
+V6_FILE_TEXT = {      # what each file is (one sentence each; the columns come from the parts' provenance)
+    'S1_market_base_profiles.csv': 'Base profiles of the data: three hourly price profiles per price (wholesale '
+                                   'energy, flexibility procurement) and season, 2025, from which the market scenarios '
+                                   'are generated.',
+    'S1_market_growth_rates.csv': 'Annual growth rates of the wholesale energy and flexibility prices, applied from '
+                                  '2025.',
+    'S1_market_scenarios.csv': 'The three market scenarios (with their probabilities) and the expected profiles of the '
+                               'wholesale energy and data-based flexibility prices, for every representative year and '
+                               'day.',
+    'S2_tn_generators.csv': 'Generators of the TN: node, type and installed capacity in each representative year.',
+    'S2_tn_res_base_profiles.csv': 'Base profiles of the data: three profiles of available generation per unit of '
+                                   'installed capacity per technology and season.',
+    'S2_tn_res_scenarios.csv': 'Available generation of every TN RES generator in the three operation scenarios and '
+                               'the expected profile, for every representative year and day.',
+    'S3_adn_res_generators.csv': 'RES generators of the three ADNs: bus, type and installed capacity in each '
+                                 'representative year.',
+    'S3_adn_loads.csv': 'Loads of the ADNs: bus, flexible-load ratio (identical in the three ADNs) and the base active '
+                        'and reactive load in each ADN.',
+    'S3_adn_growth_rates.csv': 'Annual growth rates of the static demand and of the flexible demand of each ADN, '
+                               'applied from 2025.',
+    'S3_adn_res_base_profiles.csv': 'Base profiles of the data: three profiles of available RES generation per unit of '
+                                    'installed capacity per ADN, technology and season.',
+    'S3_adn_load_base_profiles.csv': 'Base profiles of the data: three hourly active and reactive load multipliers '
+                                     'per ADN, load and season.',
+    'S3_adn_flexibility_base_profiles.csv': 'Base profiles of the data: three profiles of the ADN-level flexible-load '
+                                            'profile and of the upward and downward flexibility limits per ADN and '
+                                            'season.',
+    'S3_adn_res_scenarios.csv': 'Available generation of every ADN RES generator in the three operation scenarios and '
+                                'the expected profile, for every representative year and day.',
+    'S3_adn_demand_scenarios.csv': 'Active and reactive demand and upward and downward flexibility limits of every ADN '
+                                   'load in the three operation scenarios and the expected profile, for every '
+                                   'representative year and day.',
+    'S3_ieee33_buses.csv': 'Bus data of the IEEE 33-bus system on which the three ADNs are based.',
+    'S3_ieee33_branches.csv': 'Branch data of the IEEE 33-bus system, with the thermal rating of each branch in each '
+                              'ADN.',
+    'S3_ieee33_tn_connection.csv': 'Interface of each ADN with the TN: bus, power limits and voltage set point of the '
+                                   'interface (reference) generator.',
+    'S4_numerical_settings.csv': 'The numerical settings of the evaluations in plain text, with the values of the '
+                                 'expected-profile evaluations and of the evaluations under the scenario set.',
+    'S5_coordination_benchmark_starts.csv': 'Coordination benchmark: operating cost per arrangement and solver start, '
+                                            'increase over coordinated operation and curtailed renewable energy.',
+    'S5_coordination_benchmark_networks.csv': 'Coordination benchmark by network: operating cost of the TN model and '
+                                              'of the three DN models, and the TN and DN parts of each cost increase.',
+    'S6_screening_data_based_prices.csv': 'Screening results at the data-based prices, at the stopping-rule depth: '
+                                          'plan, investment cost, evaluated cost, difference from the plan without '
+                                          'storage, range, error allowance and class.',
+    'S6_screening_twice_data_based_prices.csv': 'Screening results at twice the data-based prices (same columns).',
+    'S7_evaluation_record.csv': 'Evaluation record: every evaluation continued to 300 coordination cycles '
+                                '(expected-profile model and full scenario set), with its costs, numerical acceptance '
+                                'terms and evaluation limits.',
+    'S8_pairwise_comparisons.csv': 'Every difference reported in the paper, in order of first appearance: operands, '
+                                   'value from the records, resolution terms and class.',
+}
+V6_FRONT_MATTER = (
+    'This document is the supplementary material of the paper. '
+    'Sections~\\ref{sec:supp-s1}--\\ref{sec:supp-s3} give the data of the case study: the market prices, the '
+    'transmission network and the active distribution networks, each with the three scenarios and the expected '
+    'profiles used in the planning search. Section~\\ref{sec:supp-s4} lists the numerical settings of the evaluations. '
+    'Section~\\ref{sec:supp-benchmark} gives the coordination benchmark per solver start, '
+    'Section~\\ref{sec:supp-screening} the screening results at the data-based prices and at twice these prices, '
+    'Section~\\ref{sec:supp-record} the record of every evaluation continued to 300 coordination cycles, and '
+    'Section~\\ref{sec:supp-pairs} every difference reported in the paper with its operands, numerical resolution '
+    'terms and class. Sections, tables and figures of this supplement are numbered with the prefix~S; all other '
+    'references are to the paper.\n\n'
+    'The machine-readable data behind every table and figure are provided as CSV files, at full precision, in the '
+    'accompanying data archive: the base profiles, growth rates, and scenario and expected profiles of all '
+    'representative years, the network data, the numerical settings, and the benchmark, screening, evaluation-record '
+    'and comparison tables. The archive also contains a README that describes every file and column with its unit, '
+    'and a SHA-256 inventory of every file.\n')
+V6_README_CONVENTIONS = (
+    '- CSV files: UTF-8, comma-separated, one header row; text fields that contain a comma are quoted. An empty cell '
+    'means not applicable or not recorded.',
+    '- Numbers are given at full precision (the shortest decimal form of the stored double-precision value); the '
+    'tables of the supplementary material round them.',
+    '- Costs follow the convention of the paper: F = I + Q - C_Salvage, in EUR of total discounted planning cost over '
+    'the 15-year horizon at a discount rate of 2 %, unless a file or column states otherwise (the printed tables give '
+    'k EUR). I is the expected discounted '
+    'investment cost, Q the evaluated expected discounted operating cost with the interface settlement excluded, and '
+    'C_Salvage the terminal credit. For the evaluations re-optimized without the terminal credit, F = I + Q.',
+    '- Section S5 (coordination benchmark) was evaluated with the formulation of the original submission, for a single '
+    'realization of the market and operation scenarios (draw 0), at the data-based prices and without shared storage. '
+    'Its Q is the operating cost only (no investment, no terminal credit); its costs are not comparable with those of '
+    'Sections S6 to S8.',
+    '- Price multiplier: the flexibility price as a multiple of the data-based prices.',
+    '- Profiles: scenario_1 to scenario_3 are the three scenarios of the scenario set, each with probability 1/3; '
+    'expected is their probability-weighted mean, used by the expected-profile model. Base profiles are the profiles '
+    'of the data from which the scenarios are generated; they are not model scenarios.',
+    '- Season: the representative day of the season. Hourly columns h00 to h23 give the value at hours 0 to 23.',
+    '- Quantities in p.u. are on the power base of the network model (column base_MVA where given).',
+    '- Plans: converter rating (MVA) / energy capacity (MWh) at a node in an installation year; cohorts of one plan '
+    'are joined by +.',
+)
+V6_TOK = re.compile(r'\\(section|caption|label|includegraphics|begin|end)(\[[^\]]*\])?\{')
+V6_AUX_RX = re.compile(r'^\\newlabel\{([^}]*)\}\{\{([^}]*)\}\{([^}]*)\}', re.M)
+V6_MS_REF_RX = re.compile(r'(Sections?|Tables?|Figures?|Fig\.)~(S\d+)')
+V6_KIND_WORD = {'Section': 'section', 'Sections': 'section', 'Table': 'table', 'Tables': 'table', 'Figure': 'figure',
+                'Figures': 'figure', 'Fig.': 'figure'}
+
+
+def v6_brace(s, i):
+    """The content of the brace group whose '{' is at s[i - 1]; returns (content, index after the closing brace)."""
+    depth, j = 1, i
+    while depth:
+        c = s[j]
+        if c == '\\':
+            j += 2
+            continue
+        depth += {'{': 1, '}': -1}.get(c, 0)
+        j += 1
+    return s[i:j - 1], j
+
+
+def v6_structure(fragment, tex):
+    """Sections, tables and figures of one fragment, in source order: kind, title / caption, label, graphics file.
+    Continuation captions (\\caption[]{...} of a longtable) are skipped; a label binds to the last item without one."""
+    items, env, cur, graphic, stray = [], None, None, None, []
+    for m in V6_TOK.finditer(tex):
+        cmd, opt = m.group(1), m.group(2)
+        arg, _ = v6_brace(tex, m.end())
+        if cmd == 'section':
+            cur = {'kind': 'section', 'text': arg, 'label': None, 'fragment': fragment}
+            items.append(cur)
+        elif cmd == 'begin' and arg in ('table', 'longtable', 'figure'):
+            env, cur, graphic = ('figure' if arg == 'figure' else 'table'), None, None
+        elif cmd == 'end' and arg in ('table', 'longtable', 'figure'):
+            env, cur = None, None
+        elif cmd == 'includegraphics':
+            graphic = arg
+        elif cmd == 'caption' and env and opt != '[]':
+            cur = {'kind': env, 'text': arg, 'label': None, 'fragment': fragment,
+                   **({'file': graphic} if env == 'figure' else {})}
+            items.append(cur)
+        elif cmd == 'label':
+            if cur is not None and cur['label'] is None:
+                cur['label'] = arg
+                cur = None
+            else:
+                stray.append(arg)
+    return items, stray
+
+
+def v6_short(text, n=110):
+    t = re.sub(r'\s+', ' ', text).strip()
+    first = t.split('. ')[0].rstrip('.') + '.'
+    return first if len(first) <= n else first[:n - 3].rstrip() + '...'
+
+
+def v6_unit(name):
+    for suf, unit in V6_UNIT_SUFFIX:
+        if name.endswith(suf):
+            return unit
+    return ''
+
+
+def v6_md(s):
+    return s.replace('|', '\\|')
+
+
+def v6_column_rows(cols):
+    """README column rows; a run h00..h23 with one unit and one description up to the hour number becomes one row."""
+    rows, i = [], 0
+    while i < len(cols):
+        name, unit, desc = cols[i]
+        if name == 'h00' and [c[0] for c in cols[i:i + 24]] == HOURS:
+            block = cols[i:i + 24]
+            pats = {re.sub(r'\bhour %d\b' % k, 'hour <h>', c[2]) for k, c in enumerate(block)}
+            if len({c[1] for c in block}) == 1 and len(pats) == 1 and 'hour <h>' in next(iter(pats)):
+                rows.append(('`h00` to `h23`', unit,
+                             next(iter(pats)).replace('hour <h>', 'hours 0 to 23 (one column per hour)')))
+                i += 24
+                continue
+        rows.append((f'`{name}`', unit, desc))
+        i += 1
+    return rows
+
+
+def v6_def_names():
+    """Function names defined in the project's Python files (repository root and manuscript_review/): the terminology
+    scan's 'function names' pattern. Names with an underscore and at least 6 characters (identifier-like)."""
+    names = set()
+    for d in (REPO, os.path.join(REPO, MR)):
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.py'):
+                with open(os.path.join(d, f), encoding='utf-8', errors='replace') as h:
+                    names.update(re.findall(r'^\s*def\s+([A-Za-z_]\w*)\s*\(', h.read(), re.M))
+    return sorted(n for n in names if '_' in n.strip('_') and len(n) >= 6)
+
+
+def v6_scan_patterns(def_names):
+    words = (r'\bAddendum', r'\bruling', r'\bW1\d\d[a-z]?\b', r'\bW\d{2,3}[a-z]?\b', r'\bspecs?\b', r'phase\d+x',
+             r'P5\.15', r'\bS56\b', r'\bExpert', r'\bPlanner')
+    pats = [('plan code', re.compile(r'\bn\d+_y\d{4}|_p\d+_e\d+\b|\bx0_|_i[123]\b')),
+            ('hex key / hash', re.compile(r'\b(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{8,}\b')),
+            ('file path', re.compile(r'[\w.-]+/[\w./-]*\.(?:py|json|jsonl|csv|tex|pdf|xlsx|md|txt|pkl|log|nl|sol|zip)'
+                                     r'\b|\b(?:data|manuscript_review|manuscript|Results|SRP1|figures|parts)/|/Users/')),
+            ('file name', re.compile(r'\b[\w-]+\.(?:py|json|jsonl|csv|tex|pdf|xlsx|md|txt|pkl|log|nl|sol|zip)\b')),
+            ('function name', re.compile(r'\b(?:' + '|'.join(re.escape(n) for n in def_names) + r')\b')),
+            ('internal word', re.compile('|'.join(words), re.I)),
+            ('internal name', re.compile(r'\bESSO\b|SRP1|\bcase(?:9|33)|\bEV\b|\bSP\b|\bAA\b|\bx0\b|\bDSO\d|\bTV\b|'
+                                         r'NoTV|\bsp2x\b|\bev_1x\b'))]
+    return pats
+
+
+def v6_mask(kind, text, own_names):
+    """Identifiers that are the content's own and are not internal names: in TeX the file arguments of \\input,
+    \\includegraphics and \\graphicspath; in the README and CSV headers the archive's own entry names."""
+    if kind == 'tex':
+        text = re.sub(r'\\(?:input|includegraphics|graphicspath)(\[[^\]]*\])?\{(?:[^{}]|\{[^{}]*\})*\}', r'\\FILEARG',
+                      text)
+    for n in sorted(own_names, key=len, reverse=True):
+        text = text.replace(n, 'OWNFILE')
+    return text
+
+
+def v6_scan(texts, pats, own_names):
+    hits = []
+    for name, kind, text in texts:
+        masked = v6_mask(kind, text, own_names)
+        for ln_no, ln in enumerate(masked.splitlines(), 1):
+            for pname, rx in pats:
+                for m in rx.finditer(ln):
+                    hits.append({'file': name, 'line': ln_no, 'pattern': pname, 'match': m.group(0)})
+    return hits
+
+
+V6_PLANTS = (('plan code', 'n5_y2030_p1_e4'), ('hex key / hash', '9a4396f604a8a3af'),
+             ('file path', 'data/SRP1/Results/x.json'), ('file name', 'p515_s56_search_policy.py'),
+             ('function name', 'readme_prose_rel'), ('internal word', 'Addendum'), ('internal word', 'ruling'),
+             ('internal word', 'W188'), ('internal word', 'frozen spec'), ('internal word', 'phase2x'),
+             ('internal word', 'P5.15'), ('internal word', 'S56'), ('internal word', 'Expert'),
+             ('internal word', 'Planner'), ('internal name', 'ESSO'), ('internal name', 'case33_1'))
+
+
+def v6_negative_control(texts, pats, own_names):
+    """Each planted string, appended as a new line to each scanned text kind, must be caught by its own pattern."""
+    out = []
+    seen = {}
+    for name, kind, text in texts:
+        seen.setdefault(kind, (name, text))
+    for kind, (name, text) in seen.items():
+        for pname, plant in V6_PLANTS:
+            planted = text + '\nplanted ' + plant + ' here'
+            line = len(planted.splitlines())
+            got = v6_scan([(name, kind, planted)], pats, own_names)
+            caught = any(h['pattern'] == pname and h['line'] == line for h in got)
+            out.append({'kind': kind, 'text': name, 'pattern': pname, 'plant': plant, 'caught': caught})
+    return out
+
+
+def v6_supplement_tex(title):
+    L = ['\\documentclass[a4paper]{article}',
+         '\\usepackage[a4paper,margin=1in]{geometry}',
+         '\\usepackage{booktabs}', '\\usepackage{longtable}', '\\usepackage{graphicx}', '\\usepackage{amsmath}',
+         '\\usepackage{amssymb}', '\\usepackage{array}', '\\usepackage{caption}', '\\usepackage{eurosym}',
+         '\\usepackage[hidelinks]{hyperref}',
+         '\\graphicspath{{' + V6_FIG_DIR + '/}}',
+         '\\renewcommand{\\thesection}{S\\arabic{section}}',
+         '\\renewcommand{\\thetable}{S\\arabic{table}}',
+         '\\renewcommand{\\thefigure}{S\\arabic{figure}}',
+         '\\title{Supplementary material for:\\\\ ' + title + '}',
+         '\\author{}', '\\date{}',
+         '\\begin{document}', '\\maketitle', '', V6_FRONT_MATTER, '\\tableofcontents', '']
+    for k, (_, frag) in enumerate(V6_FRAGMENTS):
+        L += ['\\clearpage', f'\\input{{{frag[:-4]}}}']
+    L += ['', '\\end{document}']
+    return ('\n'.join(L) + '\n').encode('utf-8')
+
+
+def v6_ms_text(rev):
+    r = subprocess.run(['git', 'show', f'{rev}:main.tex'], capture_output=True, cwd=os.path.join(REPO, MS_CLONE))
+    if r.returncode:
+        raise RuntimeError(f'git show {rev}:main.tex failed in the clone: {r.stderr!r}')
+    return r.stdout
+
+
+def v6_title(tex):
+    t = [m.group(1) for m in re.finditer(r'^\\title\{(.*)\}\s*$', tex, re.M)]
+    if len(t) != 1:
+        raise RuntimeError(f'title not unique in main.tex: {t}')
+    return t[0]
+
+
+def v6_ms_references(tex, by_kind_num):
+    out = []
+    for i, ln in enumerate(tex.splitlines(), 1):
+        if ln.lstrip().startswith('%'):
+            continue
+        refs = V6_MS_REF_RX.findall(ln)
+        if refs or 'supplementary material' in ln.lower():
+            res = []
+            for word, num in refs:
+                kind = V6_KIND_WORD[word]
+                it = by_kind_num.get((kind, num))
+                res.append({'cited': f'{word}~{num}', 'kind': kind, 'number': num,
+                            'resolves_to': it['label'] if it else None, 'title': v6_short(it['text']) if it else None,
+                            'expected': V6_MS_CITED.get((kind, num))})
+            out.append({'line': i, 'text': ln.strip(), 'numbered_refs': res})
+    return out
+
+
+def v6_log_diagnostics(log, stderr):
+    lines = log.splitlines()
+    return {
+        'errors': [ln for ln in lines if ln.startswith('! ')],
+        'undefined_references': sorted(set(re.findall(r"(?:Reference|Citation) `([^']+)' on page \d+ undefined", log))),
+        'multiply_defined': sorted(set(re.findall(r"Label `([^']+)' multiply defined", log))),
+        'overfull_pt': [float(x) for x in re.findall(r'Overfull \\[hv]box \(([0-9.]+)pt too (?:wide|high)\)', log)],
+        'underfull': len(re.findall(r'Underfull \\[hv]box', log)),
+        'warning_lines': [ln.strip() for ln in lines if re.search(r'Warning|Overfull|Underfull|Missing character', ln)],
+        'rerun_requested': bool(re.search(r'Rerun to get|Label\(s\) may have changed', log)),
+        'stderr_warning_lines': [ln for ln in stderr.splitlines() if ln.lower().startswith(('warning', 'error'))],
+        'pages': [int(x) for x in re.findall(r'Output written on \S+ \((\d+) pages?', log)],
+    }
+
+
+def main_v6(out_dir, version, predecessor, canonical):
+    """Version >= 6: assemble, compile, package. Everything is built in a temporary directory first; out_dir is written
+    only when every check holds."""
+    checks = []
+
+    def check(name, ok, detail=None):
+        checks.append({'check': name, 'ok': bool(ok), 'detail': detail})
+        if not ok:
+            _log(f'CHECK FAILED: {name}: {detail}')
+
+    part_rel = {p: os.path.join(V6_PARTS, p) for p in ('inputs', 'results')}
+    frag_rel = [os.path.join(part_rel[p], f) for p, f in V6_FRAGMENTS]
+    fig_names = sorted(os.listdir(os.path.join(REPO, part_rel['inputs'], V6_FIG_DIR)))
+    fig_rel = [os.path.join(part_rel['inputs'], V6_FIG_DIR, f) for f in fig_names]
+    csv_rel = {f: os.path.join(part_rel[p], 'csv', f) for p in ('inputs', 'results')
+               for f in sorted(os.listdir(os.path.join(REPO, part_rel[p], 'csv')))}
+    meta_rel = [os.path.join(part_rel[p], f) for p in ('inputs', 'results') for f in ('provenance.json', 'checks.json')]
+    inputs = frag_rel + fig_rel + [csv_rel[f] for f in sorted(csv_rel)] + meta_rel
+    if canonical:
+        dirty = [f for f in inputs + [SCRIPT_REL] if not _committed_clean(f)]
+        if dirty:
+            _log(f'refused: the canonical run needs these committed and clean: {dirty}')
+            return 1
+    _log(f'v6: out_dir = {out_dir}; version {version}; predecessor {predecessor}')
+
+    # ---- parts: their own checks, CSV inventory against provenance --------------------------------------------------
+    prov = {p: _json(os.path.join(part_rel[p], 'provenance.json')) for p in ('inputs', 'results')}
+    pchk = {p: _json(os.path.join(part_rel[p], 'checks.json')) for p in ('inputs', 'results')}
+    for p in ('inputs', 'results'):
+        check(f'{p} part: checks.json all_ok', pchk[p].get('all_ok') is True,
+              {k: pchk[p].get(k) for k in ('n_checks', 'n_failed', 'n_ok')})
+    check('24 CSV files, prefixes S1-S8, no name in both parts', len(csv_rel) == V6_EXPECTED_COUNTS['csv'] and
+          all(re.fullmatch(r'S[1-8]_\w+\.csv', f) for f in csv_rel), sorted(csv_rel))
+    check('every CSV has a file description', set(V6_FILE_TEXT) == set(csv_rel), sorted(set(V6_FILE_TEXT) ^ set(csv_rel)))
+    csv_bytes_ = {f: open(os.path.join(REPO, r), 'rb').read() for f, r in csv_rel.items()}
+    columns, nrows = {}, {}
+    for f in sorted(csv_rel):
+        rows = list(csv.reader(io.StringIO(csv_bytes_[f].decode('utf-8'))))
+        header, nrows[f] = rows[0], len(rows) - 1
+        if f[1] in '1234':
+            pv = prov['inputs']['files'][f'csv/{f}']
+            check(f'{f}: sha256 = inputs provenance', _sha_bytes(csv_bytes_[f]) == pv['sha256'])
+            check(f'{f}: rows = inputs provenance', nrows[f] == pv['n_rows'], [nrows[f], pv['n_rows']])
+            columns[f] = [(c['name'], c['unit'], c['description']) for c in pv['columns']]
+        else:
+            pv = prov['results']['csv'][f]['columns']
+            check(f'{f}: header = results provenance column set', set(header) == set(pv), sorted(set(header) ^ set(pv)))
+            columns[f] = [(h, v6_unit(h), pv.get(h, '')) for h in header]
+        check(f'{f}: header = column descriptions, in order', [c[0] for c in columns[f]] == header)
+        check(f'{f}: every column described', all(c[2] for c in columns[f]))
+        check(f'{f}: every row has the header width', all(len(r) == len(header) for r in rows[1:]))
+
+    # ---- fragments: structure, labels, no preamble, no hard-coded S numbers ------------------------------------------
+    frag_bytes = {f: open(os.path.join(REPO, r), 'rb').read() for (_, f), r in zip(V6_FRAGMENTS, frag_rel)}
+    items, strays = [], []
+    for _, f in V6_FRAGMENTS:
+        t = frag_bytes[f].decode('utf-8')
+        check(f'{f}: no \\documentclass / \\usepackage / \\begin{{document}}',
+              not re.search(r'\\documentclass|\\usepackage|\\begin\{document\}', t))
+        check(f'{f}: no hard-coded S number (Table / Section / Figure S<n>)',
+              not re.search(r'(?:Tables?|Sections?|Figures?|Fig\.)[~ ]S\d', t))
+        its, st = v6_structure(f, t)
+        items += its
+        strays += [(f, s) for s in st]
+    check('every caption and section has its label; no stray label', all(i['label'] for i in items) and not strays,
+          strays)
+    labels = [i['label'] for i in items]
+    check('labels unique across the eight fragments', len(labels) == len(set(labels)))
+    counters = {'section': 0, 'table': 0, 'figure': 0}
+    for it in items:
+        counters[it['kind']] += 1
+        it['static_number'] = f'S{counters[it["kind"]]}'
+    check('8 sections, 12 tables, 12 figures', counters == {k: V6_EXPECTED_COUNTS[k] for k in counters}, counters)
+    used_figs = sorted(i['file'] for i in items if i['kind'] == 'figure')
+    check('the figures included are exactly the 12 figure files', used_figs == fig_names, [used_figs, fig_names])
+
+    # ---- manuscript: title, references -------------------------------------------------------------------------------
+    ms_now, ms_parts = v6_ms_text(MS_CURRENT_REV), v6_ms_text(MS_PARTS_REV)
+    title = v6_title(ms_now.decode('utf-8'))
+    check(f'title identical at {MS_PARTS_REV} and {MS_CURRENT_REV}', title == v6_title(ms_parts.decode('utf-8')))
+
+    # ---- assemble in a temporary directory and compile ---------------------------------------------------------------
+    tex_bytes = v6_supplement_tex(title)
+    build = tempfile.mkdtemp(prefix='supp_v6_build_')
+    try:
+        os.makedirs(os.path.join(build, V6_FIG_DIR))
+        with open(os.path.join(build, V6_TEX), 'xb') as h:
+            h.write(tex_bytes)
+        for f, b in frag_bytes.items():
+            with open(os.path.join(build, f), 'xb') as h:
+                h.write(b)
+        fig_bytes = {f: open(os.path.join(REPO, r), 'rb').read() for f, r in zip(fig_names, fig_rel)}
+        for f, b in fig_bytes.items():
+            with open(os.path.join(build, V6_FIG_DIR, f), 'xb') as h:
+                h.write(b)
+        env = dict(os.environ, SOURCE_DATE_EPOCH=V6_SOURCE_DATE_EPOCH)
+        cmd = [TECTONIC, '--only-cached', '--keep-logs', '--keep-intermediates', V6_TEX]
+        _log(f'compiling: {" ".join(cmd)} (cwd = temporary build directory; SOURCE_DATE_EPOCH={V6_SOURCE_DATE_EPOCH})')
+        res = subprocess.run(cmd, cwd=build, env=env, capture_output=True)
+        tect_version = subprocess.run([TECTONIC, '--version'], capture_output=True, text=True).stdout.strip()
+        stem = V6_TEX[:-4]
+        outs = {}
+        for ext in ('pdf', 'aux', 'log'):
+            p = os.path.join(build, f'{stem}.{ext}')
+            outs[ext] = open(p, 'rb').read() if os.path.exists(p) else None
+    finally:
+        shutil.rmtree(build)
+    _log(f'tectonic exit {res.returncode}')
+    check('tectonic exit 0', res.returncode == 0, res.returncode)
+    if outs['pdf'] is None or outs['aux'] is None or outs['log'] is None:
+        _log('refused: the compile produced no pdf / aux / log')
+        return 1
+    log_text = outs['log'].decode('utf-8', errors='replace')
+    diag = v6_log_diagnostics(log_text, res.stderr.decode('utf-8', errors='replace'))
+    check('zero LaTeX errors', not diag['errors'], diag['errors'])
+    check('zero undefined references or citations', not diag['undefined_references'], diag['undefined_references'])
+    check('zero multiply-defined labels', not diag['multiply_defined'], diag['multiply_defined'])
+    check(f'no overfull box above {V6_OVERFULL_LIMIT_PT} pt', all(x <= V6_OVERFULL_LIMIT_PT for x in diag['overfull_pt']),
+          diag['overfull_pt'])
+    check('no rerun requested in the final pass', not diag['rerun_requested'])
+
+    # ---- the map: .aux numbers against the static count ------------------------------------------------------------
+    aux = {m.group(1): (m.group(2), m.group(3)) for m in V6_AUX_RX.finditer(outs['aux'].decode('utf-8'))}
+    for it in items:
+        it['number'], it['page'] = aux.get(it['label'], (None, None))
+    check('every label in the .aux, number = the static count',
+          all(it['number'] == it['static_number'] for it in items),
+          [(it['label'], it['number'], it['static_number']) for it in items if it['number'] != it['static_number']])
+    by_kind_num = {(it['kind'], it['number']): it for it in items}
+    for (kind, num), lab in sorted(V6_MS_CITED.items()):
+        got = by_kind_num.get((kind, num), {}).get('label')
+        check(f'the manuscript\'s {kind} {num} is {lab}', got == lab, got)
+    ms_refs = v6_ms_references(ms_now.decode('utf-8'), by_kind_num)
+    check(f'every numbered supplement reference in main.tex at {MS_CURRENT_REV} resolves as expected',
+          all(r['resolves_to'] == r['expected'] and r['expected'] for x in ms_refs for r in x['numbered_refs']),
+          [r for x in ms_refs for r in x['numbered_refs']])
+
+    # ---- README, SHA256SUMS, zip -------------------------------------------------------------------------------------
+    shown = {f: [] for f in csv_rel}
+    tab_csv = {}
+    for lab, t in prov['inputs']['tables'].items():
+        found = set()
+
+        def walk(x):
+            if isinstance(x, dict):
+                if 'csv' in x:
+                    found.add(os.path.basename(x['csv']))
+                for v in x.values():
+                    walk(v)
+            elif isinstance(x, list):
+                for v in x:
+                    walk(v)
+        walk(t)
+        tab_csv[lab] = found
+    for lab, f in V6_TABLE_CSV_EXTRA.items():
+        tab_csv.setdefault(lab, set()).add(f)
+    for lab, t in prov['results']['tables'].items():
+        tab_csv.setdefault(lab, set()).add(t['csv'])
+    fig_csv = {i['label']: {os.path.basename(prov['inputs']['files'][f'figures/{i["file"]}']['data'])}
+               for i in items if i['kind'] == 'figure'}
+    for it in items:
+        for f in sorted(tab_csv.get(it['label'], set()) | fig_csv.get(it['label'], set())):
+            shown[f].append(it)
+    check('every table and figure is linked to a CSV',
+          all(tab_csv.get(i['label']) or fig_csv.get(i['label']) for i in items if i['kind'] != 'section'),
+          [i['label'] for i in items if i['kind'] != 'section' and not (tab_csv.get(i['label']) or
+                                                                         fig_csv.get(i['label']))])
+    check('every linked CSV exists', all(f in csv_rel for s in list(tab_csv.values()) + list(fig_csv.values()) for f in s))
+    sec_title = {it['number']: it['text'] for it in items if it['kind'] == 'section'}
+
+    def shown_in(f):
+        its = sorted(shown[f], key=lambda i: (i['kind'], int(i['number'][1:])))
+        parts = []
+        for kind in ('table', 'figure'):
+            nums = [i['number'] for i in its if i['kind'] == kind]
+            if nums:
+                parts.append(('Table ' if len(nums) == 1 else 'Tables ') + ', '.join(nums) if kind == 'table' else
+                             ('Figure ' if len(nums) == 1 else 'Figures ') + ', '.join(nums))
+        return '; '.join(parts) if parts else 'none (data only)'
+    R = []
+    P = R.append
+    P(f'# Supplementary data: "{title}"')
+    P('')
+    P('This archive holds the machine-readable data of the supplementary material of the paper. Each CSV file belongs '
+      'to one section of the supplementary material (file-name prefix S1 to S8) and gives the data of its tables and '
+      'figures at full precision, together with the further data stated for each file. `SHA256SUMS.txt` lists the '
+      'SHA-256 hash of every other file in the archive.')
+    P('')
+    P('## Files')
+    P('')
+    P('| section | file | rows | columns | shown in |')
+    P('|---|---|---|---|---|')
+    for f in sorted(csv_rel, key=lambda x: (int(x[1]), list(csv_rel).index(x))):
+        P(f'| {f[:2]} {sec_title[f[:2]]} | `{f}` | {nrows[f]} | {len(columns[f])} | {shown_in(f)} |')
+    P('')
+    P('## Conventions')
+    P('')
+    for c in V6_README_CONVENTIONS:
+        P(c)
+    P('')
+    P('## Columns of each file')
+    for f in sorted(csv_rel, key=lambda x: (int(x[1]), list(csv_rel).index(x))):
+        P('')
+        P(f'### `{f}`')
+        P('')
+        P(f'Section {f[:2]} ({sec_title[f[:2]]}); shown in: {shown_in(f)}. {V6_FILE_TEXT[f]} '
+          f'{nrows[f]} rows, {len(columns[f])} columns.')
+        P('')
+        P('| column | unit | definition |')
+        P('|---|---|---|')
+        for name, unit, dfn in v6_column_rows(columns[f]):
+            P(f'| {name} | {v6_md(unit)} | {v6_md(dfn)} |')
+    readme_bytes = ('\n'.join(R) + '\n').encode('utf-8')
+    rd = readme_bytes.decode('utf-8')
+    check('README names every CSV and every column',
+          all(f'`{f}`' in rd for f in csv_rel) and
+          all(f'`{c[0]}`' in rd or re.fullmatch(r'h\d\d', c[0]) for f in csv_rel for c in columns[f]))
+    members = dict(csv_bytes_)
+    members[README_NAME] = readme_bytes
+    members['SHA256SUMS.txt'] = ''.join(f'{_sha_bytes(members[n])}  {n}\n' for n in sorted(members)).encode('utf-8')
+    zbytes = build_zip(members)
+    zsha = _sha_bytes(zbytes)
+    zname = f'{NAME_STEM}_v{version}_{zsha[:8]}.zip'
+    with zipfile.ZipFile(io.BytesIO(zbytes)) as z:
+        infos = z.infolist()
+        check('zip: entries sorted, 1980-01-01, mode 0644, stored, = members',
+              [i.filename for i in infos] == sorted(members) and
+              all(i.date_time == ZIP_DATE and i.external_attr == ZIP_MODE and i.compress_type == zipfile.ZIP_STORED
+                  for i in infos) and all(z.read(n) == members[n] for n in members))
+        sums = dict(reversed(ln.split('  ', 1)) for ln in z.read('SHA256SUMS.txt').decode().splitlines())
+        check('zip: SHA256SUMS.txt = every other entry', sums == {n: _sha_bytes(members[n]) for n in members
+                                                                  if n != 'SHA256SUMS.txt'})
+
+    # ---- terminology scan, with its negative control ------------------------------------------------------------------
+    own = set(csv_rel) | {README_NAME, 'SHA256SUMS.txt'}
+    pats = v6_scan_patterns(v6_def_names())
+    texts = ([(V6_TEX, 'tex', tex_bytes.decode('utf-8'))] +
+             [(f, 'tex', frag_bytes[f].decode('utf-8')) for _, f in V6_FRAGMENTS] +
+             [(README_NAME, 'readme', rd)] +
+             [(f + ' (header)', 'csv header', csv_bytes_[f].decode('utf-8').split('\n', 1)[0]) for f in sorted(csv_rel)])
+    hits = v6_scan(texts, pats, own)
+    check('terminology scan: 0 hits', not hits, hits[:50])
+    ctrl = v6_negative_control(texts, pats, own)
+    check('terminology negative control: every planted string caught', all(c['caught'] for c in ctrl),
+          [c for c in ctrl if not c['caught']])
+
+    # ---- guards, then write --------------------------------------------------------------------------------------------
+    fails = GUARD.verify(0)
+    check('guards: 0 solves, 0 solver launches; pickle 0 / 0', not fails and not any(PICKLE_COUNTS.values()),
+          {'verify_0': fails, 'pickle': dict(PICKLE_COUNTS)})
+    n_fail = sum(not c['ok'] for c in checks)
+    if n_fail:
+        _log(f'refused: {n_fail} check(s) failed; nothing written')
+        return 1
+    files = {V6_TEX: tex_bytes, **frag_bytes, **{f'{V6_FIG_DIR}/{f}': b for f, b in fig_bytes.items()},
+             V6_PDF: outs['pdf'], f'{V6_LOG_DIR}/supplement.aux': outs['aux'], f'{V6_LOG_DIR}/supplement.log': outs['log'],
+             f'{V6_LOG_DIR}/tectonic_stdout.log': res.stdout, f'{V6_LOG_DIR}/tectonic_stderr.log': res.stderr,
+             zname: zbytes}
+    os.makedirs(os.path.join(out_dir, V6_FIG_DIR), exist_ok=True)
+    os.makedirs(os.path.join(out_dir, V6_LOG_DIR), exist_ok=True)
+    for name in sorted(files):
+        with open(os.path.join(out_dir, name), 'xb') as h:
+            h.write(files[name])
+    part_commits = {p: _git('log', '-1', '--format=%H', '--', part_rel[p]) for p in ('inputs', 'results')}
+    record = {
+        'stage': 'P5.15 S56 Sup-C: supplement v6 assembly (LaTeX document S1-S8 + data package), the author\'s order '
+                 'of 2026-12-07',
+        'version': version, 'predecessor': predecessor,
+        'zip': {'name': zname, 'sha256': zsha, 'bytes': len(zbytes), 'compression': 'ZIP_STORED',
+                'entry_date_time': list(ZIP_DATE), 'entry_mode': oct(ZIP_MODE >> 16), 'entries_sorted': True,
+                'pdf_inside': False,
+                'pdf_inside_reason': 'the zip is the machine-readable data package (CSVs, README, SHA256SUMS); the PDF '
+                                     'is delivered beside it, so the zip hash does not depend on the TeX engine'},
+        'members': [{'name': n, 'sha256': _sha_bytes(members[n]), 'bytes': len(members[n]),
+                     'rows': nrows.get(n), 'columns': len(columns[n]) if n in columns else None}
+                    for n in sorted(members)],
+        'files': [{'name': n, 'sha256': _sha_bytes(files[n]), 'bytes': len(files[n])} for n in sorted(files)],
+        'pdf': {'name': V6_PDF, 'sha256': _sha_bytes(outs['pdf']), 'bytes': len(outs['pdf']),
+                'pages': diag['pages'][-1] if diag['pages'] else None},
+        'compile': {'command': cmd, 'tectonic': tect_version, 'exit_code': res.returncode,
+                    'SOURCE_DATE_EPOCH': V6_SOURCE_DATE_EPOCH, **diag},
+        'map': [{k: it.get(k) for k in ('kind', 'number', 'static_number', 'label', 'page', 'fragment', 'file')}
+                | {'title_or_caption_short': v6_short(it['text']), 'csv': sorted(f for f in csv_rel
+                                                                                  if it in shown[f])} for it in items],
+        'manuscript': {'clone': MS_CLONE, 'parts_built_at': MS_PARTS_REV, 'overleaf_head_at_assembly': MS_CURRENT_REV,
+                       'clone_head': _git('rev-parse', 'HEAD', cwd=os.path.join(REPO, MS_CLONE)),
+                       'main_tex_sha256': {MS_PARTS_REV: _sha_bytes(ms_parts), MS_CURRENT_REV: _sha_bytes(ms_now)},
+                       'title': title, 'references_at_overleaf_head': ms_refs},
+        'parts': {'commits': part_commits, 'files_sha256': {f: _sha(f) for f in sorted(inputs)}},
+        'terminology_scan': {'patterns': [[n, rx.pattern if n != 'function name' else
+                                            f'{len(v6_def_names())} def names of the project .py files'] for n, rx in pats],
+                             'texts': [t[0] for t in texts], 'hits': hits, 'negative_control': ctrl},
+        'checks': checks, 'n_checks': len(checks), 'n_failed': n_fail,
+        'generator': {'path': SCRIPT_REL, 'sha256': _sha(SCRIPT_REL), 'committed_clean': _committed_clean(SCRIPT_REL)},
+        'git_head': _git('rev-parse', 'HEAD'),
+        'environment': {'python': sys.version.split()[0], 'executable': sys.executable, 'platform': platform.platform()},
+        'out_dir': os.path.relpath(out_dir, REPO) if canonical else out_dir, 'canonical': canonical,
+        'guards': {'solve_profile_guard': dict(GUARD.counts), 'verify_0': fails, 'pickle_calls': dict(PICKLE_COUNTS)},
+    }
+    with open(os.path.join(out_dir, f'supplement_v{version}_record.json'), 'x', encoding='utf-8') as h:
+        h.write(GRIO.dumps(record, indent=1, sort_keys=True) + '\n')
+    _log(f'wrote {zname} ({len(zbytes)} bytes) sha256 {zsha}')
+    _log(f'wrote {V6_PDF} ({len(outs["pdf"])} bytes, {record["pdf"]["pages"]} pages) sha256 {record["pdf"]["sha256"]}')
+    _log(f'checks {len(checks)} / failed {n_fail}; overfull {diag["overfull_pt"]}; warnings {len(diag["warning_lines"])}')
+    _log(f'guards: {GUARD.counts} pickle {PICKLE_COUNTS}')
+    return 0
+
+
+# ======================================================================================================================
 #  main
 # ======================================================================================================================
 def resolve_out_dir(args):
@@ -1087,6 +1745,8 @@ def main():
             _log(f'refused: {out_dir} is not empty ({extra[:5]}); an existing supplement is never overwritten '
                  '(use --force-new-version for a new version)')
             return 1
+    if version >= 6:      # Sup-C: the LaTeX supplement and its data package; versions <= 5 take the path below unchanged
+        return main_v6(out_dir, version, predecessor, canonical)
     inputs = [GEN_REL, APPX_REL, FZ_REL, SPEC_V6_REL, 'settling_criterion_v6.py', 'settling_criterion_v5.py',
               'shared_resources_planning.py', 'network_data.py', readme_prose_rel(version)] \
         + [os.path.join(EXPORT_DIR, f) for f in EXPORT_FILES]
