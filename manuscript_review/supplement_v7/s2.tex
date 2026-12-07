@@ -1,0 +1,41 @@
+\section{Transmission network}
+\label{sec:supp-s2}
+
+The TN is the IEEE 9-bus system. Table~\ref{tab:supp-tn-generators} lists its generators: three conventional generators, priced at the wholesale energy price of each scenario, and six RES generators whose installed capacity changes between representative years.
+
+\begin{table}[htbp]
+\centering
+\caption{Generators of the TN and installed capacity in each representative year.}
+\label{tab:supp-tn-generators}
+\begin{tabular}{cclrrr}
+\toprule
+Generator & Node & Type & \multicolumn{3}{c}{Installed capacity, [MW]} \\
+\cmidrule(lr){4-6}
+& & & 2025 & 2030 & 2035 \\
+\midrule
+1 & 1 & Conventional & 250 & 250 & 250 \\
+2 & 2 & Conventional & 300 & 300 & 300 \\
+3 & 3 & Conventional & 270 & 270 & 270 \\
+4 & 4 & Wind & 20 & 30 & 50 \\
+5 & 6 & Wind & 40 & 60 & 60 \\
+6 & 8 & Wind & 25 & 40 & 40 \\
+7 & 4 & Solar PV & 12 & 20 & 20 \\
+8 & 6 & Solar PV & 20 & 30 & 50 \\
+9 & 8 & Solar PV & 15 & 25 & 25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each technology and season, the data provide three base profiles of available generation per unit of installed capacity. Operation scenarios are generated as for the market prices, with a Gaussian copula with kernel-density marginals (bandwidth factor 0.10) fitted to the min--max normalized base profiles of each technology and season and 100 sampled profiles. For each representative year and day, each generator draws three of these profiles, which are multiplied by its installed capacity in that year. The three operation scenarios have probability 1/3 each. The operation scenarios of the TN and of each ADN are drawn independently and are paired by index. The expected profiles are the probability-weighted means for each representative year, day and hour.
+
+Figure~\ref{fig:supp-tn-res} shows the available TN wind and solar PV generation in 2025, summed over the generators of each technology. The base profiles and the profiles of every generator in all representative years are provided as CSV files.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S2_tn_res_2025.pdf}
+\caption{Available TN wind and solar PV generation, 2025, summed over generators. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-tn-res}
+\end{figure}
+
+\clearpage
+

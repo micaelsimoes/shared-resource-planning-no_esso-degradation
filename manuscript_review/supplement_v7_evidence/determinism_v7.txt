@@ -1,0 +1,37 @@
+# Sup-v7 determinism rebuild: gen_supplement.py --out-dir <scratch>/det7 --regenerate-version 7 (generator as committed at 754695fe5f888c6b3a844219e3e96c4c47129eae, sha256 f49821ff21ae25cb52be356ca48d9f76d1d94835254bd87165313fa596a20235); every file vs committed manuscript_review/supplement_v7/ (cmp)
+# rebuild launch log:
+#   [gen_supplement] v6: out_dir = /private/tmp/claude-501/s/455958068561/scratchpad/w2/det7; version 7; predecessor {'version': 6, 'record': 'manuscript_review/supplement_v6/supplement_v6_record.json', 'zip': 'SRP1_supplement_v6_5982b57c.zip', 'zip_sha256': '5982b57c916700a338040e3abdce2c5e99fe6caa08f132505d05c23f5e7fb534'}
+#   [gen_supplement] compiling: /opt/homebrew/bin/tectonic --only-cached --keep-logs --keep-intermediates supplement.tex (cwd = temporary build directory; SOURCE_DATE_EPOCH=315532800)
+#   [gen_supplement] tectonic exit 0
+#   [gen_supplement] wrote SRP1_supplement_v7_5982b57c.zip (12424331 bytes) sha256 5982b57c916700a338040e3abdce2c5e99fe6caa08f132505d05c23f5e7fb534
+#   [gen_supplement] wrote supplement.pdf (366025 bytes, 28 pages) sha256 b981e947a886ded4dcf4a391be1560db44c3cb9b77cfbf0f1f75e4c22b2285db
+#   [gen_supplement] checks 174 / failed 0; overfull []; warnings 0
+#   [gen_supplement] guards: {'permitted_solve': 0, 'permitted_exec': 0, 'blocked_solve': 0, 'blocked_exec': 0} pickle {'load': 0, 'loads': 0}
+SRP1_supplement_v7_5982b57c.zip identical
+figures/S1_energy_prices_2025.pdf identical
+figures/S1_flexibility_prices_2025.pdf identical
+figures/S2_tn_res_2025.pdf identical
+figures/S3_adn5_demand_2025.pdf identical
+figures/S3_adn5_flexibility_2025.pdf identical
+figures/S3_adn5_res_2025.pdf identical
+figures/S3_adn7_demand_2025.pdf identical
+figures/S3_adn7_flexibility_2025.pdf identical
+figures/S3_adn7_res_2025.pdf identical
+figures/S3_adn9_demand_2025.pdf identical
+figures/S3_adn9_flexibility_2025.pdf identical
+figures/S3_adn9_res_2025.pdf identical
+logs/supplement.aux identical
+logs/supplement.log identical
+logs/tectonic_stderr.log identical
+logs/tectonic_stdout.log same lines, different order (Tectonic 'note: Writing' lines)
+s1.tex identical
+s2.tex identical
+s3.tex identical
+s4.tex identical
+s5.tex identical
+s6.tex identical
+s7.tex identical
+s8.tex identical
+supplement.pdf identical
+supplement.tex identical
+supplement_v7_record.json DIFFERENT in 3 fields only: /canonical, /out_dir (run-specific) and /files/16/sha256 (the logs/tectonic_stdout.log line order)
