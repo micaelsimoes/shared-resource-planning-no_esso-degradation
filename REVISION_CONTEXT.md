@@ -26,7 +26,7 @@ authority is `PLANNER_BRIEF_2026-09-13.md` with its Addenda 1–86, and the real
 (`supplement.pdf` 32 pp `43476ced…`; data zip `SRP1_supplement_v6_5982b57c.zip`; commits `d906a2f9`, `3dd2f21c`, `83aa407d`,
 `de57c766`, `68bb0991`; report `P5_15_S56_SUPPLEMENT_V6_REPORT.md`). Map: S1 Figs S1–S2; S2 Table S1, Fig S3; S3 Tables
 S2–S3, Figs S4–S12; S4 Table S4; S5 Tables S5 (benchmark per solver start) – S6; S6 Tables S7–S8; S7 Tables S9–S11; S8 Table
-S12. Supplement v5 `d2fa2172` remains the previously submitted file. Open text items for the author's manuscript pass are in
+S12. Supplement v5 `d2fa2172` remains the previously submitted file. **Supplement v7** (author order 2026-12-07, text only): `manuscript_review/supplement_v7/` (PDF 28 pp `b981e947…`; zip identical to v6 `5982b57c`; `754695fe`, `7176a17f`; `P5_15_S56_SUPPLEMENT_V7_REPORT.md`) — Table S12 locations as section/table numbers at Overleaf 6ecb61b, S8 pages with 1.49 cm side margins, every row ≤ 3 lines; numbering of S1–S8, Tables S1–S12, Figs S1–S12 unchanged. v7 supersedes v6 as the file to submit (author to confirm). Open text items for the author's manuscript pass are in
 `TASKS.md` (Sup-A/B/C lines). Stopped for the author.
 
 Order and step log: `TASKS.md` (S56 section, 6a–6g and the Expert rulings of 2026-11-29). Latest reports:
