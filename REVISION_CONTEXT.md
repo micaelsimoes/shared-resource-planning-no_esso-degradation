@@ -22,6 +22,13 @@ authority is `PLANNER_BRIEF_2026-09-13.md` with its Addenda 1–86, and the real
 
 # CURRENT STATE — S56 (2026-12-03): CLOSED — numbers frozen; final manuscript tables v4
 
+**Supplement v6 (author order 2026-12-07; zero solves; tables v4 unchanged): built** — `manuscript_review/supplement_v6/`
+(`supplement.pdf` 32 pp `43476ced…`; data zip `SRP1_supplement_v6_5982b57c.zip`; commits `d906a2f9`, `3dd2f21c`, `83aa407d`,
+`de57c766`, `68bb0991`; report `P5_15_S56_SUPPLEMENT_V6_REPORT.md`). Map: S1 Figs S1–S2; S2 Table S1, Fig S3; S3 Tables
+S2–S3, Figs S4–S12; S4 Table S4; S5 Tables S5 (benchmark per solver start) – S6; S6 Tables S7–S8; S7 Tables S9–S11; S8 Table
+S12. Supplement v5 `d2fa2172` remains the previously submitted file. Open text items for the author's manuscript pass are in
+`TASKS.md` (Sup-A/B/C lines). Stopped for the author.
+
 Order and step log: `TASKS.md` (S56 section, 6a–6g and the Expert rulings of 2026-11-29). Latest reports:
 `P5_15_S56_REPORT_ii.md`, `P5_15_S56_RUN1_EVAL_REPORT.md`, `P5_15_S56_EXPERT_HANDBACK_2026-11-29.md`.
 Objective: F = I(x) + gross − TV credit (€ total discounted planning cost; settled K = 300; R = 10,000 €).
