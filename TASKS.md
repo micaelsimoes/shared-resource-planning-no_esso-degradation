@@ -887,3 +887,21 @@ Manuscript clone `manuscript/6a67305f25e8348fb71380c3/` pulled at Overleaf `6191
 
 ## Existing-record audit EST-D-26-06323 (author, 2026-12-09) — zero solves, read-only; Overleaf 5974321
 - [x] Q1–Q6 answered from records (four read-only Workers; Planner re-checked key facts) → `P5_15_S56_EXISTING_RECORD_AUDIT_REPORT.md`. Table 5: a–c unevaluated, d screened only (exit c155); minimal set = 2 launches (not launched, needs author order + frozen spec + predictions). SP "Π" in A.5/S7 = `priced_residual_pr` (interface-P only, mixed convention), not Π — Planner's earlier answers introduced the wording. NRF = added row (Addendum 57), DN REF data two-way. Start rule as run = node AND year differ. Exit allowance as run uses the largest one-cycle step, not the range ν. No recorded source for the 2× level. → **STOP** (Decisions 1–7 to the author/Expert)
+
+## Table 5 completion runs (author order, 2026-12-09) — S56 EV formulation and settings unchanged; overnight allowed
+Order: Launch A at new 0.5× (old record level 1.0): n5_y2030_p1_e4, n5_y2030_p1.25_e4, n9_y2030_p1_e4. Launch B at new 1× (old 2.0): n9_y2030_p1_e4. Priorities: n5_y2030_p1_e4 @ 0.5× and n9 @ 1×. 300-cycle settled EV evaluations, same numerical and physical checks as the published EV comparisons; price scaling, ageing calibration and TV convention (i) unchanged. Existing compatible x0 comparators where supported (old 1.0: phase1x_ev_v1 launch 7 `cad9c4b0…`, F 665,242,478.81; old 2.0: pilot_ev_v1 x0_i1 `142a0289…`, F 812,007,610.45); a no-storage evaluation only if the tool requires it, identified separately. No screening substitution, no planning search; existing records and values preserved; report any changed ranking or contrary finding for manuscript review. Supplement v8 queued (below). Table 9 interval kept; no range-vs-step recomputation.
+- **Planner predictions (recorded 2026-12-09, before freeze/launch):**
+  - **M (must hold):** every evaluation settles at K = 300 (settled checks all true), 5/5 physical limits, 0 unrecovered local failures. Not settled → reported as not settled, no substitution
+  - **A1 (sign):** at 0.5× each of the three plans is worse than x0, resolved (ΔF ≥ R, outside the 3 k€ band). Basis: at 0.75× all three are worse by +49.6 / +61.5 / +60.9 k€ and the unit's ΔF rises from +36.6 (0.75×) to +78.7 k€ (0.5×). Contrary = storage enters below 0.75× → manuscript claim changes
+  - **A2 (margin):** ΔF(n5_y2030_p1_e4 − x0) at 0.5× ∈ [+80, +320] k€
+  - **A3:** ΔF(n5_y2030_p1_e4) at 0.5× > the unit's +78.7 k€ (as at 0.75×: +49.6 vs +36.6)
+  - **A4:** F(n5 p1.25_e4) − F(n5 p1_e4) at 0.5× ∈ [+5, +40] k€ (0.75× +11.9; 1× +2.7; 1.5× +1.2)
+  - **A5:** F(n9 p1_e4) − F(n5 p1_e4) at 0.5× ∈ [0, +30] k€ (0.75× +11.3; 1.5× +16.3)
+  - **B1 (sign):** at 1× n9_y2030_p1_e4 improves on x0, resolved (ΔF ≤ −R). Basis: exit −168.9 k€; 1.5× −391.1 k€
+  - **B2 (margin):** ΔF(n9 − x0) at 1× ∈ [−185, −150] k€
+  - **B3 (ranking):** F(n9) − F(n5_y2030_p1_e4, settled 811,825,206.34) at 1× ∈ [+5, +25] k€ — the selected plan stays lowest (exit +9.94; 0.75× +11.3; 1.5× +16.3). Contrary = n9 within the ≈ 3 k€ band of R (joins the indistinguishable set) or better → manuscript review
+  - **T (resources):** A 2.3–3.1 h (3 concurrent), B 2.0–2.7 h; ≤ 2.6 GiB written per evaluation; free disk now 25 GiB
+- [~] **T5-a: build/freeze** — predictions file, two frozen specs (new roots), comparator decision, preflight + tests + resume check (zero solves), queue script for the author → **active (Worker)**
+- [ ] **T5-b: author launches the queue** (attached, Terminal; A then B, ≈ 4.5–5.5 h)
+- [ ] **T5-c: evaluation + report** (zero solves): ΔF, V_pair/terms, classes, physical checks, provenance; predictions vs outcomes; ranking/contrary findings → STOP for manuscript review
+- [ ] **Supplement v8 (queued; build after the manuscript structure and reference mapping settle):** (1) scenario Π cells → n.c.; Table S11 column = priced interface active-power mismatch (reporting diagnostic, not Π); (2) screening allowance = largest one-cycle step (not the cost range ν); (3) new price labels (0.5×/0.75×/1×/1.5×; record identifiers unchanged); (4) the T5 completion evaluations and comparisons added to S7/S8
