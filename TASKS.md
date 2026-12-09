@@ -884,3 +884,6 @@ Manuscript clone `manuscript/6a67305f25e8348fb71380c3/` pulled at Overleaf `6191
 - [x] G6 final scope written into the spec (v30, v32 recorded as POST-HOC; v35 tier-2 and v36 V5 fixes made before any run)
 - [x] `identity_holds` on `s47_recert` recomputed True under the current formula (v35)
 - [x] Bar caveat recorded: `bar_tail = bar_ref` bitwise — the two-run bar is not independent
+
+## Existing-record audit EST-D-26-06323 (author, 2026-12-09) — zero solves, read-only; Overleaf 5974321
+- [x] Q1–Q6 answered from records (four read-only Workers; Planner re-checked key facts) → `P5_15_S56_EXISTING_RECORD_AUDIT_REPORT.md`. Table 5: a–c unevaluated, d screened only (exit c155); minimal set = 2 launches (not launched, needs author order + frozen spec + predictions). SP "Π" in A.5/S7 = `priced_residual_pr` (interface-P only, mixed convention), not Π — Planner's earlier answers introduced the wording. NRF = added row (Addendum 57), DN REF data two-way. Start rule as run = node AND year differ. Exit allowance as run uses the largest one-cycle step, not the range ν. No recorded source for the 2× level. → **STOP** (Decisions 1–7 to the author/Expert)
