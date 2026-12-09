@@ -1,0 +1,18 @@
+18:30:00 OK   [A] spec name carries its hash; a fixed-plan spec; harness oracle; not test-only
+18:30:00 OK   [A] the declared price level and TV flag at both depths; the harness configuration equals fixed_harness_config now (and the driver's phase configuration at 1.0 / 2.0 with TV True)
+18:30:00 OK   [A] the plans: each in the domain, I(x) <= B (recorded), labels and keys recompute; the reference recorded
+18:30:00 OK   [A] R, e_EV, K_EV; ceiling 4 h, carried 0
+18:30:00 OK   [A] predictions embedded (must-hold M present); source sha256 = the predictions file's
+18:30:00 OK   [A] capture checklist all true; collision scan 0 collisions; disk scan 0 hits
+18:30:00 OK   [A] no code drift against the spec code_sha256 (the driver files and the fixed-plan module)
+18:30:00 OK   [B] the root holds only the spec and its freeze logs
+18:30:00 OK   [C] the launch checks hold (cache / comparison roots re-verified; this module committed clean)
+18:30:00 OK   [C] the cache serves no settled record of any plan
+18:30:00 OK   [C] replay of the empty chain = the initial state; first action = ONE settled block of exactly the plans in the declared order
+18:30:00 OK   [C] the ceiling check before the block passes (0 h + projected settled block <= 4 h)
+18:30:00 FAIL [C] memory for the block: 5 x 3.29 GiB available now (read with this session open) -- {'utc': '2026-12-09T18:30:00.895134+00:00', 'concurrency': 5, 'per_slot_gib': 3.29, 'available_gib': 15.750885009765625, 'required_gib': 16.45, 'pass': False, 'rule': 'hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)', 'hw_memsize_gib': 32.0, 'pages': {'Pages wired down': 145881, 'Anonymous pages': 832064, 'Pages occupied by compressor': 86957}, 'page_size': 16384}
+18:30:01 OK   [C] disk: free space >= n plans x the largest settled eval dir measured at 1x / 2x
+18:30:01 OK   [C] nothing written under the root by this check
+18:30:01 OK   [guards] SolveProfileGuard(permitted=()) verify(0) == []
+18:30:01 OK   [guards] pickle load/loads 0
+18:30:01 checks 16/17 ok; record sha256 9d89af24444ef0c41842e26790e59e0a5471fdeebd5a57bc96ebe225fb732fe2
