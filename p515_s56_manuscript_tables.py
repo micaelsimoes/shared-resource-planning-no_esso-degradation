@@ -108,6 +108,22 @@ v4 (D3 v4 emit, TASKS.md fefd1673: two display rulings, every value identical to
   python -u p515_s56_manuscript_tables.py --manifest data/SRP1/Results/P515S56/manuscript_tables_v4 \\
       > data/SRP1/Results/P515S56/manuscript_tables_v4_manifest_stdout.log \\
       2> data/SRP1/Results/P515S56/manuscript_tables_v4_manifest_stderr.log
+v5 (TASKS.md "Expert decision on handback 87919bf1", 2026-12-10; --v5, every addition gated, the v4 path unchanged):
+  T1 (manuscript Table 5): the four v4 "—" cells filled from the Table 5 completion runs (t5fill_1x_v1, t5fill_2x_v1,
+  read through t5fill_v1_eval/t5fill_eval.json), their F and class cells (reporting class = cell value; frozen classifier
+  = separate field), the 0.5x pairs and the 1x node-9 pairs as aux cells; T2 (manuscript Table 6): node-9 plan and pair
+  rows, V(x, x') and frozen-classifier columns; display in manuscript terms (price labels 0.5x/0.75x/1x/1.5x, table
+  numbers 5-10, plan names; identifiers and record levels stay in tables.json); the within-R converter alternative is
+  distinguished from the unresolved node-9 comparison. The predecessor diff asserts every v4 non-null value bitwise.
+  python -u p515_s56_manuscript_tables.py --out <scratch>/v4_repro --predecessor \\
+      data/SRP1/Results/P515S56/manuscript_tables_v3/tables.json            # the v4 path, regenerated into scratch
+  python -u p515_s56_manuscript_tables.py --compare-v4 <scratch>/v4_repro --compare-out <scratch>/v4_repro_compare.json
+  python -u p515_s56_manuscript_tables.py --v5 --out data/SRP1/Results/P515S56/manuscript_tables_v5 \\
+      --predecessor data/SRP1/Results/P515S56/manuscript_tables_v4/tables.json \\
+      > data/SRP1/Results/P515S56/manuscript_tables_v5_stdout.log 2> data/SRP1/Results/P515S56/manuscript_tables_v5_stderr.log
+  python -u p515_s56_manuscript_tables.py --manifest data/SRP1/Results/P515S56/manuscript_tables_v5 \\
+      > data/SRP1/Results/P515S56/manuscript_tables_v5_manifest_stdout.log \\
+      2> data/SRP1/Results/P515S56/manuscript_tables_v5_manifest_stderr.log
 Exit: 0 every check holds; 3 a check failed (outputs written, all_checks_ok false); 2 refused (nothing written).
 """
 import os
@@ -141,6 +157,7 @@ import argparse  # noqa: E402
 import glob  # noqa: E402
 import hashlib  # noqa: E402
 import json  # noqa: E402
+import re  # noqa: E402
 import subprocess  # noqa: E402
 from datetime import datetime, timezone  # noqa: E402
 
@@ -462,6 +479,8 @@ def table_T1():
     for lev in LEVELS:
         for lab in (X0,) + LADDER_PLANS:
             if lab not in sbl[lev]:
+                if V5 and (lev, lab) in V5_NEW_T1:
+                    v5_t1_F_cell(lev, lab)       # v5: settled record of the Table 5 completion runs
                 continue
             fc = src_cell(f'T1.F.{lev}.{lab}', P['ladder15'], ['extra', 'settled_by_level', lev, lab, 'F_set'],
                           model='EV')
@@ -487,6 +506,8 @@ def table_T1():
                     ck(f'T1 {lab} @{lev}: reporting class == frozen class_settled ({row["class_settled"]})',
                        V(c) == row['class_settled'], {'reporting': V(c), 'frozen': row['class_settled']})
                 cells.append((d, c))
+            elif V5 and (lev, lab) in V5_NEW_T1:
+                cells.append(v5_t1_new_cell(lev, lab))   # v5: the v4 "—" cell filled (null -> value)
             else:
                 cells.append(text_cell(f'T1.dF.{lev}.{lab}', '—', reason='not ordered: no settled record of this '
                                        'plan at this level in any committed phase or fixed-plan root (settled_by_level '
@@ -519,7 +540,7 @@ def table_T1():
     finals = {'1.0': (P['p1x'], ['results', 'pool_search', 'search', 'final_incumbent_label']),
               '2.0': (P['p2x'], ['results', 'E', 'search', 'final_incumbent_label'])}
     for lev in LEVELS:
-        labs = [lab for lab in (X0,) + LADDER_PLANS if lab in sbl[lev]]
+        labs = [lab for lab in (X0,) + LADDER_PLANS if lab in sbl[lev] or (V5 and (lev, lab) in V5_NEW_T1)]
         amin = min(labs, key=lambda lab: V(f'T1.F.{lev}.{lab}'))
         if lev in finals:
             rel, kp = finals[lev]
@@ -569,14 +590,17 @@ def table_T1():
         'settled classifier\'s class, it is equal and recorded in tables.json with its V_pair (V_pair '
         f'{fmt(min(vps), 2)}–{fmt(max(vps), 2)} €); cells without one: {", ".join(nofrozen) or "none"}.',
     ]
-    return {'id': 'T1', 'title': 'Flexibility-price ladder (expected-profile model, settled)',
-            'caption': 'Table 1. Total planning cost of the no-storage plan x0 and cost difference ΔF of four storage '
-                       'plans against x0 at four flexibility-price levels (multiples of the data-based prices), '
-                       f'expected-profile (EV) model, settled at K = {V("K")}. Storage enters the plan between '
-                       '1.5× and 2×.',
-            'convention': convention_line(),
-            'columns': ['', *[LEVEL_HEAD[lev] for lev in LEVELS]], 'rows': rows, 'footnotes': foot,
-            'aux_cells': [d15a, d15b]}
+    t = {'id': 'T1', 'title': 'Flexibility-price ladder (expected-profile model, settled)',
+         'caption': 'Table 1. Total planning cost of the no-storage plan x0 and cost difference ΔF of four storage '
+                    'plans against x0 at four flexibility-price levels (multiples of the data-based prices), '
+                    f'expected-profile (EV) model, settled at K = {V("K")}. Storage enters the plan between '
+                    '1.5× and 2×.',
+         'convention': convention_line(),
+         'columns': ['', *[LEVEL_HEAD[lev] for lev in LEVELS]], 'rows': rows, 'footnotes': foot,
+         'aux_cells': [d15a, d15b]}
+    if V5:
+        v5_extend_T1(t)
+    return t
 
 
 # ---- T2 selected plan, indistinguishable set, budget note ------------------------------------------------------------
@@ -678,12 +702,15 @@ def table_T2():
         'read from its convention-(i) record (x0 holds no storage: I = 0, TV = 0); no x0 run without TV exists.',
         f'Resolution of ΔF(n5_y2030_p1_e4 − x0): V_pair {show("T2.Vpair_x0." + C1)} € (candidate confirmation, settled).',
     ]
-    return {'id': 'T2', 'title': 'Selected plan at 2× (reference case), its indistinguishable set, and the budget note',
-            'caption': 'Table 2. The plan selected at 2× (n5_y2030_p1_e4: 1 MVA / 4 MWh at node 5, installed 2030) '
-                       'and the plan indistinguishable from it (n5_y2030_p1.25_e4), expected-profile model, settled.',
-            'convention': convention_line(),
-            'columns': ['plan', 'I, €', 'gross, €', 'TV, €', 'F, €', 'ΔF vs x0, €', 'class'],
-            'rows': rows_all, 'footnotes': foot}
+    t = {'id': 'T2', 'title': 'Selected plan at 2× (reference case), its indistinguishable set, and the budget note',
+         'caption': 'Table 2. The plan selected at 2× (n5_y2030_p1_e4: 1 MVA / 4 MWh at node 5, installed 2030) '
+                    'and the plan indistinguishable from it (n5_y2030_p1.25_e4), expected-profile model, settled.',
+         'convention': convention_line(),
+         'columns': ['plan', 'I, €', 'gross, €', 'TV, €', 'F, €', 'ΔF vs x0, €', 'class'],
+         'rows': rows_all, 'footnotes': foot}
+    if V5:
+        v5_extend_T2(t)
+    return t
 
 
 # ---- T4 SP vs EV --------------------------------------------------------------------------------------------------
@@ -1562,6 +1589,778 @@ def table_T6():
                                                  and CELLS[c].get('one_sided'))}]}
 
 
+# ==== tables v5 (TASKS.md "Expert decision on handback 87919bf1", 2026-12-10) =========================================
+# Every v5 addition is gated by V5 (set by --v5): with V5 False the generator runs the v4 path unchanged (the v4
+# reproduction is compared byte for byte by --compare-v4). v5 adds, from committed records only:
+#   T1: the four cells empty in v4 (0.5x: n5_y2030_p1_e4, n5_y2030_p1.25_e4, n9_y2030_p1_e4; 1x: n9_y2030_p1_e4), their F
+#       cells and their classes in both forms (reporting class = the cell value; frozen classifier = a separate field);
+#       the pair comparisons at 0.5x and the node-9 pairs at 1x as aux cells (reporting and frozen classes in separate
+#       cells), all read from the t5fill evaluator output (map_record / classify_settled values, never recomputed);
+#   T2: the node-9 plan row, the two node-9 pair rows, and two columns (V(x, x'), frozen-classifier class);
+#   display: manuscript price labels (record level 1.0/1.5/2.0/3.0 -> 0.5x/0.75x/1x/1.5x), manuscript table numbers,
+#       manuscript plan names (identifiers stay in tables.json), and the Expert's distinction between the within-R
+#       converter alternative and the unresolved node-9 comparison (V5_TEXT_EDITS; v5_dynamic_edits).
+V5 = False
+SCHEMA_V5 = 'p515_s56_manuscript_tables_v5'
+T5FILL = f'{REL}/t5fill_v1_eval/t5fill_eval.json'
+T5FILL_REPORT = 'P5_15_S56_T5FILL_RESULT_REPORT.md'
+T5FILL_HANDBACK = 'P5_15_S56_T5FILL_HANDBACK_2026-12-10.md'
+V5_PRED = f'{REL}/manuscript_tables_v4/tables.json'
+V4_DIR = f'{REL}/manuscript_tables_v4'
+# (record level, plan) -> (t5fill root, id of the comparison against x0 in t5fill_eval.json)
+V5_NEW_T1 = {('1.0', C1): ('A', 'A.n5_p1-x0'), ('1.0', C125): ('A', 'A.n5_p1.25-x0'), ('1.0', N9): ('A', 'A.n9-x0'),
+             ('2.0', N9): ('B', 'B.n9-x0')}
+V5_FILLED = sorted(f'T1.dF.{lev}.{lab}' for lev, lab in V5_NEW_T1)
+# pair aux cells: (cell id, record level, x, y, t5fill comparison id); dF = F(x) - F(y)
+V5_PAIRS = (('T1.n.1.0.p125_minus_p1', '1.0', C125, C1, 'A.n5_p1.25-n5_p1'),
+            ('T1.n.1.0.n9_minus_p1', '1.0', N9, C1, 'A.n9-n5_p1'),
+            ('T1.n.2.0.n9_minus_p1', '2.0', N9, C1, 'B.n9-n5_p1'),
+            ('T1.n.2.0.n9_minus_p125', '2.0', N9, C125, 'B.n9-n5_p1.25'))
+V5_PRICE_LABELS = {'1.0': '0.5×', '1.5': '0.75×', '2.0': '1×', '3.0': '1.5×'}   # record level -> manuscript label
+V5_MULT = {'1': '0.5', '1.5': '0.75', '2': '1', '3': '1.5'}   # v4 displayed multiplier -> manuscript multiplier
+V5_TABLE_NO = {'1': '5', '2': '6', '3': '7', '4': '8', '5': '9', '6': '10'}   # Overleaf 9698d54 table numbering
+V5_PLAN_NAMES = ((C125, '1.25 MVA/4 MWh, node 5, 2030'), (C1, '1 MVA/4 MWh, node 5, 2030'),
+                 (N9, '1 MVA/4 MWh, node 9, 2030'), (UNIT, '0.25 MVA/1 MWh, node 7, 2025'))
+V5_NO_STORAGE = '𝟎'           # the manuscript's no-storage plan (bold zero); whole-cell 'x0' reads 'no storage'
+# phrase rules, applied in order after the multiplier relabel (old-label phrases already carry the new multipliers)
+V5_PHRASES = (('multiples of the data-based prices', 'multiples of the reference flexibility prices'),
+              ('× the data-based flexibility prices', '× the reference flexibility prices'),
+              ('data-based-price result', 'half-reference-price result'),
+              ('data-based prices', 'half the reference prices'),
+              (' (data-based)', ''),
+              ('1× reference case', '1× (reference prices)'),
+              ('(reference case)', '(reference prices)'),
+              ('gross_operational_cost', 'gross'),
+              ('V_pair', 'V(x, x′)'))
+# patterns no displayed v5 table text may contain (internal code names, retired labels, internal table ids)
+V5_CODE_PATTERNS = (r'n\d+_y\d{4}_p', r'(?<![\w])x0(?![\w])', r'aa_enabled', r'gross_operational_cost', r'tab:',
+                    r'V_pair', r'e_EV', r'data-based', r'reference case', r'\bC2\b', r'(?<![\d.])[23]×',
+                    r'\bT[1-6]\b', r'tables\.json', r'\brlf\b', r'disc_T', r'E_m\[')
+# static field edits: (table, field) -> [(old, new)], applied after the multiplier/table-number relabel and before the
+# plan-name and phrase rules; each old must occur exactly once in the relabelled v4 field
+V5_TEXT_EDITS = {
+    ('T1', 'footnote 3'): [('At 1.5×, n5_y2030_p1.25_e4 is', 'At 1.5×, the plan n5_y2030_p1.25_e4 is'),
+                           ('above n5_y2030_p1_e4 (class', 'above the plan n5_y2030_p1_e4 (class'),
+                           ('and n9_y2030_p1_e4 is', 'and the plan n9_y2030_p1_e4 is')],
+    ('T1', 'footnote 6'): [('it is equal and recorded in tables.json with its V_pair (V_pair ', 'the two are equal (V_pair '),
+                           ('cells without one: n5_y2030_p1.25_e4 at 1×.',
+                            'cells without one: n5_y2030_p1.25_e4 at 1×. Notes 4 and 7 state both classes, separately; '
+                            'they differ only for the node-9 comparisons at 1×.')],
+    ('T2', 'title'): [('its indistinguishable set', 'its alternatives')],
+    ('T2', 'caption'): [('The plan selected at 1× (n5_y2030_p1_e4: 1 MVA / 4 MWh at node 5, installed 2030) and the plan '
+                         'indistinguishable from it (n5_y2030_p1.25_e4), expected-profile model, settled.',
+                         'The plan selected at 1× (1 MVA / 4 MWh at node 5, installed 2030; the numerically lowest), its '
+                         'converter alternative (1.25 MVA / 4 MWh at node 5, 2030; within R of it) and the node-9 '
+                         'alternative (1 MVA / 4 MWh at node 9, 2030; not resolved from it), expected-profile model, '
+                         'settled.')],
+    ('T2', 'column 6'): [('class', 'reporting class')],
+    ('T2', 'footnote 1'): [('The two plans form one indistinguishable set at 1×: their difference is',
+                            'The selected plan and its converter alternative are indistinguishable at the stated '
+                            'resolution at 1× (|ΔF| < R): their difference is')],
+    ('T3', 'caption'): [('reference storage unit n7_y2025_p0.25_e1 (0.25 MVA / 1 MWh at node 7, installed 2025)',
+                         'reference storage unit (0.25 MVA / 1 MWh at node 7, installed 2025)')],
+    ('T3', 'footnote 1'): [('cycling-aging calibration C2, k =', 'cycling-aging calibration, k =')],
+    ('T3', 'footnote 2'): [('TV(K) of n7_y2025_p0.25_e1 is', 'TV(K) of the reference unit is')],
+    ('T4', 'footnote 2'): [("n5_y2030_p1_e4 (SP) is reported at production's certification cycle",
+                            'The selected plan (SP) is reported at its certification cycle')],
+    ('T4', 'footnote 4'): [('(aa_enabled false on all', '(disabled on all'),
+                           ('the EV exit error e_EV was measured', 'the EV exit error was measured')],
+    ('T4', 'footnote 5'): [('TV of n7_y2025_p0.25_e1 is', 'TV of the reference unit is')],
+    ('T5', 'footnote 1'): [(' (production credit)', ''),
+                           ('plus the converter residual disc_T E_m[c^S] rlf P', 'plus a converter residual value')],
+    ('T5', 'footnote 4'): [('so the two plans are reported as one indistinguishable set (Table 6).',
+                            'so the converter alternative is not resolved from the selected plan under these '
+                            'conventions either (Table 6).')],
+    ('T6', 'caption'): [('x0, the reference unit n7_y2025_p0.25_e1 and the selected plan n5_y2030_p1_e4',
+                         'no storage (𝟎), the reference unit (0.25 MVA/1 MWh, node 7, 2025) and the selected plan '
+                         '(1 MVA/4 MWh, node 5, 2030)')],
+    ('T6', 'footnote 5'): [('(tab:res_year_ladder, panel (b))', '(panel (b))'),
+                           ('for n5_y2030_p1_e4, installed in 2030', 'for the selected plan, installed in 2030')],
+}
+V5_CREATED = []       # ids of the cells the v5 functions create (the predecessor diff requires added == this list)
+V5_TEXT_LOG = []      # every displayed v4 text field with its v5 text and the field edits applied
+V5_FORMULAS = {
+    'frozen_class': 'class_settled_frozen = P.classify_settled(x, y, R) as recorded by the t5fill evaluator '
+                    '(p515_s56_t5fill_eval.py) in t5fill_eval.json; read, never recomputed; kept in a field or cell '
+                    'separate from the reporting class',
+    'display_v5': 'displayed text = terms(edits(relabel(v4 text))): relabel = record-level multipliers 1x/1.5x/2x/3x -> '
+                  '0.5x/0.75x/1x/1.5x and table numbers 1-6 -> 5-10 (one simultaneous pass); edits = V5_TEXT_EDITS and '
+                  'v5_dynamic_edits (each old text exactly once); terms = V5_PHRASES, then V5_PLAN_NAMES, then x0 -> '
+                  'bold zero (a whole-cell x0 reads "no storage")',
+}
+
+
+def v5_reg(cid):
+    V5_CREATED.append(cid)
+    return cid
+
+
+def canon(o):
+    """Bitwise-comparable form of a JSON value: every float by its hex form (so 0.0 != -0.0 and no tolerance)."""
+    if isinstance(o, float):
+        return ['<float>', o.hex()]
+    if isinstance(o, dict):
+        return {k: canon(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [canon(v) for v in o]
+    return o
+
+
+def same_bits(a, b):
+    return json.dumps(canon(a), sort_keys=True) == json.dumps(canon(b), sort_keys=True)
+
+
+def v5_cmp(cmp_id):
+    ev = jload(T5FILL)
+    hits = [i for i, c in enumerate(ev['comparisons']) if c['id'] == cmp_id]
+    if len(hits) != 1:
+        raise Refused(f'{T5FILL}: {len(hits)} comparisons with id {cmp_id!r}')
+    return hits[0], ev['comparisons'][hits[0]]
+
+
+def v5_src(rel, kp):
+    return {'path': rel, 'sha256': INPUTS[rel]['sha256'], 'key_path': kp_text(kp)}
+
+
+def v5_name(lab):
+    for code, name in V5_PLAN_NAMES:
+        if lab == code:
+            return name
+    return 'no storage' if lab == X0 else lab
+
+
+def v5_inputs_check():
+    ev = jload(T5FILL)
+    v4sha = sha256(os.path.join(REPO, V5_PRED))
+    ck('v5 t5fill evaluator output: all_checks_ok, no failed check, guard verify(0) empty, pickle 0, and it read the v4 '
+       'tables.json this version extends (sha256 equal)',
+       ev['all_checks_ok'] is True and ev['failed_checks'] == [] and ev['guards']['verify_0'] == []
+       and ev['guards']['pickle'] == {'load': 0, 'loads': 0} and ev['tables_v4']['path'] == V5_PRED
+       and ev['tables_v4']['sha256'] == v4sha, {'tables_v4': ev['tables_v4'], 'v4_sha256_now': v4sha})
+
+
+def v5_t1_F_cell(lev, lab):
+    """F of a plan at a level with no ladder record: the t5fill evaluator's re-read of the settled record (map_record)."""
+    root, cmp_id = V5_NEW_T1[(lev, lab)]
+    ev = jload(T5FILL)
+    rec = ev['roots'][root]['plans'][lab]
+    fc = v5_reg(src_cell(f'T1.F.{lev}.{lab}', T5FILL, ['roots', root, 'plans', lab, 'costs', 'F'], model='EV',
+                         note='Table 5 completion run (settled EV evaluation; t5fill evaluator re-read of map_record)'))
+    i, cm = v5_cmp(cmp_id)
+    CELLS[fc]['eval_dir'] = rec['eval_dir']
+    CELLS[fc]['where'] = cm['x']['where']
+    CELLS[fc]['instance'] = {k: cm['x'][k] for k in ('label', 'eval_key', 'evaluation_record_sha256',
+                                                     'staged_plan_sha256', 'eval_dir')}
+    CELLS[fc]['price_label'] = {'record_level': lev, 'manuscript_label': V5_PRICE_LABELS[lev]}
+    ck(f'T1 v5 {lab} @{lev}: t5fill root {root} plan record settled, every M item true, record level {lev}, label '
+       f'equal; F bitwise == comparison {cmp_id} x.F; the comparison x is this record (eval dir)',
+       rec['status_settled'] == 'settled' and all(v is True for v in rec['M_items'].values())
+       and float(rec['level_old']) == float(lev) and rec['label'] == lab and cm['x']['label'] == lab
+       and same_bits(rec['costs']['F'], cm['x']['F']) and cm['x']['eval_dir'] == rec['eval_dir']
+       and float(cm['level_old']) == float(lev) and ev['roots'][root]['price_level_old'] == float(lev),
+       {'status': rec['status_settled'], 'M_items': rec['M_items'], 'F': rec['costs']['F'], 'x': cm['x']})
+    ev_breakdown_check(lab, lev, rec['eval_dir'], fc)
+    return fc
+
+
+def v5_attach_frozen(c, i, cm):
+    CELLS[c]['frozen_classifier'] = {'class_settled': cm['class_settled_frozen'], 'V_pair': cm['V_pair'],
+                                     'source': v5_src(T5FILL, ['comparisons', i])}
+
+
+def v5_t1_new_cell(lev, lab):
+    """dF(x - x0) of a v4 '—' cell, formed against the existing T1 x0 cell; checked bitwise against the evaluator."""
+    root, cmp_id = V5_NEW_T1[(lev, lab)]
+    i, cm = v5_cmp(cmp_id)
+    x0c = f'T1.F.{lev}.{X0}'
+    ck(f'T1 v5 {lab} @{lev}: comparison {cmp_id} y is x0 with F bitwise == the existing cell {x0c} and the same eval dir',
+       cm['y']['label'] == X0 and same_bits(cm['y']['F'], V(x0c)) and cm['y']['eval_dir'] == CELLS[x0c]['eval_dir'],
+       {'y': cm['y'], 'x0_cell': V(x0c), 'x0_eval_dir': CELLS[x0c]['eval_dir']})
+    d = diff_cell(f'T1.dF.{lev}.{lab}', f'T1.F.{lev}.{lab}', x0c)     # same id as the v4 '—' cell: null -> value
+    CELLS[d]['note'] = 'v5: filled from the Table 5 completion run (the v4 cell was "—", value null)'
+    c = v5_reg(class_cell(f'T1.class.{lev}.{lab}', d))
+    v5_attach_frozen(c, i, cm)
+    fit = jload(T5FILL)['tables_v4_fit']['new_cells'][d]
+    ck(f'T1 v5 {d}: dF bitwise == evaluator comparison dF == tables_v4_fit dF; reporting class == evaluator report_class; '
+       f'frozen class (classify_settled, read) == reporting class, as for every T1 cell',
+       same_bits(V(d), cm['dF']) and same_bits(V(d), fit['dF']) and V(c) == cm['report_class'] == fit['report_class']
+       and cm['class_settled_frozen'] == cm['classify_settled']['class'] == fit['class_settled_frozen'] == V(c),
+       {'dF': V(d), 'evaluator': cm['dF'], 'reporting': V(c), 'frozen': cm['class_settled_frozen']})
+    return (d, c)
+
+
+def v5_extend_T1(t):
+    """T1 v5: pair aux cells (0.5x pairs; 1x node-9 pairs; the 1x converter pair's V and frozen class), the T1 notes
+    that change (dynamic edits), the 0.5x-pairs note, and the record-level <-> manuscript-label map."""
+    aux = []
+    for cid, lev, b, a, cmp_id in V5_PAIRS:
+        i, cm = v5_cmp(cmp_id)
+        d = v5_reg(diff_cell(cid, f'T1.F.{lev}.{b}', f'T1.F.{lev}.{a}'))
+        c = v5_reg(class_cell(cid + '.class', d))
+        v5_attach_frozen(c, i, cm)
+        vp = v5_reg(src_cell(cid + '.Vpair', T5FILL, ['comparisons', i, 'V_pair']))
+        fr = v5_reg(src_cell(cid + '.frozen_class', T5FILL, ['comparisons', i, 'class_settled_frozen'],
+                             note='frozen settled classifier (classify_settled), read; separate from the reporting '
+                                  'class in ' + cid + '.class'))
+        ck(f'T1 v5 {cid}: dF bitwise == evaluator {cmp_id} dF (x {b}, y {a}); reporting class and reason == evaluator; '
+           f'frozen class == classify_settled class',
+           cm['x']['label'] == b and cm['y']['label'] == a and same_bits(V(d), cm['dF'])
+           and V(c) == cm['report_class'] and CELLS[c]['reason'] == cm['report_class_reason']
+           and V(fr) == cm['classify_settled']['class'] and same_bits(V(vp), cm['V_pair']),
+           {'dF': V(d), 'evaluator': cm['dF'], 'reporting': [V(c), CELLS[c]['reason']],
+            'evaluator_reporting': [cm['report_class'], cm['report_class_reason']], 'frozen': V(fr)})
+        aux += [d, c, vp, fr]
+    i, cm = v5_cmp('B.n5_p1.25-n5_p1')
+    vp = v5_reg(src_cell('T1.n.2.0.p125_minus_p1.Vpair', T5FILL, ['comparisons', i, 'V_pair']))
+    fr = v5_reg(src_cell('T1.n.2.0.p125_minus_p1.frozen_class', T5FILL, ['comparisons', i, 'class_settled_frozen'],
+                         note='frozen settled classifier (classify_settled), read; separate from the reporting class '
+                              'in T1.n.2.0.p125_minus_p1.class'))
+    ck('T1 v5: the 1x converter pair (v4 cell T1.n.2.0.p125_minus_p1) is bitwise the evaluator comparison '
+       'B.n5_p1.25-n5_p1 dF (x n5_y2030_p1.25_e4, y n5_y2030_p1_e4); its reporting class equals the evaluator',
+       cm['x']['label'] == C125 and cm['y']['label'] == C1 and same_bits(V('T1.n.2.0.p125_minus_p1'), cm['dF'])
+       and V('T1.n.2.0.p125_minus_p1.class') == cm['report_class'],
+       {'cell': V('T1.n.2.0.p125_minus_p1'), 'evaluator': cm['dF']})
+    aux += [vp, fr]
+    t['aux_cells_v5'] = aux
+    # the ruling's distinction, checked on the cells before any text states it
+    p125, n9a, n9b = 'T1.n.2.0.p125_minus_p1', 'T1.n.2.0.n9_minus_p1', 'T1.n.2.0.n9_minus_p125'
+    ck('T1 v5 ruling: at 1x the converter pair is |dF| < R (reporting unresolved, |ΔF| < R; frozen unresolved); both '
+       'node-9 pairs are R <= dF < R + 3 kEUR (reporting unresolved, within 3 kEUR of R; frozen worse); the selected '
+       'plan has the lowest F at 1x',
+       abs(V(p125)) < V('R') and CELLS[p125 + '.class']['reason'] == '|ΔF| < R'
+       and V(p125 + '.frozen_class') == 'unresolved'
+       and all(V('R') <= V(x) < V('R') + V('BAND') and CELLS[x + '.class']['value'] == 'unresolved'
+               and CELLS[x + '.class']['reason'] == 'within 3 k€ of R' and V(x + '.frozen_class') == 'worse'
+               for x in (n9a, n9b))
+       and min((X0, UNIT, C1, C125, N9), key=lambda lab: V(f'T1.F.2.0.{lab}')) == C1)
+    q1, q9 = 'T1.n.1.0.p125_minus_p1', 'T1.n.1.0.n9_minus_p1'
+    ck('T1 v5: at 0.5x every storage plan is worse than x0 (reporting and frozen); the converter pair is worse '
+       '(resolved, beyond R + 3 kEUR); the node-9 pair is unresolved (within 3 kEUR of R) under both classifiers',
+       all(V(f'T1.class.1.0.{lab}') == 'worse' for lab in LADDER_PLANS)
+       and V(q1 + '.class') == 'worse' and V(q1) >= V('R') + V('BAND') and V(q1 + '.frozen_class') == 'worse'
+       and V(q9 + '.class') == 'unresolved' and V(q9 + '.frozen_class') == 'unresolved')
+    dash = [c for r in t['rows'] for c in r['cells'] if isinstance(c, str) and CELLS[c]['kind'] == 'text'
+            and CELLS[c].get('text') == '—']
+    t['v5_dash_cells_remaining'] = dash
+
+    def cls(x):
+        return show(x + '.class')
+    nm = dict(V5_PLAN_NAMES)
+    note2 = ('"—": no settled record of the plan at that price level. ' + (
+        'It is not used: every cell holds a settled evaluation.' if not dash else
+        'Remaining: ' + ', '.join(dash) + '.'))
+    note4 = (f'At 1×, the converter alternative {nm[C125]} is {show(p125, 2, True)} € above the selected plan (class: '
+             f'{cls(p125)}; frozen classifier: {V(p125 + ".frozen_class")}; V(x, x′) {show(p125 + ".Vpair")} €): within '
+             f'R, indistinguishable at the stated resolution. The node-9 alternative {nm[N9]} is {show(n9a, 2, True)} € '
+             f'above the selected plan (V(x, x′) {show(n9a + ".Vpair")} €) and {show(n9b, 2, True)} € above the '
+             f'converter alternative (V(x, x′) {show(n9b + ".Vpair")} €); class: {cls(n9a)} for both; frozen '
+             f'classifier: {V(n9a + ".frozen_class")} for both. These differences exceed R by less than 3 k€, so the '
+             f'node-9 comparison is not resolved. The selected plan is the numerically lowest at 1× (Table 6).')
+    note7 = (f'At 0.5×, every storage plan evaluated is worse than 𝟎. The converter alternative {nm[C125]} is '
+             f'{show(q1, 2, True)} € above {nm[C1]} (class: {cls(q1)}; frozen classifier: {V(q1 + ".frozen_class")}; '
+             f'V(x, x′) {show(q1 + ".Vpair")} €), so the two converter sizes are resolved at 0.5×; {nm[N9]} is '
+             f'{show(q9, 2, True)} € above {nm[C1]} (class: {cls(q9)}; frozen classifier: '
+             f'{V(q9 + ".frozen_class")}; V(x, x′) {show(q9 + ".Vpair")} €).')
+    t['v5_edits'] = {
+        'footnote 2': [('"—": not ordered (no settled record of the plan at that price level exists in any committed '
+                        'root).', note2)],
+        'footnote 4': [('At 1×, n5_y2030_p1.25_e4 is +2,668.08 € above the selected plan (class: unresolved (|ΔF| < '
+                        'R)); the two form one indistinguishable set (Table 6).', note4)],
+    }
+    t['v5_new_footnotes'] = [note7]
+    t['columns_price_labels'] = [{'record_level': lev, 'v4_label': LEVEL_HEAD[lev],
+                                  'manuscript_label': V5_PRICE_LABELS[lev]} for lev in LEVELS]
+
+
+def v5_extend_T2(t):
+    """T2 v5: the node-9 plan row and the two node-9 pair rows (each: dF, V(x, x'), frozen-classifier class, reporting
+    class, in separate cells), two new columns (V(x, x'), frozen-classifier class), filled where a committed evaluation
+    records them."""
+    lab = N9
+    ed = CELLS[f'T1.F.2.0.{lab}']['eval_dir']
+    bd = f'{ed}/s56_cost_breakdown.json'
+    i_ = v5_reg(src_cell(f'T2.I.{lab}', bd, ['investment_cost_eur'], model='EV'))
+    g = v5_reg(src_cell(f'T2.gross.{lab}', bd, ['gross_operational_cost_eur'], model='EV'))
+    tv = v5_reg(src_cell(f'T2.TV.{lab}', bd, ['terminal_value_credit_eur'], model='EV'))
+    f = v5_reg(src_cell(f'T2.F.{lab}', bd, ['total_planning_cost_eur'], model='EV'))
+    ck(f'T2 v5 {lab}: F == I + gross - TV (breakdown identity, 1e-6 EUR) and F bitwise == T1 settled F (t5fill); '
+       f'I == I of the selected plan (same unit, other node)',
+       abs(V(i_) + V(g) - V(tv) - V(f)) <= 1e-6 and same_bits(V(f), V(f'T1.F.2.0.{lab}'))
+       and same_bits(V(i_), V(f'T2.I.{C1}')), {'F': V(f), 'T1': V(f'T1.F.2.0.{lab}')})
+    d = v5_reg(diff_cell(f'T2.dF_x0.{lab}', f, f'T1.F.2.0.{X0}'))
+    c = v5_reg(class_cell(f'T2.class_x0.{lab}', d))
+    i7, cm7 = v5_cmp('B.n9-x0')
+    vx = v5_reg(src_cell(f'T2.Vpair_x0.{lab}', T5FILL, ['comparisons', i7, 'V_pair']))
+    fx = v5_reg(src_cell(f'T2.frozen_x0.{lab}', T5FILL, ['comparisons', i7, 'class_settled_frozen']))
+    ck(f'T2 v5 {lab} - x0: dF bitwise == evaluator B.n9-x0; reporting class == evaluator; frozen read',
+       same_bits(V(d), cm7['dF']) and V(c) == cm7['report_class'] and V(fx) == cm7['classify_settled']['class'])
+    # frozen class of the selected plan vs x0 (the tv_repricing_v2 record v4 attaches to T1.class.2.0.n5_y2030_p1_e4)
+    tv2 = jload(P['tv2'])
+    k5 = [k for k, e in enumerate(tv2['phases']['2x']['comparisons']['i_product'])
+          if e['where'] == 'candidate_confirmation_settled' and e['x'] == C1 and e['ref'] == X0]
+    f5 = v5_reg(src_cell(f'T2.frozen_x0.{C1}', P['tv2'], ['phases', '2x', 'comparisons', 'i_product', k5[0],
+                                                           'face_class']))
+    ck('T2 v5: selected plan vs x0 frozen class == the frozen classifier v4 records on T1.class.2.0.n5_y2030_p1_e4',
+       len(k5) == 1 and V(f5) == CELLS[f'T1.class.2.0.{C1}']['frozen_classifier']['class_settled'])
+    # the converter pair (i): frozen class from the evaluator's re-read of the same two records
+    i10, cm10 = v5_cmp('B.n5_p1.25-n5_p1')
+    fp = v5_reg(src_cell('T2.pair.i.frozen', T5FILL, ['comparisons', i10, 'class_settled_frozen']))
+    ck('T2 v5 pair (i): evaluator B.n5_p1.25-n5_p1 dF bitwise == T2.pair.i and V bitwise == T2.pair.i.Vpair',
+       same_bits(cm10['dF'], V('T2.pair.i')) and same_bits(cm10['V_pair'], V('T2.pair.i.Vpair')))
+    # the pair without terminal credit: frozen class recorded by the no-TV evaluator
+    nt = jload(P['notv'])
+    ti = [k for k, r in enumerate(nt['table']) if r['label'] == C125][0]
+    fn = v5_reg(src_cell('T2.pair.noTV.frozen', P['notv'], ['table', ti, 'class_settled']))
+    # node-9 pair rows
+    prow = []
+    for cid, y, cmp_id in (('T2.pair.n9_minus_p1', C1, 'B.n9-n5_p1'), ('T2.pair.n9_minus_p125', C125, 'B.n9-n5_p1.25')):
+        i, cm = v5_cmp(cmp_id)
+        dp = v5_reg(diff_cell(cid, f'T2.F.{lab}', f'T2.F.{y}'))
+        cp = v5_reg(class_cell(cid + '.class', dp))
+        vp = v5_reg(src_cell(cid + '.Vpair', T5FILL, ['comparisons', i, 'V_pair']))
+        fr = v5_reg(src_cell(cid + '.frozen', T5FILL, ['comparisons', i, 'class_settled_frozen'],
+                             note='frozen settled classifier (classify_settled), read; separate from ' + cid + '.class'))
+        ck(f'T2 v5 {cid}: dF bitwise == evaluator {cmp_id} and == the T1 aux pair; reporting class unresolved (within 3 '
+           f'kEUR of R) == evaluator; frozen class worse (read)',
+           same_bits(V(dp), cm['dF']) and same_bits(V(dp), V(cid.replace('T2.pair.', 'T1.n.2.0.')))
+           and V(cp) == cm['report_class'] == 'unresolved' and CELLS[cp]['reason'] == 'within 3 k€ of R'
+           and V(fr) == 'worse' and same_bits(V(vp), cm['V_pair']))
+        prow.append({'label': f'pair {v5_name(lab)} − {v5_name(y)}', 'cells': [None, None, None, None, dp, cp, vp, fr],
+                     'v5_new': True})
+    rows = t['rows']
+    want = [C1, C125, f'pair {C125} − {C1}', f'{C1}, TV out of the objective', f'{C125}, TV out of the objective',
+            'pair, TV out of the objective']
+    ck('T2 v5: the v4 rows are in the v4 order', [r['label'] for r in rows] == want, [r['label'] for r in rows])
+    ext = {0: [f'T2.Vpair_x0.{C1}', f5], 1: [None, None], 2: ['T2.pair.i.Vpair', fp], 3: [None, None],
+           4: [None, None], 5: ['T2.pair.noTV.Vpair', fn]}
+    for k, r in enumerate(rows):
+        r['cells'] = list(r['cells']) + ext[k]
+    n9row = {'label': v5_name(lab), 'cells': [i_, g, tv, f, d, c, vx, fx], 'v5_new': True}
+    t['rows'] = rows[:2] + [n9row] + rows[2:3] + prow + rows[3:]
+    t['v5_new_columns'] = ['V(x, x′), €', 'frozen-classifier class']
+    nm = dict(V5_PLAN_NAMES)
+    a, b = 'T2.pair.n9_minus_p1', 'T2.pair.n9_minus_p125'
+    t['v5_new_footnotes'] = [
+        f'Node-9 alternative: {nm[N9]} has the same investment cost as the selected plan (I = {show(i_)} €). It is '
+        f'{show(a, 2, True)} € above the selected plan (V(x, x′) {show(a + ".Vpair")} €) and {show(b, 2, True)} € above '
+        f'the converter alternative (V(x, x′) {show(b + ".Vpair")} €). Both differences exceed R = {fmt(V("R"), 0)} € '
+        f'by less than 3 k€, so their reporting class is {V(a + ".class")}; the frozen settled classifier, which '
+        f'applies |ΔF| ≥ R and V(x, x′) ≤ R/4 without the 3 k€ band, classes both {V(a + ".frozen")}. The selected plan '
+        f'is the numerically lowest; the converter alternative is within R of it, indistinguishable at the stated '
+        f'resolution; the node-9 comparison is not resolved at the stated resolution.',
+        'V(x, x′): the combined numerical variation of the comparison in the row (against 𝟎 in the plan rows); '
+        'frozen-classifier class: the class of the frozen settled classifier for the same comparison, read from its '
+        'committed evaluation. The reporting class adds the 3 k€ band. Both are blank where no committed evaluation '
+        'records them (the converter alternative against 𝟎; the plan rows without terminal credit).',
+    ]
+
+
+def v5_relabel(s):
+    s = re.sub(r'(?<![\d.])(1\.5|1|2|3)×', lambda m: V5_MULT[m.group(1)] + '×', s)
+    return re.sub(r'\bTable ([1-6])\b', lambda m: 'Table ' + V5_TABLE_NO[m.group(1)], s)
+
+
+def v5_terms(s):
+    if s == X0:
+        return 'no storage'
+    if s.startswith(X0 + ' ('):
+        s = 'no storage' + s[len(X0):]
+    for old, new in V5_PHRASES:
+        s = s.replace(old, new)
+    for code, name in V5_PLAN_NAMES:
+        s = s.replace(code, name)
+    return re.sub(r'(?<![\w])x0(?![\w])', V5_NO_STORAGE, s)
+
+
+def v5_pipeline(text, edits=()):
+    """FORMULAS['display_v5']. Returns (v5 text, [(old, occurrences in the relabelled text)])."""
+    if text is None:
+        return None, []
+    s = v5_relabel(text)
+    used = []
+    for old, new in edits:
+        used.append((old, s.count(old)))
+        s = s.replace(old, new, 1)
+    return v5_terms(s), used
+
+
+def v5_all_edits(built):
+    E = {}
+    for (tid, field), lst in V5_TEXT_EDITS.items():
+        E.setdefault(tid, {}).setdefault(field, []).extend(lst)
+    for t in built:
+        for field, lst in (t.get('v5_edits') or {}).items():
+            E.setdefault(t['id'], {}).setdefault(field, []).extend(lst)
+    return E
+
+
+def v5_fields(t):
+    """(field name, getter, setter) over every displayed v4-origin text field of a built table (new rows / columns /
+    notes excluded: they are written in manuscript terms directly)."""
+    out = []
+    for f in ('title', 'caption', 'convention'):
+        if t.get(f) is not None:
+            out.append((f, t[f]))
+    for i, x in enumerate(t.get('footnotes', [])):
+        out.append((f'footnote {i + 1}', x))
+    for i, c in enumerate(t.get('columns') or []):
+        out.append((f'column {i}', c))
+    k = 0
+    for r in t.get('rows', []):
+        if not r.get('v5_new'):
+            out.append((f'row {k} label', r['label']))
+            k += 1
+    for i, s in enumerate(t.get('sub', [])):
+        out.append((f'sub {i} title', s['title']))
+        for j, c in enumerate(s['columns']):
+            out.append((f'sub {i} column {j}', c))
+        for j, r in enumerate(s['rows']):
+            out.append((f'sub {i} row {j} label', r['label']))
+    return out
+
+
+def apply_v5_display(built, edits, pred_ids):
+    for t in built:
+        tid = t['id']
+        E = edits.get(tid, {})
+        new = {}
+        for field, text in v5_fields(t):
+            v5, used = v5_pipeline(text, E.get(field, ()))
+            new[field] = v5
+            V5_TEXT_LOG.append({'table': tid, 'field': field, 'v4': text, 'v5': v5, 'changed': v5 != text,
+                                'edits': [{'old': o, 'occurrences': n} for o, n in used]})
+        for f in ('title', 'caption', 'convention'):
+            if f in new:
+                t[f] = new[f]
+        t['footnotes'] = [new[f'footnote {i + 1}'] for i in range(len(t.get('footnotes', [])))] + \
+            t.pop('v5_new_footnotes', [])
+        if t.get('columns') is not None:
+            t['columns'] = [new[f'column {i}'] for i in range(len(t['columns']))] + t.pop('v5_new_columns', [])
+        k = 0
+        for r in t.get('rows', []):
+            if not r.get('v5_new'):
+                r['label'] = new[f'row {k} label']
+                k += 1
+        for i, s in enumerate(t.get('sub', [])):
+            s['title'] = new[f'sub {i} title']
+            s['columns'] = [new[f'sub {i} column {j}'] for j in range(len(s['columns']))]
+            for j, r in enumerate(s['rows']):
+                r['label'] = new[f'sub {i} row {j} label']
+        t['manuscript_table'] = f'Table {V5_TABLE_NO[tid[1:]]}'
+        t.pop('v5_edits', None)
+    # cells: the displayed text of every v4 cell (its display field, or its rendering when it is rendered in a row)
+    rendered = set()
+    for t in built:
+        for r in t.get('rows', []) + [r for s in t.get('sub', []) for r in s['rows']]:
+            rendered.update(c for c in r['cells'] if isinstance(c, str))
+    for cid in sorted(pred_ids & set(CELLS)):
+        cell = CELLS[cid]
+        if 'display' in cell:
+            old = cell['display']
+        elif cid in rendered:
+            old = render_cell(cid)
+        else:
+            continue
+        v5, _ = v5_pipeline(old)
+        if v5 != old:
+            cell['display_v4'] = old
+            cell['display'] = v5
+
+
+def reproduction_v5():
+    """The new values against P5_15_S56_T5FILL_RESULT_REPORT.md (and the handback's comparison table)."""
+    Rr, HB = T5FILL_REPORT, T5FILL_HANDBACK
+    for (lev, lab), t in {('1.0', C1): '+238,474.72', ('1.0', C125): '+254,286.28', ('1.0', N9): '+247,975.83',
+                          ('2.0', N9): '−169,614.87'}.items():
+        repro(f'T1.dF.{lev}.{lab}', Rr, t, 2)
+        repro(f'T1.dF.{lev}.{lab}', HB, t, 2, note='handback comparison table')
+    for (lev, lab), t in {('1.0', C1): '665,480,953.53', ('1.0', C125): '665,496,765.08', ('1.0', N9): '665,490,454.64',
+                          ('2.0', N9): '811,837,995.58'}.items():
+        repro(f'T1.F.{lev}.{lab}', Rr, t, 2)
+    for cid, t, vp in (('T1.n.1.0.p125_minus_p1', '+15,811.56', '770.50'), ('T1.n.1.0.n9_minus_p1', '+9,501.12', '309.37'),
+                       ('T1.n.2.0.n9_minus_p1', '+12,789.24', '512.69'),
+                       ('T1.n.2.0.n9_minus_p125', '+10,121.16', '1,120.69')):
+        repro(cid, Rr, t, 2)
+        repro(cid, HB, t, 2, note='handback comparison table')
+        repro(cid + '.Vpair', Rr, vp, 2)
+    repro('T1.n.2.0.p125_minus_p1.Vpair', Rr, '1,386.16', 2)
+    for (lev, lab), t in {('1.0', C1): '297.39', ('1.0', C125): '641.80', ('1.0', N9): '177.81',
+                          ('2.0', N9): '203.89'}.items():
+        v = CELLS[f'T1.class.{lev}.{lab}']['frozen_classifier']['V_pair']
+        rtxt = open(os.path.join(REPO, Rr), encoding='utf-8').read()
+        mine = fmt(v, 2)
+        ok = t in rtxt and mine == t
+        REPRO.append({'cell': f'T1.class.{lev}.{lab}.frozen_classifier.V_pair', 'report': Rr,
+                      'report_sha256': sha256(os.path.join(REPO, Rr)), 'reported_text': t, 'decimals': 2,
+                      'negated': False, 'generator_text': mine, 'generator_value': v, 'found_in_report': t in rtxt,
+                      'match': mine == t, 'ok': ok, 'note': 'frozen-classifier V_pair of the filled cell'})
+        log(f'{"PASS" if ok else "FAIL"} repro T1.class.{lev}.{lab}.frozen_classifier.V_pair: report {t!r} vs '
+            f'generator {mine!r}')
+    for cid, t in ((f'T2.I.{N9}', '944,672.09'), (f'T2.gross.{N9}', '810,944,404.79'), (f'T2.TV.{N9}', '51,081.30'),
+                   (f'T2.F.{N9}', '811,837,995.58'), (f'T2.dF_x0.{N9}', '−169,614.87'), (f'T2.Vpair_x0.{N9}', '203.89'),
+                   ('T2.pair.n9_minus_p1', '+12,789.24'), ('T2.pair.n9_minus_p1.Vpair', '512.69'),
+                   ('T2.pair.n9_minus_p125', '+10,121.16'), ('T2.pair.n9_minus_p125.Vpair', '1,120.69')):
+        repro(cid, Rr, t, 2)
+
+
+def predecessor_record_v5(rel, built, edits):
+    """v4 -> v5 diff and assertions. Cells: none removed; added == the cells the v5 functions created; every v4 cell
+    with a non-null value has the bitwise-identical value; the only value changes are the four v4 '—' cells (null ->
+    value); every other changed cell differs only in its displayed text (display / display_v4). Text: every displayed
+    v4 text field equals the v5 pipeline applied to the predecessor's text; v4 rows, columns, aux cells and provenance
+    are kept (T1: the four filled positions; T2: two appended column cells per v4 row); new rows, columns and notes are
+    listed."""
+    info = register(rel)
+    prev = json.load(open(os.path.join(REPO, rel)))
+    pc = prev['cells']
+    nc = json.loads(gate_result_io.dumps(CELLS))
+    added, removed = sorted(set(nc) - set(pc)), sorted(set(pc) - set(nc))
+    unchanged, filled, text_changed, bad = [], [], {}, {}
+    for cid in sorted(set(pc) & set(nc)):
+        a, b = pc[cid], nc[cid]
+        if same_bits(a, b):
+            unchanged.append(cid)
+            continue
+        if (cid in V5_FILLED and a['kind'] == 'text' and a['value'] is None and a.get('text') == '—'
+                and isinstance(b['value'], float)):
+            filled.append(cid)
+            continue
+        keys = sorted(k for k in set(a) | set(b) if not same_bits(a.get(k, '<absent>'), b.get(k, '<absent>')))
+        if set(keys) <= {'display', 'display_v4'}:
+            text_changed[cid] = {'v4': a.get('display', a.get('text')), 'v5': b.get('display'),
+                                 'v4_display_field': 'display' in a}
+        else:
+            bad[cid] = keys
+    nonnull = [cid for cid, a in pc.items() if a.get('value') is not None]
+    numeric = [cid for cid in nonnull if isinstance(pc[cid]['value'], (int, float))
+               and not isinstance(pc[cid]['value'], bool)]
+    bitwise_bad = [cid for cid in nonnull if cid not in nc or not same_bits(pc[cid]['value'], nc[cid]['value'])]
+    ck('v5 predecessor (v4 tables.json) is git-tracked with the working-tree blob equal to HEAD',
+       info['git_tracked'] and info['equals_head_blob'])
+    ck('v5 cell diff: no v4 cell removed', removed == [], removed)
+    ck(f'v5 BITWISE PRESERVATION: every v4 cell with a non-null value ({len(nonnull)} cells, {len(numeric)} numeric) has '
+       f'the bitwise-identical value in v5 (floats compared by their hex form)', bitwise_bad == [], bitwise_bad)
+    ck('v5 cell diff: the value changes are exactly the four v4 "—" cells (null -> value)', filled == V5_FILLED,
+       {'filled': filled, 'expected': V5_FILLED})
+    ck('v5 cell diff: every other changed v4 cell differs only in its displayed text (display, display_v4)', bad == {},
+       bad)
+    ck('v5 cell diff: the added cells are exactly the cells the v5 functions created', added == sorted(V5_CREATED),
+       {'unexpected': sorted(set(added) - set(V5_CREATED)), 'missing': sorted(set(V5_CREATED) - set(added))})
+    # text and structure
+    text_bad, struct_bad, once_bad, tables = [], [], [], {}
+    for t in prev['tables']:
+        nb = [b for b in built if b['id'] == t['id']]
+        if not nb:
+            struct_bad.append(f'{t["id"]} not emitted')
+            continue
+        nb = nb[0]
+        E = edits.get(t['id'], {})
+        pf = dict(v5_fields(t))
+        nf = dict(v5_fields(nb))
+        changed = {}
+        for field, x in pf.items():
+            exp, used = v5_pipeline(x, E.get(field, ()))
+            once_bad += [(t['id'], field, o) for o, n in used if n != 1]
+            got = nf.get(field)
+            if field.startswith('column ') and nb.get('columns') is not None:
+                got = nb['columns'][int(field.split()[1])]
+            if field.startswith('footnote '):
+                got = nb['footnotes'][int(field.split()[1]) - 1]
+            if got != exp:
+                text_bad.append(f'{t["id"]} {field}')
+            if got != x:
+                changed[field] = {'v4': x, 'v5': got, 'field_edits': [o for o, _ in E.get(field, ())]}
+        unused = [f for f in E if f not in pf]
+        if unused:
+            once_bad += [(t['id'], f, 'field absent') for f in unused]
+        n_prev_notes = len(t.get('footnotes', []))
+        new_notes = nb['footnotes'][n_prev_notes:]
+        new_cols = (nb.get('columns') or [])[len(t.get('columns') or []):]
+        # rows: v4 rows kept in order; cells equal except the filled positions (T1) and appended cells (T2)
+        rows_ok, new_rows, filled_pos = True, [], []
+        if 'rows' in t:
+            nr = json.loads(gate_result_io.dumps(strip_rows(nb['rows'])))
+            old_rows = [r for r in nr if not r.get('v5_new')]
+            new_rows = [r for r in nr if r.get('v5_new')]
+            if len(old_rows) != len(t['rows']):
+                rows_ok = False
+            for r0, r1 in zip(t['rows'], old_rows):
+                c0, c1 = r0['cells'], r1['cells']
+                if len(c1) != len(c0) + len(new_cols):
+                    rows_ok = False
+                for k, (x, y) in enumerate(zip(c0, c1)):
+                    if x != y:
+                        if isinstance(x, str) and x in V5_FILLED and isinstance(y, list) and y[0] == x:
+                            filled_pos.append({'row': r0['label'], 'position': k, 'cell': x, 'v5': y})
+                        else:
+                            rows_ok = False
+                if r0.get('note_cells') != r1.get('note_cells') or r0.get('kind') != r1.get('kind'):
+                    rows_ok = False
+        if 'sub' in t:
+            rows_ok = rows_ok and len(t['sub']) == len(nb['sub']) and all(
+                json.loads(gate_result_io.dumps(strip_rows(y['rows']))) == [dict(r, label=r1['label']) for r, r1 in
+                                                                            zip(x['rows'], y['rows'])]
+                for x, y in zip(t['sub'], nb['sub']))
+        same = (rows_ok and t.get('aux_cells') == nb.get('aux_cells')
+                and t.get('provenance') == json.loads(gate_result_io.dumps(nb.get('provenance'))))
+        if not same:
+            struct_bad.append(t['id'])
+        tables[t['id']] = {'manuscript_table': nb.get('manuscript_table'), 'text_fields_changed': changed,
+                           'notes_added': new_notes, 'columns_added': new_cols,
+                           'rows_added': [{'label': r['label'], 'cells': r['cells']} for r in new_rows],
+                           'filled_positions': filled_pos, 'aux_cells_v5': nb.get('aux_cells_v5', []),
+                           'rows_columns_aux_provenance_kept': same}
+    ck('v5 text: every displayed v4 text field (titles, captions, conventions, notes, columns, row labels, sub-table '
+       'titles) equals the v5 pipeline applied to the predecessor text (no other text change)', text_bad == [], text_bad)
+    ck('v5 text: every field edit applies to a v4 field and its old text occurs exactly once there', once_bad == [],
+       once_bad)
+    ck('v5 structure: v4 rows kept in order (cells equal except the four filled positions and the appended T2 column '
+       'cells), aux cells, note cells and cleanup provenance identical', struct_bad == [], struct_bad)
+    summary = {'v4_cells': len(pc), 'v5_cells': len(nc), 'added': len(added), 'filled': len(filled),
+               'text_changed': len(text_changed), 'unchanged': len(unchanged), 'removed': len(removed),
+               'value_changed_other': len(bad), 'v4_nonnull_values': len(nonnull), 'v4_numeric_values': len(numeric),
+               'v4_nonnull_values_bitwise_identical': len(nonnull) - len(bitwise_bad)}
+    log(f'v5 cell diff: {summary}')
+    return {'path': rel, 'sha256': info['sha256'], 'git_blob_head': info.get('git_blob_head'),
+            'schema': prev.get('schema'), 'git_head': prev.get('git_head'),
+            'cell_diff_summary': summary, 'cells_added': added, 'cells_filled': filled,
+            'cells_filled_values': {c: nc[c]['value'] for c in filled},
+            'cells_text_changed': text_changed, 'cells_value_or_field_changed_other': bad,
+            'cells_value_not_bitwise_identical': bitwise_bad, 'tables': tables,
+            'v5_text_edits': [{'table': tid, 'field': f, 'old': o, 'new': n} for tid, F in edits.items()
+                              for f, lst in F.items() for o, n in lst],
+            'v5_phrases': [list(p) for p in V5_PHRASES], 'v5_plan_names': [list(p) for p in V5_PLAN_NAMES],
+            'v5_multipliers': V5_MULT, 'v5_table_numbers': V5_TABLE_NO}
+
+
+V5_HEADER = ('Version 5. Price levels carry the manuscript labels 0.5×, 0.75×, 1× and 1.5× of the reference flexibility '
+             'prices (record levels 1.0, 1.5, 2.0 and 3.0, kept in `tables.json`); plans are written MVA/MWh, node, '
+             'installation year, and 𝟎 is the plan without storage (plan identifiers are kept in `tables.json`); table '
+             'numbers follow the manuscript (Overleaf 9698d54). Reporting classes and frozen-classifier classes are '
+             'separate labels.')
+
+
+def v5_md_checks(body):
+    hits = sorted({m.group(0) for pat in V5_CODE_PATTERNS for m in re.finditer(pat, body)})
+    ck('v5 display: no internal code name, retired price label or internal table id in any displayed table text '
+       '(V5_CODE_PATTERNS)', hits == [], hits)
+    bad = [w for w in ('indistinguishable set', 'numerically equivalent', 'are equivalent', 'is equivalent',
+                       'equivalent plans', 'the three plans') if w in body.lower()]
+    ck('v5 display: the alternatives are never described as one set or as equivalent ("indistinguishable set", '
+       '"numerically equivalent", "are/is equivalent", "equivalent plans", "the three plans" absent; the remaining '
+       '"equivalent" words are "2025 equivalent" (T2 budget note) and "equivalent full cycles" (T3 note 5))',
+       bad == [], bad)
+    s5 = body.split('Table 5.', 1)[1].split('\n## ', 1)[0]
+    s6 = body.split('\n## Table 6.', 1)[1].split('\n## ', 1)[0]
+    rows5 = [ln for ln in s5.split('\n') if ln.startswith('| ')]
+    ck('v5 Table 5: no "—" cell remains; the four filled cells are displayed with their classes',
+       not any('| — |' in ln or ln.endswith('| — |') for ln in rows5)
+       and all(x in s5 for x in ('+238,474.72 · worse', '+254,286.28 · worse', '+247,975.83 · worse',
+                                 '−169,614.87 · improver')), rows5)
+    pr = {}
+    for ln in s6.split('\n'):
+        if ln.startswith('| pair 1 MVA/4 MWh, node 9, 2030 − '):
+            pr[ln.split('|')[1].strip()] = [c.strip() for c in ln.strip('|').split('|')]
+    want = {'pair 1 MVA/4 MWh, node 9, 2030 − 1 MVA/4 MWh, node 5, 2030': ('+12,789.24', '512.69'),
+            'pair 1 MVA/4 MWh, node 9, 2030 − 1.25 MVA/4 MWh, node 5, 2030': ('+10,121.16', '1,120.69')}
+    ck('v5 Table 6: each node-9 pair row shows ΔF, the reporting class "unresolved (within 3 k€ of R)", V(x, x′) and '
+       'the frozen-classifier class "worse" in separate columns',
+       set(pr) == set(want) and all(pr[k][5] == want[k][0] and pr[k][6] == 'unresolved (within 3 k€ of R)'
+                                    and pr[k][7] == want[k][1] and pr[k][8] == 'worse' for k in want), pr)
+    ck('v5 Tables 5 and 6: the converter alternative is stated within R and the node-9 comparison not resolved; the '
+       'selected plan is stated numerically lowest',
+       all(('within R' in x and 'not resolved' in x and 'numerically lowest' in x) for x in (s5, s6)))
+
+
+def v5_payload(pred):
+    return {
+        'scope': 'tables v5: TASKS.md "Expert decision on handback 87919bf1" (2026-12-10), Tables v5 line; zero solves',
+        'price_labels': [{'record_level': lev, 'v4_label': LEVEL_HEAD[lev], 'manuscript_label': V5_PRICE_LABELS[lev]}
+                         for lev in LEVELS],
+        'plan_display_names': dict(V5_PLAN_NAMES, **{X0: f'{V5_NO_STORAGE} in expressions; "no storage" as a whole '
+                                                         f'cell'}),
+        'manuscript_table_numbers': {f'T{k}': f'Table {v}' for k, v in V5_TABLE_NO.items()},
+        'manuscript_reference': 'Overleaf 9698d54 main.tex (read-only; table order 5 tab:res_value_ladder ... 10 '
+                                'tab:res_discount_rate)',
+        'classification_fields': 'reporting class = the class cell value (report_class: R and the 3 kEUR band); frozen '
+                                 'classifier = the frozen_classifier field of a class cell, or the separate cells '
+                                 '*.frozen_class / *.frozen (classify_settled, read from the evaluation record); never '
+                                 'merged',
+        'display_rules': {'formula': V5_FORMULAS['display_v5'], 'multipliers': V5_MULT, 'table_numbers': V5_TABLE_NO,
+                          'phrases': [list(p) for p in V5_PHRASES], 'plan_names': [list(p) for p in V5_PLAN_NAMES],
+                          'code_patterns_absent': list(V5_CODE_PATTERNS)},
+        'cells_created': list(V5_CREATED),
+        'text_changes': V5_TEXT_LOG,
+        'cell_diff_summary': (pred or {}).get('cell_diff_summary'),
+    }
+
+
+RUN_META_KEYS = ('script_sha256', 'git_head', 'started_utc', 'finished_utc')
+MD_META_RE = re.compile(r'^Generated by `p515_s56_manuscript_tables\.py` \(sha256 `[0-9a-f]{12}…`\) at git HEAD '
+                        r'`[0-9a-f]{8}`, \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\. ')
+
+
+def compare_v4(cand_dir, out):
+    """Byte comparison of a v4 regeneration (cand_dir) with the committed manuscript_tables_v4/: the only lines allowed
+    to differ are the run-metadata lines (tables.json top-level script_sha256, git_head, started_utc, finished_utc;
+    tables.md line 3, the 'Generated by' header, in its sha / HEAD / time tokens only). Masking those lines with the
+    reference's must give the reference bytes (sha256 equal)."""
+    res = {'schema': 'p515_s56_manuscript_tables_v4_reproduction_compare_v1', 'utc': datetime.now(timezone.utc).isoformat(),
+           'git_head': git('rev-parse', 'HEAD')[1], 'script_sha256': sha256(os.path.join(REPO, SCRIPT)),
+           'reference_dir': V4_DIR, 'candidate_dir': cand_dir,
+           'rule': 'byte-identical except the run-metadata lines; masked candidate sha256 == reference sha256',
+           'masked_json_keys': list(RUN_META_KEYS), 'masked_md': 'line 3 (Generated by ...): sha, HEAD, time tokens',
+           'files': {}}
+    ok = True
+    for name in ('tables.json', 'tables.md'):
+        rp, cp = os.path.join(REPO, V4_DIR, name), os.path.join(cand_dir, name)
+        rb, cb = open(rp, 'rb').read(), open(cp, 'rb').read()
+        rl, cl = rb.split(b'\n'), cb.split(b'\n')
+        diffs, allowed = [], True
+        for i in range(max(len(rl), len(cl))):
+            x = rl[i] if i < len(rl) else None
+            y = cl[i] if i < len(cl) else None
+            if x == y:
+                continue
+            xs, ys = (x or b'').decode('utf-8'), (y or b'').decode('utf-8')
+            if name == 'tables.json':
+                keys = [k for k in RUN_META_KEYS if xs.startswith(f' "{k}": ') and ys.startswith(f' "{k}": ')]
+                why = keys[0] if keys else None
+            else:
+                why = ('md header' if i == 2 and MD_META_RE.match(xs) and MD_META_RE.match(ys)
+                       and MD_META_RE.sub('', xs) == MD_META_RE.sub('', ys) else None)
+            diffs.append({'line': i + 1, 'reference': xs, 'candidate': ys, 'allowed_as': why})
+            allowed = allowed and why is not None
+        masked = list(cl)
+        for d in diffs:
+            if d['allowed_as']:
+                masked[d['line'] - 1] = rl[d['line'] - 1]
+        mb = b'\n'.join(masked)
+        info = {'reference_sha256': hashlib.sha256(rb).hexdigest(), 'candidate_sha256': hashlib.sha256(cb).hexdigest(),
+                'reference_bytes': len(rb), 'candidate_bytes': len(cb), 'reference_lines': len(rl),
+                'candidate_lines': len(cl), 'byte_identical': rb == cb, 'differing_lines': diffs,
+                'all_differences_are_run_metadata': allowed,
+                'masked_candidate_sha256': hashlib.sha256(mb).hexdigest(),
+                'masked_candidate_equals_reference_bytes': mb == rb}
+        if name == 'tables.json':
+            rj, cj = json.loads(rb), json.loads(cb)
+            for k in RUN_META_KEYS:
+                cj[k] = rj[k]
+            info['json_equal_bitwise_after_masking_run_metadata'] = same_bits(rj, cj)
+            info['run_metadata'] = {'reference': {k: json.loads(rb)[k] for k in RUN_META_KEYS},
+                                    'candidate': {k: json.loads(cb)[k] for k in RUN_META_KEYS}}
+            ok = ok and info['json_equal_bitwise_after_masking_run_metadata']
+        ok = ok and allowed and mb == rb and len(rl) == len(cl)
+        res['files'][name] = info
+    res['v4_reproduces'] = ok
+    with open(out, 'x') as f:
+        gate_result_io.dump(res, f, indent=1, sort_keys=False)
+    log(f'compare-v4 {cand_dir} vs {V4_DIR}: v4_reproduces {ok}; ' + '; '.join(
+        f'{n}: byte_identical {i["byte_identical"]}, differing lines {[d["line"] for d in i["differing_lines"]]}, '
+        f'masked == reference {i["masked_candidate_equals_reference_bytes"]}' for n, i in res['files'].items()))
+    return ok
+
+
 BUILDERS = {'T1': table_T1, 'T2': table_T2, 'T3': table_T3, 'T4': table_T4, 'T5': table_T5, 'T6': table_T6}
 
 
@@ -1865,8 +2664,11 @@ def render_md(tables, meta):
          f'{meta["finished_utc"][:19]}Z. Every number is read from a committed evaluation artefact or computed by a '
          f'formula recorded in `tables.json` (cell id → path, sha256, key path; or formula and operands). Zero solves.',
          '']
+    if meta.get('v5_header'):         # v5 only (the v4 header is unchanged)
+        L += [meta['v5_header'], '']
     for t in tables:
-        L += [f'## {t["id"]}. {t["title"]}', '', f'*{t["caption"]}*', '', t['convention'], '']
+        L += [f'## {t.get("manuscript_table", t["id"])}. {t["title"]}', '', f'*{t["caption"]}*', '', t['convention'],
+              '']
         if 'sub' in t:
             for s in t['sub']:
                 L += [f'**{s["title"]}**', ''] + md_table(s['columns'], s['rows']) + ['']
@@ -1886,7 +2688,7 @@ def strip_rows(rows):
         for c in r['cells']:
             cells.append(list(c) if isinstance(c, tuple) else c)
         d = {'label': r['label'], 'cells': cells}
-        for k in ('note_cells', 'kind'):
+        for k in ('note_cells', 'kind', 'v5_new'):
             if k in r:
                 d[k] = r[k]
         out.append(d)
@@ -2128,10 +2930,23 @@ def main():
     ap.add_argument('--manifest', default=None, help='write the sha256 manifest of an existing output dir and exit')
     ap.add_argument('--predecessor', default=None, help='tables.json of the previous version: its path and sha256 are '
                     'recorded and every cell is diffed against it')
+    ap.add_argument('--v5', action='store_true', help='tables v5 (Table 5 completion cells, node-9 pairs, manuscript '
+                    'display terms); requires --predecessor ' + V5_PRED)
+    ap.add_argument('--compare-v4', default=None, help='compare a v4 regeneration dir with the committed '
+                    'manuscript_tables_v4/ byte for byte (run metadata masked) and exit; needs --compare-out')
+    ap.add_argument('--compare-out', default=None, help='write-once JSON path of the --compare-v4 summary')
     a = ap.parse_args()
     started = datetime.now(timezone.utc).isoformat()
     os.chdir(REPO)
+    global V5
     try:
+        if a.compare_v4:
+            if not a.compare_out or os.path.exists(a.compare_out):
+                raise Refused('--compare-v4 needs a --compare-out path that does not exist')
+            ok = compare_v4(a.compare_v4, a.compare_out)
+            v = GUARD.verify(0)
+            log(f'guard verify(0): {v}')
+            return 0 if ok and v == [] else 3
         if a.manifest:
             ok = write_manifest(a.manifest)
             v = GUARD.verify(0)
@@ -2152,7 +2967,15 @@ def main():
             t6_precheck()
         if a.predecessor and not os.path.isfile(os.path.join(REPO, a.predecessor)):
             raise Refused(f'--predecessor {a.predecessor} does not exist')
+        pred_ids = set()
+        if a.v5:
+            if a.predecessor != V5_PRED or want != list(ALL_TABLES):
+                raise Refused(f'--v5 requires --predecessor {V5_PRED} and all six tables')
+            V5 = True
+            pred_ids = set(json.load(open(os.path.join(REPO, V5_PRED)))['cells'])
         common()
+        if V5:
+            v5_inputs_check()
         built = []
         if any(t in want for t in ('T2', 'T4')) and 'T1' not in want:
             table_T1()            # T2 / T4 reuse the T1 2x records; built, not emitted
@@ -2160,13 +2983,25 @@ def main():
             log(f'building {t}')
             built.append(BUILDERS[t]())
         apply_text_cleanup(built)      # manuscript-facing text (D3 part 3); attributions kept in each table's provenance
+        v5_edits = None
+        if V5:
+            v5_edits = v5_all_edits(built)
+            apply_v5_display(built, v5_edits, pred_ids)
         reproduction(want)
-        pred = predecessor_record(a.predecessor, built) if a.predecessor else None
-        md_probe = render_md(built, {'script_sha256': '0' * 64, 'git_head': '0' * 8, 'finished_utc': started})
+        if V5:
+            reproduction_v5()
+            pred = predecessor_record_v5(a.predecessor, built, v5_edits)
+        else:
+            pred = predecessor_record(a.predecessor, built) if a.predecessor else None
+        md_probe = render_md(built, {'script_sha256': '0' * 64, 'git_head': '0' * 8, 'finished_utc': started,
+                                     'v5_header': V5_HEADER if V5 else None})
         ck('no table text uses the word "baseline" (Expert ruling 1)', 'baseline' not in md_probe.lower())
+        sec = {'T3': '\n## Table 7.', 'T6': '\n## Table 10.'} if V5 else {'T3': '\n## T3.', 'T6': '\n## T6.'}
+        unit_disp = v5_name(UNIT) if V5 else UNIT
         if 'T6' in want:      # v4: Expert ruling on T6 (TASKS.md fefd1673)
-            t6md = md_probe.split('\n## T6.', 1)[1]
-            unit_rows = {r: [ln for ln in t6md.split('\n') if ln.startswith(f'| {r} % | {UNIT} |')] for r in PCT.values()}
+            t6md = md_probe.split(sec['T6'], 1)[1]
+            unit_rows = {r: [ln for ln in t6md.split('\n') if ln.startswith(f'| {r} % | {unit_disp} |')]
+                         for r in PCT.values()}
             cls = {r: render_cell(f'T6.class.{r}.{UNIT}') for r in PCT.values()}
             ck('T6 n7_y2025_p0.25_e1 class at 5 and 8 % reads exactly "not established (fixed operation)" (cell and '
                'rendered row); at 0 and 2 % "improver"; n5_y2030_p1_e4 "improver" at every rate',
@@ -2177,18 +3012,19 @@ def main():
             ck('T6 displayed text: no "§", no "worse", no "3.335"; note 1 states "at least 3.3 %"',
                '§' not in t6md and 'worse' not in t6md and '3.335' not in t6md and 'at least 3.3 %' in t6md)
         if 'T3' in want:      # v4: author's T3 labels (TASKS.md fefd1673)
-            t3md = md_probe.split('\n## T3.', 1)[1].split('\n## ', 1)[0]
+            t3md = md_probe.split(sec['T3'], 1)[1].split('\n## ', 1)[0]
             ck('T3 displayed text: row labels exactly "Cycling and calendar aging" / "Cycling aging only" / "No aging"; '
                'no "ageing", no "case file" / "case-file"',
                all(f'\n| {lab} | ' in t3md for lab in ('Cycling and calendar aging', 'Cycling aging only', 'No aging'))
                and 'ageing' not in t3md.lower()
                and 'case file' not in t3md and 'case-file' not in t3md,
                [w for w in ('ageing', 'case file', 'case-file') if w in t3md.lower()])
-        import re
         body = md_probe.split('\n## ', 1)[1] if '\n## ' in md_probe else md_probe
         hits = sorted({m.group(0) for pat in INTERNAL_REF_PATTERNS for m in re.finditer(pat, body)})
         ck('manuscript-facing text: no internal plan reference or ruling attribution in any table title, caption, '
            'convention, cell or note (patterns INTERNAL_REF_PATTERNS)', hits == [], hits)
+        if V5:
+            v5_md_checks(body)
         ck('every source input is git-tracked with the working-tree blob equal to HEAD, or hash-recorded in a '
            'manifest', all(i['equals_head_blob'] or i['manifest'] for i in INPUTS.values()),
            {k: v for k, v in INPUTS.items() if not (v['equals_head_blob'] or v['manifest'])})
@@ -2207,9 +3043,11 @@ def main():
     _, head = git('rev-parse', 'HEAD')
     finished = datetime.now(timezone.utc).isoformat()
     meta = {'script_sha256': sha256(os.path.join(REPO, SCRIPT)), 'git_head': head, 'finished_utc': finished}
+    if V5:
+        meta['v5_header'] = V5_HEADER
     all_ok = all(c['ok'] for c in CHECKS) and all(r['ok'] for r in REPRO)
     payload = {
-        'schema': SCHEMA, 'script': SCRIPT, 'script_sha256': meta['script_sha256'], 'git_head': head,
+        'schema': SCHEMA_V5 if V5 else SCHEMA, 'script': SCRIPT, 'script_sha256': meta['script_sha256'], 'git_head': head,
         'interpreter': sys.executable, 'started_utc': started, 'finished_utc': finished,
         'tables_emitted': [t['id'] for t in built],
         'tables_not_emitted': {t: 'not requested' for t in ALL_TABLES if t not in [b['id'] for b in built]},
@@ -2218,7 +3056,7 @@ def main():
                          'internal_ref_patterns': list(INTERNAL_REF_PATTERNS)},
         'predecessor': pred,
         'objective_convention': convention_line(),
-        'formulas': FORMULAS,
+        'formulas': dict(FORMULAS, **V5_FORMULAS) if V5 else FORMULAS,
         'tables': [dict({k: v for k, v in t.items() if k not in ('rows', 'sub')},
                         **({'rows': strip_rows(t['rows'])} if 'rows' in t else {}),
                         **({'sub': [dict(s, rows=strip_rows(s['rows'])) for s in t['sub']]} if 'sub' in t else {}))
@@ -2231,6 +3069,8 @@ def main():
         'solve_claim': 'zero solves: SolveProfileGuard(permitted=()) installed before any other import, verify(0); '
                        'pickle load/loads blocked; no production module imported',
     }
+    if V5:
+        payload['v5'] = v5_payload(pred)
     os.makedirs(out_abs)
     with open(os.path.join(out_abs, 'tables.json'), 'x') as f:
         gate_result_io.dump(payload, f, indent=1, sort_keys=False)
