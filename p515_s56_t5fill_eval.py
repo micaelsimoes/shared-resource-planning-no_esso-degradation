@@ -55,7 +55,9 @@ PER EVALUATION (formulas; `row K` = per_cycle_record.jsonl at K = evaluation_rec
 COMPARISONS  dF(x - y) = F(x) - F(y); V_pair = P.v_pair(V_x, V_y) = S_x + S_y + |PR_x - PR_y| + G_x + G_y;
              A_sum = A_x + A_y; frozen class = P.classify_settled(x, y, R); reporting class =
              p515_s56_manuscript_tables.report_class(dF, R, BAND) (R 10,000 EUR, BAND 3,000 EUR); resolution: the
-             two terminal steps' sum, |dF| / V_pair, |dF| / step sum.
+             two terminal steps' sum, |dF| / V_pair, |dF| / step sum; class-boundary margins: reporting_margin =
+             |dF| - (R + BAND) (resolved iff > 0), frozen_margin = |dF| - R, each over V_pair (and the step sum);
+             exit-view context: dF_exit_view = F(x at its k*) - F(y at its k*) (path context, not a result).
 PREDICTIONS  by the frozen `evaluated_as` of t5fill_v1_predictions.json (8b4f381d) with the Planner's T5-a ruling (3):
              'resolved' = the reporting class; B3 read twice (interval [5, 25] kEUR; ranking: the selected plan stays
              the unique lowest iff report_class(d) == 'worse', else contrary -> manuscript review).
@@ -361,6 +363,8 @@ def compare(cid, x, y, R, BAND, level, title):
     rc, why = MT.report_class(dF, R, BAND)
     steps = [x['q']['convergence']['terminal_step_eur'], y['q']['convergence']['terminal_step_eur']]
     ssum = sum(steps) if all(D._fin(s) for s in steps) else None
+    ex, ey = (x['q']['convergence']['exit_view'] or {}).get('F'), (y['q']['convergence']['exit_view'] or {}).get('F')
+    m_rep, m_fro = abs(dF) - (R + BAND), abs(dF) - R
     return {'id': cid, 'title': title, 'level_old': level, 'level_new': {1.0: '0.5x', 2.0: '1x'}[level],
             'x': {'label': x['label'], 'where': x['where'], 'eval_dir': x['q']['eval_dir'],
                   'eval_key': x['q']['identity']['eval_key'],
@@ -379,7 +383,22 @@ def compare(cid, x, y, R, BAND, level, title):
                            'abs_dF_over_V_pair': abs(dF) / vp if vp else None,
                            'abs_dF_over_terminal_step_sum': abs(dF) / ssum if ssum else None,
                            'note': 'the step sum bounds stopping slack only (CLAUDE.md rule ten refinement); V_pair is '
-                                   'the frozen determinacy term'}}
+                                   'the frozen determinacy term'},
+            'class_boundary_margins': {
+                'reporting_margin_eur': m_rep, 'reporting_margin_over_V_pair': m_rep / vp if vp else None,
+                'reporting_margin_over_terminal_step_sum': m_rep / ssum if ssum else None,
+                'frozen_margin_eur': m_fro, 'frozen_margin_over_V_pair': m_fro / vp if vp else None,
+                'formula': 'reporting_margin = |dF| - (R + BAND): the reporting class is resolved (improver / worse) '
+                           'iff > 0 (|dF| <= R + BAND is unresolved, inside the band or below R); frozen_margin = '
+                           '|dF| - R (the classify_settled |dF| >= R condition; its V_pair <= R/4, A_sum <= R/2 and '
+                           'gate conditions are in classify_settled)'},
+            'exit_view_context': {
+                'F_exit_view_x': ex, 'F_exit_view_y': ey,
+                'k_star_x': x['q']['convergence']['k_star'], 'k_star_y': y['q']['convergence']['k_star'],
+                'dF_exit_view': (ex - ey) if D._fin(ex) and D._fin(ey) else None,
+                'dF_settled_minus_dF_exit_view': (dF - (ex - ey)) if D._fin(ex) and D._fin(ey) else None,
+                'note': 'F at each run\'s own would-be certification cycle k* (stop disabled), from the settled run; '
+                        'path context only (rule ten refinement: path divergence, not stopping slack); not a result'}}
 
 
 # ======================================================================================================================
