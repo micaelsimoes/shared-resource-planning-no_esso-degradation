@@ -1,0 +1,410 @@
+{
+ "hours": {
+  "completed_launches_h": 2.0612055552668043,
+  "cumulative_h": 2.0612055552668043,
+  "interrupted": [],
+  "interrupted_launches_h": 0,
+  "per_launch": [
+   {
+    "accounted_wall_s": 7420.339998960495,
+    "depth": "settled",
+    "launch": 1,
+    "n_evaluations": 1,
+    "purpose": "fixed_plan_settled",
+    "wall_s": 7420.339998960495
+   }
+  ]
+ },
+ "last_launch_manifest_sha256": "c154bc86a4879984b6c68c60ee536ef7a6764180489e81099fb0215fe15dc42c",
+ "n_launches": 1,
+ "objective_convention": "F = I(x) + gross_operational_cost - TV credit (oracle mapping p515_s56_oracle_mapping_v2), EUR of total discounted planning cost; with the TV flag False the credit is the reporting credit production still evaluates (not in the objective): F_noTV = I(x) + gross is in prediction_inputs",
+ "oracle": {
+  "kind": "harness",
+  "precached": []
+ },
+ "phase_id": "s56t5fill_2x_v1",
+ "phase_spec_sha256": "fc717aeaa383e0e454f3e92ed80215d9f0ae3b59c7ef1ea70bb39788473ce2f4",
+ "prediction_inputs": {
+  "M": {
+   "K": {
+    "n9_y2030_p1_e4": 300
+   },
+   "cycles_run": {
+    "n9_y2030_p1_e4": 300
+   },
+   "guards": {
+    "n9_y2030_p1_e4": {
+     "child_exit_0": true,
+     "no_local_solve_failure": true,
+     "nothing_blocked": true,
+     "solve_profile_identity_holds": true,
+     "stop_disabling_summary_ok": true,
+     "tail_state_matches_declaration": true
+    }
+   },
+   "per_evaluation": [
+    {
+     "cap": 300,
+     "cycles_run": 300,
+     "eval_dir": "launches/launch_001/evals/b92981620947f762_n9_y2030_p1_e4__settled__ev_2x",
+     "exit_code": 0,
+     "launch": 1,
+     "local_solve_failures": 0,
+     "peak_rss_gib": 2.721832275390625,
+     "z": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      8,
+      0,
+      0
+     ]
+    }
+   ],
+   "reconciliation_holds": {
+    "n9_y2030_p1_e4": true
+   },
+   "status_settled": {
+    "n9_y2030_p1_e4": "settled"
+   }
+  },
+  "dF_set_vs_reference": {
+   "n9_y2030_p1_e4": 0.0
+  },
+  "projection": {
+   "cumulative_h": 2.0612055552668043,
+   "interrupted_h": 0,
+   "launch_walls_h": [
+    2.0612055552668043
+   ],
+   "n_records_with_rss": 1,
+   "peak_child_rss_gib": 2.721832275390625
+  },
+  "terminal_components": {
+   "n9_y2030_p1_e4": {
+    "F_i_convention": 811837995.5751376,
+    "F_noTV": 811889076.8760943,
+    "I": 944672.0860765042,
+    "K": 300,
+    "S_noTV": 143.92009496688843,
+    "TV_range_last_W": 22.634038408134074,
+    "breakdown": {
+     "gross_operational_cost_eur": 810944404.7900178,
+     "investment_cost_eur": 944672.0860765042,
+     "net_operational_recourse_eur": 810893323.4890611,
+     "terminal_value_credit_eur": 51081.30095669094,
+     "total_planning_cost_eur": 811837995.5751376
+    },
+    "gross_operational_cost": 810944404.7900178,
+    "leak_detector": {
+     "L_weighted_mwh": 0.0,
+     "max_simultaneous_mw": 0.0,
+     "priced_eur": 0.0,
+     "priced_loss_eur": 0.0
+    },
+    "per_cohort_soh": {
+     "5": {},
+     "7": {},
+     "9": {
+      "2030|2030": {
+       "e_available_mwh": 3.5125447024942127,
+       "efc_per_day": 1.0683786260993327,
+       "soh_cumul": 0.8781361756235532
+      },
+      "2030|2035": {
+       "e_available_mwh": 3.097186427220029,
+       "efc_per_day": 0.9876996304032863,
+       "soh_cumul": 0.7742966068050072
+      }
+     }
+    },
+    "soh_floor": {
+     "any_active": false,
+     "cycle": 300,
+     "entries_with_cohort": [
+      {
+       "active": false,
+       "dual": 5.1033386983606735e-09,
+       "es_soh_per_unit_cumul": 0.8781361756235532,
+       "node_id": 9,
+       "soh_min": 0.7,
+       "y": "1",
+       "y_inv": "1"
+      },
+      {
+       "active": false,
+       "dual": 1.223595733912137e-08,
+       "es_soh_per_unit_cumul": 0.7742966068050072,
+       "node_id": 9,
+       "soh_min": 0.7,
+       "y": "2",
+       "y_inv": "1"
+      }
+     ],
+     "min_soh": 0.7742966068050072,
+     "rule": "active iff |SoH - soh_min| <= 1e-06 (the sidecar writer's rule)",
+     "source": "soh_floor_sidecar_baseline.jsonl"
+    },
+    "terminal_salvage_value": 51081.30095669094
+   }
+  }
+ },
+ "report": {
+  "conventions": {
+   "class_dF_band": "improver dF_set <= -R; worse dF_set >= +R; else indistinguishable_within_R",
+   "dF_set": "F_set(x) - F_set(reference), both at K_EV, the same price level and TV flag",
+   "exit_view_check": "only where the cache root holds an exit record of the plan",
+   "objective": "F = I(x) + gross_operational_cost - TV credit (oracle mapping v2), EUR of total discounted planning cost; gross settlement-excluded. With the TV flag False the credit is the reporting credit (not in the objective); F_noTV = I + gross in the prediction inputs",
+   "pairs": "dF_set = F_set(x) - F_set(ref) for every pair of plans (x before ref in the declared order), V_pair = P.v_pair(V_x, V_ref), class = P.classify_settled(x, ref)"
+  },
+  "evaluations_requested": 1,
+  "log": [],
+  "pairs": [],
+  "price_level": 2.0,
+  "reference": {
+   "F_exit": null,
+   "F_set": 811837995.5751376,
+   "V": {
+    "A": 132.7152034060265,
+    "G": 2.326626343573802,
+    "PR": 72.28157327111583,
+    "S": 121.28605663776398
+   },
+   "exit_view_check": null,
+   "gates_pass": true,
+   "label": "n9_y2030_p1_e4",
+   "offset": null,
+   "served_as_settled": null,
+   "source": "plan",
+   "status_settled": "settled",
+   "usable_as_reference": true
+  },
+  "rows": [
+   {
+    "A_sum": null,
+    "F_exit": null,
+    "F_set": 811837995.5751376,
+    "I": 944672.0860765042,
+    "K": 300,
+    "V": {
+     "A": 132.7152034060265,
+     "G": 2.326626343573802,
+     "PR": 72.28157327111583,
+     "S": 121.28605663776398
+    },
+    "V_pair": null,
+    "class_dF_band": null,
+    "class_settled": "reference",
+    "classify_settled": {
+     "class": "reference",
+     "reason": "the reference itself"
+    },
+    "cycles_run": 300,
+    "dF_exit": null,
+    "dF_set": 0.0,
+    "exit_record": false,
+    "exit_view": {
+     "F": 811840298.8783633,
+     "bar": 1633.2795219421387,
+     "read_at": "would-be certification cycle (stop disabled)",
+     "read_cycle": 155,
+     "status": "certified"
+    },
+    "exit_view_check": null,
+    "gates": {
+     "d1_efficiency_equality": true,
+     "esso_slack_gate": true,
+     "interface_p_ceiling_12p5kw": true,
+     "network_closure_slack_le_tau_cl": true,
+     "status_ok_and_guards_exact": true
+    },
+    "gates_pass": true,
+    "guards": {
+     "child_exit_0": true,
+     "no_local_solve_failure": true,
+     "nothing_blocked": true,
+     "solve_profile_identity_holds": true,
+     "stop_disabling_summary_ok": true,
+     "tail_state_matches_declaration": true
+    },
+    "investment_cost_eur": 944672.0860765042,
+    "is_reference": true,
+    "label": "n9_y2030_p1_e4",
+    "leak_priced_loss_eur": 0.0,
+    "leak_within_ceiling": true,
+    "not_settled_reasons": [],
+    "offset": null,
+    "pair_offset": null,
+    "reconciliation_holds": true,
+    "reconciliation_via": "harness_identity",
+    "settled_checks": {
+     "K_at_least_W": true,
+     "guards_exact_and_no_local_failure": true,
+     "last_W_at_tail_depth": true,
+     "reached_K": true,
+     "stop_disabled_declared": true,
+     "would_have_certified_each_of_last_W": true
+    },
+    "status_settled": "settled",
+    "wall_s": 7411.416275024414,
+    "z": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     8,
+     0,
+     0
+    ]
+   }
+  ],
+  "summary": {
+   "classes_dF_band": {
+    "None": 1
+   },
+   "classes_settled": {
+    "reference": 1
+   },
+   "lowest_F_set": 811837995.5751376,
+   "lowest_F_set_label": "n9_y2030_p1_e4",
+   "max_leak_priced_loss_eur": 0.0,
+   "n_exit_records": 0,
+   "n_plans": 1,
+   "n_settled": 1
+  },
+  "termination": {
+   "detail": {
+    "rule": "confirmation_complete iff every plan's settled summary has status 'settled'; else confirmation_not_all_settled (exit 5, review)",
+    "settled_status": {
+     "n9_y2030_p1_e4": "settled"
+    }
+   },
+   "reason": "confirmation_complete",
+   "stage": "fixed_plan"
+  },
+  "tv_in_objective": true
+ },
+ "schema": "p515_s56_phase_results_v1",
+ "state": {
+  "config": {
+   "arm": "ev_2x",
+   "depth": "settled",
+   "k_ev": 300,
+   "labels": [
+    "n9_y2030_p1_e4"
+   ],
+   "phase_id": "s56t5fill_2x_v1",
+   "price_level": 2.0,
+   "reference_source": "plan",
+   "reference_z": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    8,
+    0,
+    0
+   ],
+   "tv_in_objective": true,
+   "zs": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     8,
+     0,
+     0
+    ]
+   ]
+  },
+  "evaluated": [
+   {
+    "depth": "settled",
+    "role": "fixed_plan_settled",
+    "stage": "fixed_plan",
+    "z": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     8,
+     0,
+     0
+    ]
+   }
+  ],
+  "log": [],
+  "n_actions": 1,
+  "pending": null,
+  "schema": "p515_s56_fixed_plan_state_v1",
+  "stage": "fixed_plan",
+  "terminated": true,
+  "termination": {
+   "detail": {
+    "rule": "confirmation_complete iff every plan's settled summary has status 'settled'; else confirmation_not_all_settled (exit 5, review)",
+    "settled_status": {
+     "n9_y2030_p1_e4": "settled"
+    }
+   },
+   "reason": "confirmation_complete",
+   "stage": "fixed_plan"
+  }
+ }
+}
