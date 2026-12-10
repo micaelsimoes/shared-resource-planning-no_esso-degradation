@@ -22,6 +22,12 @@ authority is `PLANNER_BRIEF_2026-09-13.md` with its Addenda 1–86, and the real
 
 # CURRENT STATE — S56 (2026-12-03): CLOSED — numbers frozen; final manuscript tables v4
 
+**Table 5 completion runs (author order 2026-12-09; `P5_15_S56_T5FILL_RESULT_REPORT.md`, `f692e325`).** Settled EV at new 0.5× (old 1×):
+node-5 1/4, node-5 1.25/4 and node-9 1/4 all worse than no storage by +238.5 / +254.3 / +248.0 k€. At new 1× (old 2×): node-9 1/4
+improves on no storage by −169.6 k€ and is +12.79 k€ above the selected node-5 1/4 plan — frozen classifier "worse", but within the
+≈ 3 k€ reporting band → **unresolved**: under the reporting rule n9_y2030_p1_e4 joins the 1× indistinguishable set (pending the
+author/Expert). Not yet in the tables (v4 unchanged; a v5 generator change is needed).
+
 **Supplement v6 (author order 2026-12-07; zero solves; tables v4 unchanged): built** — `manuscript_review/supplement_v6/`
 (`supplement.pdf` 32 pp `43476ced…`; data zip `SRP1_supplement_v6_5982b57c.zip`; commits `d906a2f9`, `3dd2f21c`, `83aa407d`,
 `de57c766`, `68bb0991`; report `P5_15_S56_SUPPLEMENT_V6_REPORT.md`). Map: S1 Figs S1–S2; S2 Table S1, Fig S3; S3 Tables
