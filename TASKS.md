@@ -921,3 +921,12 @@ Parts A (confirmations from records) and B (figures/table from existing records)
 - [x] **B: figures B1/B2, table B3** — `p515_s56_ms_figures_v2.py`, `ms_figures_v2/` (10 PDFs, 4 CSVs, 28/28, guards 0); B3 totals 845,364.86 / 230,627.25 € to the cent (Planner recomputed); ADN 5 = 322.8 of 845.4 k€ avoided flexibility
 - [x] Planner review + number audit + report `P5_15_S56_RESULTS_MATERIAL_REPORT.md` → **STOP**: decisions to the author — Part C go/no-go (terminal credit not like for like: no-aging TV 206.3 vs 51.1 k€), B1 layout, B2 scope (ADN 5 vs all three), base-price wording
 - [ ] **Part C** (2 EV evaluations, selected plan, no aging / cycling only) — **held for the author's go-ahead**
+
+## Author decisions on `27b86687` (2026-12-12)
+Part C go (selected plan n5_y2030_p1_e4, EV, 1x, 300 coordination cycles, "No aging" and "Cycling aging only", TV as of record; operating saving split DN/TN and TV as separate rows; net saving, EFC/day, AE, SoH per period, comparison terms vs x0). No-credit series: No aging from run (a) by argument (confirm dispatch independent of the constant credit); Cycling only + one no-credit evaluation if machine time allows. SoH figure (three aging settings, style of fig_soh_reference_unit_t3). All new values in the number audit. B1 accepted (summer/winter in paper; seasons → supplement). B2 → supplement, redraw as three-ADN total after Part C launch (lower priority). B3 → period totals in text; seasons and per-network split in the supplement with the not-separately-resolved note. Base prices wording accepted. Wording: "base flexibility prices", "planning period", "300 coordination cycles", "net saving". Supplement build held for the numbering map.
+- [x] **C0: Advisor design review** — proceed with 3 entries at concurrency 3; build new parametrised wrapper/evaluator (ladder files are hash-frozen; evaluator rejects C and n5's 2-block cohort); explicit TV False on C; zero-solve structural check of the (A) credit; production-code diff vs the record heads; per-period ageing columns; prediction basis = n5 energy elasticity, not the reference-unit ratios. No-aging dispatch: same minimisers (argmin independent), iterates not claimable identical
+- [x] C1: predictions recorded — `bb565a37` (`degr_ladder_n5_2x_v1_predictions.json` 5576d107)
+- [ ] C2: Worker build/freeze/preflight (zero solves), committed — **active**
+- [ ] C3: author launches (attached, Terminal)
+- [ ] C4: evaluation + SoH figure + number audit + report
+- [ ] B2 redraw (three-ADN total; supplement; zero solves) — after C3 starts
