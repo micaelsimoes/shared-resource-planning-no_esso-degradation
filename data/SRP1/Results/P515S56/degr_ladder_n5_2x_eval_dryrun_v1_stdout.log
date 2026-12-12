@@ -1,0 +1,49 @@
+11:03:57 OK   [P] predictions file sha256 == 5576d107... (recorded before any freeze)
+11:03:58 OK   [I] baseline: record eval key == recomposed (241b04a8d9d43881); candidate key; no variant; TV flag True
+11:03:58 OK   [I] notv: record eval key == recomposed (fc26835384f0c04b); candidate key; no variant; TV flag False
+11:03:58 OK   [I] x0: record eval key == recomposed (142a02890a1d630f); candidate key; no variant; TV flag True
+11:03:58 OK   [R] x0: I = 0 and TV = 0 (so F_noTV(x0) = F(x0))
+11:03:58 OK   [R] baseline: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)
+11:03:58 OK   [R] baseline: per period: the live cohort (node 5, 2030) in both blocks; E_rated derived == 4 MWh (1e-9)
+11:03:58 OK   [R] notv: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)
+11:03:58 OK   [R] notv: per period: the live cohort (node 5, 2030) in both blocks; E_rated derived == 4 MWh (1e-9)
+11:03:58 OK   [R] x0: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)
+11:03:58 OK   [R] n5_no_ageing: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)
+11:03:58 OK   [R] n5_no_ageing: per period: the live cohort (node 5, 2030) in both blocks; E_rated derived == 4 MWh (1e-9)
+11:03:58 OK   [R] n5_cycling_only: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)
+11:03:58 OK   [R] n5_cycling_only: per period: the live cohort (node 5, 2030) in both blocks; E_rated derived == 4 MWh (1e-9)
+11:03:58 OK   [R] n5_cycling_only_notv: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)
+11:03:58 OK   [R] n5_cycling_only_notv: per period: the live cohort (node 5, 2030) in both blocks; E_rated derived == 4 MWh (1e-9)
+11:03:58 OK   [R] baseline: net saving with credit == operating saving + TV - I (TV(x0) = 0; 1e-6 EUR)
+11:03:58 OK   [R] notv: net saving with credit == operating saving + TV - I (TV(x0) = 0; 1e-6 EUR)
+11:03:58 OK   [R] n5_no_ageing: net saving with credit == operating saving + TV - I (TV(x0) = 0; 1e-6 EUR)
+11:03:58 OK   [R] n5_cycling_only: net saving with credit == operating saving + TV - I (TV(x0) = 0; 1e-6 EUR)
+11:03:58 OK   [R] n5_cycling_only_notv: net saving with credit == operating saving + TV - I (TV(x0) = 0; 1e-6 EUR)
+11:03:58 OK   [D] reproduction to the cent: baseline_net_saving_with_credit = 182,404.11
+11:03:58 OK   [D] reproduction to the cent: notv_net_saving_no_credit = 131,812.11
+11:03:58 OK   [D] reproduction to the cent: baseline_operating_saving = 1,076,004.71
+11:03:58 OK   [D] reproduction to the cent: notv_operating_saving = 1,076,484.20
+11:03:58 OK   [D] reproduction to the cent: x0_gross = 812,007,610.45
+11:03:58 OK   [D] reproduction to the cent: baseline_TV_K = 51,071.49
+11:03:58 OK   [D] reproduction to the cent: baseline_dn_flexibility_saving = 845,364.86
+11:03:58 OK   [D] reproduction to the cent: baseline_tn_generation_saving = 230,627.25
+11:03:58 OK   [D] reproduction (4 dp, predictions basis): baseline SoH 0.8782 / 0.7743, EFC/day 1.0676 / 0.9888
+11:03:58 OK   [D] TV flag read-back paths: baseline record True with kappa on every node; no-credit record False with kappa absent (None) on every node; both kappa_built_iff_tv_declared True
+11:03:58 OK   [P] every prediction id of the file is scored
+11:03:58 OK   [E] zero solves: every guard verified at 0; pickle load / loads 0
+11:03:58              baseline: op saving 1,076,004.71 (DN 845,364.86 / TN 230,627.25 / other 12.60); TV 51,071.49; I 944,672.09; net with credit 182,404.11; no credit 131,332.62; V_pair 469.36; class improver
+11:03:58                  notv: op saving 1,076,484.20 (DN 849,797.81 / TN 226,673.79 / other 12.60); TV 44,421.99; I 944,672.09; net with credit 176,234.10; no credit 131,812.11; V_pair 430.07; class improver
+11:03:58          n5_no_ageing (STAND-IN): op saving 1,076,004.71 (DN 845,364.86 / TN 230,627.25 / other 12.60); TV 51,071.49; I 944,672.09; net with credit 182,404.11; no credit 131,332.62; V_pair 469.36; class improver
+11:03:58       n5_cycling_only (STAND-IN): op saving 1,076,004.71 (DN 845,364.86 / TN 230,627.25 / other 12.60); TV 51,071.49; I 944,672.09; net with credit 182,404.11; no credit 131,332.62; V_pair 469.36; class improver
+11:03:58  n5_cycling_only_notv (STAND-IN): op saving 1,076,484.20 (DN 849,797.81 / TN 226,673.79 / other 12.60); TV 44,421.99; I 944,672.09; net with credit 176,234.10; no credit 131,812.11; V_pair 430.07; class improver
+11:03:58 prediction M: holds False (stand-in, not a result)
+11:03:58 prediction S1: holds False (stand-in, not a result)
+11:03:58 prediction S2: holds True (stand-in, not a result)
+11:03:58 prediction S3: holds True (stand-in, not a result)
+11:03:58 prediction P1: holds False (stand-in, not a result)
+11:03:58 prediction P2: holds False (stand-in, not a result)
+11:03:58 prediction P3: holds False (stand-in, not a result)
+11:03:58 prediction P4: holds False (stand-in, not a result)
+11:03:58 prediction P5: holds True (stand-in, not a result)
+11:03:58 prediction T: holds None (stand-in, not a result)
+11:03:58 33/33 checks hold
