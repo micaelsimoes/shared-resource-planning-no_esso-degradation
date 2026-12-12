@@ -173,6 +173,27 @@ SP_EVAL = {'x0': f'{S56}/sp2x_v1/eval_x0/sp_eval.json',
 CALIB = f'{S56}/step4_calib_v2/calib_evaluation_20261130T082247.json'
 OLD_CHECK = 'data/SRP1/Results/P515S55/central_check/run_v1/central_check_results.json'
 TV_REPRICING_V2 = f'{S56}/tv_repricing_v2/tv_repricing_v2.json'
+# ---- results_v4 (supplement v8 draft at Overleaf 0094530, the author's order of 2026-12-12; Planner rulings for the
+# build): --v8-at 0094530. Off by default: the default run reproduces results_v2 and --numbered-locations-at 6ecb61b
+# results_v3, byte for byte. With the option: price levels relabelled to the paper's (record multiplier / the base-level
+# multiplier, read from the frozen phase specification of the base-level search); the wording of the paper at V8; the
+# four evaluations that complete the price-level table (t5fill) and the three evaluations of the selected plan under the
+# alternative aging settings (Part C) join S7 and their reported comparisons S8; scenario-set Pi -> n.c.; the screening
+# allowance described as the largest one-cycle change; Table S12's location column regenerated at V8 (provisional);
+# the new section S9 (figures B1, B2, tables B3, Part C). Every number is read from the records; every record number
+# printed in v7 is asserted unchanged (the CSV columns of results_v2).
+V8 = None
+V8_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'results_v4')
+V8_PHASE_SPEC = f'{S56}/phase2x_ev_v3/phase_spec_600bbceb.json'
+V8_MULT_KEY = '/harness/by_depth/settled/entry_options/flex_price_multiplier'
+V8_BASE = {}                      # {'m': base-level multiplier, 'prov': source}
+TABLES_V5 = f'{S56}/manuscript_tables_v5/tables.json'
+T5FILL = f'{S56}/t5fill_v1_eval/t5fill_eval.json'
+ACCOUNTING_V2 = f'{S56}/ms_accounting_v2/ms_accounting_v2.json'
+PARTC = f'{S56}/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json'
+PARTC_SUPP = f'{S56}/degr_ladder_n5_2x_supplement_v1/degr_ladder_n5_supplement.json'
+MSF = {2: f'{S56}/ms_figures_v2', 3: f'{S56}/ms_figures_v3', 4: f'{S56}/ms_figures_v4'}
+V8_LOCATION_STATUS = 'provisional — Overleaf 0094530, map not yet confirmed'
 
 R = 10000.0
 BAND = 3000.0
@@ -591,7 +612,13 @@ def build_s5(out):
             'curtailed_res_GWh': 'curtailed renewable energy over the horizon (GWh): non-negative difference of '
                                  'available and dispatched renewable power, weighted by days and years, undiscounted',
             'lowest_of_starts': 'yes: the start whose Q is reported for the arrangement'}
-    write_csv(out, 'S5_coordination_benchmark_starts.csv', cols, rows, prov, desc)
+    if V8:      # v8: the paper's names of the arrangements and of the import condition (0094530, Section 3.3)
+        desc = dict(desc, arrangement='operating arrangement without shared storage; in the static arrangements and in '
+                                      'the second coordinated row, DN active-power imports are nonnegative',
+                    Q_eur='discounted operating cost over the 15-year horizon at 2 %, interface settlement excluded '
+                          '(EUR); no investment, no terminal credit; single scenario realization, flexibility prices '
+                          'at 0.5x')
+    write_csv(out, 'S5_coordination_benchmark_starts.csv', cols, v8_arr_rows(rows), prov, desc)
     # by network (best start)
     split_rows, split_prov = [], []
     for key, name in (('coordinated', 'Coordinated'), ('price_taker_best', 'Price-taker NRF'),
@@ -631,10 +658,12 @@ def build_s5(out):
              'DN_increase_over_coordinated_eur': 'DN cost less the coordinated DN cost, EUR',
              'TN_share_of_increase_pct': 'TN part of the cost increase, % of the total increase',
              'DN_share_of_increase_pct': 'DN part of the cost increase, % of the total increase'}
-    write_csv(out, 'S5_coordination_benchmark_networks.csv', cols2, split_rows, split_prov, desc2)
+    write_csv(out, 'S5_coordination_benchmark_networks.csv', cols2, v8_arr_rows(split_rows), split_prov, desc2)
     BENCH_VALUES.update({'q_coord': (q_coord, p_qc), 'rows': rows, 'split': split_rows, 'q_nrf': (q_nrf, p_qn),
                          'd_nrf': (d_nrf, p_dn), 'curt_c': curt_c})
     # LaTeX
+    if V8:
+        return v8_s5_latex(rows, split_rows)
     L = [r'\section{Coordination benchmark}', r'\label{sec:supp-benchmark}', '',
          'This section gives the costs behind the comparison of coordinated operation with the two static '
          'arrangements in the results (Value of Coordination). The benchmark was evaluated with the formulation of '
@@ -756,6 +785,11 @@ def build_s6(out):
                 raise RuntimeError(f'no exit evaluation for {lab} at {lvl}')
             ex = eval_exit_only(edir)['exit']
             rec = _SUMMARY[edir]['record']
+            if V8:      # v8 (queued item 2): the recorded 'bar' is the largest one-cycle change over the ten cycles
+                check(f'v8_s6_bar_is_largest_step::{lvl}:{lab}', 'the recorded value is max |F(k) - F(k-1)| over the '
+                      'ten cycles ending at the stopping-rule cycle (search driver bar_at, ten steps)',
+                      ex.get('bar_steps_n') == SD.MAPPING_PARAMETERS['bar_window'] == 10 and feq(ex['bar'], r['bar'], 0.0),
+                      [ex.get('bar_steps_n'), ex['bar'], r['bar']])
             check(f's6_exit_view::{lvl}:{lab}', 'table F_exit and range = exit view of the evaluation directory',
                   feq(ex['F'], r['F_exit'], 0.0) and feq(ex['bar'], r['bar'], 0.0) and ex['status'] == r['status'],
                   [ex['F'], r['F_exit'], ex['bar'], r['bar'], ex['status'], r['status']])
@@ -825,7 +859,11 @@ def build_s6(out):
                                         'paper)',
                 'exit_cycle': 'coordination cycle at which the residual-based stopping rule was met',
                 'evaluated_at': 'how the stopping-rule value was obtained'}
-        write_csv(out, name, cols, rows, prov, desc)
+        if V8:
+            name, cols, rows_w, prov, desc = v8_s6_csv(lvl, cols, rows, prov, desc)
+            write_csv(out, name, cols, rows_w, prov, desc)
+        else:
+            write_csv(out, name, cols, rows, prov, desc)
         tables[lvl] = rows
     # v2 and v3 2x tables agree
     v2 = J(PH2_V2)['report']['marginal_value_table']['rows']
@@ -841,6 +879,8 @@ def build_s6(out):
     check('s6_2x_none_worse', 'at 2x no screened plan is worse at the stopping-rule depth (Planning-Search Settings)',
           n_worse_2x == 0, n_worse_2x)
     S6_INFO.update({'tables': tables, 'eps': e_eps})
+    if V8:
+        return v8_s6_latex(tables)
     # LaTeX
     L = [r'\section{Screening results}', r'\label{sec:supp-screening}', '',
          'The screening stage of the planning search (Planning-Search Settings, in the appendix of the paper) '
@@ -960,6 +1000,8 @@ def build_s7(out):
             n_exit.append(d)
             continue                      # exit-depth evaluations: the screening section
         recs.append((famid, model, role, d))
+    if V8:      # v8: the completion of the price-level table and the selected plan under the alternative aging settings
+        recs += v8_s7_extra_dirs()
     check('s7_excluded', 'the only referenced directory outside the record is the memory probe',
           len(excluded) == 1 and 'memory_probe' in excluded[0]['eval_dir'], excluded)
     rows, prov = [], []
@@ -977,6 +1019,9 @@ def build_s7(out):
         aging = 'cc'
         init = ''
         role_txt = role
+        if famid == 'aging_sel':          # v8: Part C, the arm label of the Part C record
+            a = V8_PARTC_ARM[d]
+            aging = {'n5_cycling_only': 'cyc', 'n5_cycling_only_notv': 'cyc', 'n5_no_ageing': 'none'}[a]
         if famid == 'aging':
             a = degr[d]['label']
             aging = {'cycling_only': 'cyc', 'no_ageing': 'none'}[a]
@@ -1041,7 +1086,8 @@ def build_s7(out):
         pb = lambda key: {'path': bkp, 'sha256': s['files']['s56_cost_breakdown.json'], 'key_path': key}  # noqa
         rp = {'path': os.path.join(d, 'evaluation_record.json'), 'sha256': s['files']['evaluation_record.json']}
         p = {'model': dict(rp, key_path='/s56_ev_profiles'), 'price_multiplier': dict(rp, key_path='/flex_price_multiplier'),
-             'aging': (src(DEGR, '/rows')[1] if famid == 'aging' else dict(rp, key_path='/ess_ageing_baseline')),
+             'aging': (src(DEGR, '/rows')[1] if famid == 'aging' else src(PARTC, '/rows')[1] if famid == 'aging_sel'
+                       else dict(rp, key_path='/ess_ageing_baseline')),
              'terminal_credit': dict(rp, key_path='/s56_terminal_value_in_objective'),
              'role': {'formula': 'family of the evaluation directory; search role from the end-report evaluation '
                                  'purpose and the neighbourhood of each starting candidate (lattice)',
@@ -1092,13 +1138,15 @@ def build_s7(out):
                'plan': plan_words(lab), 'F_eur': F, 'I_eur': I, 'Q_eur': Q, 'C_salvage_eur': TV,
                'C_salvage_reported_not_in_objective_eur': None,
                'cycles': rec['cycles_run'], 'k_star': ks, 'nu_eur': S, 'nu_without_credit_eur': None,
-               'Pi_eur': r300['priced_residual_pr'], 'A_eur': None, 'G_eur': None, 'settled': 'yes',
+               'Pi_eur': None if V8 else r300['priced_residual_pr'], 'A_eur': None, 'G_eur': None, 'settled': 'yes',
                'gates_passed': 'not applied', 'interface_mismatch_max_kW': r300['scenario_mismatch_p_max_mw'] * 1e3,
                'interface_mismatch_rms_kW': r300['scenario_mismatch_p_rms_mw'] * 1e3,
                'interface_mismatch_max_dn_node': int(argmax_dn),
                'shared_ess_slack_max': None, 'closure_slack_max_MWh': None}
         for _k, n in GATE_NAMES:
             row[n] = 'not applied'
+        if V8:      # v8 (queued item 1): the reporting diagnostic of the paper (Appendix A.5), not Pi
+            row['priced_interface_mismatch_eur'] = r300['priced_residual_pr']
         check(f's7_sp_settled::{lab}', 'scenario-set run settled (restated) and 300 cycles',
               src(ep, '/settled_view/settled_status_restated')[0] == 'settled' and rec['cycles_run'] == 300)
         rp = {'path': os.path.join(d, 'evaluation_record.json'), 'sha256': sha(os.path.join(d, 'evaluation_record.json'))}
@@ -1107,7 +1155,7 @@ def build_s7(out):
              'terminal_credit': dict(rp, key_path='/s56_terminal_value_in_objective'),
              'role': {'formula': 'family of the evaluation directory', 'eval_dir': d}, 'plan': src(ep, '/instance')[1],
              'F_eur': pF, 'I_eur': pI, 'Q_eur': pQ, 'C_salvage_eur': pTV, 'cycles': dict(rp, key_path='/cycles_run'),
-             'k_star': pks, 'nu_eur': pS, 'Pi_eur': pk('/priced_residual_pr'), 'settled':
+             'k_star': pks, 'nu_eur': pS, 'Pi_eur': None if V8 else pk('/priced_residual_pr'), 'settled':
              src(ep, '/settled_view/settled_status_restated')[1],
              'gates_passed': {'formula': 'physical limits not applied to scenario-set evaluations (paper, appendix)'},
              'interface_mismatch_max_kW': dict(pk('/scenario_mismatch_p_max_mw'), formula='MW x 1000'),
@@ -1115,6 +1163,8 @@ def build_s7(out):
              'interface_mismatch_max_dn_node': dict(pk('/scenario_mismatch_by_dn'), formula='argmax p_max_mw')}
         for _k, n in GATE_NAMES:
             p[n] = p['gates_passed']
+        if V8:
+            p['priced_interface_mismatch_eur'] = pk('/priced_residual_pr')
         row['_key'] = ('sp', 2.0, lab, 'cc', True, '')
         row['_dir'] = d
         row['_label'] = lab
@@ -1127,9 +1177,15 @@ def build_s7(out):
     role_order = {'starting candidate, re-evaluated': 0, 'neighbor of the selected plan': 1,
                   'neighbor of the reference investment': 2}
 
+    if V8:      # v8: appended after E1-E66, which keep their numbers (completion, then Part C)
+        fam_order.update({'complete': 8, 'aging_sel': 9})
+
     def sortkey(i):
         r = rows[i]
         famid, price, label, aging, credit, init = r['_key']
+        if V8 and famid in ('complete', 'aging_sel'):
+            return (2, fam_order[famid], price, {'x0': 0, UNIT: 1, SEL: 2, P125: 3, N9: 4}.get(label, 5), label,
+                    {'cc': 0, 'none': 1, 'cyc': 2}[aging], not credit)
         return (r['model'] != 'Expected-profile', price, fam_order[famid], role_order.get(r['role'], 9),
                 {'x0': 0, UNIT: 1, SEL: 2, P125: 3, N9: 4}.get(label, 5), len(cohorts_of(label)), label,
                 {'cc': 0, 'cyc': 1, 'none': 2}[aging], init)
@@ -1142,6 +1198,9 @@ def build_s7(out):
         p['row'] = {'formula': 'row number in this record (order: model, price level, group, plan)'}
     n_ev = sum(1 for r in rows if r['model'] == 'Expected-profile')
     n_sp = sum(1 for r in rows if r['model'] == 'Scenario set')
+    if V8:
+        n_add = v8_s7_counts(rows)
+        n_ev -= n_add
     check('s7_counts', '63 settled expected-profile evaluations + 3 scenario-set evaluations', (n_ev, n_sp) == (63, 3),
           [n_ev, n_sp])
     s6_dirs = sorted({d for d in _SUMMARY if '__exit__' in os.path.basename(d)})
@@ -1192,6 +1251,8 @@ def build_s7(out):
             'interface_mismatch_max_dn_node': 'node of the DN holding the largest mismatch (scenario set only)',
             'shared_ess_slack_max': 'largest net shared ESS slack (MW or MVAr)',
             'closure_slack_max_MWh': 'largest net network closure slack (MWh)'}
+    if V8:
+        cols, desc = v8_s7_columns(rows, prov, cols, desc)
     S7_PENDING.update({'cols': cols, 'prov': prov, 'desc': desc})
     S7_ROWS.extend(rows)
     return rows
@@ -1204,17 +1265,26 @@ PAPER_TABLE = {'T1': 'price-level table', 'T2': 'selected-plan table', 'T3': 'ag
 
 def write_s7_csv(out, compared):
     rows, prov = S7_ROWS, S7_PENDING['prov']
+    if V8:      # v8: the completion cells of tables v5 and the Part C record also place evaluations in the paper
+        compared = compared + v8_s7_paper_cells()
+    tables_name = dict(PAPER_TABLE, **(V8_PAPER_TABLE if V8 else {}))
     used = {}
     for c in compared:
-        used.setdefault(c['row'], set()).add(PAPER_TABLE[c['cell'].split('.')[0]])
+        used.setdefault(c['row'], set()).add(tables_name[c['cell'].split('.')[0]])
     for r, p in zip(rows, prov):
         r['in_paper_tables'] = '; '.join(sorted(used.get(r['row'], ()))) or 'none'
         p['in_paper_tables'] = {'formula': 'tables of the paper whose cells (tables v4) equal this row',
                                 'path': TABLES_V4, 'sha256': sha(TABLES_V4),
                                 'cells': sorted(c['cell'] for c in compared if c['row'] == r['row'])}
-    cols = S7_PENDING['cols'][:7] + ['in_paper_tables'] + S7_PENDING['cols'][7:]
+        if V8:
+            p['in_paper_tables']['v8_sources'] = {'tables_v5': {'path': TABLES_V5, 'sha256': sha(TABLES_V5)},
+                                                  'part_c': {'path': PARTC, 'sha256': sha(PARTC)}}
+    k = S7_PENDING['cols'].index('plan') + 1          # after 'plan' (= 7 in the v6 / v7 column order)
+    cols = S7_PENDING['cols'][:k] + ['in_paper_tables'] + S7_PENDING['cols'][k:]
     desc = dict(S7_PENDING['desc'], in_paper_tables='tables of the paper that use this evaluation (none: supporting '
                                                     'evaluation only)')
+    if V8:
+        desc['in_paper_tables'] = desc['in_paper_tables'] + '; ' + V8_PAPER_TABLE_NOTE
     write_csv(out, 'S7_evaluation_record.csv', cols, rows, prov, desc)
     n_used = sum(1 for r in rows if r['in_paper_tables'] != 'none')
     S7_PENDING['n_used'] = {'expected_profile': sum(1 for r in rows if r['in_paper_tables'] != 'none'
@@ -1224,6 +1294,12 @@ def write_s7_csv(out, compared):
 
 
 S7_ROWS = []
+
+
+def s7_pi(r):
+    """the value recorded as priced_residual_pr at cycle 300 of a scenario-set row: Pi_eur in v6 / v7; at V8 the
+    column is the priced interface active-power mismatch (a reporting diagnostic, Appendix A.5), Pi is n.c."""
+    return r['priced_interface_mismatch_eur'] if V8 else r['Pi_eur']
 
 
 def find_row(model='Expected-profile', price=2.0, label='x0', aging='cc', credit=True, fam=None):
@@ -1412,6 +1488,7 @@ def num_load():
     sec = sub = 0
     appendix = in_abs = in_hl = False
     cur, table, n_tab = None, None, 0
+    tab_prefix = None             # v8: tables of an appendix numbered after \setcounter{table}{0} (none at 6ecb61b)
     headings, tables = {}, {}
     for i, line in enumerate(NUM_TEX['main.tex'], 1):
         s = re.sub(r'(?<!\\)%.*$', '', line).strip()
@@ -1434,10 +1511,12 @@ def num_load():
                 cur = f'{chr(64 + sec) if appendix else sec}.{sub}'
             if cur:
                 headings[cur] = (title, i)
+        if appendix and s == r'\setcounter{table}{0}':
+            n_tab, tab_prefix = 0, chr(64 + sec)
         if re.match(r'\\begin\{table\*?\}', s):
             n_tab += 1
-            table = n_tab
-            tables[n_tab] = {'line': i, 'section': cur, 'label': None}
+            table = f'{tab_prefix}.{n_tab}' if tab_prefix else n_tab
+            tables[table] = {'line': i, 'section': cur, 'label': None}
         lab = re.search(r'\\label\{(tab:[^}]*)\}', s)
         if lab and table:
             tables[table]['label'] = lab.group(1)
@@ -1456,7 +1535,8 @@ def num_load():
     got_tabs = {k: (v['label'], v['section']) for k, v in tables.items()}
     check(f'num_tables@{NUM_HEAD}', 'table numbers derived from main.tex (table environments in source order) = the '
           'author\'s mapping (label and section of each table), no other table', got_tabs == exp['tables'],
-          [got_tabs, exp['tables']])
+          [got_tabs, exp['tables']] if all(isinstance(k, int) for k in got_tabs) else    # v8: 'C.1' with 1
+          [{str(k): v for k, v in got_tabs.items()}, {str(k): v for k, v in exp['tables'].items()}])
     NUM_HEADINGS.update(headings)
     PROV['inputs']['manuscript_numbered_locations'] = {
         'rev': NUM_HEAD, 'head_full': head, 'files': blobs,
@@ -1994,7 +2074,7 @@ def build_s8(out):
         comp_cls = 'improvement' if (abs(dF) >= R and s_pair <= R / 4 and dF <= -R) else (
             'worse' if (abs(dF) >= R and s_pair <= R / 4) else ('indistinguishable' if abs(dF) < R else 'unresolved'))
         cls = 'unresolved' if abs(abs(dF) - R) <= BAND else comp_cls
-        dpi = abs(a['Pi_eur'] - b['Pi_eur'])
+        dpi = abs(s7_pi(a) - s7_pi(b))
         add_pair(pid, words, dF, 'keur', locs, model='scenario set', price=2.0, operands=f"{a['row']} - {b['row']}",
                  terms_txt=f"nu sum {fmt(s_pair, 1)}", terms={'nu_sum_eur': s_pair, 'abs_dPi_at_300_eur_reported_only':
                                                                dpi, 'computable_terms_class':
@@ -2098,7 +2178,7 @@ def build_s8(out):
                      terms_txt=f'bar {fmt(bar, 1)}', terms={'pair_resolution_bar_eur': bar}, cls=cls,
                      v4=f'T6.dF.{r_}.{key}', v4_class=f'T6.class.{r_}.{key}')
     # ---------------- numerical acceptance and record (appendices) ----------------
-    pis = {k: r['Pi_eur'] for k, r in (('x0', sx), ('sel', ss), ('unit', su))}
+    pis = {k: s7_pi(r) for k, r in (('x0', sx), ('sel', ss), ('unit', su))}
     mx = max(abs(pis['sel'] - pis['x0']), abs(pis['unit'] - pis['x0']), abs(pis['unit'] - pis['sel']))
     add_pair('A1', 'Priced consensus residual at cycle 300: largest difference between the compared scenario-set '
                    'evaluations', mx, 'keur', [('main.tex', 'The corresponding priced residual differs between the '
@@ -2537,17 +2617,1896 @@ def compile_test(out, scratch):
 
 
 # ======================================================================================================================
+#  v8 (results_v4: supplement v8 draft at Overleaf 0094530). Reached only with --v8-at; the default and the
+#  --numbered-locations-at paths never call anything below.
+# ======================================================================================================================
+V8_ARR = {'Price-taker NRF': 'Independent DSO dispatch', 'Passive NRF': 'Passive DN operation',
+          'Coordinated, no DN-to-TN active power flow': 'Coordinated, nonnegative DN imports'}
+V8_PARTC_ARM = {}                 # Part C evaluation directory -> arm label of the Part C record
+V8_PAPER_TABLE = {'T3': 'aging table (reference unit)', 'PC': 'aging table (selected plan)'}
+V8_PAPER_TABLE_NOTE = ('the four evaluations completing the price-level table and the three evaluations of the '
+                       'selected plan under the alternative aging settings are placed by their record values')
+V8_DROP = {     # v7 comparisons no longer reported at V8: id -> the v7 anchor that is absent at V8
+    'B1c': '& 90\\,896.6 (13.9)', 'B4c': '& 241\\,176.2 (36.9)', 'B7': '& 744\\,770.3', 'B8': '& 895\\,049.9',
+    'F7.1': 'misses the observed reductions of the node~5 plans at three times by more than 200',
+    'F7.2': 'misses the observed reductions of the node~5 plans at three times by more than 200',
+    'G6': 'so the other two settings cycle 44', 'G7': 'so the other two settings cycle 44'}
+V8_CLASS_TXT = {'indistinguishable': 'not significant (indistinguishable)', 'unresolved': 'not significant (unresolved)',
+                'improvement': 'improvement', 'worse': 'worse', 'resolved': 'resolved',
+                'not established (fixed operation)': 'not established (fixed operation)', 'n/a': 'not classified'}
+NUM_EXPECTED['0094530'] = {
+    'sections': {'1': ('Introduction', 358), '2.3': ('Solution and Evaluation Procedure', 990),
+                 '3.3': ('Experimental Design and Evaluation', 1224), '4': ('Results', 1260),
+                 '4.1': ('Coordinated Operation Without Storage', 1272), '4.2': ('Shared ESS Investment Plan', 1314),
+                 '4.3': ('Effect of Battery Degradation', 1394), '4.4': ('Sensitivity Analysis', 1470),
+                 '4.5': ('Computational Performance', 1541), '4.6': ('Discussion', 1556),
+                 '4.7': ('Scope and Limitations', 1572), '5': ('Conclusions', 1604),
+                 'A.5': ('Numerical Acceptance and Comparison Criteria', 2048),
+                 'B.1': ('Planning-Search Settings', 2186), 'B.2': ('Numerical Record', 2209),
+                 'C': ('Detailed Sensitivity Results', 2223)},
+    'tables': {1: ('tab:res_capacity_summary', '3.1'), 2: ('tab:investment_cost', '3.2'),
+               3: ('tab:ageing_calibrations', '3.2'), 4: ('tab:res_benchmark', '4.1'),
+               5: ('tab:res_selected_plan', '4.2'), 6: ('tab:res_ageing', '4.3'),
+               7: ('tab:res_sensitivity_summary', '4.4'), 'C.1': ('tab:res_value_ladder', 'C'),
+               'C.2': ('tab:res_stochastic', 'C'), 'C.3': ('tab:res_tv_conventions', 'C'),
+               'C.4': ('tab:res_discount_rate', 'C'), 'C.5': ('tab:res_ageing_reference', 'C')}}
+NUM_ANCHOR['0094530'] = {}
+NUM_WRITTEN['0094530'] = {}
+# Table S12 at V8, measured with supp7_measure_s12.py (sweep: supplement_v8_evidence/): the v7 rule (each column at its
+# smallest width holding every row in at most three lines with no word wider than the column; then the largest equal
+# side margin whose text width holds the table). Comparison 7.48 and V or terms 1.91 cm as in v7; Class 2.29 cm, the
+# width of '(indistinguishable)' at \scriptsize (65.04 pt; 2.28 cm leaves it 0.16 pt overfull when not hyphenated);
+# Where 3.10 cm: at 0094530 no width that fits the page holds every row in three lines (D1 needs 5.25 cm), and from
+# 3.10 cm only D1 exceeds three lines (5 lines). The No. column is wider than in v7 (D100). Largest side margin that
+# holds the 522.85 pt table: 1.31 cm (522.96 pt; 1.32 cm: 522.39 pt).
+S12_LAYOUT['0094530'] = ((r'\newgeometry{left=1.31cm,right=1.31cm,top=1in,bottom=1in}',), (r'\restoregeometry',))
+S12_COLSPEC['0094530'] = (r'{\scriptsize\setlength{\tabcolsep}{2pt}',
+                          r'\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{7.48cm}r>{\raggedright'
+                          r'\arraybackslash}p{1.91cm}>{\raggedright\arraybackslash}p{2.29cm}>{\raggedright'
+                          r'\arraybackslash}p{3.10cm}@{}}')
+
+
+def v8_base():
+    """the base-level multiplier: the flexibility-price multiplier of the frozen phase specification of the search at
+    the base prices (settled and exit entries), equal to the multiplier recorded by the selected plan's evaluation."""
+    if not V8_BASE:
+        m, p = src(V8_PHASE_SPEC, V8_MULT_KEY)
+        m2, p2 = src(V8_PHASE_SPEC, V8_MULT_KEY.replace('/settled/', '/exit/'))
+        bdir = J(PARTC)['rows']['baseline']['eval_dir']
+        m3, p3 = src(os.path.join(bdir, 'evaluation_record.json'), '/flex_price_multiplier')
+        check('v8_base_multiplier', 'base-level multiplier: settled and exit entries of the phase specification agree '
+              'and equal the multiplier recorded by the selected plan\'s evaluation', float(m) == float(m2) == float(m3)
+              and float(m) > 0, [m, m2, m3])
+        V8_BASE.update({'m': float(m), 'prov': {'settled': p, 'exit': p2, 'selected_plan_record': p3}})
+    return V8_BASE['m']
+
+
+def lv(m):
+    """paper label of a record multiplier: m / base, e.g. 2.0 -> '1x'."""
+    return f'{num(float(m) / v8_base())}x'
+
+
+def lv_tex(m):
+    return f'{num(float(m) / v8_base())}$\\times$'
+
+
+def lv_prov(col='price_level'):
+    return {'formula': f'{col} = record multiplier / base-level multiplier, written as <value>x',
+            'base_level_multiplier': V8_BASE['prov']}
+
+
+V8_RX_LEVEL = re.compile(r'(?<![\w.])(1\.5|1|2|3)x\b')
+
+
+def v8_relabel(s):
+    """plain comparison / model text at V8: price levels as the paper's labels, the paper's names of the
+    arrangements, no reference to the original submission."""
+    if s is None:
+        return s
+    s = V8_RX_LEVEL.sub(lambda m: lv(float(m.group(1))), s)
+    for a, b in (('benchmark (original-submission formulation, draw 0)', 'benchmark (single scenario realization, '
+                  + lv(1.0) + ')'),
+                 ('scenario set at the data-based prices', 'scenario set at ' + lv(1.0)),
+                 ('Price-taker NRF', 'Independent DSO dispatch'), ('price-taker NRF', 'independent DSO dispatch'),
+                 ('Passive NRF', 'Passive DN operation'),
+                 ('Coordinated with no DN-to-TN flow', 'Coordinated with nonnegative DN imports'),
+                 ('the price-taker cost', 'the cost of independent DSO dispatch'),
+                 ('price-taker cost', 'cost of independent DSO dispatch'),
+                 ('twice the largest difference', 'two times the largest difference'),
+                 ('exceeds three times the larger settling range',
+                  'exceeds the larger settling range multiplied by three')):
+        s = s.replace(a, b)
+    return s
+
+
+# ---- S5 ------------------------------------------------------------------------------------------------------------
+def v8_arr_rows(rows):
+    """identity unless V8; at V8 copies with the paper's arrangement names (the CSV values are unchanged)."""
+    if not V8:
+        return rows
+    return [dict(r, arrangement=V8_ARR.get(r['arrangement'], r['arrangement'])) for r in rows]
+
+
+def v8_s5_latex(rows, split_rows):
+    h = lv_tex(1.0)
+    L = [r'\section{Coordination benchmark}', r'\label{sec:supp-benchmark}', '',
+         'This section gives the costs behind the comparison of coordinated operation with the two static '
+         'arrangements in the results (Coordinated Operation Without Storage). As in the paper, the benchmark was '
+         'evaluated without shared storage, for a single realization of the market and operation scenarios, at '
+         + h + ' (half the base flexibility prices); its costs are therefore not comparable with those of '
+         'Sections~\\ref{sec:supp-screening}--\\ref{sec:supp-pairs}. In both static arrangements, passive DN '
+         'operation and independent DSO dispatch, DN active-power imports are nonnegative; each was solved from '
+         'three solver starts, and the lowest cost is the one reported in the paper. The coordinated cost is a single '
+         'settled coordinated evaluation. Coordinated operation under the same nonnegative import condition is shown '
+         'for the statement on its cost.', '',
+         r'\begin{table}[htbp]', r'\centering',
+         r'\caption{Coordination benchmark: operating cost per solver start. Single scenario realization, ' + h +
+         r' (half the base flexibility prices), no shared storage. $Q$: discounted operating cost over the '
+         r'15-year horizon at 2\,\%, interface settlement excluded; no investment and no terminal credit. '
+         r'Curtailment: nonnegative difference of available and dispatched renewable power, weighted by days and '
+         r'years, undiscounted. Nonneg.\ imports: DN active-power imports nonnegative. $^{\ast}$Lowest of the three '
+         r'starts (reported in the paper).}',
+         r'\label{tab:supp-benchmark-starts}', r'\scriptsize', r'\setlength{\tabcolsep}{2.5pt}',
+         r'\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.95cm}rrrrr@{}}',
+         r'\toprule',
+         r'Arrangement & Start & $Q$ (k\euro{}) & \shortstack{$Q$ less lowest\\start (k\euro{})} & '
+         r'\shortstack{Increase over\\coordinated (k\euro{})} & (\%) & \shortstack{Curtailment\\(GWh)} \\',
+         r'\midrule']
+    for r in v8_arr_rows(rows):
+        start = {'settled coordinated evaluation': f"settled, cycle {r['coordination_cycles']}",
+                 'cold start (initial point of the model)': 'cold',
+                 'warm start (coordinated solution)': 'warm (coordinated)',
+                 'perturbed warm start (5 %, fixed seed)': 'perturbed warm'}[r['solver_start']]
+        mark = r'$^{\ast}$' if r['lowest_of_starts'] == 'yes' else ''
+        arr = {'Coordinated, nonnegative DN imports': 'Coordinated, nonneg.\\ imports'}.get(r['arrangement'],
+                                                                                           esc(r['arrangement']))
+        L.append(' & '.join([arr, esc(start) + mark, fmt(r['Q_eur'], 1, scale=1e3),
+                             fmt(r['Q_minus_best_start_eur'], 3, scale=1e3),
+                             fmt(r['increase_over_coordinated_eur'], 1, scale=1e3),
+                             fmt(r['increase_over_coordinated_pct'], 3),
+                             fmt(r['curtailed_res_GWh'], 1)]) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}', r'\end{table}', '',
+          r'\begin{table}[htbp]', r'\centering',
+          r'\caption{Coordination benchmark by network: operating cost of the TN model (TSO) and of the three DN '
+          r'models (DSOs), coordinated and static arrangements at their lowest-cost start, and the part of each cost '
+          r'increase over coordinated operation that arises in the TN and in the DNs. Same instance and objective '
+          r'convention as Table~\ref{tab:supp-benchmark-starts}.}',
+          r'\label{tab:supp-benchmark-networks}', r'\scriptsize', r'\setlength{\tabcolsep}{2.5pt}',
+          r'\begin{tabular}{@{}lrrrrr@{}}', r'\toprule',
+          r'Arrangement & TN (k\euro{}) & DNs (k\euro{}) & $Q$ (k\euro{}) & '
+          r'\shortstack{TN part of\\increase (\%)} & \shortstack{DN part of\\increase (\%)} \\', r'\midrule']
+    for r in v8_arr_rows(split_rows):
+        L.append(' & '.join([esc(r['arrangement']), fmt(r['TN_operating_cost_eur'], 1, scale=1e3),
+                             fmt(r['DN_operating_cost_eur'], 1, scale=1e3), fmt(r['Q_eur'], 1, scale=1e3),
+                             fmt(r.get('TN_share_of_increase_pct'), 1), fmt(r.get('DN_share_of_increase_pct'), 1)])
+                 + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}', r'\end{table}', '']
+    return '\n'.join(L) + '\n'
+
+
+# ---- S6 ------------------------------------------------------------------------------------------------------------
+V8_S6_NAME = {1.0: 'S6_screening_half_base_prices.csv', 2.0: 'S6_screening_base_prices.csv'}
+V8_RENAME = {'price_multiplier': 'record_price_multiplier', 'nu_exit_eur': 'largest_step_exit_eur'}
+V8_DESC_PRICE = ('record identifier of the flexibility-price level: the multiplier applied to the flexibility-price '
+                 'arrays of the case-study files (the paper\'s level, price_level, is this value divided by the '
+                 'base-level multiplier 2)')
+V8_DESC_LEVEL = 'flexibility-price level as in the paper, a multiple of the base flexibility prices (1x)'
+
+
+def v8_rename_cols(cols, rows, prov, desc, level_of):
+    """rename the record-identifier columns, add price_level after the price column; values are not changed."""
+    cols2 = []
+    for c in cols:
+        cols2.append(V8_RENAME.get(c, c))
+        if c == 'price_multiplier':
+            cols2.append('price_level')
+    rows2 = []
+    for r in rows:
+        r2 = {V8_RENAME.get(k, k): v for k, v in r.items()}
+        r2['price_level'] = level_of(r)
+        rows2.append(r2)
+    prov2 = []
+    for p in prov:
+        p2 = {V8_RENAME.get(k, k): v for k, v in p.items()}
+        p2['price_level'] = lv_prov()
+        prov2.append(p2)
+    desc2 = {V8_RENAME.get(k, k): v for k, v in desc.items()}
+    desc2['record_price_multiplier'] = V8_DESC_PRICE
+    desc2['price_level'] = V8_DESC_LEVEL
+    return cols2, rows2, prov2, desc2
+
+
+def v8_s6_csv(lvl, cols, rows, prov, desc):
+    cols2, rows2, prov2, desc2 = v8_rename_cols(cols, rows, prov, desc, lambda r: lv(lvl))
+    desc2.update({
+        'largest_step_exit_eur': 'largest absolute one-cycle change of F over the ten cycles ending at the '
+                                 'stopping-rule cycle (EUR)',
+        'error_allowance_eur': 'allowance used: the larger of eps_F = 17,494.05 EUR and the sum of the two largest '
+                               'one-cycle changes (plan and plan without storage), EUR',
+        'class': 'class at the stopping-rule depth against the plan without storage: worse if dF >= R + allowance, '
+                 'candidate if dF <= -R + allowance, unresolved otherwise (R = 10,000 EUR)',
+        'class_with_epsF_only': 'the same rule with the allowance eps_F alone'})
+    return V8_S6_NAME[lvl], cols2, rows2, prov2, desc2
+
+
+def v8_s6_latex(tables):
+    h, b = lv_tex(1.0), lv_tex(2.0)
+    L = [r'\section{Screening results}', r'\label{sec:supp-screening}', '',
+         'Cost differences in this section are $\\Delta F = F(\\boldsymbol{x}) - F(\\boldsymbol{0})$; the net saving '
+         'of the paper, $F(\\boldsymbol{0}) - F(\\boldsymbol{x})$, is its negative.', '',
+         'The screening stage of the planning search (Planning-Search Settings, in the appendix of the paper) '
+         'evaluates 18 plans at each price level: a 0.25~MVA unit with 0.5 and 1~MWh at every candidate node '
+         '(5, 7, 9) and installation year (2025, 2030, 2035). It then evaluates four larger units (the ladder): '
+         '0.5 and 1~MVA at nodes~5 and~9 in 2030, the two node--year combinations with the lowest screened costs, '
+         'with 2 and 4~MWh at the base flexibility prices (' + b + ') and 1 and 2~MWh at half these prices (' + h +
+         '). Each table therefore has 22 rows, plus the plan without storage as reference. All values are at the '
+         'stopping-rule (exit) depth; they are used only to classify plans and to select the starting candidates, '
+         'never as reported costs. At the base prices the plan without storage and the reference investment were '
+         'taken from the stopping-rule view of their settled pilot evaluations. One screened plan at the base '
+         'prices, 0.25~MVA/0.5~MWh at node~9 in 2025, was recorded while the search ran as not having met the '
+         'stopping rule, because recovered local solves were then not fully accounted for; with that accounting '
+         'corrected it meets the rule and is unresolved, and the table gives the corrected class. The correction '
+         'changes no other row and no selection of the search.', '',
+         'The class is the one recorded by the search: worse if $\\Delta F \\ge R + \\bar{\\varepsilon}$, candidate '
+         'if $\\Delta F \\le -R + \\bar{\\varepsilon}$, unresolved otherwise, with $R = 10$~k\\euro{} and the '
+         'allowance $\\bar{\\varepsilon}$ the larger of $\\varepsilon^{\\text{F}} = 17.49$~k\\euro{} and the sum of '
+         'the two evaluations\' largest absolute one-cycle changes $\\delta$ of $F$ over the ten cycles ending at '
+         'the stopping-rule cycle. The CSV files also give the class with $\\bar{\\varepsilon} = '
+         '\\varepsilon^{\\text{F}}$ alone.', '']
+    for lvl in (1.0, 2.0):
+        rows = tables[lvl]
+        which = (f'half the base flexibility prices ({h})' if lvl == 1.0 else
+                 f'the base flexibility prices ({b})')
+        lab = 'tab:supp-screening-half-base' if lvl == 1.0 else 'tab:supp-screening-base'
+        L += [r'\begin{table}[htbp]', r'\centering',
+              r'\caption{Screening results at ' + which + r', expected-profile evaluations at the stopping-rule '
+              r'depth. $F = I + Q - C^{\text{Salvage}}$, \euro{} of total discounted planning cost (2\,\%); '
+              r'$\Delta F = F(\boldsymbol{x}) - F(\boldsymbol{0})$; $\delta$: largest absolute one-cycle change of $F$ '
+              r'over the ten cycles ending at the stopping-rule cycle; $R = 10\,000$~\euro{}. '
+              r'Cycle: cycle at which the residual-based stopping rule was met.}',
+              r'\label{' + lab + '}', r'\scriptsize', r'\setlength{\tabcolsep}{3pt}',
+              r'\begin{tabular}{@{}rrrrrrrlr@{}}', r'\toprule',
+              r'Node & Year & MVA/MWh & $I$ (k\euro{}) & $F$ (k\euro{}) & $\Delta F$ (k\euro{}) & '
+              r'$\delta$ (k\euro{}) & Class & Cycle \\', r'\midrule']
+        last_stage = None
+        for r in rows:
+            if r['stage'] == 'reference':
+                L.append(' & '.join([r'\multicolumn{3}{@{}l}{No storage (reference)}', fmt(0.0, 1),
+                                     fmt(r['F_exit_eur'], 1, scale=1e3), '---', fmt(r['nu_exit_eur'], 1, scale=1e3),
+                                     '---', str(r['exit_cycle'])]) + r' \\')
+                continue
+            if r['stage'] != last_stage:
+                L.append(r'\multicolumn{9}{@{}l}{\emph{' + {'screen': 'Screening: 0.25~MVA units',
+                                                              'ladder': 'Ladder: larger units'}[r['stage']] + r'}}\\')
+                last_stage = r['stage']
+            L.append(' & '.join([str(r['node']), str(r['installation_year']),
+                                 f"{num(r['power_MVA'])}/{num(r['energy_MWh'])}", fmt(r['I_eur'], 1, scale=1e3),
+                                 fmt(r['F_exit_eur'], 1, scale=1e3), fmt(r['dF_exit_eur'], 1, sign=True, scale=1e3),
+                                 fmt(r['nu_exit_eur'], 1, scale=1e3), r['class'], str(r['exit_cycle'])]) + r' \\')
+        L += [r'\bottomrule', r'\end{tabular}', r'\end{table}', '']
+    return '\n'.join(L) + '\n'
+
+
+# ---- S7 ------------------------------------------------------------------------------------------------------------
+def v8_s7_extra_dirs():
+    """the four evaluations completing the price-level table (t5fill record) and the three Part C evaluations."""
+    out = []
+    t5 = J(T5FILL)
+    for root in ('A', 'B'):
+        for lab in sorted(t5['roots'][root]['plans']):
+            d, _p = src(T5FILL, f'/roots/{root}/plans/{lab}/eval_dir')
+            out.append(('complete', 'Expected-profile', 'completion of the price-level table', d))
+    pc = J(PARTC)['rows']
+    for arm in ('n5_no_ageing', 'n5_cycling_only', 'n5_cycling_only_notv'):
+        d = pc[arm]['eval_dir']
+        V8_PARTC_ARM[d] = arm
+        out.append(('aging_sel', 'Expected-profile', 'selected plan under an alternative aging setting', d))
+    check('v8_s7_extra_dirs', 'four completion evaluations and three Part C evaluations, every directory present',
+          len(out) == 7 and sum(1 for o in out if o[0] == 'complete') == 4 and all(os.path.isdir(o[3]) for o in out),
+          [o[3] for o in out])
+    return out
+
+
+def v8_s7_counts(rows):
+    add = [r for r in rows if r['_key'][0] in ('complete', 'aging_sel')]
+    lab_ok = all(r['_label'] == SEL for r in add if r['_key'][0] == 'aging_sel')
+    check('v8_s7_counts', 'the record adds 4 completion and 3 Part C expected-profile evaluations, after E1-E66 '
+          '(which keep their numbers); the Part C evaluations are of the selected plan',
+          len(add) == 7 and all(r['model'] == 'Expected-profile' for r in add) and lab_ok and
+          [r['row'] for r in rows[-7:]] == [r['row'] for r in add] and rows[-8]['row'] == 'E66',
+          [(r['row'], r['_key'][0], r['_label']) for r in add])
+    return len(add)
+
+
+def v8_s7_columns(rows, prov, cols, desc):
+    for r, p in zip(rows, prov):
+        r['record_price_multiplier'] = r['price_multiplier']
+        r['price_level'] = lv(r['price_multiplier'])
+        p['record_price_multiplier'] = p['price_multiplier']
+        p['price_level'] = lv_prov()
+    cols2 = []
+    for c in cols:
+        if c == 'price_multiplier':
+            cols2 += ['record_price_multiplier', 'price_level']
+        elif c == 'Pi_eur':
+            cols2 += ['Pi_eur', 'priced_interface_mismatch_eur']
+        else:
+            cols2.append(c)
+    d = {k: v for k, v in desc.items() if k != 'price_multiplier'}
+    d.update({'record_price_multiplier': V8_DESC_PRICE, 'price_level': V8_DESC_LEVEL,
+              'model': 'expected-profile evaluation or evaluation under the full scenario set (scenario-set '
+                       'evaluation)',
+              'Pi_eur': 'priced consensus residual Pi (EUR); not computed for the scenario-set evaluations',
+              'priced_interface_mismatch_eur': 'scenario-set evaluations only: the interface active-power mismatch '
+                                               'valued at the scenario energy price plus the TSO-side dual variable '
+                                               'of the active-power deviation channel, at cycle 300 (EUR); a '
+                                               'reporting diagnostic, differs from Pi and is not used in acceptance '
+                                               'checks',
+              'role': 'why the evaluation was run'})
+    return cols2, d
+
+
+def v8_s7_paper_cells():
+    """cells of the paper's tables that the added evaluations supply, checked against the S7 rows."""
+    out = []
+    c5 = J(TABLES_V5)['cells']
+    for price, lab in ((1.0, SEL), (1.0, P125), (1.0, N9), (2.0, N9)):
+        r = find_row(price=price, label=lab, fam='complete')
+        cid = f'T1.F.{price}.{lab}'
+        ok = feq(c5[cid]['value'], r['F_eur'], 1e-6)
+        check(f'v8_v5_cell::{cid}', 'tables v5 cell = the evaluation record (S7)', ok, [c5[cid]['value'], r['F_eur']])
+        out.append({'cell': cid, 'v4': c5[cid]['value'], 'record': r['F_eur'], 'row': r['row'], 'ok': ok})
+    r = find_row(price=2.0, label=N9, fam='complete')
+    ok = feq(c5['T2.F.n9_y2030_p1_e4']['value'], r['F_eur'], 1e-6)
+    check('v8_v5_cell::T2.F.n9_y2030_p1_e4', 'tables v5 cell = the evaluation record (S7)', ok)
+    out.append({'cell': 'T2.F.n9_y2030_p1_e4', 'v4': c5['T2.F.n9_y2030_p1_e4']['value'], 'record': r['F_eur'],
+                'row': r['row'], 'ok': ok})
+    pc = J(PARTC)
+    by_dir = {r['_dir']: r for r in S7_ROWS}
+    for i, t in enumerate(pc['table']):
+        d = pc['rows'][t['row']]['eval_dir']
+        r = by_dir.get(d)
+        if r is None:
+            check(f'v8_partc_row::{t["row"]}', 'every Part C table row is an evaluation of the record', False, d)
+            continue
+        val = t['F'] if t['tv_in_objective'] else t['F_noTV']
+        ok = feq(val, r['F_eur'], 1e-6)
+        check(f'v8_partc_cell::{t["row"]}', 'Part C record F (F = I + Q without credit) = the evaluation record (S7)',
+              ok, [val, r['F_eur'], r['row']])
+        out.append({'cell': f'PC.F.{t["row"]}', 'v4': val, 'record': r['F_eur'], 'row': r['row'], 'ok': ok})
+    return out
+
+
+def v8_s7_latex(rows):
+    v8_base()
+    groups = []
+    for r in rows:
+        famid = r['_key'][0]
+        if r['model'] == 'Scenario set':
+            g = f'Scenario-set evaluations, {lv_tex(2.0)}'
+        else:
+            pr = lv_tex(r['_key'][1])
+            g = {'search1': f'Expected-profile, {pr}, planning search: start pool',
+                 'confirm1': f'Expected-profile, {pr}, the five neighbors closest to an improvement, re-evaluated',
+                 'ladder': f'Expected-profile, {pr}, price-level evaluations',
+                 'pilot': f'Expected-profile, {pr}, error-allowance pilot (initial penalties $\\times$1, '
+                          f'$\\times$0.5, $\\times$2)',
+                 'aging': f'Expected-profile, {pr}, reference investment under the alternative aging settings',
+                 'search2': f'Expected-profile, {pr}, planning search: ' + latex_plain(r['role']),
+                 'nocredit': f'Expected-profile, {pr}, re-optimized without the terminal credit',
+                 'complete': f'Expected-profile, {pr}, completion of the price-level table',
+                 'aging_sel': f'Expected-profile, {pr}, selected plan under the alternative aging settings'}[famid]
+        groups.append(g)
+    main_rows = [r for r in rows if r['_key'][0] not in ('complete', 'aging_sel')]
+    comp = [r['row'] for r in rows if r['_key'][0] == 'complete']
+    agsel = [r['row'] for r in rows if r['_key'][0] == 'aging_sel']
+    n_ev = sum(1 for r in main_rows if r['model'] == 'Expected-profile')
+    n_sp = sum(1 for r in main_rows if r['model'] == 'Scenario set')
+    n_exit = len(S6_INFO['tables'][1.0]) + len(S6_INFO['tables'][2.0]) - 2
+    check('v8_s7_text_counts', 'counts stated in the S7 text: settled expected-profile + scenario-set + stopping-rule '
+          'evaluations of the main campaign = 110 (the count of the paper, Computational Performance); 4 completion '
+          'and 3 Part C evaluations', (n_ev, n_sp, n_ev + n_sp + n_exit, len(comp), len(agsel)) ==
+          (63, 3, 110, 4, 3), [n_ev, n_sp, n_exit, len(comp), len(agsel)])
+    head_cost = (r'No. & Plan & Setting & $F$ (k\euro{}) & $I$ (k\euro{}) & $Q$ (k\euro{}) & '
+                 r'$C^{\text{Salvage}}$ (k\euro{}) \\')
+    L = [r'\section{Evaluation record}', r'\label{sec:supp-record}', '',
+         'Cost differences derived from this record in Sections~\\ref{sec:supp-pairs} and~\\ref{sec:supp-selected-plan} are '
+         '$\\Delta F = F(\\boldsymbol{x}) - F(\\boldsymbol{x}^{\\prime})$; against no storage, the net saving of the '
+         'paper, $F(\\boldsymbol{0}) - F(\\boldsymbol{x})$, is the negative of $\\Delta F$.', '',
+         f'This section lists every evaluation continued to 300 coordination cycles with the stopping rule disabled '
+         f'that underlies the results of the paper. The main campaign comprises {n_ev} expected-profile evaluations '
+         f'and the {n_sp} scenario-set evaluations listed here and the {n_exit} stopping-rule (exit) evaluations of '
+         f'the screening stage (Section~\\ref{{sec:supp-screening}}): {n_ev + n_sp + n_exit} evaluations, as stated '
+         f'in the paper (Computational Performance). Rows {comp[0]}--{comp[-1]} are the four further evaluations '
+         f'that complete the price-level table of the paper, and rows {agsel[0]}--{agsel[-1]} the three evaluations '
+         f'of the selected plan under the alternative aging settings (Section~\\ref{{sec:supp-selected-plan}}). '
+         'Table~\\ref{tab:supp-record-costs} gives the costs and Table~\\ref{tab:supp-record-terms} the numerical '
+         'acceptance terms of each evaluation; Table~\\ref{tab:supp-record-scenario} gives the interface terms '
+         'of the scenario-set evaluations. Rows are numbered E1, E2, \\dots; the pairwise comparisons of '
+         'Section~\\ref{sec:supp-pairs} refer to these numbers.', '',
+         'A plan is written as cohorts node--year--MVA/MWh joined by +; for example, 5--2030--1/4 is the selected '
+         'plan (1~MVA/4~MWh at node~5, installed in 2030) and 7--2025--0.25/1 the reference investment. '
+         'Price levels are multiples of the base flexibility prices (1$\\times$). '
+         'Setting: aging setting and terminal credit; C\\&C = Cycling and calendar aging, Cyc = Cycling aging '
+         'only, None = No aging; ``no credit\'\' = re-optimized without the terminal credit (then $F = I + Q$ and '
+         '$C^{\\text{Salvage}}$ is not in the objective).', '',
+         r'{\scriptsize\setlength{\tabcolsep}{3pt}',
+         r'\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{3.3cm}lrrrr@{}}',
+         r'\caption{Evaluation record: costs at cycle 300. $F = I + Q - C^{\text{Salvage}}$, \euro{} of total '
+         r'discounted planning cost (2\,\%); $Q$: evaluated expected discounted operating cost, interface settlement '
+         r'excluded; $C^{\text{Salvage}}$: terminal credit (convention of record); n.o.: not in the objective. '
+         r'$^{\dagger}$Evaluation entering a table of the paper. $R = 10\,000$~\euro{}; '
+         r'differences within about 3~k\euro{} of $R$ are reported as not significant.}'
+         r'\label{tab:supp-record-costs}\\',
+         r'\toprule', head_cost, r'\midrule', r'\endfirsthead',
+         r'\multicolumn{7}{@{}l}{\emph{(continued)}}\\', r'\toprule', head_cost, r'\midrule', r'\endhead',
+         r'\bottomrule', r'\endfoot']
+    last = None
+    for r, g in zip(rows, groups):
+        if g != last:
+            L.append(r'\multicolumn{7}{@{}l}{\emph{' + g + r'}}\\')
+            last = g
+        setting = {'Cycling and calendar aging': 'C\\&C', 'Cycling aging only': 'Cyc', 'No aging': 'None'}[r['aging']]
+        if r['terminal_credit'] != 'in objective':
+            setting += ', no credit'
+        if r['_key'][0] == 'pilot':
+            setting += f", $\\times${num({'i1': 1.0, 'i2': 0.5, 'i3': 2.0}[r['_key'][5]])}"
+        tv = r['C_salvage_eur'] if r['C_salvage_eur'] is not None else None
+        dag = r'$^{\dagger}$' if r['in_paper_tables'] != 'none' else ''
+        L.append(' & '.join([r['row'] + dag, plan_text(r['_label'], latex=True), setting,
+                             fmt(r['F_eur'], 1, scale=1e3),
+                             fmt(r['I_eur'], 1, scale=1e3), fmt(r['Q_eur'], 1, scale=1e3),
+                             fmt(tv, 1, scale=1e3) if tv is not None else 'n.o.']) + r' \\')
+    L += [r'\end{longtable}}', '']
+    head_terms = (r'No. & Plan & $k^{\ast}$ & $\nu$ (\euro{}) & $\Pi$ (\euro{}) & $A$ (\euro{}) & $G$ (\euro{}) & '
+                  r'Limits \\')
+    L += [r'{\scriptsize\setlength{\tabcolsep}{3pt}',
+          r'\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{3.3cm}rrrrrl@{}}',
+          r'\caption{Evaluation record: numerical acceptance terms at cycle 300 (definitions in the appendix of the '
+          r'paper). $k^{\ast}$: cycle at which the residual-based stopping rule would have stopped the evaluation; '
+          r'$\nu$: range of the evaluated cost over the last ten cycles; $\Pi$: priced consensus residual; $A$: '
+          r'absolute priced consensus residual; $G$: priced residual physical slacks; Limits: number of evaluation '
+          r'limits met (interface mismatch $\le 12.5$~kW, shared ESS slacks $\le 10^{-5}$, closure slacks '
+          r'$\le \tau^{\text{Cl}}$, local solves successful, consistent cohort efficiencies). Every expected-profile '
+          r'evaluation is settled. Scenario-set comparisons use only $\nu$; $\Pi$, $A$ and $G$ were not computed '
+          r'(n.c.) and the limits are not applied.}'
+          r'\label{tab:supp-record-terms}\\',
+          r'\toprule', head_terms, r'\midrule', r'\endfirsthead',
+          r'\multicolumn{8}{@{}l}{\emph{(continued)}}\\', r'\toprule', head_terms, r'\midrule', r'\endhead',
+          r'\bottomrule', r'\endfoot']
+    last = None
+    for r, g in zip(rows, groups):
+        if g != last:
+            L.append(r'\multicolumn{8}{@{}l}{\emph{' + g + r'}}\\')
+            last = g
+        sp = r['model'] == 'Scenario set'
+        L.append(' & '.join([r['row'], plan_text(r['_label'], latex=True), str(r['k_star']), fmt(r['nu_eur'], 1),
+                             'n.c.' if sp else fmt(r['Pi_eur'], 1), 'n.c.' if sp else fmt(r['A_eur'], 1),
+                             'n.c.' if sp else fmt(r['G_eur'], 1),
+                             'not applied' if sp else r['gates_passed']]) + r' \\')
+    L += [r'\end{longtable}}', '']
+    sp_rows = [r for r in rows if r['model'] == 'Scenario set']
+    L += [r'\begin{table}[htbp]', r'\centering',
+          r'\caption{Scenario-set evaluations at the base flexibility prices (' + lv_tex(2.0) + r'): interface terms '
+          r'at cycle 300. Largest and root-mean-square TN--DN interface active-power mismatch over all blocks, '
+          r'scenarios and hours; DN holding the largest mismatch; priced interface mismatch: the mismatch valued at '
+          r'the scenario energy price plus the TSO-side dual variable of the active-power deviation channel, a '
+          r'reporting diagnostic that covers only interface active power, differs from $\Pi$ and is not used in '
+          r'acceptance checks. The physical limits of the expected-profile evaluations are not applied to these '
+          r'evaluations.}', r'\label{tab:supp-record-scenario}', r'\scriptsize',
+          r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{@{}rlrrrr@{}}', r'\toprule',
+          r'No. & Plan & Largest (kW) & RMS (kW) & DN at node & \shortstack{Priced interface\\mismatch (\euro{})} \\',
+          r'\midrule']
+    for r in sp_rows:
+        L.append(' & '.join([r['row'], plan_text(r['_label'], latex=True), fmt(r['interface_mismatch_max_kW'], 1),
+                             fmt(r['interface_mismatch_rms_kW'], 2), str(r['interface_mismatch_max_dn_node']),
+                             fmt(r['priced_interface_mismatch_eur'], 1)]) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}', r'\end{table}', '']
+    return '\n'.join(L) + '\n'
+
+
+# ---- S8 ------------------------------------------------------------------------------------------------------------
+V8_V7_PROV = os.path.join(V7_OUT, 'provenance.json')
+MSF3 = {k: os.path.join(MSF[3], f'table_b3_{k}.csv') for k in ('dn_flexibility', 'tn_generation', 'dn_by_network', 'unit')}
+
+
+def csv_read(path):
+    sha(path)
+    with open(path, encoding='utf-8', newline='') as fh:
+        return list(csv.DictReader(fh))
+
+
+def csv_cell(path, i, col):
+    """value of a record CSV cell (float when numeric) with its provenance."""
+    rows = csv_read(path)
+    v = rows[i][col]
+    try:
+        v = float(v)
+    except ValueError:
+        pass
+    return v, {'path': path, 'sha256': sha(path), 'key_path': f'row {i} (0-based, after the header) column {col}'}
+
+
+def v8_s8_v7_numbering():
+    """the v7 D-number of every comparison (order of first appearance at MS_HEAD, as s8_csv_and_latex), checked against
+    the committed results_v3 provenance."""
+    order = sorted(S8, key=lambda s: (min([l['line'] or 10 ** 6 for l in s['locations']] or [10 ** 6]), s['id']))
+    mine = {s['id']: f'D{i}' for i, s in enumerate(order, 1)}
+    ref = {r['id']: r['no'] for r in J(V8_V7_PROV)['s8_where_numbered']['rows']}
+    check('v8_v7_numbering', 'the D-numbers of v7 are reproduced by this build (results_v3 provenance)', mine == ref,
+          sorted(set(mine.items()) ^ set(ref.items()))[:10])
+    for s in S8:
+        s['v7_no'] = mine[s['id']]
+
+
+def v8_add(pid, comp, value, unit_written, *, model, price, operands, terms_txt='---', terms=None, cls='n/a',
+           prov=None, note=None, kind='cost', rel=None, v5=None, v5_class=None):
+    """a comparison reported at V8 only (no location at MS_HEAD); value and class checked against tables v5 where the
+    cell exists."""
+    if v5 is not None:
+        cell = J(TABLES_V5)['cells'][v5]
+        check(f'v8_v5_value::{pid}:{v5}', 'S8 value equals the tables v5 cell', feq(cell['value'], value, 1e-6),
+              [cell['value'], value])
+    if v5_class is not None:
+        mc = v4_class_to_ms(J(TABLES_V5)['cells'][v5_class])
+        check(f'v8_v5_class::{pid}:{v5_class}', 'S8 class equals the tables v5 class (manuscript terms)', mc == cls,
+              [mc, cls])
+    S8.append({'id': pid, 'comparison': comp, 'model': model, 'price': price, 'operands': operands, 'value': value,
+               'unit_written': unit_written, 'locations': [], 'terms_txt': terms_txt, 'terms': terms or {},
+               'class': cls, 'v4_cell': None, 'v4_class_cell': None, 'v5_cell': v5, 'v5_class_cell': v5_class,
+               'prov': prov or {}, 'note': note, 'kind': kind, 'v8_new': True})
+    if rel is not None:
+        S8[-1]['relative_pct'] = rel
+    return S8[-1]
+
+
+def v8_step_class(d, vp, rows_):
+    """same-plan comparisons (aging steps): resolved iff |difference| >= R + 3 kEUR, V <= R/4 and the limits met."""
+    limits = all(r['gates_passed'] == f'{len(GATE_NAMES)}/{len(GATE_NAMES)}' for r in rows_)
+    if abs(d) >= R + BAND and vp <= R / 4 and limits:
+        return 'resolved'
+    return 'unresolved' if abs(d) >= R - BAND else 'indistinguishable'
+
+
+def v8_s8_add():
+    e = find_row
+    t5 = J(T5FILL)
+    tc = {c['id']: (i, c) for i, c in enumerate(t5['comparisons'])}
+    rep = {'worse': 'worse', 'improver': 'improvement', 'unresolved': 'unresolved'}
+    x1 = e(price=1.0, label=X0)
+    x2 = e(price=2.0, label=X0, fam='pilot')
+    s2 = e(price=2.0, label=SEL)
+    p2 = e(price=2.0, label=P125)
+    check('v8_t5_comparators', 'the comparators of the completion record are the S7 rows used here',
+          x1['_dir'] == t5['comparators']['x0_1.0']['eval_dir'] and x2['_dir'] == t5['comparators']['x0_2.0']['eval_dir']
+          and s2['_dir'] == t5['comparators']['n5_p1_2.0']['eval_dir'], [x1['_dir'], x2['_dir'], s2['_dir']])
+    # ---- completion of the price-level table: the comparisons the paper reports
+    for pid, price, lab, ref, cid, v5 in (
+            ('F0.1', 1.0, SEL, x1, 'A.n5_p1-x0', 'T1.dF.1.0.n5_y2030_p1_e4'),
+            ('F0.2', 1.0, P125, x1, 'A.n5_p1.25-x0', 'T1.dF.1.0.n5_y2030_p1.25_e4'),
+            ('F0.3', 1.0, N9, x1, 'A.n9-x0', 'T1.dF.1.0.n9_y2030_p1_e4'),
+            ('F4.4', 2.0, N9, x2, 'B.n9-x0', 'T1.dF.2.0.n9_y2030_p1_e4'),
+            ('F14', 2.0, N9, s2, 'B.n9-n5_p1', 'T1.n.2.0.n9_minus_p1')):
+        xr = e(price=price, label=lab, fam='complete')
+        dF, c = ev_pair(xr, ref)
+        i, rc = tc[cid]
+        check(f'v8_t5_pair::{pid}', 'dF, V and class = the committed completion evaluation',
+              feq(dF, rc['dF'], 1e-6) and feq(c['V_pair'], rc['V_pair'], 1e-6) and rep[rc['report_class']] == c['class'],
+              [dF, rc['dF'], c['V_pair'], rc['V_pair'], rc['report_class'], c['class']])
+        tt, tm = terms_ev(c)
+        cls_cell = v5 + '.class' if v5.startswith('T1.n.') else v5.replace('.dF.', '.class.')
+        what = ('no storage' if ref is not s2 else 'selected plan')
+        v8_add(pid, f'{plan_words(lab)} - {what}, {PRICE_TXT[price]}', dF, 'keur', model='expected-profile',
+               price=price, operands=f"{xr['row']} - {ref['row']}", terms_txt=tt, terms=tm, cls=c['class'],
+               prov={'value': {'formula': 'F(x) - F(y)', 'rows': [xr['row'], ref['row']]},
+                     'committed': src(T5FILL, f'/comparisons/{i}/dF')[1]}, v5=v5, v5_class=cls_cell)
+    # ---- net saving relative to the investment cost (19 %)
+    f42 = [s for s in S8 if s['id'] == 'F4.2'][0]
+    v8_add('F4.2r', 'Net saving of the selected plan, 2x, % of its investment cost', 100 * -f42['value'] / s2['I_eur'],
+           'pct', model='expected-profile', price=2.0, operands=f"({s2['row']} - {x2['row']}) / I({s2['row']})",
+           kind='relative', prov={'value': {'formula': '100 (F(no storage) - F(x)) / I(x)',
+                                             'rows': [s2['row'], x2['row']]}})
+    # ---- terminal credit of the converter alternative (Table 5 of the paper)
+    v8_add('F11.tv125', 'Terminal credit: 1.25 MVA/4 MWh at node 5 in 2030 - no storage, 2x',
+           p2['C_salvage_eur'] - (x2['C_salvage_eur'] or 0.0), 'keur', model='expected-profile', price=2.0,
+           operands=f"{p2['row']} - {x2['row']} (components)", kind='component',
+           prov={'value': {'formula': 'C_Salvage(x) - C_Salvage(no storage)', 'rows': [p2['row'], x2['row']]}})
+    # ---- where the savings arise (B3 of the paper's results, Shared ESS Investment Plan)
+    pdn, ptn, pnet = MSF3['dn_flexibility'], MSF3['tn_generation'], MSF3['dn_by_network']
+    dn_rows, tn_rows, net_rows = csv_read(pdn), csv_read(ptn), csv_read(pnet)
+    cells = J(TABLES_V4)['cells']
+    check('v8_b3_totals', 'B3 totals = tables v4 components (DN flexibility, TN generation): avoided = -(plan - no '
+          'storage)', feq(float(dn_rows[-1]['total_eur']), -cells['T4.dec.EV.dflex']['value'], 1e-3) and
+          feq(float(tn_rows[-1]['total_eur']), -cells['T4.dec.EV.dgen']['value'], 1e-3) and
+          feq(float(net_rows[-1]['total_eur']), -cells['T4.dec.EV.dflex']['value'], 1e-3),
+          [dn_rows[-1]['total_eur'], tn_rows[-1]['total_eur'], net_rows[-1]['total_eur']])
+    for path, rows_, comp_name, tag in ((pdn, dn_rows, 'DN flexibility cost', 'dn'),
+                                        (ptn, tn_rows, 'TN generation cost', 'tn')):
+        for i, r in enumerate(rows_):
+            if r['planning_period'] not in ('2030-2034', '2035-2039'):
+                continue
+            v, p = csv_cell(path, i, 'total_eur')
+            v8_add(f'H1.{tag}.{r["planning_period"][:4]}', f'{comp_name}: selected plan - no storage, 2x, planning '
+                   f'period {r["planning_period"]}', -v, 'keur', model='expected-profile', price=2.0,
+                   operands=f"{s2['row']} - {x2['row']} (components by planning period)", kind='component',
+                   prov={'value': dict(p, formula='-(avoided cost) of the record')},
+                   note='decomposition of the comparison of the selected plan with no storage; not separately '
+                        'resolved')
+    tot = [r for r in net_rows if r['planning_period'] == 'total'][0]
+    ti = net_rows.index(tot)
+    share5 = 100 * float(tot['DN5_eur']) / float(tot['total_eur'])
+    v8_add('H1.dn5share', 'Avoided DN flexibility cost of the selected plan, 2x: part arising in the DN at node 5 (%)',
+           share5, 'pct', model='expected-profile', price=2.0, operands=f"{s2['row']} - {x2['row']} (components by "
+           f"network)", kind='relative', prov={'value': {'formula': '100 DN5 / total', 'operands': {
+               'DN5': csv_cell(pnet, ti, 'DN5_eur')[1], 'total': csv_cell(pnet, ti, 'total_eur')[1]}}})
+    v8_add('H1.dn79share', 'Avoided DN flexibility cost of the selected plan, 2x: part arising in the DNs at nodes 7 '
+           'and 9 (%)', 100 * (float(tot['DN7_eur']) + float(tot['DN9_eur'])) / float(tot['total_eur']), 'pct',
+           model='expected-profile', price=2.0, operands=f"{s2['row']} - {x2['row']} (components by network)",
+           kind='relative', prov={'value': {'formula': '100 (DN7 + DN9) / total', 'operands': {
+               'DN7': csv_cell(pnet, ti, 'DN7_eur')[1], 'DN9': csv_cell(pnet, ti, 'DN9_eur')[1],
+               'total': csv_cell(pnet, ti, 'total_eur')[1]}}})
+    # ---- Part C: the selected plan under the alternative aging settings
+    pc = J(PARTC)
+    tab = {t['row']: (i, t) for i, t in enumerate(pc['table'])}
+    by_dir = {r['_dir']: r for r in S7_ROWS}
+    rowof = {arm: by_dir[pc['rows'][arm]['eval_dir']] for arm in ('n5_no_ageing', 'n5_cycling_only',
+                                                                  'n5_cycling_only_notv')}
+    check('v8_partc_x0', 'the no-storage row of the Part C record is the S7 row used here',
+          pc['rows']['x0']['eval_dir'] == x2['_dir'] and pc['rows']['baseline']['eval_dir'] == s2['_dir'])
+    setting = {'n5_no_ageing': 'No aging', 'n5_cycling_only': 'Cycling aging only',
+               'n5_cycling_only_notv': 'Cycling aging only'}
+    for arm in ('n5_no_ageing', 'n5_cycling_only'):
+        i, t = tab[arm]
+        xr = rowof[arm]
+        sp = lambda k: src(PARTC, f'/table/{i}/{k}')[1]  # noqa
+        for tag, words, val, key in (('op', 'Operating cost Q', -t['operating_saving'], 'operating_saving'),
+                                     ('dn', 'DN flexibility cost', -t['dn_flexibility_saving'], 'dn_flexibility_saving'),
+                                     ('tn', 'TN generation cost', -t['tn_generation_saving'], 'tn_generation_saving'),
+                                     ('tv', 'Terminal credit', t['TV_K'], 'TV_K')):
+            if tag == 'op':
+                check(f'v8_partc_dQ::{arm}', 'operating saving of the record = Q(no storage) - Q(x) of S7',
+                      feq(val, xr['Q_eur'] - x2['Q_eur'], 1e-6), [val, xr['Q_eur'] - x2['Q_eur']])
+            if tag == 'tv':
+                check(f'v8_partc_tv::{arm}', 'terminal credit of the record = S7', feq(val, xr['C_salvage_eur'], 1e-6))
+            v8_add(f'PC.{tag}.{arm}', f'{words}: selected plan ({setting[arm]}) - no storage, 2x', val, 'keur',
+                   model='expected-profile', price=2.0, operands=f"{xr['row']} - {x2['row']} (components)",
+                   kind='component', prov={'value': dict(sp(key), formula='-(saving) of the record' if tag != 'tv'
+                                                         else 'credit of the plan (no storage: none)')})
+        dF, c = ev_pair(xr, x2)
+        check(f'v8_partc_ns::{arm}', 'F(x) - F(no storage) and V = the Part C record; class = its reporting class',
+              feq(dF, -t['net_saving_with_credit'], 1e-6) and feq(c['V_pair'], t['V_pair'], 1e-6) and
+              rep[t['report_class_vs_x0'][0]] == c['class'], [dF, t['net_saving_with_credit'], c['V_pair'],
+                                                              t['V_pair'], t['report_class_vs_x0'], c['class']])
+        tt, tm = terms_ev(c)
+        v8_add(f'PC.ns.{arm}', f'Selected plan ({setting[arm]}) - no storage, 2x', dF, 'keur',
+               model='expected-profile', price=2.0, operands=f"{xr['row']} - {x2['row']}", terms_txt=tt, terms=tm,
+               cls=c['class'], prov={'value': {'formula': 'F(x) - F(no storage)', 'rows': [xr['row'], x2['row']]},
+                                     'committed': sp('net_saving_with_credit')})
+    # net saving without credit: no aging (credit constant, the same evaluation) and cycling only (re-optimized)
+    i, t = tab['n5_no_ageing']
+    xr = rowof['n5_no_ageing']
+    d = (xr['I_eur'] + xr['Q_eur']) - x2['F_eur']
+    vp = t['V_pair_no_credit_form']
+    cls = band_class(d)
+    check('v8_partc_nc::n5_no_ageing', '(I + Q)(x) - F(no storage) = -(net saving without credit) of the record; '
+          'class = its reporting class (no-credit form)', feq(d, -t['net_saving_no_credit'], 1e-6) and
+          rep[t['report_class_vs_x0_no_credit_form'][0]] == cls and vp <= R / 4, [d, t['net_saving_no_credit'], cls])
+    v8_add('PC.nc.n5_no_ageing', 'Selected plan (No aging), credit omitted from F (constant credit, same evaluation) '
+           '- no storage, 2x', d, 'keur', model='expected-profile', price=2.0,
+           operands=f"I + Q of {xr['row']} - F({x2['row']})", terms_txt=f'V = {fmt(vp, 1)}',
+           terms={'V_pair_eur': vp, 'form': 'no-credit form: nu over I + Q'}, cls=cls,
+           prov={'value': dict(src(PARTC, f'/table/{i}/net_saving_no_credit')[1],
+                               formula='-(net saving without credit) of the record = (I + Q)(x) - F(no storage)',
+                               rows=[xr['row'], x2['row']]),
+                 'V_pair': src(PARTC, f'/table/{i}/V_pair_no_credit_form')[1]},
+           note='without aging the credit is constant, so the value follows from the same evaluation')
+    i, t = tab['n5_cycling_only_notv']
+    xr = rowof['n5_cycling_only_notv']
+    dF, c = ev_pair(xr, x2)
+    check('v8_partc_nc::n5_cycling_only_notv', 'F(x) - F(no storage) of the run without credit and V = the Part C '
+          'record; class = its reporting class', feq(dF, -t['net_saving_no_credit'], 1e-6) and
+          feq(c['V_pair'], t['V_pair'], 1e-6) and rep[t['report_class_vs_x0'][0]] == c['class'],
+          [dF, t['net_saving_no_credit'], c['V_pair'], t['V_pair'], c['class']])
+    tt, tm = terms_ev(c)
+    v8_add('PC.nc.n5_cycling_only_notv', 'Selected plan (Cycling aging only), re-optimized without the terminal credit '
+           '- no storage, 2x', dF, 'keur', model='expected-profile', price=2.0, operands=f"{xr['row']} - {x2['row']}",
+           terms_txt=tt, terms=tm, cls=c['class'], note='F without credit = I + Q; nu as in the comparison rule',
+           prov={'value': {'formula': 'F(x) - F(no storage)', 'rows': [xr['row'], x2['row']]},
+                 'committed': src(PARTC, f'/table/{i}/net_saving_no_credit')[1]})
+    # aging steps of the operating savings, % of the no-aging operating savings
+    op_a = tab['n5_no_ageing'][1]['operating_saving']
+    for pid, key, a, b, words in (('PCP.AB', 'A_vs_B', 'n5_no_ageing', 'n5_cycling_only',
+                                   'No aging - Cycling aging only'),
+                                  ('PCP.Bbase', 'B_vs_baseline', 'n5_cycling_only', None,
+                                   'Cycling aging only - Cycling and calendar aging'),
+                                  ('PCP.Abase', 'A_vs_baseline', 'n5_no_ageing', None,
+                                   'No aging - Cycling and calendar aging')):
+        pr = pc['pairs'][key]
+        ra, rb = rowof[a], (rowof[b] if b else s2)
+        dq = ra['Q_eur'] - rb['Q_eur']
+        vp = P.v_pair(_SUMMARY[ra['_dir']]['settled']['V'], _SUMMARY[rb['_dir']]['settled']['V'])
+        check(f'v8_partc_pair::{pid}', 'Q difference and V = the Part C record pair', feq(dq, pr['d_gross'], 1e-6) and
+              feq(vp, pr['V_pair'], 1e-6), [dq, pr['d_gross'], vp, pr['V_pair']])
+        cls = v8_step_class(dq, vp, [ra, rb])
+        v8_add(pid, f'Operating cost Q of the selected plan: {words}, 2x', dq, 'pct', model='expected-profile',
+               price=2.0, operands=f"Q({ra['row']}) - Q({rb['row']})", terms_txt=f'V = {fmt(vp, 1)}',
+               terms={'V_pair_eur': vp}, cls=cls, rel=100 * -dq / op_a, kind='cost',
+               prov={'value': src(PARTC, f'/pairs/{key}/d_gross')[1], 'V_pair': src(PARTC, f'/pairs/{key}/V_pair')[1],
+                     'relative_to': src(PARTC, f'/table/{tab["n5_no_ageing"][0]}/operating_saving')[1]},
+               note='same plan under two aging settings: resolved = |difference| >= R + 3 kEUR with V <= R/4 and the '
+                    'limits met; percentage of the operating savings without aging')
+        S8[-1]['unit_written'] = 'eur'
+
+
+N_ = {'sign': -1}             # the paper writes the net saving (or a saving): -(value) as written
+P_ = {'sign': 1}              # the paper writes a cost increase: +(value) as written
+REL = {'q': 'rel', 'u': 'pct'}
+NSIG = {'cmp': 'nsig'}
+A_, CF, HL = '1.00    & 4.00 & 5 & 2030$^{\\text{a}}$', '1.25    & 4.00 & 5 & 2030', '1.00    & 4.00 & 9 & 2030'
+RU = '0.25    & 1.00 & 7 & 2025$^{\\text{b}}$'
+SELQ, P125Q = 'F10.n5_y2030_p1_e4', 'F10.n5_y2030_p1.25_e4'
+F6P, F6N, F6U = 'F6.n5_y2030_p1.25_e4', 'F6.n9_y2030_p1_e4', 'F6.n7_y2025_p0.25_e1'
+PA, PB, PCn = 'n5_no_ageing', 'n5_cycling_only', 'n5_cycling_only_notv'
+
+
+def v8_locs():
+    """every location at V8 (main.tex / highlights.tex at 0094530) of every S8 comparison:
+    (id, file, anchor (found exactly once), written token, options). Options: sign (+1 cost increase written, -1 net
+    saving or saving written; an unsigned token then also requires sign x value > 0), q ('rel' or 't:<term>[:i]'), u
+    (unit of the token), cmp ('num', 'ge', 'le', 'pos': sign x value > 0 with no number written, 'nsig': the class is
+    not significant, 'sig': the class is significant)."""
+    M, H = 'main.tex', 'highlights.tex'
+    L = []
+
+    def at(f, anchor, *items):
+        for it in items:
+            pid, w = it[:2]
+            o = it[2] if len(it) > 2 else {}
+            L.append((pid, f, anchor, w, o))
+    # abstract and highlights
+    at(M, 'the selected plan reduces the total discounted planning cost by 182.4', ('F4.2', '182.4', N_))
+    at(M, 'reduce the operating-cost savings by 15', ('PCP.Abase', '15', REL))
+    for f in (M, H):
+        at(f, 'unit installed in 2030 reduces total planning cost by 182.4', ('F4.2', '182.4', N_))
+        at(f, 'of the avoided flexibility cost arises in networks not hosting the unit', ('H1.dn79share', '62'))
+        at(f, "Cycling and calendar aging reduce the plan's operating savings by 15", ('PCP.Abase', '15', REL))
+    # 4.1
+    at(M, 'coordination lowers discounted operating cost by 90.9', ('B1', '90.9', {'u': 'meur'}), ('B1r', '12.2'),
+       ('B5', '808.3', {'q': 't:price_taker_GWh'}), ('B5', '0.7', {'q': 't:coordinated_GWh'}))
+    at(M, 'Lower TSO and DSO costs account for 77.2', ('B2', '77.2', REL), ('B3', '22.8', REL))
+    at(M, '& 653.9 & ---   & 0.7', ('B5', '0.7', {'q': 't:coordinated_GWh'}))
+    at(M, '& 744.8 & 90.9  & 808.3', ('B1', '90.9', {'u': 'meur'}), ('B5', '808.3', {'q': 't:price_taker_GWh'}))
+    at(M, '& 895.0 & 241.2 & 983.0', ('B4', '241.2', {'u': 'meur'}))
+    at(M, 'raises its cost by only 20.5', ('B6', '20.5', P_))
+    # 4.2 (Table 5 and text)
+    at(M, '& 1\\,076.0  & 1\\,122.6', (SELQ, '1\\,076.0', N_), (P125Q, '1\\,122.6', N_))
+    at(M, '& 51.1      & 49.4', ('F11.tv', '51.1'), ('F11.tv125', '49.4'))
+    at(M, '& 182.4     & 179.7', ('F4.2', '182.4', N_), ('F4.3', '179.7', N_))
+    at(M, '& 131.8     & 128.3', ('F12.1', '131.8', N_), ('F12.2', '128.3', N_))
+    at(M, 'Operating savings of 1\\,076.0', (SELQ, '1\\,076.0', N_))
+    at(M, 'accounts for 79', ('F11.share', '79'))
+    at(M, 'With a terminal credit of 51.1', ('F11.tv', '51.1'), ('F4.2', '182.4', N_), ('F4.2r', '19'))
+    at(M, 'Re-optimizing operation without the terminal credit still yields a net saving of 131.8',
+       ('F12.1', '131.8', N_))
+    at(M, 'Its net saving is 2.7', ('F8', '2.7', P_))
+    at(M, 'gives a net saving of 169.6', ('F4.4', '169.6', N_), ('F14', '12.8', P_), ('F14', 'not significant', NSIG))
+    at(M, 'leave both the converter rating and the location unresolved', ('F8', 'unresolved', NSIG),
+       ('F14', 'unresolved', NSIG))
+    at(M, 'Avoided DN flexibility costs are 403.1', ('H1.dn.2030', '403.1', N_), ('H1.dn.2035', '439.6', N_),
+       ('H1.tn.2030', '150.4', N_), ('H1.tn.2035', '82.9', N_))
+    at(M, 'The ADN at node~5 accounts for 38', ('H1.dn5share', '38'), ('H1.dn79share', '62'))
+    # 4.3 (Table 6 and text)
+    at(M, '& 1\\,268.0 & 1\\,174.9 & 1\\,076.0', (f'PC.op.{PA}', '1\\,268.0', N_), (f'PC.op.{PB}', '1\\,174.9', N_),
+       (SELQ, '1\\,076.0', N_))
+    at(M, '& 975.3    & 902.4    & 845.4', (f'PC.dn.{PA}', '975.3', N_), (f'PC.dn.{PB}', '902.4', N_),
+       ('F11.flex', '845.4', N_))
+    at(M, '& 292.6    & 272.5    & 230.6', (f'PC.tn.{PA}', '292.6', N_), (f'PC.tn.{PB}', '272.5', N_),
+       ('F11.gen', '230.6', N_))
+    at(M, '& 323.3    & 229.5    & 131.8', (f'PC.nc.{PA}', '323.3', N_), (f'PC.nc.{PCn}', '229.5', N_),
+       ('F12.1', '131.8', N_))
+    at(M, '& 206.3    & 132.6    & 51.1', (f'PC.tv.{PA}', '206.3'), (f'PC.tv.{PB}', '132.6'), ('F11.tv', '51.1'))
+    at(M, '& 529.5    & 362.8    & 182.4', (f'PC.ns.{PA}', '529.5', N_), (f'PC.ns.{PB}', '362.8', N_),
+       ('F4.2', '182.4', N_))
+    at(M, 'The operating savings of the selected plan are 1\\,268.0', (f'PC.op.{PA}', '1\\,268.0', N_),
+       (f'PC.op.{PB}', '1\\,174.9', N_), (SELQ, '1\\,076.0', N_))
+    at(M, 'Cycling aging thus reduces them by 7', ('PCP.AB', '7', REL), ('PCP.Bbase', '8', REL),
+       ('PCP.Abase', '15', REL))
+    at(M, 'without terminal credit, it falls from 323.3', (f'PC.nc.{PA}', '323.3', N_), (f'PC.nc.{PCn}', '229.5', N_),
+       ('F12.1', '131.8', N_))
+    at(M, 'it increases from 51.1', ('F11.tv', '51.1'), (f'PC.tv.{PB}', '132.6'), (f'PC.tv.{PA}', '206.3'))
+    at(M, 'With the credit included, the net saving would be 362.8', (f'PC.ns.{PB}', '362.8', N_),
+       (f'PC.ns.{PA}', '529.5', N_), ('F4.2', '182.4', N_))
+    at(M, 'in that case, cycling and calendar aging reduce the operating savings by 21', ('G3', '21', REL))
+    # 4.4 (Table 7 and text)
+    at(M, '{Base case}', ('F4.2', '182.4', N_))
+    at(M, '{0.5 times the base prices}', ('F0.1', '-238.5', N_))
+    at(M, '{0.75 times the base prices}', ('F3.2', '-49.6', N_))
+    at(M, '{1.5 times the base prices}', ('F5.2', '408.4', N_))
+    at(M, '{Scenario set instead of expected profiles}', ('U1', '163.0', N_))
+    at(M, '\\quad\\textcolor{blue}{No terminal credit}', ('F12.1', '131.8', N_))
+    at(M, '{Alternative conventions}', ('T1.iv', '234.5', N_), ('T1.v', '390.1', N_))
+    at(M, '\\quad\\textcolor{blue}{5\\%}', ('R5.sel', '85.7', N_))
+    at(M, '\\quad\\textcolor{blue}{8\\%}', ('R8.sel', '22.7', N_))
+    at(M, 'the selected plan would increase total planning cost by 238.5', ('F0.1', '238.5', P_))
+    f1 = sorted((s for s in S8 if s['id'].startswith('F1.')), key=lambda s: s['value'])
+    for s in f1:
+        at(M, 'The five lowest-cost neighbors raise cost by 38.6',
+           (s['id'], '38.6', {'sign': 1, 'cmp': 'num' if s is f1[0] else 'ge'}),
+           (s['id'], '60.8', {'sign': 1, 'cmp': 'num' if s is f1[-1] else 'le'}))
+    at(M, 'the selected plan still raises cost by 49.6', ('F3.2', '49.6', P_))
+    at(M, 'its net saving rises to 408.4', ('F5.2', '408.4', N_),
+       *[(pid, 'the highest among the four fixed plans', {'cmp': 'pos', 'sign': 1}) for pid in (F6P, F6N, F6U)])
+    at(M, 'Under the scenario set, the selected plan yields a net saving of 163.0', ('U1', '163.0', N_), ('U4', '11'))
+    at(M, 'Avoided DN flexibility costs fall from 845.4', ('F11.flex', '845.4', N_), ('U5.flex', '782.6', N_),
+       ('F11.tv', '51.1'), ('U5.tv', '44.4'), ('F11.gen', '230.6', N_), ('U5.gen', '280.6', N_))
+    at(M, 'yields a positive net saving relative to no storage under every terminal-credit convention',
+       *[(pid, 'positive net saving', {'cmp': 'pos', 'sign': -1}) for pid in ('F4.2', 'T1.ii', 'T1.iii', 'T1.iv',
+                                                                            'T1.v', 'F12.1')])
+    at(M, 'The saving ranges from 131.8', ('F12.1', '131.8', N_), ('T1.v', '390.1', N_))
+    at(M, 'The selected plan saves 85.7', ('R5.sel', '85.7', N_), ('R8.sel', '22.7', N_))
+    # 4.6, 5
+    at(M, 'since 62', ('H1.dn79share', '62'))
+    at(M, 'reduce the operating savings of the selected plan by 15', ('PCP.Abase', '15', REL),
+       (f'PC.nc.{PA}', '323.3', N_), ('F12.1', '131.8', N_))
+    at(M, 'with a net saving of 182.4', ('F4.2', '182.4', N_))
+    at(M, 'Under the scenario set, the net saving was 163.0', ('U1', '163.0', N_), ('U4', '11'))
+    at(M, 'cycling and calendar aging reduced operating savings by 15', ('PCP.Abase', '15', REL),
+       (f'PC.nc.{PA}', '323.3', N_), ('F12.1', '131.8', N_))
+    at(M, 'the reduction in operating savings was 21', ('G3', '21', REL))
+    at(M, 'coordinated operation reduced operating costs by 12.2', ('B1r', '12.2'))
+    # appendices A.5, B.2
+    at(M, 'gives a reporting diagnostic whose difference between plans is at most 2.2', ('A1', '2.2'))
+    at(M, 'This gives $\\varepsilon^{\\text{F}} = 17.49', ('A2', '17.49'))
+    at(M, 'The coordinated costs exceed the corresponding centralized costs by 16.7', ('C1', '16.7'), ('C2', '114.7'))
+    at(M, 'the four representative days of 2025 agree within 0.12', ('C3', '0.12'))
+    # appendix C
+    at(M, 'All four raise total planning cost at 0.5 and 0.75 times the base prices',
+       *[(pid, 'raise total planning cost', {'cmp': 'pos', 'sign': 1}) for pid in
+         ('F0.1', 'F0.2', 'F0.3', 'F2', 'F3.1', 'F3.2', 'F3.3', 'F3.4')],
+       (F6P, 'again not significant', NSIG))
+    at(M, A_, ('F0.1', '-238.5', N_), ('F3.2', '-49.6', N_), ('F4.2', '182.4', N_), ('F5.2', '408.4', N_))
+    at(M, CF, ('F0.2', '-254.3', N_), ('F3.3', '-61.5', N_), ('F4.3', '179.7', N_), ('F5.3', '407.2', N_))
+    at(M, HL, ('F0.3', '-248.0', N_), ('F3.4', '-60.9', N_), ('F4.4', '169.6', N_), ('F5.4', '391.1', N_))
+    at(M, RU, ('F2', '-78.7', N_), ('F3.1', '-36.6', N_), ('F4.1', '21.9', N_), ('F5.1', '83.3', N_))
+    at(M, "The reference unit's net saving of 10.0", ('U2', '10.0', N_), ('U2', 'not significant', NSIG),
+       ('F4.1', 'significant saving', {'cmp': 'sig'}))
+    at(M, 'The selected plan costs 153.0', ('U3', '153.0', P_), ('F9', '160.6', P_))
+    at(M, '& 845.4 & 782.6', ('F11.flex', '845.4', N_), ('U5.flex', '782.6', N_))
+    at(M, '& 230.6 & 280.6', ('F11.gen', '230.6', N_), ('U5.gen', '280.6', N_))
+    at(M, '& 51.1  & 44.4', ('F11.tv', '51.1'), ('U5.tv', '44.4'))
+    at(M, '& 182.4 & 163.0', ('F4.2', '182.4', N_), ('U1', '163.0', N_))
+    at(M, '& 21.9  & $10.0^', ('F4.1', '21.9', N_), ('U2', '10.0', N_))
+    at(M, 'less costly by 9.5 to 10.3', ('T2.v', '9.5', N_), ('T2.iv', '10.3', N_),
+       ('T2.iv', 'neither difference is significant', NSIG), ('T2.v', 'neither difference is significant', NSIG))
+    at(M, '& 182.4 & $+2.7$', ('F4.2', '182.4', N_), ('F8', '+2.7'))
+    at(M, '& 284.5 to $388.7^', ('T1.ii', '284.5', N_), ('T1.ii', '388.7', {'sign': -1, 'q': 't:bracket_eur:0'}))
+    at(M, '& 338.1 & $+3.5$', ('T1.iii', '338.1', N_), ('T2.iii', '+3.5'))
+    at(M, '& 234.5 & $-10.3^', ('T1.iv', '234.5', N_), ('T2.iv', '-10.3'))
+    at(M, '& 390.1 & $-9.5^', ('T1.v', '390.1', N_), ('T2.v', '-9.5'))
+    at(M, '& 131.8 & $+3.5$', ('F12.1', '131.8', N_), ('F13', '+3.5'))
+    at(M, "The reference unit's net saving is positive at 0 and 2", ('R0.unit', 'positive', {'cmp': 'pos', 'sign': -1}),
+       ('F4.1', 'positive', {'cmp': 'pos', 'sign': -1}), ('R.be', '3.3', {'cmp': 'ge'}))
+    at(M, 'The negative values at 5 and 8', ('R5.unit', 'negative', {'cmp': 'pos', 'sign': 1}),
+       ('R8.unit', 'negative', {'cmp': 'pos', 'sign': 1}))
+    at(M, '0\\% & $273.8^', ('R0.sel', '273.8', N_), ('R0.unit', '60.0', N_))
+    at(M, '2\\% & 182.4 & 21.9', ('F4.2', '182.4', N_), ('F4.1', '21.9', N_))
+    at(M, '5\\% & 85.7  & $-23.8', ('R5.sel', '85.7', N_), ('R5.unit', '-23.8', N_))
+    at(M, '8\\% & 22.7  & $-59.0', ('R8.sel', '22.7', N_), ('R8.unit', '-59.0', N_))
+    at(M, 'its operating savings are 339.8', ('G0.cc', '339.8'), ('G3', '21', REL), ('G0.none', '429.7'),
+       ('G1', '10', REL), ('G2', '11', REL))
+    at(M, 'its net saving falls from 111.8', ('G5', '111.8', N_), ('F4.1', '21.9', N_))
+    at(M, '& 429.7 & 111.8', ('G0.none', '429.7'), ('G5', '111.8', N_))
+    at(M, '& 386.3 & 68.4', ('G0.cyc', '386.3'), ('G4', '68.4', N_))
+    at(M, '& 339.8 & 21.9', ('G0.cc', '339.8'), ('F4.1', '21.9', N_))
+    return L
+
+
+def v8_q(s, q):
+    if q in (None, 'value'):
+        return s['value']
+    if q == 'rel':
+        return s['relative_pct']
+    parts = q.split(':')
+    v = s['terms'][parts[1]]
+    return v[int(parts[2])] if len(parts) > 2 else v
+
+
+def v8_agrees(s, w, o):
+    cm = o.get('cmp', 'num')
+    x = v8_q(s, o.get('q'))
+    sign = o.get('sign')
+    if cm == 'pos':
+        return sign * x > 0
+    if cm == 'nsig':
+        return s['class'] in ('indistinguishable', 'unresolved')
+    if cm == 'sig':
+        return s['class'] in ('improvement', 'worse', 'resolved')
+    unit = o.get('u') or ('pct' if o.get('q') == 'rel' else 'gwh' if (o.get('q') or '').endswith('GWh')
+                          else s['unit_written'])
+    if sign:
+        x = sign * x
+    ok = written_ok(x, w, unit, cm)
+    if ok and sign and cm == 'num' and not parse_written(w)[2]:
+        ok = x > 0
+    return ok
+
+
+def v8_s8_transform():
+    """drop the v7 comparisons not reported at V8, add the V8 comparisons, locate every comparison at V8 and number
+    them in the order of first appearance at V8."""
+    by_id = {s['id']: s for s in S8}
+    for pid, anchor in V8_DROP.items():
+        hits = [i for i, ln in enumerate(NUM_TEX['main.tex'], 1) if anchor in ln]
+        check(f'v8_dropped::{pid}', 'a v7 comparison not reported at V8: its v7 anchor does not occur at V8',
+              pid in by_id and not hits, hits)
+    S8[:] = [s for s in S8 if s['id'] not in V8_DROP]
+    v8_s8_add()
+    for s in S8:
+        if 'abs_dPi_at_300_eur_reported_only' in s['terms']:     # scenario set: the priced mismatch, not Pi
+            s['terms']['abs_d_priced_interface_mismatch_at_300_eur_reported_only'] = \
+                s['terms'].pop('abs_dPi_at_300_eur_reported_only')
+        if s['id'] == 'A1':
+            s['comparison'] = ('Priced interface active-power mismatch (reporting diagnostic) at cycle 300: largest '
+                               'difference between the compared scenario-set evaluations')
+            s['terms'] = {'priced_interface_mismatch_eur': s['terms']['Pi_eur']}
+        if s['id'].startswith('F6.'):
+            s['comparison'] = s['comparison'].replace('(implied by "lowest-cost plan")',
+                                                      '(implied by "the highest among the four fixed plans")')
+        s['comparison'] = v8_relabel(s['comparison'])
+        s['operands'] = v8_relabel(s['operands'])
+        s['model'] = v8_relabel(s['model'])
+        s['note'] = v8_relabel(s['note'])
+    by_id = {s['id']: s for s in S8}
+    check('v8_ids_unique', 'comparison ids unique', len(by_id) == len(S8))
+    for s in S8:
+        s['v8_locations'] = []
+    unknown = []
+    for pid, f, anchor, w, o in v8_locs():
+        s = by_id.get(pid)
+        if s is None:
+            unknown.append(pid)
+            continue
+        n = num_locate(f, anchor, w)
+        n['agrees'] = v8_agrees(s, w, o)
+        n['options'] = o
+        check(f'v8_written::{pid}:{f}:{n["line"]}:{w}', f'{w!r} as written at {V8} agrees with the record '
+              f'({o})', n['agrees'], {'value': s['value'], 'relative_pct': s.get('relative_pct'), 'class': s['class']})
+        s['v8_locations'].append(n)
+    check('v8_locations_known', 'every location names an S8 comparison', not unknown, unknown)
+    check('v8_every_comparison_located', f'every S8 comparison has at least one location at {V8}',
+          all(s['v8_locations'] for s in S8), [s['id'] for s in S8 if not s['v8_locations']])
+    order = sorted(S8, key=lambda s: (min(num_order_key(n) for n in s['v8_locations']), s['id']))
+    for i, s in enumerate(order, 1):
+        s['no'] = f'D{i}'
+        ns = sorted(s['v8_locations'], key=num_order_key)
+        entries = []
+        for n in ns:
+            # a table of an appendix is named by its own number ('Table~C.1'), which already names the appendix:
+            # 'App.~C, Table~C.1' would repeat it (Table S12 width, P5.15 S56 W-v8a)
+            e = f"Table~{n['table_number']}" if isinstance(n['table_number'], str) else n['entry']
+            if e not in entries:
+                entries.append(e)
+        s['where_numbered'] = entries
+    S8[:] = order
+    check('v8_entries', 'every comparison has at least one location entry; plain text only',
+          all(s['where_numbered'] and all(x and re.fullmatch(r'[A-Za-z0-9.,~ ]+', x) for x in s['where_numbered'])
+              for s in S8))
+    PROV['s8_where_numbered_v8'] = {
+        'rev': V8, 'status': V8_LOCATION_STATUS,
+        'form': "'Abstract', 'Highlights', '<section>' for the text, '<section>, Table~<n>' inside a table "
+                "environment, 'App.~<A.n>' in the text of the appendices, 'Table~<A.n>' inside an appendix table (its number names the "
+                "appendix); one entry per location, no repeats, in paper order",
+        'rows': [{'no': s['no'], 'v7_no': s.get('v7_no'), 'id': s['id'], 'entries': s['where_numbered'],
+                  'locations': [[n['file'], n['line'], n['entry'], n['written'], n['options']]
+                                for n in sorted(s['v8_locations'], key=num_order_key)]} for s in S8],
+        'dropped_v7': {pid: by_v7 for pid, by_v7 in ((p, [s0 for s0 in J(V8_V7_PROV)['s8_where_numbered']['rows']
+                                                          if s0['id'] == p][0]['no']) for p in V8_DROP)}}
+
+
+def v8_s8_csv_and_latex(out):
+    rows, prov = [], []
+    for s in S8:
+        rows.append({'no': s['no'], 'v7_no': s.get('v7_no') or 'new', 'comparison': s['comparison'],
+                     'model': s['model'], 'record_price_multiplier': s['price'], 'price_level': lv(s['price']),
+                     'operands': s['operands'], 'difference': s['value'],
+                     'difference_unit': {'gwh': 'GWh'}.get(s['unit_written'], '%' if s['unit_written'] == 'pct'
+                                                          else 'EUR'),
+                     'relative_pct': s.get('relative_pct'),
+                     'written_in_paper': '; '.join(sorted({n['written'].replace('\\,', ',').replace('~', ' ')
+                                                           for n in s['v8_locations']})),
+                     'where_in_paper': '; '.join(s['where_numbered']),
+                     'V_pair_eur': s['terms'].get('V_pair_eur'), 'nu_sum_eur': s['terms'].get('nu_sum_eur'),
+                     'abs_dPi_eur': s['terms'].get('abs_dPi_eur'),
+                     'G_sum_eur': s['terms'].get('G_sum_eur'), 'A_sum_eur': s['terms'].get('A_sum_eur'),
+                     'other_terms': json.dumps({k: v for k, v in s['terms'].items() if k not in
+                                                ('V_pair_eur', 'nu_sum_eur', 'abs_dPi_eur', 'G_sum_eur', 'A_sum_eur',
+                                                 'frozen_rule_class')}, sort_keys=True) if s['terms'] else '',
+                     'class': V8_CLASS_TXT.get(s['class'], s['class']), 'note': s['note'] or ''})
+        p = {'no': {'formula': 'row number, in order of first appearance in the paper (provisional locations)'},
+             'v7_no': {'formula': 'row number of the same comparison in supplement v7 (new: not in v7)',
+                       'path': V8_V7_PROV, 'sha256': sha(V8_V7_PROV), 'key_path': '/s8_where_numbered/rows'},
+             'comparison': {'formula': 'descriptive'}, 'model': {'formula': 'descriptive'},
+             'record_price_multiplier': {'formula': 'record identifier of the evaluations'},
+             'price_level': lv_prov(), 'operands': {'formula': 'rows of the evaluation record'},
+             # the value's own provenance; rows of v7 that carry it at the top level (formula / rows / operands)
+             'difference': (dict(s['prov'].get('value', {k: v for k, v in s['prov'].items()
+                                                         if k in ('formula', 'rows', 'operands')}),
+                                 v4_cell=s['v4_cell'], v5_cell=s.get('v5_cell'))
+                            if s['v4_cell'] or s.get('v5_cell') or s['prov']
+                            else {'formula': 'F(first) - F(second) from the evaluation record'}),
+             'difference_unit': {'formula': 'descriptive'},
+             'written_in_paper': {'manuscript': V8, 'status': V8_LOCATION_STATUS, 'locations': s['v8_locations']},
+             'where_in_paper': {'manuscript': V8, 'status': V8_LOCATION_STATUS,
+                                'lines': [(n['file'], n['line']) for n in s['v8_locations']]},
+             'class': {'formula': 'classes of the paper; not significant = indistinguishable (|dF| < R) or unresolved '
+                                  '(within 3 kEUR of R, or a criterion not met); resolved (same plan, two settings) = '
+                                  '|difference| >= R + 3 kEUR, V <= R/4, limits met',
+                       'v4_class_cell': s['v4_class_cell'], 'v5_class_cell': s.get('v5_class_cell')},
+             'note': {'formula': 'descriptive'}}
+        if s.get('relative_pct') is not None:
+            p['relative_pct'] = {'formula': 'relative value as written in the paper', 'prov': s['prov']}
+        for k in ('V_pair_eur', 'nu_sum_eur', 'abs_dPi_eur', 'G_sum_eur', 'A_sum_eur', 'other_terms'):
+            p[k] = {'formula': 'V = nu(x) + nu(y) + |Pi(x) - Pi(y)| + G(x) + G(y) from the evaluation record rows; '
+                               'other terms from the sources named', 'terms': s['terms'], 'prov': s['prov']}
+        if s['v4_cell']:
+            p['difference']['tables_v4'] = {'path': TABLES_V4, 'sha256': sha(TABLES_V4),
+                                            'key_path': f"/cells/{s['v4_cell']}/value"}
+        if s.get('v5_cell'):
+            p['difference']['tables_v5'] = {'path': TABLES_V5, 'sha256': sha(TABLES_V5),
+                                            'key_path': f"/cells/{s['v5_cell']}/value"}
+        prov.append(p)
+    cols = ['no', 'v7_no', 'comparison', 'model', 'record_price_multiplier', 'price_level', 'operands', 'difference',
+            'difference_unit', 'relative_pct', 'written_in_paper', 'where_in_paper', 'V_pair_eur', 'nu_sum_eur',
+            'abs_dPi_eur', 'G_sum_eur', 'A_sum_eur', 'other_terms', 'class', 'note']
+    desc = {'no': 'comparison number (D1, D2, ...), in order of first appearance in the paper',
+            'v7_no': 'number of the same comparison in the previous version of this table (new: added in this '
+                     'version)',
+            'comparison': 'what is compared (first minus second)', 'model': 'model of the evaluations',
+            'record_price_multiplier': V8_DESC_PRICE, 'price_level': V8_DESC_LEVEL,
+            'operands': 'rows of the evaluation record (E-numbers) or the table of Section S5',
+            'difference': 'difference as computed from the records, full precision (unit in difference_unit); for a '
+                          'plan against no storage it is dF = F(x) - F(no storage), the negative of the net saving '
+                          'of the paper',
+            'difference_unit': 'unit of the difference',
+            'relative_pct': 'the difference as a percentage, where the paper states it so (reference named in the '
+                            'comparison)',
+            'written_in_paper': 'the value(s) or words as printed in the paper',
+            'where_in_paper': 'sections and tables of the paper where the comparison is reported (provisional)',
+            'V_pair_eur': 'numerical variation V of the pair (EUR), expected-profile settled pairs',
+            'nu_sum_eur': 'nu(x) + nu(y) (EUR)', 'abs_dPi_eur': '|Pi(x) - Pi(y)| (EUR)',
+            'G_sum_eur': 'G(x) + G(y) (EUR)', 'A_sum_eur': 'A(x) + A(y) (EUR)',
+            'other_terms': 'other resolution terms available for this comparison (JSON)',
+            'class': 'class in the terms of the paper (improvement, worse, not significant (indistinguishable), not '
+                     'significant (unresolved), resolved, not established (fixed operation), not classified)',
+            'note': 'remarks'}
+    write_csv(out, 'S8_pairwise_comparisons.csv', cols, rows, prov, desc)
+    head = (r'No. & Comparison & $\Delta$ (k\euro{}) & $V$ or terms (\euro{}) & Class & Where in the paper \\')
+    L = [*S12_LAYOUT[V8][0], r'\section{Pairwise comparisons}', r'\label{sec:supp-pairs}', '',
+         'Differences between plans in this section are $\\Delta F$ of the first minus the second; against no '
+         'storage, the net saving of the paper, $F(\\boldsymbol{0}) - F(\\boldsymbol{x})$, is the negative of '
+         '$\\Delta F$.', '',
+         'This section lists every difference reported in the paper, in order of first appearance, with its '
+         'operands (rows of Table~\\ref{tab:supp-record-costs}, E-numbers, or the benchmark of '
+         'Section~\\ref{sec:supp-benchmark}), its value from the records, the numerical variation '
+         '$V(\\boldsymbol{x},\\boldsymbol{x}^{\\prime})$ of the pair or the terms available, and its class. Classes '
+         'follow the paper: improvement ($\\Delta F \\le -R$), worse ($\\Delta F \\ge R$) and not significant, which '
+         'covers indistinguishable differences ($|\\Delta F| < R$) and unresolved ones (within 3~k\\euro{} of $R$, or '
+         'a comparison criterion not met); the table names which of the two applies. For a comparison of the same '
+         'plan under two settings, resolved means $|\\Delta| \\ge R + 3$~k\\euro{} with the right sign, '
+         '$V \\le R/4$ and the evaluation limits met. ``Not established (fixed operation)\'\' marks a positive '
+         'fixed-operation value that re-optimization can only reduce. Under the scenario set the class uses '
+         '$|\\Delta F| \\ge R$ and the stability term ($\\nu$ sum $\\le R/4$) only. Components, shares, '
+         'utilization and comparisons with the centralized solution are listed for completeness and are not '
+         'classified (---). For the coordination benchmark the terms are the range of the static arrangement across '
+         'its three solver starts (starts), the reproducibility band of the coordinated cost (repr.) and, for '
+         'coordinated operation under the nonnegative import condition, the settling ranges of the two coordinated '
+         'evaluations and the resulting resolution threshold (the larger range multiplied by three). Price levels are '
+         'multiples of the base flexibility prices (1$\\times$).', '',
+         *S12_COLSPEC[V8],
+         r'\caption{Pairwise comparisons reported in the paper. $\Delta F$ in k\euro{} of total discounted planning '
+         r'cost (2\,\%), $F = I + Q - C^{\text{Salvage}}$, unless the comparison states another quantity '
+         r'(\% or GWh). $V = \nu(\boldsymbol{x}) + \nu(\boldsymbol{x}^{\prime}) + |\Pi(\boldsymbol{x}) - '
+         r'\Pi(\boldsymbol{x}^{\prime})| + G(\boldsymbol{x}) + G(\boldsymbol{x}^{\prime})$; acceptance requires $V \le R/4$ and '
+         r'$A(\boldsymbol{x}) + A(\boldsymbol{x}^{\prime}) \le R/2$. $R = 10\,000$~\euro{}; differences within about '
+         r'3~k\euro{} of $R$ are reported as not significant. The locations in the paper are provisional.}'
+         r'\label{tab:supp-pairs}\\',
+         r'\toprule', head, r'\midrule', r'\endfirsthead',
+         r'\multicolumn{6}{@{}l}{\emph{(continued)}}\\', r'\toprule', head, r'\midrule', r'\endhead',
+         r'\bottomrule', r'\endfoot']
+    for s in S8:
+        u = s['unit_written']
+        if u in ('pct',):
+            val = fmt(s['value'], 1) + r'\,\%'
+        elif u == 'gwh':
+            val = fmt(s['value'], 1) + r'~GWh'
+        elif s['kind'] == 'numerical' and u == 'eur':
+            val = fmt(s['value'], 3) + r'~\euro{}'
+        else:
+            val = fmt(s['value'], 2 if abs(s['value']) < 1e4 else 1,
+                      sign=s['kind'] in ('cost', 'benchmark', 'component'), scale=1e3)
+        if s.get('relative_pct') is not None:
+            val += r' (' + fmt(s['relative_pct'], 1) + r'\,\%)'
+        ctext = latex_plain(s['comparison'])
+        ctext = re.sub(r'"([^"]*)"', r"``\1''", ctext)
+        comp = ctext + r' \emph{[' + latex_plain(s['operands']) + ']}'
+        terms = s['terms_txt'].replace('nu sum', r'$\Sigma\nu$').replace('V = ', '$V$ = ')
+        cls = {'n/a': '---'}.get(s['class'], V8_CLASS_TXT.get(s['class'], s['class']))
+        L.append(' & '.join([s['no'], comp, val, terms, cls, '; '.join(s['where_numbered'])]) + r' \\')
+    L += [r'\end{longtable}}', *S12_LAYOUT[V8][1], '']
+    return '\n'.join(L) + '\n'
+
+
+# ---- S9 ------------------------------------------------------------------------------------------------------------
+V8_FIGS = {   # S9 figure file -> (record file, CSV of the data)
+    **{f'fig_b1_unit_operation_{d}.pdf': (os.path.join(MSF[2], f'fig_b1_unit_operation_{d}.pdf'),
+                                          'S9_unit_operation.csv') for d in ('Spring', 'Summer', 'Autumn', 'Winter')},
+    **{f'fig_b2_displaced_flexibility_total_{d}.pdf': (os.path.join(MSF[3], f'fig_b2_displaced_flexibility_total_{d}.pdf'),
+                                                       'S9_displaced_flexibility.csv')
+       for d in ('Spring', 'Summer', 'Autumn', 'Winter')},
+    'fig_soh_selected_unit_n5.pdf': (os.path.join(MSF[4], 'fig_soh_selected_unit_n5.pdf'), 'S9_soh_selected_unit.csv')}
+V8_QUANT = []
+SEASONS = ('Spring', 'Summer', 'Autumn', 'Winter')
+
+
+def v8_copy_csv(out, name, path, colmap, desc, transform=None):
+    """a record CSV re-emitted with the supplement's column names; every cell keeps its value (floats re-written by
+    write_csv as the shortest repr, checked equal to the record) and points to its record cell."""
+    src_rows = csv_read(path)
+    rows, prov = [], []
+    for i, r in enumerate(src_rows):
+        row, p = {}, {}
+        for new, old in colmap:
+            v = r[old]
+            if transform and new in transform:
+                v = transform[new](v)
+            else:
+                try:
+                    v = int(v) if re.fullmatch(r'-?\d+', v) else float(v)
+                except ValueError:
+                    pass
+            row[new] = v
+            p[new] = {'path': path, 'sha256': sha(path), 'key_path': f'row {i} (0-based, after the header) column {old}'}
+        rows.append(row)
+        prov.append(p)
+    bad = [(i, n) for i, (r, s) in enumerate(zip(rows, src_rows)) for n, o in colmap
+           if isinstance(r[n], float) and float(s[o]) != r[n]]
+    check(f'v8_csv_values::{name}', f'{name}: every numeric cell equals its record cell', not bad, bad[:10])
+    write_csv(out, name, [n for n, _o in colmap], rows, prov, desc)
+    return rows
+
+
+def v8_quant(qid, anchor, w, value, unit, prov, cmp='num', sign=None, f='main.tex'):
+    """a quantity of the paper stated with the S9 material or the counts: located at V8 and checked as written."""
+    n = num_locate(f, anchor, w)
+    x = value if sign is None else sign * value
+    ok = written_ok(x, w, unit, cmp)
+    check(f'v8_quantity::{qid}:{n["line"]}:{w}', f'{w!r} as written at {V8} agrees with the record', ok,
+          {'value': value, 'unit': unit})
+    V8_QUANT.append({'id': qid, 'value': value, 'unit': unit, 'written': w, 'file': f, 'line': n['line'],
+                     'entry': n['entry'], 'agrees': ok, 'prov': prov})
+
+
+def build_s9(out):
+    os.makedirs(os.path.join(out, 'figures'), exist_ok=True)
+    PROV['figures'] = {}
+    for f, (path, data) in sorted(V8_FIGS.items()):
+        b = open(path, 'rb').read()
+        with open(os.path.join(out, 'figures', f), 'xb') as fh:
+            fh.write(b)
+        PROV['figures'][f] = {'source': path, 'sha256': sha(path), 'data': f'csv/{data}'}
+        check(f'v8_figure_copy::{f}', 'figure copied byte for byte from the record', sha256_file(
+            os.path.join(out, 'figures', f)) == sha(path))
+    pc = J(PARTC)
+    tab = {t['row']: (i, t) for i, t in enumerate(pc['table'])}
+    by_dir = {r['_dir']: r for r in S7_ROWS}
+    erow = {k: by_dir[pc['rows'][k]['eval_dir']]['row'] for k in pc['rows']}
+    by_id = {s['id']: s for s in S8}
+    # ---- CSVs
+    b1 = os.path.join(MSF[2], 'fig_b1_unit_operation.csv')
+    yn_ = {'True': 'yes', 'False': 'no'}
+    v8_copy_csv(out, 'S9_unit_operation.csv', b1,
+                [('year', 'year'), ('season', 'day'), ('hour', 'hour'), ('stored_energy_MWh', 'soc_mwh'),
+                 ('initial_condition', 'soc_is_initial_condition'),
+                 ('net_power_MW', 'pnet_mw_period_ending_this_hour'), ('available_energy_MWh', 'e_available_mwh'),
+                 ('lower_limit_10pct_MWh', 'lower_10pct_mwh'), ('upper_limit_90pct_MWh', 'upper_90pct_mwh')],
+                {'year': 'representative year', 'season': 'representative day (season)',
+                 'hour': 'hour of the day; 0 is the initial condition (start of hour 1)',
+                 'stored_energy_MWh': 'stored energy of the selected unit at the end of the hour (MWh)',
+                 'initial_condition': 'yes: the initial stored energy of the day',
+                 'net_power_MW': 'net active power of the unit over the hour ending at this hour, positive when '
+                                 'charging (MW)',
+                 'available_energy_MWh': 'available energy of the unit in the planning period (end-of-period state '
+                                         'of health), MWh',
+                 'lower_limit_10pct_MWh': '10 % of the available energy (MWh)',
+                 'upper_limit_90pct_MWh': '90 % of the available energy (MWh)'},
+                transform={'initial_condition': lambda v: yn_[v]})
+    b2 = os.path.join(MSF[3], 'fig_b2_displaced_flexibility_total.csv')
+    v8_copy_csv(out, 'S9_displaced_flexibility.csv', b2,
+                [('year', 'year'), ('season', 'day'), ('hour', 'hour_period'),
+                 ('downward_flexibility_no_storage_MW', 'p_down_no_storage_total_mw'),
+                 ('downward_flexibility_with_unit_MW', 'p_down_with_unit_total_mw'),
+                 ('displaced_MW', 'displaced_total_mw'),
+                 ('adn5_no_storage_MW', 'p_down_no_storage_adn5_mw'), ('adn5_with_unit_MW', 'p_down_with_unit_adn5_mw'),
+                 ('adn7_no_storage_MW', 'p_down_no_storage_adn7_mw'), ('adn7_with_unit_MW', 'p_down_with_unit_adn7_mw'),
+                 ('adn9_no_storage_MW', 'p_down_no_storage_adn9_mw'), ('adn9_with_unit_MW', 'p_down_with_unit_adn9_mw')],
+                {'year': 'representative year', 'season': 'representative day (season)',
+                 'hour': 'hour of the day (period ending at this hour)',
+                 'downward_flexibility_no_storage_MW': 'downward active-power flexibility procured in the three ADNs '
+                                                       '(nodes 5, 7, 9, summed) without storage (MW)',
+                 'downward_flexibility_with_unit_MW': 'the same with the selected unit (MW)',
+                 'displaced_MW': 'flexibility displaced by the unit: without storage less with the unit (MW)',
+                 'adn5_no_storage_MW': 'ADN at node 5, without storage (MW)',
+                 'adn5_with_unit_MW': 'ADN at node 5, with the unit (MW)',
+                 'adn7_no_storage_MW': 'ADN at node 7, without storage (MW)',
+                 'adn7_with_unit_MW': 'ADN at node 7, with the unit (MW)',
+                 'adn9_no_storage_MW': 'ADN at node 9, without storage (MW)',
+                 'adn9_with_unit_MW': 'ADN at node 9, with the unit (MW)'})
+    b2d = os.path.join(MSF[3], 'fig_b2_daily_displaced.csv')
+    daily = v8_copy_csv(out, 'S9_displaced_flexibility_daily.csv', b2d,
+                        [('year', 'year'), ('season', 'day'), ('displaced_adn5_MWh', 'displaced_adn5_mwh'),
+                         ('displaced_adn7_MWh', 'displaced_adn7_mwh'), ('displaced_adn9_MWh', 'displaced_adn9_mwh'),
+                         ('displaced_total_MWh', 'displaced_total_mwh'),
+                         ('largest_hourly_displaced_MW', 'peak_hourly_displaced_total_mw'),
+                         ('shown_in_figure', 'drawn')],
+                        {'year': 'representative year', 'season': 'representative day (season)',
+                         'displaced_adn5_MWh': 'downward flexibility displaced in the ADN at node 5 over the day (MWh)',
+                         'displaced_adn7_MWh': 'the same, ADN at node 7 (MWh)',
+                         'displaced_adn9_MWh': 'the same, ADN at node 9 (MWh)',
+                         'displaced_total_MWh': 'the same, three ADNs (MWh); in 2025, before the unit is installed, the '
+                                                'difference between two separately coordinated solutions',
+                         'largest_hourly_displaced_MW': 'largest hourly displaced flexibility, three ADNs (MW)',
+                         'shown_in_figure': 'yes: the day is drawn in the displaced-flexibility figures'},
+                        transform={'shown_in_figure': lambda v: yn_[v]})
+    pdn, ptn, pnet = MSF3['dn_flexibility'], MSF3['tn_generation'], MSF3['dn_by_network']
+    rows, prov = [], []
+    for comp_name, path in (('avoided DN flexibility cost', pdn), ('avoided TN generation cost', ptn)):
+        for i, r in enumerate(csv_read(path)):
+            row = {'component': comp_name, 'planning_period': r['planning_period']}
+            p = {'component': {'path': path, 'sha256': sha(path)},
+                 'planning_period': {'path': path, 'sha256': sha(path), 'key_path': f'row {i} column planning_period'}}
+            for c in [f'{d}_eur' for d in SEASONS] + ['total_eur']:
+                row[c], p[c] = csv_cell(path, i, c)
+            check(f'v8_b3_sum::{comp_name}:{r["planning_period"]}', 'the four seasons sum to the total (before '
+                  'rounding)', feq(sum(row[f'{d}_eur'] for d in SEASONS), row['total_eur'], 1e-3))
+            rows.append(row)
+            prov.append(p)
+    write_csv(out, 'S9_savings_by_period_and_season.csv',
+              ['component', 'planning_period'] + [f'{d}_eur' for d in SEASONS] + ['total_eur'], rows, prov,
+              {'component': 'avoided DN flexibility cost or avoided TN generation cost of the selected plan against '
+                            'no storage (no storage less the plan)',
+               'planning_period': 'planning period (total: the horizon)',
+               **{f'{d}_eur': f'part arising on the {d.lower()} representative days, EUR of total discounted planning '
+                              f'cost (2 %)' for d in SEASONS},
+               'total_eur': 'the planning period (sum of the four seasons), EUR'})
+    b3 = rows
+    rows, prov = [], []
+    for i, r in enumerate(csv_read(pnet)):
+        row = {'planning_period': r['planning_period']}
+        p = {'planning_period': {'path': pnet, 'sha256': sha(pnet), 'key_path': f'row {i} column planning_period'}}
+        for c in ('DN5_eur', 'DN7_eur', 'DN9_eur', 'total_eur'):
+            row[c], p[c] = csv_cell(pnet, i, c)
+        check(f'v8_b3_net_sum::{r["planning_period"]}', 'the three networks sum to the total (before rounding)',
+              feq(row['DN5_eur'] + row['DN7_eur'] + row['DN9_eur'], row['total_eur'], 1e-3))
+        rows.append(row)
+        prov.append(p)
+    write_csv(out, 'S9_dn_savings_by_network.csv', ['planning_period', 'DN5_eur', 'DN7_eur', 'DN9_eur', 'total_eur'],
+              rows, prov, {'planning_period': 'planning period (total: the horizon)',
+                           'DN5_eur': 'avoided flexibility cost in the ADN at node 5 (hosting the unit), EUR',
+                           'DN7_eur': 'avoided flexibility cost in the ADN at node 7, EUR',
+                           'DN9_eur': 'avoided flexibility cost in the ADN at node 9, EUR',
+                           'total_eur': 'the three ADNs, EUR'})
+    bnet = rows
+    # Part C table
+    rows, prov = [], []
+    settings = (('n5_no_ageing', 'No aging', 'in objective'), ('n5_cycling_only', 'Cycling aging only', 'in objective'),
+                ('n5_cycling_only_notv', 'Cycling aging only', 'not in objective (re-optimized without it)'),
+                ('baseline', 'Cycling and calendar aging', 'in objective'),
+                ('notv', 'Cycling and calendar aging', 'not in objective (re-optimized without it)'))
+    for arm, sname, cred in settings:
+        i, t = tab[arm]
+        sp = lambda k: src(PARTC, f'/table/{i}/{k}')[1]  # noqa
+        row = {'setting': sname, 'terminal_credit': cred, 'evaluation': erow[arm], 'I_eur': t['I'],
+               'Q_eur': t['gross_K'], 'C_salvage_eur': t['TV_K'], 'F_eur': t['F'] if t['tv_in_objective'] else
+               t['F_noTV'], 'operating_saving_eur': t['operating_saving'],
+               'dn_flexibility_saving_eur': t['dn_flexibility_saving'],
+               'tn_generation_saving_eur': t['tn_generation_saving'],
+               'other_saving_eur': t['other_components_saving'],
+               'net_saving_with_credit_eur': t['net_saving_with_credit'],
+               'net_saving_without_credit_eur': t['net_saving_no_credit'], 'V_pair_eur': t['V_pair'],
+               'V_pair_without_credit_eur': t['V_pair_no_credit_form']}
+        p = {'setting': sp('model_variant'), 'terminal_credit': sp('tv_in_objective'),
+             'evaluation': {'formula': 'row of the evaluation record (S7) with the same evaluation directory',
+                            'eval_dir': pc['rows'][arm]['eval_dir']},
+             'I_eur': sp('I'), 'Q_eur': sp('gross_K'), 'C_salvage_eur': sp('TV_K'),
+             'F_eur': sp('F' if t['tv_in_objective'] else 'F_noTV'), 'operating_saving_eur': sp('operating_saving'),
+             'dn_flexibility_saving_eur': sp('dn_flexibility_saving'),
+             'tn_generation_saving_eur': sp('tn_generation_saving'), 'other_saving_eur': sp('other_components_saving'),
+             'net_saving_with_credit_eur': sp('net_saving_with_credit'),
+             'net_saving_without_credit_eur': sp('net_saving_no_credit'), 'V_pair_eur': sp('V_pair'),
+             'V_pair_without_credit_eur': sp('V_pair_no_credit_form')}
+        for per, lab in (('2030', '2030_2034'), ('2035', '2035_2039')):
+            pp = t['per_period'][per]
+            for k, c in (('efc_per_day', f'full_cycles_per_day_{lab}'), ('soh_end', f'soh_end_{lab}'),
+                         ('e_available_mwh', f'available_energy_{lab}_MWh')):
+                row[c] = pp[k]
+                p[c] = sp(f'per_period/{per}/{k}')
+        check(f'v8_partc_identity::{arm}', 'F = I + Q - C_Salvage (credit in the objective) or I + Q; net saving = '
+              'F(no storage) - F', feq(row['F_eur'], t['I'] + t['gross_K'] - (t['TV_K'] if t['tv_in_objective']
+                                                                               else 0.0), 1e-3))
+        rows.append(row)
+        prov.append(p)
+    pcols = ['setting', 'terminal_credit', 'evaluation', 'I_eur', 'Q_eur', 'C_salvage_eur', 'F_eur',
+             'operating_saving_eur', 'dn_flexibility_saving_eur', 'tn_generation_saving_eur', 'other_saving_eur',
+             'net_saving_with_credit_eur', 'net_saving_without_credit_eur', 'V_pair_eur', 'V_pair_without_credit_eur',
+             'full_cycles_per_day_2030_2034', 'full_cycles_per_day_2035_2039', 'soh_end_2030_2034',
+             'soh_end_2035_2039', 'available_energy_2030_2034_MWh', 'available_energy_2035_2039_MWh']
+    write_csv(out, 'S9_aging_selected_plan.csv', pcols, rows, prov, {
+        'setting': 'aging setting of the storage model', 'terminal_credit': 'whether the terminal credit enters the '
+        'objective', 'evaluation': 'row of the evaluation record (E-number)',
+        'I_eur': 'expected discounted investment cost, EUR', 'Q_eur': 'evaluated expected discounted operating cost, '
+        'interface settlement excluded, EUR', 'C_salvage_eur': 'terminal credit of the evaluation, EUR (reported '
+        'only where not in the objective)', 'F_eur': 'F = I + Q - C_Salvage (I + Q where the credit is not in the '
+        'objective), EUR of total discounted planning cost at 2 %',
+        'operating_saving_eur': 'operating savings: Q(no storage) - Q, EUR',
+        'dn_flexibility_saving_eur': 'avoided DN flexibility cost, EUR',
+        'tn_generation_saving_eur': 'avoided TN generation cost, EUR',
+        'other_saving_eur': 'other operating terms (penalty terms of the network models), EUR',
+        'net_saving_with_credit_eur': 'net saving F(no storage) - (I + Q - C_Salvage), EUR',
+        'net_saving_without_credit_eur': 'net saving without terminal credit F(no storage) - (I + Q), EUR',
+        'V_pair_eur': 'numerical variation V of the comparison with no storage, EUR',
+        'V_pair_without_credit_eur': 'the same for the cost without the credit (I + Q), EUR',
+        'full_cycles_per_day_2030_2034': 'equivalent full cycles per day, planning period 2030-2034',
+        'full_cycles_per_day_2035_2039': 'equivalent full cycles per day, planning period 2035-2039',
+        'soh_end_2030_2034': 'state of health at the end of the planning period 2030-2034',
+        'soh_end_2035_2039': 'state of health at the end of the planning period 2035-2039',
+        'available_energy_2030_2034_MWh': 'available energy in the planning period 2030-2034 (MWh)',
+        'available_energy_2035_2039_MWh': 'available energy in the planning period 2035-2039 (MWh)'})
+    partc = rows
+    # Part C pairs
+    rows, prov = [], []
+    pair_words = {'A_vs_B': ('No aging', 'Cycling aging only'),
+                  'B_vs_baseline': ('Cycling aging only', 'Cycling and calendar aging'),
+                  'A_vs_baseline': ('No aging', 'Cycling and calendar aging'),
+                  'A_vs_C': ('No aging', 'Cycling aging only, re-optimized without the credit'),
+                  'C_vs_notv': ('Cycling aging only, re-optimized without the credit',
+                                'Cycling and calendar aging, re-optimized without the credit'),
+                  'B_vs_C': ('Cycling aging only', 'Cycling aging only, re-optimized without the credit')}
+    op_a = tab['n5_no_ageing'][1]['operating_saving']
+    rowsof = {r['_dir']: r for r in S7_ROWS}
+    for key, (wa, wb) in pair_words.items():
+        pr = pc['pairs'][key]
+        ra, rb = rowsof[pc['rows'][pr['a']]['eval_dir']], rowsof[pc['rows'][pr['b']]['eval_dir']]
+        nocred = key in ('A_vs_C', 'C_vs_notv')
+        d = pr['d_net_saving_no_credit'] if nocred else pr['d_operating_saving']
+        vp = pr['V_pair_no_credit_form'] if nocred else pr['V_pair']
+        cls = v8_step_class(d, vp, [ra, rb])
+        row = {'pair': f'{wa} - {wb}', 'first': ra['row'], 'second': rb['row'],
+               'quantity': 'net saving without terminal credit' if nocred else 'operating savings',
+               'difference_eur': d, 'relative_to_no_aging_operating_savings_pct': None if nocred else 100 * d / op_a,
+               'V_pair_eur': vp, 'class': {'resolved': 'resolved'}.get(cls, 'not significant (' + cls + ')')}
+        k = 'd_net_saving_no_credit' if nocred else 'd_operating_saving'
+        p = {'pair': src(PARTC, f'/pairs/{key}/title')[1], 'first': {'formula': 'S7 row of the first evaluation'},
+             'second': {'formula': 'S7 row of the second evaluation'}, 'quantity': {'formula': 'descriptive'},
+             'difference_eur': src(PARTC, f'/pairs/{key}/{k}')[1],
+             'relative_to_no_aging_operating_savings_pct': None if nocred else {
+                 'formula': '100 difference / operating savings without aging',
+                 'operands': {'difference': src(PARTC, f'/pairs/{key}/{k}')[1],
+                              'reference': src(PARTC, f'/table/{tab["n5_no_ageing"][0]}/operating_saving')[1]}},
+             'V_pair_eur': src(PARTC, f'/pairs/{key}/{"V_pair_no_credit_form" if nocred else "V_pair"}')[1],
+             'class': {'formula': 'resolved iff |difference| >= R + 3 kEUR, V <= R/4 and the limits met'}}
+        rows.append(row)
+        prov.append(p)
+    write_csv(out, 'S9_aging_selected_plan_pairs.csv', ['pair', 'first', 'second', 'quantity', 'difference_eur',
+                                                        'relative_to_no_aging_operating_savings_pct', 'V_pair_eur',
+                                                        'class'], rows, prov, {
+        'pair': 'the two aging settings compared (first minus second)', 'first': 'row of the evaluation record',
+        'second': 'row of the evaluation record', 'quantity': 'quantity compared',
+        'difference_eur': 'first less second, EUR', 'relative_to_no_aging_operating_savings_pct':
+            'difference as % of the operating savings without aging (the reference of the paper)',
+        'V_pair_eur': 'numerical variation V of the pair, EUR (no-credit pairs: nu over I + Q)',
+        'class': 'resolved: |difference| >= R + 3 kEUR with V <= R/4 and the evaluation limits met; else not '
+                 'significant'})
+    pairs = rows
+    soh = os.path.join(MSF[4], 'fig_soh_selected_unit_n5.csv')
+    v8_copy_csv(out, 'S9_soh_selected_unit.csv', soh,
+                [('setting', 'setting'), ('year', 'x_year'), ('point', 'point'), ('soh', 'soh')],
+                {'setting': 'aging setting', 'year': 'year of the point', 'point': 'installation, or end of the '
+                 'planning period', 'soh': 'state of health of the selected unit'})
+    # ---- quantities of the paper stated with this material
+    up = MSF3['unit']
+    ur = csv_read(up)
+    for i, r in enumerate(ur):
+        per = r['period']
+        e_, pe = csv_cell(up, i, 'e_available_mwh')
+        f_, pf = csv_cell(up, i, 'efc_per_day')
+        s_, ps = csv_cell(up, i, 'soh_end_of_block')
+        tp = tab['baseline'][1]['per_period'][per[:4]]
+        check(f'v8_unit_two_records::{per}', 'the operation record of the selected unit = the Part C record',
+              feq(e_, tp['e_available_mwh'], 1e-9) and feq(f_, tp['efc_per_day'], 1e-9) and
+              feq(s_, tp['soh_end'], 1e-9))
+        w_e, w_f = {'2030': ('3.51', '1.07'), '2035': ('3.10', '0.99')}[per[:4]]
+        v8_quant(f'e_available_{per}', 'Aging reduces the available energy capacity from 3.51', w_e, e_, 'x', pe)
+        v8_quant(f'efc_{per}', 'Daily utilization falls from 1.07', w_f, f_, 'x', pf)
+    v8_quant('soh_end_2035', 'SoH is 0.774, above the minimum of 0.70', '0.774', float(ur[-1]['soh_end_of_block']),
+             'x', csv_cell(up, len(ur) - 1, 'soh_end_of_block')[1])
+    efc_line = {'n5_no_ageing': '1.34 / 1.34', 'n5_cycling_only': '1.13 / 1.09', 'baseline': '1.07 / 0.99'}
+    soh_line = {'n5_no_ageing': '1.000 / 1.000', 'n5_cycling_only': '0.944 / 0.893', 'baseline': '0.878 / 0.774'}
+    for arm in ('n5_no_ageing', 'n5_cycling_only', 'baseline'):
+        i, t = tab[arm]
+        for per, k in (('2030', 0), ('2035', 1)):
+            pp = t['per_period'][per]
+            v8_quant(f'partc_efc_{arm}_{per}', 'Equivalent full cycles per day$^{\\text{b}}$}',
+                     efc_line[arm].split(' / ')[k], pp['efc_per_day'], 'x',
+                     src(PARTC, f'/table/{i}/per_period/{per}/efc_per_day')[1])
+            v8_quant(f'partc_soh_{arm}_{per}', 'SoH at the end of the period$^{\\text{b}}$}',
+                     soh_line[arm].split(' / ')[k], pp['soh_end'], 'x',
+                     src(PARTC, f'/table/{i}/per_period/{per}/soh_end')[1])
+    for arm, per, w in (('n5_no_ageing', '2030', '1.34'), ('baseline', '2030', '1.07'), ('baseline', '2035', '0.99'),
+                        ('n5_cycling_only', '2030', '1.13'), ('n5_cycling_only', '2035', '1.09')):
+        i, t = tab[arm]
+        v8_quant(f'partc_efc_text_{arm}_{per}', 'from 1.34 equivalent full cycles per day without aging', w,
+                 t['per_period'][per]['efc_per_day'], 'x', src(PARTC, f'/table/{i}/per_period/{per}/efc_per_day')[1])
+    for per, w in (('2030', '0.878'), ('2035', '0.774')):
+        i, t = tab['baseline']
+        v8_quant(f'partc_soh_text_{per}', 'the SoH of the unit is 0.878', w, t['per_period'][per]['soh_end'], 'x',
+                 src(PARTC, f'/table/{i}/per_period/{per}/soh_end')[1])
+    # B2 caption numbers (record): daily totals in 2035 and the largest 2025 daily difference
+    d35 = {r['season']: r['displaced_total_MWh'] for r in daily if r['year'] == 2035}
+    noise = max(abs(r['displaced_total_MWh']) for r in daily if r['year'] == 2025)
+    check('v8_b2_noise_scale', 'every 2035 daily total is more than ten times the largest 2025 daily difference',
+          all(v > 10 * noise for v in d35.values()), [d35, noise])
+    # ---- LaTeX
+    b, h = lv_tex(2.0), lv_tex(1.0)
+    e_av = {r['period']: float(r['e_available_mwh']) for r in ur}
+    L = [r'\section{Selected plan: operation, savings and aging}', r'\label{sec:supp-selected-plan}', '',
+         'This section gives the material behind the results of the paper on the operation of the selected plan, '
+         'where its savings arise and its aging (Shared ESS Investment Plan and Effect of Battery Degradation), and '
+         'the price level 0.75$\\times$ of the sensitivity analysis. Savings are reported as in the paper: the net '
+         'saving of a plan is $F(\\boldsymbol{0}) - F(\\boldsymbol{x})$, the negative of $\\Delta F$ against no '
+         'storage in Sections~\\ref{sec:supp-screening}--\\ref{sec:supp-pairs}. All results are expected-profile '
+         f'evaluations at the base flexibility prices ({b}) after 300 coordination cycles; the selected plan is '
+         '1~MVA/4~MWh at node~5, installed in 2030.', '',
+         r'\subsection*{Operation of the selected unit}', '',
+         'Figures~\\ref{fig:supp-unit-operation-spring}--\\ref{fig:supp-unit-operation-winter} show the stored energy '
+         'and the net active power of the selected unit on the four representative days of 2030 and 2035 (the paper '
+         'shows the summer and winter days). Each day starts and ends at 50\\,\\% of the available energy of its '
+         'planning period.', '']
+    for d in SEASONS:
+        L += [r'\begin{figure}[htbp]', r'\centering',
+              r'\includegraphics[width=0.8\textwidth]{fig_b1_unit_operation_' + d + '.pdf}',
+              r'\caption{Stored energy (top) and net active power (bottom, positive when charging) of the selected '
+              r'unit on the ' + d.lower() + r' representative day of 2030 and 2035. Dashed lines mark 10\,\% and '
+              r'90\,\% of the available energy of each planning period (' + fmt(e_av['2030-2034'], 2) +
+              r'~MWh in 2030--2034 and ' + fmt(e_av['2035-2039'], 2) + r'~MWh in 2035--2039).}',
+              r'\label{fig:supp-unit-operation-' + d.lower() + '}', r'\end{figure}', '']
+    L += [r'\subsection*{Displaced flexibility}', '',
+          'Figures~\\ref{fig:supp-displaced-spring}--\\ref{fig:supp-displaced-winter} show the downward '
+          'active-power flexibility procured in the three ADNs on the representative days of 2035 without storage '
+          'and with the selected unit. Each figure compares two separately coordinated solutions, so the hourly '
+          'differences are not individually resolved. The daily totals displaced by the unit are more than ten '
+          'times the largest daily difference between the two solutions in 2025, before the unit is installed ('
+          + fmt(noise, 2) + '~MWh); this is an empirical scale, not a resolution: only the plan-level comparison '
+          f'carries the resolution $R$, and the daily totals are a decomposition of it.', '']
+    for d in SEASONS:
+        L += [r'\begin{figure}[htbp]', r'\centering',
+              r'\includegraphics[width=0.8\textwidth]{fig_b2_displaced_flexibility_total_' + d + '.pdf}',
+              r'\caption{Downward active-power flexibility procured hourly in the three ADNs (nodes~5, 7 and~9, '
+              r'summed) on the ' + d.lower() + r' representative day of 2035, without storage and with the selected '
+              r'unit (top), and the flexibility displaced by the unit (bottom). The figure compares two separately '
+              r'coordinated solutions, so the hourly differences are not individually resolved. The unit displaces '
+              + fmt(d35[d], 2) + r'~MWh of downward flexibility on this day.}',
+              r'\label{fig:supp-displaced-' + d.lower() + '}', r'\end{figure}', '']
+    note = r'Cells sum to the totals before rounding; individual cells are not separately resolved ($R = 10$~k\euro{}).'
+    L += [r'\subsection*{Where the savings arise}', '',
+          'Table~\\ref{tab:supp-savings-period-season} divides the avoided DN flexibility cost and the avoided TN '
+          'generation cost of the selected plan against no storage by planning period and season, and '
+          'Table~\\ref{tab:supp-savings-network} the avoided DN flexibility cost by network. Their totals are the '
+          'components of the comparison of the selected plan with no storage in Table~\\ref{tab:supp-pairs}.', '',
+          r'\begin{table}[htbp]', r'\centering',
+          r'\caption{Avoided DN flexibility cost and avoided TN generation cost of the selected plan against no '
+          r'storage, by planning period and season (k\euro{} of total discounted planning cost, 2\,\%). ' + note + '}',
+          r'\label{tab:supp-savings-period-season}', r'\scriptsize', r'\setlength{\tabcolsep}{4pt}',
+          r'\begin{tabular}{@{}lrrrrr@{}}', r'\toprule',
+          r'Planning period & Spring & Summer & Autumn & Winter & Total \\', r'\midrule']
+    for comp_name, title in (('avoided DN flexibility cost', 'Avoided DN flexibility cost'),
+                             ('avoided TN generation cost', 'Avoided TN generation cost')):
+        L.append(r'\multicolumn{6}{@{}l}{\emph{' + title + r'}}\\')
+        for r in [x for x in b3 if x['component'] == comp_name]:
+            per = r['planning_period'].replace('-', '--') if r['planning_period'] != 'total' else 'Horizon'
+            L.append(' & '.join([per] + [fmt(r[f'{d}_eur'], 1, scale=1e3) for d in SEASONS] +
+                                [fmt(r['total_eur'], 1, scale=1e3)]) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}', r'\end{table}', '',
+          r'\begin{table}[htbp]', r'\centering',
+          r'\caption{Avoided DN flexibility cost of the selected plan against no storage by network and planning '
+          r'period (k\euro{}). The unit is connected at node~5. ' + note + '}',
+          r'\label{tab:supp-savings-network}', r'\scriptsize', r'\setlength{\tabcolsep}{4pt}',
+          r'\begin{tabular}{@{}lrrrr@{}}', r'\toprule',
+          r'Planning period & ADN node~5 & ADN node~7 & ADN node~9 & Total \\', r'\midrule']
+    for r in bnet:
+        per = r['planning_period'].replace('-', '--') if r['planning_period'] != 'total' else 'Horizon'
+        L.append(' & '.join([per] + [fmt(r[c], 1, scale=1e3) for c in ('DN5_eur', 'DN7_eur', 'DN9_eur', 'total_eur')])
+                 + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}', r'\end{table}', '']
+    # Part C
+    pr = {(r['setting'], r['terminal_credit'] == 'in objective'): r for r in partc}
+    A, B, C = pr[('No aging', True)], pr[('Cycling aging only', True)], pr[('Cycling and calendar aging', True)]
+    Bn, Cn = pr[('Cycling aging only', False)], pr[('Cycling and calendar aging', False)]
+    k = lambda v: fmt(v, 1, scale=1e3)  # noqa
+    L += [r'\subsection*{Selected plan under the three aging settings}', '',
+          'Table~\\ref{tab:supp-aging-selected} gives the evaluations of the selected plan under the three aging '
+          'settings of the paper and Table~\\ref{tab:supp-aging-selected-pairs} the differences between them, with '
+          'the numerical variation $V$ of each pair; Figure~\\ref{fig:supp-soh-selected} shows the state of health of '
+          'the unit. The net saving without terminal credit is that of the evaluations re-optimized without the '
+          'credit for cycling aging only and for cycling and calendar aging; without aging the credit is constant, '
+          'so the value follows from the same evaluation. A comparison of the same plan under two settings is '
+          'resolved when $|\\Delta| \\ge R + 3$~k\\euro{}, $V \\le R/4$ and the evaluation limits are met.', '',
+          r'\begin{table}[htbp]', r'\centering',
+          r'\caption{Selected plan under the three aging settings: savings against no storage (k\euro{} of total '
+          r'discounted planning cost, 2\,\%), utilization and state of health. E-numbers: rows of '
+          r'Table~\ref{tab:supp-record-costs}. Per-period values: 2030--2034 / 2035--2039.}',
+          r'\label{tab:supp-aging-selected}', r'\scriptsize', r'\setlength{\tabcolsep}{4pt}',
+          r'\begin{tabular}{@{}lccc@{}}', r'\toprule',
+          r' & No aging & Cycling aging only & Cycling and calendar aging \\', r'\midrule',
+          r'Evaluation (credit in the objective) & ' + ' & '.join(x['evaluation'] for x in (A, B, C)) + r' \\',
+          r'Evaluation without the credit & ' + ' & '.join(['---', Bn['evaluation'], Cn['evaluation']]) + r' \\',
+          r'\midrule',
+          r'Operating savings & ' + ' & '.join(k(x['operating_saving_eur']) for x in (A, B, C)) + r' \\',
+          r'\quad Avoided DN flexibility cost & ' + ' & '.join(k(x['dn_flexibility_saving_eur']) for x in (A, B, C))
+          + r' \\',
+          r'\quad Avoided TN generation cost & ' + ' & '.join(k(x['tn_generation_saving_eur']) for x in (A, B, C))
+          + r' \\',
+          r'Net saving without terminal credit & ' + ' & '.join([k(A['net_saving_without_credit_eur']),
+                                                                 k(Bn['net_saving_without_credit_eur']),
+                                                                 k(Cn['net_saving_without_credit_eur'])]) + r' \\',
+          r'Terminal credit & ' + ' & '.join(k(x['C_salvage_eur']) for x in (A, B, C)) + r' \\',
+          r'Net saving with terminal credit & ' + ' & '.join(k(x['net_saving_with_credit_eur']) for x in (A, B, C))
+          + r' \\',
+          r'$V$ against no storage (\euro{}) & ' + ' & '.join(fmt(x['V_pair_eur'], 1) for x in (A, B, C)) + r' \\',
+          r'\midrule',
+          r'Equivalent full cycles per day & ' + ' & '.join(
+              f"{x['full_cycles_per_day_2030_2034']:.2f} / {x['full_cycles_per_day_2035_2039']:.2f}"
+              for x in (A, B, C)) + r' \\',
+          r'SoH at the end of the period & ' + ' & '.join(
+              f"{x['soh_end_2030_2034']:.3f} / {x['soh_end_2035_2039']:.3f}" for x in (A, B, C)) + r' \\',
+          r'Available energy (MWh) & ' + ' & '.join(
+              f"{x['available_energy_2030_2034_MWh']:.2f} / {x['available_energy_2035_2039_MWh']:.2f}"
+              for x in (A, B, C)) + r' \\',
+          r'\bottomrule', r'\end{tabular}', r'\end{table}', '',
+          r'\begin{table}[htbp]', r'\centering',
+          r'\caption{Selected plan: differences between the aging settings (first minus second, k\euro{}), as a '
+          r'share of the operating savings without aging where the paper states it so, with $V$ of each pair and '
+          r'its class. Rows: Table~\ref{tab:supp-record-costs}.}',
+          r'\label{tab:supp-aging-selected-pairs}', r'\scriptsize', r'\setlength{\tabcolsep}{3pt}',
+          r'\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.1cm}rrr'
+          r'>{\raggedright\arraybackslash}p{2.2cm}@{}}', r'\toprule',
+          r'Pair (rows) & Quantity & $\Delta$ (k\euro{}) & (\%) & $V$ (\euro{}) & Class \\', r'\midrule']
+    for r in pairs:
+        L.append(' & '.join([esc(r['pair']).replace(' - ', ' $-$ ') + f" ({r['first']}, {r['second']})", r['quantity'],
+                             fmt(r['difference_eur'], 1, scale=1e3),
+                             fmt(r['relative_to_no_aging_operating_savings_pct'], 1),
+                             fmt(r['V_pair_eur'], 1), r['class']]) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}', r'\end{table}', '']
+    socs = {x['setting']: x for x in (A, B, C)}
+    L += [r'\begin{figure}[htbp]', r'\centering', r'\includegraphics[width=0.8\textwidth]{fig_soh_selected_unit_n5.pdf}',
+          r'\caption{SoH of the selected unit at installation and at the end of each planning period under the '
+          r'three aging settings of the paper. The dash-dotted line marks the minimum SoH of 0.70. At the end of '
+          r'the second planning period the SoH is ' + ', '.join(f"{socs[s]['soh_end_2035_2039']:.3f}" for s in (
+              'Cycling and calendar aging', 'Cycling aging only', 'No aging')) +
+          r' (cycling and calendar aging, cycling aging only, no aging), and the net saving without terminal credit '
+          r'is ' + ', '.join(k(x) for x in (Cn['net_saving_without_credit_eur'], Bn['net_saving_without_credit_eur'],
+                                             A['net_saving_without_credit_eur'])) + r'~k\euro{}.}',
+          r'\label{fig:supp-soh-selected}', r'\end{figure}', '']
+    # 0.75x
+    rows75 = [by_id[p] for p in ('F3.2', 'F3.3', 'F3.4', 'F3.1')]
+    L += [r'\subsection*{Price level 0.75' + r'$\times$}', '',
+          'The paper reports the four fixed plans at 0.75$\\times$ the base flexibility prices (sensitivity summary '
+          'and the price-level table of its appendix). Table~\\ref{tab:supp-075} gives their net savings with the '
+          'rows of Table~\\ref{tab:supp-pairs} that hold the comparisons, operands and numerical terms.', '',
+          r'\begin{table}[htbp]', r'\centering',
+          r'\caption{Net saving of the four fixed plans at 0.75$\times$ the base flexibility prices (k\euro{}; '
+          r'negative: a cost increase), with the row of Table~\ref{tab:supp-pairs}.}', r'\label{tab:supp-075}',
+          r'\scriptsize', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{@{}lrll@{}}', r'\toprule',
+          r'Plan & Net saving & Class & Row \\', r'\midrule']
+    for s in rows75:
+        L.append(' & '.join([plan_text([r for r in S7_ROWS if r['row'] == s['operands'].split(' - ')[0]][0]['_label'],
+                                       latex=True), fmt(-s['value'], 1, scale=1e3),
+                             V8_CLASS_TXT[s['class']], s['no']]) + r' \\')
+        check(f'v8_075::{s["id"]}', 'the 0.75x row is a comparison at record level 1.5 against no storage',
+              s['price'] == 1.5 and lv(s['price']) == '0.75x')
+    L += [r'\bottomrule', r'\end{tabular}', r'\end{table}', '']
+    PROV['tables'].update({
+        'tab:supp-savings-period-season': {'csv': 'S9_savings_by_period_and_season.csv', 'rows': 'every row'},
+        'tab:supp-savings-network': {'csv': 'S9_dn_savings_by_network.csv', 'rows': 'every row'},
+        'tab:supp-aging-selected': {'csv': 'S9_aging_selected_plan.csv', 'rows': 'every row'},
+        'tab:supp-aging-selected-pairs': {'csv': 'S9_aging_selected_plan_pairs.csv', 'rows': 'every row'},
+        'tab:supp-075': {'csv': 'S8_pairwise_comparisons.csv', 'rows': ', '.join(s['no'] for s in rows75)}})
+    PROV['v8_quantities'] = V8_QUANT
+    return '\n'.join(L) + '\n'
+
+
+# ---- V8: terminology of the paper, agreement with results_v2, main ---------------------------------------------------
+V8_TERMS = (('data-based', re.compile(r'data[- ]based', re.I)),
+            ('price-taker / price taker', re.compile(r'price[- ]taker', re.I)),
+            ('original submission', re.compile(r'original[- ]submission', re.I)),
+            ('old price label as a level', re.compile(r'\btwice\b|\bthree times\b|(?<![\d.])[23](?:\.0)?'
+                                                      r'(?:\$\\times\$|×|x\b)', re.I)))
+
+
+def v8_term_hits(text):
+    return [(name, m.group(0)) for name, rx in V8_TERMS for m in rx.finditer(text)]
+
+
+def v8_cmp_v2(out):
+    """every number of the v7 build is unchanged: the CSVs of this build against results_v2 (the CSVs of v6 and v7),
+    cell by cell, through the renamed columns."""
+    ref = os.path.join(DEFAULT_OUT, 'csv')
+
+    def rd(p):
+        with open(p, encoding='utf-8', newline='') as fh:
+            return list(csv.DictReader(fh))
+    pairs = [('S5_coordination_benchmark_starts.csv', 'S5_coordination_benchmark_starts.csv', None, {'arrangement'}),
+             ('S5_coordination_benchmark_networks.csv', 'S5_coordination_benchmark_networks.csv', None, {'arrangement'}),
+             ('S6_screening_half_base_prices.csv', 'S6_screening_data_based_prices.csv', None, set()),
+             ('S6_screening_base_prices.csv', 'S6_screening_twice_data_based_prices.csv', None, set())]
+    for mine, theirs, key, skip in pairs:
+        a, b = rd(os.path.join(out, 'csv', mine)), rd(os.path.join(ref, theirs))
+        bad = []
+        for i, (ra, rb) in enumerate(zip(a, b)):
+            for c, v in rb.items():
+                if c in skip:
+                    continue
+                if ra.get(V8_RENAME.get(c, c)) != v:
+                    bad.append((i, c, v, ra.get(V8_RENAME.get(c, c))))
+        check(f'v8_unchanged::{mine}', f'{mine}: every cell of {theirs} (results_v2) unchanged (renamed columns '
+              f'followed; names of the arrangements excepted)', len(a) == len(b) and not bad, bad[:10])
+    a = {r['row']: r for r in rd(os.path.join(out, 'csv', 'S7_evaluation_record.csv'))}
+    b = rd(os.path.join(ref, 'S7_evaluation_record.csv'))
+    bad = []
+    for rb in b:
+        ra = a.get(rb['row'])
+        if ra is None:
+            bad.append((rb['row'], 'missing'))
+            continue
+        for c, v in rb.items():
+            if c == 'in_paper_tables':
+                continue
+            if c == 'Pi_eur' and rb['model'] == 'Scenario set':
+                if ra['priced_interface_mismatch_eur'] != v or ra['Pi_eur'] != '':
+                    bad.append((rb['row'], c, v, ra['Pi_eur'], ra['priced_interface_mismatch_eur']))
+                continue
+            if ra.get(V8_RENAME.get(c, c)) != v:
+                bad.append((rb['row'], c, v, ra.get(V8_RENAME.get(c, c))))
+    check('v8_unchanged::S7_evaluation_record.csv', 'E1-E66: every cell of results_v2 unchanged (scenario-set Pi moved '
+          'to the priced interface mismatch column; the paper-table names excepted)', not bad and len(b) == 66, bad[:10])
+    a = {r['v7_no']: r for r in rd(os.path.join(out, 'csv', 'S8_pairwise_comparisons.csv'))}
+    b = rd(os.path.join(ref, 'S8_pairwise_comparisons.csv'))
+    bad, kept = [], 0
+    for rb in b:
+        ra = a.get(rb['no'])
+        if ra is None:
+            continue
+        kept += 1
+        for c in ('difference', 'difference_unit', 'relative_pct', 'V_pair_eur', 'nu_sum_eur', 'G_sum_eur',
+                  'A_sum_eur'):
+            if ra[c] != rb[c]:
+                bad.append((rb['no'], c, rb[c], ra[c]))
+        if rb['abs_dPi_eur'] != ra['abs_dPi_eur'] and not (ra['abs_dPi_eur'] == '' and rb['model'] == 'scenario set'):
+            bad.append((rb['no'], 'abs_dPi_eur', rb['abs_dPi_eur'], ra['abs_dPi_eur']))
+    check('v8_unchanged::S8_pairwise_comparisons.csv', 'every comparison kept from v7: difference, relative value and '
+          'terms unchanged (scenario-set |dPi| moved to the priced interface mismatch)', not bad and
+          kept == len(b) - len(V8_DROP), [kept, len(b), bad[:10]])
+
+
+def v8_compile_test(out, scratch):
+    os.makedirs(scratch, exist_ok=True)
+    wrapper = '\n'.join([r'\documentclass{article}', r'\usepackage[a4paper,margin=1in]{geometry}',
+                         r'\usepackage{booktabs}', r'\usepackage{longtable}', r'\usepackage{graphicx}',
+                         r'\usepackage{amsmath}', r'\usepackage{amssymb}', r'\usepackage{array}',
+                         r'\usepackage{caption}', r'\graphicspath{{' + os.path.abspath(os.path.join(out, 'figures'))
+                         + '/}}', r'\renewcommand{\thesection}{S\arabic{section}}',
+                         r'\renewcommand{\thetable}{S\arabic{table}}', r'\begin{document}', r'\setcounter{section}{4}']
+                        + [r'\input{' + os.path.abspath(os.path.join(out, f)) + '}' for f in
+                           ('s5.tex', 's6.tex', 's7.tex', 's8.tex', 's9.tex')] + [r'\end{document}', ''])
+    wp = os.path.join(scratch, 'wrapper.tex')
+    with open(wp, 'w') as fh:
+        fh.write(wrapper)
+    res = subprocess.run(['/opt/homebrew/bin/tectonic', '--only-cached', '--keep-logs', '--outdir', scratch, wp],
+                         capture_output=True, text=True)
+    log = open(os.path.join(scratch, 'wrapper.log'), encoding='utf-8', errors='replace').read() \
+        if os.path.isfile(os.path.join(scratch, 'wrapper.log')) else ''
+    errors = len(re.findall(r'^! ', log, re.M))
+    undef = re.findall(r"(?:Reference|Citation) `([^']+)' on page \d+ undefined", log)
+    overfull = [float(x) for x in re.findall(r'Overfull \\hbox \(([0-9.]+)pt too wide\)', log)]
+    info = {'exit_code': res.returncode, 'latex_errors': errors, 'undefined_references': sorted(set(undef)),
+            'overfull_hbox_pt': overfull, 'pages': re.findall(r'Output written on [^(]+\((\d+) pages?', log)}
+    check('compile_test', 'tectonic compiles the five fragments: exit 0, zero LaTeX errors, no undefined reference',
+          res.returncode == 0 and errors == 0 and not undef,
+          info if res.returncode == 0 else dict(info, stderr_tail=res.stderr[-1500:]))
+    return info
+
+
+def main_v8(a):
+    global NUM_HEAD
+    out = a.out or V8_OUT
+    if os.path.exists(out) and set(os.listdir(out)) - {'logs'}:
+        print(f'REFUSED: {out} exists and holds more than the logs directory; nothing written', flush=True)
+        return 2
+    print(f'git HEAD {subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}; '
+          f'v8 at {V8}', flush=True)
+    PROV['schema'] = 'supplement_v8_results_provenance_v1'
+    PROV['v8'] = {'manuscript_rev': V8, 'location_column_status': V8_LOCATION_STATUS}
+    ms_load()                                   # MS_HEAD: the record of the build, as v6 / v7
+    os.makedirs(os.path.join(out, 'csv'), exist_ok=True)
+    v8_base()
+    PROV['v8']['base_level_multiplier'] = dict(V8_BASE)
+    s5 = build_s5(out)
+    s6 = build_s6(out)
+    rows = build_s7(out)
+    compared = v4_agreement_s7()
+    write_s7_csv(out, compared)
+    s7 = v8_s7_latex(rows)
+    print(f'S5-S7 built: {len(rows)} rows', flush=True)
+    build_s8(out)
+    v8_s8_v7_numbering()
+    NUM_HEAD = V8                               # the paper at V8: numbering and every location
+    num_load()
+    v8_s8_transform()
+    s8 = v8_s8_csv_and_latex(out)
+    print(f'S8 built: {len(S8)} comparisons', flush=True)
+    s9 = build_s9(out)
+    print('S9 built', flush=True)
+    # quantities stated with the comparisons (v7, at MS_HEAD): located again at V8 where the paper still states them
+    for cid, anchor, w, val_, unit in (
+            ('sp_selected_nu', 'the range of $F$ over the last ten cycles of its scenario evaluation is 1.9', '1.9',
+             find_row(model='Scenario set', label=SEL)['nu_eur'], 'keur'),
+            ('sp_mismatch_max_low', 'The largest interface active-power mismatch settles at 110', '110',
+             min(r['interface_mismatch_max_kW'] for r in S7_ROWS if r['model'] == 'Scenario set'), 'kw'),
+            ('sp_mismatch_max_high', 'The largest interface active-power mismatch settles at 110', '124',
+             max(r['interface_mismatch_max_kW'] for r in S7_ROWS if r['model'] == 'Scenario set'), 'kw'),
+            ('sp_mismatch_rms_low', 'The largest interface active-power mismatch settles at 110', '2.6',
+             min(r['interface_mismatch_rms_kW'] for r in S7_ROWS if r['model'] == 'Scenario set'), 'kw'),
+            ('sp_mismatch_rms_high', 'The largest interface active-power mismatch settles at 110', '3.8',
+             max(r['interface_mismatch_rms_kW'] for r in S7_ROWS if r['model'] == 'Scenario set'), 'kw')):
+        v8_quant(cid, anchor, w, val_, unit, {'formula': 'S7 scenario-set rows'})
+    acc = ACCOUNTING_V2
+    for cid, anchor, w, key, unit in (
+            ('campaign_evaluations', 'The main computational campaign comprised 110 plan evaluations', '110',
+             '/blocks/a/totals/n_evaluations_run', 'x'),
+            ('campaign_runs', 'The main computational campaign comprised 110 plan evaluations', '30',
+             '/blocks/a/totals/n_launches', 'x'),
+            ('campaign_hours', 'The main computational campaign comprised 110 plan evaluations', '106.6',
+             '/blocks/a/totals/launch_wall_h_sum', 'x'),
+            ('completion_hours', 'Four further evaluations to complete', '4.4', '/blocks/c/totals/launch_wall_h_sum',
+             'x')):
+        v, p = src(acc, key)
+        v8_quant(cid, anchor, w, float(v), unit, p)
+    v, p = src(acc, '/blocks/c/totals/n_evaluations_run')
+    check('v8_completion_count', 'the completion block holds the four evaluations of S7 (Four further evaluations)',
+          v == 4 == sum(1 for r in S7_ROWS if r['_key'][0] == 'complete'), v)
+    for lvl, w in ((1.0, '665.2'), (1.5, '749.4'), (2.0, '812.0'), (3.0, '875.8')):
+        r = find_row(price=lvl, label=X0) if lvl != 2.0 else find_row(price=2.0, label=X0, fam='pilot')
+        v8_quant(f'x0_total_{lvl}', 'Without storage, total cost (M\\euro{})', w, r['F_eur'], 'meur',
+                 {'formula': f'F of S7 row {r["row"]}'})
+    for cid, anchor, w, val_, unit in (
+            ('bench_q_coordinated', '& 653.9 & ---   & 0.7', '653.9', BENCH_VALUES['q_coord'][0], 'meur'),
+            ('bench_q_independent', '& 744.8 & 90.9  & 808.3', '744.8',
+             [r for r in BENCH_VALUES['rows'] if r['arrangement'] == 'Price-taker NRF' and
+              r['lowest_of_starts'] == 'yes'][0]['Q_eur'], 'meur'),
+            ('bench_q_passive', '& 895.0 & 241.2 & 983.0', '895.0',
+             [r for r in BENCH_VALUES['rows'] if r['arrangement'] == 'Passive NRF' and
+              r['lowest_of_starts'] == 'yes'][0]['Q_eur'], 'meur'),
+            ('bench_curtailment_passive', '& 895.0 & 241.2 & 983.0', '983.0',
+             [r for r in BENCH_VALUES['rows'] if r['arrangement'] == 'Passive NRF' and
+              r['lowest_of_starts'] == 'yes'][0]['curtailed_res_GWh'], 'gwh')):
+        v8_quant(cid, anchor, w, val_, unit, {'formula': 'S5 rows (lowest start of each static arrangement)'})
+    for pid in ('C1', 'C2'):
+        s = [x for x in S8 if x['id'] == pid][0]
+        m_, e_ = f"{s['terms']['relative']:.0e}".split('e')
+        relw = f'{int(m_)}\\times10^{{{int(e_)}}}'
+        for anchor in ('coordinated operation costs exceed the corresponding centralized multi-period AC OPF costs',
+                       'The coordinated costs exceed the corresponding centralized costs by 16.7'):
+            n = num_locate('main.tex', anchor, relw)
+            check(f'v8_quantity::{pid}_relative:{n["line"]}', f'relative difference written as {relw}',
+                  n['entry'] is not None)
+            V8_QUANT.append({'id': f'{pid}_relative', 'value': s['terms']['relative'], 'written': relw,
+                             'line': n['line'], 'entry': n['entry'], 'agrees': n['entry'] is not None})
+    PROV['v8_quantities'] = V8_QUANT
+    texts = {}
+    for name, txt in (('s5.tex', s5), ('s6.tex', s6), ('s7.tex', s7), ('s8.tex', s8), ('s9.tex', s9)):
+        lead = ''.join(x + '\n' for x in S12_LAYOUT[V8][0]) if name == 's8.tex' else ''
+        assert txt.startswith(lead)
+        first, rest = txt[len(lead):].split('\n', 1)
+        txt = lead + first + '\n' + EURO_PROVIDE + '\n' + rest
+        texts[name] = txt
+        with open(os.path.join(out, name), 'w', encoding='utf-8') as fh:
+            fh.write(txt)
+        check(f'fragment_starts_with_section::{name}', 'fragment starts with \\section{', txt[len(lead):]
+              .startswith('\\section{'))
+        check(f'no_hard_coded_table_number::{name}', 'no hard-coded "Table S<n>"',
+              not re.search(r'(Table|Section|Sect\.|Figure)s?[~ ]?S\d', txt))
+        qp = quote_paren_faults(txt)
+        check(f'quotes_and_parentheses_balanced::{name}', 'every line balances its LaTeX quotes and parentheses',
+              not qp, qp[:10])
+    terminology_check(out)
+    hits = {n: v8_term_hits(t) for n, t in texts.items() if v8_term_hits(t)}
+    check('v8_terms_absent', 'no "data-based", "price-taker", "original submission" or old price label as a level in '
+          'any v8 fragment', not hits, hits)
+    v8_cmp_v2(out)
+    summary = {'s7_rows': len(rows), 's8_n': len(S8), 's8_new': sum(1 for s in S8 if s.get('v8_new')),
+               's8_dropped_from_v7': sorted(V8_DROP), 's6_rows': {str(k): len(v) - 1 for k, v in
+                                                                  S6_INFO['tables'].items()},
+               'location_column_status': V8_LOCATION_STATUS, 'v8_quantities': len(V8_QUANT)}
+    if a.compile_test:
+        summary['compile_test'] = v8_compile_test(out, a.compile_test)
+    GUARD.verify(0)
+    check('zero_solves', 'SolveProfileGuard verified at 0 solves; pickle blocked and never called',
+          GUARD.counts['permitted_solve'] == 0 and GUARD.counts['blocked_solve'] == 0 and
+          PICKLE_COUNTS == {'load': 0, 'loads': 0}, {'guard': GUARD.counts, 'pickle': PICKLE_COUNTS})
+    PROV['inputs']['files_sha256'] = dict(sorted(SHA.items()))
+    PROV['tables'].update({
+        'tab:supp-benchmark-starts': {'csv': 'S5_coordination_benchmark_starts.csv', 'rows': 'every row'},
+        'tab:supp-benchmark-networks': {'csv': 'S5_coordination_benchmark_networks.csv', 'rows': 'every row'},
+        'tab:supp-screening-half-base': {'csv': V8_S6_NAME[1.0], 'rows': 'every row'},
+        'tab:supp-screening-base': {'csv': V8_S6_NAME[2.0], 'rows': 'every row'},
+        'tab:supp-record-costs': {'csv': 'S7_evaluation_record.csv', 'cells': 'row, plan, aging/terminal_credit, '
+                                  'F_eur, I_eur, Q_eur, C_salvage_eur (k EUR)'},
+        'tab:supp-record-terms': {'csv': 'S7_evaluation_record.csv', 'cells': 'row, plan, k_star, nu_eur, Pi_eur, '
+                                  'A_eur, G_eur, gates_passed'},
+        'tab:supp-record-scenario': {'csv': 'S7_evaluation_record.csv', 'cells': 'interface_mismatch_max_kW, '
+                                     'interface_mismatch_rms_kW, interface_mismatch_max_dn_node, '
+                                     'priced_interface_mismatch_eur'},
+        'tab:supp-pairs': {'csv': 'S8_pairwise_comparisons.csv', 'cells': 'no, comparison + operands, difference, '
+                           'V_pair_eur or the terms, class, where_in_paper (provisional)'}})
+    PROV['summary'] = summary
+    PROV['formulas'] = {
+        'F': 'F = I + Q - C_Salvage (I + Q where the credit is not in the objective)',
+        'net_saving': 'net saving of the paper = F(no storage) - F(x) = -dF against no storage',
+        'price_level': 'paper level = record multiplier / base-level multiplier (2)',
+        'V_pair': 'V = nu(x) + nu(y) + |Pi(x) - Pi(y)| + G(x) + G(y) (search policy v_pair)',
+        'class_ev': 'frozen settled rule: |dF| >= R, V <= R/4, A(x) + A(y) <= R/2, limits pass; reporting: '
+                    'unresolved if ||dF| - R| <= 3000; improvement dF <= -R; worse dF >= R; else indistinguishable; '
+                    'indistinguishable and unresolved reported as not significant',
+        'class_step': 'same plan under two settings: resolved iff |difference| >= R + 3000, V <= R/4, limits met',
+        'class_exit': 'worse if dF >= R + allowance; candidate if dF <= -R + allowance; else unresolved; allowance = '
+                      'max(eps_F, delta_x + delta_0), delta = largest one-cycle change of F over the ten cycles ending '
+                      'at the stopping-rule cycle',
+        'value': 'Value = Q(no storage) - Q(x) + C_Salvage(x)'}
+    with open(os.path.join(out, 'provenance.json'), 'w', encoding='utf-8') as fh:
+        json.dump(PROV, fh, indent=1, sort_keys=True, default=str)
+        fh.write('\n')
+    n_ok = sum(1 for c in CHECKS if c['ok'])
+    with open(os.path.join(out, 'checks.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'schema': 'supplement_v8_results_checks_v1', 'n_checks': len(CHECKS), 'n_ok': n_ok,
+                   'all_ok': n_ok == len(CHECKS), 'summary': summary, 'checks': CHECKS}, fh, indent=1, sort_keys=True,
+                  default=str)
+        fh.write('\n')
+    print(f'checks {n_ok}/{len(CHECKS)}', flush=True)
+    print(json.dumps(summary, indent=1, default=str), flush=True)
+    return 0 if n_ok == len(CHECKS) else 3
+
+
+# ======================================================================================================================
 #  main
 # ======================================================================================================================
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=None, help=f'default {DEFAULT_OUT}; with --numbered-locations-at {V7_OUT}')
     ap.add_argument('--compile-test', default=None)
-    ap.add_argument('--numbered-locations-at', choices=sorted(NUM_EXPECTED), default=None,
+    ap.add_argument('--numbered-locations-at', choices=sorted(k for k in NUM_EXPECTED if k != '0094530'), default=None,
                     help='results_v3 (supplement v7): the S8 "Where in the paper" column as section and table numbers '
                          'of the paper at this Overleaf commit; every other output must equal results_v2 byte for byte')
+    ap.add_argument('--v8-at', choices=['0094530'], default=None,
+                    help='results_v4 (supplement v8 draft): relabelled price levels, the paper\'s wording, the added '
+                         'evaluations and comparisons, section S9 and Table S12\'s location column (provisional) at '
+                         'this Overleaf commit; excludes --numbered-locations-at')
     a = ap.parse_args()
-    global NUM_HEAD
+    global NUM_HEAD, V8
+    if a.v8_at:
+        if a.numbered_locations_at:
+            print('REFUSED: --v8-at excludes --numbered-locations-at; nothing written', flush=True)
+            return 2
+        V8 = a.v8_at
+        return main_v8(a)
     NUM_HEAD = a.numbered_locations_at
     out = a.out or (V7_OUT if NUM_HEAD else DEFAULT_OUT)
     if os.path.exists(out) and set(os.listdir(out)) - {'logs'}:

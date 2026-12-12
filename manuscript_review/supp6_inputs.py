@@ -115,6 +115,21 @@ pickle.load, pickle.loads = _blocked_load, _blocked_loads   # re-bound after the
 SCRIPT_REL = os.path.join('manuscript_review', 'supp6_inputs.py')
 # inputs_v2 (Sup-C2): euro sign in the LaTeX and the figure axes, figure legend = the drawing; parts/inputs/ kept
 OUT_DEFAULT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'inputs_v2')
+# ---- inputs_v3 (supplement v8 draft, the author's order of 2026-12-12; Planner rulings for the build): --v8-base-level
+# draws the flexibility-price figure (Fig. S2) and writes the flexibility rows of S1_market_scenarios.csv at the base
+# price level of the paper (1x) = the base-level evaluations' multiplier (read from the frozen phase specification of
+# the base-level search, never typed) x the arrays of the instances, with production's own arithmetic
+# (p515_s44_campaign_harness._scaled_cost_flex); S1 says so; the CSV states the level in a column. Every other output
+# (s2-s4, every other CSV and figure) is asserted byte-identical to inputs_v2. Off by default: the default run
+# reproduces inputs_v2 byte for byte.
+V8_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'inputs_v3')
+V8 = False
+V8_MULT_KEYS = ('/harness/by_depth/settled/entry_options/flex_price_multiplier',
+                '/harness/by_depth/exit/entry_options/flex_price_multiplier')
+V8_BASE_RECORD = os.path.join('data', 'SRP1', 'Results', 'P515S56', 'phase2x_ev_v2', 'launches', 'launch_006', 'evals',
+                              '241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x', 'evaluation_record.json')
+V8_SPOT = (('Spring', 0), '48.90', '97.80')     # the Planner's spot value (task W-v8a): expected 2025 profile, h00
+V8_CHANGED = {'s1.tex', 'csv/S1_market_scenarios.csv', 'figures/S1_flexibility_prices_2025.pdf'}
 EURO_PROVIDE = r'\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence'
 LAUNCH_LOGS = {'build_stdout.log', 'build_stderr.log'}
 
@@ -404,7 +419,7 @@ def resolve_out_dir(args):
         if out == REPO or out.startswith(REPO + os.sep):
             raise SystemExit('--out-dir must be outside the repository')
         return out, False
-    return os.path.join(REPO, OUT_DEFAULT), True
+    return os.path.join(REPO, V8_OUT if V8 else OUT_DEFAULT), True
 
 
 def v5_rows(name):
@@ -538,8 +553,28 @@ def build(out_dir):
 
     # ================================================================================================== S1 market
     mk_rows = bd_rows['appendices_B_D/B_market_prices.csv']
+    # v8: the base price level of the paper (1x) = multiplier m of the base-level evaluations x the instance arrays
+    v8m = None
+    if V8:
+        import p515_s44_campaign_harness as H      # stdlib + gate_result_io at import; only its arithmetic is used
+        mults = [jget(PHASE_SPEC, k) for k in V8_MULT_KEYS]
+        v8m = H.validate_flex_price_multiplier(mults[0][0])
+        rec_m, _ = jget(V8_BASE_RECORD, '/flex_price_multiplier')
+        _ck('v8: base price level = the multiplier of the base-level search (settled and exit depth agree) = the '
+            'multiplier recorded by the selected plan\'s base-level evaluation', len({v for v, _s in mults}) == 1
+            and float(rec_m) == v8m, [v for v, _s in mults], rec_m)
+
+        def v8_scale(A):
+            return H._scaled_cost_flex(A, v8m)
+        findings.append({'v8_base_level': {'multiplier': v8m, 'sources': [s for _v, s in mults] +
+                                           [{'path': V8_BASE_RECORD, 'sha256': _src(V8_BASE_RECORD),
+                                             'key': '/flex_price_multiplier'}],
+                                           'arithmetic': 'p515_s44_campaign_harness._scaled_cost_flex: '
+                                                         'np.asarray(A, dtype=np.float64) * m (production)'}})
+    lvl_txt = ('; flexibility rows: the profiles as provided by the data, which correspond to the 0.5x price level '
+               'of the paper (the base level, 1x, is these values multiplied by 2)') if V8 else ''
     add_csv('csv/S1_market_base_profiles.csv', ['price', 'season', 'base_profile'] + HOURS, mk_rows,
-            [('price', '', 'energy (wholesale) or flexibility (procurement)', [colsrc(market_xlsx, 'sheet names Energy / Flexibility')], None),
+            [('price', '', 'energy (wholesale) or flexibility (procurement)' + lvl_txt, [colsrc(market_xlsx, 'sheet names Energy / Flexibility')], None),
              ('season', '', 'representative day', [colsrc(market_xlsx, 'column Season')], None),
              ('base_profile', '', 'base profile of the data (1-3); not a model scenario', [colsrc(market_xlsx, 'column Scenario')], None)]
             + hour_cols('EUR/MWh', 'price of the base profile, 2025', [colsrc(market_xlsx, 'hour columns 0-23')]),
@@ -563,26 +598,57 @@ def build(out_dir):
             for price, kk in (('energy', 'energy'), ('flexibility', 'flex')):
                 key = ('market', kk, y, d)
                 A, w = sp_A(key), probs[key]
+                E = ev_A(key)
+                lv = []
+                if V8:                    # v8: flexibility at the base level (1x); energy prices are not scaled
+                    if kk == 'flex':
+                        A, E = v8_scale(A), v8_scale(E)
+                    lv = ['1x' if kk == 'flex' else '']
                 for s in range(N_SCEN):
-                    rows.append([str(y), d, price, f'scenario_{s + 1}', fmt(w[s])] + [fmt(v) for v in A[s]])
-                rows.append([str(y), d, price, 'expected', ''] + [fmt(v) for v in ev_A(key)])
-    add_csv('csv/S1_market_scenarios.csv', ['year', 'season', 'price', 'profile', 'probability'] + HOURS, rows,
+                    rows.append([str(y), d, price] + lv + [f'scenario_{s + 1}', fmt(w[s])] + [fmt(v) for v in A[s]])
+                rows.append([str(y), d, price] + lv + ['expected', ''] + [fmt(v) for v in E])
+    v8_cols = []
+    if V8:
+        v8_cols = [('price_level', '', 'flexibility rows: the base price level of the paper (1x), the arrays of the '
+                    'evaluation instances multiplied by 2 (as in the base-level evaluations); the levels 0.5x, 0.75x '
+                    'and 1.5x scale these values uniformly; energy rows: empty (wholesale prices are not scaled)',
+                    sp_read_src + [{'path': PHASE_SPEC, 'sha256': _src(PHASE_SPEC), 'key': V8_MULT_KEYS[0]}],
+                    'flexibility values = np.asarray(A, dtype=np.float64) * m, m = the base-level multiplier '
+                    '(production arithmetic, p515_s44_campaign_harness._scaled_cost_flex)')]
+    add_csv('csv/S1_market_scenarios.csv', ['year', 'season', 'price'] + [c[0] for c in v8_cols] +
+            ['profile', 'probability'] + HOURS, rows,
             [('year', '', 'representative year', sp_read_src, None),
              ('season', '', 'representative day', sp_read_src, None),
-             ('price', '', 'energy (wholesale) or flexibility (procurement, data-based)', sp_read_src, None),
-             ('profile', '', 'scenario_1..3 (market scenarios of the scenario set) or expected (expected-profile instance)', sp_read_src + ev_read_src, None),
+             ('price', '', 'energy (wholesale) or flexibility (procurement)' if V8 else
+              'energy (wholesale) or flexibility (procurement, data-based)', sp_read_src, None)] + v8_cols +
+            [('profile', '', 'scenario_1..3 (market scenarios of the scenario set) or expected (expected-profile instance)', sp_read_src + ev_read_src, None),
              ('probability', '', 'scenario probability (empty for the expected profile)', sp_read_src, None)]
             + hour_cols('EUR/MWh', 'price', sp_read_src + ev_read_src, mean_formula + ' (expected rows)'))
+    if V8:
+        (sd, sh), lo, hi = V8_SPOT
+        ev_spot = ev_A(('market', 'flex', FIG_YEAR, sd))[sh]
+        v8_spot = v8_scale(ev_A(('market', 'flex', FIG_YEAR, sd)))[sh]
+        _ck(f'v8: expected flexibility price, {FIG_YEAR} {sd} h{sh:02d}: {lo} at the instance level, {hi} at the base '
+            'level (the Planner\'s spot value)', f'{ev_spot:.2f}' == lo and f'{v8_spot:.2f}' == hi, [lo, hi],
+            [ev_spot, v8_spot])
+        _ck('v8: every flexibility value = multiplier x the instance value (bitwise, every row and hour)',
+            all(_bitwise(v8_scale(sp_A(('market', 'flex', y, d))), np.asarray(sp_A(('market', 'flex', y, d))) * v8m)
+                for y in YEARS for d in DAYS), True, None)
     fig_rel = {}
     for price, kk, ylabel, col in (('energy', 'energy', 'Wholesale energy price, [€/MWh]', 0),
                                     ('flexibility', 'flex', 'Flexibility price, [€/MWh]', 1)):
         panels = {d: [(price.capitalize(), sp_A(('market', kk, FIG_YEAR, d)), ev_A(('market', kk, FIG_YEAR, d)))]
                   for d in DAYS}
+        if V8 and kk == 'flex':      # v8: Fig. S2 at the base level (1x)
+            panels = {d: [(q, v8_scale(a), v8_scale(e))] for d, ((q, a, e),) in panels.items()}
         rel = f'figures/S1_{price}_prices_{FIG_YEAR}.pdf'
         plot_seasons(os.path.join(out_dir, rel), panels, ylabel, [(price.capitalize(), cm.tab10(col))])
         fig_rel[f'S1_{price}'] = rel
         prov_files[rel] = {'data': 'csv/S1_market_scenarios.csv', 'filter': f'year {FIG_YEAR}, price {price}',
                            'plotted': 'scenario_1..3 thin (dotted, dashed, dash-dotted), expected thick solid'}
+        if V8 and kk == 'flex':
+            prov_files[rel]['price_level'] = ('base level 1x = multiplier x the instance arrays (the values of the '
+                                              'CSV rows plotted)')
 
     # ================================================================================================== S2 TN
     def gens_from_json(n):
@@ -1386,14 +1452,21 @@ def build(out_dir):
         'The expected profiles used in the planning search are the probability-weighted means of the three market '
         'scenarios for each representative year, day and hour. '
         f'Figures~\\ref{{fig:supp-energy-prices}} and~\\ref{{fig:supp-flexibility-prices}} show the {FIG_YEAR} '
-        'scenarios and expected profiles. The flexibility prices shown are the data-based prices; evaluations at '
-        'multiples of the data-based prices scale them uniformly over all hours, days and years. '
+        + ('scenarios and expected profiles. The flexibility prices shown are the base prices of the case study '
+           '(1$\\times$): the profiles generated from the data correspond to the 0.5$\\times$ level, and the base '
+           'prices are these profiles multiplied by 2. The other price levels '
+           '(0.5$\\times$, 0.75$\\times$ and 1.5$\\times$) scale the base prices uniformly over all hours, days and '
+           'years; wholesale energy prices are not scaled. ' if V8 else
+           'scenarios and expected profiles. The flexibility prices shown are the data-based prices; evaluations at '
+           'multiples of the data-based prices scale them uniformly over all hours, days and years. ') +
         'The base profiles, the growth rates and the scenario and expected profiles of all representative years are '
         'provided as CSV files accompanying this supplement.',
         '',
         fig_env(fig_rel['S1_energy'], f'Wholesale energy prices of the market scenarios, {FIG_YEAR}. {sty}', 'fig:supp-energy-prices'),
         '',
-        fig_env(fig_rel['S1_flexibility'], f'Data-based flexibility procurement prices of the market scenarios, {FIG_YEAR}. {sty}',
+        fig_env(fig_rel['S1_flexibility'],
+                (f'Flexibility procurement prices of the market scenarios at the base level (1$\\times$), {FIG_YEAR}. {sty}'
+                 if V8 else f'Data-based flexibility procurement prices of the market scenarios, {FIG_YEAR}. {sty}'),
                 'fig:supp-flexibility-prices'), '', '\\clearpage', ''])
     s2 = '\n'.join([
         '\\section{Transmission network}', '\\label{sec:supp-s2}', '',
@@ -1533,7 +1606,13 @@ def build(out_dir):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--out-dir', help='scratch output directory OUTSIDE the repository (determinism checks)')
+    ap.add_argument('--v8-base-level', action='store_true',
+                    help=f'inputs_v3 (supplement v8 draft): Fig. S2 and the flexibility rows of S1_market_scenarios.csv '
+                         f'at the base price level (1x); default output {V8_OUT}; every other output byte-identical '
+                         f'to {OUT_DEFAULT}')
     args = ap.parse_args()
+    global V8
+    V8 = bool(args.v8_base_level)
     copies = GS.other_copies('supp6_inputs.py')
     if copies:
         _log(f'refused: another copy is running: {copies}')
@@ -1559,6 +1638,27 @@ def main():
     for rel in fig_rel.values():
         with open(os.path.join(out_dir, rel), 'rb') as h:
             prov_files[rel]['sha256'] = _sha_bytes(h.read())
+    if V8:      # inputs_v3: every output but the three v8 changes is byte-identical to inputs_v2
+        ref = os.path.join(REPO, OUT_DEFAULT)
+        outs = sorted(list(files) + list(fig_rel.values()))
+        refs = sorted(os.path.relpath(os.path.join(r, f), ref) for r, _d, fs in os.walk(ref) for f in fs
+                      if f not in LAUNCH_LOGS and f not in ('provenance.json', 'checks.json'))
+        _ck('v8: the output file set equals inputs_v2', outs == refs, refs, outs)
+        same, diff = [], []
+        for rel in outs:
+            with open(os.path.join(out_dir, rel), 'rb') as h:
+                a = h.read()
+            b = open(os.path.join(ref, rel), 'rb').read() if os.path.isfile(os.path.join(ref, rel)) else None
+            (same if a == b else diff).append(rel)
+        _ck('v8: every output except s1.tex, S1_market_scenarios.csv and the flexibility-price figure is byte-identical '
+            'to inputs_v2 (the energy-price figure and S1_market_base_profiles.csv included)', set(diff) == V8_CHANGED,
+            sorted(V8_CHANGED), sorted(diff))
+        findings.append({'v8_identical_to_inputs_v2': {'reference': OUT_DEFAULT, 'identical': same, 'changed': diff}})
+        dbs = [(n, m.start()) for n in ('s1.tex', 's2.tex', 's3.tex', 's4.tex')
+               for m in re.finditer(r'data-based|Data-based', files[n].decode('utf-8'))]
+        dbs += [(f'{rel} column {c["name"]}', 0) for rel, p in prov_files.items() for c in p.get('columns', [])
+                if re.search(r'data-based', c['description'], re.I)]
+        _ck('v8: no "data-based" in the fragments or the column descriptions', not dbs, [], dbs)
     guards = {'own': GUARD, 'gen_supplement': GS.GUARD, 'expected_profiles': AA.GUARD}
     gfail = {k: g.verify(0) for k, g in guards.items()}
     _ck('every armed guard at exactly 0 solves and 0 process launches', not any(gfail.values()), {}, gfail)

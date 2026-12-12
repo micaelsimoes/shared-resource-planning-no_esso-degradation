@@ -80,6 +80,11 @@ beside another copy of itself. Run it attached with both streams captured:
     numbers at Overleaf 6ecb61b, the S8 pages with narrower side margins; the title and the numbered supplement
     references read at 6ecb61b, whose expected map adds Section S4 and Sections S6-S8. Version 6 keeps its own
     configuration (V_ASSEMBLY[6]), so it regenerates byte for byte.
+  version 8 DRAFT (P5.15 S56 W-v8a, Overleaf 0094530): --v8-draft writes manuscript_review/supplement_v8_draft_0094530/
+    (or --out-dir, scratch): main_v6 on inputs_v3 + results_v4 (V_ASSEMBLY[8]): nine fragments (S9 new), figures from
+    both parts, the CSV set of v7 with the declared changes, renames and additions, the v8 term scan with its positive
+    control on v7's TeX, Sections S1-S8 / Table S5 / Figures S1-S2 at v7's numbers, the record
+    supplement_v8_draft_0094530_record.json with location_column_status (provisional). Never a version directory.
   ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
     again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
     reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
@@ -1369,7 +1374,7 @@ def v6_negative_control(texts, pats, own_names):
     return out
 
 
-def v6_supplement_tex(title):
+def v6_supplement_tex(title, fragments=V6_FRAGMENTS, front=V6_FRONT_MATTER):
     L = ['\\documentclass[a4paper]{article}',
          '\\usepackage[a4paper,margin=1in]{geometry}',
          '\\usepackage{booktabs}', '\\usepackage{longtable}', '\\usepackage{graphicx}', '\\usepackage{amsmath}',
@@ -1381,8 +1386,8 @@ def v6_supplement_tex(title):
          '\\renewcommand{\\thefigure}{S\\arabic{figure}}',
          '\\title{Supplementary material for:\\\\ ' + title + '}',
          '\\author{}', '\\date{}',
-         '\\begin{document}', '\\maketitle', '', V6_FRONT_MATTER, '\\tableofcontents', '']
-    for k, (_, frag) in enumerate(V6_FRAGMENTS):
+         '\\begin{document}', '\\maketitle', '', front, '\\tableofcontents', '']
+    for k, (_, frag) in enumerate(fragments):
         L += ['\\clearpage', f'\\input{{{frag[:-4]}}}']
     L += ['', '\\end{document}']
     return ('\n'.join(L) + '\n').encode('utf-8')
@@ -1435,6 +1440,148 @@ def v6_log_diagnostics(log, stderr):
     }
 
 
+# ======================================================================================================================
+#  Version 8 DRAFT (P5.15 S56 W-v8a, supplement v8 at Overleaf 0094530): main_v6 on inputs_v3 (Fig. S2 and the
+#  flexibility rows of S1_market_scenarios.csv at the base price level, 1x) and results_v4 (relabelled price levels, the
+#  paper's wording, the added evaluations and comparisons, Table S12's location column at 0094530 -- provisional -- and
+#  the new Section S9). Nine fragments; figures from both parts; the S9 figures' data CSVs from the results provenance.
+#  Written only to manuscript_review/supplement_v8_draft_0094530/ (or a scratch directory), never as a version
+#  directory: _version_records does not see it. Versions 6 and 7 keep their configuration and code path.
+# ======================================================================================================================
+V8_DRAFT_DIR = os.path.join(MR, 'supplement_v8_draft_0094530')
+V8_LOCATION_STATUS = 'provisional \u2014 Overleaf 0094530, map not yet confirmed'
+V8_FRAGMENTS = V6_FRAGMENTS + (('results', 's9.tex'),)
+V8_EXPECTED_COUNTS = {'section': 9, 'table': 17, 'figure': 21, 'csv': 32}   # v7 + S9: 5 tables, 9 figures, 8 CSVs
+V8_FILE_TEXT = {k: v for k, v in V6_FILE_TEXT.items() if not k.startswith('S6_')}
+V8_FILE_TEXT.update({
+    'S1_market_scenarios.csv': 'The three market scenarios (with their probabilities) and the expected profiles of the '
+                               'wholesale energy prices and of the flexibility prices at the base level (1x), for every '
+                               'representative year and day.',
+    'S6_screening_half_base_prices.csv': 'Screening results at half the base flexibility prices (0.5x), at the '
+                                         'stopping-rule depth: plan, investment cost, evaluated cost, difference from '
+                                         'the plan without storage, range, largest one-cycle step, error allowance '
+                                         'and class.',
+    'S6_screening_base_prices.csv': 'Screening results at the base flexibility prices (1x) (same columns).',
+    'S9_unit_operation.csv': 'Selected plan: stored energy and net active power of the unit, hour by hour, on the four '
+                             'representative days of 2030 and 2035, with the 10 % and 90 % limits of the available '
+                             'energy.',
+    'S9_displaced_flexibility.csv': 'Selected plan: downward flexibility procured hour by hour in the three ADNs, '
+                                    'without storage and with the unit, on the four representative days of 2025 and '
+                                    '2035, per ADN and summed.',
+    'S9_displaced_flexibility_daily.csv': 'Selected plan: downward flexibility displaced by the unit over each '
+                                          'representative day of 2025 and 2035, per ADN and in total.',
+    'S9_savings_by_period_and_season.csv': 'Selected plan against no storage: avoided DN flexibility cost and avoided '
+                                           'TN generation cost by planning period and season.',
+    'S9_dn_savings_by_network.csv': 'Selected plan against no storage: avoided DN flexibility cost by ADN and '
+                                    'planning period.',
+    'S9_aging_selected_plan.csv': 'Selected plan under the three aging settings and without terminal credit: costs, '
+                                  'savings against no storage, utilization and state of health.',
+    'S9_aging_selected_plan_pairs.csv': 'Selected plan: differences between the aging settings, with their numerical '
+                                        'variation and class.',
+    'S9_soh_selected_unit.csv': 'State of health of the selected unit at installation and at the end of each planning '
+                                'period under the three aging settings.',
+})
+V8_FRONT_MATTER = (
+    'This document is the supplementary material of the paper. '
+    'Sections~\\ref{sec:supp-s1}--\\ref{sec:supp-s3} give the data of the case study: the market prices, the '
+    'transmission network and the active distribution networks, each with the three scenarios and the expected '
+    'profiles used in the planning search. Section~\\ref{sec:supp-s4} lists the numerical settings of the evaluations. '
+    'Section~\\ref{sec:supp-benchmark} gives the coordination benchmark per solver start, '
+    'Section~\\ref{sec:supp-screening} the screening results at half the base flexibility prices (0.5$\\times$) and at '
+    'the base flexibility prices (1$\\times$), Section~\\ref{sec:supp-record} the record of every evaluation continued '
+    'to 300 coordination cycles, Section~\\ref{sec:supp-pairs} every difference reported in the paper with its '
+    'operands, numerical resolution terms and class, and Section~\\ref{sec:supp-selected-plan} the operation, the '
+    'savings and the aging results of the selected plan. Price levels are multiples of the base flexibility prices '
+    '(1$\\times$). Sections, tables and figures of this supplement are numbered with the prefix~S; all other '
+    'references are to the paper.\n\n'
+    'The machine-readable data behind every table and figure are provided as CSV files, at full precision, in the '
+    'accompanying data archive: the base profiles, growth rates, and scenario and expected profiles of all '
+    'representative years, the network data, the numerical settings, the benchmark, screening, evaluation-record '
+    'and comparison tables, and the data of the selected-plan figures and tables. The archive also contains a README '
+    'that describes every file and column with its unit, and a SHA-256 inventory of every file.\n')
+V8_README_CONVENTIONS = (
+    V6_README_CONVENTIONS[0], V6_README_CONVENTIONS[1], V6_README_CONVENTIONS[2],
+    '- Differences of F are the first minus the second; against no storage, the net saving of the paper, '
+    'F(0) - F(x), is the negative of the difference.',
+    '- Section S5 (coordination benchmark) was evaluated, as in the paper, for a single realization of the market and '
+    'operation scenarios (draw 0), at half the base flexibility prices (0.5x) and without shared storage. Its Q is the '
+    'operating cost only (no investment, no terminal credit); its costs are not comparable with those of Sections S6 '
+    'to S9.',
+    '- Price level: the flexibility prices as a multiple of the base flexibility prices of the paper (1x). The column '
+    'record_price_multiplier is the identifier recorded with each evaluation: the multiplier applied to the '
+    'flexibility-price profiles of the case-study files; price_level is that multiplier divided by 2.',
+    *V6_README_CONVENTIONS[5:],
+)
+# Section S1-S8, Table S5 and Figures S1-S2 keep the numbers of supplement v7 (the paper cites them by number)
+V8_KEEP_NUMBERS = tuple(('section', f'S{k}') for k in range(1, 9)) + (('table', 'S5'), ('figure', 'S1'),
+                                                                       ('figure', 'S2'))
+V8_V7_RECORD = os.path.join(MR, 'supplement_v7', 'supplement_v7_record.json')
+V8_V7_TEX = os.path.join(MR, 'supplement_v7')            # positive control of the v8 terminology scan (v7's TeX)
+# the terms the v8 wording must not use (task W-v8a fact 3); the same expressions as supp6_results.V8_TERMS
+V8_TERMS = (('data-based', re.compile(r'data[- ]based', re.I)),
+            ('price-taker / price taker', re.compile(r'price[- ]taker', re.I)),
+            ('original submission', re.compile(r'original[- ]submission', re.I)),
+            ('old price label as a level', re.compile(r'\btwice\b|\bthree times\b|(?<![\d.])[23](?:\.0)?'
+                                                      r'(?:\$\\times\$|\u00d7|x\b)', re.I)))
+# identifiers masked before the v8 term scan (exempt; every masked identifier that holds a term is listed)
+V8_IDENT_RX = re.compile(r'\\(?:label|ref|input|includegraphics|graphicspath)(?:\[[^\]]*\])?\{[^{}]*\}|'
+                         r'\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+(?:\.csv)?\b')
+# "Figures~S1 and~S2": the second number of a plural citation (V6_MS_REF_RX reads the first only)
+V8_MS_REF_AND_RX = re.compile(r'(Sections|Tables|Figures)~S\d+(?:,~?S\d+)*,?\s+and~(S\d+)')
+# the CSVs of v7 that v8 changes (declared), removes (renamed S6 files) and adds
+V8_CSV_CHANGED = ('S1_market_scenarios.csv', 'S5_coordination_benchmark_networks.csv',
+                  'S5_coordination_benchmark_starts.csv', 'S7_evaluation_record.csv', 'S8_pairwise_comparisons.csv')
+V8_CSV_REMOVED = ('S6_screening_data_based_prices.csv', 'S6_screening_twice_data_based_prices.csv')
+V8_CSV_ADDED = ('S6_screening_base_prices.csv', 'S6_screening_half_base_prices.csv', 'S9_aging_selected_plan.csv',
+                'S9_aging_selected_plan_pairs.csv', 'S9_displaced_flexibility.csv',
+                'S9_displaced_flexibility_daily.csv', 'S9_dn_savings_by_network.csv',
+                'S9_savings_by_period_and_season.csv', 'S9_soh_selected_unit.csv', 'S9_unit_operation.csv')
+V_ASSEMBLY[8] = {
+    'parts': {'inputs': 'inputs_v3', 'results': 'results_v4'}, 'ms_rev': '0094530',
+    # the citations of 0094530 (main.tex l. 1132, 1133, 1141, 1231, 2170, 2183): v7's map without Section S1, which
+    # 0094530 no longer cites by number, with Figures S1 and S2 (l. 1141)
+    'cited': {**{k: v for k, v in V_ASSEMBLY[7]['cited'].items() if k != ('section', 'S1')},
+              ('figure', 'S1'): 'fig:supp-energy-prices', ('figure', 'S2'): 'fig:supp-flexibility-prices'},
+    'superseded': {'inputs': 'inputs_v2', 'results': 'results_v3'},
+    'stage': 'P5.15 S56 W-v8a: supplement v8 DRAFT at Overleaf 0094530 (v7 on inputs_v3 and results_v4: price levels '
+             'of the paper, Fig. S2 at the base level, the added evaluations and comparisons, Section S9; Table S12 '
+             'locations provisional)',
+    'v8': True, 'fragments': V8_FRAGMENTS, 'counts': V8_EXPECTED_COUNTS, 'file_text': V8_FILE_TEXT,
+    'front': V8_FRONT_MATTER, 'conventions': V8_README_CONVENTIONS, 'fig_parts': ('inputs', 'results'),
+    'name_tag': 'v8_draft', 'record_name': 'supplement_v8_draft_0094530_record.json',
+    'location_column_status': V8_LOCATION_STATUS}
+
+
+def v8_term_scan(texts):
+    """[(file, line, term, match)] over the texts with identifiers masked, and the masked identifiers holding a term."""
+    hits, exempt = [], []
+    for name, text in texts:
+        for ln_no, ln in enumerate(text.splitlines(), 1):
+            for m in V8_IDENT_RX.finditer(ln):
+                for term, rx in V8_TERMS:
+                    if rx.search(m.group(0)):
+                        exempt.append({'file': name, 'line': ln_no, 'term': term, 'identifier': m.group(0)})
+            masked = V8_IDENT_RX.sub('IDENT', ln)
+            for term, rx in V8_TERMS:
+                for m in rx.finditer(masked):
+                    hits.append({'file': name, 'line': ln_no, 'term': term, 'match': m.group(0)})
+    return hits, exempt
+
+
+def v8_ms_and_refs(tex, by_kind_num, cited):
+    """The second numbers of plural citations ('Figures~S1 and~S2'), resolved like v6_ms_references."""
+    out = []
+    for i, ln in enumerate(tex.splitlines(), 1):
+        if ln.lstrip().startswith('%'):
+            continue
+        for m in V8_MS_REF_AND_RX.finditer(ln):
+            kind = V6_KIND_WORD[m.group(1)]
+            it = by_kind_num.get((kind, m.group(2)))
+            out.append({'line': i, 'cited': m.group(0), 'kind': kind, 'number': m.group(2),
+                        'resolves_to': it['label'] if it else None, 'expected': cited.get((kind, m.group(2)))})
+    return out
+
+
 def main_v6(out_dir, version, predecessor, canonical):
     """Version >= 6: assemble, compile, package. Everything is built in a temporary directory first; out_dir is written
     only when every check holds."""
@@ -1450,10 +1597,19 @@ def main_v6(out_dir, version, predecessor, canonical):
         return 1
     conf = V_ASSEMBLY[version]
     ms_rev = conf['ms_rev']
+    V8 = bool(conf.get('v8'))       # the v8 draft (V_ASSEMBLY[8]); versions 6 and 7 take the defaults below
+    fragments = conf.get('fragments', V6_FRAGMENTS)
+    counts = conf.get('counts', V6_EXPECTED_COUNTS)
+    file_text = conf.get('file_text', V6_FILE_TEXT)
+    front = conf.get('front', V6_FRONT_MATTER)
+    n_sec = counts['section']
     part_rel = {p: os.path.join(V6_PARTS, conf['parts'][p]) for p in ('inputs', 'results')}
-    frag_rel = [os.path.join(part_rel[p], f) for p, f in V6_FRAGMENTS]
-    fig_names = sorted(os.listdir(os.path.join(REPO, part_rel['inputs'], V6_FIG_DIR)))
-    fig_rel = [os.path.join(part_rel['inputs'], V6_FIG_DIR, f) for f in fig_names]
+    frag_rel = [os.path.join(part_rel[p], f) for p, f in fragments]
+    fig_by_part = {p: sorted(os.listdir(os.path.join(REPO, part_rel[p], V6_FIG_DIR)))
+                   for p in conf.get('fig_parts', ('inputs',))}
+    fig_src = {f: os.path.join(part_rel[p], V6_FIG_DIR, f) for p, fs in fig_by_part.items() for f in fs}
+    fig_names = sorted(fig_src)
+    fig_rel = [fig_src[f] for f in fig_names]
     csv_rel = {f: os.path.join(part_rel[p], 'csv', f) for p in ('inputs', 'results')
                for f in sorted(os.listdir(os.path.join(REPO, part_rel[p], 'csv')))}
     meta_rel = [os.path.join(part_rel[p], f) for p in ('inputs', 'results') for f in ('provenance.json', 'checks.json')]
@@ -1471,9 +1627,12 @@ def main_v6(out_dir, version, predecessor, canonical):
     for p in ('inputs', 'results'):
         check(f'{p} part: checks.json all_ok', pchk[p].get('all_ok') is True,
               {k: pchk[p].get(k) for k in ('n_checks', 'n_failed', 'n_ok')})
-    check('24 CSV files, prefixes S1-S8, no name in both parts', len(csv_rel) == V6_EXPECTED_COUNTS['csv'] and
-          all(re.fullmatch(r'S[1-8]_\w+\.csv', f) for f in csv_rel), sorted(csv_rel))
-    check('every CSV has a file description', set(V6_FILE_TEXT) == set(csv_rel), sorted(set(V6_FILE_TEXT) ^ set(csv_rel)))
+    check(f'{counts["csv"]} CSV files, prefixes S1-S{n_sec}, no name in both parts', len(csv_rel) == counts['csv'] and
+          all(re.fullmatch(r'S[1-%d]_\w+\.csv' % n_sec, f) for f in csv_rel), sorted(csv_rel))
+    if V8:
+        check('v8: no figure file name in both parts', sum(len(v) for v in fig_by_part.values()) == len(fig_src),
+              fig_by_part)
+    check('every CSV has a file description', set(file_text) == set(csv_rel), sorted(set(file_text) ^ set(csv_rel)))
     csv_bytes_ = {f: open(os.path.join(REPO, r), 'rb').read() for f, r in csv_rel.items()}
     columns, nrows = {}, {}
     for f in sorted(csv_rel):
@@ -1493,9 +1652,9 @@ def main_v6(out_dir, version, predecessor, canonical):
         check(f'{f}: every row has the header width', all(len(r) == len(header) for r in rows[1:]))
 
     # ---- fragments: structure, labels, no preamble, no hard-coded S numbers ------------------------------------------
-    frag_bytes = {f: open(os.path.join(REPO, r), 'rb').read() for (_, f), r in zip(V6_FRAGMENTS, frag_rel)}
+    frag_bytes = {f: open(os.path.join(REPO, r), 'rb').read() for (_, f), r in zip(fragments, frag_rel)}
     items, strays = [], []
-    for _, f in V6_FRAGMENTS:
+    for _, f in fragments:
         t = frag_bytes[f].decode('utf-8')
         check(f'{f}: no \\documentclass / \\usepackage / \\begin{{document}}',
               not re.search(r'\\documentclass|\\usepackage|\\begin\{document\}', t))
@@ -1509,18 +1668,21 @@ def main_v6(out_dir, version, predecessor, canonical):
     check('every caption and section has its label; no stray label', all(i['label'] for i in items) and not strays,
           strays)
     labels = [i['label'] for i in items]
-    check('labels unique across the eight fragments', len(labels) == len(set(labels)))
+    check(f'labels unique across the {({8: "eight", 9: "nine"})[len(fragments)]} fragments',
+          len(labels) == len(set(labels)))
     qp_missed = [t for t in V6_QP_PLANTS if not v6_quote_paren_faults(t)]
     check('quote / parenthesis balance check: every planted defect flagged (negative control)', not qp_missed, qp_missed)
-    check('front matter balances its LaTeX quotes and parentheses', not v6_quote_paren_faults(V6_FRONT_MATTER),
-          v6_quote_paren_faults(V6_FRONT_MATTER))
+    check('front matter balances its LaTeX quotes and parentheses', not v6_quote_paren_faults(front),
+          v6_quote_paren_faults(front))
     counters = {'section': 0, 'table': 0, 'figure': 0}
     for it in items:
         counters[it['kind']] += 1
         it['static_number'] = f'S{counters[it["kind"]]}'
-    check('8 sections, 12 tables, 12 figures', counters == {k: V6_EXPECTED_COUNTS[k] for k in counters}, counters)
+    check(f'{counts["section"]} sections, {counts["table"]} tables, {counts["figure"]} figures',
+          counters == {k: counts[k] for k in counters}, counters)
     used_figs = sorted(i['file'] for i in items if i['kind'] == 'figure')
-    check('the figures included are exactly the 12 figure files', used_figs == fig_names, [used_figs, fig_names])
+    check(f'the figures included are exactly the {counts["figure"]} figure files', used_figs == fig_names,
+          [used_figs, fig_names])
 
     # ---- manuscript: title, references -------------------------------------------------------------------------------
     ms_now, ms_parts = v6_ms_text(ms_rev), v6_ms_text(MS_PARTS_REV)
@@ -1528,7 +1690,7 @@ def main_v6(out_dir, version, predecessor, canonical):
     check(f'title identical at {MS_PARTS_REV} and {ms_rev}', title == v6_title(ms_parts.decode('utf-8')))
 
     # ---- assemble in a temporary directory and compile ---------------------------------------------------------------
-    tex_bytes = v6_supplement_tex(title)
+    tex_bytes = v6_supplement_tex(title, fragments, front)
     build = tempfile.mkdtemp(prefix='supp_v6_build_')
     try:
         os.makedirs(os.path.join(build, V6_FIG_DIR))
@@ -1582,6 +1744,22 @@ def main_v6(out_dir, version, predecessor, canonical):
     check(f'every numbered supplement reference in main.tex at {ms_rev} resolves as expected',
           all(r['resolves_to'] == r['expected'] and r['expected'] for x in ms_refs for r in x['numbered_refs']),
           [r for x in ms_refs for r in x['numbered_refs']])
+    v8_info = {}
+    if V8:
+        and_refs = v8_ms_and_refs(ms_now.decode('utf-8'), by_kind_num, conf['cited'])
+        check(f'v8: the second numbers of plural citations at {ms_rev} ("Figures~S1 and~S2") resolve as expected',
+              bool(and_refs) and all(r['resolves_to'] == r['expected'] and r['expected'] for r in and_refs), and_refs)
+        cited_seen = {(r['kind'], r['number']) for x in ms_refs for r in x['numbered_refs']} | \
+            {(r['kind'], r['number']) for r in and_refs}
+        check(f'v8: every expected citation occurs in main.tex at {ms_rev}', cited_seen == set(conf['cited']),
+              [sorted(cited_seen), sorted(conf['cited'])])
+        v7_map = {(m['kind'], m['number']): m['label'] for m in _json(V8_V7_RECORD)['map']}
+        kept = {f'{k} {n}': [v7_map.get((k, n)), by_kind_num.get((k, n), {}).get('label')] for k, n in V8_KEEP_NUMBERS}
+        check('v8: Sections S1-S8, Table S5 and Figures S1-S2 keep their v7 numbers (same label at the same number)',
+              all(a and a == b for a, b in kept.values()), kept)
+        v8_info['numbers_kept_from_v7'] = {'v7_record': V8_V7_RECORD, 'v7_record_sha256': _sha(V8_V7_RECORD),
+                                           'kept': kept}
+        v8_info['plural_citation_second_numbers'] = and_refs
 
     # ---- README, SHA256SUMS, zip -------------------------------------------------------------------------------------
     shown = {f: [] for f in csv_rel}
@@ -1604,7 +1782,8 @@ def main_v6(out_dir, version, predecessor, canonical):
         tab_csv.setdefault(lab, set()).add(f)
     for lab, t in prov['results']['tables'].items():
         tab_csv.setdefault(lab, set()).add(t['csv'])
-    fig_csv = {i['label']: {os.path.basename(prov['inputs']['files'][f'figures/{i["file"]}']['data'])}
+    fig_csv = {i['label']: {os.path.basename((prov['inputs']['files'].get(f'figures/{i["file"]}') or
+                                              prov['results'].get('figures', {})[i['file']])['data'])}
                for i in items if i['kind'] == 'figure'}
     for it in items:
         for f in sorted(tab_csv.get(it['label'], set()) | fig_csv.get(it['label'], set())):
@@ -1630,7 +1809,8 @@ def main_v6(out_dir, version, predecessor, canonical):
     P(f'# Supplementary data: "{title}"')
     P('')
     P('This archive holds the machine-readable data of the supplementary material of the paper. Each CSV file belongs '
-      'to one section of the supplementary material (file-name prefix S1 to S8) and gives the data of its tables and '
+      f'to one section of the supplementary material (file-name prefix S1 to S{n_sec}) and gives the data of its '
+      'tables and '
       'figures at full precision, together with the further data stated for each file. `SHA256SUMS.txt` lists the '
       'SHA-256 hash of every other file in the archive.')
     P('')
@@ -1643,7 +1823,7 @@ def main_v6(out_dir, version, predecessor, canonical):
     P('')
     P('## Conventions')
     P('')
-    for c in V6_README_CONVENTIONS:
+    for c in conf.get('conventions', V6_README_CONVENTIONS):
         P(c)
     P('')
     P('## Columns of each file')
@@ -1651,7 +1831,7 @@ def main_v6(out_dir, version, predecessor, canonical):
         P('')
         P(f'### `{f}`')
         P('')
-        P(f'Section {f[:2]} ({sec_title[f[:2]]}); shown in: {shown_in(f)}. {V6_FILE_TEXT[f]} '
+        P(f'Section {f[:2]} ({sec_title[f[:2]]}); shown in: {shown_in(f)}. {file_text[f]} '
           f'{nrows[f]} rows, {len(columns[f])} columns.')
         P('')
         P('| column | unit | definition |')
@@ -1674,7 +1854,7 @@ def main_v6(out_dir, version, predecessor, canonical):
     members['SHA256SUMS.txt'] = ''.join(f'{_sha_bytes(members[n])}  {n}\n' for n in sorted(members)).encode('utf-8')
     zbytes = build_zip(members)
     zsha = _sha_bytes(zbytes)
-    zname = f'{NAME_STEM}_v{version}_{zsha[:8]}.zip'
+    zname = f'{NAME_STEM}_{conf.get("name_tag", f"v{version}")}_{zsha[:8]}.zip'
     with zipfile.ZipFile(io.BytesIO(zbytes)) as z:
         infos = z.infolist()
         check('zip: entries sorted, 1980-01-01, mode 0644, stored, = members',
@@ -1689,7 +1869,7 @@ def main_v6(out_dir, version, predecessor, canonical):
     own = set(csv_rel) | {README_NAME, 'SHA256SUMS.txt'}
     pats = v6_scan_patterns(v6_def_names())
     texts = ([(V6_TEX, 'tex', tex_bytes.decode('utf-8'))] +
-             [(f, 'tex', frag_bytes[f].decode('utf-8')) for _, f in V6_FRAGMENTS] +
+             [(f, 'tex', frag_bytes[f].decode('utf-8')) for _, f in fragments] +
              [(README_NAME, 'readme', rd)] +
              [(f + ' (header)', 'csv header', csv_bytes_[f].decode('utf-8').split('\n', 1)[0]) for f in sorted(csv_rel)])
     hits = v6_scan(texts, pats, own)
@@ -1697,6 +1877,34 @@ def main_v6(out_dir, version, predecessor, canonical):
     ctrl = v6_negative_control(texts, pats, own)
     check('terminology negative control: every planted string caught', all(c['caught'] for c in ctrl),
           [c for c in ctrl if not c['caught']])
+    if V8:      # task W-v8a fact 3: the v8 terms, over every TeX part and the README; positive control on v7's TeX
+        v8_texts = [(n, t) for n, k, t in texts if k == 'tex'] + [(README_NAME, rd)]
+        v8_hits, v8_exempt = v8_term_scan(v8_texts)
+        check('v8 term scan (data-based, price-taker, original submission, old price labels as levels): 0 hits in '
+              'supplement.tex, the nine fragments and the README', not v8_hits, v8_hits[:50])
+        v7_texts = [(f, open(os.path.join(REPO, V8_V7_TEX, f), encoding='utf-8').read())
+                    for f in [V6_TEX] + [x for _, x in V6_FRAGMENTS]]
+        v7_hits, _ = v8_term_scan(v7_texts)
+        v7_count = {t: sum(h['term'] == t for h in v7_hits) for t, _ in V8_TERMS}
+        check('v8 term scan positive control: every term found in supplement v7\'s TeX', all(v7_count.values()),
+              v7_count)
+        csv_hits, csv_exempt = v8_term_scan([(f, csv_bytes_[f].decode('utf-8')) for f in sorted(csv_rel)])
+        v8_info['term_scan'] = {
+            'terms': [[t, rx.pattern] for t, rx in V8_TERMS], 'identifier_mask': V8_IDENT_RX.pattern,
+            'texts': [n for n, _ in v8_texts], 'hits': v8_hits, 'exempt_identifiers': v8_exempt,
+            'positive_control_v7': {'dir': V8_V7_TEX, 'files': {f: _sha(os.path.join(V8_V7_TEX, f))
+                                                                for f, _ in v7_texts},
+                                    'hits_per_term': v7_count, 'hits': v7_hits},
+            'csv_contents_information_only': {'hits': csv_hits, 'exempt_identifiers': csv_exempt}}
+        prev = {m['name']: m['sha256'] for m in _json(predecessor['record'])['members'] if m['name'].endswith('.csv')}
+        same = sorted(f for f in csv_rel if prev.get(f) == _sha_bytes(csv_bytes_[f]))
+        changed = sorted(f for f in csv_rel if f in prev and prev[f] != _sha_bytes(csv_bytes_[f]))
+        added, removed = sorted(set(csv_rel) - set(prev)), sorted(set(prev) - set(csv_rel))
+        check('v8: CSVs against the v7 data package: changed, added and removed exactly as declared; every other CSV '
+              'byte-identical', changed == sorted(V8_CSV_CHANGED) and added == sorted(V8_CSV_ADDED) and
+              removed == sorted(V8_CSV_REMOVED), {'changed': changed, 'added': added, 'removed': removed})
+        v8_info['csv_against_v7'] = {'predecessor_record': predecessor['record'], 'identical': same,
+                                     'changed': changed, 'added': added, 'removed': removed}
 
     # ---- guards, then write --------------------------------------------------------------------------------------------
     fails = GUARD.verify(0)
@@ -1754,7 +1962,12 @@ def main_v6(out_dir, version, predecessor, canonical):
         'out_dir': os.path.relpath(out_dir, REPO) if canonical else out_dir, 'canonical': canonical,
         'guards': {'solve_profile_guard': dict(GUARD.counts), 'verify_0': fails, 'pickle_calls': dict(PICKLE_COUNTS)},
     }
-    with open(os.path.join(out_dir, f'supplement_v{version}_record.json'), 'x', encoding='utf-8') as h:
+    if V8:
+        record['location_column_status'] = conf['location_column_status']
+        record['draft'] = True
+        record['v8'] = v8_info
+    with open(os.path.join(out_dir, conf.get('record_name', f'supplement_v{version}_record.json')), 'x',
+              encoding='utf-8') as h:
         h.write(GRIO.dumps(record, indent=1, sort_keys=True) + '\n')
     _log(f'wrote {zname} ({len(zbytes)} bytes) sha256 {zsha}')
     _log(f'wrote {V6_PDF} ({len(outs["pdf"])} bytes, {record["pdf"]["pages"]} pages) sha256 {record["pdf"]["sha256"]}')
@@ -1826,11 +2039,33 @@ def main():
     ap.add_argument('--regenerate-version', type=int,
                     help='with --out-dir only: write the committed version N (>= 2) again into the scratch directory, '
                          'predecessor = the committed record of N - 1 (byte-for-byte reproduction check)')
+    ap.add_argument('--v8-draft', action='store_true',
+                    help=f'the supplement v8 DRAFT at Overleaf 0094530 (V_ASSEMBLY[8]) into {V8_DRAFT_DIR}/, or into '
+                         f'--out-dir (scratch); predecessor = the committed v7 record; never a version directory')
     args = ap.parse_args()
     copies = other_copies('gen_supplement.py')
     if copies:
         _log(f'refused: another copy is running: {copies}')
         return 1
+    if args.v8_draft:
+        if args.force_new_version or args.regenerate_version is not None:
+            raise SystemExit('refused: --v8-draft excludes --force-new-version and --regenerate-version')
+        if args.out_dir:
+            out_dir = os.path.abspath(args.out_dir)
+            if out_dir == REPO or out_dir.startswith(REPO + os.sep):
+                raise SystemExit('refused: --out-dir must be outside the repository (scratch copies only)')
+            canonical = False
+        else:
+            out_dir, canonical = os.path.join(REPO, V8_DRAFT_DIR), True
+        recs = dict(_version_records())
+        with open(recs[7], encoding='utf-8') as h:
+            prev = json.load(h)
+        predecessor = {'version': 7, 'record': os.path.relpath(recs[7], REPO), 'zip': prev['zip']['name'],
+                       'zip_sha256': prev['zip']['sha256']}
+        if os.path.exists(out_dir) and set(os.listdir(out_dir)) - {LAUNCH_LOG}:
+            _log(f'refused: {out_dir} is not empty; an existing draft is never overwritten')
+            return 1
+        return main_v6(out_dir, 8, predecessor, canonical)
     out_dir, version, predecessor, canonical = resolve_out_dir(args)
     if os.path.exists(out_dir):
         extra = sorted(set(os.listdir(out_dir)) - {LAUNCH_LOG})

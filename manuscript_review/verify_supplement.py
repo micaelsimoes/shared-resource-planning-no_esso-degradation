@@ -53,6 +53,9 @@ It reads the zip (never the generator's code) and checks:
      (V10_EDITS_BY_VERSION[5], written here from the ruling); V12 (new, version >= 5): no '(fig:', '(tab:', '(app:',
      bare label, 'Appendix E' or 'Appendix B-D' in the generated half (CSV identifiers masked), the V10 stale patterns
      0, and no punctuation artefact beyond the predecessor's. Controls C23-C25 (v >= 5) are V12's negative controls.
+  --v8-draft (P5.15 S56 W-v8a): the supplement v8 draft at Overleaf 0094530 instead -- checks D0-D6 of main_v8_draft
+     (identity, parts, Fig. S2 at the base level, v7 numbers unchanged, trace of every changed or added number, the v8
+     term scan with its positive control, the new content); writes verify_supplement_v8_draft_result.json.
   Negative controls, in memory only: an altered cell of each kind must be caught where it was altered.
 Guards: SolveProfileGuard(permitted=()) before any project import, pickle.load / loads blocked; both verified at 0.
 Outputs (opened 'x', never overwritten): verify_supplement_v<N>_result.json (gate_result_io) and a summary on stdout.
@@ -1300,13 +1303,424 @@ def controls(E, BD, FZ, main_lines, w182d, sdir, members=None, version=1, rec=No
 
 
 # ======================================================================================================================
+#  The supplement v8 DRAFT (P5.15 S56 W-v8a; --v8-draft). Reads the draft directory, its zip and record, the parts'
+#  provenance and the files that provenance names -- never the generator's or the writers' code. Checks:
+#  D0 identity: the record's zip sha256 = the file's; entries sorted, 1980-01-01, 0644, stored; SHA256SUMS = every other
+#     entry; record members = zip; every file the record lists has its sha256; the location-column status and draft flag.
+#  D1 the CSVs of the zip = the parts' CSVs, byte for byte; the parts' files = the record's part inventory.
+#  D2 Fig. S2 at the base level: S1_market_scenarios.csv flexibility rows = 2 x v7's (every hour, exact float), energy
+#     rows unchanged, price_level 1x on flexibility rows; the multiplier read from the phase spec (settled and exit);
+#     the spot value 48.90 -> 97.80 (expected profile, 2025 Spring h00).
+#  D3 numbers of v7 unchanged: S6 (renamed files and columns), S7 rows E1-E66 (Pi of the scenario rows in the priced
+#     interface mismatch column), S8 rows by v7_no -- every number equal to v7's.
+#  D4 trace of every changed or added number (S6, S7 E67+, S8 new rows, S9): every non-empty numeric cell has a source;
+#     every named file exists with its recorded sha256; a direct key (JSON pointer or CSV row/column) is re-read and
+#     equals the cell (sign-flip formulas '-(...)'); differences F(x) - F(y) of S7 rows recomputed from the S7 CSV.
+#  D5 the v8 wording: 0 hits of data-based / price-taker / original submission / old price labels as levels in
+#     supplement.tex, the fragments and the README (identifiers masked, listed); positive control: each term in v7's TeX.
+#  D6 the new content: the sign sentence opens S6, S7, S8 and S9; S8 defines "resolved" and names the not-significant
+#     classes; Table S12's caption states the locations are provisional; S9 holds the B3 note, the no-credit net savings
+#     131.8 / 229.5 / 323.3 and the 0.75x rows; B3 cells sum to the totals; the record map keeps S1-S8, Table S5 and
+#     Figures S1-S2 at v7's labels.
+# ======================================================================================================================
+V8D_DIR = os.path.join(MR, 'supplement_v8_draft_0094530')
+V8D_RECORD = 'supplement_v8_draft_0094530_record.json'
+V8D_STATUS = 'provisional \u2014 Overleaf 0094530, map not yet confirmed'
+V8D_V7_DIR = os.path.join(MR, 'supplement_v7')
+V8D_SPEC = os.path.join('data', 'SRP1', 'Results', 'P515S56', 'phase2x_ev_v3', 'phase_spec_600bbceb.json')
+V8D_SPEC_KEYS = ('/harness/by_depth/settled/entry_options/flex_price_multiplier',
+                 '/harness/by_depth/exit/entry_options/flex_price_multiplier')
+V8D_RENAME = {'price_multiplier': 'record_price_multiplier', 'nu_exit_eur': 'largest_step_exit_eur'}
+V8D_S6 = {'S6_screening_data_based_prices.csv': 'S6_screening_half_base_prices.csv',
+          'S6_screening_twice_data_based_prices.csv': 'S6_screening_base_prices.csv'}
+V8D_TERMS = (('data-based', r'data[- ]based'), ('price-taker', r'price[- ]taker'),
+             ('original submission', r'original[- ]submission'),
+             ('old price label as a level', r'\btwice\b|\bthree times\b|(?<![\d.])[23](?:\.0)?(?:\$\\times\$|\u00d7|x\b)'))
+V8D_MASK = (r'\\(?:label|ref|input|includegraphics|graphicspath)(?:\[[^\]]*\])?\{[^{}]*\}|'
+            r'\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+(?:\.csv)?\b')
+V8D_SIGN = '$F(\\boldsymbol{0}) - F(\\boldsymbol{x})$'
+V8D_B3_NOTE = 'Cells sum to the totals before rounding; individual cells are not separately resolved'
+V8D_NO_CREDIT = ('131.8', '229.5', '323.3')
+
+
+def v8d_float(s):
+    try:
+        return float(s)
+    except (TypeError, ValueError):
+        return None
+
+
+def v8d_pointer(obj, ptr):
+    for part in ptr.split('/')[1:]:
+        part = part.replace('~1', '/').replace('~0', '~')
+        obj = obj[int(part)] if isinstance(obj, list) else obj[part]
+    return obj
+
+
+V8D_FILES = {}
+
+
+def v8d_file(path):
+    if path not in V8D_FILES:
+        full = os.path.join(REPO, path)
+        V8D_FILES[path] = open(full, 'rb').read() if os.path.isfile(full) else None
+    return V8D_FILES[path]
+
+
+def v8d_read(path, key):
+    """the value at a key of a source file: a JSON pointer, 'row N (0-based, after the header) column C' of a CSV, or
+    'row cycle N /pointer' of a per-cycle JSONL record (the line whose cycle is N)."""
+    b = v8d_file(path)
+    m = re.fullmatch(r'row (\d+) \(0-based, after the header\) column (\S+)', key)
+    if m:
+        return read_csv(b)[1][int(m.group(1))][m.group(2)]
+    m = re.fullmatch(r'row cycle (\d+) (/\S*)', key)
+    if m:
+        lines = [json.loads(ln) for ln in b.decode('utf-8').splitlines() if ln.strip()]
+        hit = [x for x in lines if x.get('cycle') == int(m.group(1))]
+        if len(hit) != 1:
+            raise KeyError(f'{len(hit)} lines with cycle {m.group(1)}')
+        return v8d_pointer(hit[0], m.group(2))
+    if key.startswith('/'):
+        return v8d_pointer(json.loads(b.decode('utf-8')), key)
+    raise KeyError(key)
+
+
+def v8d_walk(entry, found):
+    """every (path, sha256, key) and (eval_dir, files) source inside a provenance entry, recursively."""
+    if isinstance(entry, dict):
+        if isinstance(entry.get('path'), str) and isinstance(entry.get('sha256'), str):
+            found['files'].append((entry['path'], entry['sha256'], entry.get('key_path') or entry.get('key')))
+        if isinstance(entry.get('eval_dir'), str) and isinstance(entry.get('files_sha256'), dict):
+            for f, h in entry['files_sha256'].items():
+                found['files'].append((os.path.join(entry['eval_dir'], f), h, None))
+        for k, v in entry.items():
+            if k not in ('path', 'sha256'):
+                v8d_walk(v, found)
+    elif isinstance(entry, list):
+        for v in entry:
+            v8d_walk(v, found)
+
+
+def v8d_trace_cell(cell, entry, s7_F):
+    """(status, detail) of one numeric cell: direct (re-read equal), rows (recomputed), derived (sources hashed),
+    eval_dir (record files hashed), constant (a stated formula without source), or a fault."""
+    if not isinstance(entry, dict) or not entry:
+        return 'NO SOURCE', None
+    found = {'files': []}
+    v8d_walk(entry, found)
+    bad = []
+    for path, h, _k in found['files']:
+        b = v8d_file(path)
+        if b is None or _sha(b) != h:
+            bad.append([path, h, None if b is None else _sha(b)])
+    if bad:
+        return 'HASH MISMATCH', bad
+    x = v8d_float(cell)
+    key = entry.get('key_path') or entry.get('key')
+    if isinstance(entry.get('path'), str) and isinstance(key, str) and not entry.get('operands'):
+        try:
+            v = v8d_read(entry['path'], key)
+        except (KeyError, IndexError, ValueError) as e:
+            return 'KEY NOT FOUND', [entry['path'], key, str(e)]
+        f = str(entry.get('formula', ''))
+        v = v8d_float(v)
+        if v is not None and f.startswith('-('):
+            v = -v
+        if v is not None and x is not None and abs(v - x) <= 1e-9 * max(1.0, abs(x)):
+            return 'direct', None
+        if v is not None and x is not None and f.startswith('100'):
+            return 'derived', None          # a relative value of the re-read source (formula stated)
+        return 'VALUE DIFFERS', [entry['path'], key, v, cell]
+    rows = entry.get('rows')
+    if isinstance(rows, list) and len(rows) == 2 and str(entry.get('formula', '')).startswith('F('):
+        a, b = s7_F.get(rows[0]), s7_F.get(rows[1])
+        if a is None or b is None:
+            return 'ROWS NOT FOUND', rows
+        if abs((a - b) - x) <= 1e-6 * max(1.0, abs(x)):
+            return 'rows', None
+        return 'ROWS DIFFER', [rows, a - b, x]
+    if found['files']:
+        return ('eval_dir' if entry.get('eval_dir') else 'derived'), None
+    if isinstance(rows, list) and rows:
+        return 'derived', None              # a stated formula over S7 rows (e.g. a relative value or a component)
+    if entry.get('formula'):
+        return 'constant', entry['formula']
+    return 'NO SOURCE', entry
+
+
+def main_v8_draft(args):
+    sdir = os.path.join(REPO, args.supplement_dir) if not os.path.isabs(args.supplement_dir) else args.supplement_dir
+    odir = args.out_dir or sdir
+    out_json = os.path.join(odir, 'verify_supplement_v8_draft_result.json')
+    if os.path.exists(out_json):
+        _log(f'refused: {out_json} exists (never overwritten)')
+        return 1
+    res = {'stage': 'P5.15 S56 W-v8a: supplement v8 draft verifier (zero solves)',
+           'supplement_dir': sdir if os.path.isabs(args.supplement_dir) else args.supplement_dir}
+    # D0
+    rec = json.load(open(os.path.join(sdir, V8D_RECORD), encoding='utf-8'))
+    zb = open(os.path.join(sdir, rec['zip']['name']), 'rb').read()
+    with zipfile.ZipFile(io.BytesIO(zb)) as z:
+        infos = z.infolist()
+        members = {i.filename: z.read(i.filename) for i in infos}
+        meta_ok = [i.filename for i in infos] == sorted(members) and all(
+            i.date_time == (1980, 1, 1, 0, 0, 0) and i.external_attr == 0o100644 << 16 and
+            i.compress_type == zipfile.ZIP_STORED for i in infos)
+    sums = dict(reversed(ln.split('  ', 1)) for ln in members['SHA256SUMS.txt'].decode().splitlines())
+    files_bad = [f['name'] for f in rec['files'] if not os.path.isfile(os.path.join(sdir, f['name'])) or
+                 _sha(open(os.path.join(sdir, f['name']), 'rb').read()) != f['sha256']]
+    _ok(_sha(zb) == rec['zip']['sha256'] and meta_ok and
+        sums == {n: _sha(b) for n, b in members.items() if n != 'SHA256SUMS.txt'} and
+        {m['name']: m['sha256'] for m in rec['members']} == {n: _sha(b) for n, b in members.items()},
+        f'D0 zip {rec["zip"]["name"]} sha256 = record; {len(members)} entries sorted, dated, 0644, stored; SHA256SUMS '
+        f'and the record inventory = the entries')
+    _ok(not files_bad, f'D0 every file of the record present with its sha256 ({len(rec["files"])} files) {files_bad}')
+    _ok(rec.get('location_column_status') == V8D_STATUS and rec.get('draft') is True,
+        f'D0 record: location_column_status = {rec.get("location_column_status")!r}; draft {rec.get("draft")}')
+    res['D0'] = {'zip': rec['zip']['name'], 'zip_sha256': _sha(zb), 'entries': sorted(members),
+                 'files_bad': files_bad, 'location_column_status': rec.get('location_column_status')}
+    # D1
+    pdirs = rec['parts']['dirs']
+    part_csv = {}
+    for p, d in pdirs.items():
+        cd = os.path.join(REPO, d, 'csv')
+        for f in sorted(os.listdir(cd)):
+            part_csv[f] = open(os.path.join(cd, f), 'rb').read()
+    zcsv = {n: b for n, b in members.items() if n.endswith('.csv')}
+    inv_bad = [f for f, h in rec['parts']['files_sha256'].items()
+               if v8d_file(f) is None or _sha(v8d_file(f)) != h]
+    _ok(part_csv == zcsv and not inv_bad, f'D1 the {len(zcsv)} CSVs of the zip = the parts\' CSVs; the parts\' '
+                                          f'{len(rec["parts"]["files_sha256"])} files = the record inventory {inv_bad}')
+    prov = {p: json.load(open(os.path.join(REPO, d, 'provenance.json'), encoding='utf-8')) for p, d in pdirs.items()}
+    # v7's data package
+    v7rec = json.load(open(os.path.join(REPO, V8D_V7_DIR, 'supplement_v7_record.json'), encoding='utf-8'))
+    with zipfile.ZipFile(os.path.join(REPO, V8D_V7_DIR, v7rec['zip']['name'])) as z:
+        v7 = {n: z.read(n) for n in z.namelist() if n.endswith('.csv')}
+    # D2
+    spec = json.loads(v8d_file(V8D_SPEC).decode('utf-8'))
+    mults = [v8d_pointer(spec, k) for k in V8D_SPEC_KEYS]
+    m = float(mults[0])
+    _, r8, _ = read_csv(zcsv['S1_market_scenarios.csv'])
+    _, r7, _ = read_csv(v7['S1_market_scenarios.csv'])
+    hrs = [f'h{h:02d}' for h in range(24)]
+    key = lambda r: (r['year'], r['season'], r['price'], r['profile'])
+    k7 = {key(r): r for r in r7}
+    n_flex = n_en = 0
+    bad = []
+    for r in r8:
+        o = k7.get(key(r))
+        if o is None:
+            bad.append(['missing in v7', key(r)])
+            continue
+        if r['price'] == 'flexibility':
+            n_flex += 1
+            if r['price_level'] != '1x' or any(float(r[h]) != m * float(o[h]) for h in hrs):
+                bad.append(['flexibility', key(r)])
+        else:
+            n_en += 1
+            if r['price_level'] != '' or any(r[h] != o[h] for h in hrs):
+                bad.append(['energy', key(r)])
+    spot = [r for r in r8 if key(r) == ('2025', 'Spring', 'flexibility', 'expected')]
+    spot7 = k7.get(('2025', 'Spring', 'flexibility', 'expected'))
+    spot_ok = bool(spot) and f'{float(spot7["h00"]):.2f}' == '48.90' and f'{float(spot[0]["h00"]):.2f}' == '97.80'
+    _ok(mults[0] == mults[1] == 2.0 and not bad and len(r8) == len(r7) and n_flex and n_en and spot_ok,
+        f'D2 S1_market_scenarios.csv: multiplier {mults} (phase spec, settled and exit); {n_flex} flexibility rows = '
+        f'{m} x v7 (every hour, exact), {n_en} energy rows unchanged; spot 2025 Spring expected h00 '
+        f'{spot7 and spot7["h00"]} -> {spot and spot[0]["h00"]} {bad[:3]}')
+    res['D2'] = {'multiplier': mults, 'flex_rows': n_flex, 'energy_rows': n_en, 'faults': bad,
+                 'spot': [spot7 and spot7['h00'], spot and spot[0]['h00']]}
+    # D3
+    d3 = {}
+    for old, new in V8D_S6.items():
+        h7, a, _ = read_csv(v7[old])
+        h8, b, _ = read_csv(zcsv[new])
+        diff = [[i, c, x[c], y[V8D_RENAME.get(c, c)]] for i, (x, y) in enumerate(zip(a, b)) for c in h7
+                if x[c] != y[V8D_RENAME.get(c, c)]]
+        d3[new] = {'rows': [len(a), len(b)], 'differences': diff,
+                   'price_level': sorted({y['price_level'] for y in b})}
+    h7, a7, _ = read_csv(v7['S7_evaluation_record.csv'])
+    h8, a8, _ = read_csv(zcsv['S7_evaluation_record.csv'])
+    s7 = {r['row']: r for r in a8}
+    num_diff, txt_diff = [], []
+    for x in a7:
+        y = s7.get(x['row'])
+        for c in h7:
+            yc = V8D_RENAME.get(c, c)
+            yv = y[yc] if c != 'Pi_eur' else (y['Pi_eur'] or y['priced_interface_mismatch_eur'])
+            if x[c] == yv:
+                continue
+            (num_diff if v8d_float(x[c]) is not None or v8d_float(yv) is not None else txt_diff).append(
+                [x['row'], c, x[c], yv])
+    d3['S7_evaluation_record.csv'] = {'v7_rows': len(a7), 'v8_rows': len(a8),
+                                      'added_rows': [r['row'] for r in a8 if r['row'] not in {x['row'] for x in a7}],
+                                      'numeric_differences': num_diff, 'text_differences': txt_diff}
+    h7, b7, _ = read_csv(v7['S8_pairwise_comparisons.csv'])
+    h8, b8, _ = read_csv(zcsv['S8_pairwise_comparisons.csv'])
+    by7 = {r['no']: r for r in b7}
+    s8_diff = []
+    for y in b8:
+        if y['v7_no'] == 'new':
+            continue
+        x = by7[y['v7_no']]
+        for c in ('difference', 'relative_pct', 'V_pair_eur', 'nu_sum_eur', 'G_sum_eur', 'A_sum_eur'):
+            if x[c] != y[c]:
+                s8_diff.append([y['no'], y['v7_no'], c, x[c], y[c]])
+        if x['abs_dPi_eur'] != y['abs_dPi_eur'] and not (x['abs_dPi_eur'] and not y['abs_dPi_eur']):
+            s8_diff.append([y['no'], y['v7_no'], 'abs_dPi_eur', x['abs_dPi_eur'], y['abs_dPi_eur']])
+    dropped = sorted(set(by7) - {y['v7_no'] for y in b8})
+    d3['S8_pairwise_comparisons.csv'] = {'v7_rows': len(b7), 'v8_rows': len(b8), 'numeric_differences': s8_diff,
+                                         'v7_rows_dropped': dropped,
+                                         'new_rows': [y['no'] for y in b8 if y['v7_no'] == 'new']}
+    _ok(all(not d3[n]['differences'] and d3[n]['rows'][0] == d3[n]['rows'][1] for n in V8D_S6.values()) and
+        not num_diff and not s8_diff and all(r in s7 for r in [x['row'] for x in a7]),
+        f'D3 v7 numbers unchanged: S6 {[d3[n]["rows"] for n in V8D_S6.values()]} rows, 0 differing cells; S7 '
+        f'{len(a7)} v7 rows, {len(num_diff)} numeric differences ({len(txt_diff)} text cells relabelled), added '
+        f'{d3["S7_evaluation_record.csv"]["added_rows"]}; S8 {len(b8) - len(d3["S8_pairwise_comparisons.csv"]["new_rows"])} '
+        f'v7 rows, {len(s8_diff)} differences, dropped {dropped}')
+    res['D3'] = d3
+    # D4
+    s7_F = {r['row']: v8d_float(r['F_eur']) for r in a8}
+    # S6: renamed files, numbers unchanged (D3) -- the price level is the added number; S7 / S8: the added rows and
+    # the added columns of every row; S9: every row. The paper's own text (written_in_paper, where_in_paper) is not a
+    # record number: it is checked against the record by the writer and located in the paper by line.
+    scope = {f: set() for f in zcsv if f.startswith('S6_')}
+    scope.update({f: None for f in zcsv if f.startswith('S9_')})
+    scope['S7_evaluation_record.csv'] = set(d3['S7_evaluation_record.csv']['added_rows'])
+    scope['S8_pairwise_comparisons.csv'] = set(d3['S8_pairwise_comparisons.csv']['new_rows'])
+    d4, faults = {}, []
+    for f in sorted(scope):
+        _, rows, _ = read_csv(zcsv[f])
+        pr = prov['results']['csv'][f]['rows']
+        counts = {}
+        for i, (r, p) in enumerate(zip(rows, pr)):
+            rid = r.get('row') or r.get('no') or str(i)
+            in_scope = scope[f] is None or rid in scope[f]
+            for c, v in r.items():
+                if v == '' or v8d_float(v) is None or c in ('written_in_paper', 'where_in_paper', 'no', 'v7_no',
+                                                            'row'):
+                    continue
+                if not in_scope and c not in ('price_level', 'priced_interface_mismatch_eur'):
+                    continue
+                st, det = v8d_trace_cell(v, p.get(c), s7_F)
+                counts[st] = counts.get(st, 0) + 1
+                if st.isupper():
+                    faults.append([f, rid, c, v, st, det])
+        d4[f] = {'rows': len(rows), 'rows_in_scope': len(rows) if scope[f] is None else sorted(scope[f]),
+                 'cells': counts}
+    # the price level of every row = record_price_multiplier / the base multiplier of the phase spec, as 'Nx'
+    lv_bad, lv_n = [], 0
+    for f in sorted(zcsv):
+        _, rows, _ = read_csv(zcsv[f])
+        if rows and 'price_level' in rows[0] and 'record_price_multiplier' in rows[0]:
+            for r in rows:
+                if r['record_price_multiplier'] == '':
+                    continue
+                lv_n += 1
+                want = f'{float(r["record_price_multiplier"]) / m:g}x'
+                if r['price_level'] != want:
+                    lv_bad.append([f, r.get('row') or r.get('no'), r['record_price_multiplier'], r['price_level']])
+    _ok(not lv_bad and lv_n, f'D4 price_level = record_price_multiplier / {m} on {lv_n} rows {lv_bad[:5]}')
+    _ok(not faults and len(prov['results']['csv']) == sum(1 for f in zcsv if f[1] in '56789'),
+        f'D4 every changed or added number traced: '
+        f'{ {f: d["cells"] for f, d in d4.items()} }; {len(V8D_FILES)} source files hashed; faults {faults[:5]}')
+    res['D4'] = {'per_csv': d4, 'faults': faults, 'price_level_rows': lv_n, 'price_level_faults': lv_bad, 'source_files': {p: (_sha(b) if b else None)
+                                                                   for p, b in sorted(V8D_FILES.items())}}
+    # D5
+    texs = sorted(f for f in os.listdir(sdir) if f.endswith('.tex'))
+    texts = [(f, open(os.path.join(sdir, f), encoding='utf-8').read()) for f in texs] + \
+        [('README.md', members['README.md'].decode('utf-8'))]
+
+    def scan(texts_):
+        hits, exempt = [], []
+        for n, t in texts_:
+            for i, ln in enumerate(t.splitlines(), 1):
+                for mm in re.finditer(V8D_MASK, ln):
+                    exempt += [[n, i, term, mm.group(0)] for term, rx in V8D_TERMS if re.search(rx, mm.group(0), re.I)]
+                masked = re.sub(V8D_MASK, 'IDENT', ln)
+                hits += [[n, i, term, mm.group(0)] for term, rx in V8D_TERMS for mm in re.finditer(rx, masked, re.I)]
+        return hits, exempt
+    hits, exempt = scan(texts)
+    v7t = [(f, open(os.path.join(REPO, V8D_V7_DIR, f), encoding='utf-8').read())
+           for f in sorted(os.listdir(os.path.join(REPO, V8D_V7_DIR))) if f.endswith('.tex')]
+    h7_, _ = scan(v7t)
+    per7 = {t: sum(h[2] == t for h in h7_) for t, _ in V8D_TERMS}
+    _ok(not hits and all(per7.values()) and len(texs) == 10,
+        f'D5 term scan over {texs} + README.md: {len(hits)} hits {hits[:5]}; exempt identifiers {exempt}; positive '
+        f'control (v7 TeX) per term {per7}')
+    # negative controls, in memory: an altered traced cell is not 'direct'; a planted sentence holds every term once
+    _, s9r, _ = read_csv(zcsv['S9_aging_selected_plan.csv'])
+    pc = prov['results']['csv']['S9_aging_selected_plan.csv']['rows'][0]['F_eur']
+    c1 = v8d_trace_cell(repr(float(s9r[0]['F_eur']) + 1.0), pc, s7_F)[0]
+    c2 = sorted({h[2] for h in scan([('plant', 'at twice the data-based prices, the price-taker cost of the original '
+                                               'submission')])[0]})
+    c3 = sorted({h[2] for h in scan([('plant', 'at 2$\\times$ the prices')])[0]})
+    ctl = {'altered S9 cell (F + 1 EUR)': c1, 'planted terms': c2, 'planted 2x label': c3}
+    _ok(c1 == 'VALUE DIFFERS' and c2 == sorted(t for t, _ in V8D_TERMS) and c3 == ['old price label as a level'],
+        f'D4 / D5 negative controls caught: {ctl}')
+    res['controls'] = ctl
+    res['D5'] = {'texts': texs + ['README.md'], 'hits': hits, 'exempt_identifiers': exempt, 'v7_per_term': per7,
+                 'terms': [list(t) for t in V8D_TERMS], 'mask': V8D_MASK}
+    # D6
+    frag = {f: open(os.path.join(sdir, f), encoding='utf-8').read() for f in ('s6.tex', 's7.tex', 's8.tex', 's9.tex')}
+
+    def opens_with_sign(t):
+        paras = [p for p in re.split(r'\n\s*\n', t) if p.strip() and not p.lstrip().startswith(('\\section', '\\label',
+                                                                                                 '\\providecommand',
+                                                                                                 '\\newgeometry'))]
+        return bool(paras) and 'negative' in paras[0] and 'net saving' in paras[0] and V8D_SIGN in paras[0]
+    sign = {f: opens_with_sign(t) for f, t in frag.items()}
+    s8t = frag['s8.tex']
+    s8_ok = ('resolved means' in s8t and 'not significant' in s8t and '(indistinguishable)' in s8t and
+             '(unresolved)' in s8t and 'The locations in the paper are provisional.' in s8t)
+    s9t = frag['s9.tex']
+    s9_ok = V8D_B3_NOTE in s9t and all(v in s9t for v in V8D_NO_CREDIT) and '0.75$\\times$' in s9t
+    _, b3, _ = read_csv(zcsv['S9_savings_by_period_and_season.csv'])
+    b3_bad = [r for r in b3 if abs(sum(float(r[s]) for s in ('Spring_eur', 'Summer_eur', 'Autumn_eur', 'Winter_eur'))
+                                   - float(r['total_eur'])) > 1e-6 * max(1.0, abs(float(r['total_eur'])))]
+    _, net, _ = read_csv(zcsv['S9_dn_savings_by_network.csv'])
+    net_bad = [r for r in net if abs(sum(float(r[s]) for s in ('DN5_eur', 'DN7_eur', 'DN9_eur'))
+                                     - float(r['total_eur'])) > 1e-6 * max(1.0, abs(float(r['total_eur'])))]
+    mp = {(x['kind'], x['number']): x['label'] for x in rec['map']}
+    mp7 = {(x['kind'], x['number']): x['label'] for x in v7rec['map']}
+    keep = [(k, f'S{n}') for k, n in [('section', i) for i in range(1, 9)] + [('table', 5), ('figure', 1),
+                                                                              ('figure', 2)]]
+    keep_bad = [[k, mp.get(k), mp7.get(k)] for k in keep if mp.get(k) != mp7.get(k) or not mp.get(k)]
+    _ok(all(sign.values()) and s8_ok and s9_ok and not b3_bad and not net_bad and not keep_bad,
+        f'D6 sign sentence opens {sign}; S8 resolved / not-significant classes / provisional caption {s8_ok}; S9 B3 '
+        f'note, no-credit {V8D_NO_CREDIT}, 0.75x rows {s9_ok}; B3 rows summing {len(b3) - len(b3_bad)}/{len(b3)}, by '
+        f'network {len(net) - len(net_bad)}/{len(net)}; numbers kept from v7 {not keep_bad} {keep_bad}')
+    res['D6'] = {'sign_sentence': sign, 's8': s8_ok, 's9': s9_ok, 'b3_rows_not_summing': b3_bad,
+                 'network_rows_not_summing': net_bad, 'kept_numbers_bad': keep_bad}
+    g_fail = GUARD.verify(0) + A.GUARD.verify(0)
+    _ok(not g_fail and not any(PICKLE_COUNTS.values()) and not any(A.PICKLE_COUNTS.values()),
+        f'guards: {GUARD.counts} / W180a {A.GUARD.counts}; pickle {PICKLE_COUNTS} / {A.PICKLE_COUNTS}')
+    res.update({'guards': {'verifier': dict(GUARD.counts), 'w180a_module': dict(A.GUARD.counts), 'verify_0': g_fail,
+                           'pickle': dict(PICKLE_COUNTS)},
+                'verifier_sha256': A._sha(os.path.join(MR, 'verify_supplement.py')),
+                'git_head': A._git('rev-parse', 'HEAD'), 'failures': list(FAILS), 'verdict_pass': not FAILS})
+    os.makedirs(odir, exist_ok=True)
+    with open(out_json, 'x', encoding='utf-8') as h:
+        h.write(GRIO.dumps(res, indent=1, sort_keys=True) + '\n')
+    _log(f'wrote {out_json}')
+    _log(f'VERDICT: {"PASS" if not FAILS else "FAIL"} ({len(FAILS)} failures)')
+    return 0 if not FAILS else 3
+
+
+# ======================================================================================================================
 #  main
 # ======================================================================================================================
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--supplement-dir', default=os.path.join(MR, 'supplement'))
     ap.add_argument('--out-dir', help='where the result JSON goes (default: the supplement directory)')
+    ap.add_argument('--v8-draft', action='store_true',
+                    help=f'verify the supplement v8 draft (checks D0-D6); --supplement-dir defaults to {V8D_DIR}')
     args = ap.parse_args()
+    if args.v8_draft:
+        if args.supplement_dir == os.path.join(MR, 'supplement'):
+            args.supplement_dir = V8D_DIR
+        return main_v8_draft(args)
     sdir = os.path.join(REPO, args.supplement_dir) if not os.path.isabs(args.supplement_dir) else args.supplement_dir
     odir = args.out_dir or sdir
     # V0
