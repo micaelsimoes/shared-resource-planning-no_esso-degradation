@@ -914,3 +914,10 @@ Order: Launch A at new 0.5× (old record level 1.0): n5_y2030_p1_e4, n5_y2030_p1
 
 ## Search designation check (author, 2026-12-11) — read-only; Overleaf 0c72ad0
 - [x] Advisor review + Planner re-check → `P5_15_S56_SEARCH_DESIGNATION_REPORT.md`: not an instance/specialization of granular MADS (no mesh/frame parameter or update; acceptance at ΔF ≥ R with V/A/gates; screening at the stopping-rule depth); designation = derivative-free first-improvement local search over the discrete admissible set with a fixed user-defined neighborhood; cite Audet & Dennis 2001 (+ Audet & Hare 2017), 2019 MADS only as contrast; abstract and §2.3 sentences proposed; neighborhood wording items; `STEP4_DFO_METHOD.md` stale for S56 (OrthoMADS, adaptive poll sizes) → **STOP** (author wording)
+
+## Results restructuring material (author, 2026-12-12) — zero solves; Overleaf c47475d
+Parts A (confirmations from records) and B (figures/table from existing records) need no runs. Part C (selected plan under "No aging" / "Cycling aging only", 2 EV evaluations) only on the author's go-ahead — not launched. Part D (supplement build) no action.
+- [x] **A: record facts** — `p515_s56_results_facts.py`, `ms_results_facts_v1/` (facts.json e6265369, 244 facts, 142/142, guards 0); all quoted figures confirmed; SP components close at 162,958.25 + 21.37 € slack-penalty term; passive curtailment 983.0 GWh; base prices = 2 × the case arrays (scenario draws from the ATTEST-attributed workbook), not raw ATTEST
+- [x] **B: figures B1/B2, table B3** — `p515_s56_ms_figures_v2.py`, `ms_figures_v2/` (10 PDFs, 4 CSVs, 28/28, guards 0); B3 totals 845,364.86 / 230,627.25 € to the cent (Planner recomputed); ADN 5 = 322.8 of 845.4 k€ avoided flexibility
+- [x] Planner review + number audit + report `P5_15_S56_RESULTS_MATERIAL_REPORT.md` → **STOP**: decisions to the author — Part C go/no-go (terminal credit not like for like: no-aging TV 206.3 vs 51.1 k€), B1 layout, B2 scope (ADN 5 vs all three), base-price wording
+- [ ] **Part C** (2 EV evaluations, selected plan, no aging / cycling only) — **held for the author's go-ahead**
