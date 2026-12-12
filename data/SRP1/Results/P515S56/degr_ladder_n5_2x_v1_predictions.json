@@ -1,0 +1,62 @@
+{
+ "authority": "TASKS.md 'Author decisions on 27b86687 (2026-12-12)', Part C: selected plan n5_y2030_p1_e4 at record level 2.0 (paper 1x), EV model, 300 coordination cycles, three entries in one launch: (A) no_ageing, TV in objective; (B) cycling_only, TV in objective; (C) cycling_only, TV NOT in objective (no-credit). Baseline = settled record 241b04a8 (case-file ageing, TV in); x0 = 142a0289; no-credit baseline = phase2x_notv_v1 n5 record (fc268358). Predictions recorded by the Planner before any freeze; design reviewed by the Advisor 2026-12-12. Only M is must-hold; S1-S3 are sign predictions; the rest are RECORDED, NON-STOPPING (one launch; a failure is reported, not acted on).",
+ "basis": {
+  "baseline_ev_2x_settled": "F 811,825,206.34; I 944,672.09; gross 810,931,605.74; TV 51,071.49; terminal SoH 0.7743 (2030-34 end 0.8782); EFC/day 1.0676 / 0.9888; operating saving gross(x0) - gross = 1,076,004.71; net saving 182,404.11",
+  "no_credit_record": "phase2x_notv_v1 n5: I + gross = 811,875,798.34; net saving (no credit) 131,812.11; operating saving 1,076,484.20",
+  "tv_formula": "TV = d_T * c_E * rlf * E * (SoH_T - 0.7)/0.3, recovery 1, floor 0 (shared_energy_storage_data.py:958-999; xlsx Terminal Salvage of 241b04a8); rlf = 1/3 is calendar-based and not switched by ageing_enabled (Advisor, :1079-1086); TV(SoH_T = 1) = 51,071.49 / 0.24760779 = 206,259.63",
+  "energy_elasticity": "n5 e3.5 -> e4 operating saving 964.9 -> 1,076.0 kEUR (elasticity ~0.8; Advisor). Under no ageing E_av = 4 MWh vs 3.51 / 3.10; under cycling only E_av rises by ~1/0.927 per planning period (phi_cal^5 = 0.985^5 removed). The reference-unit ladder ratios (x1.137 / x1.265) are NOT used: they include release of a binding SoH floor, which n5's baseline does not have",
+  "relaxation_argument": "(A) and (B) relax the baseline feasible set for the same plan (larger E_av); (A) relaxes (B). Under the same objective a relaxation cannot raise the minimum; the throughput price on the credit (zero in A, c*SoH_T in B and baseline) is a small perturbation (re-optimising without TV moved I + gross by -479.49 EUR)"
+ },
+ "predictions": {
+  "M": {
+   "statement": "All three entries complete 300 coordination cycles; for each, the settled-rule checks against x0 hold as for the published EV comparisons, 5/5 physical limits, 0 unrecovered local failures; the TV flag reads back as specified per entry (kappa absent on C); in (A) D == 0 and SoH == 1 in every block.",
+   "evaluated_as": "evaluator checks per entry: cycles_run == 300, settled checks all true, limits 5/5, n_unrecovered == 0, tv_flag_readback == spec, (A) max|D| == 0 and max|SoH-1| <= 1e-9",
+   "on_failure": "certification status: report the uncertified form (Addendum 62) and carry on; harness fault or identity failure: stop and report"
+  },
+  "S1": {
+   "statement": "TV(A) = 206,259.63 EUR within relative 1e-6, and constant over all 300 cycles within relative 1e-6.",
+   "evaluated_as": "abs(TV_K(A)/206259.62538540162 - 1) <= 1e-6 and (max - min)/206259.63 <= 1e-6 over per_cycle_record TV",
+   "on_failure": "stop and report: the credit formula or the ageing switch does not behave as read in the code; the no-credit-by-identity value for (A) is then not valid"
+  },
+  "S2": {
+   "statement": "Operating saving does not fall as ageing is removed: gross(A) <= gross(B) + V_pair(A,B) and gross(B) <= gross(baseline) + V_pair(B,baseline).",
+   "evaluated_as": "gross values at 300 cycles with the evaluator's V_pair",
+   "on_failure": "report; a violation beyond V_pair means the throughput price or path effects dominate the relaxation -- Planner review before any manuscript sentence"
+  },
+  "S3": {
+   "statement": "No-credit ordering: net saving without credit (C) >= 131,812.11 - V_pair; and no-credit net saving (A) (= gross(x0) - gross(A) - I, by identity) >= (C) - V_pair.",
+   "evaluated_as": "margin_noTV per entry vs the no-credit record and vs each other",
+   "on_failure": "report; Planner review"
+  },
+  "P1": {
+   "statement": "Operating saving gross(x0) - gross: (B) in [1,100, 1,250] kEUR; (A) in [1,150, 1,350] kEUR (Advisor centres 1,165-1,200 and 1,220-1,290).",
+   "evaluated_as": "(812,007,610.45 - gross_K)/1e3",
+   "on_failure": "record"
+  },
+  "P2": {
+   "statement": "(B) terminal SoH in [0.84, 0.92] and TV(B) in [90, 160] kEUR (Advisor centres 0.885-0.901 and 127-138).",
+   "evaluated_as": "per_cohort_throughput['5']['2030|2035'].soh_cumul; TV_K",
+   "on_failure": "record"
+  },
+  "P3": {
+   "statement": "Net saving with credit: (A) in [411.6, 611.6] kEUR; (B) in [245.3, 465.3] kEUR; both resolved improvements over the baseline plan's 182.4 (difference >= R).",
+   "evaluated_as": "F(x0) - F_K(entry)",
+   "on_failure": "record"
+  },
+  "P4": {
+   "statement": "No-credit net saving (C) in [155, 305] kEUR (Advisor centre 220-255).",
+   "evaluated_as": "F(x0) - (I + gross_K(C))",
+   "on_failure": "record"
+  },
+  "P5": {
+   "statement": "Zero-solve structural check before launch: the ESSO credit expression for (A) depends only on SoH[2030, T]; throughput coefficients are (0, 0); D and SoH rows pin SoH to 1; credit evaluates to -206,259.63 at SoH = 1.",
+   "evaluated_as": "freeze-time check on a built ESSO model (no solve)",
+   "on_failure": "stop before launch; the argument for (A) without a no-credit run fails"
+  },
+  "T": {
+   "statement": "One launch at concurrency 3: wall <= 3.1 h; peak RSS <= 3.3 GiB per slot; <= 2.6 GiB written per evaluation.",
+   "evaluated_as": "wait4_rusage.json; du of the eval dirs",
+   "on_failure": "record"
+  }
+ }
+}
