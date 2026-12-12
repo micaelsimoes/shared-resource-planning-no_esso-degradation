@@ -1,0 +1,472 @@
+{
+ "caption": [
+  "State of health (SoH) of the selected unit (1 MVA / 4 MWh at node 5, installed in 2030) at installation and at the end of each planning period (2030\u20132034 and 2035\u20132039) under three aging settings: cycling and calendar aging, cycling aging only, and no aging; the dash-dotted line marks the minimum SoH, 0.70.",
+  "Expected-profile evaluations at the base flexibility prices (1\u00d7) after 300 coordination cycles; the SoH at the end of the second planning period is 0.774, 0.893 and 1.000, and the net saving F(0) \u2212 F(x), with the terminal value of the remaining capacity credited, is 182.4, 362.8 and 529.5 k\u20ac."
+ ],
+ "checks": [
+  {
+   "check": "N0 evaluator output: real mode, every check held",
+   "detail": [
+    false,
+    40,
+    0
+   ],
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "N1 soh_end == s56_cost_breakdown per_cohort_throughput soh_cumul per series and period (exact)",
+   "detail": {
+    "baseline": {
+     "equal": true,
+     "evaluator": [
+      0.8781702348107089,
+      0.7742823370594977
+     ],
+     "s56_cost_breakdown": [
+      0.8781702348107089,
+      0.7742823370594977
+     ]
+    },
+    "cycling_only": {
+     "equal": true,
+     "evaluator": [
+      0.9439350248036307,
+      0.8928752762057585
+     ],
+     "s56_cost_breakdown": [
+      0.9439350248036307,
+      0.8928752762057585
+     ]
+    },
+    "no_ageing": {
+     "equal": true,
+     "evaluator": [
+      1.0,
+      1.0
+     ],
+     "s56_cost_breakdown": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "N2 identity: eval key16 = the expected record per series and the dir name; one candidate key (the plan); model_variant as frozen; TV in the objective in all three",
+   "detail": {
+    "baseline": {
+     "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+     "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+     "eval_key16": "241b04a8d9d43881",
+     "expected_key16": "241b04a8d9d43881",
+     "model_variant": null,
+     "tv_in_objective": true
+    },
+    "cycling_only": {
+     "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+     "eval_dir": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1/launches/launch_001/evals/83636293ff524c31_n5_cycling_only",
+     "eval_key16": "83636293ff524c31",
+     "expected_key16": "83636293ff524c31",
+     "model_variant": {
+      "ageing_enabled": true,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 1.0,
+      "eol_retention_r": 0.8
+     },
+     "tv_in_objective": true
+    },
+    "no_ageing": {
+     "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+     "eval_dir": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1/launches/launch_001/evals/c52b52b11d972308_n5_no_ageing",
+     "eval_key16": "c52b52b11d972308",
+     "expected_key16": "c52b52b11d972308",
+     "model_variant": {
+      "ageing_enabled": false,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 0.985,
+      "eol_retention_r": 0.8
+     },
+     "tv_in_objective": true
+    }
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "N3 floor read-back (node 5 floor_row_lower) == 0.70 == the drawn line FSP.SOH_MIN_LINE",
+   "detail": {
+    "baseline": {
+     "floor_row_lower": 0.7,
+     "key_path": "/ess_ageing_verified_pre_run/readback_pre_run/per_node/5/readback/floor_row_lower"
+    },
+    "cycling_only": {
+     "floor_row_lower": 0.7,
+     "key_path": "/model_variant_readback_pre_run/per_node/5/readback/floor_row_lower"
+    },
+    "no_ageing": {
+     "floor_row_lower": 0.7,
+     "key_path": "/model_variant_readback_pre_run/per_node/5/readback/floor_row_lower"
+    }
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "N4 record terminal_soh_min_over_active_cohort_years == min of the plotted end-of-period values",
+   "detail": {
+    "baseline": {
+     "min_series": 0.7742823370594977,
+     "terminal_soh_min_over_active_cohort_years": 0.7742823370594977
+    },
+    "cycling_only": {
+     "min_series": 0.8928752762057585,
+     "terminal_soh_min_over_active_cohort_years": 0.8928752762057585
+    },
+    "no_ageing": {
+     "min_series": 1.0,
+     "terminal_soh_min_over_active_cohort_years": 1.0
+    }
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "N5 legend labels == manuscript_tables_v4 T3 row labels (same three aging settings)",
+   "detail": {
+    "T3": {
+     "baseline": "Cycling and calendar aging",
+     "cycling_only": "Cycling aging only",
+     "no_ageing": "No aging"
+    },
+    "drawn": {
+     "baseline": "Cycling and calendar aging",
+     "cycling_only": "Cycling aging only",
+     "no_ageing": "No aging"
+    }
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "N6 every plotted value inside the y limits",
+   "detail": {
+    "max": 1.0,
+    "min": 0.7742823370594977,
+    "ylim": [
+     0.56,
+     1.02
+    ]
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "W1 caption wording: two lines; contains \"base flexibility prices (1\u00d7)\", \"planning period\", \"300 coordination cycles\", \"net saving\"; none of \"reference flexibility price\", \"block\", \"K = 300\"",
+   "detail": {
+    "missing": [],
+    "retired_found": []
+   },
+   "figure": "w",
+   "ok": true
+  },
+  {
+   "check": "N7 deterministic PDF (drawn twice, equal sha256) and no clipped text",
+   "detail": {
+    "clipped": [],
+    "sha256": [
+     "c8722590b5b24a893a33f48e33ef4997cce101d23bbf60cae09b1af92cfc8de3",
+     "c8722590b5b24a893a33f48e33ef4997cce101d23bbf60cae09b1af92cfc8de3"
+    ]
+   },
+   "figure": "b",
+   "ok": true
+  }
+ ],
+ "clipping": {
+  "fig_soh_selected_unit_n5": []
+ },
+ "determinism": {
+  "fig_soh_selected_unit_n5": {
+   "equal": true,
+   "sha256_first": "c8722590b5b24a893a33f48e33ef4997cce101d23bbf60cae09b1af92cfc8de3",
+   "sha256_second": "c8722590b5b24a893a33f48e33ef4997cce101d23bbf60cae09b1af92cfc8de3"
+  }
+ },
+ "figure": {
+  "figure": "fig_soh_selected_unit_n5.pdf",
+  "floor": {
+   "legend": "Minimum SoH, 0.70",
+   "per_series_readback": {
+    "baseline": {
+     "floor_row_lower": 0.7,
+     "key_path": "/ess_ageing_verified_pre_run/readback_pre_run/per_node/5/readback/floor_row_lower"
+    },
+    "cycling_only": {
+     "floor_row_lower": 0.7,
+     "key_path": "/model_variant_readback_pre_run/per_node/5/readback/floor_row_lower"
+    },
+    "no_ageing": {
+     "floor_row_lower": 0.7,
+     "key_path": "/model_variant_readback_pre_run/per_node/5/readback/floor_row_lower"
+    }
+   },
+   "value": 0.7
+  },
+  "joining": "straight segments between end-of-period values (the reference figure convention); the model has end-of-period SoH only, so the segments are not modelled intra-period values",
+  "labels": {
+   "baseline": "Cycling and calendar aging",
+   "cycling_only": "Cycling aging only",
+   "no_ageing": "No aging"
+  },
+  "labels_cross_check": {
+   "key_path": "/tables[id=T3]/rows[*]/label",
+   "path": "data/SRP1/Results/P515S56/manuscript_tables_v4/tables.json",
+   "sha256": "026cd6201340e9d9b6f935972b6493819dc8787b706e95e05e27b1f078bc9111"
+  },
+  "net_saving_for_caption": {
+   "baseline": {
+    "I_eur": 944672.0860765042,
+    "TV_K_eur": 51071.49004881379,
+    "net_saving_no_credit_eur": 131332.61963367462,
+    "net_saving_with_credit_eur": 182404.10968244076,
+    "operating_saving_eur": 1076004.7057101727,
+    "source": {
+     "key_path": "/table[row=baseline]/net_saving_with_credit | net_saving_no_credit",
+     "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json",
+     "sha256": "80412e35b002d518d5f9797249a949fdba00046f200d23b973ed7fc6f008b2f3"
+    }
+   },
+   "cycling_only": {
+    "I_eur": 944672.0860765042,
+    "TV_K_eur": 132607.9407210187,
+    "net_saving_no_credit_eur": 230190.52474665642,
+    "net_saving_with_credit_eur": 362798.4654676914,
+    "operating_saving_eur": 1174862.6108231544,
+    "source": {
+     "key_path": "/table[row=n5_cycling_only]/net_saving_with_credit | net_saving_no_credit",
+     "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json",
+     "sha256": "80412e35b002d518d5f9797249a949fdba00046f200d23b973ed7fc6f008b2f3"
+    }
+   },
+   "no_ageing": {
+    "I_eur": 944672.0860765042,
+    "TV_K_eur": 206259.62538540165,
+    "net_saving_no_credit_eur": 323288.5556843281,
+    "net_saving_with_credit_eur": 529548.1810697317,
+    "operating_saving_eur": 1267960.641760826,
+    "source": {
+     "key_path": "/table[row=n5_no_ageing]/net_saving_with_credit | net_saving_no_credit",
+     "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json",
+     "sha256": "80412e35b002d518d5f9797249a949fdba00046f200d23b973ed7fc6f008b2f3"
+    }
+   }
+  },
+  "series": [
+   {
+    "arm": "baseline",
+    "eval_key16": "241b04a8d9d43881",
+    "label": "Cycling and calendar aging",
+    "soh": [
+     1.0,
+     0.8781702348107089,
+     0.7742823370594977
+    ],
+    "sources": [
+     {
+      "cross_check": {
+       "key_path": "/per_cohort_throughput/5/2030|2030/soh_cumul",
+       "path": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/s56_cost_breakdown.json",
+       "sha256": "639364a80c8ffd500ae27ab3e42c215063e389f8c3932e6ea93ec83bf23e3b7e",
+       "value": 0.8781702348107089
+      },
+      "key_path": "/table[0]/per_period/2030/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json",
+      "planning_period": "2030-34",
+      "sha256": "80412e35b002d518d5f9797249a949fdba00046f200d23b973ed7fc6f008b2f3",
+      "value": 0.8781702348107089,
+      "x_year": 2035
+     },
+     {
+      "cross_check": {
+       "key_path": "/per_cohort_throughput/5/2030|2035/soh_cumul",
+       "path": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/s56_cost_breakdown.json",
+       "sha256": "639364a80c8ffd500ae27ab3e42c215063e389f8c3932e6ea93ec83bf23e3b7e",
+       "value": 0.7742823370594977
+      },
+      "key_path": "/table[0]/per_period/2035/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json",
+      "planning_period": "2035-39",
+      "sha256": "80412e35b002d518d5f9797249a949fdba00046f200d23b973ed7fc6f008b2f3",
+      "value": 0.7742823370594977,
+      "x_year": 2040
+     }
+    ],
+    "x2030_point": {
+     "definition": "initial value of the cohort SoH chain (prev_soh = 1.00 at y == y_inv, shared_energy_storage_data.py); installation, start of 2030",
+     "value": 1.0
+    },
+    "x_year": [
+     2030,
+     2035,
+     2040
+    ]
+   },
+   {
+    "arm": "cycling_only",
+    "eval_key16": "83636293ff524c31",
+    "label": "Cycling aging only",
+    "soh": [
+     1.0,
+     0.9439350248036307,
+     0.8928752762057585
+    ],
+    "sources": [
+     {
+      "cross_check": {
+       "key_path": "/per_cohort_throughput/5/2030|2030/soh_cumul",
+       "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1/launches/launch_001/evals/83636293ff524c31_n5_cycling_only/s56_cost_breakdown.json",
+       "sha256": "b441eded7a097e144cfd9ceeaf80b37d4256e91f307b645d8f633e809f639262",
+       "value": 0.9439350248036307
+      },
+      "key_path": "/table[4]/per_period/2030/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json",
+      "planning_period": "2030-34",
+      "sha256": "80412e35b002d518d5f9797249a949fdba00046f200d23b973ed7fc6f008b2f3",
+      "value": 0.9439350248036307,
+      "x_year": 2035
+     },
+     {
+      "cross_check": {
+       "key_path": "/per_cohort_throughput/5/2030|2035/soh_cumul",
+       "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1/launches/launch_001/evals/83636293ff524c31_n5_cycling_only/s56_cost_breakdown.json",
+       "sha256": "b441eded7a097e144cfd9ceeaf80b37d4256e91f307b645d8f633e809f639262",
+       "value": 0.8928752762057585
+      },
+      "key_path": "/table[4]/per_period/2035/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json",
+      "planning_period": "2035-39",
+      "sha256": "80412e35b002d518d5f9797249a949fdba00046f200d23b973ed7fc6f008b2f3",
+      "value": 0.8928752762057585,
+      "x_year": 2040
+     }
+    ],
+    "x2030_point": {
+     "definition": "initial value of the cohort SoH chain (prev_soh = 1.00 at y == y_inv, shared_energy_storage_data.py); installation, start of 2030",
+     "value": 1.0
+    },
+    "x_year": [
+     2030,
+     2035,
+     2040
+    ]
+   },
+   {
+    "arm": "no_ageing",
+    "eval_key16": "c52b52b11d972308",
+    "label": "No aging",
+    "soh": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sources": [
+     {
+      "cross_check": {
+       "key_path": "/per_cohort_throughput/5/2030|2030/soh_cumul",
+       "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1/launches/launch_001/evals/c52b52b11d972308_n5_no_ageing/s56_cost_breakdown.json",
+       "sha256": "07c4ec53f09760af7d0453cfcc580213dea6d9e693c0b84c4817191e901e28d2",
+       "value": 1.0
+      },
+      "key_path": "/table[3]/per_period/2030/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json",
+      "planning_period": "2030-34",
+      "sha256": "80412e35b002d518d5f9797249a949fdba00046f200d23b973ed7fc6f008b2f3",
+      "value": 1.0,
+      "x_year": 2035
+     },
+     {
+      "cross_check": {
+       "key_path": "/per_cohort_throughput/5/2030|2035/soh_cumul",
+       "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1/launches/launch_001/evals/c52b52b11d972308_n5_no_ageing/s56_cost_breakdown.json",
+       "sha256": "07c4ec53f09760af7d0453cfcc580213dea6d9e693c0b84c4817191e901e28d2",
+       "value": 1.0
+      },
+      "key_path": "/table[3]/per_period/2035/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json",
+      "planning_period": "2035-39",
+      "sha256": "80412e35b002d518d5f9797249a949fdba00046f200d23b973ed7fc6f008b2f3",
+      "value": 1.0,
+      "x_year": 2040
+     }
+    ],
+    "x2030_point": {
+     "definition": "initial value of the cohort SoH chain (prev_soh = 1.00 at y == y_inv, shared_energy_storage_data.py); installation, start of 2030",
+     "value": 1.0
+    },
+    "x_year": [
+     2030,
+     2035,
+     2040
+    ]
+   }
+  ]
+ },
+ "finished_utc": "2026-12-12T14:04:18.433358+00:00",
+ "git_head": "389fd88894263efcd7c7208341776c92128d693c",
+ "guards": {
+  "build_counts": {
+   "Model.__init__": 0
+  },
+  "ms1_build_counts": {
+   "Model.__init__": 0
+  },
+  "ms1_pickle_counts": {
+   "Unpickler": 0,
+   "load": 0,
+   "loads": 0
+  },
+  "ms1_solve_guard_verify": [],
+  "pickle_counts": {
+   "Unpickler": 0,
+   "load": 0,
+   "loads": 0
+  },
+  "solve_guard_counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "solve_guard_verify": []
+ },
+ "instance": {
+  "K": 300,
+  "eval_dirs": {
+   "baseline": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+   "cycling_only": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1/launches/launch_001/evals/83636293ff524c31_n5_cycling_only",
+   "no_ageing": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1/launches/launch_001/evals/c52b52b11d972308_n5_no_ageing"
+  },
+  "flex_price_multiplier": 2.0,
+  "paper_price_level": "1x",
+  "plan": "n5_y2030_p1_e4"
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "n_checks": 9,
+ "n_failed": 0,
+ "objective_convention": "the figure shows SoH (-) only; the caption net savings are EUR of total discounted planning cost at K = 300, 2 %, F = I + gross - TV, net saving = F(0) - F(x)",
+ "schema": "p515_s56_ms_figures_v4",
+ "script_sha256": "23cce3bba4d5fa8ddb10bda3457949b0944d7ff509812c84c2b4535b441bb69f",
+ "started_utc": "2026-12-12T14:04:17.866622+00:00",
+ "style": {
+  "mode": "--us (implies --v2)",
+  "module": "manuscript_review/fig_storage_profiles.py",
+  "soh": "draw_soh_n5 (p515_s56_ms_figures.draw_soh_t3 with x = 2030, 2035, 2040)"
+ },
+ "task": "P5.15 S56 author item 1c (2026-12-12): selected-unit SoH",
+ "written": {
+  "fig_soh_selected_unit_n5.pdf": "c8722590b5b24a893a33f48e33ef4997cce101d23bbf60cae09b1af92cfc8de3"
+ }
+}
