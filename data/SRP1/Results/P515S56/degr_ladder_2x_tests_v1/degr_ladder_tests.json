@@ -1,0 +1,531 @@
+{
+ "author_command": "cd /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/degr_ladder_2x_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_degr_ladder.py --run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+ "checks": [
+  {
+   "check": "two entries, labels unit_no_ageing / unit_cycling_only, one block of 2, k_pilot 300",
+   "detail": {
+    "blocks": [
+     [
+      "unit_no_ageing",
+      "unit_cycling_only"
+     ]
+    ],
+    "labels": [
+     "unit_no_ageing",
+     "unit_cycling_only"
+    ]
+   },
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "no_ageing: options = the 2x settled options + exactly the model_variant",
+   "detail": [
+    "model_variant"
+   ],
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "no_ageing: eval key = the D1a keys.json key",
+   "detail": [
+    "2885372a6cee37ef",
+    "2885372a6cee37ef"
+   ],
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "cycling_only: options = the 2x settled options + exactly the model_variant",
+   "detail": [
+    "model_variant"
+   ],
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "cycling_only: eval key = the D1a keys.json key",
+   "detail": [
+    "3e0720b9bf8e1e2e",
+    "3e0720b9bf8e1e2e"
+   ],
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "references located by exact key: unit_i1 fe407368..., x0_i1 142a0289...",
+   "detail": {
+    "n7_y2025_p0.25_e1": "fe40736832cfbdba",
+    "x0": "142a02890a1d630f"
+   },
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "variant values: no_ageing = case file with ageing off; cycling_only = case file with phi 1.0",
+   "detail": {
+    "cycling_only": {
+     "label": "unit_cycling_only",
+     "model_variant": {
+      "ageing_enabled": true,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 1.0,
+      "eol_retention_r": 0.8
+     }
+    },
+    "no_ageing": {
+     "label": "unit_no_ageing",
+     "model_variant": {
+      "ageing_enabled": false,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 0.985,
+      "eol_retention_r": 0.8
+     }
+    }
+   },
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "ceiling: frozen projection <= 4 h",
+   "detail": {
+    "ceiling_h": 4.0,
+    "projected_wall_h": 3.0935732228831774,
+    "projection_inputs": {
+     "K_EV_frozen_rule": 175,
+     "child_walls_to_300_h": [
+      2.3641764680544535,
+      2.5265590555800332,
+      2.624462284180853,
+      2.387246166401439,
+      2.55884320696195,
+      2.1352816763851377,
+      2.2915958519114388
+     ],
+     "e_EV": 17494.04935669899,
+     "formula": "exit block = kappa psi t_exit; settled block = kappa psi t_300 (t_300 = mean pilot child wall to K = 300); the design count formula per block, kappa and psi as measured",
+     "kappa": 1.18,
+     "pilot_launch_walls_h": [
+      2.626724124153455,
+      2.293328847951359
+     ],
+     "projection_h": {
+      "exit": 1.292401447922688,
+      "settled": 3.0935732228831774
+     },
+     "psi": 1.0866607399429278,
+     "source": {
+      "pilot_result": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+      "pilot_result_sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561",
+      "pilot_root": "data/SRP1/Results/P515S56/pilot_ev_v1"
+     },
+     "t_300_h": 2.4125949584964723,
+     "t_exit_h": 1.0079092987189218
+    },
+    "rule": "before the launch: the frozen settled-block projection (kappa psi t_300, a block of 5; a block of 2 has no more contention) <= ceiling_h; otherwise exit 6, nothing launched"
+   },
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "disk need measured (> 0) for 2 evaluations",
+   "detail": {
+    "eval_dir_gib": 0.3815560732036829,
+    "measured_on": [
+     "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+     "data/SRP1/Results/P56A/evals/p515s44_s56pilot_ev_v1_l001_fe40736832cfbdba_run"
+    ],
+    "n_evaluations": 2,
+    "need_gib": 5.115820253267884,
+    "per_evaluation_gib": 2.557910126633942,
+    "work_dir_gib": 2.1763540534302592
+   },
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "capture checklist all true",
+   "detail": {
+    "EFC/day and SoH per cohort-block in the cost breakdown (per_cohort_throughput: efc_per_day, soh_cumul, e_available_mwh, avg throughput)": true,
+    "min SoH cross-check: the SoH-floor sidecar at K": true,
+    "pilot path checklist (mapping, per-cycle F terms, record fields)": true,
+    "the evaluator computes value_i, value_noTV, margin, EFC/day (pv), AE (pv), min SoH, floor year, V_pair": true,
+    "the model variant applied and read back in the child before any solve": true,
+    "the old table's own source written for variant entries (ageing_trajectory_terminal, model_variant_readback_terminal)": true,
+    "value: gross_operational_cost and terminal_salvage_value per cycle, I(x) in the record": true
+   },
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "predictions slot declared with its schema and validator",
+   "detail": {
+    "path": "data/SRP1/Results/P515S56/degr_ladder_2x_v1_predictions.json",
+    "rule": "the Planner commits the file (D1b) before the launch; --run refuses unless it exists, is committed clean and validates; its sha256 is then recorded write-once in <root>/predictions_at_launch.json before the driver runs; --preflight-only reports it",
+    "schema": {
+     "predictions": {
+      "<id>": {
+       "evaluated_as": "str",
+       "on_failure": "str",
+       "statement": "str"
+      },
+      "M": {
+       "evaluated_as": "str (the formula, on the D1d evaluation output)",
+       "on_failure": "str",
+       "statement": "str (must hold)"
+      }
+     }
+    },
+    "validator": "p515_s56_fixed_plan.validate_fixed_predictions"
+   },
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "configuration = the 2x settled configuration; the D1a checks recorded",
+   "detail": null,
+   "ok": true,
+   "test": "L1"
+  },
+  {
+   "check": "refused: real spec without a predictions slot",
+   "detail": "a real degradation-ladder spec declares its predictions slot (--predictions-path)",
+   "ok": true,
+   "test": "L2"
+  },
+  {
+   "check": "refused: stub spec not test-only",
+   "detail": "a stub-children degradation-ladder spec must be test-only",
+   "ok": true,
+   "test": "L2"
+  },
+  {
+   "check": "refused: harness spec test-only",
+   "detail": "a harness degradation-ladder spec is a real one (not test-only)",
+   "ok": true,
+   "test": "L2"
+  },
+  {
+   "check": "freeze scans: 0 collisions (new root excluded), 0 disk hits",
+   "detail": {
+    "collisions": [],
+    "n_files_scanned": 431
+   },
+   "ok": true,
+   "test": "L3"
+  },
+  {
+   "check": "stub freeze exit 0",
+   "detail": "10:11:39 [S56-SEARCH] degradation ladder frozen /private/tmp/claude-501/-Users-micaelsimoes-Projects-share-resource-planning-no-esso-degradation/e2b75b66-5876-478c-8406-61146cba3204/scratchpad/tests_r1/stub_root_1/pilot_spec_daef9a7b.json (daef9a7b407a80c1786125d8b9ade098aa2ad7092628ed8bf36d60d6b6d0540b): block [['unit_no_ageing', 'unit_cycling_only']]; keys ['2885372a6cee37ef', '3e0720b9bf8e1e2e']\n",
+   "ok": true,
+   "test": "L4"
+  },
+  {
+   "check": "stub --run exit 0",
+   "detail": "10:11:39 [S56-SEARCH] launch checks: spec daef9a7b407a; no code drift; disk free 30.1 GiB\n10:11:40 [S56-SEARCH] [S44-HARNESS] launched unit_no_ageing (key 0998d02182570fc0) pid=40826\n10:11:40 [S56-SEARCH] [S44-HARNESS] launched unit_cycling_only (key 0998d02182570fc0) pid=40827\n10:11:40 [S56-SEARCH] [S44-HARNESS] heartbeat unit_no_ageing: 0s cycle=None; unit_cycling_only: 0s cycle=None\n10:11:45 [S56-SEARCH] [S44-HARNESS] finished unit_no_ageing pid=40826 exit=0 status=stub wall=5s\n10:11:45 [S56-SEARCH] [S44-HARNESS] finished unit_cycling_only pid=40827 exit=0 status=stub wall=5s\n10:11:45 [S56-SEARCH] pilot block 1/1 done: ['unit_no_ageing', 'unit_cycling_only']\n",
+   "ok": true,
+   "test": "L4"
+  },
+  {
+   "check": "exactly one complete launch",
+   "detail": [
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "ok": true,
+   "test": "L4"
+  },
+  {
+   "check": "the launch record holds both labels with the frozen keys; both children exit 0",
+   "detail": [
+    {
+     "eval_dir": "launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing",
+     "eval_key": "2885372a6cee37efb4f5aefa47dc9b059ff7d3437f87303cd7608a52734737ba",
+     "exit_code": "0",
+     "label": "unit_no_ageing",
+     "record_sha256": "31b865cccf3669f527d589cb1cb4afaa7afaaa2c4f400a7220b8ba9b1c0f0d97"
+    },
+    {
+     "eval_dir": "launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only",
+     "eval_key": "3e0720b9bf8e1e2e3216c6c0069aaed6ebd08acea8b9496e69ff9b47c1fa982c",
+     "exit_code": "0",
+     "label": "unit_cycling_only",
+     "record_sha256": "79081d0b47c4e2fd0dafdd3223a2bae895c166d9df9491e7a12b403592a8d75b"
+    }
+   ],
+   "ok": true,
+   "test": "L4"
+  },
+  {
+   "check": "concurrency 2: both children started before either finished",
+   "detail": {
+    "ends": [
+     1796292703.4638572,
+     1796292704.1020138
+    ],
+    "starts": [
+     "2026-12-03T10:11:40.190641+00:00",
+     "2026-12-03T10:11:40.193091+00:00"
+    ]
+   },
+   "ok": true,
+   "test": "L4"
+  },
+  {
+   "check": "the launch harness spec carries each entry's model_variant and the variant label (spec and entry)",
+   "detail": {
+    "unit_cycling_only": [
+     {
+      "ageing_enabled": true,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 1.0,
+      "eol_retention_r": 0.8
+     },
+     "MODEL VARIANT \u2014 not the baseline"
+    ],
+    "unit_no_ageing": [
+     {
+      "ageing_enabled": false,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 0.985,
+      "eol_retention_r": 0.8
+     },
+     "MODEL VARIANT \u2014 not the baseline"
+    ]
+   },
+   "ok": true,
+   "test": "L4"
+  },
+  {
+   "check": "the manifest holds (every file hash)",
+   "detail": 15,
+   "ok": true,
+   "test": "L4"
+  },
+  {
+   "check": "re-run: exit 0, no second launch",
+   "detail": "10:11:45 [S56-SEARCH] launch checks: spec daef9a7b407a; no code drift; disk free 30.1 GiB\n10:11:45 [S56-SEARCH] pilot: every block done\n",
+   "ok": true,
+   "test": "L4"
+  },
+  {
+   "check": "stub freeze exit 0",
+   "detail": "",
+   "ok": true,
+   "test": "L5"
+  },
+  {
+   "check": "killed while both children ran (process group SIGKILL)",
+   "detail": {
+    "both_started": true,
+    "rc": -9
+   },
+   "ok": true,
+   "test": "L5"
+  },
+  {
+   "check": "after the kill: launch 1 incomplete",
+   "detail": [
+    [
+     1
+    ],
+    []
+   ],
+   "ok": true,
+   "test": "L5"
+  },
+  {
+   "check": "resume: exit 0; launch 1 complete; the killed launch moved aside (interrupted/)",
+   "detail": "10:11:50 [S56-SEARCH] launch checks: spec 04270d6d658d; no code drift; disk free 30.1 GiB\n10:11:50 [S56-SEARCH] stale lock taken over (pid 40837 dead, names this search): moved to /private/tmp/claude-501/-Users-micaelsimoes-Projects-share-resource-planning-no-esso-degradation/e2b75b66-5876-478c-8406-61146cba3204/scratchpad/tests_r1/stub_root_2/stale_locks/lock_001.json\n10:11:50 [S56-SEARCH] interruption 1: moved aside 1 path(s); 2 killed evaluation(s), uncounted\n10:11:51 [S56-SEARCH] [S44-HARNESS] launched unit_no_ageing (key 0998d02182570fc0) pid=40852\n10:11:51 [S56-SEARCH] [S44-HARNESS] launched unit_cycling_only (key 0998d02182570fc0) pid=40853\n10:11:51 [S56-SEARCH] [S44-HARNESS] heartbeat unit_no_ageing: 0s cycle=None; unit_cycling_only: 0s cycle=None\n10:11:56 [S56-SEARCH] [S44-HARNESS] finished unit_no_ageing pid=40852 exit=0 status=stub wall=5s\n10:11:56 [S56-SEARCH] [S44-HARNESS] finished unit_cycling_only pid=40853 exit=0 status=stub wall=5s\n10:11:56 [S56-SEARCH] pilot block 1/1 done: ['unit_no_ageing', 'unit_cycling_only']\n",
+   "ok": true,
+   "test": "L5"
+  },
+  {
+   "check": "resume: both records present with exit 0",
+   "detail": [
+    {
+     "eval_dir": "launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing",
+     "eval_key": "2885372a6cee37efb4f5aefa47dc9b059ff7d3437f87303cd7608a52734737ba",
+     "exit_code": "0",
+     "label": "unit_no_ageing",
+     "record_sha256": "94266599952501c95fc7778d28f9ece2ec96593d2b262259156f37f9010c3364"
+    },
+    {
+     "eval_dir": "launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only",
+     "eval_key": "3e0720b9bf8e1e2e3216c6c0069aaed6ebd08acea8b9496e69ff9b47c1fa982c",
+     "exit_code": "0",
+     "label": "unit_cycling_only",
+     "record_sha256": "bab0dfa1e203287a4ef5dda33a4b99ea3e2b7cb8d57c8d1a85aab3036c384724"
+    }
+   ],
+   "ok": true,
+   "test": "L5"
+  },
+  {
+   "check": "code drift -> exit 2, nothing launched",
+   "detail": "10:11:58 [S56-SEARCH] REFUSED: code drift against the frozen code_sha256: ['p515_s56_degr_ladder.py']\n",
+   "ok": true,
+   "test": "L6"
+  },
+  {
+   "check": "projection above the ceiling -> exit 6, nothing launched",
+   "detail": "h': {'exit': 1.292401447922688, 'settled': 3.0935732228831774}, 'psi': 1.0866607399429278, 'source': {'pilot_result': 'data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json', 'pilot_result_sha256': 'c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561', 'pilot_root': 'data/SRP1/Results/P515S56/pilot_ev_v1'}, 't_300_h': 2.4125949584964723, 't_exit_h': 1.0079092987189218}, 'rule': 'before the launch: the frozen settled-block projection (kappa psi t_300, a block of 5; a block of 2 has no more contention) <= ceiling_h; otherwise exit 6, nothing launched'}; nothing launched\n",
+   "ok": true,
+   "test": "L6"
+  },
+  {
+   "check": "a pilot-schema spec without the ladder field -> exit 2",
+   "detail": "10:11:59 [S56-SEARCH] REFUSED: /private/tmp/claude-501/-Users-micaelsimoes-Projects-share-resource-planning-no-esso-degradation/e2b75b66-5876-478c-8406-61146cba3204/scratchpad/tests_r1/stub_root_nofield: not a degradation-ladder spec (no 'degradation_ladder' field)\n",
+   "ok": true,
+   "test": "L6"
+  },
+  {
+   "check": "command: attached, both streams captured, NLP_SOLVER_PATH, refuse-if-logs-exist, --take-over-stale-lock",
+   "detail": "cd /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/degr_ladder_2x_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_degr_ladder.py --run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+   "ok": true,
+   "test": "L7"
+  }
+ ],
+ "code_sha256": {
+  "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+  "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "p515_s56_degr_ladder.py": "8a0fc94c0cd622b40885abb8f5334cefea4aa3fe599075389de3f2b072a1d3e7",
+  "p515_s56_degr_ladder_checks.py": "20bbec9fd0c86cee74de95be51d0c6036aea7d3262398cc0abead54a78ffd417",
+  "p515_s56_degr_ladder_eval.py": "100a49b41bc1e268ea901a1e49306f3e4c01578249abe8bac7840b130f5e111c",
+  "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+  "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+  "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88"
+ },
+ "error": null,
+ "finished_utc": "2026-12-03T10:11:59.842729+00:00",
+ "git_head": "f59db25f0a7676e0c5f4b388be0134606ed3b63d",
+ "guard_verify_0": [],
+ "kill_resume": {
+  "interrupted": [
+   "aside_001",
+   "interrupted_001.json"
+  ]
+ },
+ "n_checks": 33,
+ "n_failed": 0,
+ "note": "SYNTHETIC values (stub children); real specs built in process only",
+ "real_spec_keys16": {
+  "unit_cycling_only": "3e0720b9bf8e1e2e",
+  "unit_no_ageing": "2885372a6cee37ef"
+ },
+ "real_spec_ladder_field": {
+  "arms": {
+   "cycling_only": {
+    "label": "unit_cycling_only",
+    "model_variant": {
+     "ageing_enabled": true,
+     "available_energy_soh_point": "end",
+     "calendar_retention_per_year": 1.0,
+     "eol_retention_r": 0.8
+    }
+   },
+   "no_ageing": {
+    "label": "unit_no_ageing",
+    "model_variant": {
+     "ageing_enabled": false,
+     "available_energy_soh_point": "end",
+     "calendar_retention_per_year": 0.985,
+     "eol_retention_r": 0.8
+    }
+   }
+  },
+  "ceiling": {
+   "ceiling_h": 4.0,
+   "projected_wall_h": 3.0935732228831774,
+   "projection_inputs": {
+    "K_EV_frozen_rule": 175,
+    "child_walls_to_300_h": [
+     2.3641764680544535,
+     2.5265590555800332,
+     2.624462284180853,
+     2.387246166401439,
+     2.55884320696195,
+     2.1352816763851377,
+     2.2915958519114388
+    ],
+    "e_EV": 17494.04935669899,
+    "formula": "exit block = kappa psi t_exit; settled block = kappa psi t_300 (t_300 = mean pilot child wall to K = 300); the design count formula per block, kappa and psi as measured",
+    "kappa": 1.18,
+    "pilot_launch_walls_h": [
+     2.626724124153455,
+     2.293328847951359
+    ],
+    "projection_h": {
+     "exit": 1.292401447922688,
+     "settled": 3.0935732228831774
+    },
+    "psi": 1.0866607399429278,
+    "source": {
+     "pilot_result": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+     "pilot_result_sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561",
+     "pilot_root": "data/SRP1/Results/P515S56/pilot_ev_v1"
+    },
+    "t_300_h": 2.4125949584964723,
+    "t_exit_h": 1.0079092987189218
+   },
+   "rule": "before the launch: the frozen settled-block projection (kappa psi t_300, a block of 5; a block of 2 has no more contention) <= ceiling_h; otherwise exit 6, nothing launched"
+  },
+  "disk": {
+   "eval_dir_gib": 0.3815560732036829,
+   "measured_on": [
+    "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+    "data/SRP1/Results/P56A/evals/p515s44_s56pilot_ev_v1_l001_fe40736832cfbdba_run"
+   ],
+   "n_evaluations": 2,
+   "need_gib": 5.115820253267884,
+   "per_evaluation_gib": 2.557910126633942,
+   "work_dir_gib": 2.1763540534302592
+  },
+  "references_not_rerun": {
+   "n7_y2025_p0.25_e1": {
+    "cap": 300,
+    "cycles_run": 300,
+    "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+    "eval_key": "fe40736832cfbdbaa15dc7eb4f69135b185c1829f494b082e125b73f860b1625",
+    "record_sha256": "6627f0e1440898c3f38813be09f295bb912494976632ee8e9e7deb88244f906a",
+    "role": "baseline arm (no variant)"
+   },
+   "x0": {
+    "cap": 300,
+    "cycles_run": 300,
+    "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+    "eval_key": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382",
+    "record_sha256": "d135656e548a1a2c7f9dcab972df480421611541e475e014c0d8d5db32dcea6b",
+    "role": "reference of every value (x0)"
+   }
+  }
+ },
+ "schema": "p515_s56_degr_ladder_tests_v1",
+ "scratch": "/private/tmp/claude-501/-Users-micaelsimoes-Projects-share-resource-planning-no-esso-degradation/e2b75b66-5876-478c-8406-61146cba3204/scratchpad/tests_r1",
+ "started_utc": "2026-12-03T10:11:28.580531+00:00",
+ "stub_launch_record": {
+  "records": [
+   {
+    "eval_dir": "launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing",
+    "eval_key": "2885372a6cee37efb4f5aefa47dc9b059ff7d3437f87303cd7608a52734737ba",
+    "exit_code": "0",
+    "label": "unit_no_ageing",
+    "record_sha256": "31b865cccf3669f527d589cb1cb4afaa7afaaa2c4f400a7220b8ba9b1c0f0d97"
+   },
+   {
+    "eval_dir": "launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only",
+    "eval_key": "3e0720b9bf8e1e2e3216c6c0069aaed6ebd08acea8b9496e69ff9b47c1fa982c",
+    "exit_code": "0",
+    "label": "unit_cycling_only",
+    "record_sha256": "79081d0b47c4e2fd0dafdd3223a2bae895c166d9df9491e7a12b403592a8d75b"
+   }
+  ],
+  "wall_s": 5.021498918533325
+ },
+ "stub_run_stdout_tail": "10:11:39 [S56-SEARCH] launch checks: spec daef9a7b407a; no code drift; disk free 30.1 GiB\n10:11:40 [S56-SEARCH] [S44-HARNESS] launched unit_no_ageing (key 0998d02182570fc0) pid=40826\n10:11:40 [S56-SEARCH] [S44-HARNESS] launched unit_cycling_only (key 0998d02182570fc0) pid=40827\n10:11:40 [S56-SEARCH] [S44-HARNESS] heartbeat unit_no_ageing: 0s cycle=None; unit_cycling_only: 0s cycle=None\n10:11:45 [S56-SEARCH] [S44-HARNESS] finished unit_no_ageing pid=40826 exit=0 status=stub wall=5s\n10:11:45 [S56-SEARCH] [S44-HARNESS] finished unit_cycling_only pid=40827 exit=0 status=stub wall=5s\n10:11:45 [S56-SEARCH] pilot block 1/1 done: ['unit_no_ageing', 'unit_cycling_only']\n"
+}

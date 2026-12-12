@@ -1,0 +1,164 @@
+{
+ "authority": [
+  "TASKS.md \"Expert rulings on handback 3 (2026-11-23)\" item 1 (decision 1 (a) approved, (b) beside as diagnostic only; caps 140 / 320; prefix 46 / 107 bitwise; decision rule; capture interface V upper-bound multipliers); item 2 (M1 tolerance adopted); item 3 (P7 re-defined, diagnostic only)",
+  "P5_15_S56_STEP4_EXPERT_HANDBACK_3.md decision 1",
+  "Planner task 2026-11-23 (calibration re-run)",
+  "TASKS.md \"Order (author, 2026-11-26, on report (ii))\" item 6b and the \"Deferred to idle time\" line (new roots; C6 -> C9 fraction-at-limit; launcher SIGTERM handler; caps 140/320; Expert frozen decision rule)",
+  "Planner task 2026-11-26 (calibration (a) spec v4 build), C9 comparison option d_recorded_only (Planner)"
+ ],
+ "bar_window_cycles": 10,
+ "campaign_id": "s56s4calib_v5_calib_A",
+ "candidates": [
+  {
+   "canonical": {
+    "investment_year": 2025,
+    "nodes": {
+     "5": [
+      0.0,
+      0.0
+     ],
+     "7": [
+      0.0,
+      0.0
+     ],
+     "9": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "effective_anderson_acceleration": {
+    "enabled": true,
+    "memory": 5,
+    "regularization": 1e-10,
+    "reject_policy": "keep_memory"
+   },
+   "eval_dir": "a918ba210411acec_x0_v1_calib",
+   "eval_key": "a918ba210411acece96b1c22bb4f948e603d3a77c789c454ca306d895e9913eb",
+   "interface_coupling": {
+    "per_scenario_interface_coupling": true,
+    "per_scenario_voltage_mode": "per_scenario",
+    "row18_charge_reactive": false
+   },
+   "interface_coupling_label": "EVALUATION OPTION \u2014 per-scenario TN-DN interface coupling (S56 F1; not the published formulation)",
+   "key": "8435c71859ddde68e7ae5818b4ff91c03b4171791bcfaa70edcc3ddb52bacb57",
+   "label": "x0_V1_calib",
+   "overrides": {},
+   "post_certification": null,
+   "s56_certification_stop_disabled": true,
+   "s56_interface_v_multiplier_capture": true,
+   "working_dir_ids": {
+    "precheck": "p515s44_s56s4calib_v5_calib_a_a918ba210411acec_precheck",
+    "run": "p515s44_s56s4calib_v5_calib_a_a918ba210411acec_run"
+   }
+  }
+ ],
+ "cap": 140,
+ "concurrency": 1,
+ "configuration": {
+  "apply_rho": false,
+  "arm_label": "s39_D",
+  "case_file": "data/SRP1/SRP1_params.json",
+  "case_file_anderson_acceleration": {
+   "enabled": true,
+   "memory": 5,
+   "regularization": 1e-10,
+   "reject_policy": "keep_memory"
+  },
+  "case_file_last_commit": "b5629311c092863c78cc508eaf34676382ac9f83",
+  "case_file_sha256": "dbfdb2a07d12bfedab5e66bf94b3df98e5ab0305616652b4083266476972006b",
+  "convergence_depth_tail": {
+   "compl_inf_tol": 1e-06,
+   "enabled": true
+  },
+  "derived_instance": {
+   "case_path": "data/SRP1/Results/P515S56/step4_instances_v1/SRP1__s56_step4_2025_Winter.json",
+   "case_sha256": "92e6283bdb1dafcb328ec951095ebf2173d314754e7f946c0c2210694ca7537e",
+   "changes_vs_source": [
+    {
+     "from": {
+      "2025": 5,
+      "2030": 5,
+      "2035": 5
+     },
+     "key": "Years",
+     "to": {
+      "2025": 5
+     }
+    },
+    {
+     "from": {
+      "Autumn": 91,
+      "Spring": 92,
+      "Summer": 91,
+      "Winter": 91
+     },
+     "key": "Days",
+     "to": {
+      "Winter": 91
+     }
+    }
+   ],
+   "instance_label": "s56_step4_2025_Winter",
+   "scenario_checksum": "58801929487a64d03c390d0a1cfeaa4a4955b3e6064b6a546f762ad05be2cb4e",
+   "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+  },
+  "ess_ageing_baseline": {
+   "calendar_life_years": 15,
+   "calendar_retention_per_year": 0.985,
+   "calibration": {
+    "cycles_n": 10000,
+    "eol_retention_r": 0.8,
+    "reference_dod_d": 0.8,
+    "status": "ACTIVE"
+   },
+   "cycle_life_nominal": 10000,
+   "depth_of_discharge_nominal": 0.8,
+   "minimum_soh": 0.7
+  },
+  "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+  "ess_params_file": {
+   "last_commit": "2466401d429eeb43a680b36e32947878372c3cbf",
+   "path": "data/SRP1/SharedESS/SRP1_ESS_Params.json",
+   "sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706"
+  },
+  "full_diagnostics_in_rows": true,
+  "name": "S56 step 4 calibration re-run: instance A (2025|Winter), arm V-1, certification stop disabled, cap 140; x0, alpha 0",
+  "note": "S56 step 4 smoke: the G-f / step 4 build configuration (p515_s56_coupling_gates.py literals) on the derived instance; no row 18 declaration (production default alpha 0.0), no model variant, no flex variant, no NRF, no rho0 scale, no post-certification",
+  "overrides": {}
+ },
+ "extra": {
+  "arm": "V1",
+  "calib_spec": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/frozen_step4_calib_spec_v5_3f7246f9.json",
+   "sha256": "3f7246f96cf2b97d3fe7ac481a08f728cee86f6aea043bb4d9a3ebaa064449cf"
+  },
+  "campaign_script": "p515_s56_step4_calib.py",
+  "campaign_script_sha256": "5920a19d58f0998cf06ce595a932d71570aae7041fd8e5a7b49635d42498c086",
+  "instance": "A",
+  "objective_convention": "Q in EUR of total discounted cost. Coupled arms: primary gross_operational_cost = settlement excluded in full (pin excluded, salvage separate), contracted-excluded beside it. Pinned arms: gross_operational_cost = contracted settlement and pin excluded. C_central: step 3 gross EUR/day (settlement weight 0, no row 18, no pin, no salvage). e_b(k) = Q_b(k) - w_b C_central and D_b = w_b C_central - Q_pin,b in EUR of total discounted cost",
+  "phase": "calib"
+ },
+ "frozen_utc": "2026-11-29T22:54:51.918675+00:00",
+ "git_head": "ed0ccb274af83ebabd804f3ef7fe5c9dbe4e4cb2",
+ "harness": {
+  "path": "p515_s44_campaign_harness.py",
+  "sha256": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29"
+ },
+ "interface_coupling_label": "EVALUATION OPTION \u2014 per-scenario TN-DN interface coupling (S56 F1; not the published formulation)",
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "nlp_solver_path_env": {
+  "NLP_SOLVER_PATH": "/usr/local/bin/ipopt",
+  "source": "environment"
+ },
+ "required_consecutive_cycles": 10,
+ "schema": "p515_s44_campaign_spec_v2",
+ "thread_caps": {
+  "MKL_NUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "VECLIB_MAXIMUM_THREADS": "1"
+ }
+}

@@ -1,0 +1,2322 @@
+{
+ "schema": "p515_s56_ms_number_audit_records_v1",
+ "note": "Hand-built record definitions for the manuscript number audit (P5.15 S56). Each record names a committed artefact and a key path (JSON pointer), a JSONL row, an xlsx cell, a code line, a case-file aggregate, a tables-v4 cell (whose own source / formula is carried into the output), or a formula over other records (the formula text is preserved here and in the output). kind 'none' = no committed artefact holds the value; 'searched' says where it was looked for.",
+ "records": {
+  "R": {
+   "kind": "v4cell",
+   "cell": "R",
+   "desc": "classification resolution R (EUR)"
+  },
+  "BAND": {
+   "kind": "v4cell",
+   "cell": "BAND",
+   "desc": "3 kEUR reporting band (Expert ruling 3)"
+  },
+  "K": {
+   "kind": "v4cell",
+   "cell": "K",
+   "desc": "settled cycle count K"
+  },
+  "CAP_EXIT": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/harness/by_depth/exit/cap",
+   "desc": "cycle cap of stopping-rule (exit) evaluations, 2x phase spec v3"
+  },
+  "CAP_SETTLED": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/harness/by_depth/settled/cap",
+   "desc": "cycle cap of settled evaluations, 2x phase spec v3"
+  },
+  "DISC": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/DiscountFactor",
+   "desc": "discount rate, S56 3x3 case file"
+  },
+  "YEARS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Years",
+   "reduce": "keys",
+   "desc": "representative years"
+  },
+  "N_YEARS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Years",
+   "reduce": "len",
+   "desc": "number of representative years"
+  },
+  "YEAR_W": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Years/2025",
+   "desc": "calendar years represented by each representative year (2025 block; 2030 and 2035 identical)"
+  },
+  "YEAR_W_2035": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Years/2035",
+   "desc": "calendar years of the 2035 block"
+  },
+  "YEAR_W_2030": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Years/2030",
+   "desc": "calendar years of the 2030 block"
+  },
+  "YEAR_LAST": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Years",
+   "reduce": "max_key",
+   "desc": "last representative year"
+  },
+  "YEAR_FIRST": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Years",
+   "reduce": "min_key",
+   "desc": "first representative year"
+  },
+  "HORIZON": {
+   "kind": "formula",
+   "expr": "w25 + w30 + w35",
+   "operands": {
+    "w25": "YEAR_W",
+    "w30": "YEAR_W_2030",
+    "w35": "YEAR_W_2035"
+   },
+   "desc": "horizon length in years = sum of block widths"
+  },
+  "HORIZON_END": {
+   "kind": "formula",
+   "expr": "ylast + w35",
+   "operands": {
+    "ylast": "YEAR_LAST",
+    "w35": "YEAR_W_2035"
+   },
+   "desc": "horizon end = last representative year + its block width"
+  },
+  "BLOCK_END_2025": {
+   "kind": "formula",
+   "expr": "y + w - 1",
+   "operands": {
+    "y": "YEAR_FIRST",
+    "w": "YEAR_W"
+   },
+   "desc": "last calendar year of the 2025 block"
+  },
+  "BLOCK_END_2030": {
+   "kind": "formula",
+   "expr": "2030 + w - 1",
+   "operands": {
+    "w": "YEAR_W_2030"
+   },
+   "desc": "last calendar year of the 2030 block (2030 is a key of /Years)"
+  },
+  "BLOCK_END_2035": {
+   "kind": "formula",
+   "expr": "y + w - 1",
+   "operands": {
+    "y": "YEAR_LAST",
+    "w": "YEAR_W_2035"
+   },
+   "desc": "last calendar year of the 2035 block"
+  },
+  "DAYS_N": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Days",
+   "reduce": "len",
+   "desc": "representative days per year"
+  },
+  "DAYS_SPRING": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Days/Spring",
+   "desc": "Spring day weight"
+  },
+  "DAYS_SUMMER": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Days/Summer",
+   "desc": "Summer day weight"
+  },
+  "DAYS_AUTUMN": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Days/Autumn",
+   "desc": "Autumn day weight"
+  },
+  "DAYS_WINTER": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/Days/Winter",
+   "desc": "Winter day weight"
+  },
+  "N_MARKET": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/NumMarketScenarios",
+   "desc": "market scenarios, S56 3x3 case"
+  },
+  "N_OPER": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/TransmissionNetwork/num_operation_scenarios",
+   "desc": "operation scenarios (TN; each DN identical), S56 3x3 case"
+  },
+  "N_JOINT": {
+   "kind": "formula",
+   "expr": "m * o",
+   "operands": {
+    "m": "N_MARKET",
+    "o": "N_OPER"
+   },
+   "desc": "joint scenarios"
+  },
+  "N_ADN": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/DistributionNetworks",
+   "reduce": "len",
+   "desc": "number of ADNs"
+  },
+  "CONN_NODES": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "ptr": "/DistributionNetworks",
+   "reduce": "field_list:connection_node_id",
+   "desc": "TN interface (connection) nodes of the ADNs"
+  },
+  "TN_BUSES": {
+   "kind": "case_buses",
+   "cases": [
+    "case9"
+   ],
+   "year": 2025,
+   "desc": "TN buses (case9_2025.json nodes)"
+  },
+  "DN_BUSES": {
+   "kind": "case_buses",
+   "cases": [
+    "case33_1"
+   ],
+   "year": 2025,
+   "same_as": [
+    "case33_2",
+    "case33_3"
+   ],
+   "desc": "buses per ADN (case33_k_2025.json nodes; all three equal)"
+  },
+  "ALL_BUSES": {
+   "kind": "case_buses",
+   "cases": [
+    "case9",
+    "case33_1",
+    "case33_2",
+    "case33_3"
+   ],
+   "year": 2025,
+   "desc": "total buses of the integrated system"
+  },
+  "ADN_REF_BUS": {
+   "kind": "case_ref_bus",
+   "cases": [
+    "case33_1",
+    "case33_2",
+    "case33_3"
+   ],
+   "year": 2025,
+   "desc": "ADN bus holding the REF (TN-interface) generator"
+  },
+  "ADN_FL": {
+   "kind": "case_fl",
+   "cases": [
+    "case33_1",
+    "case33_2",
+    "case33_3"
+   ],
+   "years": [
+    2025,
+    2030,
+    2035
+   ],
+   "desc": "flexible loads per ADN (fl_reg = 1); every ADN bus but bus 1 carries one"
+  },
+  "RES_case9_2025_WIND": {
+   "kind": "res_capacity",
+   "case": "case9",
+   "year": 2025,
+   "type": "WIND"
+  },
+  "RES_case9_2030_WIND": {
+   "kind": "res_capacity",
+   "case": "case9",
+   "year": 2030,
+   "type": "WIND"
+  },
+  "RES_case9_2035_WIND": {
+   "kind": "res_capacity",
+   "case": "case9",
+   "year": 2035,
+   "type": "WIND"
+  },
+  "RES_case9_2025_PV": {
+   "kind": "res_capacity",
+   "case": "case9",
+   "year": 2025,
+   "type": "PV"
+  },
+  "RES_case9_2030_PV": {
+   "kind": "res_capacity",
+   "case": "case9",
+   "year": 2030,
+   "type": "PV"
+  },
+  "RES_case9_2035_PV": {
+   "kind": "res_capacity",
+   "case": "case9",
+   "year": 2035,
+   "type": "PV"
+  },
+  "RES_case33_1_2025_WIND": {
+   "kind": "res_capacity",
+   "case": "case33_1",
+   "year": 2025,
+   "type": "WIND"
+  },
+  "RES_case33_1_2030_WIND": {
+   "kind": "res_capacity",
+   "case": "case33_1",
+   "year": 2030,
+   "type": "WIND"
+  },
+  "RES_case33_1_2035_WIND": {
+   "kind": "res_capacity",
+   "case": "case33_1",
+   "year": 2035,
+   "type": "WIND"
+  },
+  "RES_case33_1_2025_PV": {
+   "kind": "res_capacity",
+   "case": "case33_1",
+   "year": 2025,
+   "type": "PV"
+  },
+  "RES_case33_1_2030_PV": {
+   "kind": "res_capacity",
+   "case": "case33_1",
+   "year": 2030,
+   "type": "PV"
+  },
+  "RES_case33_1_2035_PV": {
+   "kind": "res_capacity",
+   "case": "case33_1",
+   "year": 2035,
+   "type": "PV"
+  },
+  "RES_case33_2_2025_WIND": {
+   "kind": "res_capacity",
+   "case": "case33_2",
+   "year": 2025,
+   "type": "WIND"
+  },
+  "RES_case33_2_2030_WIND": {
+   "kind": "res_capacity",
+   "case": "case33_2",
+   "year": 2030,
+   "type": "WIND"
+  },
+  "RES_case33_2_2035_WIND": {
+   "kind": "res_capacity",
+   "case": "case33_2",
+   "year": 2035,
+   "type": "WIND"
+  },
+  "RES_case33_2_2025_PV": {
+   "kind": "res_capacity",
+   "case": "case33_2",
+   "year": 2025,
+   "type": "PV"
+  },
+  "RES_case33_2_2030_PV": {
+   "kind": "res_capacity",
+   "case": "case33_2",
+   "year": 2030,
+   "type": "PV"
+  },
+  "RES_case33_2_2035_PV": {
+   "kind": "res_capacity",
+   "case": "case33_2",
+   "year": 2035,
+   "type": "PV"
+  },
+  "RES_case33_3_2025_WIND": {
+   "kind": "res_capacity",
+   "case": "case33_3",
+   "year": 2025,
+   "type": "WIND"
+  },
+  "RES_case33_3_2030_WIND": {
+   "kind": "res_capacity",
+   "case": "case33_3",
+   "year": 2030,
+   "type": "WIND"
+  },
+  "RES_case33_3_2035_WIND": {
+   "kind": "res_capacity",
+   "case": "case33_3",
+   "year": 2035,
+   "type": "WIND"
+  },
+  "RES_case33_3_2025_PV": {
+   "kind": "res_capacity",
+   "case": "case33_3",
+   "year": 2025,
+   "type": "PV"
+  },
+  "RES_case33_3_2030_PV": {
+   "kind": "res_capacity",
+   "case": "case33_3",
+   "year": 2030,
+   "type": "PV"
+  },
+  "RES_case33_3_2035_PV": {
+   "kind": "res_capacity",
+   "case": "case33_3",
+   "year": 2035,
+   "type": "PV"
+  },
+  "GROWTH_LOAD_ADN": {
+   "kind": "xlsx",
+   "paths": [
+    "data/SRP1/case33_1/case33_1_operational_data.xlsx",
+    "data/SRP1/case33_2/case33_2_operational_data.xlsx",
+    "data/SRP1/case33_3/case33_3_operational_data.xlsx"
+   ],
+   "sheet": "Growth Factors",
+   "cell": "B2",
+   "desc": "ADN static load growth per year (all three ADNs equal)"
+  },
+  "GROWTH_FLEX_ADN": {
+   "kind": "xlsx",
+   "paths": [
+    "data/SRP1/case33_1/case33_1_operational_data.xlsx",
+    "data/SRP1/case33_2/case33_2_operational_data.xlsx",
+    "data/SRP1/case33_3/case33_3_operational_data.xlsx"
+   ],
+   "sheet": "Growth Factors",
+   "cell": "B3",
+   "desc": "ADN flexible load growth per year (all three ADNs equal)"
+  },
+  "GROWTH_ENERGY_PRICE": {
+   "kind": "xlsx",
+   "paths": [
+    "data/SRP1/MarketData/SRP1_market_data.xlsx"
+   ],
+   "sheet": "Growth Factors",
+   "cell": "B2",
+   "desc": "wholesale energy price growth per year"
+  },
+  "GROWTH_FLEX_PRICE": {
+   "kind": "xlsx",
+   "paths": [
+    "data/SRP1/MarketData/SRP1_market_data.xlsx"
+   ],
+   "sheet": "Growth Factors",
+   "cell": "B3",
+   "desc": "flexibility price growth per year"
+  },
+  "ETA_CH": {
+   "kind": "code",
+   "path": "shared_energy_storage.py",
+   "line": 14,
+   "regex": "self\\.eff_ch\\s*=\\s*([0-9.]+)",
+   "desc": "shared ESS charging efficiency (class default; no case-file override)"
+  },
+  "ETA_DCH": {
+   "kind": "code",
+   "path": "shared_energy_storage.py",
+   "line": 15,
+   "regex": "self\\.eff_dch\\s*=\\s*([0-9.]+)",
+   "desc": "shared ESS discharging efficiency"
+  },
+  "SOC_MAX": {
+   "kind": "code",
+   "path": "definitions.py",
+   "line": 38,
+   "regex": "ENERGY_STORAGE_MAX_ENERGY_STORED\\s*=\\s*([0-9.]+)",
+   "desc": "upper stored-energy fraction of available capacity"
+  },
+  "SOC_MIN": {
+   "kind": "code",
+   "path": "definitions.py",
+   "line": 39,
+   "regex": "ENERGY_STORAGE_MIN_ENERGY_STORED\\s*=\\s*([0-9.]+)",
+   "desc": "lower stored-energy fraction"
+  },
+  "SOC_INIT": {
+   "kind": "code",
+   "path": "definitions.py",
+   "line": 40,
+   "regex": "ENERGY_STORAGE_RELATIVE_INIT_SOC\\s*=\\s*([0-9.]+)",
+   "desc": "initial (and closing) stored-energy fraction"
+  },
+  "T_CAL": {
+   "kind": "json",
+   "path": "data/SRP1/SharedESS/SRP1_ESS_Params.json",
+   "ptr": "/ageing/calendar_life_years",
+   "desc": "calendar life (years)"
+  },
+  "BUDGET": {
+   "kind": "v4cell",
+   "cell": "T2.B",
+   "desc": "investment budget B (EUR)"
+  },
+  "MAXCAP": {
+   "kind": "json",
+   "path": "data/SRP1/SharedESS/SRP1_ESS_Params.json",
+   "ptr": "/max_capacity",
+   "desc": "max rated energy per node (MWh)"
+  },
+  "RATIO_MIN": {
+   "kind": "json",
+   "path": "data/SRP1/SharedESS/SRP1_ESS_Params.json",
+   "ptr": "/min_energy_to_power_factor",
+   "desc": "min energy-to-converter ratio (MWh/MVA)"
+  },
+  "RATIO_MAX": {
+   "kind": "json",
+   "path": "data/SRP1/SharedESS/SRP1_ESS_Params.json",
+   "ptr": "/max_energy_to_power_factor",
+   "desc": "max energy-to-converter ratio (MWh/MVA)"
+  },
+  "GRANULE_P": {
+   "kind": "code",
+   "path": "p516_lattice.py",
+   "line": 53,
+   "regex": "GRANULE_P_MVA\\s*=\\s*([0-9.]+)",
+   "desc": "converter increment Delta^S (MVA)"
+  },
+  "GRANULE_E": {
+   "kind": "code",
+   "path": "p516_lattice.py",
+   "line": 54,
+   "regex": "GRANULE_E_MWH\\s*=\\s*([0-9.]+)",
+   "desc": "energy increment Delta^E (MWh)"
+  },
+  "LATTICE_YEARS_N": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/years",
+   "reduce": "len",
+   "desc": "installation years per node in the lattice (= cohorts per node at most)"
+  },
+  "DOMAIN_INCL_X0": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/diag_neighbourhood_residual_v2/neighbourhood_sizes.json",
+   "ptr": "/domain/n_admissible_incl_x0",
+   "desc": "admissible plans including x0"
+  },
+  "DOMAIN_EXCL_X0": {
+   "kind": "formula",
+   "expr": "n - 1",
+   "operands": {
+    "n": "DOMAIN_INCL_X0"
+   },
+   "desc": "admissible plans in addition to x0"
+  },
+  "NB_MIN": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/diag_neighbourhood_residual_v2/neighbourhood_sizes.json",
+   "ptr": "/summary/N_size/min",
+   "desc": "smallest neighbourhood |N(x)| over all 37,042 plans"
+  },
+  "NB_MAX": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/diag_neighbourhood_residual_v2/neighbourhood_sizes.json",
+   "ptr": "/summary/N_size/max",
+   "desc": "largest neighbourhood"
+  },
+  "NB_MEDIAN": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/diag_neighbourhood_residual_v2/neighbourhood_sizes.json",
+   "ptr": "/summary/N_size/median",
+   "desc": "median neighbourhood"
+  },
+  "N_TRAJ": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/prob_market",
+   "reduce": "len",
+   "desc": "investment-cost trajectories"
+  },
+  "PROB_LOW": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/prob_market/0",
+   "desc": "probability, low (scenario 1) cost trajectory; = SRP1_ESS.xlsx Scenarios"
+  },
+  "PROB_MED": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/prob_market/1",
+   "desc": "probability, medium trajectory"
+  },
+  "PROB_HIGH": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/prob_market/2",
+   "desc": "probability, high trajectory"
+  },
+  "CS_0_2025": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_power/0/2025",
+   "desc": "converter cost EUR/MVA, low, 2025 (copied by the spec from SRP1_ESS.xlsx 'Investment Cost, Power')"
+  },
+  "CS_0_2030": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_power/0/2030"
+  },
+  "CS_0_2035": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_power/0/2035"
+  },
+  "CS_1_2025": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_power/1/2025"
+  },
+  "CS_1_2030": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_power/1/2030"
+  },
+  "CS_1_2035": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_power/1/2035"
+  },
+  "CS_2_2025": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_power/2/2025"
+  },
+  "CS_2_2030": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_power/2/2030"
+  },
+  "CS_2_2035": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_power/2/2035"
+  },
+  "CE_0_2025": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_energy/0/2025",
+   "desc": "energy cost EUR/MWh, low, 2025 (from SRP1_ESS.xlsx 'Investment Cost, Energy')"
+  },
+  "CE_0_2030": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_energy/0/2030"
+  },
+  "CE_0_2035": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_energy/0/2035"
+  },
+  "CE_1_2025": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_energy/1/2025"
+  },
+  "CE_1_2030": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_energy/1/2030"
+  },
+  "CE_1_2035": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_energy/1/2035"
+  },
+  "CE_2_2025": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_energy/2/2025"
+  },
+  "CE_2_2030": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_energy/2/2030"
+  },
+  "CE_2_2035": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/instance/lattice/cost_energy/2/2035"
+  },
+  "CS_WEIGHTED_2025": {
+   "kind": "formula",
+   "expr": "p0 * c0 + p1 * c1 + p2 * c2",
+   "operands": {
+    "p0": "PROB_LOW",
+    "p1": "PROB_MED",
+    "p2": "PROB_HIGH",
+    "c0": "CS_0_2025",
+    "c1": "CS_1_2025",
+    "c2": "CS_2_2025"
+   },
+   "desc": "probability-weighted converter cost 2025 (EUR/MVA)"
+  },
+  "CE_WEIGHTED_2025": {
+   "kind": "formula",
+   "expr": "p0 * c0 + p1 * c1 + p2 * c2",
+   "operands": {
+    "p0": "PROB_LOW",
+    "p1": "PROB_MED",
+    "p2": "PROB_HIGH",
+    "c0": "CE_0_2025",
+    "c1": "CE_1_2025",
+    "c2": "CE_2_2025"
+   },
+   "desc": "probability-weighted energy cost 2025 (EUR/MWh)"
+  },
+  "AG_N": {
+   "kind": "v4cell",
+   "cell": "T3.cal.cycles_n",
+   "desc": "cycle-life specification N^DS"
+  },
+  "AG_D": {
+   "kind": "v4cell",
+   "cell": "T3.cal.reference_dod_d",
+   "desc": "depth of discharge delta^DS"
+  },
+  "AG_R": {
+   "kind": "v4cell",
+   "cell": "T3.cal.eol_retention_r",
+   "desc": "remaining capacity fraction R^DS"
+  },
+  "AG_K": {
+   "kind": "v4cell",
+   "cell": "T3.k",
+   "desc": "k_e = N D / (-ln R)"
+  },
+  "AG_PHI": {
+   "kind": "v4cell",
+   "cell": "T3.set.phi.baseline",
+   "desc": "calendar retention, baseline"
+  },
+  "AG_PHI_CYC": {
+   "kind": "v4cell",
+   "cell": "T3.set.phi.cycling_only",
+   "desc": "calendar retention, cycling only"
+  },
+  "AG_PHI_NONE": {
+   "kind": "v4cell",
+   "cell": "T3.set.phi.no_ageing",
+   "desc": "calendar retention, no ageing"
+  },
+  "AG_SOHMIN": {
+   "kind": "v4cell",
+   "cell": "T3.cal.minimum_soh",
+   "desc": "minimum SoH"
+  },
+  "AG_SOHMIN_CYC": {
+   "kind": "v4cell",
+   "cell": "T3.set.floor_lower.cycling_only",
+   "desc": "minimum SoH, cycling only"
+  },
+  "AG_SOH_NONE": {
+   "kind": "v4cell",
+   "cell": "T3.minsoh.no_ageing",
+   "desc": "SoH (min = held value) under no ageing"
+  },
+  "N_AGE_SETTINGS": {
+   "kind": "v4count",
+   "prefix": "T3.value.",
+   "desc": "aging settings in T3"
+  },
+  "N_AGE_ALTS": {
+   "kind": "formula",
+   "expr": "n - 1",
+   "operands": {
+    "n": "N_AGE_SETTINGS"
+   },
+   "desc": "alternatives to the baseline"
+  },
+  "N_STATIC_ARR": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/per_arm_nrf",
+   "reduce": "len",
+   "desc": "static (NRF) arrangements in the benchmark"
+  },
+  "N_STARTS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/per_arm_nrf/price_taker/n_starts",
+   "desc": "solver starts per static arrangement (passive: also 3)"
+  },
+  "BM_N_SCEN": {
+   "kind": "json",
+   "path": "data/SRP1/SRP1.json",
+   "ptr": "/NumMarketScenarios",
+   "desc": "benchmark instance (SRP1 case): one market scenario (and one operation scenario per network) = one realization"
+  },
+  "MULT_2X": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/families/ev2x_phase_v2/summary/flex_price_multiplier/0",
+   "desc": "flex price multiplier of the 2x phase"
+  },
+  "MULT_1X": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/families/ev1x_phase/summary/flex_price_multiplier/0",
+   "desc": "multiplier of the 1x phase"
+  },
+  "MULT_1P5X": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/families/ladder_1p5x/summary/flex_price_multiplier/0",
+   "desc": "multiplier of the 1.5x ladder"
+  },
+  "MULT_3X": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/families/ladder_3x/summary/flex_price_multiplier/0",
+   "desc": "multiplier of the 3x ladder"
+  },
+  "SEL2X_LABEL": {
+   "kind": "v4cell",
+   "cell": "T1.best.2.0",
+   "desc": "plan selected by the 2x search"
+  },
+  "SEL3X_LABEL": {
+   "kind": "v4cell",
+   "cell": "T1.best.3.0",
+   "desc": "lowest-F plan at 3x"
+  },
+  "SEL_NODE": {
+   "kind": "label_part",
+   "ref": "SEL2X_LABEL",
+   "part": "node"
+  },
+  "SEL_YEAR": {
+   "kind": "label_part",
+   "ref": "SEL2X_LABEL",
+   "part": "year"
+  },
+  "SEL_P": {
+   "kind": "label_part",
+   "ref": "SEL2X_LABEL",
+   "part": "p"
+  },
+  "SEL_E": {
+   "kind": "label_part",
+   "ref": "SEL2X_LABEL",
+   "part": "e"
+  },
+  "SEL3_NODE": {
+   "kind": "label_part",
+   "ref": "SEL3X_LABEL",
+   "part": "node"
+  },
+  "SEL3_P": {
+   "kind": "label_part",
+   "ref": "SEL3X_LABEL",
+   "part": "p"
+  },
+  "P125_NODE": {
+   "kind": "label_part",
+   "label": "n5_y2030_p1.25_e4",
+   "evidence_cell": "T2.F.n5_y2030_p1.25_e4",
+   "part": "node"
+  },
+  "P125_YEAR": {
+   "kind": "label_part",
+   "label": "n5_y2030_p1.25_e4",
+   "evidence_cell": "T2.F.n5_y2030_p1.25_e4",
+   "part": "year"
+  },
+  "P125_P": {
+   "kind": "label_part",
+   "label": "n5_y2030_p1.25_e4",
+   "evidence_cell": "T2.F.n5_y2030_p1.25_e4",
+   "part": "p"
+  },
+  "P125_E": {
+   "kind": "label_part",
+   "label": "n5_y2030_p1.25_e4",
+   "evidence_cell": "T2.F.n5_y2030_p1.25_e4",
+   "part": "e"
+  },
+  "N9_NODE": {
+   "kind": "label_part",
+   "label": "n9_y2030_p1_e4",
+   "evidence_cell": "T1.F.3.0.n9_y2030_p1_e4",
+   "part": "node"
+  },
+  "N9_YEAR": {
+   "kind": "label_part",
+   "label": "n9_y2030_p1_e4",
+   "evidence_cell": "T1.F.3.0.n9_y2030_p1_e4",
+   "part": "year"
+  },
+  "N9_P": {
+   "kind": "label_part",
+   "label": "n9_y2030_p1_e4",
+   "evidence_cell": "T1.F.3.0.n9_y2030_p1_e4",
+   "part": "p"
+  },
+  "N9_E": {
+   "kind": "label_part",
+   "label": "n9_y2030_p1_e4",
+   "evidence_cell": "T1.F.3.0.n9_y2030_p1_e4",
+   "part": "e"
+  },
+  "REF_NODE": {
+   "kind": "label_part",
+   "label": "n7_y2025_p0.25_e1",
+   "evidence_cell": "T3.value.baseline",
+   "part": "node"
+  },
+  "REF_YEAR": {
+   "kind": "label_part",
+   "label": "n7_y2025_p0.25_e1",
+   "evidence_cell": "T3.value.baseline",
+   "part": "year"
+  },
+  "REF_P": {
+   "kind": "label_part",
+   "label": "n7_y2025_p0.25_e1",
+   "evidence_cell": "T3.value.baseline",
+   "part": "p"
+  },
+  "REF_E": {
+   "kind": "label_part",
+   "label": "n7_y2025_p0.25_e1",
+   "evidence_cell": "T3.value.baseline",
+   "part": "e"
+  },
+  "N_TV_ALT": {
+   "kind": "formula",
+   "expr": "n - 2",
+   "operands": {
+    "n": "N_TV_DEFS"
+   },
+   "desc": "alternative TV conventions = T5 definitions less (i) and no-TV"
+  },
+  "N_TV_DEFS": {
+   "kind": "v4count",
+   "prefix": "T5.def.",
+   "desc": "TV conventions defined in T5 ((i)-(v) and no TV)"
+  },
+  "RATES": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/discount_repricing_v1/discount_repricing.json",
+   "ptr": "/rates",
+   "reduce": "values_x100",
+   "desc": "discount rates of the sensitivity (%)"
+  },
+  "BM_Q_COORD": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/coordinated/q",
+   "instance": "SRP1 single scenario (= draw 0 of the 3x3), 1x, pre-S56 W101 configuration, x0",
+   "desc": "coordinated Q, benchmark"
+  },
+  "BM_Q_PT": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/per_arm_nrf/price_taker/q_best",
+   "instance": "SRP1 single scenario, 1x, pre-S56",
+   "desc": "price-taker NRF Q, min over 3 starts"
+  },
+  "BM_Q_PASSIVE": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/per_arm_nrf/passive/q_best",
+   "instance": "SRP1 single scenario, 1x, pre-S56",
+   "desc": "passive NRF Q, min over 3 starts"
+  },
+  "BM_BAND_PT": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/per_arm_nrf/price_taker/multimodality_band_eur",
+   "desc": "price-taker range across starts"
+  },
+  "BM_BAND_PASSIVE": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/per_arm_nrf/passive/multimodality_band_eur",
+   "desc": "passive range across starts"
+  },
+  "BM_BENEFIT": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/claim/decomposition/price_taker_NRF_minus_coordinated_eur",
+   "desc": "coordination benefit vs price-taker (EUR)"
+  },
+  "BM_PASSIVE_GAP": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/claim/decomposition/passive_NRF_minus_coordinated_eur",
+   "desc": "passive minus coordinated (EUR)"
+  },
+  "BM_PCT_OF_PT": {
+   "kind": "formula",
+   "expr": "100 * b / q",
+   "operands": {
+    "b": "BM_BENEFIT",
+    "q": "BM_Q_PT"
+   },
+   "desc": "benefit relative to the price-taker Q (%)"
+  },
+  "BM_PCT_OF_COORD": {
+   "kind": "formula",
+   "expr": "100 * b / q",
+   "operands": {
+    "b": "BM_BENEFIT",
+    "q": "BM_Q_COORD"
+   },
+   "desc": "price-taker cost increase relative to coordinated (%)"
+  },
+  "BM_PASSIVE_PCT": {
+   "kind": "formula",
+   "expr": "100 * b / q",
+   "operands": {
+    "b": "BM_PASSIVE_GAP",
+    "q": "BM_Q_COORD"
+   },
+   "desc": "passive cost increase relative to coordinated (%)"
+  },
+  "BM_SPLIT_TSO": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w130_benchmark_addendum/w130_benchmark_addendum.json",
+   "ptr": "/task1/totals/benefit_price_taker/TSO",
+   "desc": "price-taker benefit, TSO (TN) agent part (EUR)"
+  },
+  "BM_SPLIT_DSO": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w130_benchmark_addendum/w130_benchmark_addendum.json",
+   "ptr": "/task1/totals/benefit_price_taker/DSO",
+   "desc": "price-taker benefit, DSO agents part (EUR)"
+  },
+  "BM_SPLIT_TOTAL": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w130_benchmark_addendum/w130_benchmark_addendum.json",
+   "ptr": "/task1/totals/benefit_price_taker/total",
+   "desc": "price-taker benefit total (EUR)"
+  },
+  "BM_SHARE_TSO": {
+   "kind": "formula",
+   "expr": "100 * t / s",
+   "operands": {
+    "t": "BM_SPLIT_TSO",
+    "s": "BM_SPLIT_TOTAL"
+   },
+   "desc": "TN (TSO agent) share of the benefit (%) -- by agent, not by cost component"
+  },
+  "BM_SHARE_DSO": {
+   "kind": "formula",
+   "expr": "100 * t / s",
+   "operands": {
+    "t": "BM_SPLIT_DSO",
+    "s": "BM_SPLIT_TOTAL"
+   },
+   "desc": "DN (DSO agents) share (%)"
+  },
+  "BM_CURT_PT": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/curtailment_table/arms_and_variants_phase_A/nrf_arm_price_taker_warm_from_certified_r2/signed_parts/positive_part/mwh_day_weighted",
+   "desc": "price-taker best start (warm_from_certified) curtailment, non-negative part, day-weighted, undiscounted (MWh)"
+  },
+  "BM_CURT_COORD": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S53/w116_benchmark_nrf/report_v3/report_v3.json",
+   "ptr": "/curtailment_table/coordinated/settled_cycle_181_signed_parts_from_models/positive_part/mwh_day_weighted",
+   "desc": "coordinated curtailment, non-negative part, day-weighted (MWh)"
+  },
+  "BM_NRF_COST": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S55/a89_w184_w185_claims/a89_w184_w185_claims.json",
+   "ptr": "/part1_w184_section_4_4/differences_eur/Q_C_NRF_minus_Q_C_OPEN",
+   "desc": "Q(coordinated with NRF) - Q(coordinated), EUR"
+  },
+  "F0_1X": {
+   "kind": "v4cell",
+   "cell": "T1.F.1.0.x0"
+  },
+  "F0_1P5X": {
+   "kind": "v4cell",
+   "cell": "T1.F.1.5.x0"
+  },
+  "F0_2X": {
+   "kind": "v4cell",
+   "cell": "T1.F.2.0.x0"
+  },
+  "F0_3X": {
+   "kind": "v4cell",
+   "cell": "T1.F.3.0.x0"
+  },
+  "DF_REF_1X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.1.0.n7_y2025_p0.25_e1"
+  },
+  "DF_REF_1P5X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.1.5.n7_y2025_p0.25_e1"
+  },
+  "DF_REF_2X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.2.0.n7_y2025_p0.25_e1"
+  },
+  "DF_REF_3X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.3.0.n7_y2025_p0.25_e1"
+  },
+  "DF_SEL_1P5X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.1.5.n5_y2030_p1_e4"
+  },
+  "DF_SEL_2X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.2.0.n5_y2030_p1_e4"
+  },
+  "DF_SEL_3X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.3.0.n5_y2030_p1_e4"
+  },
+  "DF_P125_1P5X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.1.5.n5_y2030_p1.25_e4"
+  },
+  "DF_P125_2X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.2.0.n5_y2030_p1.25_e4"
+  },
+  "DF_P125_3X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.3.0.n5_y2030_p1.25_e4"
+  },
+  "DF_N9_1P5X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.1.5.n9_y2030_p1_e4"
+  },
+  "DF_N9_3X": {
+   "kind": "v4cell",
+   "cell": "T1.dF.3.0.n9_y2030_p1_e4"
+  },
+  "N_T1_PLANS": {
+   "kind": "formula",
+   "expr": "n - 1",
+   "operands": {
+    "n": "N_T1_F3"
+   },
+   "desc": "storage plans in T1 = F cells at 3x less x0"
+  },
+  "N_T1_F3": {
+   "kind": "v4count",
+   "prefix": "T1.F.3.0.",
+   "desc": "F cells at 3x"
+  },
+  "N_T1_LEVELS": {
+   "kind": "v4count",
+   "prefix": "T1.best.",
+   "desc": "price levels in T1"
+  },
+  "LINE_MISS_SEL": {
+   "kind": "formula",
+   "expr": "abs(d3 - (d2 + (d2 - d15) * (3.0 - 2.0) / (2.0 - 1.5)))",
+   "operands": {
+    "d15": "DF_SEL_1P5X",
+    "d2": "DF_SEL_2X",
+    "d3": "DF_SEL_3X"
+   },
+   "desc": "miss at 3x of the straight line through the 1.5x and 2x values, selected plan (EUR)"
+  },
+  "LINE_MISS_P125": {
+   "kind": "formula",
+   "expr": "abs(d3 - (d2 + (d2 - d15) * (3.0 - 2.0) / (2.0 - 1.5)))",
+   "operands": {
+    "d15": "DF_P125_1P5X",
+    "d2": "DF_P125_2X",
+    "d3": "DF_P125_3X"
+   },
+   "desc": "same, 1.25 MVA plan"
+  },
+  "LINE_MISS_REF": {
+   "kind": "formula",
+   "expr": "abs(d3 - (d2 + (d2 - d15) * (3.0 - 2.0) / (2.0 - 1.5)))",
+   "operands": {
+    "d15": "DF_REF_1P5X",
+    "d2": "DF_REF_2X",
+    "d3": "DF_REF_3X"
+   },
+   "desc": "same, reference unit"
+  },
+  "CONF_N": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase1x_ev_confirm_v1_eval/confirm_eval.json",
+   "ptr": "/summary/n_plans",
+   "desc": "1x settled confirmations of the closest rows"
+  },
+  "CONF_MIN": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase1x_ev_confirm_v1_eval/confirm_eval.json",
+   "ptr": "/summary/min_dF_set",
+   "instance": "EV 1x, settled K=300, vs x0",
+   "desc": "smallest dF_set of the five"
+  },
+  "CONF_MAX": {
+   "kind": "formula",
+   "expr": "max(a, b, c, d, e)",
+   "operands": {
+    "a": "CONF_R0",
+    "b": "CONF_R1",
+    "c": "CONF_R2",
+    "d": "CONF_R3",
+    "e": "CONF_R4"
+   },
+   "desc": "largest dF_set of the five"
+  },
+  "CONF_R0": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase1x_ev_confirm_v1_eval/confirm_eval.json",
+   "ptr": "/rows/0/dF_set"
+  },
+  "CONF_R1": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase1x_ev_confirm_v1_eval/confirm_eval.json",
+   "ptr": "/rows/1/dF_set"
+  },
+  "CONF_R2": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase1x_ev_confirm_v1_eval/confirm_eval.json",
+   "ptr": "/rows/2/dF_set"
+  },
+  "CONF_R3": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase1x_ev_confirm_v1_eval/confirm_eval.json",
+   "ptr": "/rows/3/dF_set"
+  },
+  "CONF_R4": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase1x_ev_confirm_v1_eval/confirm_eval.json",
+   "ptr": "/rows/4/dF_set"
+  },
+  "T2_I_SEL": {
+   "kind": "v4cell",
+   "cell": "T2.I.n5_y2030_p1_e4"
+  },
+  "T2_I_P125": {
+   "kind": "v4cell",
+   "cell": "T2.I.n5_y2030_p1.25_e4"
+  },
+  "T2_TV_SEL": {
+   "kind": "v4cell",
+   "cell": "T2.TV.n5_y2030_p1_e4"
+  },
+  "T2_TV_P125": {
+   "kind": "v4cell",
+   "cell": "T2.TV.n5_y2030_p1.25_e4"
+  },
+  "GROSS_X0_2X": {
+   "kind": "v4cell",
+   "cell": "T4.EV.gross.x0"
+  },
+  "GROSS_SEL_2X": {
+   "kind": "v4cell",
+   "cell": "T2.gross.n5_y2030_p1_e4"
+  },
+  "GROSS_P125_2X": {
+   "kind": "v4cell",
+   "cell": "T2.gross.n5_y2030_p1.25_e4"
+  },
+  "DQ_SEL": {
+   "kind": "formula",
+   "expr": "g - g0",
+   "operands": {
+    "g": "GROSS_SEL_2X",
+    "g0": "GROSS_X0_2X"
+   },
+   "desc": "Delta Q = Q(x) - Q(x0), EV 2x, settled"
+  },
+  "DQ_P125": {
+   "kind": "formula",
+   "expr": "g - g0",
+   "operands": {
+    "g": "GROSS_P125_2X",
+    "g0": "GROSS_X0_2X"
+   },
+   "desc": "Delta Q, 1.25 MVA plan"
+  },
+  "DF_SEL_NOTV": {
+   "kind": "v4cell",
+   "cell": "T2.noTV.dF_x0.n5_y2030_p1_e4"
+  },
+  "DF_P125_NOTV": {
+   "kind": "v4cell",
+   "cell": "T2.noTV.dF_x0.n5_y2030_p1.25_e4"
+  },
+  "PAIR_I": {
+   "kind": "v4cell",
+   "cell": "T2.pair.i"
+  },
+  "I_2025_EQUIV": {
+   "kind": "v4cell",
+   "cell": "T2.I.n5_y2025_p1_e4",
+   "desc": "I of 1 MVA / 4 MWh installed in 2025"
+  },
+  "DFLEX_EV": {
+   "kind": "v4cell",
+   "cell": "T4.dec.EV.dflex"
+  },
+  "DGEN_EV": {
+   "kind": "v4cell",
+   "cell": "T4.dec.EV.dgen"
+  },
+  "DDET_EV": {
+   "kind": "v4cell",
+   "cell": "T4.dec.EV.ddet"
+  },
+  "DFLEX_SP": {
+   "kind": "v4cell",
+   "cell": "T4.dec.SP.dflex"
+  },
+  "DGEN_SP": {
+   "kind": "v4cell",
+   "cell": "T4.dec.SP.dgen"
+  },
+  "DTV_SP": {
+   "kind": "v4cell",
+   "cell": "T4.dec.SP.dTV"
+  },
+  "FLEX_SHARE_EV": {
+   "kind": "formula",
+   "expr": "100 * f / (f + g + d)",
+   "operands": {
+    "f": "DFLEX_EV",
+    "g": "DGEN_EV",
+    "d": "DDET_EV"
+   },
+   "desc": "DN flexibility share of the operating savings of the selected plan, EV 2x (%)"
+  },
+  "T3_VAL_BASE": {
+   "kind": "v4cell",
+   "cell": "T3.value.baseline"
+  },
+  "T3_VAL_CYC": {
+   "kind": "v4cell",
+   "cell": "T3.value.cycling_only"
+  },
+  "T3_VAL_NONE": {
+   "kind": "v4cell",
+   "cell": "T3.value.no_ageing"
+  },
+  "T3_VMI_BASE": {
+   "kind": "v4cell",
+   "cell": "T3.vmi.baseline"
+  },
+  "T3_VMI_CYC": {
+   "kind": "v4cell",
+   "cell": "T3.vmi.cycling_only"
+  },
+  "T3_VMI_NONE": {
+   "kind": "v4cell",
+   "cell": "T3.vmi.no_ageing"
+  },
+  "T3_I": {
+   "kind": "v4cell",
+   "cell": "T3.I.baseline"
+  },
+  "T3_EFC_BASE": {
+   "kind": "v4cell",
+   "cell": "T3.efc.baseline"
+  },
+  "T3_EFC_CYC": {
+   "kind": "v4cell",
+   "cell": "T3.efc.cycling_only"
+  },
+  "T3_EFC_NONE": {
+   "kind": "v4cell",
+   "cell": "T3.efc.no_ageing"
+  },
+  "T3_AE_BASE": {
+   "kind": "v4cell",
+   "cell": "T3.ae.baseline"
+  },
+  "T3_AE_CYC": {
+   "kind": "v4cell",
+   "cell": "T3.ae.cycling_only"
+  },
+  "T3_AE_NONE": {
+   "kind": "v4cell",
+   "cell": "T3.ae.no_ageing"
+  },
+  "T3_MINSOH_BASE": {
+   "kind": "v4cell",
+   "cell": "T3.minsoh.baseline"
+  },
+  "T3_MINSOH_CYC": {
+   "kind": "v4cell",
+   "cell": "T3.minsoh.cycling_only"
+  },
+  "T3_MINSOH_NONE": {
+   "kind": "v4cell",
+   "cell": "T3.minsoh.no_ageing"
+  },
+  "T3_FLOOR_BASE": {
+   "kind": "v4cell",
+   "cell": "T3.floor.baseline"
+  },
+  "T3_TV_BASE": {
+   "kind": "v4cell",
+   "cell": "T3.TV.baseline",
+   "desc": "TV of the 2025 reference unit (numerically zero)"
+  },
+  "PCT_CYC": {
+   "kind": "formula",
+   "expr": "100 * (vn - vc) / vn",
+   "operands": {
+    "vn": "T3_VAL_NONE",
+    "vc": "T3_VAL_CYC"
+   },
+   "desc": "cycling-aging reduction of the no-aging value (%)"
+  },
+  "PCT_CAL_FURTHER": {
+   "kind": "formula",
+   "expr": "100 * (vc - vb) / vn",
+   "operands": {
+    "vn": "T3_VAL_NONE",
+    "vc": "T3_VAL_CYC",
+    "vb": "T3_VAL_BASE"
+   },
+   "desc": "further calendar-aging reduction, in % of the no-aging value (relative to the cycling-only value it is 100*(vc-vb)/vc)"
+  },
+  "PCT_CAL_FURTHER_REL_CYC": {
+   "kind": "formula",
+   "expr": "100 * (vc - vb) / vc",
+   "operands": {
+    "vc": "T3_VAL_CYC",
+    "vb": "T3_VAL_BASE"
+   },
+   "desc": "the same step relative to the cycling-only value (beside, not used for the verdict)"
+  },
+  "PCT_BOTH": {
+   "kind": "formula",
+   "expr": "100 * (vn - vb) / vn",
+   "operands": {
+    "vn": "T3_VAL_NONE",
+    "vb": "T3_VAL_BASE"
+   },
+   "desc": "combined aging reduction of the no-aging value (%)"
+  },
+  "PCT_EFC_CYC_MORE": {
+   "kind": "formula",
+   "expr": "100 * (c / b - 1)",
+   "operands": {
+    "c": "T3_EFC_CYC",
+    "b": "T3_EFC_BASE"
+   },
+   "desc": "cycling-only EFC/day above baseline (%)"
+  },
+  "PCT_EFC_NONE_MORE": {
+   "kind": "formula",
+   "expr": "100 * (c / b - 1)",
+   "operands": {
+    "c": "T3_EFC_NONE",
+    "b": "T3_EFC_BASE"
+   },
+   "desc": "no-aging EFC/day above baseline (%)"
+  },
+  "SOC_LO_2025": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_a/limits/0/lower_mwh",
+   "desc": "10 % of available energy, 2025 (MWh)"
+  },
+  "SOC_HI_2025": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_a/limits/0/upper_mwh",
+   "desc": "90 % of available energy, 2025"
+  },
+  "SOC_LO_2035": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_a/limits/1/lower_mwh",
+   "desc": "10 % of available energy, 2035"
+  },
+  "SOC_HI_2035": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_a/limits/1/upper_mwh",
+   "desc": "90 % of available energy, 2035"
+  },
+  "SOC_FIG_YEAR0": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_a/limits/0/year",
+   "desc": "first year shown in the SoC figure"
+  },
+  "SOC_FIG_YEAR1": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_a/limits/1/year",
+   "desc": "second year shown in the SoC figure"
+  },
+  "FIG_SOC_LOWER_FRAC": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_a/limits/0/lower_fraction"
+  },
+  "FIG_SOC_UPPER_FRAC": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_a/limits/0/upper_fraction"
+  },
+  "FIG_SOC_DAYS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_a/series",
+   "reduce": "distinct_field_count:day",
+   "desc": "representative days in the SoC figure"
+  },
+  "FIG_SOH_FLOOR": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_b/floor/value",
+   "desc": "floor drawn in the SoH figure"
+  },
+  "FIG_SOH_ARMS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_figures_v1/ms_figures_data.json",
+   "ptr": "/figure_b/series",
+   "reduce": "len",
+   "desc": "aging settings in the SoH figure"
+  },
+  "SP_DF_SEL": {
+   "kind": "v4cell",
+   "cell": "T4.dF.SP.n5_minus_x0"
+  },
+  "SP_DF_REF": {
+   "kind": "v4cell",
+   "cell": "T4.dF.SP.n7_minus_x0"
+  },
+  "SP_DF_REF_SEL": {
+   "kind": "v4cell",
+   "cell": "T4.dF.SP.n7_minus_n5"
+  },
+  "EV_DF_REF_SEL": {
+   "kind": "v4cell",
+   "cell": "T4.dF.EV.n7_minus_n5"
+  },
+  "SP_S_SEL": {
+   "kind": "v4cell",
+   "cell": "T4.SP.S.n5_y2030_p1_e4",
+   "desc": "range of F over the last 10 cycles (291-300), SP selected plan"
+  },
+  "SP_LESS_PCT": {
+   "kind": "formula",
+   "expr": "100 * (ev - sp) / ev",
+   "operands": {
+    "ev": "DF_SEL_2X",
+    "sp": "SP_DF_SEL"
+   },
+   "desc": "how much smaller the SP reduction is than the EV one (%)"
+  },
+  "N_SP_PLANS": {
+   "kind": "v4count",
+   "prefix": "T4.SP.F.",
+   "desc": "plans evaluated under the scenario set"
+  },
+  "SP_WINDOW": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/mapping/W",
+   "desc": "stability window (last W cycles), frozen mapping"
+  },
+  "TV_FIXED_II": {
+   "kind": "v4cell",
+   "cell": "T5.n5x0.fixed.ii_min",
+   "desc": "(ii) at fixed dispatch (one-sided; upper end of the bracket)"
+  },
+  "TV_FIXED_II_LO": {
+   "kind": "v4cell",
+   "cell": "T5.n5x0.fixed.ii_min",
+   "field": "/bounds/0",
+   "desc": "(ii) bracket lower end"
+  },
+  "TV_REOPT_III": {
+   "kind": "v4cell",
+   "cell": "T5.n5x0.reopt.iii_remaining_life"
+  },
+  "TV_REOPT_IV": {
+   "kind": "v4cell",
+   "cell": "T5.n5x0.reopt.iv_product_plus_converter"
+  },
+  "TV_REOPT_V": {
+   "kind": "v4cell",
+   "cell": "T5.n5x0.reopt.v_remaining_life_plus_converter"
+  },
+  "TV_REOPT_NONE": {
+   "kind": "v4cell",
+   "cell": "T5.n5x0.reopt.no_tv"
+  },
+  "TV_PAIR_I": {
+   "kind": "v4cell",
+   "cell": "T5.pair.reopt.i_product"
+  },
+  "TV_PAIR_III": {
+   "kind": "v4cell",
+   "cell": "T5.pair.reopt.iii_remaining_life"
+  },
+  "TV_PAIR_IV": {
+   "kind": "v4cell",
+   "cell": "T5.pair.reopt.iv_product_plus_converter"
+  },
+  "TV_PAIR_V": {
+   "kind": "v4cell",
+   "cell": "T5.pair.reopt.v_remaining_life_plus_converter"
+  },
+  "TV_PAIR_NONE": {
+   "kind": "v4cell",
+   "cell": "T5.pair.reopt.no_tv"
+  },
+  "DR_REF_0": {
+   "kind": "v4cell",
+   "cell": "T6.dF.0.n7_y2025_p0.25_e1"
+  },
+  "DR_SEL_0": {
+   "kind": "v4cell",
+   "cell": "T6.dF.0.n5_y2030_p1_e4"
+  },
+  "DR_REF_2": {
+   "kind": "v4cell",
+   "cell": "T6.dF.2.n7_y2025_p0.25_e1"
+  },
+  "DR_SEL_2": {
+   "kind": "v4cell",
+   "cell": "T6.dF.2.n5_y2030_p1_e4"
+  },
+  "DR_REF_5": {
+   "kind": "v4cell",
+   "cell": "T6.dF.5.n7_y2025_p0.25_e1"
+  },
+  "DR_SEL_5": {
+   "kind": "v4cell",
+   "cell": "T6.dF.5.n5_y2030_p1_e4"
+  },
+  "DR_REF_8": {
+   "kind": "v4cell",
+   "cell": "T6.dF.8.n7_y2025_p0.25_e1"
+  },
+  "DR_SEL_8": {
+   "kind": "v4cell",
+   "cell": "T6.dF.8.n5_y2030_p1_e4"
+  },
+  "DR_I_SEL_0": {
+   "kind": "v4cell",
+   "cell": "T6.I.0.n5_y2030_p1_e4"
+  },
+  "DR_BE_REF": {
+   "kind": "v4cell",
+   "cell": "T6.be.unit_minus_x0.pct",
+   "desc": "fixed-operation break-even rate of the reference unit (%), a lower bound on the re-optimised one"
+  },
+  "FREEZE_N": {
+   "kind": "json",
+   "path": "data/SRP1/SRP1_params.json",
+   "ptr": "/admm/penalty_update/freeze_after_unchanged_cycles",
+   "desc": "per-channel freeze after N unchanged cycles"
+  },
+  "FREEZE_BACKSTOP": {
+   "kind": "json",
+   "path": "data/SRP1/SRP1_params.json",
+   "ptr": "/admm/penalty_update/freeze_backstop_cycle",
+   "desc": "global freeze backstop cycle"
+  },
+  "STREAK": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/harness/required_consecutive_cycles",
+   "desc": "consecutive cycles of the residual test for the stopping rule (= SRP1_params admm.minimum_consecutive_converged_cycles)"
+  },
+  "VPAIR_DEN": {
+   "kind": "formula",
+   "expr": "1 / f",
+   "operands": {
+    "f": "VPAIR_FRAC"
+   },
+   "desc": "denominator of V_pair <= R/k"
+  },
+  "VPAIR_FRAC": {
+   "kind": "code",
+   "path": "p515_s56_search_policy.py",
+   "line": 105,
+   "regex": "V_PAIR_FRACTION\\s*=\\s*([0-9.]+)",
+   "desc": "V_pair <= R/4"
+  },
+  "AGUARD_DEN": {
+   "kind": "formula",
+   "expr": "1 / f",
+   "operands": {
+    "f": "AGUARD_FRAC"
+   },
+   "desc": "denominator of A + A' <= R/k"
+  },
+  "AGUARD_FRAC": {
+   "kind": "code",
+   "path": "p515_s56_search_policy.py",
+   "line": 106,
+   "regex": "A_GUARD_FRACTION\\s*=\\s*([0-9.]+)",
+   "desc": "A(x) + A(x') <= R/2"
+  },
+  "N_PHYS_LIMITS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/mapping",
+   "reduce": "count_keys:interface_p_ceiling_mw,esso_slack_tol,tau_cl_pu",
+   "desc": "gated physical limits in the frozen mapping"
+  },
+  "LIM_INTERFACE": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/mapping/interface_p_ceiling_mw",
+   "desc": "interface P mismatch ceiling (MW)"
+  },
+  "LIM_INTERFACE_PCT": {
+   "kind": "formula",
+   "expr": "100 * c / g",
+   "operands": {
+    "c": "LIM_INTERFACE",
+    "g": "GRANULE_P"
+   },
+   "desc": "interface ceiling as % of the smallest converter increment"
+  },
+  "LIM_ESSO": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/mapping/esso_slack_tol",
+   "desc": "shared ESS slack tolerance (MW / MVAr)"
+  },
+  "LIM_CLOSURE": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/mapping/tau_cl_pu",
+   "desc": "closure slack tolerance (p.u. of block base)"
+  },
+  "SP_PMAX_X0": {
+   "kind": "jsonl",
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/per_cycle_record.jsonl",
+   "match": {
+    "cycle": 300
+   },
+   "ptr": "/scenario_mismatch_p_max_mw",
+   "instance": "SP 3x3, 2x, x0, cycle 300"
+  },
+  "SP_PMAX_SEL": {
+   "kind": "jsonl",
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/per_cycle_record.jsonl",
+   "match": {
+    "cycle": 300
+   },
+   "ptr": "/scenario_mismatch_p_max_mw",
+   "instance": "SP 3x3, 2x, n5_y2030_p1_e4, cycle 300"
+  },
+  "SP_PMAX_REF": {
+   "kind": "jsonl",
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n7_y2025_p0_25_e1/evals/8b2ac9681cd3d207_n7_y2025_p0_25_e1_sp2x/per_cycle_record.jsonl",
+   "match": {
+    "cycle": 300
+   },
+   "ptr": "/scenario_mismatch_p_max_mw",
+   "instance": "SP 3x3, 2x, n7_y2025_p0.25_e1, cycle 300"
+  },
+  "SP_PRMS_X0": {
+   "kind": "jsonl",
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/per_cycle_record.jsonl",
+   "match": {
+    "cycle": 300
+   },
+   "ptr": "/scenario_mismatch_p_rms_mw"
+  },
+  "SP_PRMS_SEL": {
+   "kind": "jsonl",
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/per_cycle_record.jsonl",
+   "match": {
+    "cycle": 300
+   },
+   "ptr": "/scenario_mismatch_p_rms_mw"
+  },
+  "SP_PRMS_REF": {
+   "kind": "jsonl",
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n7_y2025_p0_25_e1/evals/8b2ac9681cd3d207_n7_y2025_p0_25_e1_sp2x/per_cycle_record.jsonl",
+   "match": {
+    "cycle": 300
+   },
+   "ptr": "/scenario_mismatch_p_rms_mw"
+  },
+  "SP_PR_X0": {
+   "kind": "jsonl",
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/per_cycle_record.jsonl",
+   "match": {
+    "cycle": 300
+   },
+   "ptr": "/priced_residual_pr",
+   "desc": "priced_residual_pr field of the per-cycle record at cycle 300"
+  },
+  "SP_PR_SEL": {
+   "kind": "jsonl",
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/per_cycle_record.jsonl",
+   "match": {
+    "cycle": 300
+   },
+   "ptr": "/priced_residual_pr"
+  },
+  "SP_PR_REF": {
+   "kind": "jsonl",
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n7_y2025_p0_25_e1/evals/8b2ac9681cd3d207_n7_y2025_p0_25_e1_sp2x/per_cycle_record.jsonl",
+   "match": {
+    "cycle": 300
+   },
+   "ptr": "/priced_residual_pr"
+  },
+  "SP_PMAX_LO": {
+   "kind": "formula",
+   "expr": "min(a, b, c)",
+   "operands": {
+    "a": "SP_PMAX_X0",
+    "b": "SP_PMAX_SEL",
+    "c": "SP_PMAX_REF"
+   },
+   "desc": "lowest of the three cycle-300 maxima (MW)"
+  },
+  "SP_PMAX_HI": {
+   "kind": "formula",
+   "expr": "max(a, b, c)",
+   "operands": {
+    "a": "SP_PMAX_X0",
+    "b": "SP_PMAX_SEL",
+    "c": "SP_PMAX_REF"
+   },
+   "desc": "highest of the three cycle-300 maxima (MW)"
+  },
+  "SP_PRMS_LO": {
+   "kind": "formula",
+   "expr": "min(a, b, c)",
+   "operands": {
+    "a": "SP_PRMS_X0",
+    "b": "SP_PRMS_SEL",
+    "c": "SP_PRMS_REF"
+   },
+   "desc": "lowest cycle-300 omega-RMS mismatch (MW)"
+  },
+  "SP_PRMS_HI": {
+   "kind": "formula",
+   "expr": "max(a, b, c)",
+   "operands": {
+    "a": "SP_PRMS_X0",
+    "b": "SP_PRMS_SEL",
+    "c": "SP_PRMS_REF"
+   },
+   "desc": "highest cycle-300 omega-RMS mismatch (MW)"
+  },
+  "SP_PR_MAXDIFF": {
+   "kind": "formula",
+   "expr": "max(abs(s - x), abs(r - x), abs(r - s))",
+   "operands": {
+    "x": "SP_PR_X0",
+    "s": "SP_PR_SEL",
+    "r": "SP_PR_REF"
+   },
+   "desc": "largest pairwise difference of the cycle-300 priced residual between the compared SP plans (EUR)"
+  },
+  "SP_PMAX_DN_SEL": {
+   "kind": "jsonl",
+   "path": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/per_cycle_record.jsonl",
+   "match": {
+    "cycle": 300
+   },
+   "ptr": "/scenario_mismatch_by_dn",
+   "reduce": "argmax:p_max_mw",
+   "desc": "DN holding the largest mismatch (selected plan; x0 and the reference unit also DN 5)"
+  },
+  "SP_MAX_POINT_COUNT": {
+   "kind": "none",
+   "searched": "sp2x_v1 per_cycle_record.jsonl of the three SP runs (only the max and the omega-RMS of the TN-DN P mismatch, overall and per DN, are recorded -- no block/scenario/hour location); git grep 'argmax|max_location' in sp2x_v1: the only hits are argmax_rms_block of the scenario-deviation dispersion (multiscenario_terminal.json, g_s39_D.json, leak_classification_s39_D.jsonl, evaluation_record.json), which is not the TN-DN mismatch; P5_15_S56_MANUSCRIPT_PASS_ANSWERS.md Decision 1 option (b) (location of the maximum not done)",
+   "desc": "that the maximum sits at ONE point (block, scenario, hour)"
+  },
+  "PILOT_INIT_N": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/pilot_ev_v1/pilot_spec_92547279.json",
+   "ptr": "/init_variants/values",
+   "reduce": "len",
+   "desc": "initial penalty settings of the pilot"
+  },
+  "PILOT_STAGED_N": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/pilot_ev_v1/pilot_spec_92547279.json",
+   "ptr": "/entries",
+   "reduce": "count_prefix:label:staged",
+   "desc": "staged-plan entries of the pilot"
+  },
+  "EEV_TERMS_N": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+   "ptr": "/e_EV_terms",
+   "reduce": "len",
+   "desc": "terms of the e_EV maximum"
+  },
+  "EEV_FACTOR": {
+   "kind": "formula",
+   "expr": "t / o",
+   "operands": {
+    "t": "EEV_T1",
+    "o": "EEV_OFFSET"
+   },
+   "desc": "factor on the largest pair offset in the first term"
+  },
+  "EEV_T1": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+   "ptr": "/e_EV_terms/2_x_max_pair_offset"
+  },
+  "EEV_OFFSET": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+   "ptr": "/max_pair_offset"
+  },
+  "K_EV": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+   "ptr": "/K_EV",
+   "desc": "settled-side depth of the pair offset"
+  },
+  "E_EV": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+   "ptr": "/e_EV",
+   "desc": "epsilon^F (EUR)"
+  },
+  "IPOPT_VERSION": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/hardware/ipopt_version_sample/line",
+   "reduce": "regex:version ([0-9.]+),",
+   "desc": "IPOPT banner line sampled by ms_accounting (step3_central_v1 IPOPT log); per-run banners not re-read here"
+  },
+  "PYOMO_VERSION": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P510/provenance.json",
+   "ptr": "/pyomo_version",
+   "desc": "Pyomo version of the canonical environment as recorded at P5.10 (2026-09-09); not recorded per S56 run"
+  },
+  "HSL_VERSION": {
+   "kind": "none",
+   "searched": "git grep (tracked files, branch feature/derivative-free-planning) for 'coinhsl' (case-insensitive) and '2.2.3': no committed artefact records an HSL version 2.2.3 -- the '2.2.3' hits in committed JSON are manuscript section numbers (w177b3r_checks, w178c_letter_checks, w182c, w189_p2_structure, w190a_structure) and pandas_version (P54R/provenance_REJECTED); 2.2.3 appears only in report prose (P5_15_S56_MS_CONFIG_FACTS_REPORT.md, P5_15_S56_MANUSCRIPT_PASS_ANSWERS.md, TASKS.md), read from /usr/local/include/coin-or/hsl/CoinHslConfig.h (outside the repository; it is the COINHSL_VERSION of the ThirdParty-HSL build wrapper). The committed record of the HSL installation is data/SRP1/Results/P515S53/w159_closing_reads/w159_closing_reads.json, which identifies the HSL source as coinhsl-2023.11.17 (CoinHSL.v2023.11.17 binary archive; /usr/local/lib/libcoinhsl.2.dylib current version 5.5.0)",
+   "system_file": {
+    "path": "/usr/local/include/coin-or/hsl/CoinHslConfig.h",
+    "regex": "COINHSL_VERSION\\s+\"([0-9.]+)\""
+   },
+   "desc": "HSL version"
+  },
+  "LS_NETWORK": {
+   "kind": "json",
+   "path": "data/SRP1/case9/case9_params.json",
+   "ptr": "/solver/options/linear_solver",
+   "same_in": [
+    "data/SRP1/case33_1/case33_1_params.json",
+    "data/SRP1/case33_2/case33_2_params.json",
+    "data/SRP1/case33_3/case33_3_params.json"
+   ],
+   "desc": "network linear solver (case9 and the three case33_k params files, all equal)"
+  },
+  "LS_ESSO": {
+   "kind": "json",
+   "path": "data/SRP1/SharedESS/SRP1_ESS_Params.json",
+   "ptr": "/solver/options/linear_solver",
+   "desc": "shared ESS agent linear solver"
+  },
+  "SCREEN_P": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item7/2x/screen",
+   "reduce": "distinct_field:p_mva",
+   "desc": "screen converter rating(s) (from phase spec 600bbceb)"
+  },
+  "SCREEN_E": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item7/2x/screen",
+   "reduce": "distinct_field:e_mwh",
+   "desc": "screen energy capacities"
+  },
+  "SCREEN_N": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item7/2x/screen",
+   "reduce": "len",
+   "desc": "screen plans"
+  },
+  "LADDER2X_P": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item7/2x/ladder",
+   "reduce": "distinct_field:p_mva"
+  },
+  "LADDER2X_E": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item7/2x/ladder",
+   "reduce": "distinct_field:e_mwh"
+  },
+  "LADDER2X_NODES": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item7/2x/ladder",
+   "reduce": "distinct_field:node"
+  },
+  "LADDER2X_YEARS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item7/2x/ladder",
+   "reduce": "distinct_field:year"
+  },
+  "LADDER_NODEYEARS_N": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item7/2x/ladder_node_years",
+   "reduce": "len",
+   "desc": "node-year combinations of the 2x ladder (1x: also 2)"
+  },
+  "LADDER1X_P": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item7/1x/ladder",
+   "reduce": "distinct_field:p_mva"
+  },
+  "LADDER1X_E": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item7/1x/ladder",
+   "reduce": "distinct_field:e_mwh"
+  },
+  "N_CANDIDATES": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/families/ev2x_phase_v2/report_counts/candidates",
+   "reduce": "len",
+   "desc": "starting candidates re-evaluated to 300 cycles with complete polls (2x)"
+  },
+  "BATCH": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/policy/block",
+   "desc": "evaluations per batch"
+  },
+  "CEIL_2X": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/phase/ceiling/ceiling_h",
+   "desc": "computing-time ceiling, 2x (h)"
+  },
+  "CEIL_1X": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase1x_ev_v1/phase_spec_feb487b7.json",
+   "ptr": "/phase/ceiling/ceiling_h",
+   "desc": "computing-time ceiling, 1x (h)"
+  },
+  "POLL_CAP": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/policy/cap",
+   "desc": "completion cap per poll"
+  },
+  "CONCURRENCY": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+   "ptr": "/harness/concurrency",
+   "desc": "declared EV concurrency (max observed 5: ms_accounting item3)"
+  },
+  "ACC_EVALS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item9_totals/n_evaluations_run"
+  },
+  "ACC_RUNS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item9_totals/n_launches"
+  },
+  "ACC_HOURS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item9_totals/launch_wall_h_sum",
+   "desc": "sum of launch walls (h)"
+  },
+  "HW_CHIP": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/hardware/sysctl_now/machdep.cpu.brand_string",
+   "reduce": "regex:Apple (M2) Max",
+   "desc": "chip (read 2026-12-03, not at run time)"
+  },
+  "HW_CORES": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/hardware/sysctl_now/hw.ncpu",
+   "desc": "cores (read 2026-12-03)"
+  },
+  "HW_MEM_GB": {
+   "kind": "formula",
+   "expr": "b / 1073741824",
+   "operands": {
+    "b": "HW_MEMSIZE"
+   },
+   "desc": "memory in GiB from hw.memsize (system_profiler prints \"Memory: 32 GB\")"
+  },
+  "HW_MEMSIZE": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/hardware/sysctl_now/hw.memsize",
+   "desc": "bytes"
+  },
+  "EV_WALL_MIN": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item3/ev_settled_K300_all/child_wall_h/min",
+   "desc": "EV settled K=300 child wall, min (h), 63 evaluations"
+  },
+  "EV_WALL_MAX": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item3/ev_settled_K300_all/child_wall_h/max",
+   "desc": "EV settled K=300 child wall, max (h)"
+  },
+  "EV_CONC_MAX": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item3/ev_settled_K300_all/concurrency_max/max",
+   "desc": "max concurrency of the settled EV evaluations"
+  },
+  "SP_WALL_A": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item3/sp_runs/0/child_wall_h"
+  },
+  "SP_WALL_B": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item3/sp_runs/1/child_wall_h"
+  },
+  "SP_WALL_C": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item3/sp_runs/2/child_wall_h"
+  },
+  "SP_WALL_MIN": {
+   "kind": "formula",
+   "expr": "min(a, b, c)",
+   "operands": {
+    "a": "SP_WALL_A",
+    "b": "SP_WALL_B",
+    "c": "SP_WALL_C"
+   },
+   "desc": "SP child wall, min (h)"
+  },
+  "SP_WALL_MAX": {
+   "kind": "formula",
+   "expr": "max(a, b, c)",
+   "operands": {
+    "a": "SP_WALL_A",
+    "b": "SP_WALL_B",
+    "c": "SP_WALL_C"
+   },
+   "desc": "SP child wall, max (h)"
+  },
+  "SP_RSS_A": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item3/sp_runs/0/child_python_ru_maxrss_bytes"
+  },
+  "SP_RSS_B": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item3/sp_runs/1/child_python_ru_maxrss_bytes"
+  },
+  "SP_RSS_C": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item3/sp_runs/2/child_python_ru_maxrss_bytes"
+  },
+  "SP_RSS_MEAN_GB": {
+   "kind": "formula",
+   "expr": "(a + b + c) / 3 / 1e9",
+   "operands": {
+    "a": "SP_RSS_A",
+    "b": "SP_RSS_B",
+    "c": "SP_RSS_C"
+   },
+   "desc": "mean SP peak child RSS (GB = 1e9 bytes); per run 16.41 / 16.45 / 16.51 GB = 15.28 / 15.32 / 15.37 GiB; the SP report's other monitor gives 15.88 / 15.60 / 15.59 GiB"
+  },
+  "CENTRAL_N_BLOCKS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+   "ptr": "/item9_central/calibration_v5/blocks",
+   "reduce": "count_field_eq:C_central_status:calibrated",
+   "desc": "blocks with a complete central solution (2025|Winter, 2035|Summer); 2025|Summer merged-only"
+  },
+  "CENTRAL_YEAR_A": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+   "ptr": "/instances/A/blocks",
+   "reduce": "regex_key:^(\\d{4})\\|Winter$",
+   "desc": "year of the Winter block of instance A"
+  },
+  "CENTRAL_YEAR_B": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+   "ptr": "/instances/B/blocks",
+   "reduce": "regex_key:^(2035)\\|Summer$",
+   "desc": "year of the calibrated Summer block of instance B"
+  },
+  "CENTRAL_EB_A": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+   "ptr": "/instances/A/blocks/2025|Winter/decision/terminal/e_b",
+   "instance": "SP 3x3, 1x, x0, block 2025|Winter, ADMM at cap 140 vs central",
+   "desc": "e_b = Q_b - w_b C_central (EUR of discounted cost)"
+  },
+  "CENTRAL_EB_B": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+   "ptr": "/instances/B/blocks/2035|Summer/decision/terminal/e_b",
+   "instance": "SP 3x3, 1x, x0, block 2035|Summer, ADMM at cap 320 vs central",
+   "desc": "e_b (EUR of discounted cost)"
+  },
+  "CENTRAL_WC_A": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+   "ptr": "/instances/A/blocks/2025|Winter/w_b_C_central_eur",
+   "desc": "block-weighted discounted central cost w_b C_central (EUR)"
+  },
+  "CENTRAL_WC_B": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+   "ptr": "/instances/B/blocks/2035|Summer/w_b_C_central_eur",
+   "desc": "block-weighted discounted central cost (EUR)"
+  },
+  "CENTRAL_W_A": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+   "ptr": "/instances/A/blocks/2025|Winter/w_b"
+  },
+  "CENTRAL_W_B": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+   "ptr": "/instances/B/blocks/2035|Summer/w_b"
+  },
+  "CENTRAL_REL_A": {
+   "kind": "formula",
+   "expr": "e / wc",
+   "operands": {
+    "e": "CENTRAL_EB_A",
+    "wc": "CENTRAL_WC_A"
+   },
+   "desc": "relative difference, base = the block's own discounted central cost (identical to per day / per-day central cost)"
+  },
+  "CENTRAL_REL_B": {
+   "kind": "formula",
+   "expr": "e / wc",
+   "operands": {
+    "e": "CENTRAL_EB_B",
+    "wc": "CENTRAL_WC_B"
+   },
+   "desc": "relative difference, same base"
+  },
+  "OLD_CHECK_NDAYS": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S55/central_check/run_v1/central_check_results.json",
+   "ptr": "/days",
+   "reduce": "len",
+   "instance": "SRP1 single scenario (benchmark realization), 1x, x0, W101 certified models, 2025 days",
+   "desc": "days compared"
+  },
+  "OLD_CHECK_YEAR": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S55/central_check/run_v1/central_check_results.json",
+   "ptr": "/days/Spring/primary/solve/ipopt_records/0/year",
+   "desc": "year of the compared days"
+  },
+  "OLD_CHECK_D_SPRING": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S55/central_check/run_v1/central_check_results.json",
+   "ptr": "/days/Spring/primary/diff_eur"
+  },
+  "OLD_CHECK_D_SUMMER": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S55/central_check/run_v1/central_check_results.json",
+   "ptr": "/days/Summer/primary/diff_eur"
+  },
+  "OLD_CHECK_D_AUTUMN": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S55/central_check/run_v1/central_check_results.json",
+   "ptr": "/days/Autumn/primary/diff_eur"
+  },
+  "OLD_CHECK_D_WINTER": {
+   "kind": "json",
+   "path": "data/SRP1/Results/P515S55/central_check/run_v1/central_check_results.json",
+   "ptr": "/days/Winter/primary/diff_eur"
+  },
+  "OLD_CHECK_MAXABS": {
+   "kind": "formula",
+   "expr": "max(abs(a), abs(b), abs(c), abs(d))",
+   "operands": {
+    "a": "OLD_CHECK_D_SPRING",
+    "b": "OLD_CHECK_D_SUMMER",
+    "c": "OLD_CHECK_D_AUTUMN",
+    "d": "OLD_CHECK_D_WINTER"
+   },
+   "desc": "largest per-day |coordinated - centralized| (EUR per day)"
+  },
+  "PLACEHOLDER": {
+   "kind": "none",
+   "searched": "the token is the literal placeholder [X]; the nearest recorded quantity is the T3 combined aging reduction of the reference unit's value, 20.93 % (PCT_BOTH), which the Conclusions quote as 21 %",
+   "suggest_ref": "PCT_BOTH"
+  },
+  "AG_FLOOR_BASE": {
+   "kind": "v4cell",
+   "cell": "T3.set.floor_lower.baseline",
+   "desc": "minimum SoH used by the baseline model"
+  },
+  "AG_K_CYC": {
+   "kind": "v4cell",
+   "cell": "T3.set.k.cycling_only",
+   "desc": "k_e of the cycling-only setting"
+  },
+  "DTV_EV": {
+   "kind": "v4cell",
+   "cell": "T4.dec.EV.dTV",
+   "desc": "terminal credit of the selected plan less that of x0, EV 2x"
+  },
+  "TV_REOPT_I": {
+   "kind": "v4cell",
+   "cell": "T5.n5x0.reopt.i_product",
+   "desc": "dF vs x0 under convention (i)"
+  }
+ }
+}

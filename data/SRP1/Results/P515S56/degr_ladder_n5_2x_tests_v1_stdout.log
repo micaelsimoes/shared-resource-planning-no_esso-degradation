@@ -1,0 +1,50 @@
+11:02:21 PASS [N1] three entries in order, one block of 3, k_pilot 300, concurrency 3
+11:02:21 PASS [N1] n5_no_ageing: options = the 2x settled options + ['model_variant']; variant no_ageing; TV True
+11:02:21 PASS [N1] n5_no_ageing: eval key = the C2 keys.json key
+11:02:21 PASS [N1] n5_cycling_only: options = the 2x settled options + ['model_variant']; variant cycling_only; TV True
+11:02:21 PASS [N1] n5_cycling_only: eval key = the C2 keys.json key
+11:02:21 PASS [N1] n5_cycling_only_notv: options = the 2x settled options + ['model_variant', 's56_terminal_value_in_objective']; variant cycling_only; TV False
+11:02:21 PASS [N1] n5_cycling_only_notv: eval key = the C2 keys.json key
+11:02:21 PASS [N1] references located by exact key: baseline 241b04a8, no-credit fc26835384, x0 142a0289; each with its record sha256
+11:02:21 PASS [N1] five keys distinct (A, B, C, baseline, no-credit)
+11:02:21 PASS [N1] variants: no_ageing = case file with ageing off; cycling_only = case file with phi 1.0
+11:02:21 PASS [N1] ceiling: frozen projection <= 4 h
+11:02:21 PASS [N1] disk need measured (> 0) for 3 evaluations
+11:02:21 PASS [N1] memory: 3.29 GiB per slot (the phase rule) at concurrency 3
+11:02:21 PASS [N1] capture checklist all true
+11:02:21 PASS [N1] predictions slot: the committed file, sha256 5576d107..., committed clean, valid
+11:02:21 PASS [N1] configuration = the 2x settled configuration; the C2 check outputs recorded (3, all pass)
+11:02:23 PASS [N2] refused: real spec without a predictions slot
+11:02:23 PASS [N2] refused: real spec with another predictions path
+11:02:23 PASS [N2] refused: stub spec not test-only
+11:02:23 PASS [N2] refused: harness spec test-only
+11:02:23 PASS [N2] predictions slot: a tampered frozen sha256 refused; a missing file refused; the real slot passes; --preflight-only form reports without refusing
+11:02:26 PASS [N3] freeze scans: 0 collisions (new root excluded), 0 disk hits
+11:02:30 PASS [N4] stub freeze exit 0
+11:02:37 PASS [N4] stub --run exit 0
+11:02:37 PASS [N4] exactly one complete launch
+11:02:37 PASS [N4] the launch record holds the three labels with the frozen keys; the three children exit 0
+11:02:37 PASS [N4] concurrency 3: the three children started before any finished
+11:02:37 PASS [N4] the launch harness spec carries each entry's model_variant + label and TV flag; concurrency 3
+11:02:37 PASS [N4] the manifest holds (every file hash)
+11:02:37 PASS [N4] re-run: exit 0, no second launch
+11:02:38 PASS [N5] code drift -> exit 2, nothing launched
+11:02:39 PASS [N5] projection above the ceiling -> exit 6, nothing launched
+11:02:40 PASS [N5] a pilot-schema spec without the Part C field -> exit 2
+11:02:40 PASS [N5] the reference-unit ladder wrapper refuses a Part C spec -> exit 2, nothing launched
+11:02:45 PASS [N6] Q0 --check before the run: exit 0; "would run" (3 evaluations at concurrency 3, disk need 11 GiB); nothing written
+11:02:51 PASS [N6] Q1 the whole queue: exit 0; "launch 001 exit 0"; disk line; launch_001 stdout + stderr only in the root; one queue log holding the lines; child exit codes 0; "queue complete"
+11:02:51 PASS [N6] the launch record holds the three labels with the frozen keys; the three children exit 0
+11:02:51 PASS [N6] concurrency 3: the three children started before any finished
+11:02:51 PASS [N6] the launch harness spec carries each entry's model_variant + label and TV flag; concurrency 3
+11:02:51 PASS [N6] the manifest holds (every file hash)
+11:02:51 PASS [N6] Q1 re-run: exit 0; skipped; no new launch log
+11:02:51 PASS [N6] Q1 --check after: "done (skip)"
+11:02:56 PASS [N6] Q3 free disk short -> exit 66, nothing launched; refusals before the step (exit 64, nothing run): a dirty checkout, a live Part C queue lock, a live overnight-queue lock, a live T5 queue lock, the harness campaign lock held by a live pid, a live process matching the campaign pattern; no root -> exit 2
+11:03:02 PASS [N7] the queue's process group killed while the three children ran
+11:03:02 PASS [N7] after the kill: launch 1 incomplete; launch_001 logs exist; the queue lock left behind (stale)
+11:03:09 PASS [N7] resume: the stale queue lock taken over; invocation 002; exit 0; launch 1 complete; the killed launch moved aside (interrupted/)
+11:03:09 PASS [N7] resume: three records with exit 0
+11:03:09 PASS [N8] command: attached (no screen / nohup / disown / &); the queue runs the wrapper's --run with --take-over-stale-lock, stdout and stderr captured, NLP_SOLVER_PATH exported, under caffeinate -i
+11:03:09 PASS [N8] neither the queue's name nor its contents nor the command carry the harness hazard string
+11:03:09 49/49 checks; error None; zero solves True: PASS

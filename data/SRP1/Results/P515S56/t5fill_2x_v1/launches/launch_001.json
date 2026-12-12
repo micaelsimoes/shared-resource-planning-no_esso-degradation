@@ -1,0 +1,365 @@
+{
+ "accounted_wall_rule": "measured launch wall",
+ "accounted_wall_s": 7420.339998960495,
+ "action": {
+  "action_index": 0,
+  "depth": "settled",
+  "kind": "evaluate",
+  "purpose": "fixed_plan_settled",
+  "stage": "fixed_plan",
+  "sub_action": null,
+  "zs": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    8,
+    0,
+    0
+   ]
+  ]
+ },
+ "ceiling_check_before_launch": {
+  "carried_h": 0.0,
+  "ceiling_h": 4.0,
+  "cumulative_h": 0.0,
+  "cumulative_plus_projected_h": 3.0935732228831774,
+  "frozen_projection_h": 3.0935732228831774,
+  "max_measured_same_depth_h": null,
+  "next_block_depth": "settled",
+  "projected_next_block_h": 3.0935732228831774,
+  "rule": "before the block: cumulative measured hours (completed launch walls + interrupted launch walls) + projected wall of the block (max(frozen settled projection, largest measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run",
+  "stop": false
+ },
+ "driver_sha256": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+ "finished_utc": "2026-12-09T23:18:53.895113+00:00",
+ "launch_index": 1,
+ "oracle": "harness",
+ "phase_id": "s56t5fill_2x_v1",
+ "phase_spec_sha256": "fc717aeaa383e0e454f3e92ed80215d9f0ae3b59c7ef1ea70bb39788473ce2f4",
+ "pid": 5029,
+ "policy_sha256": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+ "previous_launch_manifest_sha256": null,
+ "real_launch_preflight": {
+  "harness_preconditions": [],
+  "memory": {
+   "available_gib": 23.825698852539062,
+   "concurrency": 1,
+   "hw_memsize_gib": 32.0,
+   "page_size": 16384,
+   "pages": {
+    "Anonymous pages": 306788,
+    "Pages occupied by compressor": 84210,
+    "Pages wired down": 144713
+   },
+   "pass": true,
+   "per_slot_gib": 3.29,
+   "required_gib": 3.29,
+   "rule": "hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)",
+   "utc": "2026-12-09T21:15:13.555050+00:00"
+  },
+  "note": "the campaign lock is held by this driver (O_EXCL) when this runs; the lock-file check of check_campaign_preconditions is pointed at an absent path for that reason",
+  "refusals": [],
+  "utc": "2026-12-09T21:15:13.555081+00:00"
+ },
+ "records": [
+  {
+   "depth": "settled",
+   "eval_dir": "launches/launch_001/evals/b92981620947f762_n9_y2030_p1_e4__settled__ev_2x",
+   "eval_key": "b92981620947f7628974ee42b3226604f62b74a85e43c70cd0bd501072ed6d51",
+   "record_file": "launches/launch_001/evals/b92981620947f762_n9_y2030_p1_e4__settled__ev_2x/evaluation_record.json",
+   "record_sha256": "e7188d34dc60b3b6c9203cd9e69e11ddbf4847b17d39076a4705912918967f3d",
+   "summary": {
+    "F": 811837995.5751376,
+    "F_equals_breakdown_total": true,
+    "I": 944672.0860765042,
+    "K": 300,
+    "S_window_cycles": 10,
+    "V": {
+     "A": 132.7152034060265,
+     "G": 2.326626343573802,
+     "PR": 72.28157327111583,
+     "S": 121.28605663776398
+    },
+    "V_parts": {
+     "A": {
+      "abs_dual_terms": 45.752056048920295,
+      "abs_price_blocks": 86.96314735710621
+     },
+     "G": {
+      "closure": 2.326626343320599,
+      "closure_rows": 72,
+      "closure_rows_inactive": 56,
+      "closure_rows_without_dual": 0,
+      "closure_rows_without_slack": 0,
+      "closure_rows_zero_slack_without_dual": 0,
+      "esso_slack": 2.5320298579197655e-10,
+      "leak_loss": 0.0
+     },
+     "PR": {
+      "dual": -2.9127960747875696,
+      "ess_p": -0.3827965134162181,
+      "ess_q": 0.018735283998308438,
+      "interface_p": -2.4343907007021937,
+      "interface_q": -0.1343290332412076,
+      "interface_v": 0.01998488857375483,
+      "minus_price": 75.1943693459034
+     }
+    },
+    "breakdown_schema": "s56_cost_breakdown_v2",
+    "closure_max_abs_net_mwh": 2.5936216115224556e-11,
+    "cycles_run": 300,
+    "d1": {
+     "applies": true,
+     "cohort_formulation": "independent_units_all_node_years",
+     "pass": true,
+     "per_node_pairs": {
+      "9": [
+       [
+        0.97,
+        0.96
+       ]
+      ]
+     }
+    },
+    "depth": "settled",
+    "esso_slack_max_abs_net": 5.168050941282416e-16,
+    "exit_view": {
+     "F": 811840298.8783633,
+     "bar": 1633.2795219421387,
+     "read_at": "would-be certification cycle (stop disabled)",
+     "read_cycle": 155,
+     "status": "certified"
+    },
+    "gates": {
+     "d1_efficiency_equality": true,
+     "esso_slack_gate": true,
+     "interface_p_ceiling_12p5kw": true,
+     "network_closure_slack_le_tau_cl": true,
+     "status_ok_and_guards_exact": true
+    },
+    "gates_pass": true,
+    "guards": {
+     "child_exit_0": true,
+     "no_local_solve_failure": true,
+     "nothing_blocked": true,
+     "solve_profile_identity_holds": true,
+     "stop_disabling_summary_ok": true,
+     "tail_state_matches_declaration": true
+    },
+    "interface_max_abs": {
+     "dP_mw": 0.00040470357487976116,
+     "dQ_mvar": 3.2941074123993275e-05,
+     "dV_kv": 0.00011837498880140629
+    },
+    "leak": {
+     "L_weighted_mwh": 0.0,
+     "ceiling_eur": 25.0,
+     "gate": false,
+     "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+     "priced_full_eur": 0.0,
+     "priced_loss_eur": 0.0,
+     "within_ceiling": true
+    },
+    "leak_flag": false,
+    "mapping_parameters": {
+     "W": 10,
+     "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+     "bar_window": 10,
+     "esso_slack_tol": 1e-05,
+     "interface_p_ceiling_mw": 0.0125,
+     "leak_ceiling_eur": 25.0,
+     "provisional": [],
+     "tau_cl_pu": 1e-05
+    },
+    "mapping_schema": "p515_s56_oracle_mapping_v2",
+    "not_settled_reasons": [],
+    "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+    "recourse_identity_bad_cycles": [],
+    "settled_checks": {
+     "K_at_least_W": true,
+     "guards_exact_and_no_local_failure": true,
+     "last_W_at_tail_depth": true,
+     "reached_K": true,
+     "stop_disabled_declared": true,
+     "would_have_certified_each_of_last_W": true
+    },
+    "settlement_check": {
+     "abs_diff_blocks_minus_record_eur": 1.4901161193847656e-08,
+     "abs_diff_contracted_minus_total_eur": 0.0,
+     "blocks_reconcile_with_record": true,
+     "contracted_equals_total": true,
+     "contracted_total": 75.19436930119991,
+     "deviation_is_zero": true,
+     "deviation_total": 0.0,
+     "identity_tolerance_eur": 1.8413599199125686e-05,
+     "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+     "interface_settlement_total_record": 75.19436931610107,
+     "sum_blocks_total": 75.19436930119991
+    },
+    "sigma": 93635360.0,
+    "solve_profile_reconciliation": {
+     "failed": [],
+     "holds": true,
+     "via": "harness_identity"
+    },
+    "status": "settled",
+    "wall_s": 7411.416275024414
+   },
+   "z": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    8,
+    0,
+    0
+   ]
+  }
+ ],
+ "schema": "p515_s56_phase_launch_record_v1",
+ "started_utc": "2026-12-09T21:15:13.555090+00:00",
+ "state_with_action": {
+  "config": {
+   "arm": "ev_2x",
+   "depth": "settled",
+   "k_ev": 300,
+   "labels": [
+    "n9_y2030_p1_e4"
+   ],
+   "phase_id": "s56t5fill_2x_v1",
+   "price_level": 2.0,
+   "reference_source": "plan",
+   "reference_z": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    8,
+    0,
+    0
+   ],
+   "tv_in_objective": true,
+   "zs": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     8,
+     0,
+     0
+    ]
+   ]
+  },
+  "evaluated": [
+   {
+    "depth": "settled",
+    "role": "fixed_plan_settled",
+    "stage": "fixed_plan",
+    "z": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     8,
+     0,
+     0
+    ]
+   }
+  ],
+  "log": [],
+  "n_actions": 1,
+  "pending": {
+   "action_index": 0,
+   "depth": "settled",
+   "kind": "evaluate",
+   "purpose": "fixed_plan_settled",
+   "stage": "fixed_plan",
+   "sub_action": null,
+   "zs": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     8,
+     0,
+     0
+    ]
+   ]
+  },
+  "schema": "p515_s56_fixed_plan_state_v1",
+  "stage": "fixed_plan",
+  "terminated": false,
+  "termination": null
+ },
+ "wall_s": 7420.339998960495
+}

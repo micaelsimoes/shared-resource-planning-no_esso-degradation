@@ -1,0 +1,1060 @@
+{
+ "schema": "supplement_v6_inputs_checks_v1",
+ "all_ok": true,
+ "n_checks": 82,
+ "n_failed": 0,
+ "checks": [
+  {
+   "check": "expected-profile phase: one profiles file / checksum pinned at every depth",
+   "ok": true,
+   "expected": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+   "observed": [
+    [
+     [
+      "/harness/by_depth/exit/entry_options/s56_ev_profiles/profiles_sha256",
+      "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+     ],
+     [
+      "/harness/by_depth/settled/entry_options/s56_ev_profiles/profiles_sha256",
+      "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+     ]
+    ],
+    [
+     [
+      "/harness/by_depth/exit/entry_options/s56_ev_profiles/ev_scenario_checksum",
+      "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de"
+     ],
+     [
+      "/harness/by_depth/settled/entry_options/s56_ev_profiles/ev_scenario_checksum",
+      "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de"
+     ]
+    ],
+    [
+     [
+      "/harness/by_depth/exit/entry_options/s56_ev_profiles/profiles_path",
+      "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json"
+     ],
+     [
+      "/harness/by_depth/settled/entry_options/s56_ev_profiles/profiles_path",
+      "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json"
+     ]
+    ]
+   ]
+  },
+  {
+   "check": "scenario-set evaluations: derived instance = the scenario-set case file (path and sha256)",
+   "ok": true,
+   "expected": [
+    "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+    "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+   ],
+   "observed": [
+    "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+    "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+   ]
+  },
+  {
+   "check": "scenario-set evaluations: instance scenario checksum = the instance record",
+   "ok": true,
+   "expected": "73d0a230a0d53d24d214e13774206844acce824dfbb84bb2d07e16f8ed6333f7",
+   "observed": [
+    "73d0a230a0d53d24d214e13774206844acce824dfbb84bb2d07e16f8ed6333f7"
+   ]
+  },
+  {
+   "check": "expected-profile instance record: checksum and profiles sha256 = the phase pins",
+   "ok": true,
+   "expected": [
+    "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+    "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+   ],
+   "observed": [
+    "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+    "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729",
+    "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+   ]
+  },
+  {
+   "check": "scenario-set read: production checksum = the instance record",
+   "ok": true,
+   "expected": "73d0a230a0d53d24d214e13774206844acce824dfbb84bb2d07e16f8ed6333f7",
+   "observed": "73d0a230a0d53d24d214e13774206844acce824dfbb84bb2d07e16f8ed6333f7"
+  },
+  {
+   "check": "expected-profile read: production checksum = the pinned checksum",
+   "ok": true,
+   "expected": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+   "observed": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de"
+  },
+  {
+   "check": "expected-profile read: injection assertion passes (post_read, pinned checksum)",
+   "ok": true,
+   "expected": true,
+   "observed": []
+  },
+  {
+   "check": "expected-profile read: injection assertion passes at the checksum point",
+   "ok": true,
+   "expected": true,
+   "observed": [
+    {
+     "point": "checksum",
+     "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729",
+     "n_arrays_read": 7728,
+     "n_injected_checked": 5352,
+     "n_a5_checked": 2376,
+     "n_mismatches": 0,
+     "mismatches_first": [],
+     "n_network_market_arrays_bad": 0,
+     "scenario_dimensions": {
+      "num_market_scenarios": 1,
+      "num_oper_scenarios": {
+       "TSO": 1,
+       "DSO5": 1,
+       "DSO7": 1,
+       "DSO9": 1
+      }
+     },
+     "combined_scenario_checksum": null,
+     "expected_scenario_checksum": null,
+     "failures": [],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "check": "key lists of the two reads are identical and ordered",
+   "ok": true,
+   "expected": 7728,
+   "observed": 7728
+  },
+  {
+   "check": "expected profiles = probability-weighted means of the scenario arrays, bitwise (every injected array)",
+   "ok": true,
+   "expected": 5352,
+   "observed": true
+  },
+  {
+   "check": "expected profiles = the committed profiles file, bitwise (every array, same key set)",
+   "ok": true,
+   "expected": true,
+   "observed": true
+  },
+  {
+   "check": "device metadata identical in the two reads",
+   "ok": true,
+   "expected": true,
+   "observed": true
+  },
+  {
+   "check": "every scenario probability is 1/3 (market and operation)",
+   "ok": true,
+   "expected": 0.3333333333333333,
+   "observed": null
+  },
+  {
+   "check": "joint scenario probability recorded 1/9",
+   "ok": true,
+   "expected": 0.1111111111111111,
+   "observed": 0.1111111111111111
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry B_market_prices.csv",
+   "ok": true,
+   "expected": 24,
+   "observed": 24
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry C_tn_res_generators.csv",
+   "ok": true,
+   "expected": 6,
+   "observed": 6
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry C_tn_res_profiles.csv",
+   "ok": true,
+   "expected": 24,
+   "observed": 24
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry D_ieee33_buses.csv",
+   "ok": true,
+   "expected": 33,
+   "observed": 33
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry D_ieee33_branches.csv",
+   "ok": true,
+   "expected": 82,
+   "observed": 82
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry D_ieee33_tn_connection.csv",
+   "ok": true,
+   "expected": 3,
+   "observed": 3
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry D_ieee33_loads.csv",
+   "ok": true,
+   "expected": 32,
+   "observed": 32
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry D_adn_res_generators.csv",
+   "ok": true,
+   "expected": 12,
+   "observed": 12
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry D_adn_res_profiles.csv",
+   "ok": true,
+   "expected": 72,
+   "observed": 72
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry D_adn_load_profiles.csv",
+   "ok": true,
+   "expected": 2304,
+   "observed": 2304
+  },
+  {
+   "check": "reused rows equal the v5 supplement entry D_adn_flexibility_profiles.csv",
+   "ok": true,
+   "expected": 108,
+   "observed": 108
+  },
+  {
+   "check": "market growth rates 2.50 % and 2.00 % (manuscript Section 3)",
+   "ok": true,
+   "expected": {
+    "Energy": 0.025,
+    "Flexibility": 0.02
+   },
+   "observed": {
+    "Energy": 0.025,
+    "Flexibility": 0.02
+   }
+  },
+  {
+   "check": "TN generator table = the generators production read (bus, type, capacity, every year)",
+   "ok": true,
+   "expected": true,
+   "observed": true
+  },
+  {
+   "check": "RES capacities sum to the manuscript table tab:res_capacity_summary (every network, technology, year)",
+   "ok": true,
+   "expected": {
+    "('TN', 'Wind')": [
+     85.0,
+     130.0,
+     150.0
+    ],
+    "('TN', 'Solar PV')": [
+     47.0,
+     75.0,
+     95.0
+    ],
+    "(5, 'Wind')": [
+     40.0,
+     50.0,
+     50.0
+    ],
+    "(5, 'Solar PV')": [
+     43.0,
+     60.0,
+     90.0
+    ],
+    "(7, 'Wind')": [
+     80.0,
+     90.0,
+     90.0
+    ],
+    "(7, 'Solar PV')": [
+     20.0,
+     30.0,
+     50.0
+    ],
+    "(9, 'Wind')": [
+     20.0,
+     50.0,
+     50.0
+    ],
+    "(9, 'Solar PV')": [
+     90.0,
+     90.0,
+     120.0
+    ]
+   },
+   "observed": {
+    "('TN', 'Wind')": [
+     85.0,
+     130.0,
+     150.0
+    ],
+    "('TN', 'Solar PV')": [
+     47.0,
+     75.0,
+     95.0
+    ],
+    "(5, 'Wind')": [
+     40.0,
+     50.0,
+     50.0
+    ],
+    "(5, 'Solar PV')": [
+     43.0,
+     60.0,
+     90.0
+    ],
+    "(7, 'Wind')": [
+     80.0,
+     90.0,
+     90.0
+    ],
+    "(7, 'Solar PV')": [
+     20.0,
+     30.0,
+     50.0
+    ],
+    "(9, 'Wind')": [
+     20.0,
+     50.0,
+     50.0
+    ],
+    "(9, 'Solar PV')": [
+     90.0,
+     90.0,
+     120.0
+    ]
+   }
+  },
+  {
+   "check": "ADN growth rates 1.25 % (static) and 3.00 % (flexible) in every ADN (manuscript Section 3)",
+   "ok": true,
+   "expected": [
+    0.0125,
+    0.03
+   ],
+   "observed": {
+    "(5, 'Load')": 0.0125,
+    "(5, 'Flexible Load')": 0.03,
+    "(7, 'Load')": 0.0125,
+    "(7, 'Flexible Load')": 0.03,
+    "(9, 'Load')": 0.0125,
+    "(9, 'Flexible Load')": 0.03
+   }
+  },
+  {
+   "check": "observation recorded: flexibility base profiles differ between seasons (pooled by the generator)",
+   "ok": true,
+   "expected": true,
+   "observed": true
+  },
+  {
+   "check": "both reads carry identical ADMM, network-solver and storage-solver parameters",
+   "ok": true,
+   "expected": true,
+   "observed": true
+  },
+  {
+   "check": "IPOPT version 3.14.18 recorded for the scenario-set evaluations",
+   "ok": true,
+   "expected": "3.14.18",
+   "observed": "Ipopt 3.14.18 (aarch64-apple-darwin24.5.0), ASL(20241111)"
+  },
+  {
+   "check": "Pyomo version of the canonical environment is 6.9.5",
+   "ok": true,
+   "expected": "6.9.5",
+   "observed": "6.9.5"
+  },
+  {
+   "check": "CoinHSL archive 2023.11.17 recorded",
+   "ok": true,
+   "expected": "2023.11.17",
+   "observed": "CoinHSL.v2023.11.17.aarch64-apple-darwin-libgfortran5.tar.gz"
+  },
+  {
+   "check": "linear solvers: MA97 in every network model, MA57 in the storage agents",
+   "ok": true,
+   "expected": [
+    "ma97",
+    "ma57"
+   ],
+   "observed": [
+    {
+     "case9": "ma97",
+     "case33_1": "ma97",
+     "case33_2": "ma97",
+     "case33_3": "ma97"
+    },
+    "ma57"
+   ]
+  },
+  {
+   "check": "network models: one tol and one acceptable (tol, iter) setting, as read",
+   "ok": true,
+   "expected": 1,
+   "observed": [
+    [],
+    []
+   ]
+  },
+  {
+   "check": "complementarity tolerance: TN case file sets it, no DN case file does (the solver default applies)",
+   "ok": true,
+   "expected": [
+    0.0005,
+    null
+   ],
+   "observed": [
+    0.0005,
+    {
+     "case33_1": null,
+     "case33_2": null,
+     "case33_3": null
+    }
+   ]
+  },
+  {
+   "check": "tightened complementarity tolerance 1e-6 declared and enabled in both campaigns",
+   "ok": true,
+   "expected": 1e-06,
+   "observed": [
+    [
+     [
+      "/harness/by_depth/exit/configuration/convergence_depth_tail/compl_inf_tol",
+      1e-06
+     ],
+     [
+      "/harness/by_depth/settled/configuration/convergence_depth_tail/compl_inf_tol",
+      1e-06
+     ]
+    ],
+    [
+     [
+      "/harness/by_depth/exit/configuration/convergence_depth_tail/enabled",
+      true
+     ],
+     [
+      "/harness/by_depth/settled/configuration/convergence_depth_tail/enabled",
+      true
+     ]
+    ],
+    1e-06,
+    {
+     "compl_inf_tol": 1e-06,
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "check": "no case or storage parameter file overrides the iteration limit",
+   "ok": true,
+   "expected": true,
+   "observed": null
+  },
+  {
+   "check": "initial-point bound push / fraction: one value per network, equal for the four options",
+   "ok": true,
+   "expected": true,
+   "observed": {
+    "case9": [
+     1e-06,
+     1e-06,
+     1e-06,
+     1e-06
+    ],
+    "case33_1": [
+     1e-05,
+     1e-05,
+     1e-05,
+     1e-05
+    ],
+    "case33_2": [
+     1e-05,
+     1e-05,
+     1e-05,
+     1e-05
+    ],
+    "case33_3": [
+     1e-05,
+     1e-05,
+     1e-05,
+     1e-05
+    ]
+   }
+  },
+  {
+   "check": "storage agents: tolerance override applied to every solve",
+   "ok": true,
+   "expected": {
+    "tol": 1e-10,
+    "acceptable_tol": 1e-09,
+    "acceptable_iter": 5
+   },
+   "observed": [
+    {
+     "tol": 1e-10,
+     "acceptable_tol": 1e-09
+    },
+    {
+     "tol": 1e-06,
+     "acceptable_tol": 1e-05,
+     "acceptable_iter": 5,
+     "linear_solver": "ma57"
+    }
+   ]
+  },
+  {
+   "check": "retry settings as read: TN acceptable 1e-4 after 1 iteration; DNs none; agents acceptable after 1 iteration",
+   "ok": true,
+   "expected": null,
+   "observed": [
+    {
+     "acceptable_tol": 0.0001,
+     "acceptable_iter": 1
+    },
+    {
+     "5": null,
+     "7": {},
+     "9": {}
+    },
+    {
+     "acceptable_tol": 0.0001,
+     "acceptable_iter": 1
+    }
+   ]
+  },
+  {
+   "check": "sigma: one objective_scale key, equal to the value read",
+   "ok": true,
+   "expected": 93635360.0,
+   "observed": [
+    [
+     "/admm/objective_scale",
+     93635360.0
+    ]
+   ]
+  },
+  {
+   "check": "median block weight equal in the two reads; kappa^E reproduces the scenario-set child log line",
+   "ok": true,
+   "expected": "[ADMM ESSO AL SCALE] mode=sigma_over_median_block_weight | sigma=9.363536e+07 | median_block_weight=4.121075e+02 | al_scale_esso=2.272110e+05",
+   "observed": [
+    "[ADMM ESSO AL SCALE] mode=sigma_over_median_block_weight | sigma=9.363536e+07 | median_block_weight=4.121075e+02 | al_scale_esso=2.272110e+05"
+   ]
+  },
+  {
+   "check": "storage-agent scaling mode sigma over median block weight (case file)",
+   "ok": true,
+   "expected": null,
+   "observed": {
+    "mode": "sigma_over_median_block_weight",
+    "value": null,
+    "source": "case_file"
+   }
+  },
+  {
+   "check": "S^ref: one key, equal to the value read",
+   "ok": true,
+   "expected": 2.5,
+   "observed": [
+    [
+     "/admm/shared_ess_reference_rating_mva",
+     2.5
+    ]
+   ]
+  },
+  {
+   "check": "R^I: one interface rating and one TN base per ADN across all blocks",
+   "ok": true,
+   "expected": 1,
+   "observed": {
+    "5": [
+     [
+      200.0,
+      100.0
+     ]
+    ],
+    "7": [
+     [
+      100.0,
+      100.0
+     ]
+    ],
+    "9": [
+     [
+      150.0,
+      100.0
+     ]
+    ]
+   }
+  },
+  {
+   "check": "initial penalties: one value per channel over all agents",
+   "ok": true,
+   "expected": 1,
+   "observed": {
+    "v": {
+     "case9": 0.0077,
+     "case33_1": 0.0077,
+     "case33_2": 0.0077,
+     "case33_3": 0.0077
+    },
+    "pf": {
+     "case9": 0.198,
+     "case33_1": 0.198,
+     "case33_2": 0.198,
+     "case33_3": 0.198
+    },
+    "ess": {
+     "case9": 0.01,
+     "case33_1": 0.01,
+     "case33_2": 0.01,
+     "case33_3": 0.01,
+     "esso": 0.01
+    }
+   }
+  },
+  {
+   "check": "pilot initial-penalty factors 1, 0.5, 2",
+   "ok": true,
+   "expected": [
+    1.0,
+    0.5,
+    2.0
+   ],
+   "observed": [
+    [
+     "i1",
+     1.0
+    ],
+    [
+     "i2",
+     0.5
+    ],
+    [
+     "i3",
+     2.0
+    ]
+   ]
+  },
+  {
+   "check": "adaptive penalties on (case file)",
+   "ok": true,
+   "expected": true,
+   "observed": true
+  },
+  {
+   "check": "increase and decrease factors equal",
+   "ok": true,
+   "expected": 1.5,
+   "observed": 1.5
+  },
+  {
+   "check": "storage channel held until its dual-residual ratio stays below 1 for 5 cycles",
+   "ok": true,
+   "expected": null,
+   "observed": {
+    "ess": {
+     "dual_ratio_below": 1.0,
+     "consecutive_cycles": 5
+    }
+   }
+  },
+  {
+   "check": "Boyd tolerances from the case file",
+   "ok": true,
+   "expected": "case_file",
+   "observed": "case_file"
+  },
+  {
+   "check": "stopping rule: 10 consecutive cycles; cycle limit 300 at every depth; settled depth and every scenario-set entry run with the stopping rule disabled",
+   "ok": true,
+   "expected": null,
+   "observed": [
+    10,
+    10,
+    [
+     [
+      "/harness/by_depth/exit/cap",
+      300
+     ],
+     [
+      "/harness/by_depth/settled/cap",
+      300
+     ]
+    ],
+    300,
+    [
+     [
+      "/harness/by_depth/settled/entry_options/s56_settled_stop_disabled",
+      true
+     ]
+    ],
+    [
+     [
+      "/entries/n5_y2030_p1_e4/options/s56_certification_stop_disabled",
+      true
+     ],
+     [
+      "/entries/n7_y2025_p0.25_e1/options/s56_certification_stop_disabled",
+      true
+     ],
+     [
+      "/entries/x0/options/s56_certification_stop_disabled",
+      true
+     ],
+     [
+      "/options_common/s56_certification_stop_disabled",
+      true
+     ]
+    ]
+   ]
+  },
+  {
+   "check": "acceleration: enabled with memory 5, regularization 1e-10 in the expected-profile phase; forced off under the scenario-wise coupling",
+   "ok": true,
+   "expected": null,
+   "observed": [
+    [
+     [
+      "/harness/by_depth/exit/configuration/case_file_anderson_acceleration/enabled",
+      true
+     ],
+     [
+      "/harness/by_depth/settled/configuration/case_file_anderson_acceleration/enabled",
+      true
+     ]
+    ],
+    [
+     [
+      "/harness/by_depth/exit/configuration/case_file_anderson_acceleration/memory",
+      5
+     ],
+     [
+      "/harness/by_depth/settled/configuration/case_file_anderson_acceleration/memory",
+      5
+     ]
+    ],
+    [
+     [
+      "/harness/by_depth/exit/configuration/case_file_anderson_acceleration/regularization",
+      1e-10
+     ],
+     [
+      "/harness/by_depth/settled/configuration/case_file_anderson_acceleration/regularization",
+      1e-10
+     ]
+    ],
+    "the case-file AA declaration as in the probe / calibration; production FORCES AA OFF under the per-scenario coupling: pe"
+   ]
+  },
+  {
+   "check": "resolution R = 10 kEUR in both",
+   "ok": true,
+   "expected": 10000.0,
+   "observed": [
+    10000.0,
+    10000.0
+   ]
+  },
+  {
+   "check": "acceptance limits 12.5 kW, 1e-5, tau^Cl 1e-5 (expected-profile phase); not computed for the scenario set",
+   "ok": true,
+   "expected": null,
+   "observed": [
+    {
+     "interface_p_ceiling_mw": 0.0125,
+     "esso_slack_tol": 1e-05,
+     "tau_cl_pu": 1e-05
+    },
+    [
+     "PR",
+     "G",
+     "A",
+     "gates (settled view refuses SP dirs: no s56_pricing_terminal.json)"
+    ]
+   ]
+  },
+  {
+   "check": "every network block has a 100 MVA base",
+   "ok": true,
+   "expected": [
+    100.0
+   ],
+   "observed": [
+    100.0
+   ]
+  },
+  {
+   "check": "closure slacks of the shared ESS enabled in every network model",
+   "ok": true,
+   "expected": true,
+   "observed": null
+  },
+  {
+   "check": "shared ESS slack penalty 1e4 in every expected-profile depth and every scenario-set entry",
+   "ok": true,
+   "expected": 10000.0,
+   "observed": [
+    [
+     [
+      "/harness/by_depth/exit/entry_options/s56_esso_slack_penalty",
+      10000.0
+     ],
+     [
+      "/harness/by_depth/settled/entry_options/s56_esso_slack_penalty",
+      10000.0
+     ]
+    ],
+    [
+     [
+      "/entries/n5_y2030_p1_e4/options/s56_esso_slack_penalty",
+      10000.0
+     ],
+     [
+      "/entries/n7_y2025_p0.25_e1/options/s56_esso_slack_penalty",
+      10000.0
+     ],
+     [
+      "/entries/x0/options/s56_esso_slack_penalty",
+      10000.0
+     ],
+     [
+      "/options_common/s56_esso_slack_penalty",
+      10000.0
+     ]
+    ]
+   ]
+  },
+  {
+   "check": "scenario-wise coupling declared for every scenario-set entry, per-scenario voltage",
+   "ok": true,
+   "expected": {
+    "per_scenario_interface_coupling": true,
+    "per_scenario_voltage_mode": "per_scenario",
+    "row18_charge_reactive": false
+   },
+   "observed": null
+  },
+  {
+   "check": "S1-S4 hold exactly four tables (the manuscript cites Table S5 for the first table of S5)",
+   "ok": true,
+   "expected": 4,
+   "observed": 4
+  },
+  {
+   "check": "labels unique; every \\ref resolves to a label of these fragments",
+   "ok": true,
+   "expected": [],
+   "observed": [
+    "fig:supp-adn5-demand",
+    "fig:supp-adn5-flexibility",
+    "fig:supp-adn5-res",
+    "fig:supp-adn7-demand",
+    "fig:supp-adn7-flexibility",
+    "fig:supp-adn7-res",
+    "fig:supp-adn9-demand",
+    "fig:supp-adn9-flexibility",
+    "fig:supp-adn9-res",
+    "fig:supp-energy-prices",
+    "fig:supp-flexibility-prices",
+    "fig:supp-tn-res",
+    "sec:supp-s1",
+    "sec:supp-s2",
+    "sec:supp-s3",
+    "sec:supp-s4",
+    "tab:supp-adn-loads",
+    "tab:supp-adn-res-generators",
+    "tab:supp-numerical-settings",
+    "tab:supp-tn-generators"
+   ]
+  },
+  {
+   "check": "every table and figure is referenced in the text",
+   "ok": true,
+   "expected": [],
+   "observed": [
+    "fig:supp-adn5-demand",
+    "fig:supp-adn5-flexibility",
+    "fig:supp-adn7-demand",
+    "fig:supp-adn7-flexibility",
+    "fig:supp-adn7-res",
+    "fig:supp-adn9-demand",
+    "fig:supp-adn9-res"
+   ]
+  },
+  {
+   "check": "no hard-coded supplement numbering (\"S1\"..\"S8\", \"Table S\") in the fragments",
+   "ok": true,
+   "expected": null,
+   "observed": []
+  },
+  {
+   "check": "no preamble commands, subfigures or resizebox in the fragments",
+   "ok": true,
+   "expected": [],
+   "observed": []
+  },
+  {
+   "check": "s1.tex starts with \\section",
+   "ok": true,
+   "expected": true,
+   "observed": "\\section{Market prices}\n\\label"
+  },
+  {
+   "check": "s1.tex: every line balances its LaTeX quotes and parentheses",
+   "ok": true,
+   "expected": [],
+   "observed": []
+  },
+  {
+   "check": "s2.tex starts with \\section",
+   "ok": true,
+   "expected": true,
+   "observed": "\\section{Transmission network}"
+  },
+  {
+   "check": "s2.tex: every line balances its LaTeX quotes and parentheses",
+   "ok": true,
+   "expected": [],
+   "observed": []
+  },
+  {
+   "check": "s3.tex starts with \\section",
+   "ok": true,
+   "expected": true,
+   "observed": "\\section{Distribution networks"
+  },
+  {
+   "check": "s3.tex: every line balances its LaTeX quotes and parentheses",
+   "ok": true,
+   "expected": [],
+   "observed": []
+  },
+  {
+   "check": "s4.tex starts with \\section",
+   "ok": true,
+   "expected": true,
+   "observed": "\\section{Numerical settings}\n\\"
+  },
+  {
+   "check": "s4.tex: every line balances its LaTeX quotes and parentheses",
+   "ok": true,
+   "expected": [],
+   "observed": []
+  },
+  {
+   "check": "quote / parenthesis balance check: every planted defect flagged (negative control)",
+   "ok": true,
+   "expected": [],
+   "observed": []
+  },
+  {
+   "check": "no \"EUR\" in the LaTeX fragments (the euro sign is \\euro, as in S5-S8)",
+   "ok": true,
+   "expected": [],
+   "observed": []
+  },
+  {
+   "check": "\\euro defined by the fragment that uses it (\\providecommand, as in S5-S8)",
+   "ok": true,
+   "expected": true,
+   "observed": null
+  },
+  {
+   "check": "every generated figure is included exactly once and nothing else is included",
+   "ok": true,
+   "expected": [
+    "S1_energy_prices_2025.pdf",
+    "S1_flexibility_prices_2025.pdf",
+    "S2_tn_res_2025.pdf",
+    "S3_adn5_demand_2025.pdf",
+    "S3_adn5_flexibility_2025.pdf",
+    "S3_adn5_res_2025.pdf",
+    "S3_adn7_demand_2025.pdf",
+    "S3_adn7_flexibility_2025.pdf",
+    "S3_adn7_res_2025.pdf",
+    "S3_adn9_demand_2025.pdf",
+    "S3_adn9_flexibility_2025.pdf",
+    "S3_adn9_res_2025.pdf"
+   ],
+   "observed": [
+    "S1_energy_prices_2025.pdf",
+    "S1_flexibility_prices_2025.pdf",
+    "S2_tn_res_2025.pdf",
+    "S3_adn5_demand_2025.pdf",
+    "S3_adn5_flexibility_2025.pdf",
+    "S3_adn5_res_2025.pdf",
+    "S3_adn7_demand_2025.pdf",
+    "S3_adn7_flexibility_2025.pdf",
+    "S3_adn7_res_2025.pdf",
+    "S3_adn9_demand_2025.pdf",
+    "S3_adn9_flexibility_2025.pdf",
+    "S3_adn9_res_2025.pdf"
+   ]
+  },
+  {
+   "check": "terminology scan: no internal code names, plan codes, keys, paths or process terms in the LaTeX, CSV headers, CSV text cells or column descriptions",
+   "ok": true,
+   "expected": [],
+   "observed": []
+  },
+  {
+   "check": "printed TN capacities equal the CSV values",
+   "ok": true,
+   "expected": true,
+   "observed": true
+  },
+  {
+   "check": "every armed guard at exactly 0 solves and 0 process launches",
+   "ok": true,
+   "expected": {},
+   "observed": {
+    "own": [],
+    "gen_supplement": [],
+    "expected_profiles": []
+   }
+  },
+  {
+   "check": "pickle.load / pickle.loads never called",
+   "ok": true,
+   "expected": {
+    "load": 0,
+    "loads": 0
+   },
+   "observed": {
+    "load": 0,
+    "loads": 0
+   }
+  }
+ ],
+ "guards": {
+  "own": {
+   "permitted_solve": 0,
+   "permitted_exec": 0,
+   "blocked_solve": 0,
+   "blocked_exec": 0
+  },
+  "gen_supplement": {
+   "permitted_solve": 0,
+   "permitted_exec": 0,
+   "blocked_solve": 0,
+   "blocked_exec": 0
+  },
+  "expected_profiles": {
+   "permitted_solve": 0,
+   "permitted_exec": 0,
+   "blocked_solve": 0,
+   "blocked_exec": 0
+  }
+ },
+ "pickle_counts": {
+  "load": 0,
+  "loads": 0
+ }
+}

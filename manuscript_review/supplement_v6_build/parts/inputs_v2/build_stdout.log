@@ -1,0 +1,86 @@
+[supp6_inputs] out_dir = /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/manuscript_review/supplement_v6_build/parts/inputs_v2 (canonical: True)
+[supp6_inputs] PASS  expected-profile phase: one profiles file / checksum pinned at every depth
+[supp6_inputs] PASS  scenario-set evaluations: derived instance = the scenario-set case file (path and sha256)
+[supp6_inputs] PASS  scenario-set evaluations: instance scenario checksum = the instance record
+[supp6_inputs] PASS  expected-profile instance record: checksum and profiles sha256 = the phase pins
+[supp6_inputs] scenario_set read: checksum 73d0a230a0d53d24d214e13774206844acce824dfbb84bb2d07e16f8ed6333f7, 35 production stdout lines
+[supp6_inputs] PASS  scenario-set read: production checksum = the instance record
+[supp6_inputs] expected_profile read: checksum 0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de, 35 production stdout lines
+[supp6_inputs] PASS  expected-profile read: production checksum = the pinned checksum
+[supp6_inputs] PASS  expected-profile read: injection assertion passes (post_read, pinned checksum)
+[supp6_inputs] PASS  expected-profile read: injection assertion passes at the checksum point
+[supp6_inputs] PASS  key lists of the two reads are identical and ordered
+[supp6_inputs] PASS  expected profiles = probability-weighted means of the scenario arrays, bitwise (every injected array)
+[supp6_inputs] PASS  expected profiles = the committed profiles file, bitwise (every array, same key set)
+[supp6_inputs] PASS  device metadata identical in the two reads
+[supp6_inputs] PASS  every scenario probability is 1/3 (market and operation)
+[supp6_inputs] PASS  joint scenario probability recorded 1/9
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry B_market_prices.csv
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry C_tn_res_generators.csv
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry C_tn_res_profiles.csv
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry D_ieee33_buses.csv
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry D_ieee33_branches.csv
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry D_ieee33_tn_connection.csv
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry D_ieee33_loads.csv
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry D_adn_res_generators.csv
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry D_adn_res_profiles.csv
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry D_adn_load_profiles.csv
+[supp6_inputs] PASS  reused rows equal the v5 supplement entry D_adn_flexibility_profiles.csv
+[supp6_inputs] PASS  market growth rates 2.50 % and 2.00 % (manuscript Section 3)
+[supp6_inputs] PASS  TN generator table = the generators production read (bus, type, capacity, every year)
+[supp6_inputs] PASS  RES capacities sum to the manuscript table tab:res_capacity_summary (every network, technology, year)
+[supp6_inputs] PASS  ADN growth rates 1.25 % (static) and 3.00 % (flexible) in every ADN (manuscript Section 3)
+[supp6_inputs] PASS  observation recorded: flexibility base profiles differ between seasons (pooled by the generator)
+[supp6_inputs] PASS  both reads carry identical ADMM, network-solver and storage-solver parameters
+[supp6_inputs] PASS  IPOPT version 3.14.18 recorded for the scenario-set evaluations
+[supp6_inputs] PASS  Pyomo version of the canonical environment is 6.9.5
+[supp6_inputs] PASS  CoinHSL archive 2023.11.17 recorded
+[supp6_inputs] PASS  linear solvers: MA97 in every network model, MA57 in the storage agents
+[supp6_inputs] PASS  network models: one tol and one acceptable (tol, iter) setting, as read
+[supp6_inputs] PASS  complementarity tolerance: TN case file sets it, no DN case file does (the solver default applies)
+[supp6_inputs] PASS  tightened complementarity tolerance 1e-6 declared and enabled in both campaigns
+[supp6_inputs] PASS  no case or storage parameter file overrides the iteration limit
+[supp6_inputs] PASS  initial-point bound push / fraction: one value per network, equal for the four options
+[supp6_inputs] PASS  storage agents: tolerance override applied to every solve
+[supp6_inputs] PASS  retry settings as read: TN acceptable 1e-4 after 1 iteration; DNs none; agents acceptable after 1 iteration
+[supp6_inputs] PASS  sigma: one objective_scale key, equal to the value read
+[supp6_inputs] PASS  median block weight equal in the two reads; kappa^E reproduces the scenario-set child log line
+[supp6_inputs] PASS  storage-agent scaling mode sigma over median block weight (case file)
+[supp6_inputs] PASS  S^ref: one key, equal to the value read
+[supp6_inputs] PASS  R^I: one interface rating and one TN base per ADN across all blocks
+[supp6_inputs] PASS  initial penalties: one value per channel over all agents
+[supp6_inputs] PASS  pilot initial-penalty factors 1, 0.5, 2
+[supp6_inputs] PASS  adaptive penalties on (case file)
+[supp6_inputs] PASS  increase and decrease factors equal
+[supp6_inputs] PASS  storage channel held until its dual-residual ratio stays below 1 for 5 cycles
+[supp6_inputs] PASS  Boyd tolerances from the case file
+[supp6_inputs] PASS  stopping rule: 10 consecutive cycles; cycle limit 300 at every depth; settled depth and every scenario-set entry run with the stopping rule disabled
+[supp6_inputs] PASS  acceleration: enabled with memory 5, regularization 1e-10 in the expected-profile phase; forced off under the scenario-wise coupling
+[supp6_inputs] PASS  resolution R = 10 kEUR in both
+[supp6_inputs] PASS  acceptance limits 12.5 kW, 1e-5, tau^Cl 1e-5 (expected-profile phase); not computed for the scenario set
+[supp6_inputs] PASS  every network block has a 100 MVA base
+[supp6_inputs] PASS  closure slacks of the shared ESS enabled in every network model
+[supp6_inputs] PASS  shared ESS slack penalty 1e4 in every expected-profile depth and every scenario-set entry
+[supp6_inputs] PASS  scenario-wise coupling declared for every scenario-set entry, per-scenario voltage
+[supp6_inputs] PASS  S1-S4 hold exactly four tables (the manuscript cites Table S5 for the first table of S5)
+[supp6_inputs] PASS  labels unique; every \ref resolves to a label of these fragments
+[supp6_inputs] PASS  every table and figure is referenced in the text
+[supp6_inputs] PASS  no hard-coded supplement numbering ("S1".."S8", "Table S") in the fragments
+[supp6_inputs] PASS  no preamble commands, subfigures or resizebox in the fragments
+[supp6_inputs] PASS  s1.tex starts with \section
+[supp6_inputs] PASS  s1.tex: every line balances its LaTeX quotes and parentheses
+[supp6_inputs] PASS  s2.tex starts with \section
+[supp6_inputs] PASS  s2.tex: every line balances its LaTeX quotes and parentheses
+[supp6_inputs] PASS  s3.tex starts with \section
+[supp6_inputs] PASS  s3.tex: every line balances its LaTeX quotes and parentheses
+[supp6_inputs] PASS  s4.tex starts with \section
+[supp6_inputs] PASS  s4.tex: every line balances its LaTeX quotes and parentheses
+[supp6_inputs] PASS  quote / parenthesis balance check: every planted defect flagged (negative control)
+[supp6_inputs] PASS  no "EUR" in the LaTeX fragments (the euro sign is \euro, as in S5-S8)
+[supp6_inputs] PASS  \euro defined by the fragment that uses it (\providecommand, as in S5-S8)
+[supp6_inputs] PASS  every generated figure is included exactly once and nothing else is included
+[supp6_inputs] PASS  terminology scan: no internal code names, plan codes, keys, paths or process terms in the LaTeX, CSV headers, CSV text cells or column descriptions
+[supp6_inputs] PASS  printed TN capacities equal the CSV values
+[supp6_inputs] PASS  every armed guard at exactly 0 solves and 0 process launches
+[supp6_inputs] PASS  pickle.load / pickle.loads never called
+[supp6_inputs] 82 checks, 0 failed; wrote 22 files + 12 figures + provenance.json + checks.json

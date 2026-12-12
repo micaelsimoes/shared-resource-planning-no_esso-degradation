@@ -1,0 +1,1418 @@
+{
+ "all_checks_ok": true,
+ "cache_root": {
+  "last_launch_manifest_sha256": "4c63abd6928d7f530b377542f2b88fd46b1a4ca0240d09ca2688936c97f64ba3",
+  "n_launches": 7,
+  "phase_id": "s56phase1x_ev_v1",
+  "phase_spec": "phase_spec_feb487b7.json",
+  "results_sha256": "ee346a211993aa4b1c610fb579c63bbae6310a3826e6b4b333d04fe88208457e",
+  "spec_sha256": "feb487b788c9a769113a1e24e32c4db8e8c296375553168aa12bcee118d8c0ac",
+  "termination": "phase_complete"
+ },
+ "checks": [
+  {
+   "check": "the spec name carries its hash; a confirmation spec",
+   "detail": null,
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "no code drift against the spec code_sha256 (start)",
+   "detail": [],
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "the cache root re-verified and re-indexed equal to the frozen index",
+   "detail": null,
+   "ok": true,
+   "part": "B"
+  },
+  {
+   "check": "results manifest holds the results sha256",
+   "detail": null,
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the replayed chain plus one step: terminated, and equal to the results state (byte-equal)",
+   "detail": null,
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "exactly one launch: a settled block of exactly the declared plans, in the declared order",
+   "detail": {
+    "action": {
+     "action_index": 0,
+     "depth": "settled",
+     "kind": "evaluate",
+     "purpose": "settled_confirmation",
+     "stage": "confirmation",
+     "sub_action": null,
+     "zs": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       2,
+       0,
+       0
+      ]
+     ]
+    },
+    "n_launches": 1
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the reference x0 was not launched; its settled and exit records are served from the cache root",
+   "detail": {
+    "exit": "cache_record",
+    "settled": "cache_record"
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the report recomputed from the records equals the results report (byte-equal)",
+   "detail": null,
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "the prediction inputs recomputed equal the results prediction inputs (byte-equal)",
+   "detail": null,
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "independent re-read: map_record(files, exit) on each settled eval dir equals its settled summary's exit view, bitwise",
+   "detail": {
+    "n5_y2030_p0.25_e0.5": {
+     "F": 665261923.1519948,
+     "bar": 10267.623571395874,
+     "read_cycle": 84
+    },
+    "n5_y2030_p0.25_e1": {
+     "F": 665268173.1708288,
+     "bar": 12196.484182715416,
+     "read_cycle": 84
+    },
+    "n7_y2030_p0.25_e0.5": {
+     "F": 665264365.8251923,
+     "bar": 10154.924403429031,
+     "read_cycle": 84
+    },
+    "n9_y2030_p0.25_e0.5": {
+     "F": 665259593.2231604,
+     "bar": 12027.601452589035,
+     "read_cycle": 83
+    },
+    "n9_y2030_p0.25_e1": {
+     "F": 665275381.5476835,
+     "bar": 12852.528566241264,
+     "read_cycle": 84
+    }
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "P-d threshold = the unit row's e in the 1x marginal-value table, bitwise",
+   "detail": {
+    "threshold": 26403.679130911827,
+    "unit_e": 26403.679130911827
+   },
+   "ok": true,
+   "part": "E"
+  },
+  {
+   "check": "every prediction evaluated (P-a..P-d and the projection)",
+   "detail": null,
+   "ok": true,
+   "part": "E"
+  },
+  {
+   "check": "no code drift at the end of the evaluation",
+   "detail": [],
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == []",
+   "detail": [],
+   "ok": true,
+   "part": "guards"
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": {
+    "load": 0,
+    "loads": 0
+   },
+   "ok": true,
+   "part": "guards"
+  }
+ ],
+ "code_sha256_now": {
+  "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+  "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+  "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+  "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88"
+ },
+ "failed_checks": [],
+ "finished_utc": "2026-11-29T22:26:47.049964+00:00",
+ "git_head": "c0f8f116075cd6eb6b21b88f13e7e36fe4aeb472",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "independent_reread": {
+  "n5_y2030_p0.25_e0.5": {
+   "cap": 300,
+   "cycles_run": 300,
+   "eval_dir": "launches/launch_001/evals/af72b0a2fb3e9d46_n5_y2030_p0_25_e0_5__settled__ev_1x",
+   "exit_code_file": 0,
+   "exit_view_reread": {
+    "F": 665261923.1519948,
+    "bar": 10267.623571395874,
+    "read_cycle": 84
+   },
+   "exit_view_reread_equals_1x_exit_run": true,
+   "exit_view_reread_equals_settled_summary_exit_view": true,
+   "local_solve_failures": 0,
+   "prefix_identity_information": {
+    "bitwise_equal_cycles": 84,
+    "exit_run_cycles": 84,
+    "first_differing_cycle": null
+   },
+   "status_record": "certified",
+   "terminal_step_eur": 10.144776821136475
+  },
+  "n5_y2030_p0.25_e1": {
+   "cap": 300,
+   "cycles_run": 300,
+   "eval_dir": "launches/launch_001/evals/4b39aafed6c5226b_n5_y2030_p0_25_e1__settled__ev_1x",
+   "exit_code_file": 0,
+   "exit_view_reread": {
+    "F": 665268173.1708288,
+    "bar": 12196.484182715416,
+    "read_cycle": 84
+   },
+   "exit_view_reread_equals_1x_exit_run": true,
+   "exit_view_reread_equals_settled_summary_exit_view": true,
+   "local_solve_failures": 0,
+   "prefix_identity_information": {
+    "bitwise_equal_cycles": 84,
+    "exit_run_cycles": 84,
+    "first_differing_cycle": null
+   },
+   "status_record": "certified",
+   "terminal_step_eur": 11.948697328567505
+  },
+  "n7_y2030_p0.25_e0.5": {
+   "cap": 300,
+   "cycles_run": 300,
+   "eval_dir": "launches/launch_001/evals/4a76221e70e62c68_n7_y2030_p0_25_e0_5__settled__ev_1x",
+   "exit_code_file": 0,
+   "exit_view_reread": {
+    "F": 665264365.8251923,
+    "bar": 10154.924403429031,
+    "read_cycle": 84
+   },
+   "exit_view_reread_equals_1x_exit_run": true,
+   "exit_view_reread_equals_settled_summary_exit_view": true,
+   "local_solve_failures": 0,
+   "prefix_identity_information": {
+    "bitwise_equal_cycles": 84,
+    "exit_run_cycles": 84,
+    "first_differing_cycle": null
+   },
+   "status_record": "certified",
+   "terminal_step_eur": 0.4022829532623291
+  },
+  "n9_y2030_p0.25_e0.5": {
+   "cap": 300,
+   "cycles_run": 300,
+   "eval_dir": "launches/launch_001/evals/2a5222e4b895619f_n9_y2030_p0_25_e0_5__settled__ev_1x",
+   "exit_code_file": 0,
+   "exit_view_reread": {
+    "F": 665259593.2231604,
+    "bar": 12027.601452589035,
+    "read_cycle": 83
+   },
+   "exit_view_reread_equals_1x_exit_run": true,
+   "exit_view_reread_equals_settled_summary_exit_view": true,
+   "local_solve_failures": 0,
+   "prefix_identity_information": {
+    "bitwise_equal_cycles": 83,
+    "exit_run_cycles": 83,
+    "first_differing_cycle": null
+   },
+   "status_record": "certified",
+   "terminal_step_eur": 8.347135663032532
+  },
+  "n9_y2030_p0.25_e1": {
+   "cap": 300,
+   "cycles_run": 300,
+   "eval_dir": "launches/launch_001/evals/4ad430e884333d53_n9_y2030_p0_25_e1__settled__ev_1x",
+   "exit_code_file": 0,
+   "exit_view_reread": {
+    "F": 665275381.5476835,
+    "bar": 12852.528566241264,
+    "read_cycle": 84
+   },
+   "exit_view_reread_equals_1x_exit_run": true,
+   "exit_view_reread_equals_settled_summary_exit_view": true,
+   "local_solve_failures": 0,
+   "prefix_identity_information": {
+    "bitwise_equal_cycles": 84,
+    "exit_run_cycles": 84,
+    "first_differing_cycle": null
+   },
+   "status_record": "certified",
+   "terminal_step_eur": 4.7468355894088745
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "objective_convention": {
+  "class_dF_band": "improver dF_set <= -R; worse dF_set >= +R; else indistinguishable_within_R",
+  "class_settled": "P.classify_settled(x, x0) (plan v4.1 section 3)",
+  "dF_exit": "F_exit(x) - F_exit(x0), both the cache root's exit runs",
+  "dF_set": "F_set(x) - F_set(x0), both at K_EV (x0 served from the cache root)",
+  "exit_view_check": "P.exit_view_check(exit record, settled summary): (read_cycle, F, bar) bitwise",
+  "objective": "F = I(x) + gross_operational_cost - TV credit (oracle mapping v2), EUR of total discounted planning cost; gross settlement-excluded",
+  "offset": "F_set(x) - F_exit(x) (the settled run against the exit run of the same plan)",
+  "pair_offset": "dF_set - dF_exit = offset(x) - offset(x0)"
+ },
+ "oracle": "harness",
+ "phase_spec": "phase_spec_c01db7c8.json",
+ "phase_spec_sha256": "c01db7c8fa4c5b9279b4a1982b59d9a117c1461c7f56c47bcb26b1e55c01da15",
+ "predictions_source": null,
+ "python": "3.11.11",
+ "reference": {
+  "F_exit": 665232237.9698584,
+  "F_set": 665242478.8076568,
+  "V": {
+   "A": 249.4386973161441,
+   "G": 0.0,
+   "PR": 140.8805605001871,
+   "S": 14.964313268661499
+  },
+  "bar_exit": 13215.197726130486,
+  "exit_view_check": {
+   "differing": [],
+   "equal": true,
+   "exit_run": {
+    "F": 665232237.9698584,
+    "bar": 13215.197726130486,
+    "read_cycle": 85
+   },
+   "exit_run_bits": {
+    "F": [
+     "float",
+     "0x1.3d351b6fc2452p+29"
+    ],
+    "bar": [
+     "float",
+     "0x1.9cf994f170000p+13"
+    ],
+    "read_cycle": [
+     "int",
+     85
+    ]
+   },
+   "exit_view": {
+    "F": 665232237.9698584,
+    "bar": 13215.197726130486,
+    "read_cycle": 85
+   },
+   "exit_view_bits": {
+    "F": [
+     "float",
+     "0x1.3d351b6fc2452p+29"
+    ],
+    "bar": [
+     "float",
+     "0x1.9cf994f170000p+13"
+    ],
+    "read_cycle": [
+     "int",
+     85
+    ]
+   },
+   "fields": [
+    "read_cycle",
+    "F",
+    "bar"
+   ],
+   "reason": null
+  },
+  "gates_pass": true,
+  "label": "x0",
+  "name": "x0",
+  "offset": 10240.83779835701,
+  "read_cycle_exit": 85,
+  "served_as_exit": "cache_record",
+  "served_as_settled": "cache_record",
+  "status_exit": "certified",
+  "status_settled": "settled",
+  "usable_as_reference": true
+ },
+ "results_sha256": "c6955dd172d9700b7a1af542fc0e42353629d197f9e217b3f16d61444d353b7b",
+ "root": "data/SRP1/Results/P515S56/phase1x_ev_confirm_v1",
+ "rows": [
+  {
+   "A_sum": 487.83031559666443,
+   "F_exit": 665259593.2231604,
+   "F_set": 665286650.9027805,
+   "K": 300,
+   "V": {
+    "A": 238.39161828052033,
+    "G": 2.3790192764353675,
+    "PR": 129.7085065076638,
+    "S": 76.6744829416275
+   },
+   "V_pair": 105.18986947924768,
+   "bar_exit": 12027.601452589035,
+   "class_dF_band": "worse",
+   "class_exit_1x": "unresolved",
+   "class_settled": "worse",
+   "classify_settled": {
+    "A_sum": 487.83031559666443,
+    "R": 10000.0,
+    "V_pair": 105.18986947924768,
+    "class": "worse",
+    "criterion": "F_set(x) - F_set(inc) >= R, determinate",
+    "dF": 44172.09512376785,
+    "failed": [],
+    "gates_pass": true,
+    "reason": null
+   },
+   "cycles_run": 300,
+   "dF_exit": 27355.25330197811,
+   "dF_set": 44172.09512376785,
+   "e_exit_1x": 25242.79917871952,
+   "exit_view_check": {
+    "differing": [],
+    "equal": true,
+    "exit_run": {
+     "F": 665259593.2231604,
+     "bar": 12027.601452589035,
+     "read_cycle": 83
+    },
+    "exit_run_bits": {
+     "F": [
+      "float",
+      "0x1.3d387249c9085p+29"
+     ],
+     "bar": [
+      "float",
+      "0x1.77dccfc660000p+13"
+     ],
+     "read_cycle": [
+      "int",
+      83
+     ]
+    },
+    "exit_view": {
+     "F": 665259593.2231604,
+     "bar": 12027.601452589035,
+     "read_cycle": 83
+    },
+    "exit_view_bits": {
+     "F": [
+      "float",
+      "0x1.3d387249c9085p+29"
+     ],
+     "bar": [
+      "float",
+      "0x1.77dccfc660000p+13"
+     ],
+     "read_cycle": [
+      "int",
+      83
+     ]
+    },
+    "fields": [
+     "read_cycle",
+     "F",
+     "bar"
+    ],
+    "reason": null
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "label": "n9_y2030_p0.25_e0.5",
+   "leak_priced_loss_eur": 0.0,
+   "leak_within_ceiling": true,
+   "not_settled_reasons": [],
+   "offset": 27057.67962014675,
+   "pair_offset": 16816.84182178974,
+   "read_cycle_exit": 83,
+   "reconciliation_holds": true,
+   "reconciliation_via": "harness_identity",
+   "served_as_exit": "cache_record",
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "status_exit": "certified",
+   "status_settled": "settled",
+   "wall_s": 9099.995552062988,
+   "z": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "A_sum": 494.7784543242242,
+   "F_exit": 665261923.1519948,
+   "F_set": 665281045.8895875,
+   "K": 300,
+   "V": {
+    "A": 245.3397570080801,
+    "G": 2.393910852556633,
+    "PR": 139.87464908683606,
+    "S": 94.2986752986908
+   },
+   "V_pair": 112.66281083325997,
+   "bar_exit": 10267.623571395874,
+   "class_dF_band": "worse",
+   "class_exit_1x": "unresolved",
+   "class_settled": "worse",
+   "classify_settled": {
+    "A_sum": 494.7784543242242,
+    "R": 10000.0,
+    "V_pair": 112.66281083325997,
+    "class": "worse",
+    "criterion": "F_set(x) - F_set(inc) >= R, determinate",
+    "dF": 38567.08193075657,
+    "failed": [],
+    "gates_pass": true,
+    "reason": null
+   },
+   "cycles_run": 300,
+   "dF_exit": 29685.182136416435,
+   "dF_set": 38567.08193075657,
+   "e_exit_1x": 23482.82129752636,
+   "exit_view_check": {
+    "differing": [],
+    "equal": true,
+    "exit_run": {
+     "F": 665261923.1519948,
+     "bar": 10267.623571395874,
+     "read_cycle": 84
+    },
+    "exit_run_bits": {
+     "F": [
+      "float",
+      "0x1.3d38bb1937491p+29"
+     ],
+     "bar": [
+      "float",
+      "0x1.40dcfd1300000p+13"
+     ],
+     "read_cycle": [
+      "int",
+      84
+     ]
+    },
+    "exit_view": {
+     "F": 665261923.1519948,
+     "bar": 10267.623571395874,
+     "read_cycle": 84
+    },
+    "exit_view_bits": {
+     "F": [
+      "float",
+      "0x1.3d38bb1937491p+29"
+     ],
+     "bar": [
+      "float",
+      "0x1.40dcfd1300000p+13"
+     ],
+     "read_cycle": [
+      "int",
+      84
+     ]
+    },
+    "fields": [
+     "read_cycle",
+     "F",
+     "bar"
+    ],
+    "reason": null
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "label": "n5_y2030_p0.25_e0.5",
+   "leak_priced_loss_eur": 0.0,
+   "leak_within_ceiling": true,
+   "not_settled_reasons": [],
+   "offset": 19122.737592697144,
+   "pair_offset": 8881.899794340134,
+   "read_cycle_exit": 84,
+   "reconciliation_holds": true,
+   "reconciliation_via": "harness_identity",
+   "served_as_exit": "cache_record",
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "status_exit": "certified",
+   "status_settled": "settled",
+   "wall_s": 9319.30905175209,
+   "z": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "A_sum": 492.6236716111779,
+   "F_exit": 665264365.8251923,
+   "F_set": 665290353.719186,
+   "K": 300,
+   "V": {
+    "A": 243.18497429503378,
+    "G": 2.343420996442802,
+    "PR": 138.7968370594451,
+    "S": 4.8547961711883545
+   },
+   "V_pair": 24.24625387703466,
+   "bar_exit": 10154.924403429031,
+   "class_dF_band": "worse",
+   "class_exit_1x": "unresolved",
+   "class_settled": "worse",
+   "classify_settled": {
+    "A_sum": 492.6236716111779,
+    "R": 10000.0,
+    "V_pair": 24.24625387703466,
+    "class": "worse",
+    "criterion": "F_set(x) - F_set(inc) >= R, determinate",
+    "dF": 47874.91152918339,
+    "failed": [],
+    "gates_pass": true,
+    "reason": null
+   },
+   "cycles_run": 300,
+   "dF_exit": 32127.855333924294,
+   "dF_set": 47874.91152918339,
+   "e_exit_1x": 23370.122129559517,
+   "exit_view_check": {
+    "differing": [],
+    "equal": true,
+    "exit_run": {
+     "F": 665264365.8251923,
+     "bar": 10154.924403429031,
+     "read_cycle": 84
+    },
+    "exit_run_bits": {
+     "F": [
+      "float",
+      "0x1.3d39076e99fe7p+29"
+     ],
+     "bar": [
+      "float",
+      "0x1.3d57652da0000p+13"
+     ],
+     "read_cycle": [
+      "int",
+      84
+     ]
+    },
+    "exit_view": {
+     "F": 665264365.8251923,
+     "bar": 10154.924403429031,
+     "read_cycle": 84
+    },
+    "exit_view_bits": {
+     "F": [
+      "float",
+      "0x1.3d39076e99fe7p+29"
+     ],
+     "bar": [
+      "float",
+      "0x1.3d57652da0000p+13"
+     ],
+     "read_cycle": [
+      "int",
+      84
+     ]
+    },
+    "fields": [
+     "read_cycle",
+     "F",
+     "bar"
+    ],
+    "reason": null
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "label": "n7_y2030_p0.25_e0.5",
+   "leak_priced_loss_eur": 0.0,
+   "leak_within_ceiling": true,
+   "not_settled_reasons": [],
+   "offset": 25987.893993616104,
+   "pair_offset": 15747.056195259094,
+   "read_cycle_exit": 84,
+   "reconciliation_holds": true,
+   "reconciliation_via": "harness_identity",
+   "served_as_exit": "cache_record",
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "status_exit": "certified",
+   "status_settled": "settled",
+   "wall_s": 9024.962954998016,
+   "z": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "A_sum": 501.2812609180766,
+   "F_exit": 665268173.1708288,
+   "F_set": 665298961.1733408,
+   "K": 300,
+   "V": {
+    "A": 251.8425636019325,
+    "G": 2.332248206245987,
+    "PR": 138.4778034017749,
+    "S": 123.06424617767334
+   },
+   "V_pair": 142.76356475099303,
+   "bar_exit": 12196.484182715416,
+   "class_dF_band": "worse",
+   "class_exit_1x": "worse",
+   "class_settled": "worse",
+   "classify_settled": {
+    "A_sum": 501.2812609180766,
+    "R": 10000.0,
+    "V_pair": 142.76356475099303,
+    "class": "worse",
+    "criterion": "F_set(x) - F_set(inc) >= R, determinate",
+    "dF": 56482.36568403244,
+    "failed": [],
+    "gates_pass": true,
+    "reason": null
+   },
+   "cycles_run": 300,
+   "dF_exit": 35935.2009704113,
+   "dF_set": 56482.36568403244,
+   "e_exit_1x": 25411.6819088459,
+   "exit_view_check": {
+    "differing": [],
+    "equal": true,
+    "exit_run": {
+     "F": 665268173.1708288,
+     "bar": 12196.484182715416,
+     "read_cycle": 84
+    },
+    "exit_run_bits": {
+     "F": [
+      "float",
+      "0x1.3d397e695ddb8p+29"
+     ],
+     "bar": [
+      "float",
+      "0x1.7d23df9b30000p+13"
+     ],
+     "read_cycle": [
+      "int",
+      84
+     ]
+    },
+    "exit_view": {
+     "F": 665268173.1708288,
+     "bar": 12196.484182715416,
+     "read_cycle": 84
+    },
+    "exit_view_bits": {
+     "F": [
+      "float",
+      "0x1.3d397e695ddb8p+29"
+     ],
+     "bar": [
+      "float",
+      "0x1.7d23df9b30000p+13"
+     ],
+     "read_cycle": [
+      "int",
+      84
+     ]
+    },
+    "fields": [
+     "read_cycle",
+     "F",
+     "bar"
+    ],
+    "reason": null
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "label": "n5_y2030_p0.25_e1",
+   "leak_priced_loss_eur": 0.0,
+   "leak_within_ceiling": true,
+   "not_settled_reasons": [],
+   "offset": 30788.00251197815,
+   "pair_offset": 20547.16471362114,
+   "read_cycle_exit": 84,
+   "reconciliation_holds": true,
+   "reconciliation_via": "harness_identity",
+   "served_as_exit": "cache_record",
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "status_exit": "certified",
+   "status_settled": "settled",
+   "wall_s": 9173.204258203506,
+   "z": [
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "A_sum": 492.5709312889189,
+   "F_exit": 665275381.5476835,
+   "F_set": 665303252.0514479,
+   "K": 300,
+   "V": {
+    "A": 243.1322339727748,
+    "G": 2.31944696648193,
+    "PR": 141.8206857366142,
+    "S": 44.75592482089996
+   },
+   "V_pair": 62.97981029247049,
+   "bar_exit": 12852.528566241264,
+   "class_dF_band": "worse",
+   "class_exit_1x": "worse",
+   "class_settled": "worse",
+   "classify_settled": {
+    "A_sum": 492.5709312889189,
+    "R": 10000.0,
+    "V_pair": 62.97981029247049,
+    "class": "worse",
+    "criterion": "F_set(x) - F_set(inc) >= R, determinate",
+    "dF": 60773.24379110336,
+    "failed": [],
+    "gates_pass": true,
+    "reason": null
+   },
+   "cycles_run": 300,
+   "dF_exit": 43143.57782506943,
+   "dF_set": 60773.24379110336,
+   "e_exit_1x": 26067.72629237175,
+   "exit_view_check": {
+    "differing": [],
+    "equal": true,
+    "exit_run": {
+     "F": 665275381.5476835,
+     "bar": 12852.528566241264,
+     "read_cycle": 84
+    },
+    "exit_run_bits": {
+     "F": [
+      "float",
+      "0x1.3d3a5fac61a7ep+29"
+     ],
+     "bar": [
+      "float",
+      "0x1.91a43a80f0000p+13"
+     ],
+     "read_cycle": [
+      "int",
+      84
+     ]
+    },
+    "exit_view": {
+     "F": 665275381.5476835,
+     "bar": 12852.528566241264,
+     "read_cycle": 84
+    },
+    "exit_view_bits": {
+     "F": [
+      "float",
+      "0x1.3d3a5fac61a7ep+29"
+     ],
+     "bar": [
+      "float",
+      "0x1.91a43a80f0000p+13"
+     ],
+     "read_cycle": [
+      "int",
+      84
+     ]
+    },
+    "fields": [
+     "read_cycle",
+     "F",
+     "bar"
+    ],
+    "reason": null
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "label": "n9_y2030_p0.25_e1",
+   "leak_priced_loss_eur": 0.0,
+   "leak_within_ceiling": true,
+   "not_settled_reasons": [],
+   "offset": 27870.503764390945,
+   "pair_offset": 17629.665966033936,
+   "read_cycle_exit": 84,
+   "reconciliation_holds": true,
+   "reconciliation_via": "harness_identity",
+   "served_as_exit": "cache_record",
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "status_exit": "certified",
+   "status_settled": "settled",
+   "wall_s": 9246.246945142746,
+   "z": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0
+   ]
+  }
+ ],
+ "schema": "p515_s56_phase1x_confirm_eval_v1",
+ "script": "p515_s56_phase1x_confirm_eval.py",
+ "script_sha256": "0037ad2e906912db260e5db5e44cb6b29eae187c615d4e9b709f90f5e8bae132",
+ "solve_claim": "ZERO SOLVES, guard-verified (SolveProfileGuard(permitted=()) before any repository import, verify(0)); pickle blocked (0); nothing written outside --out",
+ "started_utc": "2026-11-29T22:26:40.822410+00:00",
+ "summary": {
+  "classes_dF_band": {
+   "worse": 5
+  },
+  "classes_settled": {
+   "worse": 5
+  },
+  "max_abs_pair_offset": 20547.16471362114,
+  "max_abs_pair_offset_label": "n5_y2030_p0.25_e1",
+  "max_leak_priced_loss_eur": 0.0,
+  "min_dF_set": 38567.08193075657,
+  "n_dF_set_le_minus_R": 0,
+  "n_exit_view_equal": 5,
+  "n_pair_offset_numeric": 5,
+  "n_pair_offset_positive": 5,
+  "n_plans": 5,
+  "n_settled": 5,
+  "reference_offset": 10240.83779835701
+ },
+ "table": [
+  {
+   "F_exit": 665259593.2231604,
+   "F_set": 665286650.9027805,
+   "V_pair": 105.18986947924768,
+   "class_dF_band": "worse",
+   "class_exit_1x": "unresolved",
+   "class_settled": "worse",
+   "dF_exit": 27355.25330197811,
+   "dF_set": 44172.09512376785,
+   "exit_view_equal": true,
+   "gates_pass": true,
+   "label": "n9_y2030_p0.25_e0.5",
+   "leak_priced_loss_eur": 0.0,
+   "offset": 27057.67962014675,
+   "pair_offset": 16816.84182178974,
+   "status_settled": "settled"
+  },
+  {
+   "F_exit": 665261923.1519948,
+   "F_set": 665281045.8895875,
+   "V_pair": 112.66281083325997,
+   "class_dF_band": "worse",
+   "class_exit_1x": "unresolved",
+   "class_settled": "worse",
+   "dF_exit": 29685.182136416435,
+   "dF_set": 38567.08193075657,
+   "exit_view_equal": true,
+   "gates_pass": true,
+   "label": "n5_y2030_p0.25_e0.5",
+   "leak_priced_loss_eur": 0.0,
+   "offset": 19122.737592697144,
+   "pair_offset": 8881.899794340134,
+   "status_settled": "settled"
+  },
+  {
+   "F_exit": 665264365.8251923,
+   "F_set": 665290353.719186,
+   "V_pair": 24.24625387703466,
+   "class_dF_band": "worse",
+   "class_exit_1x": "unresolved",
+   "class_settled": "worse",
+   "dF_exit": 32127.855333924294,
+   "dF_set": 47874.91152918339,
+   "exit_view_equal": true,
+   "gates_pass": true,
+   "label": "n7_y2030_p0.25_e0.5",
+   "leak_priced_loss_eur": 0.0,
+   "offset": 25987.893993616104,
+   "pair_offset": 15747.056195259094,
+   "status_settled": "settled"
+  },
+  {
+   "F_exit": 665268173.1708288,
+   "F_set": 665298961.1733408,
+   "V_pair": 142.76356475099303,
+   "class_dF_band": "worse",
+   "class_exit_1x": "worse",
+   "class_settled": "worse",
+   "dF_exit": 35935.2009704113,
+   "dF_set": 56482.36568403244,
+   "exit_view_equal": true,
+   "gates_pass": true,
+   "label": "n5_y2030_p0.25_e1",
+   "leak_priced_loss_eur": 0.0,
+   "offset": 30788.00251197815,
+   "pair_offset": 20547.16471362114,
+   "status_settled": "settled"
+  },
+  {
+   "F_exit": 665275381.5476835,
+   "F_set": 665303252.0514479,
+   "V_pair": 62.97981029247049,
+   "class_dF_band": "worse",
+   "class_exit_1x": "worse",
+   "class_settled": "worse",
+   "dF_exit": 43143.57782506943,
+   "dF_set": 60773.24379110336,
+   "exit_view_equal": true,
+   "gates_pass": true,
+   "label": "n9_y2030_p0.25_e1",
+   "leak_priced_loss_eur": 0.0,
+   "offset": 27870.503764390945,
+   "pair_offset": 17629.665966033936,
+   "status_settled": "settled"
+  }
+ ],
+ "unit_row_1x": {
+  "F_exit": 665290557.8583921,
+  "bar": 13188.481404781342,
+  "class": "worse",
+  "criterion": "dF_exit >= R + e",
+  "dF_exit": 58319.88853371143,
+  "duration": "4h",
+  "e": 26403.679130911827,
+  "in_efficiency_band": false,
+  "label": "n7_y2025_p0.25_e1",
+  "node": 7,
+  "reason": null,
+  "served_as": null,
+  "source": "screen",
+  "status": "certified",
+  "year": 2025,
+  "z": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "ze": 2,
+  "zp": 1
+ },
+ "values_note": null,
+ "verdicts": {
+  "P-a": {
+   "class_settled": {
+    "n5_y2030_p0.25_e0.5": "worse",
+    "n5_y2030_p0.25_e1": "worse",
+    "n7_y2030_p0.25_e0.5": "worse",
+    "n9_y2030_p0.25_e0.5": "worse",
+    "n9_y2030_p0.25_e1": "worse"
+   },
+   "dF_set": {
+    "n5_y2030_p0.25_e0.5": 38567.08193075657,
+    "n5_y2030_p0.25_e1": 56482.36568403244,
+    "n7_y2030_p0.25_e0.5": 47874.91152918339,
+    "n9_y2030_p0.25_e0.5": 44172.09512376785,
+    "n9_y2030_p0.25_e1": 60773.24379110336
+   },
+   "held": true,
+   "n_dF_set_le_minus_R": 0,
+   "statement": "none of the 5 is an improver (dF_set \u2264 \u221210,000 \u20ac vs x0 settled)",
+   "without_dF_set": []
+  },
+  "P-b": {
+   "held": true,
+   "n_positive": 5,
+   "pair_offset": {
+    "n5_y2030_p0.25_e0.5": 8881.899794340134,
+    "n5_y2030_p0.25_e1": 20547.16471362114,
+    "n7_y2030_p0.25_e0.5": 15747.056195259094,
+    "n9_y2030_p0.25_e0.5": 16816.84182178974,
+    "n9_y2030_p0.25_e1": 17629.665966033936
+   },
+   "statement": "the pair offsets (settled \u2212 exit, vs x0) are positive on at least 3 of 5 (1\u00d7 settled F above exit as on the unit)",
+   "threshold": 3
+  },
+  "P-c": {
+   "held": true,
+   "note": null,
+   "per_plan": {
+    "n5_y2030_p0.25_e0.5": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n5_y2030_p0.25_e1": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n7_y2030_p0.25_e0.5": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n9_y2030_p0.25_e0.5": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    },
+    "n9_y2030_p0.25_e1": {
+     "held": true,
+     "items": {
+      "exit_code_0": true,
+      "local_solve_failures_0": true,
+      "reconciliation_exact": true,
+      "settled_at_K": true
+     },
+     "reconciliation_via": "harness_identity"
+    }
+   },
+   "statement": "all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300"
+  },
+  "P-d": {
+   "argmax_label": "n5_y2030_p0.25_e1",
+   "held": true,
+   "max_abs_pair_offset": 20547.16471362114,
+   "statement": "max |pair offset| over the 5 \u2264 26.4 k\u20ac (the unit row's e)",
+   "threshold": 26403.679130911827
+  },
+  "projection": {
+   "held": true,
+   "interrupted_h": 0,
+   "launch_walls_h": [
+    2.5909652980830935
+   ],
+   "peak_child_rss_gib": 2.7791595458984375,
+   "rss_within": true,
+   "statement": "Projected wall 2.48\u20132.72 h (report (ii)), peak RSS \u2264 3.29 GiB per child.",
+   "wall_within": true
+  }
+ },
+ "wall_s": 6.227175235748291
+}

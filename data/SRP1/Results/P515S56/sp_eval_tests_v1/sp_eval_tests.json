@@ -1,0 +1,893 @@
+{
+ "all_pass": true,
+ "evaluator_sha256": "be8c12bebb6481b400457513e85d8f9844758f389dc2b24607703a056889a969",
+ "finished_utc": "2026-12-01T10:01:26.786371+00:00",
+ "git_head": "38e638d0284a10ce4b0a36da21a35899760427e4",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "n_pass": 40,
+ "n_tests": 40,
+ "results": [
+  {
+   "detail": 0,
+   "ok": true,
+   "test": "T1 exit 0"
+  },
+  {
+   "detail": [],
+   "ok": true,
+   "test": "T1 all checks ok"
+  },
+  {
+   "detail": [
+    890819080.8402545,
+    0.0
+   ],
+   "ok": true,
+   "test": "T1 gross(3) = 890,819,080.84 and total = I + gross - TV exactly"
+  },
+  {
+   "detail": [
+    3677,
+    2881,
+    2231
+   ],
+   "ok": true,
+   "test": "T1 IPOPT iterations 3677 / 2881 / 2231"
+  },
+  {
+   "detail": [
+    392.0,
+    271.9,
+    218.5
+   ],
+   "ok": true,
+   "test": "T1 cycle walls 392.0 / 271.9 / 218.5 s"
+  },
+  {
+   "detail": 581.011873960495,
+   "ok": true,
+   "test": "T1 terminal phase 581.0 s"
+  },
+  {
+   "detail": [
+    15.50799560546875,
+    15.50799560546875
+   ],
+   "ok": true,
+   "test": "T1 peak tree RSS 15.51 GiB, in the terminal phase"
+  },
+  {
+   "detail": [
+    null,
+    {
+     "S_definition": "max - min F over [max(1, K-W+1), K] (D.map_record formula; S on D.f_series output)",
+     "S_eur": 1698523566.6006567,
+     "S_window_cycles": 3,
+     "W": 10,
+     "bar_K_eur": 1367957914.12788,
+     "bar_K_steps": [
+      1367957914.12788,
+      330565652.47277665
+     ],
+     "settled_checks": {
+      "K_at_least_W": false,
+      "guards_exact_and_no_local_failure": true,
+      "last_W_at_tail_depth": false,
+      "reached_K": true,
+      "stop_disabled_declared": true,
+      "would_have_certified_each_of_last_W": false
+     },
+     "settled_status_restated": "not_settled",
+     "settled_view_adaptation": "D.map_record(depth settled) refuses SP dirs: s56_pricing_terminal.json is not written on the SP path (PR/A/G and gates therefore not computed)",
+     "triangle_bound_K_eur": 1367957914.12788
+    }
+   ],
+   "ok": true,
+   "test": "T1 k* None, not settled, S over all 3 cycles"
+  },
+  {
+   "detail": 1698523566.6006567,
+   "ok": true,
+   "test": "T1 S over 3 cycles = max F - min F"
+  },
+  {
+   "detail": [
+    60,
+    60
+   ],
+   "ok": true,
+   "test": "T1 clone-only IPOPT inventory == committed smoke inventory (60 files)"
+  },
+  {
+   "detail": null,
+   "ok": true,
+   "test": "T1 no clone-only eval file for the smoke (its main copy is complete)"
+  },
+  {
+   "detail": [
+    13.453319787979126,
+    13.453319787979126,
+    10,
+    10
+   ],
+   "ok": true,
+   "test": "T2 S == map_record V[S] bitwise: 142a02890a1d630f_x0_i1"
+  },
+  {
+   "detail": [
+    100.8083997964859,
+    100.8083997964859,
+    10,
+    10
+   ],
+   "ok": true,
+   "test": "T2 S == map_record V[S] bitwise: d0d1e73d329ddbb7_x0__settled__ev_3x"
+  },
+  {
+   "detail": [
+    484.81680834293365,
+    484.81680834293365,
+    10,
+    10
+   ],
+   "ok": true,
+   "test": "T2 S == map_record V[S] bitwise: ca7e4b1e5a7c30df_n5_y2030_p1_e4__settled__ev_3x"
+  },
+  {
+   "detail": 18,
+   "ok": true,
+   "test": "T3 k* = first cycle with consec >= 10"
+  },
+  {
+   "detail": {
+    "consecutive_converged_cycles_K": 22,
+    "first_converged_cycle": 6,
+    "k_star": 18,
+    "last_window": [
+     21,
+     30
+    ],
+    "last_window_rows": {
+     "21": {
+      "consecutive_converged_cycles": 13,
+      "cycle_convergence": true
+     },
+     "22": {
+      "consecutive_converged_cycles": 14,
+      "cycle_convergence": true
+     },
+     "23": {
+      "consecutive_converged_cycles": 15,
+      "cycle_convergence": true
+     },
+     "24": {
+      "consecutive_converged_cycles": 16,
+      "cycle_convergence": true
+     },
+     "25": {
+      "consecutive_converged_cycles": 17,
+      "cycle_convergence": true
+     },
+     "26": {
+      "consecutive_converged_cycles": 18,
+      "cycle_convergence": true
+     },
+     "27": {
+      "consecutive_converged_cycles": 19,
+      "cycle_convergence": true
+     },
+     "28": {
+      "consecutive_converged_cycles": 20,
+      "cycle_convergence": true
+     },
+     "29": {
+      "consecutive_converged_cycles": 21,
+      "cycle_convergence": true
+     },
+     "30": {
+      "consecutive_converged_cycles": 22,
+      "cycle_convergence": true
+     }
+    },
+    "required": 10,
+    "streak_resets_after_convergence": [
+     8
+    ],
+    "would_certify_each_of_last_window": true
+   },
+   "ok": true,
+   "test": "T3 first converged cycle 6; reset at 8"
+  },
+  {
+   "detail": [
+    21,
+    30
+   ],
+   "ok": true,
+   "test": "T3 last window 21..30 would certify"
+  },
+  {
+   "detail": null,
+   "ok": true,
+   "test": "T3 a non-converged cycle in the window fails it"
+  },
+  {
+   "detail": {
+    "consecutive_converged_cycles_K": 0,
+    "first_converged_cycle": null,
+    "k_star": null,
+    "last_window": null,
+    "last_window_rows": {},
+    "required": 10,
+    "streak_resets_after_convergence": [],
+    "would_certify_each_of_last_window": false
+   },
+   "ok": true,
+   "test": "T3 K < W: no window, k* None"
+  },
+  {
+   "detail": {
+    "active_contiguous_to_K": true,
+    "compl_inf_tol_in_force_by_cycle": {
+     "0": {
+      "max": 0.0005,
+      "min": 0.0005,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "1": {
+      "max": 0.0005,
+      "min": 0.0005,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "2": {
+      "max": 0.0005,
+      "min": 0.0005,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "3": {
+      "max": 0.0005,
+      "min": 0.0005,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "4": {
+      "max": 0.0005,
+      "min": 0.0005,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "5": {
+      "max": 0.0005,
+      "min": 0.0005,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "6": {
+      "max": 1e-06,
+      "min": 1e-06,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "7": {
+      "max": 0.0005,
+      "min": 1e-06,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "8": {
+      "max": 1e-06,
+      "min": 1e-06,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "9": {
+      "max": 1e-06,
+      "min": 1e-06,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "10": {
+      "max": 1e-06,
+      "min": 1e-06,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "11": {
+      "max": 1e-06,
+      "min": 1e-06,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "12": {
+      "max": 1e-06,
+      "min": 1e-06,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "13": {
+      "max": 1e-06,
+      "min": 1e-06,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "14": {
+      "max": 1e-06,
+      "min": 1e-06,
+      "n": 4,
+      "n_with_value": 4
+     },
+     "15": {
+      "max": 1e-06,
+      "min": 1e-06,
+      "n": 4,
+      "n_with_value": 4
+     }
+    },
+    "compl_inf_tol_tail": 1e-06,
+    "first_active_cycle": 6,
+    "first_cycle_from_which_every_record_ran_at_tail_tol": 8,
+    "floor_status_counts_last_W": {
+     "above": 8,
+     "at": 12
+    },
+    "last_W_at_tail_depth": true,
+    "n_active_cycles": 10
+   },
+   "ok": true,
+   "test": "T4 first active 6, 10 active, contiguous, last W at tail depth"
+  },
+  {
+   "detail": 8,
+   "ok": true,
+   "test": "T4 every record at the tail tol from cycle 8 (cycle 7 has one off)"
+  },
+  {
+   "detail": {
+    "above": 8,
+    "at": 12
+   },
+   "ok": true,
+   "test": "T4 floor status counted over the last W (cycles 11-15: 3 odd x 4, 2 even x 4)"
+  },
+  {
+   "detail": [
+    {
+     "0": {
+      "iterations_missing": 0,
+      "max": 5,
+      "median": 5,
+      "n": 1,
+      "non_optimal": 0,
+      "non_primary_attempts": 0,
+      "sum": 5
+     },
+     "1": {
+      "iterations_missing": 0,
+      "max": 4,
+      "median": 3.5,
+      "n": 2,
+      "non_optimal": 1,
+      "non_primary_attempts": 1,
+      "sum": 7
+     }
+    },
+    []
+   ],
+   "ok": true,
+   "test": "T5 sums, medians, non-optimal, non-primary"
+  },
+  {
+   "detail": [
+    {
+     "cycle": 1,
+     "live": [
+      2,
+      8
+     ],
+     "records": [
+      2,
+      7
+     ]
+    }
+   ],
+   "ok": true,
+   "test": "T5 live mismatch detected"
+  },
+  {
+   "detail": {
+    "all_cycles_present": true,
+    "build_s": 5.0,
+    "child_wall_h": 0.2777777777777778,
+    "child_wall_s_parent_view": 1000.0,
+    "cycle_1_s": 100.0,
+    "definition": "production per_cycle_record cycle_wall_s",
+    "init_round_s": 7.0,
+    "mean_2_to_K": 10.0,
+    "mean_first_50": 11.8,
+    "mean_last_50": 10.0,
+    "mean_pre_tail_2_to_first_active_minus_1": 10.0,
+    "mean_tail_active": 10.0,
+    "median_2_to_K": 10.0,
+    "n_tail_active": 20,
+    "other_definition": "child wall - (build + init + sum of cycle walls + terminal): time outside the production cycle clock (between rounds, hooks)",
+    "other_s": 295.0,
+    "sum_cycles_s": 690.0,
+    "terminal_phase_s": 3.0
+   },
+   "ok": true,
+   "test": "T6 means"
+  },
+  {
+   "detail": 295.0,
+   "ok": true,
+   "test": "T6 other_s = child - (build + init + sum + terminal)"
+  },
+  {
+   "detail": {
+    "1": {
+     "max_tree_rss_gib": 0.5,
+     "n_samples": 1
+    },
+    "10": {
+     "max_tree_rss_gib": 5.0,
+     "n_samples": 1
+    },
+    "11": {
+     "max_tree_rss_gib": 5.5,
+     "n_samples": 1
+    },
+    "12": {
+     "max_tree_rss_gib": 6.0,
+     "n_samples": 1
+    },
+    "13": {
+     "max_tree_rss_gib": 6.5,
+     "n_samples": 1
+    },
+    "14": {
+     "max_tree_rss_gib": 7.0,
+     "n_samples": 1
+    },
+    "15": {
+     "max_tree_rss_gib": 7.5,
+     "n_samples": 1
+    },
+    "16": {
+     "max_tree_rss_gib": 8.0,
+     "n_samples": 1
+    },
+    "17": {
+     "max_tree_rss_gib": 8.5,
+     "n_samples": 1
+    },
+    "18": {
+     "max_tree_rss_gib": 9.0,
+     "n_samples": 1
+    },
+    "19": {
+     "max_tree_rss_gib": 9.5,
+     "n_samples": 1
+    },
+    "2": {
+     "max_tree_rss_gib": 1.0,
+     "n_samples": 1
+    },
+    "20": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "21": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "22": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "23": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "24": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "25": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "26": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "27": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "28": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "29": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "3": {
+     "max_tree_rss_gib": 1.5,
+     "n_samples": 1
+    },
+    "30": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "31": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "32": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "33": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "34": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "35": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "36": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "37": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "38": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "39": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "4": {
+     "max_tree_rss_gib": 2.0,
+     "n_samples": 1
+    },
+    "40": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "41": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "42": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "43": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "44": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "45": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "46": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "47": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "48": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "49": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "5": {
+     "max_tree_rss_gib": 2.5,
+     "n_samples": 1
+    },
+    "50": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "51": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "52": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "53": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "54": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "55": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "56": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "57": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "58": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "59": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "6": {
+     "max_tree_rss_gib": 3.0,
+     "n_samples": 1
+    },
+    "60": {
+     "max_tree_rss_gib": 10.0,
+     "n_samples": 1
+    },
+    "7": {
+     "max_tree_rss_gib": 3.5,
+     "n_samples": 1
+    },
+    "8": {
+     "max_tree_rss_gib": 4.0,
+     "n_samples": 1
+    },
+    "9": {
+     "max_tree_rss_gib": 4.5,
+     "n_samples": 1
+    },
+    "build": {
+     "max_tree_rss_gib": 1.0,
+     "n_samples": 1
+    },
+    "init_round": {
+     "max_tree_rss_gib": 4.0,
+     "n_samples": 1
+    },
+    "terminal_phase": {
+     "max_tree_rss_gib": 12.0,
+     "n_samples": 1
+    }
+   },
+   "ok": true,
+   "test": "T7 phases: build 1, init 4, terminal 12 GiB"
+  },
+  {
+   "detail": [
+    10.0,
+    20
+   ],
+   "ok": true,
+   "test": "T7 in-cycle max 10 GiB; reached (>= 98 %) at cycle 20"
+  },
+  {
+   "detail": 0.0,
+   "ok": true,
+   "test": "T7 growth after 50 = 0"
+  },
+  {
+   "detail": {
+    "P1": "HELD",
+    "P2": "HELD",
+    "P3": "HELD",
+    "P4": "HELD",
+    "P5": "HELD",
+    "P6": "HELD",
+    "P7": "HELD",
+    "P8": "HELD"
+   },
+   "ok": true,
+   "test": "T8 all held on in-range quantities"
+  },
+  {
+   "detail": {
+    "direction": "below",
+    "flag": "MARGIN/SIGN FAILURE -- CLAUDE.md stop condition (campaigns stop on a failed margin or sign prediction)",
+    "kind": "margin",
+    "measured": 18.0,
+    "outcome": "FAILED",
+    "statement": "child wall (parent view) in [24.0, 30.0] h"
+   },
+   "ok": true,
+   "test": "T8 P1 below range -> FAILED, margin flag"
+  },
+  {
+   "detail": {
+    "caveat": "AC power flow is nonconvex, so Jensen is not guaranteed; and SP runs with AA forced off vs AA on in EV (levels not comparable, see comparability)",
+    "comparability": "levels are not comparable with EV (AA forced off under the coupling in SP vs AA on in EV); the defined comparison is within-SP dF(plan - x0), read beside dF_EV = -182,404.11 EUR (n5_y2030_p1_e4 - x0, 2x settled); the EV thresholds (e_EV 17,494.05 EUR, S share) are reported, not tested",
+    "flag": "MARGIN/SIGN FAILURE -- CLAUDE.md stop condition (campaigns stop on a failed margin or sign prediction)",
+    "kind": "sign",
+    "measured": {
+     "EV_x0_F_set": 812007610.45,
+     "difference_SP_minus_EV": -4007610.4500000477,
+     "gross_SP_x0": 808000000.0
+    },
+    "outcome": "FAILED",
+    "statement": "gross_SP(x0) >= 812007610.45"
+   },
+   "ok": true,
+   "test": "T8 P4 gross < reference -> FAILED, sign flag"
+  },
+  {
+   "detail": {
+    "certified_by_K": false,
+    "flag": "certification-status failure: fallback = the uncertified reporting form (Addendum 62): recorded, the campaign carries on",
+    "kind": "certification-status",
+    "measured": null,
+    "outcome": "FAILED",
+    "statement": "k* in [150, 260] (certifies by 300)"
+   },
+   "ok": true,
+   "test": "T8 P3 no k* -> FAILED with the uncertified-form fallback"
+  },
+  {
+   "detail": {
+    "direction": "inside",
+    "flag": "MARGIN/SIGN FAILURE -- CLAUDE.md stop condition (campaigns stop on a failed margin or sign prediction)",
+    "kind": "margin",
+    "measured": {
+     "peak_reached_cycle": 60,
+     "peak_tree_rss_gib": 18.0
+    },
+    "outcome": "FAILED",
+    "parts": {
+     "plateau_by_cycle": "FAILED",
+     "rss_range": "HELD"
+    },
+    "statement": "peak tree RSS in [17.0, 20.5] GiB and plateau by cycle 50"
+   },
+   "ok": true,
+   "test": "T8 P2 plateau after cycle 50 fails the plateau part only"
+  },
+  {
+   "detail": {
+    "direction": "above",
+    "flag": "MARGIN/SIGN FAILURE -- CLAUDE.md stop condition (campaigns stop on a failed margin or sign prediction)",
+    "kind": "margin",
+    "measured": 24.0,
+    "outcome": "FAILED",
+    "statement": "disk (eval dir + IPOPT log dir) in [4.0, 7.0] GiB"
+   },
+   "ok": true,
+   "test": "T8 P8 above range"
+  },
+  {
+   "detail": {
+    "P1": "HELD",
+    "P2": "HELD",
+    "P3": "HELD",
+    "P4": "HELD",
+    "P5": "FAILED",
+    "P6": "HELD",
+    "P7": "HELD",
+    "P8": "HELD"
+   },
+   "ok": true,
+   "test": "T8 closed boundaries held (P1 24.0, P2 20.5, P3 150, P4 equality, P8 7.0)"
+  },
+  {
+   "detail": {
+    "P5": {
+     "measured": 808000000.0,
+     "outcome": "HELD",
+     "projected": "fail low (gross(3) already 890.8 MEUR and falling)"
+    },
+    "disk_gib": {
+     "measured": 3.2,
+     "outcome": "HELD",
+     "projected": [
+      3.1,
+      3.7
+     ]
+    },
+    "source": "TASKS.md item 7b-2, Planner post-smoke projection (commit 7d76ef08), recorded before the real run",
+    "wall_h": {
+     "measured": 19.0,
+     "outcome": "HELD",
+     "projected": [
+      18.5,
+      20.7
+     ],
+     "upper_with_tail": 22.6,
+     "within_upper_with_tail": true
+    }
+   },
+   "ok": true,
+   "test": "T8 post-smoke projection scored"
+  },
+  {
+   "detail": [
+    2,
+    []
+   ],
+   "ok": true,
+   "test": "T9 --out exists -> exit 2, nothing written"
+  },
+  {
+   "detail": 2,
+   "ok": true,
+   "test": "T9 missing input -> exit 2, --out not created"
+  },
+  {
+   "detail": [
+    [],
+    {
+     "load": 0,
+     "loads": 0
+    }
+   ],
+   "ok": true,
+   "test": "T10 SolveProfileGuard verify(0) == [] and pickle blocked 0"
+  }
+ ],
+ "schema": "p515_s56_sp_eval_tests_v1",
+ "started_utc": "2026-12-01T10:01:26.427486+00:00",
+ "t1": {
+  "out": "data/SRP1/Results/P515S56/sp_eval_tests_v1/t1_smoke_eval",
+  "sp_eval_sha256": "5e69a0a69b6faee20e577910493448a70ed93f78da81ae9b9c8a45353bd4e731"
+ },
+ "t2_S_vs_map_record": {
+  "data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/ca7e4b1e5a7c30df_n5_y2030_p1_e4__settled__ev_3x": [
+   484.81680834293365,
+   484.81680834293365,
+   10,
+   10
+  ],
+  "data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/d0d1e73d329ddbb7_x0__settled__ev_3x": [
+   100.8083997964859,
+   100.8083997964859,
+   10,
+   10
+  ],
+  "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1": [
+   13.453319787979126,
+   13.453319787979126,
+   10,
+   10
+  ]
+ },
+ "tests_sha256": "139ad0e8a52f58398f2c599907076434fa17995ceeb9bb4484d46686e23e214c"
+}

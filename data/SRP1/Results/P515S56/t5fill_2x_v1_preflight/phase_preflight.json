@@ -1,0 +1,103 @@
+{
+ "cache_records": [],
+ "ceiling_check": {
+  "carried_h": 0.0,
+  "ceiling_h": 4.0,
+  "cumulative_h": 0.0,
+  "cumulative_plus_projected_h": 3.0935732228831774,
+  "frozen_projection_h": 3.0935732228831774,
+  "max_measured_same_depth_h": null,
+  "next_block_depth": "settled",
+  "projected_next_block_h": 3.0935732228831774,
+  "rule": "before the block: cumulative measured hours (completed launch walls + interrupted launch walls) + projected wall of the block (max(frozen settled projection, largest measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run",
+  "stop": false
+ },
+ "code_sha256": {
+  "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+  "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "p515_s56_fixed_plan.py": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+  "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+  "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+  "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88"
+ },
+ "git_head": "a65d738517a9ee37eccae5fb28ea20e1ef9a73c7",
+ "hours": {
+  "completed_launches_h": 0.0,
+  "cumulative_h": 0.0,
+  "interrupted": [],
+  "interrupted_launches_h": 0,
+  "per_launch": []
+ },
+ "launch_dir_created": false,
+ "launch_dir_would_be": "data/SRP1/Results/P515S56/t5fill_2x_v1/launches/launch_001",
+ "launched": false,
+ "lock_acquired": {
+  "campaign_id": "s56t5fill_2x_v1_l001",
+  "campaign_spec_sha256": null,
+  "pid": 57068,
+  "search_root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_2x_v1",
+  "started_utc": "2026-12-09T18:29:44.891352+00:00"
+ },
+ "next_action": {
+  "action_index": 0,
+  "depth": "settled",
+  "kind": "evaluate",
+  "purpose": "fixed_plan_settled",
+  "stage": "fixed_plan",
+  "sub_action": null,
+  "zs": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    8,
+    0,
+    0
+   ]
+  ]
+ },
+ "next_launch_index": 1,
+ "pass": true,
+ "phase_root": "data/SRP1/Results/P515S56/t5fill_2x_v1",
+ "phase_spec_sha256": "fc717aeaa383e0e454f3e92ed80215d9f0ae3b59c7ef1ea70bb39788473ce2f4",
+ "previous_launch_manifest_sha256": null,
+ "real_launch_preflight": {
+  "harness_preconditions": [],
+  "memory": {
+   "available_gib": 15.754684448242188,
+   "concurrency": 1,
+   "hw_memsize_gib": 32.0,
+   "page_size": 16384,
+   "pages": {
+    "Anonymous pages": 832199,
+    "Pages occupied by compressor": 86957,
+    "Pages wired down": 145497
+   },
+   "pass": true,
+   "per_slot_gib": 3.29,
+   "required_gib": 3.29,
+   "rule": "hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)",
+   "utc": "2026-12-09T18:29:44.991608+00:00"
+  },
+  "note": "the campaign lock is held by this driver (O_EXCL) when this runs; the lock-file check of check_campaign_preconditions is pointed at an absent path for that reason",
+  "refusals": [],
+  "utc": "2026-12-09T18:29:44.991635+00:00"
+ },
+ "schema": "p515_s56_phase_preflight_only_v1",
+ "solves": 0,
+ "stage": "fixed_plan",
+ "utc": "2026-12-09T18:29:44.891897+00:00"
+}

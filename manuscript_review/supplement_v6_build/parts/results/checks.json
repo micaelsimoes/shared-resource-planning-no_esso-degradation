@@ -1,0 +1,7165 @@
+{
+ "all_ok": true,
+ "checks": [
+  {
+   "check": "coordinated NRF minus coordinated = Q(C_NRF) - Q(coordinated)",
+   "detail": [
+    20463.88114476204,
+    20463.88114476204
+   ],
+   "id": "s5_nrf_difference",
+   "ok": true
+  },
+  {
+   "check": "the NRF claim record uses the same coordinated Q as the benchmark",
+   "detail": null,
+   "id": "s5_coordinated_same_record",
+   "ok": true
+  },
+  {
+   "check": "Q per start equal in the benchmark report and its addendum",
+   "detail": [
+    744770310.5914063,
+    744770310.5914063
+   ],
+   "id": "s5_q_two_records::price_taker:cold",
+   "ok": true
+  },
+  {
+   "check": "Q per start equal in the benchmark report and its addendum",
+   "detail": [
+    744770310.5871649,
+    744770310.5871649
+   ],
+   "id": "s5_q_two_records::price_taker:warm_from_certified",
+   "ok": true
+  },
+  {
+   "check": "Q per start equal in the benchmark report and its addendum",
+   "detail": [
+    744770310.5913205,
+    744770310.5913205
+   ],
+   "id": "s5_q_two_records::price_taker:perturbed",
+   "ok": true
+  },
+  {
+   "check": "the reported Q is the minimum over the three starts",
+   "detail": [
+    744770310.5914063,
+    744770310.5871649,
+    744770310.5913205
+   ],
+   "id": "s5_best::price_taker",
+   "ok": true
+  },
+  {
+   "check": "the range across starts = max - min",
+   "detail": [
+    0.004241466522216797,
+    0.004241466522216797
+   ],
+   "id": "s5_band::price_taker",
+   "ok": true
+  },
+  {
+   "check": "Q per start equal in the benchmark report and its addendum",
+   "detail": [
+    895075723.4620011,
+    895075723.4620011
+   ],
+   "id": "s5_q_two_records::passive:cold",
+   "ok": true
+  },
+  {
+   "check": "Q per start equal in the benchmark report and its addendum",
+   "detail": [
+    895049918.5052519,
+    895049918.5052519
+   ],
+   "id": "s5_q_two_records::passive:warm_from_certified",
+   "ok": true
+  },
+  {
+   "check": "Q per start equal in the benchmark report and its addendum",
+   "detail": [
+    895049918.4715933,
+    895049918.4715933
+   ],
+   "id": "s5_q_two_records::passive:perturbed",
+   "ok": true
+  },
+  {
+   "check": "the reported Q is the minimum over the three starts",
+   "detail": [
+    895075723.4620011,
+    895049918.5052519,
+    895049918.4715933
+   ],
+   "id": "s5_best::passive",
+   "ok": true
+  },
+  {
+   "check": "the range across starts = max - min",
+   "detail": [
+    25804.990407824516,
+    25804.990407824516
+   ],
+   "id": "s5_band::passive",
+   "ok": true
+  },
+  {
+   "check": "every column of S5_coordination_benchmark_starts.csv is described",
+   "detail": [],
+   "id": "csv_cols_described::S5_coordination_benchmark_starts.csv",
+   "ok": true
+  },
+  {
+   "check": "every non-empty cell of S5_coordination_benchmark_starts.csv has a provenance entry",
+   "detail": [],
+   "id": "csv_cells_provenanced::S5_coordination_benchmark_starts.csv",
+   "ok": true
+  },
+  {
+   "check": "TN + DN = total",
+   "detail": [
+    653873702.1876612,
+    653873702.1876612
+   ],
+   "id": "s5_split_sum::coordinated",
+   "ok": true
+  },
+  {
+   "check": "TN + DN = total",
+   "detail": [
+    744770310.5871649,
+    744770310.5871649
+   ],
+   "id": "s5_split_sum::price_taker_best",
+   "ok": true
+  },
+  {
+   "check": "TN + DN = total",
+   "detail": [
+    895049918.4715934,
+    895049918.4715934
+   ],
+   "id": "s5_split_sum::passive_best",
+   "ok": true
+  },
+  {
+   "check": "every column of S5_coordination_benchmark_networks.csv is described",
+   "detail": [],
+   "id": "csv_cols_described::S5_coordination_benchmark_networks.csv",
+   "ok": true
+  },
+  {
+   "check": "every non-empty cell of S5_coordination_benchmark_networks.csv has a provenance entry",
+   "detail": [],
+   "id": "csv_cells_provenanced::S5_coordination_benchmark_networks.csv",
+   "ok": true
+  },
+  {
+   "check": "marginal-value table: R and e_EV as recorded",
+   "detail": [
+    10000.0,
+    17494.04935669899,
+    17494.04935669899
+   ],
+   "id": "s6_rule::1.0",
+   "ok": true
+  },
+  {
+   "check": "reference exit value = exit view of its evaluation",
+   "detail": [
+    665232237.9698584,
+    665232237.9698584,
+    13215.197726130486,
+    13215.197726130486
+   ],
+   "id": "s6_x0_exit::1.0",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665284016.7468579,
+    665284016.7468579,
+    14097.589530706406,
+    14097.589530706406,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n5_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    83,
+    83
+   ],
+   "id": "s6_exit_cycle::1.0:n5_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n5_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665289190.3562238,
+    665289190.3562238,
+    5648.6706635952,
+    5648.6706635952,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n5_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    86,
+    86
+   ],
+   "id": "s6_exit_cycle::1.0:n5_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n5_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665268173.1708288,
+    665268173.1708288,
+    12196.484182715416,
+    12196.484182715416,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n5_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    84,
+    84
+   ],
+   "id": "s6_exit_cycle::1.0:n5_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n5_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665261923.1519948,
+    665261923.1519948,
+    10267.623571395874,
+    10267.623571395874,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n5_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    84,
+    84
+   ],
+   "id": "s6_exit_cycle::1.0:n5_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n5_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665288852.4753351,
+    665288852.4753351,
+    11707.661873936653,
+    11707.661873936653,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n5_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    82,
+    82
+   ],
+   "id": "s6_exit_cycle::1.0:n5_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n5_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665282848.9141548,
+    665282848.9141548,
+    6356.270311951637,
+    6356.270311951637,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n5_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    81,
+    81
+   ],
+   "id": "s6_exit_cycle::1.0:n5_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n5_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665290557.8583921,
+    665290557.8583921,
+    13188.481404781342,
+    13188.481404781342,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    83,
+    83
+   ],
+   "id": "s6_exit_cycle::1.0:n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665287328.4181896,
+    665287328.4181896,
+    9513.06659245491,
+    9513.06659245491,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n7_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    84,
+    84
+   ],
+   "id": "s6_exit_cycle::1.0:n7_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n7_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665281040.705798,
+    665281040.705798,
+    9908.47154712677,
+    9908.47154712677,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n7_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    83,
+    83
+   ],
+   "id": "s6_exit_cycle::1.0:n7_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n7_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665264365.8251923,
+    665264365.8251923,
+    10154.924403429031,
+    10154.924403429031,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n7_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    84,
+    84
+   ],
+   "id": "s6_exit_cycle::1.0:n7_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n7_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665301083.3732133,
+    665301083.3732133,
+    5474.092869877815,
+    5474.092869877815,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n7_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    88,
+    88
+   ],
+   "id": "s6_exit_cycle::1.0:n7_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n7_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665279159.0944369,
+    665279159.0944369,
+    8213.207327961922,
+    8213.207327961922,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n7_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    85,
+    85
+   ],
+   "id": "s6_exit_cycle::1.0:n7_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n7_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665284401.0273794,
+    665284401.0273794,
+    14402.030747652054,
+    14402.030747652054,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n9_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    83,
+    83
+   ],
+   "id": "s6_exit_cycle::1.0:n9_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n9_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665288424.3244627,
+    665288424.3244627,
+    9127.34294962883,
+    9127.34294962883,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n9_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    85,
+    85
+   ],
+   "id": "s6_exit_cycle::1.0:n9_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n9_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665275381.5476835,
+    665275381.5476835,
+    12852.528566241264,
+    12852.528566241264,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n9_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    84,
+    84
+   ],
+   "id": "s6_exit_cycle::1.0:n9_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n9_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665259593.2231604,
+    665259593.2231604,
+    12027.601452589035,
+    12027.601452589035,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n9_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    83,
+    83
+   ],
+   "id": "s6_exit_cycle::1.0:n9_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n9_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665295462.3116984,
+    665295462.3116984,
+    4271.533282518387,
+    4271.533282518387,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n9_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    87,
+    87
+   ],
+   "id": "s6_exit_cycle::1.0:n9_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n9_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665287933.802253,
+    665287933.802253,
+    13771.734726548195,
+    13771.734726548195,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n9_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    84,
+    84
+   ],
+   "id": "s6_exit_cycle::1.0:n9_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n9_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665298258.6187377,
+    665298258.6187377,
+    20466.858976125717,
+    20466.858976125717,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n9_y2030_p0.5_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    85,
+    85
+   ],
+   "id": "s6_exit_cycle::1.0:n9_y2030_p0.5_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n9_y2030_p0.5_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665425423.8220419,
+    665425423.8220419,
+    8199.440504908562,
+    8199.440504908562,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n9_y2030_p1_e2",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    81,
+    81
+   ],
+   "id": "s6_exit_cycle::1.0:n9_y2030_p1_e2",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n9_y2030_p1_e2",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665295672.2190886,
+    665295672.2190886,
+    27515.202830314636,
+    27515.202830314636,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n5_y2030_p0.5_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    83,
+    83
+   ],
+   "id": "s6_exit_cycle::1.0:n5_y2030_p0.5_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n5_y2030_p0.5_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    665437364.1352195,
+    665437364.1352195,
+    7927.821134090424,
+    7927.821134090424,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::1.0:n5_y2030_p1_e2",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    79,
+    79
+   ],
+   "id": "s6_exit_cycle::1.0:n5_y2030_p1_e2",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::1.0:n5_y2030_p1_e2",
+   "ok": true
+  },
+  {
+   "check": "18 screen + 4 ladder rows",
+   "detail": [
+    18,
+    4
+   ],
+   "id": "s6_counts::1.0",
+   "ok": true
+  },
+  {
+   "check": "ladder = 0.5 and 1 MVA at nodes 5 and 9 in 2030, energy as stated in the text (2 and 4 MWh at 2x; 1 and 2 MWh at 1x)",
+   "detail": [
+    [
+     5,
+     2030,
+     0.5,
+     1.0
+    ],
+    [
+     5,
+     2030,
+     1.0,
+     2.0
+    ],
+    [
+     9,
+     2030,
+     0.5,
+     1.0
+    ],
+    [
+     9,
+     2030,
+     1.0,
+     2.0
+    ]
+   ],
+   "id": "s6_ladder_as_described::1.0",
+   "ok": true
+  },
+  {
+   "check": "screen = 0.25 MVA with 0.5 and 1 MWh at every node and year",
+   "detail": [
+    [
+     5,
+     2025,
+     0.25,
+     0.5
+    ],
+    [
+     5,
+     2025,
+     0.25,
+     1.0
+    ],
+    [
+     5,
+     2030,
+     0.25,
+     0.5
+    ],
+    [
+     5,
+     2030,
+     0.25,
+     1.0
+    ],
+    [
+     5,
+     2035,
+     0.25,
+     0.5
+    ],
+    [
+     5,
+     2035,
+     0.25,
+     1.0
+    ],
+    [
+     7,
+     2025,
+     0.25,
+     0.5
+    ],
+    [
+     7,
+     2025,
+     0.25,
+     1.0
+    ],
+    [
+     7,
+     2030,
+     0.25,
+     0.5
+    ],
+    [
+     7,
+     2030,
+     0.25,
+     1.0
+    ],
+    [
+     7,
+     2035,
+     0.25,
+     0.5
+    ],
+    [
+     7,
+     2035,
+     0.25,
+     1.0
+    ],
+    [
+     9,
+     2025,
+     0.25,
+     0.5
+    ],
+    [
+     9,
+     2025,
+     0.25,
+     1.0
+    ],
+    [
+     9,
+     2030,
+     0.25,
+     0.5
+    ],
+    [
+     9,
+     2030,
+     0.25,
+     1.0
+    ],
+    [
+     9,
+     2035,
+     0.25,
+     0.5
+    ],
+    [
+     9,
+     2035,
+     0.25,
+     1.0
+    ]
+   ],
+   "id": "s6_screen_as_described::1.0",
+   "ok": true
+  },
+  {
+   "check": "every column of S6_screening_data_based_prices.csv is described",
+   "detail": [],
+   "id": "csv_cols_described::S6_screening_data_based_prices.csv",
+   "ok": true
+  },
+  {
+   "check": "every non-empty cell of S6_screening_data_based_prices.csv has a provenance entry",
+   "detail": [],
+   "id": "csv_cells_provenanced::S6_screening_data_based_prices.csv",
+   "ok": true
+  },
+  {
+   "check": "marginal-value table: R and e_EV as recorded",
+   "detail": [
+    10000.0,
+    17494.04935669899,
+    17494.04935669899
+   ],
+   "id": "s6_rule::2.0",
+   "ok": true
+  },
+  {
+   "check": "reference exit value = exit view of its evaluation",
+   "detail": [
+    812009208.7128427,
+    812009208.7128427,
+    4271.357581973076,
+    4271.357581973076
+   ],
+   "id": "s6_x0_exit::2.0",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811983211.3031776,
+    811983211.3031776,
+    4154.730579137802,
+    4154.730579137802,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n5_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    124,
+    124
+   ],
+   "id": "s6_exit_cycle::2.0:n5_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n5_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812020466.5118557,
+    812020466.5118557,
+    1514.2242387533188,
+    1514.2242387533188,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n5_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    128,
+    128
+   ],
+   "id": "s6_exit_cycle::2.0:n5_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n5_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811963838.2272131,
+    811963838.2272131,
+    1327.343136548996,
+    1327.343136548996,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n5_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    125,
+    125
+   ],
+   "id": "s6_exit_cycle::2.0:n5_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n5_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811996642.1332484,
+    811996642.1332484,
+    1401.0237038135529,
+    1401.0237038135529,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n5_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    127,
+    127
+   ],
+   "id": "s6_exit_cycle::2.0:n5_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n5_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812005048.4610908,
+    812005048.4610908,
+    1095.7591344118118,
+    1095.7591344118118,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n5_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    125,
+    125
+   ],
+   "id": "s6_exit_cycle::2.0:n5_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n5_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812019255.4569353,
+    812019255.4569353,
+    4923.27134001255,
+    4923.27134001255,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n5_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    127,
+    127
+   ],
+   "id": "s6_exit_cycle::2.0:n5_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n5_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811988275.9168296,
+    811988275.9168296,
+    1406.105488538742,
+    1406.105488538742,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812023299.4231855,
+    812023299.4231855,
+    1704.3324270248413,
+    1704.3324270248413,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n7_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    124,
+    124
+   ],
+   "id": "s6_exit_cycle::2.0:n7_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n7_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811969937.2151045,
+    811969937.2151045,
+    7757.7476323843,
+    7757.7476323843,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n7_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    124,
+    124
+   ],
+   "id": "s6_exit_cycle::2.0:n7_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n7_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812000908.0627353,
+    812000908.0627353,
+    2074.4568285942078,
+    2074.4568285942078,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n7_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    125,
+    125
+   ],
+   "id": "s6_exit_cycle::2.0:n7_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n7_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812008024.1691828,
+    812008024.1691828,
+    1653.4753328561783,
+    1653.4753328561783,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n7_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    124,
+    124
+   ],
+   "id": "s6_exit_cycle::2.0:n7_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n7_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812023910.1056037,
+    812023910.1056037,
+    9085.329409718513,
+    9085.329409718513,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n7_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    126,
+    126
+   ],
+   "id": "s6_exit_cycle::2.0:n7_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n7_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811988988.2418362,
+    811988988.2418362,
+    2840.496600151062,
+    2840.496600151062,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n9_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    119,
+    119
+   ],
+   "id": "s6_exit_cycle::2.0:n9_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n9_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812020693.3235373,
+    812020693.3235373,
+    816.4646825790405,
+    816.4646825790405,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n9_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    126,
+    126
+   ],
+   "id": "s6_exit_cycle::2.0:n9_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n9_y2025_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811965120.7445035,
+    811965120.7445035,
+    1544.040856719017,
+    1544.040856719017,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n9_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    127,
+    127
+   ],
+   "id": "s6_exit_cycle::2.0:n9_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n9_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812001164.918042,
+    812001164.918042,
+    2014.8174167871475,
+    2014.8174167871475,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n9_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    127,
+    127
+   ],
+   "id": "s6_exit_cycle::2.0:n9_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n9_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812006668.0965345,
+    812006668.0965345,
+    907.0414525270462,
+    907.0414525270462,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n9_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    131,
+    131
+   ],
+   "id": "s6_exit_cycle::2.0:n9_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n9_y2035_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    812020182.4813304,
+    812020182.4813304,
+    1028.5152782201767,
+    1028.5152782201767,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n9_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    133,
+    133
+   ],
+   "id": "s6_exit_cycle::2.0:n9_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n9_y2035_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811917782.4099576,
+    811917782.4099576,
+    3196.9692702293396,
+    3196.9692702293396,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n5_y2030_p0.5_e2",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    126,
+    126
+   ],
+   "id": "s6_exit_cycle::2.0:n5_y2030_p0.5_e2",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n5_y2030_p0.5_e2",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811830358.7184356,
+    811830358.7184356,
+    809.940866112709,
+    809.940866112709,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    185,
+    185
+   ],
+   "id": "s6_exit_cycle::2.0:n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811924597.9241779,
+    811924597.9241779,
+    1731.6864861249924,
+    1731.6864861249924,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n9_y2030_p0.5_e2",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    121,
+    121
+   ],
+   "id": "s6_exit_cycle::2.0:n9_y2030_p0.5_e2",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n9_y2030_p0.5_e2",
+   "ok": true
+  },
+  {
+   "check": "table F_exit and range = exit view of the evaluation directory",
+   "detail": [
+    811840298.8783633,
+    811840298.8783633,
+    1633.2795219421387,
+    1633.2795219421387,
+    "certified",
+    "certified"
+   ],
+   "id": "s6_exit_view::2.0:n9_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "exit cycle = end-report read cycle",
+   "detail": [
+    155,
+    155
+   ],
+   "id": "s6_exit_cycle::2.0:n9_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "dF_exit = F_exit(x) - F_exit(no storage)",
+   "detail": null,
+   "id": "s6_dF::2.0:n9_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "18 screen + 4 ladder rows",
+   "detail": [
+    18,
+    4
+   ],
+   "id": "s6_counts::2.0",
+   "ok": true
+  },
+  {
+   "check": "ladder = 0.5 and 1 MVA at nodes 5 and 9 in 2030, energy as stated in the text (2 and 4 MWh at 2x; 1 and 2 MWh at 1x)",
+   "detail": [
+    [
+     5,
+     2030,
+     0.5,
+     2.0
+    ],
+    [
+     5,
+     2030,
+     1.0,
+     4.0
+    ],
+    [
+     9,
+     2030,
+     0.5,
+     2.0
+    ],
+    [
+     9,
+     2030,
+     1.0,
+     4.0
+    ]
+   ],
+   "id": "s6_ladder_as_described::2.0",
+   "ok": true
+  },
+  {
+   "check": "screen = 0.25 MVA with 0.5 and 1 MWh at every node and year",
+   "detail": [
+    [
+     5,
+     2025,
+     0.25,
+     0.5
+    ],
+    [
+     5,
+     2025,
+     0.25,
+     1.0
+    ],
+    [
+     5,
+     2030,
+     0.25,
+     0.5
+    ],
+    [
+     5,
+     2030,
+     0.25,
+     1.0
+    ],
+    [
+     5,
+     2035,
+     0.25,
+     0.5
+    ],
+    [
+     5,
+     2035,
+     0.25,
+     1.0
+    ],
+    [
+     7,
+     2025,
+     0.25,
+     0.5
+    ],
+    [
+     7,
+     2025,
+     0.25,
+     1.0
+    ],
+    [
+     7,
+     2030,
+     0.25,
+     0.5
+    ],
+    [
+     7,
+     2030,
+     0.25,
+     1.0
+    ],
+    [
+     7,
+     2035,
+     0.25,
+     0.5
+    ],
+    [
+     7,
+     2035,
+     0.25,
+     1.0
+    ],
+    [
+     9,
+     2025,
+     0.25,
+     0.5
+    ],
+    [
+     9,
+     2025,
+     0.25,
+     1.0
+    ],
+    [
+     9,
+     2030,
+     0.25,
+     0.5
+    ],
+    [
+     9,
+     2030,
+     0.25,
+     1.0
+    ],
+    [
+     9,
+     2035,
+     0.25,
+     0.5
+    ],
+    [
+     9,
+     2035,
+     0.25,
+     1.0
+    ]
+   ],
+   "id": "s6_screen_as_described::2.0",
+   "ok": true
+  },
+  {
+   "check": "every column of S6_screening_twice_data_based_prices.csv is described",
+   "detail": [],
+   "id": "csv_cols_described::S6_screening_twice_data_based_prices.csv",
+   "ok": true
+  },
+  {
+   "check": "every non-empty cell of S6_screening_twice_data_based_prices.csv has a provenance entry",
+   "detail": [],
+   "id": "csv_cells_provenanced::S6_screening_twice_data_based_prices.csv",
+   "ok": true
+  },
+  {
+   "check": "the 2x table of the continuation (corrected recovery accounting) differs from the table as run only in the one documented row: n9 2025 0.25/0.5, not certified as run, unresolved after correction",
+   "detail": [
+    [
+     "n9_y2025_p0.25_e0.5",
+     "uncertified",
+     "unresolved"
+    ]
+   ],
+   "id": "s6_2x_v2_vs_v3",
+   "ok": true
+  },
+  {
+   "check": "at 2x no screened plan is worse at the stopping-rule depth (Planning-Search Settings)",
+   "detail": 0,
+   "id": "s6_2x_none_worse",
+   "ok": true
+  },
+  {
+   "check": "neighbourhood size = the recorded final-poll N",
+   "detail": [
+    10,
+    10
+   ],
+   "id": "s7_nb_size::n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "neighbourhood size = the recorded final-poll N",
+   "detail": [
+    22,
+    22
+   ],
+   "id": "s7_nb_size::n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "the only referenced directory outside the record is the memory probe",
+   "detail": [
+    {
+     "eval_dir": "data/SRP1/Results/P515S56/memory_probe_v1/srp1grid/campaign_s56memprobe_v1_srp1grid/evals/2bddebff662eb9ca_staged_sp",
+     "reason": "not an evaluation of the manuscript record (memory probe)"
+    }
+   ],
+   "id": "s7_excluded",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing",
+   "ok": true
+  },
+  {
+   "check": "aging variant recorded in the evaluation equals the arm",
+   "detail": null,
+   "id": "s7_aging_variant::data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811895825.288003,
+    811895825.288003
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only",
+   "ok": true
+  },
+  {
+   "check": "aging variant recorded in the evaluation equals the arm",
+   "detail": null,
+   "id": "s7_aging_variant::data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811939248.245777,
+    811939248.245777
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/97c566bdd82ce67d_n5_y2030_p1_e4__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    749459175.6862447,
+    749459175.6862447
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/97c566bdd82ce67d_n5_y2030_p1_e4__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/97c566bdd82ce67d_n5_y2030_p1_e4__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/9da620c69a76cb21_n5_y2030_p1_25_e4__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    749471054.0533173,
+    749471054.0533173
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/9da620c69a76cb21_n5_y2030_p1_25_e4__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/9da620c69a76cb21_n5_y2030_p1_25_e4__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/c2129c3a1c88c764_x0__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    749409557.7465997,
+    749409557.7465997
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/c2129c3a1c88c764_x0__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/c2129c3a1c88c764_x0__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/d5cbc10e508a5d63_n9_y2030_p1_e4__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    749470458.1978636,
+    749470458.1978636
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/d5cbc10e508a5d63_n9_y2030_p1_e4__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/d5cbc10e508a5d63_n9_y2030_p1_e4__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/e4a039e020416892_n7_y2025_p0_25_e1__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    749446200.0392296,
+    749446200.0392296
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/e4a039e020416892_n7_y2025_p0_25_e1__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/ladder_1p5x_v1/launches/launch_001/evals/e4a039e020416892_n7_y2025_p0_25_e1__settled__ev_1p5x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/76531242d0d9a939_n7_y2025_p0_25_e1__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    875704129.4310597,
+    875704129.4310597
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/76531242d0d9a939_n7_y2025_p0_25_e1__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/76531242d0d9a939_n7_y2025_p0_25_e1__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/ca7e4b1e5a7c30df_n5_y2030_p1_e4__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    875379005.0780208,
+    875379005.0780208
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/ca7e4b1e5a7c30df_n5_y2030_p1_e4__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/ca7e4b1e5a7c30df_n5_y2030_p1_e4__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/d0d1e73d329ddbb7_x0__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    875787430.0568277,
+    875787430.0568277
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/d0d1e73d329ddbb7_x0__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/d0d1e73d329ddbb7_x0__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/d8ff1711a2ec0911_n9_y2030_p1_e4__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    875396309.1580327,
+    875396309.1580327
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/d8ff1711a2ec0911_n9_y2030_p1_e4__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/d8ff1711a2ec0911_n9_y2030_p1_e4__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/f282d65ce7b9b3a1_n5_y2030_p1_25_e4__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    875380193.976058,
+    875380193.976058
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/f282d65ce7b9b3a1_n5_y2030_p1_25_e4__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/ladder_3x_v1/launches/launch_001/evals/f282d65ce7b9b3a1_n5_y2030_p1_25_e4__settled__ev_3x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/2a5222e4b895619f_n9_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "confirmation plan is one of the five",
+   "detail": null,
+   "id": "s7_confirm_label::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/2a5222e4b895619f_n9_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    665286650.9027805,
+    665286650.9027805
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/2a5222e4b895619f_n9_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/2a5222e4b895619f_n9_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4a76221e70e62c68_n7_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "confirmation plan is one of the five",
+   "detail": null,
+   "id": "s7_confirm_label::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4a76221e70e62c68_n7_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    665290353.719186,
+    665290353.719186
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4a76221e70e62c68_n7_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4a76221e70e62c68_n7_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4ad430e884333d53_n9_y2030_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "confirmation plan is one of the five",
+   "detail": null,
+   "id": "s7_confirm_label::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4ad430e884333d53_n9_y2030_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    665303252.0514479,
+    665303252.0514479
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4ad430e884333d53_n9_y2030_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4ad430e884333d53_n9_y2030_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4b39aafed6c5226b_n5_y2030_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "confirmation plan is one of the five",
+   "detail": null,
+   "id": "s7_confirm_label::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4b39aafed6c5226b_n5_y2030_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    665298961.1733408,
+    665298961.1733408
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4b39aafed6c5226b_n5_y2030_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/4b39aafed6c5226b_n5_y2030_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/af72b0a2fb3e9d46_n5_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "confirmation plan is one of the five",
+   "detail": null,
+   "id": "s7_confirm_label::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/af72b0a2fb3e9d46_n5_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    665281045.8895875,
+    665281045.8895875
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/af72b0a2fb3e9d46_n5_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase1x_ev_confirm_v1/launches/launch_001/evals/af72b0a2fb3e9d46_n5_y2030_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/353293e6343e38d7_n7_y2025_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    665321216.5949967,
+    665321216.5949967
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/353293e6343e38d7_n7_y2025_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/353293e6343e38d7_n7_y2025_p0_25_e1__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/cad9c4b0c8e61a8a_x0__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    665242478.8076568,
+    665242478.8076568
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/cad9c4b0c8e61a8a_x0__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/cad9c4b0c8e61a8a_x0__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/dd1233660d884286_n5_y2030_p0_5_e1__n7_y2025_p0_25_e1__n7_y2030_p0_25_e0_5__n9_y2035_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    665499465.6111947,
+    665499465.6111947
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/dd1233660d884286_n5_y2030_p0_5_e1__n7_y2025_p0_25_e1__n7_y2030_p0_25_e0_5__n9_y2035_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/dd1233660d884286_n5_y2030_p0_5_e1__n7_y2025_p0_25_e1__n7_y2030_p0_25_e0_5__n9_y2035_p0_25_e0_5__settled__ev_1x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811825206.3398672,
+    811825206.3398672
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/4a0d635fbddeea27_n5_y2035_p1_e4__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811994603.7693391,
+    811994603.7693391
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/4a0d635fbddeea27_n5_y2035_p1_e4__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/4a0d635fbddeea27_n5_y2035_p1_e4__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/54477e41b8d2c201_n5_y2030_p1_e3_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811849253.2499268,
+    811849253.2499268
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/54477e41b8d2c201_n5_y2030_p1_e3_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/54477e41b8d2c201_n5_y2030_p1_e3_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/643d2614a24412b1_n5_y2030_p1_e3_5__n5_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811876784.3603518,
+    811876784.3603518
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/643d2614a24412b1_n5_y2030_p1_e3_5__n5_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/643d2614a24412b1_n5_y2030_p1_e3_5__n5_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/bda68ee7f6267b4d_n5_y2030_p1_25_e4__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811827874.4168487,
+    811827874.4168487
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/bda68ee7f6267b4d_n5_y2030_p1_25_e4__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/bda68ee7f6267b4d_n5_y2030_p1_25_e4__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/f355ea4cf85b4f21_n5_y2030_p0_75_e3__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811871051.8274286,
+    811871051.8274286
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/f355ea4cf85b4f21_n5_y2030_p0_75_e3__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/f355ea4cf85b4f21_n5_y2030_p0_75_e3__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/17144f60235804ff_n5_y2030_p1_e3_5__n9_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811838178.6012188,
+    811838178.6012188
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/17144f60235804ff_n5_y2030_p1_e3_5__n9_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/17144f60235804ff_n5_y2030_p1_e3_5__n9_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/8f0307c30dccab55_n5_y2030_p1_e3_5__n7_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811843196.0352004,
+    811843196.0352004
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/8f0307c30dccab55_n5_y2030_p1_e3_5__n7_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/8f0307c30dccab55_n5_y2030_p1_e3_5__n7_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/e77f25087c29b7d3_n5_y2030_p1_e3_5__n9_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811860166.3547397,
+    811860166.3547397
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/e77f25087c29b7d3_n5_y2030_p1_e3_5__n9_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/e77f25087c29b7d3_n5_y2030_p1_e3_5__n9_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/ef60e750c8bcfb87_n5_y2030_p1_e3_5__n7_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811862221.7221289,
+    811862221.7221289
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/ef60e750c8bcfb87_n5_y2030_p1_e3_5__n7_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/ef60e750c8bcfb87_n5_y2030_p1_e3_5__n7_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/0d2bf8755f51a62d_n7_y2025_p0_5_e1_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811997137.2502352,
+    811997137.2502352
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/0d2bf8755f51a62d_n7_y2025_p0_5_e1_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/0d2bf8755f51a62d_n7_y2025_p0_5_e1_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/24aa7c6964a29600_n7_y2030_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811967392.4660821,
+    811967392.4660821
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/24aa7c6964a29600_n7_y2030_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/24aa7c6964a29600_n7_y2030_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/2f9843dfb452e8ac_n7_y2025_p0_5_e2__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811963701.1551156,
+    811963701.1551156
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/2f9843dfb452e8ac_n7_y2025_p0_5_e2__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/2f9843dfb452e8ac_n7_y2025_p0_5_e2__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/862c0cdc1636f348_n7_y2025_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    812021987.5483868,
+    812021987.5483868
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/862c0cdc1636f348_n7_y2025_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/862c0cdc1636f348_n7_y2025_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/f874bbb36e331f4b_n7_y2025_p0_5_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    812037391.2441682,
+    812037391.2441682
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/f874bbb36e331f4b_n7_y2025_p0_5_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_009/evals/f874bbb36e331f4b_n7_y2025_p0_5_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/12b59566f7f0ae08_n5_y2025_p0_25_e1__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811956293.3980707,
+    811956293.3980707
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/12b59566f7f0ae08_n5_y2025_p0_25_e1__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/12b59566f7f0ae08_n5_y2025_p0_25_e1__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/2cc5da9cfbca6e17_n5_y2030_p0_25_e0_5__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811975445.690318,
+    811975445.690318
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/2cc5da9cfbca6e17_n5_y2030_p0_25_e0_5__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/2cc5da9cfbca6e17_n5_y2030_p0_25_e0_5__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/a3337e25e72fe9ce_n5_y2025_p0_25_e0_5__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811992289.1163261,
+    811992289.1163261
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/a3337e25e72fe9ce_n5_y2025_p0_25_e0_5__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/a3337e25e72fe9ce_n5_y2025_p0_25_e0_5__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/b4c681d8b460f8cd_n5_y2035_p0_25_e0_5__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811997240.0866523,
+    811997240.0866523
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/b4c681d8b460f8cd_n5_y2035_p0_25_e0_5__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/b4c681d8b460f8cd_n5_y2035_p0_25_e0_5__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/b78fb4705c303e66_n5_y2030_p0_25_e1__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811940194.3394597,
+    811940194.3394597
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/b78fb4705c303e66_n5_y2030_p0_25_e1__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_010/evals/b78fb4705c303e66_n5_y2030_p0_25_e1__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/186b76137b972b49_n5_y2035_p0_25_e1__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811982602.8195976,
+    811982602.8195976
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/186b76137b972b49_n5_y2035_p0_25_e1__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/186b76137b972b49_n5_y2035_p0_25_e1__n7_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/536c50f3c26ef142_n7_y2025_p0_25_e1__n7_y2035_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811985505.9822555,
+    811985505.9822555
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/536c50f3c26ef142_n7_y2025_p0_25_e1__n7_y2035_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/536c50f3c26ef142_n7_y2025_p0_25_e1__n7_y2035_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/7c17a6ff855f4fad_n7_y2025_p0_25_e1__n7_y2030_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811945909.7199186,
+    811945909.7199186
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/7c17a6ff855f4fad_n7_y2025_p0_25_e1__n7_y2030_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/7c17a6ff855f4fad_n7_y2025_p0_25_e1__n7_y2030_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/8d8e68d4449804e8_n7_y2025_p0_25_e1__n7_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811980570.1175416,
+    811980570.1175416
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/8d8e68d4449804e8_n7_y2025_p0_25_e1__n7_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/8d8e68d4449804e8_n7_y2025_p0_25_e1__n7_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/fbc267fb2a279907_n7_y2025_p0_25_e1__n7_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811999694.7275207,
+    811999694.7275207
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/fbc267fb2a279907_n7_y2025_p0_25_e1__n7_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_001/evals/fbc267fb2a279907_n7_y2025_p0_25_e1__n7_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/10877962e930c16e_n7_y2025_p0_25_e1__n9_y2025_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811996936.9338533,
+    811996936.9338533
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/10877962e930c16e_n7_y2025_p0_25_e1__n9_y2025_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/10877962e930c16e_n7_y2025_p0_25_e1__n9_y2025_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/399da0b50e5421c4_n7_y2025_p0_25_e1__n9_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811960787.5515163,
+    811960787.5515163
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/399da0b50e5421c4_n7_y2025_p0_25_e1__n9_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/399da0b50e5421c4_n7_y2025_p0_25_e1__n9_y2025_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/4aae15eb44da2759_n7_y2025_p0_25_e1__n9_y2030_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811943509.3287989,
+    811943509.3287989
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/4aae15eb44da2759_n7_y2025_p0_25_e1__n9_y2030_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/4aae15eb44da2759_n7_y2025_p0_25_e1__n9_y2030_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/92be035433750d58_n7_y2025_p0_25_e1__n9_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811998832.9943882,
+    811998832.9943882
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/92be035433750d58_n7_y2025_p0_25_e1__n9_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/92be035433750d58_n7_y2025_p0_25_e1__n9_y2035_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/d20f5494430d3706_n7_y2025_p0_25_e1__n9_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811978666.633151,
+    811978666.633151
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/d20f5494430d3706_n7_y2025_p0_25_e1__n9_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_002/evals/d20f5494430d3706_n7_y2025_p0_25_e1__n9_y2030_p0_25_e0_5__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_003/evals/a988f11f9c2d95fc_n7_y2025_p0_25_e1__n9_y2035_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811984131.4921942,
+    811984131.4921942
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_003/evals/a988f11f9c2d95fc_n7_y2025_p0_25_e1__n9_y2035_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/phase2x_ev_v3/launches/launch_003/evals/a988f11f9c2d95fc_n7_y2025_p0_25_e1__n9_y2035_p0_25_e1__settled__ev_2x",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_notv_v1/launches/launch_001/evals/01ff78a75277603c_n5_y2030_p1_e3_5__settled__ev_2x_notv",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_notv_v1/launches/launch_001/evals/03696562328a5f8a_n5_y2030_p1_25_e4__settled__ev_2x_notv",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_notv_v1/launches/launch_001/evals/3881adc74377406e_n5_y2030_p0_75_e3__settled__ev_2x_notv",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_notv_v1/launches/launch_001/evals/57cc770e8a2ac0ef_n5_y2030_p1_e3_5__n9_y2030_p0_25_e0_5__settled__ev_2x_notv",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/phase2x_notv_v1/launches/launch_001/evals/fc26835384f0c04b_n5_y2030_p1_e4__settled__ev_2x_notv",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    812007610.4495497,
+    812007610.4495497
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/6b05f4c326441274_unit_i2",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811985666.9214519,
+    811985666.9214519
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/6b05f4c326441274_unit_i2",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/6b05f4c326441274_unit_i2",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/830a6306e0c27969_x0_i2",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    812007900.08095,
+    812007900.08095
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/830a6306e0c27969_x0_i2",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/830a6306e0c27969_x0_i2",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/dddc5b8382a39c0a_staged_i1",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811973592.5728054,
+    811973592.5728054
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/dddc5b8382a39c0a_staged_i1",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/dddc5b8382a39c0a_staged_i1",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811985758.8407468,
+    811985758.8407468
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_002/evals/0f20f46f0a99c162_x0_i3",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    812007743.6968269,
+    812007743.6968269
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_002/evals/0f20f46f0a99c162_x0_i3",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_002/evals/0f20f46f0a99c162_x0_i3",
+   "ok": true
+  },
+  {
+   "check": "settled, gates pass, 300 cycles",
+   "detail": [
+    "settled",
+    true,
+    300
+   ],
+   "id": "s7_settled::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_002/evals/ecac63e76319052f_unit_i3",
+   "ok": true
+  },
+  {
+   "check": "F (cost breakdown) = F at cycle 300 of the mapping",
+   "detail": [
+    811985700.6496221,
+    811985700.6496221
+   ],
+   "id": "s7_F::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_002/evals/ecac63e76319052f_unit_i3",
+   "ok": true
+  },
+  {
+   "check": "F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_identity::data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_002/evals/ecac63e76319052f_unit_i3",
+   "ok": true
+  },
+  {
+   "check": "scenario set: F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_sp_identity::n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "scenario-set run settled (restated) and 300 cycles",
+   "detail": null,
+   "id": "s7_sp_settled::n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "scenario set: F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_sp_identity::n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "scenario-set run settled (restated) and 300 cycles",
+   "detail": null,
+   "id": "s7_sp_settled::n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "scenario set: F = I + Q - C_Salvage",
+   "detail": null,
+   "id": "s7_sp_identity::x0",
+   "ok": true
+  },
+  {
+   "check": "scenario-set run settled (restated) and 300 cycles",
+   "detail": null,
+   "id": "s7_sp_settled::x0",
+   "ok": true
+  },
+  {
+   "check": "63 settled expected-profile evaluations + 3 scenario-set evaluations",
+   "detail": [
+    63,
+    3
+   ],
+   "id": "s7_counts",
+   "ok": true
+  },
+  {
+   "check": "44 stopping-rule evaluations (all of them in the screening tables) + 66 = 110, the count of the paper; the only other referenced directory is the memory probe",
+   "detail": {
+    "exit_dirs": 44,
+    "exit_dirs_in_s6": 44,
+    "total": 110
+   },
+   "id": "s6_s7_cover_110",
+   "ok": true
+  },
+  {
+   "check": "every tables v4 cost / cycle cell of an evaluation equals the evaluation record",
+   "detail": {
+    "mismatches": [],
+    "n_compared": 84
+   },
+   "id": "v4_agreement_s7",
+   "ok": true
+  },
+  {
+   "check": "every column of S7_evaluation_record.csv is described",
+   "detail": [],
+   "id": "csv_cols_described::S7_evaluation_record.csv",
+   "ok": true
+  },
+  {
+   "check": "every non-empty cell of S7_evaluation_record.csv has a provenance entry",
+   "detail": [],
+   "id": "csv_cells_provenanced::S7_evaluation_record.csv",
+   "ok": true
+  },
+  {
+   "check": "benefit = Q(price-taker best) - Q(coordinated)",
+   "detail": null,
+   "id": "s8_bench_benefit",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '90.9'",
+   "detail": {
+    "hits": [
+     1374
+    ]
+   },
+   "id": "ms_anchor::main.tex:reduces discounted operating costs by 90",
+   "ok": true
+  },
+  {
+   "check": "'90.9' as written agrees with the record value",
+   "detail": {
+    "unit": "meur",
+    "value": 90896608.39950395
+   },
+   "id": "ms_written::B1:1374:90.9",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '90\\\\,896.6'",
+   "detail": {
+    "hits": [
+     1409
+    ]
+   },
+   "id": "ms_anchor::main.tex:& 90\\,896.6 (13.9)",
+   "ok": true
+  },
+  {
+   "check": "'90\\\\,896.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 90896608.39950395
+   },
+   "id": "ms_written::B1:1409:90\\,896.6",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '12.2'",
+   "detail": {
+    "hits": [
+     1374
+    ]
+   },
+   "id": "ms_anchor::main.tex:reduces discounted operating costs by 90",
+   "ok": true
+  },
+  {
+   "check": "'12.2' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 12.204649823895709
+   },
+   "id": "ms_written::B1r:1374:12.2",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '12.2'",
+   "detail": {
+    "hits": [
+     1746
+    ]
+   },
+   "id": "ms_anchor::main.tex:reduced discounted operating costs by 12",
+   "ok": true
+  },
+  {
+   "check": "'12.2' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 12.204649823895709
+   },
+   "id": "ms_written::B1r:1746:12.2",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '13.9'",
+   "detail": {
+    "hits": [
+     1409
+    ]
+   },
+   "id": "ms_anchor::main.tex:& 90\\,896.6 (13.9)",
+   "ok": true
+  },
+  {
+   "check": "'13.9' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 13.901248527871935
+   },
+   "id": "ms_written::B1c:1409:13.9",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '77.2'",
+   "detail": {
+    "hits": [
+     1375
+    ]
+   },
+   "id": "ms_anchor::main.tex:Lower TN generation costs account for 77",
+   "ok": true
+  },
+  {
+   "check": "77.2 % as written = TN share",
+   "detail": null,
+   "id": "ms_written::B2:77.2",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '22.8'",
+   "detail": {
+    "hits": [
+     1375
+    ]
+   },
+   "id": "ms_anchor::main.tex:Lower TN generation costs account for 77",
+   "ok": true
+  },
+  {
+   "check": "22.8 % as written = DN share",
+   "detail": null,
+   "id": "ms_written::B3:22.8",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '241\\\\,176.2'",
+   "detail": {
+    "hits": [
+     1413
+    ]
+   },
+   "id": "ms_anchor::main.tex:& 241\\,176.2 (36.9)",
+   "ok": true
+  },
+  {
+   "check": "'241\\\\,176.2' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 241176216.28393233
+   },
+   "id": "ms_written::B4:1413:241\\,176.2",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '36.9'",
+   "detail": {
+    "hits": [
+     1413
+    ]
+   },
+   "id": "ms_anchor::main.tex:& 241\\,176.2 (36.9)",
+   "ok": true
+  },
+  {
+   "check": "'36.9' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 36.88422022127984
+   },
+   "id": "ms_written::B4c:1413:36.9",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '808.3'",
+   "detail": {
+    "hits": [
+     1376
+    ]
+   },
+   "id": "ms_anchor::main.tex:Renewable curtailment also falls from 80",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '0.7'",
+   "detail": {
+    "hits": [
+     1376
+    ]
+   },
+   "id": "ms_anchor::main.tex:Renewable curtailment also falls from 80",
+   "ok": true
+  },
+  {
+   "check": "curtailment levels as written",
+   "detail": null,
+   "id": "ms_written::B5",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '20.5'",
+   "detail": {
+    "hits": [
+     1385
+    ]
+   },
+   "id": "ms_anchor::main.tex:increases its cost by only 20.5",
+   "ok": true
+  },
+  {
+   "check": "'20.5' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 20463.88114476204
+   },
+   "id": "ms_written::B6:1385:20.5",
+   "ok": true
+  },
+  {
+   "check": "coordinated NRF difference exceeds its recorded resolution threshold",
+   "detail": [
+    20463.88114476204,
+    12627.514008879662,
+    "determinate"
+   ],
+   "id": "s8_nrf_determinate",
+   "ok": true
+  },
+  {
+   "check": "the range is the cell after the Q of the arrangement in the benchmark table",
+   "detail": {
+    "next": "& 0.0",
+    "q_line": [
+     1407
+    ]
+   },
+   "id": "ms_table_cell::B7",
+   "ok": true
+  },
+  {
+   "check": "0.0 as written = range across starts",
+   "detail": 0.004241466522216797,
+   "id": "ms_written::B7:0.0",
+   "ok": true
+  },
+  {
+   "check": "the range is the cell after the Q of the arrangement in the benchmark table",
+   "detail": {
+    "next": "& 25.8",
+    "q_line": [
+     1411
+    ]
+   },
+   "id": "ms_table_cell::B8",
+   "ok": true
+  },
+  {
+   "check": "25.8 as written = range across starts",
+   "detail": 25804.990407824516,
+   "id": "ms_written::B8:25.8",
+   "ok": true
+  },
+  {
+   "check": "dF and V_pair = the committed confirmation evaluation",
+   "detail": [
+    44172.09512376785,
+    44172.09512376785,
+    105.18986947924768,
+    105.18986947924768
+   ],
+   "id": "s8_confirm_dF::n9_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '38.6'",
+   "detail": {
+    "hits": [
+     1434
+    ]
+   },
+   "id": "ms_anchor::main.tex:the five closest to an improvement incre",
+   "ok": true
+  },
+  {
+   "check": "'38.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 44172.09512376785
+   },
+   "id": "ms_written::F1.1:1434:38.6",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '60.8'",
+   "detail": {
+    "hits": [
+     1434
+    ]
+   },
+   "id": "ms_anchor::main.tex:the five closest to an improvement incre",
+   "ok": true
+  },
+  {
+   "check": "'60.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 44172.09512376785
+   },
+   "id": "ms_written::F1.1:1434:60.8",
+   "ok": true
+  },
+  {
+   "check": "class = the committed settled class of the confirmation",
+   "detail": [
+    "worse",
+    "worse"
+   ],
+   "id": "s8_confirm_class::n9_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF and V_pair = the committed confirmation evaluation",
+   "detail": [
+    38567.08193075657,
+    38567.08193075657,
+    112.66281083325997,
+    112.66281083325997
+   ],
+   "id": "s8_confirm_dF::n5_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '38.6'",
+   "detail": {
+    "hits": [
+     1434
+    ]
+   },
+   "id": "ms_anchor::main.tex:the five closest to an improvement incre",
+   "ok": true
+  },
+  {
+   "check": "'38.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 38567.08193075657
+   },
+   "id": "ms_written::F1.2:1434:38.6",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '60.8'",
+   "detail": {
+    "hits": [
+     1434
+    ]
+   },
+   "id": "ms_anchor::main.tex:the five closest to an improvement incre",
+   "ok": true
+  },
+  {
+   "check": "'60.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 38567.08193075657
+   },
+   "id": "ms_written::F1.2:1434:60.8",
+   "ok": true
+  },
+  {
+   "check": "class = the committed settled class of the confirmation",
+   "detail": [
+    "worse",
+    "worse"
+   ],
+   "id": "s8_confirm_class::n5_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF and V_pair = the committed confirmation evaluation",
+   "detail": [
+    47874.91152918339,
+    47874.91152918339,
+    24.24625387703466,
+    24.24625387703466
+   ],
+   "id": "s8_confirm_dF::n7_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '38.6'",
+   "detail": {
+    "hits": [
+     1434
+    ]
+   },
+   "id": "ms_anchor::main.tex:the five closest to an improvement incre",
+   "ok": true
+  },
+  {
+   "check": "'38.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 47874.91152918339
+   },
+   "id": "ms_written::F1.3:1434:38.6",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '60.8'",
+   "detail": {
+    "hits": [
+     1434
+    ]
+   },
+   "id": "ms_anchor::main.tex:the five closest to an improvement incre",
+   "ok": true
+  },
+  {
+   "check": "'60.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 47874.91152918339
+   },
+   "id": "ms_written::F1.3:1434:60.8",
+   "ok": true
+  },
+  {
+   "check": "class = the committed settled class of the confirmation",
+   "detail": [
+    "worse",
+    "worse"
+   ],
+   "id": "s8_confirm_class::n7_y2030_p0.25_e0.5",
+   "ok": true
+  },
+  {
+   "check": "dF and V_pair = the committed confirmation evaluation",
+   "detail": [
+    56482.36568403244,
+    56482.36568403244,
+    142.76356475099303,
+    142.76356475099303
+   ],
+   "id": "s8_confirm_dF::n5_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '38.6'",
+   "detail": {
+    "hits": [
+     1434
+    ]
+   },
+   "id": "ms_anchor::main.tex:the five closest to an improvement incre",
+   "ok": true
+  },
+  {
+   "check": "'38.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 56482.36568403244
+   },
+   "id": "ms_written::F1.4:1434:38.6",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '60.8'",
+   "detail": {
+    "hits": [
+     1434
+    ]
+   },
+   "id": "ms_anchor::main.tex:the five closest to an improvement incre",
+   "ok": true
+  },
+  {
+   "check": "'60.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 56482.36568403244
+   },
+   "id": "ms_written::F1.4:1434:60.8",
+   "ok": true
+  },
+  {
+   "check": "class = the committed settled class of the confirmation",
+   "detail": [
+    "worse",
+    "worse"
+   ],
+   "id": "s8_confirm_class::n5_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "dF and V_pair = the committed confirmation evaluation",
+   "detail": [
+    60773.24379110336,
+    60773.24379110336,
+    62.97981029247049,
+    62.97981029247049
+   ],
+   "id": "s8_confirm_dF::n9_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '38.6'",
+   "detail": {
+    "hits": [
+     1434
+    ]
+   },
+   "id": "ms_anchor::main.tex:the five closest to an improvement incre",
+   "ok": true
+  },
+  {
+   "check": "'38.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 60773.24379110336
+   },
+   "id": "ms_written::F1.5:1434:38.6",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '60.8'",
+   "detail": {
+    "hits": [
+     1434
+    ]
+   },
+   "id": "ms_anchor::main.tex:the five closest to an improvement incre",
+   "ok": true
+  },
+  {
+   "check": "'60.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 60773.24379110336
+   },
+   "id": "ms_written::F1.5:1434:60.8",
+   "ok": true
+  },
+  {
+   "check": "class = the committed settled class of the confirmation",
+   "detail": [
+    "worse",
+    "worse"
+   ],
+   "id": "s8_confirm_class::n9_y2030_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '78.7'",
+   "detail": {
+    "hits": [
+     1435
+    ]
+   },
+   "id": "ms_anchor::main.tex:The reference unit increases total cost ",
+   "ok": true
+  },
+  {
+   "check": "'78.7' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 78737.78733992577
+   },
+   "id": "ms_written::F2:1435:78.7",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+78.7'",
+   "detail": {
+    "hits": [
+     1455
+    ]
+   },
+   "id": "ms_anchor::main.tex:0.25~MVA/1~MWh, node~7, 2025$^{\\text{a}}",
+   "ok": true
+  },
+  {
+   "check": "'+78.7' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 78737.78733992577
+   },
+   "id": "ms_written::F2:1455:+78.7",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    78737.78733992577,
+    78737.78733992577
+   ],
+   "id": "v4_value::F2:T1.dF.1.0.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "worse",
+    null,
+    "worse",
+    "worse"
+   ],
+   "id": "v4_class::F2:T1.class.1.0.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        0.25~MVA/1~MWh, node~7, 2025$^{\\text{a}}$ & $+78.7$ & $+36.6$ & $-21.9$ & $-83.3$ \\\\"
+   ],
+   "id": "s8_ladder_cell::1.5:n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+36.6'",
+   "detail": {
+    "hits": [
+     1455
+    ]
+   },
+   "id": "ms_anchor::main.tex:0.25~MVA/1~MWh, node~7, 2025$^{\\text{a}}",
+   "ok": true
+  },
+  {
+   "check": "'+36.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 36642.2926299572
+   },
+   "id": "ms_written::F3.1:1455:+36.6",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    36642.2926299572,
+    36642.2926299572
+   ],
+   "id": "v4_value::F3.1:T1.dF.1.5.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "worse",
+    null,
+    "worse",
+    "worse"
+   ],
+   "id": "v4_class::F3.1:T1.class.1.5.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        1~MVA/4~MWh, node~5, 2030$^{\\text{b}}$ & --- & $+49.6$ & $-182.4$ & $-408.4$ \\\\"
+   ],
+   "id": "s8_ladder_cell::1.5:n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+49.6'",
+   "detail": {
+    "hits": [
+     1456
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA/4~MWh, node~5, 2030$^{\\text{b}}$ &",
+   "ok": true
+  },
+  {
+   "check": "'+49.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 49617.939645051956
+   },
+   "id": "ms_written::F3.2:1456:+49.6",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    49617.939645051956,
+    49617.939645051956
+   ],
+   "id": "v4_value::F3.2:T1.dF.1.5.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "worse",
+    null,
+    "worse",
+    "worse"
+   ],
+   "id": "v4_class::F3.2:T1.class.1.5.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        1.25~MVA/4~MWh, node~5, 2030 & --- & $+61.5$ & $-179.7$ & $-407.2$ \\\\"
+   ],
+   "id": "s8_ladder_cell::1.5:n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+61.5'",
+   "detail": {
+    "hits": [
+     1457
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA/4~MWh, node~5, 2030 & --- &",
+   "ok": true
+  },
+  {
+   "check": "'+61.5' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 61496.3067176342
+   },
+   "id": "ms_written::F3.3:1457:+61.5",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    61496.3067176342,
+    61496.3067176342
+   ],
+   "id": "v4_value::F3.3:T1.dF.1.5.n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "worse",
+    null,
+    "worse",
+    "worse"
+   ],
+   "id": "v4_class::F3.3:T1.class.1.5.n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        1~MVA/4~MWh, node~9, 2030 & --- & $+60.9$ & --- & $-391.1$ \\\\"
+   ],
+   "id": "s8_ladder_cell::1.5:n9_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+60.9'",
+   "detail": {
+    "hits": [
+     1458
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA/4~MWh, node~9, 2030 & --- &",
+   "ok": true
+  },
+  {
+   "check": "'+60.9' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 60900.45126390457
+   },
+   "id": "ms_written::F3.4:1458:+60.9",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    60900.45126390457,
+    60900.45126390457
+   ],
+   "id": "v4_value::F3.4:T1.dF.1.5.n9_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "worse",
+    null,
+    "worse",
+    "worse"
+   ],
+   "id": "v4_class::F3.4:T1.class.1.5.n9_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        0.25~MVA/1~MWh, node~7, 2025$^{\\text{a}}$ & $+78.7$ & $+36.6$ & $-21.9$ & $-83.3$ \\\\"
+   ],
+   "id": "s8_ladder_cell::2.0:n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-21.9'",
+   "detail": {
+    "hits": [
+     1455
+    ]
+   },
+   "id": "ms_anchor::main.tex:0.25~MVA/1~MWh, node~7, 2025$^{\\text{a}}",
+   "ok": true
+  },
+  {
+   "check": "'-21.9' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -21851.60880291462
+   },
+   "id": "ms_written::F4.1:1455:-21.9",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '21.9'",
+   "detail": {
+    "hits": [
+     1534
+    ]
+   },
+   "id": "ms_anchor::main.tex:but its margin falls from 111.8 to 21.9",
+   "ok": true
+  },
+  {
+   "check": "'21.9' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -21851.60880291462
+   },
+   "id": "ms_written::F4.1:1534:21.9",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '21.9'",
+   "detail": {
+    "hits": [
+     1554
+    ]
+   },
+   "id": "ms_anchor::main.tex:Cycling and calendar aging & 339.8 & 21.",
+   "ok": true
+  },
+  {
+   "check": "'21.9' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -21851.60880291462
+   },
+   "id": "ms_written::F4.1:1554:21.9",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-21.9'",
+   "detail": {
+    "hits": [
+     1699
+    ]
+   },
+   "id": "ms_anchor::main.tex:2 & $-21.9$ & $-182.4$",
+   "ok": true
+  },
+  {
+   "check": "'-21.9' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -21851.60880291462
+   },
+   "id": "ms_written::F4.1:1699:-21.9",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-21.9'",
+   "detail": {
+    "hits": [
+     1620
+    ]
+   },
+   "id": "ms_anchor::main.tex:Reference unit $-$ no storage          &",
+   "ok": true
+  },
+  {
+   "check": "'-21.9' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -21851.60880291462
+   },
+   "id": "ms_written::F4.1:1620:-21.9",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -21851.60880291462,
+    -21851.60880291462
+   ],
+   "id": "v4_value::F4.1:T1.dF.2.0.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::F4.1:T1.class.2.0.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        1~MVA/4~MWh, node~5, 2030$^{\\text{b}}$ & --- & $+49.6$ & $-182.4$ & $-408.4$ \\\\"
+   ],
+   "id": "s8_ladder_cell::2.0:n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-182.4'",
+   "detail": {
+    "hits": [
+     1456
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA/4~MWh, node~5, 2030$^{\\text{b}}$ &",
+   "ok": true
+  },
+  {
+   "check": "'-182.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -182404.10968244076
+   },
+   "id": "ms_written::F4.2:1456:-182.4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '182.4'",
+   "detail": {
+    "hits": [
+     1437
+    ]
+   },
+   "id": "ms_anchor::main.tex:which reduces total cost by 182.4",
+   "ok": true
+  },
+  {
+   "check": "'182.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -182404.10968244076
+   },
+   "id": "ms_written::F4.2:1437:182.4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-182.4'",
+   "detail": {
+    "hits": [
+     1502
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA/4~MWh, node~5, 2030    & 944.7",
+   "ok": true
+  },
+  {
+   "check": "'-182.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -182404.10968244076
+   },
+   "id": "ms_written::F4.2:1502:-182.4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-182.4'",
+   "detail": {
+    "hits": [
+     1665
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA plan $-$ no storage   & $-182.4$",
+   "ok": true
+  },
+  {
+   "check": "'-182.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -182404.10968244076
+   },
+   "id": "ms_written::F4.2:1665:-182.4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-182.4'",
+   "detail": {
+    "hits": [
+     1699
+    ]
+   },
+   "id": "ms_anchor::main.tex:2 & $-21.9$ & $-182.4$",
+   "ok": true
+  },
+  {
+   "check": "'-182.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -182404.10968244076
+   },
+   "id": "ms_written::F4.2:1699:-182.4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-182.4'",
+   "detail": {
+    "hits": [
+     1619
+    ]
+   },
+   "id": "ms_anchor::main.tex:Selected plan $-$ no storage           &",
+   "ok": true
+  },
+  {
+   "check": "'-182.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -182404.10968244076
+   },
+   "id": "ms_written::F4.2:1619:-182.4",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -182404.10968244076,
+    -182404.10968244076
+   ],
+   "id": "v4_value::F4.2:T1.dF.2.0.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::F4.2:T1.class.2.0.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        1.25~MVA/4~MWh, node~5, 2030 & --- & $+61.5$ & $-179.7$ & $-407.2$ \\\\"
+   ],
+   "id": "s8_ladder_cell::2.0:n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-179.7'",
+   "detail": {
+    "hits": [
+     1457
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA/4~MWh, node~5, 2030 & --- &",
+   "ok": true
+  },
+  {
+   "check": "'-179.7' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -179736.03270101547
+   },
+   "id": "ms_written::F4.3:1457:-179.7",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-179.7'",
+   "detail": {
+    "hits": [
+     1503
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA/4~MWh, node~5, 2030 & 992.3",
+   "ok": true
+  },
+  {
+   "check": "'-179.7' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -179736.03270101547
+   },
+   "id": "ms_written::F4.3:1503:-179.7",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -179736.03270101547,
+    -179736.03270101547
+   ],
+   "id": "v4_value::F4.3:T1.dF.2.0.n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::F4.3:T1.class.2.0.n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        0.25~MVA/1~MWh, node~7, 2025$^{\\text{a}}$ & $+78.7$ & $+36.6$ & $-21.9$ & $-83.3$ \\\\"
+   ],
+   "id": "s8_ladder_cell::3.0:n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-83.3'",
+   "detail": {
+    "hits": [
+     1455
+    ]
+   },
+   "id": "ms_anchor::main.tex:0.25~MVA/1~MWh, node~7, 2025$^{\\text{a}}",
+   "ok": true
+  },
+  {
+   "check": "'-83.3' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -83300.62576794624
+   },
+   "id": "ms_written::F5.1:1455:-83.3",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -83300.62576794624,
+    -83300.62576794624
+   ],
+   "id": "v4_value::F5.1:T1.dF.3.0.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::F5.1:T1.class.3.0.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        1~MVA/4~MWh, node~5, 2030$^{\\text{b}}$ & --- & $+49.6$ & $-182.4$ & $-408.4$ \\\\"
+   ],
+   "id": "s8_ladder_cell::3.0:n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-408.4'",
+   "detail": {
+    "hits": [
+     1456
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA/4~MWh, node~5, 2030$^{\\text{b}}$ &",
+   "ok": true
+  },
+  {
+   "check": "'-408.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -408424.9788068533
+   },
+   "id": "ms_written::F5.2:1456:-408.4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '408.4'",
+   "detail": {
+    "hits": [
+     1437
+    ]
+   },
+   "id": "ms_anchor::main.tex:the reduction reaches 408.4",
+   "ok": true
+  },
+  {
+   "check": "'408.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -408424.9788068533
+   },
+   "id": "ms_written::F5.2:1437:408.4",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -408424.9788068533,
+    -408424.9788068533
+   ],
+   "id": "v4_value::F5.2:T1.dF.3.0.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::F5.2:T1.class.3.0.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        1.25~MVA/4~MWh, node~5, 2030 & --- & $+61.5$ & $-179.7$ & $-407.2$ \\\\"
+   ],
+   "id": "s8_ladder_cell::3.0:n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-407.2'",
+   "detail": {
+    "hits": [
+     1457
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA/4~MWh, node~5, 2030 & --- &",
+   "ok": true
+  },
+  {
+   "check": "'-407.2' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -407236.0807696581
+   },
+   "id": "ms_written::F5.3:1457:-407.2",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -407236.0807696581,
+    -407236.0807696581
+   ],
+   "id": "v4_value::F5.3:T1.dF.3.0.n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::F5.3:T1.class.3.0.n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "ladder table row holds the written value",
+   "detail": [
+    "        1~MVA/4~MWh, node~9, 2030 & --- & $+60.9$ & --- & $-391.1$ \\\\"
+   ],
+   "id": "s8_ladder_cell::3.0:n9_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-391.1'",
+   "detail": {
+    "hits": [
+     1458
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA/4~MWh, node~9, 2030 & --- &",
+   "ok": true
+  },
+  {
+   "check": "'-391.1' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -391120.89879500866
+   },
+   "id": "ms_written::F5.4:1458:-391.1",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -391120.89879500866,
+    -391120.89879500866
+   ],
+   "id": "v4_value::F5.4:T1.dF.3.0.n9_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::F5.4:T1.class.3.0.n9_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value 'node~5, 1~MVA'",
+   "detail": {
+    "hits": [
+     1460
+    ]
+   },
+   "id": "ms_anchor::main.tex:Lowest-cost plan & none & none & node~5,",
+   "ok": true
+  },
+  {
+   "check": "'node~5, 1~MVA' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 1188.8980371952057
+   },
+   "id": "ms_written::F6.n5_y2030_p1.25_e4:1460:node~5, 1~MVA",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    1188.8980371952057,
+    1188.8980371952057
+   ],
+   "id": "v4_value::F6.n5_y2030_p1.25_e4:T1.n.3.0.p125_minus_p1",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "unresolved",
+    "|\u0394F| < R",
+    "indistinguishable",
+    "indistinguishable"
+   ],
+   "id": "v4_class::F6.n5_y2030_p1.25_e4:T1.n.3.0.p125_minus_p1.class",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value 'node~5, 1~MVA'",
+   "detail": {
+    "hits": [
+     1460
+    ]
+   },
+   "id": "ms_anchor::main.tex:Lowest-cost plan & none & none & node~5,",
+   "ok": true
+  },
+  {
+   "check": "'node~5, 1~MVA' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 17304.080011844635
+   },
+   "id": "ms_written::F6.n9_y2030_p1_e4:1460:node~5, 1~MVA",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    17304.080011844635,
+    17304.080011844635
+   ],
+   "id": "v4_value::F6.n9_y2030_p1_e4:T1.n.3.0.n9_minus_p1",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "worse",
+    null,
+    "worse",
+    "worse"
+   ],
+   "id": "v4_class::F6.n9_y2030_p1_e4:T1.n.3.0.n9_minus_p1.class",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value 'node~5, 1~MVA'",
+   "detail": {
+    "hits": [
+     1460
+    ]
+   },
+   "id": "ms_anchor::main.tex:Lowest-cost plan & none & none & node~5,",
+   "ok": true
+  },
+  {
+   "check": "'node~5, 1~MVA' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 325124.35303890705
+   },
+   "id": "ms_written::F6.n7_y2025_p0.25_e1:1460:node~5, 1~MVA",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '200'",
+   "detail": {
+    "hits": [
+     1439
+    ]
+   },
+   "id": "ms_anchor::main.tex:misses the observed reductions of the no",
+   "ok": true
+  },
+  {
+   "check": "'200' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 238023.2295305729
+   },
+   "id": "ms_written::F7.1:1439:200",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '200'",
+   "detail": {
+    "hits": [
+     1439
+    ]
+   },
+   "id": "ms_anchor::main.tex:misses the observed reductions of the no",
+   "ok": true
+  },
+  {
+   "check": "'200' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 254964.63076865673
+   },
+   "id": "ms_written::F7.2:1439:200",
+   "ok": true
+  },
+  {
+   "check": "V of the 1.25 - 1 MVA pair = tables v4",
+   "detail": [
+    1386.1635606737627
+   ],
+   "id": "s8_pair_vpair_v4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '2.7'",
+   "detail": {
+    "hits": [
+     1483
+    ]
+   },
+   "id": "ms_anchor::main.tex:and the same energy capacity costs 2.7",
+   "ok": true
+  },
+  {
+   "check": "'2.7' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 2668.0769814252853
+   },
+   "id": "ms_written::F8:1483:2.7",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+2.7'",
+   "detail": {
+    "hits": [
+     1666
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA $-$ 1~MVA plan     & $+2.7$",
+   "ok": true
+  },
+  {
+   "check": "'+2.7' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 2668.0769814252853
+   },
+   "id": "ms_written::F8:1666:+2.7",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    2668.0769814252853,
+    2668.0769814252853
+   ],
+   "id": "v4_value::F8:T2.pair.i",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "unresolved",
+    "|\u0394F| < R",
+    "indistinguishable",
+    "indistinguishable"
+   ],
+   "id": "v4_class::F8:T2.pair.i.class",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+160.6'",
+   "detail": {
+    "hits": [
+     1621
+    ]
+   },
+   "id": "ms_anchor::main.tex:Reference unit $-$ selected plan       &",
+   "ok": true
+  },
+  {
+   "check": "'+160.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 160552.50087952614
+   },
+   "id": "ms_written::F9:1621:+160.6",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    160552.50087952614,
+    160552.50087952614
+   ],
+   "id": "v4_value::F9:T4.dF.EV.n7_minus_n5",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "worse",
+    null,
+    "worse",
+    "worse"
+   ],
+   "id": "v4_class::F9:T4.class.EV.n7_minus_n5",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-1\\\\,076.0'",
+   "detail": {
+    "hits": [
+     1502
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA/4~MWh, node~5, 2030    & 944.7",
+   "ok": true
+  },
+  {
+   "check": "'-1\\\\,076.0' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -1076004.7057101727
+   },
+   "id": "ms_written::F10.n5_y2030_p1_e4:1502:-1\\,076.0",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-1\\\\,122.6'",
+   "detail": {
+    "hits": [
+     1503
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA/4~MWh, node~5, 2030 & 992.3",
+   "ok": true
+  },
+  {
+   "check": "'-1\\\\,122.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -1122618.535562992
+   },
+   "id": "ms_written::F10.n5_y2030_p1.25_e4:1503:-1\\,122.6",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '845.4'",
+   "detail": {
+    "hits": [
+     1639
+    ]
+   },
+   "id": "ms_anchor::main.tex:avoided DN flexibility costs fall from 8",
+   "ok": true
+  },
+  {
+   "check": "'845.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -845364.8599353433
+   },
+   "id": "ms_written::F11.flex:1639:845.4",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -845364.8599353433,
+    -845364.8599353433
+   ],
+   "id": "v4_value::F11.flex:T4.dec.EV.dflex",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '230.6'",
+   "detail": {
+    "hits": [
+     1639
+    ]
+   },
+   "id": "ms_anchor::main.tex:while avoided TN generation costs rise f",
+   "ok": true
+  },
+  {
+   "check": "'230.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -230627.24655354023
+   },
+   "id": "ms_written::F11.gen:1639:230.6",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -230627.24655354023,
+    -230627.24655354023
+   ],
+   "id": "v4_value::F11.gen:T4.dec.EV.dgen",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '51.1'",
+   "detail": {
+    "hits": [
+     1639
+    ]
+   },
+   "id": "ms_anchor::main.tex:and the terminal credit falls from 51.1",
+   "ok": true
+  },
+  {
+   "check": "'51.1' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 51071.49004881379
+   },
+   "id": "ms_written::F11.tv:1639:51.1",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    51071.49004881379,
+    51071.49004881379
+   ],
+   "id": "v4_value::F11.tv:T4.dec.EV.dTV",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '79'",
+   "detail": {
+    "hits": [
+     1477
+    ]
+   },
+   "id": "ms_anchor::main.tex:lower DN flexibility costs account for 7",
+   "ok": true
+  },
+  {
+   "check": "'79' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 78.56516383699203
+   },
+   "id": "ms_written::F11.share:1477:79",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '131.8'",
+   "detail": {
+    "hits": [
+     1484
+    ]
+   },
+   "id": "ms_anchor::main.tex:it still reduces total cost by 131.8",
+   "ok": true
+  },
+  {
+   "check": "'131.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -131812.1092646122
+   },
+   "id": "ms_written::F12.1:1484:131.8",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-131.8'",
+   "detail": {
+    "hits": [
+     1502
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA/4~MWh, node~5, 2030    & 944.7",
+   "ok": true
+  },
+  {
+   "check": "'-131.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -131812.1092646122
+   },
+   "id": "ms_written::F12.1:1502:-131.8",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-131.8'",
+   "detail": {
+    "hits": [
+     1665
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA plan $-$ no storage   & $-182.4$",
+   "ok": true
+  },
+  {
+   "check": "'-131.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -131812.1092646122
+   },
+   "id": "ms_written::F12.1:1665:-131.8",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '131.8'",
+   "detail": {
+    "hits": [
+     1650
+    ]
+   },
+   "id": "ms_anchor::main.tex:by between 131.8",
+   "ok": true
+  },
+  {
+   "check": "'131.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -131812.1092646122
+   },
+   "id": "ms_written::F12.1:1650:131.8",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -131812.1092646122,
+    -131812.1092646122
+   ],
+   "id": "v4_value::F12.1:T2.noTV.dF_x0.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::F12.1:T2.noTV.class_x0.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-128.3'",
+   "detail": {
+    "hits": [
+     1503
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA/4~MWh, node~5, 2030 & 992.3",
+   "ok": true
+  },
+  {
+   "check": "'-128.3' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -128316.56508517265
+   },
+   "id": "ms_written::F12.2:1503:-128.3",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -128316.56508517265,
+    -128316.56508517265
+   ],
+   "id": "v4_value::F12.2:T2.noTV.dF_x0.n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::F12.2:T2.noTV.class_x0.n5_y2030_p1.25_e4",
+   "ok": true
+  },
+  {
+   "check": "V of the pair without credit = tables v4",
+   "detail": [
+    1492.7018908302746
+   ],
+   "id": "s8_notv_pair_vpair_v4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+3.5'",
+   "detail": {
+    "hits": [
+     1666
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA $-$ 1~MVA plan     & $+2.7$",
+   "ok": true
+  },
+  {
+   "check": "'+3.5' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 3495.5441794395447
+   },
+   "id": "ms_written::F13:1666:+3.5",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    3495.5441794395447,
+    3495.5441794395447
+   ],
+   "id": "v4_value::F13:T5.pair.reopt.no_tv",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "unresolved",
+    "|\u0394F| < R",
+    "indistinguishable",
+    "indistinguishable"
+   ],
+   "id": "v4_class::F13:T5.pair.reopt.no_tv.class",
+   "ok": true
+  },
+  {
+   "check": "Value = Q(no storage) - Q(x) + C_Salvage(x) equals tables v4",
+   "detail": [
+    339808.6173064709,
+    339808.6173064709
+   ],
+   "id": "s8_value_v4::cc",
+   "ok": true
+  },
+  {
+   "check": "Value = Q(no storage) - Q(x) + C_Salvage(x) equals tables v4",
+   "detail": [
+    386319.2122762203,
+    386319.2122762203
+   ],
+   "id": "s8_value_v4::cyc",
+   "ok": true
+  },
+  {
+   "check": "Value = Q(no storage) - Q(x) + C_Salvage(x) equals tables v4",
+   "detail": [
+    429742.1700502634,
+    429742.1700502634
+   ],
+   "id": "s8_value_v4::none",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '339.8'",
+   "detail": {
+    "hits": [
+     1554
+    ]
+   },
+   "id": "ms_anchor::main.tex:Cycling and calendar aging & 339.8 & 21.",
+   "ok": true
+  },
+  {
+   "check": "'339.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 339808.6173064709
+   },
+   "id": "ms_written::G0.cc:1554:339.8",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '339.8'",
+   "detail": {
+    "hits": [
+     1533
+    ]
+   },
+   "id": "ms_anchor::main.tex:together they reduce it by 21",
+   "ok": true
+  },
+  {
+   "check": "'339.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 339808.6173064709
+   },
+   "id": "ms_written::G0.cc:1533:339.8",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    339808.6173064709,
+    339808.6173064709
+   ],
+   "id": "v4_value::G0.cc:T3.value.baseline",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '386.3'",
+   "detail": {
+    "hits": [
+     1555
+    ]
+   },
+   "id": "ms_anchor::main.tex:Cycling aging only         & 386.3 & 68.",
+   "ok": true
+  },
+  {
+   "check": "'386.3' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 386319.2122762203
+   },
+   "id": "ms_written::G0.cyc:1555:386.3",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    386319.2122762203,
+    386319.2122762203
+   ],
+   "id": "v4_value::G0.cyc:T3.value.cycling_only",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '429.7'",
+   "detail": {
+    "hits": [
+     1532
+    ]
+   },
+   "id": "ms_anchor::main.tex:Without aging, its value is 429.7",
+   "ok": true
+  },
+  {
+   "check": "'429.7' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 429742.1700502634
+   },
+   "id": "ms_written::G0.none:1532:429.7",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '429.7'",
+   "detail": {
+    "hits": [
+     1556
+    ]
+   },
+   "id": "ms_anchor::main.tex:No aging                   & 429.7 & 111",
+   "ok": true
+  },
+  {
+   "check": "'429.7' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 429742.1700502634
+   },
+   "id": "ms_written::G0.none:1556:429.7",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    429742.1700502634,
+    429742.1700502634
+   ],
+   "id": "v4_value::G0.none:T3.value.no_ageing",
+   "ok": true
+  },
+  {
+   "check": "V of the aging step = tables v4",
+   "detail": [
+    105.14011617243322,
+    105.14011617243322
+   ],
+   "id": "s8_step_vpair::G1",
+   "ok": true
+  },
+  {
+   "check": "value difference = F difference (same plan, same reference)",
+   "detail": [
+    43422.95777404308,
+    43422.95777404308
+   ],
+   "id": "s8_step_identity::G1",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    43422.95777404308,
+    43422.95777404308
+   ],
+   "id": "v4_value::G1:T3.step.no_ageing_minus_cycling_only",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '10'",
+   "detail": {
+    "hits": [
+     1533
+    ]
+   },
+   "id": "ms_anchor::main.tex:Relative to this value, cycling aging re",
+   "ok": true
+  },
+  {
+   "check": "10 % as written",
+   "detail": 10.10442092963887,
+   "id": "ms_written::G1:main.tex:1533",
+   "ok": true
+  },
+  {
+   "check": "V of the aging step = tables v4",
+   "detail": [
+    65.04983974231807,
+    65.04983974231807
+   ],
+   "id": "s8_step_vpair::G2",
+   "ok": true
+  },
+  {
+   "check": "value difference = F difference (same plan, same reference)",
+   "detail": [
+    46510.59496974945,
+    46510.59496974945
+   ],
+   "id": "s8_step_identity::G2",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    46510.59496974945,
+    46510.59496974945
+   ],
+   "id": "v4_value::G2:T3.step.cycling_only_minus_baseline",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '11'",
+   "detail": {
+    "hits": [
+     1533
+    ]
+   },
+   "id": "ms_anchor::main.tex:Relative to this value, cycling aging re",
+   "ok": true
+  },
+  {
+   "check": "11 % as written",
+   "detail": 10.822906898876015,
+   "id": "ms_written::G2:main.tex:1533",
+   "ok": true
+  },
+  {
+   "check": "value difference = F difference (same plan, same reference)",
+   "detail": [
+    89933.55274379253,
+    89933.55274379253
+   ],
+   "id": "s8_step_identity::G3",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '21'",
+   "detail": {
+    "hits": [
+     1533
+    ]
+   },
+   "id": "ms_anchor::main.tex:Relative to this value, cycling aging re",
+   "ok": true
+  },
+  {
+   "check": "21 % as written",
+   "detail": 20.927327828514887,
+   "id": "ms_written::G3:main.tex:1533",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '21'",
+   "detail": {
+    "hits": [
+     153
+    ]
+   },
+   "id": "ms_anchor::main.tex:Battery aging reduces the operating valu",
+   "ok": true
+  },
+  {
+   "check": "21 % as written",
+   "detail": 20.927327828514887,
+   "id": "ms_written::G3:main.tex:153",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '21'",
+   "detail": {
+    "hits": [
+     174
+    ]
+   },
+   "id": "ms_anchor::main.tex:Battery aging removes 21\\% of the refere",
+   "ok": true
+  },
+  {
+   "check": "21 % as written",
+   "detail": 20.927327828514887,
+   "id": "ms_written::G3:main.tex:174",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '21'",
+   "detail": {
+    "hits": [
+     14
+    ]
+   },
+   "id": "ms_anchor::highlights.tex:Battery aging removes 21\\% of the refere",
+   "ok": true
+  },
+  {
+   "check": "21 % as written",
+   "detail": 20.927327828514887,
+   "id": "ms_written::G3:highlights.tex:14",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '21'",
+   "detail": {
+    "hits": [
+     1758
+    ]
+   },
+   "id": "ms_anchor::main.tex:Battery aging reduced the operating valu",
+   "ok": true
+  },
+  {
+   "check": "21 % as written",
+   "detail": 20.927327828514887,
+   "id": "ms_written::G3:main.tex:1758",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '68.4'",
+   "detail": {
+    "hits": [
+     1555
+    ]
+   },
+   "id": "ms_anchor::main.tex:Cycling aging only         & 386.3 & 68.",
+   "ok": true
+  },
+  {
+   "check": "'68.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -68362.20377266407
+   },
+   "id": "ms_written::G4:1555:68.4",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -68362.20377266407,
+    -68362.20377266407
+   ],
+   "id": "v4_value::G4:T3.dF.cycling_only",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::G4:T3.class.cycling_only",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '111.8'",
+   "detail": {
+    "hits": [
+     1556
+    ]
+   },
+   "id": "ms_anchor::main.tex:No aging                   & 429.7 & 111",
+   "ok": true
+  },
+  {
+   "check": "'111.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -111785.16154670715
+   },
+   "id": "ms_written::G5:1556:111.8",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '111.8'",
+   "detail": {
+    "hits": [
+     1534
+    ]
+   },
+   "id": "ms_anchor::main.tex:but its margin falls from 111.8",
+   "ok": true
+  },
+  {
+   "check": "'111.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -111785.16154670715
+   },
+   "id": "ms_written::G5:1534:111.8",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -111785.16154670715,
+    -111785.16154670715
+   ],
+   "id": "v4_value::G5:T3.dF.no_ageing",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::G5:T3.class.no_ageing",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '44'",
+   "detail": {
+    "hits": [
+     1574
+    ]
+   },
+   "id": "ms_anchor::main.tex:so the other two settings cycle 44",
+   "ok": true
+  },
+  {
+   "check": "'44' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 44.20484365450497
+   },
+   "id": "ms_written::G6:1574:44",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '58'",
+   "detail": {
+    "hits": [
+     1574
+    ]
+   },
+   "id": "ms_anchor::main.tex:so the other two settings cycle 44",
+   "ok": true
+  },
+  {
+   "check": "'58' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 58.2786084614809
+   },
+   "id": "ms_written::G7:1574:58",
+   "ok": true
+  },
+  {
+   "check": "scenario-set pair: dF and nu sum = committed comparison",
+   "detail": [
+    -162979.62399196625,
+    -162979.62399196625,
+    1905.8356050252914,
+    1905.8356050252914
+   ],
+   "id": "s8_sp_pair::n5_minus_x0",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '163'",
+   "detail": {
+    "hits": [
+     152
+    ]
+   },
+   "id": "ms_anchor::main.tex:it reduces the expected total cost by 16",
+   "ok": true
+  },
+  {
+   "check": "'163' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -162979.62399196625
+   },
+   "id": "ms_written::U1:152:163",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '163.0'",
+   "detail": {
+    "hits": [
+     1604
+    ]
+   },
+   "id": "ms_anchor::main.tex:the selected plan reduces the expected t",
+   "ok": true
+  },
+  {
+   "check": "'163.0' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -162979.62399196625
+   },
+   "id": "ms_written::U1:1604:163.0",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-163.0'",
+   "detail": {
+    "hits": [
+     1619
+    ]
+   },
+   "id": "ms_anchor::main.tex:Selected plan $-$ no storage           &",
+   "ok": true
+  },
+  {
+   "check": "'-163.0' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -162979.62399196625
+   },
+   "id": "ms_written::U1:1619:-163.0",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -162979.62399196625,
+    -162979.62399196625
+   ],
+   "id": "v4_value::U1:T4.dF.SP.n5_minus_x0",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::U1:T4.class.SP.n5_minus_x0",
+   "ok": true
+  },
+  {
+   "check": "scenario-set pair: dF and nu sum = committed comparison",
+   "detail": [
+    -10027.434425711632,
+    -10027.434425711632,
+    100.10592651367188,
+    100.10592651367188
+   ],
+   "id": "s8_sp_pair::n7_minus_x0",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '10.0'",
+   "detail": {
+    "hits": [
+     1605
+    ]
+   },
+   "id": "ms_anchor::main.tex:The reference unit reduces cost by 10.0",
+   "ok": true
+  },
+  {
+   "check": "'10.0' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -10027.434425711632
+   },
+   "id": "ms_written::U2:1605:10.0",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-10.0'",
+   "detail": {
+    "hits": [
+     1620
+    ]
+   },
+   "id": "ms_anchor::main.tex:Reference unit $-$ no storage          &",
+   "ok": true
+  },
+  {
+   "check": "'-10.0' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -10027.434425711632
+   },
+   "id": "ms_written::U2:1620:-10.0",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -10027.434425711632,
+    -10027.434425711632
+   ],
+   "id": "v4_value::U2:T4.dF.SP.n7_minus_x0",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "unresolved",
+    "within 3 k\u20ac of R",
+    "unresolved",
+    "unresolved"
+   ],
+   "id": "v4_class::U2:T4.class.SP.n7_minus_x0",
+   "ok": true
+  },
+  {
+   "check": "scenario-set pair: dF and nu sum = committed comparison",
+   "detail": [
+    152952.18956625462,
+    152952.18956625462,
+    1981.0982917547226,
+    1981.0982917547226
+   ],
+   "id": "s8_sp_pair::n7_minus_n5",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+153.0'",
+   "detail": {
+    "hits": [
+     1621
+    ]
+   },
+   "id": "ms_anchor::main.tex:Reference unit $-$ selected plan       &",
+   "ok": true
+  },
+  {
+   "check": "'+153.0' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 152952.18956625462
+   },
+   "id": "ms_written::U3:1621:+153.0",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    152952.18956625462,
+    152952.18956625462
+   ],
+   "id": "v4_value::U3:T4.dF.SP.n7_minus_n5",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "worse",
+    null,
+    "worse",
+    "worse"
+   ],
+   "id": "v4_class::U3:T4.class.SP.n7_minus_n5",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '11'",
+   "detail": {
+    "hits": [
+     152
+    ]
+   },
+   "id": "ms_anchor::main.tex:it reduces the expected total cost by 16",
+   "ok": true
+  },
+  {
+   "check": "'11' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 10.649149147073423
+   },
+   "id": "ms_written::U4:152:11",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '11'",
+   "detail": {
+    "hits": [
+     173
+    ]
+   },
+   "id": "ms_anchor::main.tex:Under scenario uncertainty, its saving i",
+   "ok": true
+  },
+  {
+   "check": "'11' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 10.649149147073423
+   },
+   "id": "ms_written::U4:173:11",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '11'",
+   "detail": {
+    "hits": [
+     13
+    ]
+   },
+   "id": "ms_anchor::highlights.tex:Under scenario uncertainty, its saving i",
+   "ok": true
+  },
+  {
+   "check": "'11' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 10.649149147073423
+   },
+   "id": "ms_written::U4:13:11",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '11'",
+   "detail": {
+    "hits": [
+     1604
+    ]
+   },
+   "id": "ms_anchor::main.tex:163.0~k\\euro{}, 11\\% less than with expe",
+   "ok": true
+  },
+  {
+   "check": "'11' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 10.649149147073423
+   },
+   "id": "ms_written::U4:1604:11",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '11'",
+   "detail": {
+    "hits": [
+     1754
+    ]
+   },
+   "id": "ms_anchor::main.tex:with an 11\\% smaller cost reduction",
+   "ok": true
+  },
+  {
+   "check": "'11' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 10.649149147073423
+   },
+   "id": "ms_written::U4:1754:11",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '782.6'",
+   "detail": {
+    "hits": [
+     1639
+    ]
+   },
+   "id": "ms_anchor::main.tex:avoided DN flexibility costs fall from 8",
+   "ok": true
+  },
+  {
+   "check": "'782.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -782567.7520175278
+   },
+   "id": "ms_written::U5.flex:1639:782.6",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -782567.7520175278,
+    -782567.7520175278
+   ],
+   "id": "v4_value::U5.flex:T4.dec.SP.dflex",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '280.6'",
+   "detail": {
+    "hits": [
+     1639
+    ]
+   },
+   "id": "ms_anchor::main.tex:while avoided TN generation costs rise f",
+   "ok": true
+  },
+  {
+   "check": "'280.6' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -280633.8728507757
+   },
+   "id": "ms_written::U5.gen:1639:280.6",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -280633.8728507757,
+    -280633.8728507757
+   ],
+   "id": "v4_value::U5.gen:T4.dec.SP.dgen",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '44.4'",
+   "detail": {
+    "hits": [
+     1639
+    ]
+   },
+   "id": "ms_anchor::main.tex:and the terminal credit falls from 51.1",
+   "ok": true
+  },
+  {
+   "check": "'44.4' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 44428.71373458468
+   },
+   "id": "ms_written::U5.tv:1639:44.4",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    44428.71373458468,
+    44428.71373458468
+   ],
+   "id": "v4_value::U5.tv:T4.dec.SP.dTV",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -284547.08978009224,
+    -284547.08978009224
+   ],
+   "id": "v4_value::T1.ii:T5.n5x0.fixed.ii_min",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::T1.ii:T5.n5x0.fixed.ii_min.class",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-284.5'",
+   "detail": {
+    "hits": [
+     1665
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA plan $-$ no storage   & $-182.4$",
+   "ok": true
+  },
+  {
+   "check": "-284.5 as written",
+   "detail": -284547.08978009224,
+   "id": "ms_written::T1.ii:-284.5",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-388.7'",
+   "detail": {
+    "hits": [
+     1665
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA plan $-$ no storage   & $-182.4$",
+   "ok": true
+  },
+  {
+   "check": "-388.7 as written",
+   "detail": -388663.7350678444,
+   "id": "ms_written::T1.ii:-388.7",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -338071.73465001583,
+    -338071.73465001583
+   ],
+   "id": "v4_value::T1.iii:T5.n5x0.reopt.iii_remaining_life",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::T1.iii:T5.n5x0.reopt.iii_remaining_life.class",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-338.1'",
+   "detail": {
+    "hits": [
+     1665
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA plan $-$ no storage   & $-182.4$",
+   "ok": true
+  },
+  {
+   "check": "-338.1 as written",
+   "detail": -338071.73465001583,
+   "id": "ms_written::T1.iii:-338.1",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -234464.53088116646,
+    -234464.53088116646
+   ],
+   "id": "v4_value::T1.iv:T5.n5x0.reopt.iv_product_plus_converter",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::T1.iv:T5.n5x0.reopt.iv_product_plus_converter.class",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-234.5'",
+   "detail": {
+    "hits": [
+     1665
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA plan $-$ no storage   & $-182.4$",
+   "ok": true
+  },
+  {
+   "check": "-234.5 as written",
+   "detail": -234464.53088116646,
+   "id": "ms_written::T1.iv:-234.5",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -390132.15584874153,
+    -390132.15584874153
+   ],
+   "id": "v4_value::T1.v:T5.n5x0.reopt.v_remaining_life_plus_converter",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::T1.v:T5.n5x0.reopt.v_remaining_life_plus_converter.class",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-390.1'",
+   "detail": {
+    "hits": [
+     1665
+    ]
+   },
+   "id": "ms_anchor::main.tex:1~MVA plan $-$ no storage   & $-182.4$",
+   "ok": true
+  },
+  {
+   "check": "-390.1 as written",
+   "detail": -390132.15584874153,
+   "id": "ms_written::T1.v:-390.1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '390.1'",
+   "detail": {
+    "hits": [
+     1650
+    ]
+   },
+   "id": "ms_anchor::main.tex:and 390.1",
+   "ok": true
+  },
+  {
+   "check": "390.1 as written",
+   "detail": -390132.15584874153,
+   "id": "ms_written::T1.v:390.1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+3.5'",
+   "detail": {
+    "hits": [
+     1666
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA $-$ 1~MVA plan     & $+2.7$",
+   "ok": true
+  },
+  {
+   "check": "'+3.5' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 3495.5441794395447
+   },
+   "id": "ms_written::T2.iii:1666:+3.5",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    3495.5441794395447,
+    3495.5441794395447
+   ],
+   "id": "v4_value::T2.iii:T5.pair.reopt.iii_remaining_life",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "unresolved",
+    "|\u0394F| < R",
+    "indistinguishable",
+    "indistinguishable"
+   ],
+   "id": "v4_class::T2.iii:T5.pair.reopt.iii_remaining_life.class",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-10.3'",
+   "detail": {
+    "hits": [
+     1666
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA $-$ 1~MVA plan     & $+2.7$",
+   "ok": true
+  },
+  {
+   "check": "'-10.3' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -10347.028318285942
+   },
+   "id": "ms_written::T2.iv:1666:-10.3",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '10.3'",
+   "detail": {
+    "hits": [
+     1651
+    ]
+   },
+   "id": "ms_anchor::main.tex:favors the larger converter by 9.5",
+   "ok": true
+  },
+  {
+   "check": "'10.3' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -10347.028318285942
+   },
+   "id": "ms_written::T2.iv:1651:10.3",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -10347.028318285942,
+    -10347.028318285942
+   ],
+   "id": "v4_value::T2.iv:T5.pair.reopt.iv_product_plus_converter",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "unresolved",
+    "within 3 k\u20ac of R",
+    "unresolved",
+    "unresolved"
+   ],
+   "id": "v4_class::T2.iv:T5.pair.reopt.iv_product_plus_converter.class",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-9.5'",
+   "detail": {
+    "hits": [
+     1666
+    ]
+   },
+   "id": "ms_anchor::main.tex:1.25~MVA $-$ 1~MVA plan     & $+2.7$",
+   "ok": true
+  },
+  {
+   "check": "'-9.5' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -9519.561120271683
+   },
+   "id": "ms_written::T2.v:1666:-9.5",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '9.5'",
+   "detail": {
+    "hits": [
+     1651
+    ]
+   },
+   "id": "ms_anchor::main.tex:favors the larger converter by 9.5",
+   "ok": true
+  },
+  {
+   "check": "'9.5' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -9519.561120271683
+   },
+   "id": "ms_written::T2.v:1651:9.5",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -9519.561120271683,
+    -9519.561120271683
+   ],
+   "id": "v4_value::T2.v:T5.pair.reopt.v_remaining_life_plus_converter",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "unresolved",
+    "within 3 k\u20ac of R",
+    "unresolved",
+    "unresolved"
+   ],
+   "id": "v4_class::T2.v:T5.pair.reopt.v_remaining_life_plus_converter.class",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-60.0'",
+   "detail": {
+    "hits": [
+     1698
+    ]
+   },
+   "id": "ms_anchor::main.tex:0 & $-60.0$ & $-273.8^{\\text{a}}$",
+   "ok": true
+  },
+  {
+   "check": "'-60.0' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -60019.66355931759
+   },
+   "id": "ms_written::R0.unit:1698:-60.0",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -60019.66355931759,
+    -60019.66355931759
+   ],
+   "id": "v4_value::R0.unit:T6.dF.0.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::R0.unit:T6.class.0.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-273.8'",
+   "detail": {
+    "hits": [
+     1698
+    ]
+   },
+   "id": "ms_anchor::main.tex:0 & $-60.0$ & $-273.8^{\\text{a}}$",
+   "ok": true
+  },
+  {
+   "check": "'-273.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -273784.8539828062
+   },
+   "id": "ms_written::R0.sel:1698:-273.8",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -273784.8539828062,
+    -273784.8539828062
+   ],
+   "id": "v4_value::R0.sel:T6.dF.0.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::R0.sel:T6.class.0.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+23.8'",
+   "detail": {
+    "hits": [
+     1700
+    ]
+   },
+   "id": "ms_anchor::main.tex:5 & $+23.8^{\\text{b}}$ & $-85.7$",
+   "ok": true
+  },
+  {
+   "check": "'+23.8' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 23837.35107088089
+   },
+   "id": "ms_written::R5.unit:1700:+23.8",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    23837.35107088089,
+    23837.35107088089
+   ],
+   "id": "v4_value::R5.unit:T6.dF.5.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "worse",
+    null,
+    "not established (fixed operation)",
+    "not established (fixed operation)"
+   ],
+   "id": "v4_class::R5.unit:T6.class.5.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-85.7'",
+   "detail": {
+    "hits": [
+     1700
+    ]
+   },
+   "id": "ms_anchor::main.tex:5 & $+23.8^{\\text{b}}$ & $-85.7$",
+   "ok": true
+  },
+  {
+   "check": "'-85.7' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -85684.30339097977
+   },
+   "id": "ms_written::R5.sel:1700:-85.7",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -85684.30339097977,
+    -85684.30339097977
+   ],
+   "id": "v4_value::R5.sel:T6.dF.5.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::R5.sel:T6.class.5.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '+59.0'",
+   "detail": {
+    "hits": [
+     1701
+    ]
+   },
+   "id": "ms_anchor::main.tex:8 & $+59.0^{\\text{b}}$ & $-22.7$",
+   "ok": true
+  },
+  {
+   "check": "'+59.0' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 59004.60909700394
+   },
+   "id": "ms_written::R8.unit:1701:+59.0",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    59004.60909700394,
+    59004.60909700394
+   ],
+   "id": "v4_value::R8.unit:T6.dF.8.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "worse",
+    null,
+    "not established (fixed operation)",
+    "not established (fixed operation)"
+   ],
+   "id": "v4_class::R8.unit:T6.class.8.n7_y2025_p0.25_e1",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '-22.7'",
+   "detail": {
+    "hits": [
+     1701
+    ]
+   },
+   "id": "ms_anchor::main.tex:8 & $+59.0^{\\text{b}}$ & $-22.7$",
+   "ok": true
+  },
+  {
+   "check": "'-22.7' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": -22747.985558390617
+   },
+   "id": "ms_written::R8.sel:1701:-22.7",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    -22747.985558390617,
+    -22747.985558390617
+   ],
+   "id": "v4_value::R8.sel:T6.dF.8.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "S8 class equals the tables v4 class (manuscript terms)",
+   "detail": [
+    "improver",
+    null,
+    "improvement",
+    "improvement"
+   ],
+   "id": "v4_class::R8.sel:T6.class.8.n5_y2030_p1_e4",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '2.2'",
+   "detail": {
+    "hits": [
+     2146
+    ]
+   },
+   "id": "ms_anchor::main.tex:The corresponding priced residual differ",
+   "ok": true
+  },
+  {
+   "check": "'2.2' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 2172.7839778738803
+   },
+   "id": "ms_written::A1:2146:2.2",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '17.49'",
+   "detail": {
+    "hits": [
+     2152
+    ]
+   },
+   "id": "ms_anchor::main.tex:This gives $\\varepsilon^{\\text{F}} = 17.",
+   "ok": true
+  },
+  {
+   "check": "'17.49' as written agrees with the record value",
+   "detail": {
+    "unit": "keur",
+    "value": 17494.04935669899
+   },
+   "id": "ms_written::A2:2152:17.49",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '16.7'",
+   "detail": {
+    "hits": [
+     2244
+    ]
+   },
+   "id": "ms_anchor::main.tex:The coordinated costs exceed the central",
+   "ok": true
+  },
+  {
+   "check": "'16.7' as written agrees with the record value",
+   "detail": {
+    "unit": "eur",
+    "value": 16.709244713187218
+   },
+   "id": "ms_written::C1:2244:16.7",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '2\\\\times10^{-7}'",
+   "detail": {
+    "hits": [
+     2244
+    ]
+   },
+   "id": "ms_anchor::main.tex:relative to the centralized cost of each",
+   "ok": true
+  },
+  {
+   "check": "relative difference 2.096e-07 written as 2\\times10^{-7}",
+   "detail": [
+    "2\\times10^{-7}",
+    "2\\times10^{-7}"
+   ],
+   "id": "ms_quantity::C1_relative",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '114.7'",
+   "detail": {
+    "hits": [
+     2244
+    ]
+   },
+   "id": "ms_anchor::main.tex:The coordinated costs exceed the central",
+   "ok": true
+  },
+  {
+   "check": "'114.7' as written agrees with the record value",
+   "detail": {
+    "unit": "eur",
+    "value": 114.74030991643667
+   },
+   "id": "ms_written::C2:2244:114.7",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '2\\\\times10^{-6}'",
+   "detail": {
+    "hits": [
+     2244
+    ]
+   },
+   "id": "ms_anchor::main.tex:relative to the centralized cost of each",
+   "ok": true
+  },
+  {
+   "check": "relative difference 2.009e-06 written as 2\\times10^{-6}",
+   "detail": [
+    "2\\times10^{-6}",
+    "2\\times10^{-6}"
+   ],
+   "id": "ms_quantity::C2_relative",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '0.12'",
+   "detail": {
+    "hits": [
+     2245
+    ]
+   },
+   "id": "ms_anchor::main.tex:the four representative days of 2025 agr",
+   "ok": true
+  },
+  {
+   "check": "'0.12' as written agrees with the record value",
+   "detail": {
+    "unit": "eur",
+    "value": 0.12454068881925195
+   },
+   "id": "ms_written::C3:2245:0.12",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '3.3'",
+   "detail": {
+    "hits": [
+     1685
+    ]
+   },
+   "id": "ms_anchor::main.tex:its break-even rate is at least 3.3",
+   "ok": true
+  },
+  {
+   "check": "'3.3' as written agrees with the record value",
+   "detail": {
+    "unit": "pct",
+    "value": 3.335206026955373
+   },
+   "id": "ms_written::R.be:1685:3.3",
+   "ok": true
+  },
+  {
+   "check": "S8 value equals the tables v4 cell",
+   "detail": [
+    3.335206026955373,
+    3.335206026955373
+   ],
+   "id": "v4_value::R.be:T6.be.unit_minus_x0.pct",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '110'",
+   "detail": {
+    "hits": [
+     2145
+    ]
+   },
+   "id": "ms_anchor::main.tex:the largest interface mismatch settles a",
+   "ok": true
+  },
+  {
+   "check": "'110' as written at line 2145 agrees with the evaluation record",
+   "detail": {
+    "unit": "kw",
+    "value": 110.13790398972034
+   },
+   "id": "ms_quantity::sp_mismatch_max_low",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '124'",
+   "detail": {
+    "hits": [
+     2145
+    ]
+   },
+   "id": "ms_anchor::main.tex:the largest interface mismatch settles a",
+   "ok": true
+  },
+  {
+   "check": "'124' as written at line 2145 agrees with the evaluation record",
+   "detail": {
+    "unit": "kw",
+    "value": 124.3724692703374
+   },
+   "id": "ms_quantity::sp_mismatch_max_high",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '2.6'",
+   "detail": {
+    "hits": [
+     2145
+    ]
+   },
+   "id": "ms_anchor::main.tex:root-mean-square value over all blocks, ",
+   "ok": true
+  },
+  {
+   "check": "'2.6' as written at line 2145 agrees with the evaluation record",
+   "detail": {
+    "unit": "kw",
+    "value": 2.5579166099519397
+   },
+   "id": "ms_quantity::sp_mismatch_rms_low",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '3.8'",
+   "detail": {
+    "hits": [
+     2145
+    ]
+   },
+   "id": "ms_anchor::main.tex:root-mean-square value over all blocks, ",
+   "ok": true
+  },
+  {
+   "check": "'3.8' as written at line 2145 agrees with the evaluation record",
+   "detail": {
+    "unit": "kw",
+    "value": 3.8470394724207444
+   },
+   "id": "ms_quantity::sp_mismatch_rms_high",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value '1.9'",
+   "detail": {
+    "hits": [
+     1632
+    ]
+   },
+   "id": "ms_anchor::main.tex:The evaluation of the selected plan has ",
+   "ok": true
+  },
+  {
+   "check": "'1.9' as written at line 1632 agrees with the evaluation record",
+   "detail": {
+    "unit": "keur",
+    "value": 1893.413985133171
+   },
+   "id": "ms_quantity::sp_selected_nu",
+   "ok": true
+  },
+  {
+   "check": "anchor found once at 15a7c1d with the written value 'node~5'",
+   "detail": {
+    "hits": [
+     2145
+    ]
+   },
+   "id": "ms_anchor::main.tex:the largest interface mismatch settles a",
+   "ok": true
+  },
+  {
+   "check": "largest mismatch in the DN at node 5 in all three evaluations",
+   "detail": [
+    5
+   ],
+   "id": "ms_quantity::sp_mismatch_node",
+   "ok": true
+  },
+  {
+   "check": "every column of S8_pairwise_comparisons.csv is described",
+   "detail": [],
+   "id": "csv_cols_described::S8_pairwise_comparisons.csv",
+   "ok": true
+  },
+  {
+   "check": "every non-empty cell of S8_pairwise_comparisons.csv has a provenance entry",
+   "detail": [],
+   "id": "csv_cells_provenanced::S8_pairwise_comparisons.csv",
+   "ok": true
+  },
+  {
+   "check": "fragment starts with \\section{",
+   "detail": null,
+   "id": "fragment_starts_with_section::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "no hard-coded \"Table S<n>\"",
+   "detail": null,
+   "id": "no_hard_coded_table_number::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "fragment starts with \\section{",
+   "detail": null,
+   "id": "fragment_starts_with_section::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "no hard-coded \"Table S<n>\"",
+   "detail": null,
+   "id": "no_hard_coded_table_number::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "fragment starts with \\section{",
+   "detail": null,
+   "id": "fragment_starts_with_section::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "no hard-coded \"Table S<n>\"",
+   "detail": null,
+   "id": "no_hard_coded_table_number::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "fragment starts with \\section{",
+   "detail": null,
+   "id": "fragment_starts_with_section::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "no hard-coded \"Table S<n>\"",
+   "detail": null,
+   "id": "no_hard_coded_table_number::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "the scanner flags every planted forbidden string",
+   "detail": [],
+   "id": "terminology_negative_control",
+   "ok": true
+  },
+  {
+   "check": "no internal code name, plan code, key, path, function name or ruling reference in any LaTeX or CSV output",
+   "detail": {},
+   "id": "terminology_scan",
+   "ok": true
+  },
+  {
+   "check": "tectonic compiles the four fragments: exit 0, zero LaTeX errors, no undefined reference",
+   "detail": {
+    "exit_code": 0,
+    "latex_errors": 0,
+    "note": "wrapper: article class + the allowed packages only; \\euro comes from the fragments (\\providecommand to \\texteuro)",
+    "overfull_hbox_pt": [],
+    "pages": [
+     "17"
+    ],
+    "tectonic": "Tectonic 0.17.0",
+    "undefined_references": [],
+    "wrapper_sha256": "22af3a5a0bc06e520a6b51405a96eba1d81091d39d682c0c30ff5f6972acbbe0"
+   },
+   "id": "compile_test",
+   "ok": true
+  },
+  {
+   "check": "SolveProfileGuard verified at 0 solves; pickle blocked and never called",
+   "detail": {
+    "guard": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "pickle": {
+     "load": 0,
+     "loads": 0
+    }
+   },
+   "id": "zero_solves",
+   "ok": true
+  }
+ ],
+ "n_checks": 761,
+ "n_ok": 761,
+ "schema": "supplement_v6_results_checks_v1",
+ "summary": {
+  "compile_test": {
+   "exit_code": 0,
+   "latex_errors": 0,
+   "note": "wrapper: article class + the allowed packages only; \\euro comes from the fragments (\\providecommand to \\texteuro)",
+   "overfull_hbox_pt": [],
+   "pages": [
+    "17"
+   ],
+   "tectonic": "Tectonic 0.17.0",
+   "undefined_references": [],
+   "wrapper_sha256": "22af3a5a0bc06e520a6b51405a96eba1d81091d39d682c0c30ff5f6972acbbe0"
+  },
+  "s6_rows": {
+   "1.0": 22,
+   "2.0": 22
+  },
+  "s7_by_family": {
+   "Expected-profile|aging|2.0": 2,
+   "Expected-profile|confirm1|1.0": 5,
+   "Expected-profile|ladder|1.5": 5,
+   "Expected-profile|ladder|3.0": 5,
+   "Expected-profile|nocredit|2.0": 5,
+   "Expected-profile|pilot|2.0": 7,
+   "Expected-profile|search1|1.0": 3,
+   "Expected-profile|search2|2.0": 31,
+   "Scenario set|sp|2.0": 3
+  },
+  "s7_rows": 66,
+  "s8_by_section": {
+   "Abstract": 3,
+   "Conclusions": 3,
+   "Effect of Battery Degradation": 9,
+   "Effect of Battery Degradation (table)": 6,
+   "Evaluation Under Operational Uncertainty": 9,
+   "Evaluation Under Operational Uncertainty (table)": 6,
+   "Flexibility Prices and Selected Plan": 13,
+   "Flexibility Prices and Selected Plan (table)": 19,
+   "Highlights": 2,
+   "Numerical Acceptance and Comparison Criteria": 2,
+   "Numerical Record": 3,
+   "Terminal Value and Discount Rate": 5,
+   "Terminal Value and Discount Rate (table)": 18,
+   "Value of Coordination": 6,
+   "Value of Coordination (table)": 6
+  },
+  "s8_n": 80
+ }
+}

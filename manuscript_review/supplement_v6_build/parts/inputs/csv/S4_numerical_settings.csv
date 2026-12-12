@@ -1,0 +1,35 @@
+row,group,symbol,setting,expected_profile,scenario_set
+1,Interior-point solver,,Solver,IPOPT 3.14.18 through Pyomo 6.9.5,IPOPT 3.14.18 through Pyomo 6.9.5
+2,Interior-point solver,,Linear solver (CoinHSL 2023.11.17),MA97 (network models); MA57 (shared ESS agents),MA97 (network models); MA57 (shared ESS agents)
+3,Interior-point solver,,Network models: convergence tolerance,1e-5,1e-5
+4,Interior-point solver,,Network models: acceptable tolerance,1e-4 after 5 iterations,1e-4 after 5 iterations
+5,Interior-point solver,,Network models: complementarity tolerance,TN 5e-4; DNs 1e-4 (solver default),TN 5e-4; DNs 1e-4 (solver default)
+6,Interior-point solver,,Network models: complementarity tolerance in cycles following a cycle that satisfies the residual test,1e-6 (all network models),1e-6 (all network models)
+7,Interior-point solver,,Iteration limit per solve,500 (network models and shared ESS agents),500 (network models and shared ESS agents)
+8,Interior-point solver,,Network models: initial-point bound push and fraction (also for slacks),TN 1e-6; DNs 1e-5,TN 1e-6; DNs 1e-5
+9,Interior-point solver,,Shared ESS agents: convergence and acceptable tolerances,1e-10; 1e-9 after 5 iterations,1e-10; 1e-9 after 5 iterations
+10,Interior-point solver,,Retry of a failed local solve,"Cold start on an iteration-limit, infeasibility or solver-error termination: TN acceptable tolerance 1e-4 after 1 iteration; DNs primary settings; shared ESS agents acceptable tolerance 1e-9 after 1 iteration. If the retry fails in the same way, a second cold start with the adaptive barrier-parameter update","Cold start on an iteration-limit, infeasibility or solver-error termination: TN acceptable tolerance 1e-4 after 1 iteration; DNs primary settings; shared ESS agents acceptable tolerance 1e-9 after 1 iteration. If the retry fails in the same way, a second cold start with the adaptive barrier-parameter update"
+11,Normalization,sigma,Common objective scale,93635360.0,93635360.0
+12,Normalization,w_yd,Median block weight over the TN and DN models,412.10751847261173,412.10751847261173
+13,Normalization,kappa_E,"Scale of the shared ESS agents' consensus terms, sigma / median w_yd",227210.9966521344,227210.9966521344
+14,Normalization,S_ref,Reference converter rating (storage powers divided by 2 S_ref),2.5 MVA,2.5 MVA
+15,Normalization,R_I_i,Interface-transformer rating of the DN at TN node i (p.u. on the 100 MVA TN base),node 5: 200 MVA (2 p.u.); node 7: 100 MVA (1 p.u.); node 9: 150 MVA (1.5 p.u.),node 5: 200 MVA (2 p.u.); node 7: 100 MVA (1 p.u.); node 9: 150 MVA (1.5 p.u.)
+16,Penalties and adaptation,"rho_V, rho_PF, rho_E",Initial penalties (all agents),"0.0077, 0.198, 0.01; pilot evaluations for eps_F also with all initial penalties multiplied by 0.5 and by 2","0.0077, 0.198, 0.01"
+17,Penalties and adaptation,,Residual balancing: ratio of normalized residuals that triggers a change,5 (3 for decreasing rho_PF),5 (3 for decreasing rho_PF)
+18,Penalties and adaptation,,Residual balancing: multiplication or division factor; penalty bounds,"1.5; [1e-4, 1e4]","1.5; [1e-4, 1e4]"
+19,Penalties and adaptation,,End of adaptation,per channel after 10 cycles without change; all channels at cycle 200,per channel after 10 cycles without change; all channels at cycle 200
+20,Penalties and adaptation,,Storage channel,penalty held at its initial value until its dual residual is below its tolerance for 5 consecutive cycles,penalty held at its initial value until its dual residual is below its tolerance for 5 consecutive cycles
+21,Residual test and stopping,"eps_abs, eps_rel",Absolute and relative residual tolerances,"1e-5, 1e-4","1e-5, 1e-4"
+22,Residual test and stopping,,Stopping rule,10 consecutive cycles satisfying the residual test (evaluations that classify search neighbors),not used
+23,Residual test and stopping,,Cycle limit; evaluations for acceptance and reporting,300 cycles; acceptance and reported evaluations run all 300 cycles with the stopping rule disabled,"300 cycles, all evaluations with the stopping rule disabled"
+24,Residual test and stopping,,Type-II Anderson acceleration,"memory 5, regularization 1e-10; history kept when a step is rejected",not used
+25,Residual test and stopping,"R, eps_F",Comparison resolution; error allowance at the stopping-rule depth,10 kEUR; 17.49 kEUR,10 kEUR; not used
+26,Residual test and stopping,tau_Cl,Acceptance limits: interface active-power mismatch; shared ESS slacks; network closure slacks,12.5 kW; 1e-5 MW or MVAr; tau_Cl = 1e-5 p.u. of the 100 MVA block base,not applied
+27,Storage-model numerical settings,eps_C,Tolerance of the normalized complementarity condition (network models and cohort rows of the shared ESS agents),1e-4,1e-4
+28,Storage-model numerical settings,eps_Cl,"Bound of the daily closure slacks in the network models, as a fraction of E_Av",0.05 (plus 1e-5 p.u.),0.05 (plus 1e-5 p.u.)
+29,Storage-model numerical settings,c_Cl,Price of the daily closure slacks in the network models,1000.0 EUR/MWh,1000.0 EUR/MWh
+30,Storage-model numerical settings,c_sigma,"Penalty of the shared ESS agents' slacks, per MW or MVAr and interval",10000,10000
+31,Storage-model numerical settings,eps_E,"Throughput weight of the shared ESS agents, per MW of charging or discharging and interval",1e-5,1e-5
+32,Scenario-wise coupling,omega_s,Scenarios and probabilities,1 (expected profiles),3 market x 3 operation scenarios; omega_s = 1/9
+33,Scenario-wise coupling,,Interface consensus channels,voltage; active and reactive exchange,voltage of each scenario; active and reactive commitment; active and reactive deviation of each scenario; scenario terms weighted by omega_s
+34,Scenario-wise coupling,,Penalties of the interface channels,"rho_V, rho_PF","the same rho_V and rho_PF for all scenarios, commitments and deviations; one adaptation per channel, on the combined residual r^2 = rbar^2 + sum_s omega_s r_s^2"

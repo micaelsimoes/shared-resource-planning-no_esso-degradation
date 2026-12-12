@@ -1,0 +1,2406 @@
+{
+ "K": 300,
+ "R": 10000.0,
+ "all_checks_ok": true,
+ "checks": [
+  {
+   "check": "SP x0 evaluator output: all_checks_ok",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "SP n5 evaluator output: all_checks_ok",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "SP n7 evaluator output: all_checks_ok",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "all three runs at the same cap K and frozen spec",
+   "detail": {
+    "n5": 300,
+    "n7": 300,
+    "x0": 300
+   },
+   "ok": true
+  },
+  {
+   "check": "n7 instance is n7_y2025_p0.25_e1 (staged plan node 7, 2025, 0.25 MVA / 1 MWh, nothing else)",
+   "detail": {
+    "5": {
+     "2025": [
+      0.0,
+      0.0
+     ],
+     "2030": [
+      0.0,
+      0.0
+     ],
+     "2035": [
+      0.0,
+      0.0
+     ]
+    },
+    "7": {
+     "2025": [
+      0.25,
+      1.0
+     ],
+     "2030": [
+      0.0,
+      0.0
+     ],
+     "2035": [
+      0.0,
+      0.0
+     ]
+    },
+    "9": {
+     "2025": [
+      0.0,
+      0.0
+     ],
+     "2030": [
+      0.0,
+      0.0
+     ],
+     "2035": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "check": "SP x0: breakdown F == evaluator F_K",
+   "detail": [
+    808187368.2342727,
+    808187368.2342727
+   ],
+   "ok": true
+  },
+  {
+   "check": "SP n5: breakdown F == evaluator F_K",
+   "detail": [
+    808024388.6102808,
+    808024388.6102808
+   ],
+   "ok": true
+  },
+  {
+   "check": "SP n7: breakdown F == evaluator F_K",
+   "detail": [
+    808177340.799847,
+    808177340.799847
+   ],
+   "ok": true
+  },
+  {
+   "check": "SP n5_minus_x0: dF == dI + dgross - dTV (identity tolerance)",
+   "detail": [
+    4.825415089726448e-08,
+    1.1484506602755735e-05
+   ],
+   "ok": true
+  },
+  {
+   "check": "EV n5_minus_x0: dF == dI + dgross - dTV (identity tolerance)",
+   "detail": [
+    4.147295840084553e-08,
+    1.1538751890110991e-05
+   ],
+   "ok": true
+  },
+  {
+   "check": "EV n5_minus_x0 reproduces the reported -182,404.11",
+   "detail": -182404.10968244076,
+   "ok": true
+  },
+  {
+   "check": "SP n7_minus_x0: dF == dI + dgross - dTV (identity tolerance)",
+   "detail": [
+    2.3283064365386963e-09,
+    1.1484962023431817e-05
+   ],
+   "ok": true
+  },
+  {
+   "check": "EV n7_minus_x0: dF == dI + dgross - dTV (identity tolerance)",
+   "detail": [
+    2.3283064365386963e-09,
+    1.15391669147179e-05
+   ],
+   "ok": true
+  },
+  {
+   "check": "EV n7_minus_x0 reproduces the reported -21,851.61",
+   "detail": -21851.60880291462,
+   "ok": true
+  },
+  {
+   "check": "SP n7_minus_n5: dF == dI + dgross - dTV (identity tolerance)",
+   "detail": [
+    4.5925844460725784e-08,
+    1.1484435353548839e-05
+   ],
+   "ok": true
+  },
+  {
+   "check": "EV n7_minus_n5: dF == dI + dgross - dTV (identity tolerance)",
+   "detail": [
+    4.3801264837384224e-08,
+    1.1538596625091994e-05
+   ],
+   "ok": true
+  },
+  {
+   "check": "SP n5 - x0 reproduces the run-2 comparison dF_SP exactly",
+   "detail": [
+    -162979.62399196625,
+    -162979.62399196625
+   ],
+   "ok": true
+  },
+  {
+   "check": "SP pair closure: (n7 - x0) - (n5 - x0) == (n7 - n5) to identity tolerance",
+   "detail": null,
+   "ok": true
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == []",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": {
+    "load": 0,
+    "loads": 0
+   },
+   "ok": true
+  }
+ ],
+ "convergence": {
+  "n5_y2030_p1_e4": {
+   "esso_recovery_events": 0,
+   "esso_recovery_events_evaluator": 0,
+   "first_converged_cycle": 179,
+   "ipopt_exits_by_attempt": {
+    "primary|Maximum Number of Iterations Exceeded.": 48,
+    "primary|Optimal Solution Found.": 14393,
+    "primary|Solved To Acceptable Level.": 7,
+    "recovery_tier2|Optimal Solution Found.": 2,
+    "recovery|Maximum Number of Iterations Exceeded.": 2,
+    "recovery|Optimal Solution Found.": 38,
+    "recovery|Solved To Acceptable Level.": 8
+   },
+   "ipopt_non_optimal_in_tail_active_rounds": 8,
+   "ipopt_non_optimal_located": {
+    "DSO5|2030|Autumn|primary|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 1,
+     "rounds": [
+      102
+     ]
+    },
+    "DSO5|2030|Spring|primary|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 2,
+     "rounds": [
+      25,
+      155
+     ]
+    },
+    "DSO5|2030|Spring|primary|Maximum Number of Iterations Exceeded.|1e-06": {
+     "n": 3,
+     "rounds": [
+      182,
+      205,
+      265
+     ]
+    },
+    "DSO5|2030|Spring|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "DSO5|2030|Summer|primary|Maximum Number of Iterations Exceeded.|1e-06": {
+     "n": 2,
+     "rounds": [
+      201,
+      269
+     ]
+    },
+    "DSO5|2030|Summer|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "DSO5|2035|Autumn|primary|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 27,
+     "rounds": [
+      36,
+      44,
+      50,
+      63,
+      65,
+      68,
+      69,
+      130,
+      131,
+      132,
+      133,
+      134,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      153
+     ]
+    },
+    "DSO5|2035|Autumn|primary|Maximum Number of Iterations Exceeded.|1e-06": {
+     "n": 1,
+     "rounds": [
+      202
+     ]
+    },
+    "DSO5|2035|Autumn|recovery|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 1,
+     "rounds": [
+      65
+     ]
+    },
+    "DSO5|2035|Spring|primary|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 1,
+     "rounds": [
+      15
+     ]
+    },
+    "DSO5|2035|Spring|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "DSO5|2035|Winter|primary|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 2,
+     "rounds": [
+      15,
+      30
+     ]
+    },
+    "TSO|2030|Autumn|primary|Solved To Acceptable Level.|0.0005": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "TSO|2030|Summer|primary|Solved To Acceptable Level.|0.0005": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "TSO|2030|Winter|primary|Maximum Number of Iterations Exceeded.|0.0005": {
+     "n": 1,
+     "rounds": [
+      46
+     ]
+    },
+    "TSO|2030|Winter|primary|Solved To Acceptable Level.|0.0005": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "TSO|2030|Winter|recovery|Solved To Acceptable Level.|0.0005": {
+     "n": 1,
+     "rounds": [
+      46
+     ]
+    },
+    "TSO|2035|Autumn|primary|Maximum Number of Iterations Exceeded.|0.0005": {
+     "n": 2,
+     "rounds": [
+      61,
+      78
+     ]
+    },
+    "TSO|2035|Autumn|primary|Maximum Number of Iterations Exceeded.|1e-06": {
+     "n": 1,
+     "rounds": [
+      284
+     ]
+    },
+    "TSO|2035|Autumn|recovery|Solved To Acceptable Level.|0.0005": {
+     "n": 2,
+     "rounds": [
+      61,
+      78
+     ]
+    },
+    "TSO|2035|Autumn|recovery|Solved To Acceptable Level.|1e-06": {
+     "n": 1,
+     "rounds": [
+      284
+     ]
+    },
+    "TSO|2035|Spring|primary|Maximum Number of Iterations Exceeded.|0.0005": {
+     "n": 2,
+     "rounds": [
+      14,
+      21
+     ]
+    },
+    "TSO|2035|Spring|primary|Solved To Acceptable Level.|0.0005": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "TSO|2035|Spring|recovery|Maximum Number of Iterations Exceeded.|0.0005": {
+     "n": 1,
+     "rounds": [
+      21
+     ]
+    },
+    "TSO|2035|Spring|recovery|Solved To Acceptable Level.|0.0005": {
+     "n": 1,
+     "rounds": [
+      14
+     ]
+    },
+    "TSO|2035|Winter|primary|Maximum Number of Iterations Exceeded.|0.0005": {
+     "n": 3,
+     "rounds": [
+      16,
+      52,
+      61
+     ]
+    },
+    "TSO|2035|Winter|recovery|Solved To Acceptable Level.|0.0005": {
+     "n": 3,
+     "rounds": [
+      16,
+      52,
+      61
+     ]
+    }
+   },
+   "lapses_cycle_convergence_false_after_first": [
+    284,
+    285
+   ],
+   "local_solve_failures": 0,
+   "network_failures": {
+    "by_agent_node_year_day_class": {
+     "DSO|5|2030|Autumn|recovered_tier1": {
+      "cycles": [
+       102
+      ],
+      "n": 1
+     },
+     "DSO|5|2030|Spring|recovered_tier1": {
+      "cycles": [
+       25,
+       155,
+       182,
+       205,
+       265
+      ],
+      "n": 5
+     },
+     "DSO|5|2030|Summer|recovered_tier1": {
+      "cycles": [
+       201,
+       269
+      ],
+      "n": 2
+     },
+     "DSO|5|2035|Autumn|recovered_tier1": {
+      "cycles": [
+       36,
+       44,
+       50,
+       63,
+       68,
+       69,
+       130,
+       131,
+       132,
+       133,
+       134,
+       136,
+       137,
+       138,
+       139,
+       140,
+       141,
+       142,
+       143,
+       144,
+       145,
+       146,
+       147,
+       148,
+       149,
+       153,
+       202
+      ],
+      "n": 27
+     },
+     "DSO|5|2035|Autumn|recovered_tier2": {
+      "cycles": [
+       65
+      ],
+      "n": 1
+     },
+     "DSO|5|2035|Spring|recovered_tier1": {
+      "cycles": [
+       15
+      ],
+      "n": 1
+     },
+     "DSO|5|2035|Winter|recovered_tier1": {
+      "cycles": [
+       15,
+       30
+      ],
+      "n": 2
+     },
+     "TSO|None|2030|Winter|recovered_tier1": {
+      "cycles": [
+       46
+      ],
+      "n": 1
+     },
+     "TSO|None|2035|Autumn|recovered_tier1": {
+      "cycles": [
+       61,
+       78,
+       284
+      ],
+      "n": 3
+     },
+     "TSO|None|2035|Spring|recovered_tier1": {
+      "cycles": [
+       14
+      ],
+      "n": 1
+     },
+     "TSO|None|2035|Spring|recovered_tier2": {
+      "cycles": [
+       21
+      ],
+      "n": 1
+     },
+     "TSO|None|2035|Winter|recovered_tier1": {
+      "cycles": [
+       16,
+       52,
+       61
+      ],
+      "n": 3
+     }
+    },
+    "classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 48,
+     "recovered_tier1": 46,
+     "recovered_tier2": 2,
+     "unrecovered": 0
+    },
+    "n_events": 48,
+    "primary_terminations": [
+     "maxIterations"
+    ]
+   },
+   "solve_profile": {
+    "base_solves": 15351,
+    "expected_solves": 15401,
+    "identity_holds": true,
+    "retry_solves_credited": 50
+   },
+   "solve_profile_observed": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 15401,
+    "permitted_solve": 15401
+   },
+   "streak_resets_after_convergence": [
+    284
+   ],
+   "tail_active_contiguous_to_K": false,
+   "tail_first_active_cycle": 180,
+   "tail_n_active_cycles": 119
+  },
+  "n7_y2025_p0.25_e1": {
+   "esso_recovery_events": 0,
+   "esso_recovery_events_evaluator": 0,
+   "first_converged_cycle": 211,
+   "ipopt_exits_by_attempt": {
+    "primary|Maximum Number of Iterations Exceeded.": 5,
+    "primary|Optimal Solution Found.": 14369,
+    "primary|Solved To Acceptable Level.": 74,
+    "recovery|Optimal Solution Found.": 5
+   },
+   "ipopt_non_optimal_in_tail_active_rounds": 61,
+   "ipopt_non_optimal_located": {
+    "DSO7|2025|Autumn|primary|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 1,
+     "rounds": [
+      21
+     ]
+    },
+    "DSO7|2025|Spring|primary|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 1,
+     "rounds": [
+      17
+     ]
+    },
+    "DSO7|2025|Spring|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 2,
+     "rounds": [
+      0,
+      1
+     ]
+    },
+    "DSO7|2025|Summer|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "DSO7|2025|Winter|primary|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 1,
+     "rounds": [
+      17
+     ]
+    },
+    "DSO7|2025|Winter|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "DSO7|2030|Autumn|primary|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 1,
+     "rounds": [
+      15
+     ]
+    },
+    "DSO7|2030|Spring|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "DSO7|2030|Winter|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "DSO7|2035|Autumn|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 2,
+     "rounds": [
+      0,
+      2
+     ]
+    },
+    "DSO7|2035|Autumn|primary|Solved To Acceptable Level.|1e-06": {
+     "n": 34,
+     "rounds": [
+      217,
+      220,
+      222,
+      223,
+      225,
+      226,
+      227,
+      228,
+      229,
+      232,
+      239,
+      240,
+      244,
+      246,
+      247,
+      249,
+      250,
+      251,
+      254,
+      255,
+      261,
+      262,
+      275,
+      276,
+      277,
+      281,
+      282,
+      284,
+      285,
+      287,
+      288,
+      297,
+      299,
+      300
+     ]
+    },
+    "DSO7|2035|Spring|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 1,
+     "rounds": [
+      80
+     ]
+    },
+    "DSO7|2035|Spring|primary|Solved To Acceptable Level.|1e-06": {
+     "n": 27,
+     "rounds": [
+      212,
+      213,
+      216,
+      220,
+      222,
+      224,
+      231,
+      232,
+      234,
+      242,
+      243,
+      244,
+      245,
+      249,
+      251,
+      255,
+      259,
+      260,
+      263,
+      264,
+      265,
+      266,
+      267,
+      272,
+      273,
+      281,
+      299
+     ]
+    },
+    "DSO7|2035|Summer|primary|Maximum Number of Iterations Exceeded.|0.0001": {
+     "n": 1,
+     "rounds": [
+      14
+     ]
+    },
+    "DSO7|2035|Winter|primary|Solved To Acceptable Level.|0.0001": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "TSO|2030|Autumn|primary|Solved To Acceptable Level.|0.0005": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "TSO|2030|Winter|primary|Solved To Acceptable Level.|0.0005": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    },
+    "TSO|2035|Spring|primary|Solved To Acceptable Level.|0.0005": {
+     "n": 1,
+     "rounds": [
+      0
+     ]
+    }
+   },
+   "lapses_cycle_convergence_false_after_first": [],
+   "local_solve_failures": 0,
+   "network_failures": {
+    "by_agent_node_year_day_class": {
+     "DSO|7|2025|Autumn|recovered_tier1": {
+      "cycles": [
+       21
+      ],
+      "n": 1
+     },
+     "DSO|7|2025|Spring|recovered_tier1": {
+      "cycles": [
+       17
+      ],
+      "n": 1
+     },
+     "DSO|7|2025|Winter|recovered_tier1": {
+      "cycles": [
+       17
+      ],
+      "n": 1
+     },
+     "DSO|7|2030|Autumn|recovered_tier1": {
+      "cycles": [
+       15
+      ],
+      "n": 1
+     },
+     "DSO|7|2035|Summer|recovered_tier1": {
+      "cycles": [
+       14
+      ],
+      "n": 1
+     }
+    },
+    "classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 5,
+     "recovered_tier1": 5,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "n_events": 5,
+    "primary_terminations": [
+     "maxIterations"
+    ]
+   },
+   "solve_profile": {
+    "base_solves": 15351,
+    "expected_solves": 15356,
+    "identity_holds": true,
+    "retry_solves_credited": 5
+   },
+   "solve_profile_observed": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 15356,
+    "permitted_solve": 15356
+   },
+   "streak_resets_after_convergence": [],
+   "tail_active_contiguous_to_K": true,
+   "tail_first_active_cycle": 212,
+   "tail_n_active_cycles": 89
+  },
+  "x0": {
+   "esso_recovery_events": 0,
+   "esso_recovery_events_evaluator": 0,
+   "first_converged_cycle": 200,
+   "ipopt_exits_by_attempt": {
+    "primary|Optimal Solution Found.": 14448
+   },
+   "ipopt_non_optimal_in_tail_active_rounds": 0,
+   "ipopt_non_optimal_located": {},
+   "lapses_cycle_convergence_false_after_first": [],
+   "local_solve_failures": 0,
+   "network_failures": {
+    "by_agent_node_year_day_class": {},
+    "classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 0,
+     "recovered_tier1": 0,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "n_events": 0,
+    "primary_terminations": []
+   },
+   "solve_profile": {
+    "base_solves": 15351,
+    "expected_solves": 15351,
+    "identity_holds": true,
+    "retry_solves_credited": 0
+   },
+   "solve_profile_observed": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 15351,
+    "permitted_solve": 15351
+   },
+   "streak_resets_after_convergence": [],
+   "tail_active_contiguous_to_K": true,
+   "tail_first_active_cycle": 201,
+   "tail_n_active_cycles": 100
+  }
+ },
+ "finished_utc": "2026-12-03T07:40:08.574977+00:00",
+ "formulas": "P5.15 S56 run-3 evaluation -- the SP n7 COMPARISON: zero-solve scoring of the run-3 predictions M1-M7, the two\nwithin-SP results dF_SP(n7_y2025_p0.25_e1 - x0) and dF_SP(n7_y2025_p0.25_e1 - n5_y2030_p1_e4) with their resolution and\ndecomposition (EV pairs beside), the three-run SP table (x0, n5_y2030_p1_e4, n7_y2025_p0.25_e1) and the SP vs EV dF\ntable. Read-only on every input; writes only --out (a NEW directory; refuses when it exists).\n\nWhy a separate script: the committed SP evaluator `p515_s56_sp_eval.py` (f0a01f40) evaluates ONE run and scores the\nP1-P8 schema; the run-3 predictions use the M1-M7 schema (`sp2x_v2_predictions_n7_v1.json`) and the results are\ndifferences of runs. The run-2 comparison `p515_s56_sp_n5_compare.py` (97e2b3c7) is hard-wired to the n5 - x0 pair and\nthe n7 re-pricing; this script extends its formulas to any pair of the three runs. Its helpers `run_levels`, `delta`\nand `slope` are carried over with the same formulas (not imported: importing that module would install a second\nSolveProfileGuard and a second pickle block at import time). The evaluator ran unchanged on n7\n(`sp2x_v1/eval_n7_y2025_p0.25_e1/`).\n\nINPUTS (relative to the repository root; each listed with bytes and sha256 in the output):\n  SP evaluator outputs   sp2x_v1/eval_x0/sp_eval.json, sp2x_v1/eval_n5_y2030_p1_e4/sp_eval.json,\n                         sp2x_v1/eval_n7_y2025_p0.25_e1/sp_eval.json\n  SP eval dirs           <sp2x_v1>/<instance.eval_dir_rel>/ s56_cost_breakdown.json, component_levels_terminal.json,\n                         network_failures_s39_D.jsonl, network_ipopt_solve_records.jsonl, esso_recovery_events_s39_D.jsonl\n  EV settled (beside)    x0: pilot_ev_v1 launch_001 x0_i1 (F_set 812,007,610.45); n5: phase2x_ev_v2 launch_006\n                         n5_y2030_p1_e4 settled (dF_EV -182,404.11); n7: pilot_ev_v1 launch_001 unit_i1 (the settled\n                         record of the reference unit, dF_EV -21,851.61; P5_15_S56_PHASE2X_REPORT.md section 3)\n  predictions            sp2x_v1/sp2x_v2_predictions_n7_v1.json (Planner, recorded before the n7 launch)\n  run-2 comparison       sp2x_v1/compare_n5_vs_x0/sp_compare.json (dF_SP(n5 - x0) cross-check only)\n\nFORMULAS (objective convention: EUR of total discounted cost; gross = production gross_operational_cost, settlement-\nexcluded in full on the coupled arm; F = I + gross(K) - TV(K); K = 300; every pair is B - A):\n  levels          = s56_cost_breakdown {investment_cost_eur, gross_operational_cost_eur, terminal_value_credit_eur,\n                    total_planning_cost_eur}; components = component_levels_terminal.totals_weighted {generation_cost,\n                    flexibility_cost_internal, detector_penalty_total}; per (year, network) sum over blocks of weighted\n                    (generation + flexibility_internal + detector); flexibility per DSO = flexibility_cost_eur.per_dso\n                    .flex_p_down; settlement = recourse_components.interface_settlement_deviation_tso and\n                    interface_settlement_total (not part of gross)\n  dF              = F_B(K) - F_A(K); dI, dgross, dTV likewise; dF == dI + dgross - dTV checked to\n                    D.identity_tolerance of the six summands; dgross by component, by (year, network), by year\n  resolution      = per run: terminal step |F(K) - F(K-1)| and its ratio to the threshold, bar_K (max step over the last\n                    W = 10), S (max - min F over the last W), exit view F(k*) and its bar (all from the evaluator\n                    outputs); per pair: sums of terminal steps, bars and S, |dF| / each sum; per-cycle dF(k) = F_B(k) -\n                    F_A(k) over k in [k_lo, K], k_lo = max(k*_A, k*_B): min, argmin, max, argmax, range, last-W values\n                    and range, the count of cycles in [k_lo, K] with |dF(k)| >= R and with |dF(k)| < R; dF at the exit\n                    views (F_B(k*_B) - F_A(k*_A)); dF(k) at k = 100, 150, 200; tail drift F(K) - F(200) and least-\n                    squares slopes of F (EUR / cycle) over [200, K], [251, K], [k*, K], [K-11, K] for each run\n  class at R      = plan section 3 settled rule restricted to the terms computable on the SP path (as ruled for n5):\n                    |dF| >= R and S_A + S_B <= R/4 (R = P.R_EUR, R/4 = P.V_PAIR_FRACTION x R) -> 'improver' (dF < 0) or\n                    'worse' (dF > 0), else 'unresolved'; PR, G, A and gates NOT computable (no\n                    s56_pricing_terminal.json on the SP path). Beside it, Expert ruling 3 (2026-11-29, reporting rule):\n                    | |dF| - R | <= 3,000 EUR -> 'unresolved in the text' (the frozen classifiers are unchanged)\n  convergence     = per run: lapses = cycles k > first converged cycle with cycle_convergence False (trajectory), streak\n                    resets (evaluator), tail-active cycles; network failures by (agent, node, year, day, class) with\n                    cycles; IPOPT exits over network_ipopt_solve_records by (attempt, exit), and every non-'Optimal' exit\n                    located by (agent, year, day, attempt, exit, compl_inf_tol_in_force) with its rounds; ESSO recovery\n                    events (line count of esso_recovery_events_s39_D.jsonl)\n  three-run table = per run: F, I, gross, TV, net, k*, terminal step and ratio, bar_K, S, lapses, recovered / unrecovered\n                    network failures, ESSO events, child wall (h), mean cycle wall 2..K, peak tree RSS (GiB), P8 disk\n                    (eval dir + IPOPT logs, GiB), IPOPT iterations summed over cycles 1..K (ipopt_by_cycle)\n  SP vs EV table  = for each pair (n5 - x0, n7 - x0, n7 - n5): dF_SP, dF_EV (settled, 2x; beside), dF_SP - dF_EV; SP and EV\n                    levels are never differenced; e_EV (17,494.05, AA on) is not transferred to SP (AA off)\nPREDICTIONS M1-M7 (each scored HELD / FAILED with its numbers; a failed margin or sign prediction is flagged):\n  M1 gross == generation + flexibility_internal + detector (D.identity_tolerance) and |total - (I + gross - TV)| == 0\n  M2 I == 317,957.0085035586 (float equality) AND TV(K) > 0 (each part scored)\n  M3 dF_SP(n7 - n5) > R (sign / margin on a reported ranking)\n  M4 dF_SP(n7 - x0): sign not predicted -> 'REPORTED' with its resolution\n  M5 k* <= K (certification-status; fallback = uncertified reporting form)\n  M6 child wall 19.2-20.7 h; peak tree RSS <= 16.5 GiB; P8 disk 3.1-3.6 GiB\n  M7 0 unrecovered network failures; recovered failures and ESSO events reported\nGuards: SolveProfileGuard(permitted=()) installed before any repository import, verify(0); pickle load/loads blocked.\nExit: 0 every check holds; 3 a check failed; 2 refused.\n",
+ "git_head": "070a4726cc90029c9b7c1bf581c34ac1d558948e",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "inputs": {
+  "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/component_levels_terminal.json": {
+   "bytes": 103002,
+   "sha256": "9f6c147ce29137de8d14b75b2f156d72ee4c8d86da5098bb8915c0ae016f4718"
+  },
+  "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/s56_cost_breakdown.json": {
+   "bytes": 27198,
+   "sha256": "639364a80c8ffd500ae27ab3e42c215063e389f8c3932e6ea93ec83bf23e3b7e"
+  },
+  "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/component_levels_terminal.json": {
+   "bytes": 101823,
+   "sha256": "a23d470792d40513142b9f6d2d010b68ce6923a38716dfd93d090549f11fbbee"
+  },
+  "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/s56_cost_breakdown.json": {
+   "bytes": 15913,
+   "sha256": "8e8a92c5b0ca4289ef2e46451fc334e9fc28080727f4e73b08743e74af65d7d6"
+  },
+  "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/component_levels_terminal.json": {
+   "bytes": 103579,
+   "sha256": "7f83efdfac0e125edb42120c51c6db594030b622c90949b48b51f2a03be80a2b"
+  },
+  "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/s56_cost_breakdown.json": {
+   "bytes": 32748,
+   "sha256": "6d0bd24eae95c741500316f48bdd1969acc254ba74eb885fe6d58ea5c74504cd"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/component_levels_terminal.json": {
+   "bytes": 103828,
+   "sha256": "9cf3bff7b050a86834b21be0fe0bd769eb8541491356f3503461c60f94c9054c"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/esso_recovery_events_s39_D.jsonl": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/network_failures_s39_D.jsonl": {
+   "bytes": 40195,
+   "sha256": "6a5f28a230b577df8ed4ecfcb4c351aa2ce2b24d82f0820b2205e92a67f1409e"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/network_ipopt_solve_records.jsonl": {
+   "bytes": 10897292,
+   "sha256": "92c52331a9f3e8b92892c9bcb317edc6d08bad02aad5670ab6fbf70170253cf8"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x/s56_cost_breakdown.json": {
+   "bytes": 27876,
+   "sha256": "a1d77eaf39404e19bf2f6c546f199ffd05fcecb2e4e404588b7025ae77592173"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n7_y2025_p0_25_e1/evals/8b2ac9681cd3d207_n7_y2025_p0_25_e1_sp2x/component_levels_terminal.json": {
+   "bytes": 104412,
+   "sha256": "2845b32fbe9c1c15234b8df394756d3fca7f5ab1458037a031dbdd8b0b183504"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n7_y2025_p0_25_e1/evals/8b2ac9681cd3d207_n7_y2025_p0_25_e1_sp2x/esso_recovery_events_s39_D.jsonl": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n7_y2025_p0_25_e1/evals/8b2ac9681cd3d207_n7_y2025_p0_25_e1_sp2x/network_failures_s39_D.jsonl": {
+   "bytes": 4135,
+   "sha256": "470ef72e67275e2b5350a6f7bd4a0884e7f1fddbc1ded525078843517a5e48cb"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n7_y2025_p0_25_e1/evals/8b2ac9681cd3d207_n7_y2025_p0_25_e1_sp2x/network_ipopt_solve_records.jsonl": {
+   "bytes": 10864816,
+   "sha256": "34f9acd24fb8913b8ee05f575792656734a23f44651ff3880d35d05f066448f2"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n7_y2025_p0_25_e1/evals/8b2ac9681cd3d207_n7_y2025_p0_25_e1_sp2x/s56_cost_breakdown.json": {
+   "bytes": 33406,
+   "sha256": "714e64012e059b88ea86ca7ef47e76358ed9264a2bf9df8bc2c49eddf32065e0"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/component_levels_terminal.json": {
+   "bytes": 102641,
+   "sha256": "e4a3f86f2d06058d7006986ccbce1cc64b2239babf35926f515918c23c4ab4da"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/esso_recovery_events_s39_D.jsonl": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/network_failures_s39_D.jsonl": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/network_ipopt_solve_records.jsonl": {
+   "bytes": 10697632,
+   "sha256": "0607507ae0a5212c2d0f3fd4d781751f016b849c1f8b6a17dcc9b1a59f3b9038"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x/s56_cost_breakdown.json": {
+   "bytes": 16753,
+   "sha256": "eabb7da0ce544c33b2acd538408c67f9c1c5452428755a4e395fabed480a1924"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/compare_n5_vs_x0/sp_compare.json": {
+   "bytes": 30747,
+   "sha256": "0e637ab91f3fe363c41e04c83c30783b78ac3a8e8e125adda62fd969de550a5a"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/eval_n5_y2030_p1_e4/sp_eval.json": {
+   "bytes": 411543,
+   "sha256": "9e4345cbd9bb7ab1038eae0e087a5af2f87d748a85396d122003b4667a7b6eb5"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/eval_n7_y2025_p0.25_e1/sp_eval.json": {
+   "bytes": 412748,
+   "sha256": "4797b75c50bb85383f18110854c83ab479f89f18dd7097f3c725f457fc7a341a"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/eval_x0/sp_eval.json": {
+   "bytes": 419514,
+   "sha256": "dd0d5bd9011845dbab9a0b8f8ca371e96c45290f0422e81e7b2f4c5f07bd0d52"
+  },
+  "data/SRP1/Results/P515S56/sp2x_v1/sp2x_v2_predictions_n7_v1.json": {
+   "bytes": 2171,
+   "sha256": "2443b8b29ee34105f6db2e52a312aeceeab72cb7253ecbcdad6558393c434664"
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "last_W_steps": {
+  "n5_y2030_p1_e4": [
+   355.02517426013947,
+   424.8554290533066,
+   376.7230770587921,
+   302.4454234838486,
+   236.1090967655182,
+   184.28008234500885,
+   141.56049966812134,
+   107.04110026359558,
+   74.83747148513794,
+   45.56180500984192
+  ],
+  "n7_y2025_p0.25_e1": [
+   8.494996428489685,
+   8.464216232299805,
+   10.017507076263428,
+   11.22467041015625,
+   8.586059808731079,
+   8.126028060913086,
+   36.77284479141235,
+   78.03866982460022,
+   73.41844177246094,
+   61.40037441253662
+  ],
+  "x0": [
+   0.46810662746429443,
+   0.14236032962799072,
+   2.9812443256378174,
+   2.558795213699341,
+   0.8455705642700195,
+   0.8471269607543945,
+   5.341900825500488,
+   1.473567247390747,
+   3.013756275177002,
+   1.7452685832977295
+  ]
+ },
+ "least_squares_slopes": {
+  "n5_y2030_p1_e4": {
+   "200_K": {
+    "slope_eur_per_cycle": -54.13471928236439,
+    "window": [
+     200,
+     300
+    ]
+   },
+   "251_K": {
+    "slope_eur_per_cycle": -41.91403173861669,
+    "window": [
+     251,
+     300
+    ]
+   },
+   "kstar_K": {
+    "slope_eur_per_cycle": -54.868213604994146,
+    "window": [
+     188,
+     300
+    ]
+   },
+   "last12": {
+    "slope_eur_per_cycle": -219.75483620875366,
+    "window": [
+     289,
+     300
+    ]
+   }
+  },
+  "n7_y2025_p0.25_e1": {
+   "200_K": {
+    "slope_eur_per_cycle": -68.69869073046178,
+    "window": [
+     200,
+     300
+    ]
+   },
+   "251_K": {
+    "slope_eur_per_cycle": -10.290750857853517,
+    "window": [
+     251,
+     300
+    ]
+   },
+   "kstar_K": {
+    "slope_eur_per_cycle": -20.48716379560214,
+    "window": [
+     220,
+     300
+    ]
+   },
+   "last12": {
+    "slope_eur_per_cycle": -6.373640093353245,
+    "window": [
+     289,
+     300
+    ]
+   }
+  },
+  "x0": {
+   "200_K": {
+    "slope_eur_per_cycle": -8.19567682534925,
+    "window": [
+     200,
+     300
+    ]
+   },
+   "251_K": {
+    "slope_eur_per_cycle": -0.1121200889814086,
+    "window": [
+     251,
+     300
+    ]
+   },
+   "kstar_K": {
+    "slope_eur_per_cycle": 1.6630375602746803,
+    "window": [
+     209,
+     300
+    ]
+   },
+   "last12": {
+    "slope_eur_per_cycle": -0.4040022167292508,
+    "window": [
+     289,
+     300
+    ]
+   }
+  }
+ },
+ "levels": {
+  "EV": {
+   "n5_y2030_p1_e4": {
+    "F": 811825206.3398672,
+    "I": 944672.0860765042,
+    "TV": 51071.49004881379,
+    "by_year_network": {
+     "2025|DSO5": 14896627.26257809,
+     "2025|DSO7": 15813545.637951918,
+     "2025|DSO9": 17924405.406907693,
+     "2025|TSO": 294538617.4946953,
+     "2030|DSO5": 19941708.46993914,
+     "2030|DSO7": 16856951.404095918,
+     "2030|DSO9": 23248611.794239677,
+     "2030|TSO": 177679283.33616596,
+     "2035|DSO5": 34872336.63950532,
+     "2035|DSO7": 30238260.923359834,
+     "2035|DSO9": 39621091.1879566,
+     "2035|TSO": 125300166.18644401
+    },
+    "components": {
+     "detector_penalty_total": -13025.166330658429,
+     "flexibility_cost_internal": 213425960.69048116,
+     "generation_cost": 597518670.2196889
+    },
+    "components_identity_tolerance": 5.762200715341953e-06,
+    "components_sum": 810931605.7438394,
+    "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+    "flexibility_per_dso_active_down": {
+     "5": 69715182.03078362,
+     "7": 62913261.323087595,
+     "9": 80798611.74806349
+    },
+    "gross": 810931605.7438395,
+    "gross_minus_components_sum": 1.1920928955078125e-07,
+    "interface_settlement_deviation_tso": 0.0,
+    "interface_settlement_total": 87.72250580787659,
+    "leak_detector_priced_loss_eur": 0.0,
+    "per_cohort_throughput": {
+     "5": {
+      "2030|2030": {
+       "D_from_own_throughput": 0.05434662578483503,
+       "D_solved": 0.05434662578483505,
+       "abs_diff": 1.3877787807814457e-17,
+       "avg_throughput_mwh_per_day": 8.54093368539555,
+       "e_available_mwh": 3.5126809392428355,
+       "efc_per_day": 1.0676167106744439,
+       "soh_cumul": 0.8781702348107089
+      },
+      "2030|2035": {
+       "D_from_own_throughput": 0.050335691459229934,
+       "D_solved": 0.050335691459229934,
+       "abs_diff": 0.0,
+       "avg_throughput_mwh_per_day": 7.910588680590689,
+       "e_available_mwh": 3.0971293482379907,
+       "efc_per_day": 0.9888235850738362,
+       "soh_cumul": 0.7742823370594977
+      }
+     },
+     "7": {},
+     "9": {}
+    },
+    "q_convention": null
+   },
+   "n7_y2025_p0.25_e1": {
+    "F": 811985758.8407468,
+    "I": 317957.0085035586,
+    "TV": -5.0592361585039394e-36,
+    "by_year_network": {
+     "2025|DSO5": 14882239.429364754,
+     "2025|DSO7": 15808244.950805767,
+     "2025|DSO9": 17907005.35236504,
+     "2025|TSO": 294472853.1137997,
+     "2030|DSO5": 20069192.903641883,
+     "2030|DSO7": 16940742.297585566,
+     "2030|DSO9": 23353135.02929497,
+     "2030|TSO": 177797516.46266195,
+     "2035|DSO5": 35015982.79284576,
+     "2035|DSO7": 30301285.900124736,
+     "2035|DSO9": 39751544.93598867,
+     "2035|TSO": 125368058.66376415
+    },
+    "components": {
+     "detector_penalty_total": -13032.465661419317,
+     "flexibility_cost_internal": 214041799.20563254,
+     "generation_cost": 597639035.0922718
+    },
+    "components_identity_tolerance": 5.767431806898783e-06,
+    "components_sum": 811667801.832243,
+    "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+    "flexibility_per_dso_active_down": {
+     "5": 69971918.48501067,
+     "7": 63054786.45547919,
+     "9": 81016188.67660794
+    },
+    "gross": 811667801.8322432,
+    "gross_minus_components_sum": 2.384185791015625e-07,
+    "interface_settlement_deviation_tso": 0.0,
+    "interface_settlement_total": 20.50612163543701,
+    "leak_detector_priced_loss_eur": 0.0,
+    "per_cohort_throughput": {
+     "5": {},
+     "7": {
+      "2025|2025": {
+       "D_from_own_throughput": 0.04626641452385746,
+       "D_solved": 0.04626641452385746,
+       "abs_diff": 0.0,
+       "avg_throughput_mwh_per_day": 1.8177686866603673,
+       "e_available_mwh": 0.8852947809868871,
+       "efc_per_day": 0.9088843433301836,
+       "soh_cumul": 0.8852947809868871
+      },
+      "2025|2030": {
+       "D_from_own_throughput": 0.03986084970304951,
+       "D_solved": 0.0398608497030495,
+       "abs_diff": 1.3877787807814457e-17,
+       "avg_throughput_mwh_per_day": 1.5660994083843573,
+       "e_available_mwh": 0.7887833039360557,
+       "efc_per_day": 0.7830497041921787,
+       "soh_cumul": 0.7887833039360557
+      },
+      "2025|2035": {
+       "D_from_own_throughput": 0.04384312684619257,
+       "D_solved": 0.04384312684619259,
+       "abs_diff": 2.0816681711721685e-17,
+       "avg_throughput_mwh_per_day": 1.7225597428819877,
+       "e_available_mwh": 0.6999999900004371,
+       "efc_per_day": 0.8612798714409938,
+       "soh_cumul": 0.6999999900004371
+      }
+     },
+     "9": {}
+    },
+    "q_convention": null
+   },
+   "x0": {
+    "F": 812007610.4495497,
+    "I": 0.0,
+    "TV": 0.0,
+    "by_year_network": {
+     "2025|DSO5": 14896729.73203675,
+     "2025|DSO7": 15816207.184181992,
+     "2025|DSO9": 17924289.633202545,
+     "2025|TSO": 294535960.4685887,
+     "2030|DSO5": 20093318.72657313,
+     "2030|DSO7": 16972075.4173963,
+     "2030|DSO9": 23384979.694885354,
+     "2030|TSO": 177829657.6769566,
+     "2035|DSO5": 35043411.15275741,
+     "2035|DSO7": 30338280.892442066,
+     "2035|DSO9": 39789617.45260964,
+     "2035|TSO": 125383082.4179197
+    },
+    "components": {
+     "detector_penalty_total": -13012.567108857236,
+     "flexibility_cost_internal": 214271325.5504165,
+     "generation_cost": 597749297.4662424
+    },
+    "components_identity_tolerance": 5.769846009569106e-06,
+    "components_sum": 812007610.44955,
+    "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+    "flexibility_per_dso_active_down": {
+     "5": 70037962.9705256,
+     "7": 63131066.85170035,
+     "9": 81103390.13965677
+    },
+    "gross": 812007610.4495497,
+    "gross_minus_components_sum": -3.5762786865234375e-07,
+    "interface_settlement_deviation_tso": 0.0,
+    "interface_settlement_total": 6.1140100955963135,
+    "leak_detector_priced_loss_eur": 0.0,
+    "per_cohort_throughput": {
+     "5": {},
+     "7": {},
+     "9": {}
+    },
+    "q_convention": null
+   }
+  },
+  "SP": {
+   "n5_y2030_p1_e4": {
+    "F": 808024388.6102808,
+    "I": 944672.0860765042,
+    "TV": 44428.71373458468,
+    "by_year_network": {
+     "2025|DSO5": 13576315.821808925,
+     "2025|DSO7": 14177419.569496054,
+     "2025|DSO9": 16582131.468188517,
+     "2025|TSO": 297899684.9817051,
+     "2030|DSO5": 18965577.452983495,
+     "2030|DSO7": 17738975.53264406,
+     "2030|DSO9": 22002422.22051176,
+     "2030|TSO": 177495953.83341426,
+     "2035|DSO5": 33681028.281940274,
+     "2035|DSO7": 30282591.699284837,
+     "2035|DSO9": 38123038.120053716,
+     "2035|TSO": 126599006.25590779
+    },
+    "components": {
+     "detector_penalty_total": -12974.936215435655,
+     "flexibility_cost_internal": 205141872.9595527,
+     "generation_cost": 601995247.2146016
+    },
+    "components_identity_tolerance": 5.735146367487471e-06,
+    "components_sum": 807124145.2379389,
+    "eval_dir": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n5_y2030_p1_e4/evals/14a5eaa4967780c4_n5_y2030_p1_e4_sp2x",
+    "flexibility_per_dso_active_down": {
+     "5": 66227415.38634806,
+     "7": 62203461.729600206,
+     "9": 76712066.77302061
+    },
+    "gross": 807124145.2379389,
+    "gross_minus_components_sum": 0.0,
+    "interface_settlement_deviation_tso": 6494239.7898625685,
+    "interface_settlement_total": -5544.881106138229,
+    "leak_detector_priced_loss_eur": 0.0,
+    "per_cohort_throughput": {
+     "5": {
+      "2030|2030": {
+       "D_from_own_throughput": 0.0627889473963109,
+       "D_solved": 0.06278894739631093,
+       "abs_diff": 2.7755575615628914e-17,
+       "avg_throughput_mwh_per_day": 9.86770067401911,
+       "e_available_mwh": 3.4831505848023547,
+       "efc_per_day": 1.2334625842523887,
+       "soh_cumul": 0.8707876462005887
+      },
+      "2030|2035": {
+       "D_from_own_throughput": 0.05445023241914039,
+       "D_solved": 0.0544502324191404,
+       "abs_diff": 6.938893903907228e-18,
+       "avg_throughput_mwh_per_day": 8.55721615703367,
+       "e_available_mwh": 3.05848227146676,
+       "efc_per_day": 1.0696520196292088,
+       "soh_cumul": 0.76462056786669
+      }
+     },
+     "7": {},
+     "9": {}
+    },
+    "q_convention": "settlement_excluded_in_full"
+   },
+   "n7_y2025_p0.25_e1": {
+    "F": 808177340.799847,
+    "I": 317957.0085035586,
+    "TV": -1.0305011871201724e-35,
+    "by_year_network": {
+     "2025|DSO5": 13566813.266536115,
+     "2025|DSO7": 14170101.53064376,
+     "2025|DSO9": 16568326.847137691,
+     "2025|TSO": 297829375.02522,
+     "2030|DSO5": 19097029.078170553,
+     "2030|DSO7": 17808754.602148976,
+     "2030|DSO9": 22106326.746174596,
+     "2030|TSO": 177614630.58904663,
+     "2035|DSO5": 33823805.818649985,
+     "2035|DSO7": 30353907.894950468,
+     "2035|DSO9": 38224183.6589118,
+     "2035|TSO": 126696128.73375255
+    },
+    "components": {
+     "detector_penalty_total": -12974.372263710027,
+     "flexibility_cost_internal": 205731617.83192202,
+     "generation_cost": 602140740.3316847
+    },
+    "components_identity_tolerance": 5.7403705436049565e-06,
+    "components_sum": 807859383.7913431,
+    "eval_dir": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_n7_y2025_p0_25_e1/evals/8b2ac9681cd3d207_n7_y2025_p0_25_e1_sp2x",
+    "flexibility_per_dso_active_down": {
+     "5": 66492123.13101558,
+     "7": 62337249.57612055,
+     "9": 76903312.21639088
+    },
+    "gross": 807859383.7913435,
+    "gross_minus_components_sum": 3.5762786865234375e-07,
+    "interface_settlement_deviation_tso": 6526373.302834367,
+    "interface_settlement_total": -3287.0625762939453,
+    "leak_detector_priced_loss_eur": 0.0,
+    "per_cohort_throughput": {
+     "5": {},
+     "7": {
+      "2025|2025": {
+       "D_from_own_throughput": 0.04556673733353136,
+       "D_solved": 0.045566737333531344,
+       "abs_diff": 1.3877787807814457e-17,
+       "avg_throughput_mwh_per_day": 1.7902789557089995,
+       "e_available_mwh": 0.8859144182996269,
+       "efc_per_day": 0.8951394778544998,
+       "soh_cumul": 0.8859144182996269
+      },
+      "2025|2030": {
+       "D_from_own_throughput": 0.04007440618507039,
+       "D_solved": 0.040074406185070376,
+       "abs_diff": 1.3877787807814457e-17,
+       "avg_throughput_mwh_per_day": 1.5744898637469773,
+       "e_available_mwh": 0.789166841049578,
+       "efc_per_day": 0.7872449318734887,
+       "soh_cumul": 0.789166841049578
+      },
+      "2025|2035": {
+       "D_from_own_throughput": 0.04432924755461947,
+       "D_solved": 0.04432924755461952,
+       "abs_diff": 4.85722573273506e-17,
+       "avg_throughput_mwh_per_day": 1.7416590184755159,
+       "e_available_mwh": 0.699999990000352,
+       "efc_per_day": 0.8708295092377579,
+       "soh_cumul": 0.699999990000352
+      }
+     },
+     "9": {}
+    },
+    "q_convention": "settlement_excluded_in_full"
+   },
+   "x0": {
+    "F": 808187368.2342727,
+    "I": 0.0,
+    "TV": 0.0,
+    "by_year_network": {
+     "2025|DSO5": 13576374.109739352,
+     "2025|DSO7": 14177521.999595374,
+     "2025|DSO9": 16582157.233543953,
+     "2025|TSO": 297899539.72217953,
+     "2030|DSO5": 19120593.197036568,
+     "2030|DSO7": 17834063.438033346,
+     "2030|DSO9": 22131717.974984214,
+     "2030|TSO": 177652951.1991805,
+     "2035|DSO5": 33848675.535824165,
+     "2035|DSO7": 30384847.99262222,
+     "2035|DSO9": 38256131.24472765,
+     "2035|TSO": 126722794.586806
+    },
+    "components": {
+     "detector_penalty_total": -12953.564749888397,
+     "flexibility_cost_internal": 205924440.71157023,
+     "generation_cost": 602275881.0874524
+    },
+    "components_identity_tolerance": 5.742700717546061e-06,
+    "components_sum": 808187368.2342728,
+    "eval_dir": "data/SRP1/Results/P515S56/sp2x_v1/campaign_s56sp2x_v2_x0/evals/b2e0028cc638bb44_x0_sp2x",
+    "flexibility_per_dso_active_down": {
+     "5": 66550117.8102676,
+     "7": 62400908.358427756,
+     "9": 76974481.41746269
+    },
+    "gross": 808187368.2342727,
+    "gross_minus_components_sum": -1.1920928955078125e-07,
+    "interface_settlement_deviation_tso": 6535575.19717412,
+    "interface_settlement_total": -2968.1235613822937,
+    "leak_detector_priced_loss_eur": 0.0,
+    "per_cohort_throughput": {
+     "5": {},
+     "7": {},
+     "9": {}
+    },
+    "q_convention": "settlement_excluded_in_full"
+   }
+  }
+ },
+ "objective_convention": "EUR of total discounted cost; gross = production gross_operational_cost, settlement-excluded in full on the coupled arm; F = I + gross(K) - TV(K)",
+ "pairs": {
+  "n5_minus_x0": {
+   "A": "x0",
+   "B": "n5_y2030_p1_e4",
+   "class_at_R": {
+    "R": 10000.0,
+    "R_over_4": 2500.0,
+    "S_pair": 1905.8356050252914,
+    "S_pair_le_R_over_4": true,
+    "abs_dF_ge_R": true,
+    "abs_dF_minus_R": 152979.62399196625,
+    "class_on_computable_terms": "improver",
+    "dF": -162979.62399196625,
+    "expert_ruling_3_band": {
+     "band_eur": 3000.0,
+     "reading": "outside the band",
+     "within_band_of_R": false
+    },
+    "margin_R_over_4_minus_S_pair": 594.1643949747086,
+    "not_computable": [
+     "PR",
+     "G",
+     "A",
+     "gates (settled view refuses SP dirs: no s56_pricing_terminal.json)"
+    ]
+   },
+   "dF_EV_beside": {
+    "F": -182404.10968244076,
+    "I": 944672.0860765042,
+    "TV": 51071.49004881379,
+    "by_year": {
+     "2025": 8.784123009070754,
+     "2030": -553476.5113706775,
+     "2035": -522536.97846305
+    },
+    "by_year_network": {
+     "2025|DSO5": -102.46945866011083,
+     "2025|DSO7": -2661.5462300740182,
+     "2025|DSO9": 115.77370514720678,
+     "2025|TSO": 2657.026106595993,
+     "2030|DSO5": -151610.2566339895,
+     "2030|DSO7": -115124.0133003816,
+     "2030|DSO9": -136367.900645677,
+     "2030|TSO": -150374.3407906294,
+     "2035|DSO5": -171074.5132520944,
+     "2035|DSO7": -100019.96908223256,
+     "2035|DSO9": -168526.26465304196,
+     "2035|TSO": -82916.23147568107
+    },
+    "components": {
+     "detector_penalty_total": -12.59922180119247,
+     "flexibility_cost_internal": -845364.8599353433,
+     "generation_cost": -230627.24655354023
+    },
+    "dgross_component_sum": -1076004.7057106846,
+    "flexibility_per_dso_active_down": {
+     "5": -322780.9397419691,
+     "7": -217805.52861275524,
+     "9": -304778.39159327745
+    },
+    "gross": -1076004.7057101727,
+    "recombination_abs_diff": 4.147295840084553e-08,
+    "recombination_dI_plus_dgross_minus_dTV": -182404.10968248223,
+    "recombination_tolerance": 1.1538751890110991e-05,
+    "settlement_deviation_tso": 0.0,
+    "settlement_total": 81.60849571228027
+   },
+   "dF_SP": {
+    "F": -162979.62399196625,
+    "I": 944672.0860765042,
+    "TV": 44428.71373458468,
+    "by_year": {
+     "2025": -41.22385958582163,
+     "2030": -536396.76968107,
+     "2035": -526785.0027934164
+    },
+    "by_year_network": {
+     "2025|DSO5": -58.287930427119136,
+     "2025|DSO7": -102.43009931966662,
+     "2025|DSO9": -25.765355436131358,
+     "2025|TSO": 145.2595255970955,
+     "2030|DSO5": -155015.74405307323,
+     "2030|DSO7": -95087.90538928658,
+     "2030|DSO9": -129295.75447245315,
+     "2030|TSO": -156997.36576625705,
+     "2035|DSO5": -167647.2538838908,
+     "2035|DSO7": -102256.29333738238,
+     "2035|DSO9": -133093.1246739328,
+     "2035|TSO": -123788.3308982104
+    },
+    "components": {
+     "detector_penalty_total": -21.371465547257685,
+     "flexibility_cost_internal": -782567.7520175278,
+     "generation_cost": -280633.8728507757
+    },
+    "dgross_component_sum": -1063222.9963338508,
+    "flexibility_per_dso_active_down": {
+     "5": -322702.4239195362,
+     "7": -197446.62882754952,
+     "9": -262414.64444208145
+    },
+    "gross": -1063222.9963338375,
+    "recombination_abs_diff": 4.825415089726448e-08,
+    "recombination_dI_plus_dgross_minus_dTV": -162979.623991918,
+    "recombination_tolerance": 1.1484506602755735e-05,
+    "settlement_deviation_tso": -41335.40731155127,
+    "settlement_total": -2576.7575447559357
+   },
+   "dF_SP_minus_dF_EV": 19424.48569047451,
+   "dF_SP_minus_dF_EV_note": "difference of two within-model differences; resolution not determined (no SP replicate; e_EV does not transfer)",
+   "resolution": {
+    "S_eur": {
+     "A": 12.421619892120361,
+     "B": 1893.413985133171
+    },
+    "abs_dF_over_per_cycle_range": 15.406194602350135,
+    "abs_dF_over_sum_S": 85.5160978009976,
+    "abs_dF_over_sum_bars": 378.84852525207447,
+    "abs_dF_over_sum_terminal_steps": 3445.142800285181,
+    "bar_K_eur": {
+     "A": 5.341900825500488,
+     "B": 424.8554290533066
+    },
+    "dF_at": {
+     "100": -161970.8534066677,
+     "150": -162005.32449781895,
+     "200": -163579.6028699875
+    },
+    "dF_exit_views": -155727.0959932804,
+    "e_EV_not_transferred": {
+     "e_EV": 17494.05,
+     "note": "measured on EV pair offsets with AA on; SP runs AA off under the coupling; no SP replicate exists -- not applied"
+    },
+    "exit_view_F": {
+     "A": 808186664.0071137,
+     "B": 808030936.9111204
+    },
+    "exit_view_bar": {
+     "A": 7167.190217971802,
+     "B": 6912.6160497665405
+    },
+    "k_star": {
+     "A": 209,
+     "B": 188
+    },
+    "per_cycle_dF": {
+     "argmax": 284,
+     "argmin": 287,
+     "cycles_abs_lt_R": [],
+     "last_W": {
+      "291": -161092.38837695122,
+      "292": -161517.1014456749,
+      "293": -161896.80576705933,
+      "294": -162201.80998575687,
+      "295": -162438.76465308666,
+      "296": -162622.19760847092,
+      "297": -162758.41620731354,
+      "298": -162863.98374032974,
+      "299": -162935.8074555397,
+      "300": -162979.62399196625
+     },
+     "last_W_range": 1887.23561501503,
+     "max": -153868.28426241875,
+     "min": -164447.1214249134,
+     "n_abs_ge_R": 92,
+     "n_abs_lt_R": 0,
+     "n_cycles": 92,
+     "range": 10578.83716249466,
+     "window": [
+      209,
+      300
+     ]
+    },
+    "sum_S": 1905.8356050252914,
+    "sum_bars": 430.19732987880707,
+    "sum_exit_view_bars": 14079.806267738342,
+    "sum_terminal_steps": 47.30707359313965,
+    "tail_drift_F_K_minus_F_200": {
+     "A": -7252.536968708038,
+     "B": -6652.558090686798
+    },
+    "terminal_step_eur": {
+     "A": 1.7452685832977295,
+     "B": 45.56180500984192
+    },
+    "terminal_step_over_threshold": {
+     "A": 2.1594850997756987e-05,
+     "B": 0.0005645266694840809
+    }
+   }
+  },
+  "n7_minus_n5": {
+   "A": "n5_y2030_p1_e4",
+   "B": "n7_y2025_p0.25_e1",
+   "class_at_R": {
+    "R": 10000.0,
+    "R_over_4": 2500.0,
+    "S_pair": 1981.0982917547226,
+    "S_pair_le_R_over_4": true,
+    "abs_dF_ge_R": true,
+    "abs_dF_minus_R": 142952.18956625462,
+    "class_on_computable_terms": "worse",
+    "dF": 152952.18956625462,
+    "expert_ruling_3_band": {
+     "band_eur": 3000.0,
+     "reading": "outside the band",
+     "within_band_of_R": false
+    },
+    "margin_R_over_4_minus_S_pair": 518.9017082452774,
+    "not_computable": [
+     "PR",
+     "G",
+     "A",
+     "gates (settled view refuses SP dirs: no s56_pricing_terminal.json)"
+    ]
+   },
+   "dF_EV_beside": {
+    "F": 160552.50087952614,
+    "I": -626715.0775729456,
+    "TV": -51071.49004881379,
+    "by_year": {
+     "2025": -102852.95579775609,
+     "2030": 434031.68874367326,
+     "2035": 405017.3554575518
+    },
+    "by_year_network": {
+     "2025|DSO5": -14387.833213336766,
+     "2025|DSO7": -5300.687146151438,
+     "2025|DSO9": -17400.054542653263,
+     "2025|TSO": -65764.38089561462,
+     "2030|DSO5": 127484.43370274454,
+     "2030|DSO7": 83790.89348964766,
+     "2030|DSO9": 104523.23505529389,
+     "2030|TSO": 118233.12649598718,
+     "2035|DSO5": 143646.15334044397,
+     "2035|DSO7": 63024.97676490247,
+     "2035|DSO9": 130453.7480320707,
+     "2035|TSO": 67892.47732013464
+    },
+    "components": {
+     "detector_penalty_total": -7.299330760888552,
+     "flexibility_cost_internal": 615838.5151513815,
+     "generation_cost": 120364.87258291245
+    },
+    "dgross_component_sum": 736196.0884035331,
+    "flexibility_per_dso_active_down": {
+     "5": 256736.45422704518,
+     "7": 141525.13239159435,
+     "9": 217576.92854444683
+    },
+    "gross": 736196.0884037018,
+    "recombination_abs_diff": 4.3801264837384224e-08,
+    "recombination_dI_plus_dgross_minus_dTV": 160552.50087956994,
+    "recombination_tolerance": 1.1538596625091994e-05,
+    "settlement_deviation_tso": 0.0,
+    "settlement_total": -67.21638417243958
+   },
+   "dF_SP": {
+    "F": 152952.18956625462,
+    "I": -626715.0775729456,
+    "TV": -44428.71373458468,
+    "by_year": {
+     "2025": -100935.17166108266,
+     "2030": 423811.97598718107,
+     "2035": 412361.7490781881
+    },
+    "by_year_network": {
+     "2025|DSO5": -9502.555272810161,
+     "2025|DSO7": -7318.038852294907,
+     "2025|DSO9": -13804.621050825343,
+     "2025|TSO": -70309.95648515224,
+     "2030|DSO5": 131451.625187058,
+     "2030|DSO7": 69779.06950491667,
+     "2030|DSO9": 103904.52566283569,
+     "2030|TSO": 118676.75563237071,
+     "2035|DSO5": 142777.53670971096,
+     "2035|DSO7": 71316.19566563144,
+     "2035|DSO9": 101145.53885808587,
+     "2035|TSO": 97122.47784475982
+    },
+    "components": {
+     "detector_penalty_total": 0.5639517256277031,
+     "flexibility_cost_internal": 589744.8723693192,
+     "generation_cost": 145493.11708307266
+    },
+    "dgross_component_sum": 735238.5534041175,
+    "flexibility_per_dso_active_down": {
+     "5": 264707.74466751516,
+     "7": 133787.84652034193,
+     "9": 191245.44337026775
+    },
+    "gross": 735238.5534045696,
+    "recombination_abs_diff": 4.5925844460725784e-08,
+    "recombination_dI_plus_dgross_minus_dTV": 152952.1895662087,
+    "recombination_tolerance": 1.1484435353548839e-05,
+    "settlement_deviation_tso": 32133.51297179889,
+    "settlement_total": 2257.818529844284
+   },
+   "dF_SP_minus_dF_EV": -7600.3113132715225,
+   "dF_SP_minus_dF_EV_note": "difference of two within-model differences; resolution not determined (no SP replicate; e_EV does not transfer)",
+   "resolution": {
+    "S_eur": {
+     "A": 1893.413985133171,
+     "B": 87.68430662155151
+    },
+    "abs_dF_over_per_cycle_range": 14.508708724427562,
+    "abs_dF_over_sum_S": 77.20575511212012,
+    "abs_dF_over_sum_bars": 304.14393389688297,
+    "abs_dF_over_sum_terminal_steps": 1429.9651558357652,
+    "bar_K_eur": {
+     "A": 424.8554290533066,
+     "B": 78.03866982460022
+    },
+    "dF_at": {
+     "100": 147479.65165877342,
+     "150": 147623.26069307327,
+     "200": 156119.86132335663
+    },
+    "dF_exit_views": 147443.71765232086,
+    "e_EV_not_transferred": {
+     "e_EV": 17494.05,
+     "note": "measured on EV pair offsets with AA on; SP runs AA off under the coupling; no SP replicate exists -- not applied"
+    },
+    "exit_view_F": {
+     "A": 808030936.9111204,
+     "B": 808178380.6287727
+    },
+    "exit_view_bar": {
+     "A": 6912.6160497665405,
+     "B": 5563.024813771248
+    },
+    "k_star": {
+     "A": 188,
+     "B": 220
+    },
+    "per_cycle_dF": {
+     "argmax": 287,
+     "argmin": 284,
+     "cycles_abs_lt_R": [],
+     "last_W": {
+      "291": 151134.44182038307,
+      "292": 151550.83303320408,
+      "293": 151917.5386031866,
+      "294": 152208.7593562603,
+      "295": 152436.2823932171,
+      "296": 152612.43644750118,
+      "297": 152790.76979196072,
+      "298": 152819.7722223997,
+      "299": 152968.0281356573,
+      "300": 152952.18956625462
+     },
+     "last_W_range": 1833.5863152742386,
+     "max": 154572.76025152206,
+     "min": 144030.6649850607,
+     "n_abs_ge_R": 81,
+     "n_abs_lt_R": 0,
+     "n_cycles": 81,
+     "range": 10542.095266461372,
+     "window": [
+      220,
+      300
+     ]
+    },
+    "sum_S": 1981.0982917547226,
+    "sum_bars": 502.8940988779068,
+    "sum_exit_view_bars": 12475.640863537788,
+    "sum_terminal_steps": 106.96217942237854,
+    "tail_drift_F_K_minus_F_200": {
+     "A": -6652.558090686798,
+     "B": -9820.22984778881
+    },
+    "terminal_step_eur": {
+     "A": 45.56180500984192,
+     "B": 61.40037441253662
+    },
+    "terminal_step_over_threshold": {
+     "A": 0.0005645266694840809,
+     "B": 0.0007600378355168618
+    }
+   }
+  },
+  "n7_minus_x0": {
+   "A": "x0",
+   "B": "n7_y2025_p0.25_e1",
+   "class_at_R": {
+    "R": 10000.0,
+    "R_over_4": 2500.0,
+    "S_pair": 100.10592651367188,
+    "S_pair_le_R_over_4": true,
+    "abs_dF_ge_R": true,
+    "abs_dF_minus_R": 27.434425711631775,
+    "class_on_computable_terms": "improver",
+    "dF": -10027.434425711632,
+    "expert_ruling_3_band": {
+     "band_eur": 3000.0,
+     "reading": "unresolved in the text (reporting rule; frozen classifiers unchanged)",
+     "within_band_of_R": true
+    },
+    "margin_R_over_4_minus_S_pair": 2399.894073486328,
+    "not_computable": [
+     "PR",
+     "G",
+     "A",
+     "gates (settled view refuses SP dirs: no s56_pricing_terminal.json)"
+    ]
+   },
+   "dF_EV_beside": {
+    "F": -21851.60880291462,
+    "I": 317957.0085035586,
+    "TV": -5.0592361585039394e-36,
+    "by_year": {
+     "2025": -102844.17167474702,
+     "2030": -119444.82262700424,
+     "2035": -117519.6230054982
+    },
+    "by_year_network": {
+     "2025|DSO5": -14490.302671996877,
+     "2025|DSO7": -7962.233376225457,
+     "2025|DSO9": -17284.280837506056,
+     "2025|TSO": -63107.35478901863,
+     "2030|DSO5": -24125.82293124497,
+     "2030|DSO7": -31333.119810733944,
+     "2030|DSO9": -31844.665590383112,
+     "2030|TSO": -32141.21429464221,
+     "2035|DSO5": -27428.35991165042,
+     "2035|DSO7": -36994.99231733009,
+     "2035|DSO9": -38072.51662097126,
+     "2035|TSO": -15023.754155546427
+    },
+    "components": {
+     "detector_penalty_total": -19.898552562081022,
+     "flexibility_cost_internal": -229526.34478396177,
+     "generation_cost": -110262.37397062778
+    },
+    "dgross_component_sum": -339808.61730715167,
+    "flexibility_per_dso_active_down": {
+     "5": -66044.48551492393,
+     "7": -76280.39622116089,
+     "9": -87201.46304883063
+    },
+    "gross": -339808.6173064709,
+    "recombination_abs_diff": 2.3283064365386963e-09,
+    "recombination_dI_plus_dgross_minus_dTV": -21851.60880291229,
+    "recombination_tolerance": 1.15391669147179e-05,
+    "settlement_deviation_tso": 0.0,
+    "settlement_total": 14.392111539840698
+   },
+   "dF_SP": {
+    "F": -10027.434425711632,
+    "I": 317957.0085035586,
+    "TV": -1.0305011871201724e-35,
+    "by_year": {
+     "2025": -100976.39552066848,
+     "2030": -112584.79369388893,
+     "2035": -114423.25371522829
+    },
+    "by_year_network": {
+     "2025|DSO5": -9560.84320323728,
+     "2025|DSO7": -7420.468951614574,
+     "2025|DSO9": -13830.386406261474,
+     "2025|TSO": -70164.69695955515,
+     "2030|DSO5": -23564.118866015226,
+     "2030|DSO7": -25308.83588436991,
+     "2030|DSO9": -25391.22880961746,
+     "2030|TSO": -38320.61013388634,
+     "2035|DSO5": -24869.717174179852,
+     "2035|DSO7": -30940.097671750933,
+     "2035|DSO9": -31947.58581584692,
+     "2035|TSO": -26665.853053450584
+    },
+    "components": {
+     "detector_penalty_total": -20.807513821629982,
+     "flexibility_cost_internal": -192822.87964820862,
+     "generation_cost": -135140.75576770306
+    },
+    "dgross_component_sum": -327984.4429297333,
+    "flexibility_per_dso_active_down": {
+     "5": -57994.679252021015,
+     "7": -63658.782307207584,
+     "9": -71169.2010718137
+    },
+    "gross": -327984.4429292679,
+    "recombination_abs_diff": 2.3283064365386963e-09,
+    "recombination_dI_plus_dgross_minus_dTV": -10027.434425709303,
+    "recombination_tolerance": 1.1484962023431817e-05,
+    "settlement_deviation_tso": -9201.894339752384,
+    "settlement_total": -318.9390149116516
+   },
+   "dF_SP_minus_dF_EV": 11824.174377202988,
+   "dF_SP_minus_dF_EV_note": "difference of two within-model differences; resolution not determined (no SP replicate; e_EV does not transfer)",
+   "resolution": {
+    "S_eur": {
+     "A": 12.421619892120361,
+     "B": 87.68430662155151
+    },
+    "abs_dF_over_per_cycle_range": 5.624205295364587,
+    "abs_dF_over_sum_S": 100.16823953317234,
+    "abs_dF_over_sum_bars": 120.26104340051695,
+    "abs_dF_over_sum_terminal_steps": 158.79851641344646,
+    "bar_K_eur": {
+     "A": 5.341900825500488,
+     "B": 78.03866982460022
+    },
+    "dF_at": {
+     "100": -14491.201747894287,
+     "150": -14382.063804745674,
+     "200": -7459.741546630859
+    },
+    "dF_exit_views": -8283.378340959549,
+    "e_EV_not_transferred": {
+     "e_EV": 17494.05,
+     "note": "measured on EV pair offsets with AA on; SP runs AA off under the coupling; no SP replicate exists -- not applied"
+    },
+    "exit_view_F": {
+     "A": 808186664.0071137,
+     "B": 808178380.6287727
+    },
+    "exit_view_bar": {
+     "A": 7167.190217971802,
+     "B": 5563.024813771248
+    },
+    "k_star": {
+     "A": 209,
+     "B": 220
+    },
+    "per_cycle_dF": {
+     "argmax": 229,
+     "argmin": 298,
+     "cycles_abs_lt_R": [
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      297,
+      299
+     ],
+     "last_W": {
+      "291": -9957.946556568146,
+      "292": -9966.268412470818,
+      "293": -9979.267163872719,
+      "294": -9993.050629496574,
+      "295": -10002.482259869576,
+      "296": -10009.761160969734,
+      "297": -9967.646415352821,
+      "298": -10044.21151793003,
+      "299": -9967.779319882393,
+      "300": -10027.434425711632
+     },
+     "last_W_range": 86.26496136188507,
+     "max": -8261.304618358612,
+     "min": -10044.21151793003,
+     "n_abs_ge_R": 4,
+     "n_abs_lt_R": 77,
+     "n_cycles": 81,
+     "range": 1782.9068995714188,
+     "window": [
+      220,
+      300
+     ]
+    },
+    "sum_S": 100.10592651367188,
+    "sum_bars": 83.38057065010071,
+    "sum_exit_view_bars": 12730.21503174305,
+    "sum_terminal_steps": 63.14564299583435,
+    "tail_drift_F_K_minus_F_200": {
+     "A": -7252.536968708038,
+     "B": -9820.22984778881
+    },
+    "terminal_step_eur": {
+     "A": 1.7452685832977295,
+     "B": 61.40037441253662
+    },
+    "terminal_step_over_threshold": {
+     "A": 2.1594850997756987e-05,
+     "B": 0.0007600378355168618
+    }
+   }
+  }
+ },
+ "predictions_scored": {
+  "M1_identity": {
+   "margin_or_sign_failure_flag": null,
+   "measured": {
+    "F_identity_abs_diff": 0.0,
+    "n7_gross_minus_components": 3.5762786865234375e-07,
+    "tolerance": 5.7403705436049565e-06
+   },
+   "outcome": "HELD",
+   "role": "must hold",
+   "statement": "gross == generation + flexibility_internal + detector (to D.identity_tolerance); |total - (I + gross - TV)| == 0",
+   "text": "gross = generation + flexibility + detector exactly; F = I + gross - TV exactly"
+  },
+  "M2_investment": {
+   "margin_or_sign_failure_flag": null,
+   "measured": {
+    "EV_n7_TV_beside": -5.0592361585039394e-36,
+    "I": 317957.0085035586,
+    "TV": -1.0305011871201724e-35,
+    "n7_per_cohort_throughput": {
+     "2025|2025": {
+      "D_from_own_throughput": 0.04556673733353136,
+      "D_solved": 0.045566737333531344,
+      "abs_diff": 1.3877787807814457e-17,
+      "avg_throughput_mwh_per_day": 1.7902789557089995,
+      "e_available_mwh": 0.8859144182996269,
+      "efc_per_day": 0.8951394778544998,
+      "soh_cumul": 0.8859144182996269
+     },
+     "2025|2030": {
+      "D_from_own_throughput": 0.04007440618507039,
+      "D_solved": 0.040074406185070376,
+      "abs_diff": 1.3877787807814457e-17,
+      "avg_throughput_mwh_per_day": 1.5744898637469773,
+      "e_available_mwh": 0.789166841049578,
+      "efc_per_day": 0.7872449318734887,
+      "soh_cumul": 0.789166841049578
+     },
+     "2025|2035": {
+      "D_from_own_throughput": 0.04432924755461947,
+      "D_solved": 0.04432924755461952,
+      "abs_diff": 4.85722573273506e-17,
+      "avg_throughput_mwh_per_day": 1.7416590184755159,
+      "e_available_mwh": 0.699999990000352,
+      "efc_per_day": 0.8708295092377579,
+      "soh_cumul": 0.699999990000352
+     }
+    },
+    "parts": {
+     "I_equals_317957.0085035586": true,
+     "TV_K_gt_0": false
+    }
+   },
+   "outcome": "FAILED",
+   "role": "must hold",
+   "statement": "I == 317957.0085035586 (float equality) AND TV(K) > 0",
+   "text": "I(x) = 317,957.0085035586 EUR (bitwise as the EV records); TV(K) > 0"
+  },
+  "M3_ranking": {
+   "margin_or_sign_failure_flag": null,
+   "measured": {
+    "dF_EV_n7_minus_n5": 160552.50087952614,
+    "dF_SP_n7_minus_n5": 152952.18956625462,
+    "margin_over_R": 142952.18956625462
+   },
+   "outcome": "HELD",
+   "role": "sign/margin prediction on a reported ranking; failure is reported (no queued run depends on it)",
+   "statement": "dF_SP(n7 - n5) > R = 10,000 EUR",
+   "text": "dF_SP(n7 - n5_y2030_p1_e4) > +R = 10,000 EUR: the reference unit is worse than the selected plan under SP"
+  },
+  "M4_vs_x0": {
+   "margin_or_sign_failure_flag": null,
+   "measured": {
+    "abs_dF_minus_R": 27.434425711631775,
+    "class_at_R": {
+     "R": 10000.0,
+     "R_over_4": 2500.0,
+     "S_pair": 100.10592651367188,
+     "S_pair_le_R_over_4": true,
+     "abs_dF_ge_R": true,
+     "abs_dF_minus_R": 27.434425711631775,
+     "class_on_computable_terms": "improver",
+     "dF": -10027.434425711632,
+     "expert_ruling_3_band": {
+      "band_eur": 3000.0,
+      "reading": "unresolved in the text (reporting rule; frozen classifiers unchanged)",
+      "within_band_of_R": true
+     },
+     "margin_R_over_4_minus_S_pair": 2399.894073486328,
+     "not_computable": [
+      "PR",
+      "G",
+      "A",
+      "gates (settled view refuses SP dirs: no s56_pricing_terminal.json)"
+     ]
+    },
+    "dF_SP_n7_minus_x0": -10027.434425711632,
+    "sign": "negative"
+   },
+   "outcome": "REPORTED",
+   "role": "reported",
+   "statement": "sign not predicted; recorded with its resolution",
+   "text": "dF_SP(n7 - x0) sign NOT predicted; recorded with its resolution (EV -21.9 kEUR is 2.2 x R; the SP/EV shift on n5 was +19.4 kEUR, so the SP sign is open)"
+  },
+  "M5_certification": {
+   "margin_or_sign_failure_flag": null,
+   "measured": {
+    "k_star": 220,
+    "production_certified": true,
+    "streak_resets_after_convergence": [],
+    "would_certify_each_of_last_W": true
+   },
+   "outcome": "HELD",
+   "role": "certification-status; fallback uncertified form (Addendum 62)",
+   "statement": "k* <= 300 (certifies by 300); fallback = uncertified reporting form (Addendum 62)",
+   "text": "certifies by 300"
+  },
+  "M6_resources": {
+   "margin_or_sign_failure_flag": null,
+   "measured": {
+    "child_wall_h": 19.733738835520214,
+    "disk_gib": 3.4778287522494793,
+    "parts": {
+     "disk_3.1_3.6_gib": true,
+     "rss_le_16.5_gib": true,
+     "wall_19.2_20.7_h": true
+    },
+    "peak_tree_rss_gib": 15.586502075195312
+   },
+   "outcome": "HELD",
+   "role": "resource projection; misses recorded, not stops",
+   "statement": "child wall 19.2-20.7 h; peak tree RSS <= 16.5 GiB; disk 3.1-3.6 GiB",
+   "text": "child wall 19.2-20.7 h; peak tree RSS <= 16.5 GiB; disk 3.1-3.6 GiB"
+  },
+  "M7_failures": {
+   "margin_or_sign_failure_flag": null,
+   "measured": {
+    "by_agent_node_year_day_class": {
+     "DSO|7|2025|Autumn|recovered_tier1": {
+      "cycles": [
+       21
+      ],
+      "n": 1
+     },
+     "DSO|7|2025|Spring|recovered_tier1": {
+      "cycles": [
+       17
+      ],
+      "n": 1
+     },
+     "DSO|7|2025|Winter|recovered_tier1": {
+      "cycles": [
+       17
+      ],
+      "n": 1
+     },
+     "DSO|7|2030|Autumn|recovered_tier1": {
+      "cycles": [
+       15
+      ],
+      "n": 1
+     },
+     "DSO|7|2035|Summer|recovered_tier1": {
+      "cycles": [
+       14
+      ],
+      "n": 1
+     }
+    },
+    "esso_recovery_events": 0,
+    "local_solve_failures": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 5,
+     "recovered_tier1": 5,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "unrecovered": 0
+   },
+   "outcome": "HELD",
+   "role": "unrecovered = must hold",
+   "statement": "0 unrecovered failures; recovered failures and ESSO events reported",
+   "text": "0 unrecovered failures; recovered failures and ESSO events reported (n7 has storage from 2025; n5 had 48 recovered, 39 at DSO5)"
+  }
+ },
+ "schema": "p515_s56_sp_n7_compare_v1",
+ "script": "p515_s56_sp_n7_compare.py",
+ "script_sha256": "f05e2c49007667c71eab306cc09c4ee4dbd4b649faee42b5c8beec2794f09c5b",
+ "solve_claim": "ZERO SOLVES, guard-verified (SolveProfileGuard(permitted=()) before any repository import, verify(0)); pickle blocked (0); nothing written outside --out",
+ "sp_vs_ev_dF_table": {
+  "n5_minus_x0": {
+   "dF_EV": -182404.10968244076,
+   "dF_SP": -162979.62399196625,
+   "dF_SP_minus_dF_EV": 19424.48569047451,
+   "pair": "n5_y2030_p1_e4 - x0"
+  },
+  "n7_minus_n5": {
+   "dF_EV": 160552.50087952614,
+   "dF_SP": 152952.18956625462,
+   "dF_SP_minus_dF_EV": -7600.3113132715225,
+   "pair": "n7_y2025_p0.25_e1 - n5_y2030_p1_e4"
+  },
+  "n7_minus_x0": {
+   "dF_EV": -21851.60880291462,
+   "dF_SP": -10027.434425711632,
+   "dF_SP_minus_dF_EV": 11824.174377202988,
+   "pair": "n7_y2025_p0.25_e1 - x0"
+  }
+ },
+ "started_utc": "2026-12-03T07:40:08.285557+00:00",
+ "three_run_table": {
+  "n5_y2030_p1_e4": {
+   "F": 808024388.6102808,
+   "I": 944672.0860765042,
+   "S_eur": 1893.413985133171,
+   "TV": 44428.71373458468,
+   "bar_K_eur": 424.8554290533066,
+   "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+   "child_wall_h": 19.219855799410077,
+   "disk_P8_gib": 3.318318876437843,
+   "esso_recovery_events": 0,
+   "eval_key": "14a5eaa4967780c43b61f126147ce9af91aa6c91ac6077bfc3fd641414b3dcf1",
+   "exit_view_F": 808030936.9111204,
+   "exit_view_bar": 6912.6160497665405,
+   "gross": 807124145.2379389,
+   "ipopt_iterations_cycles_1_K": 691092,
+   "k_star": 188,
+   "lapses": [
+    284,
+    285
+   ],
+   "mean_cycle_wall_2_K_s": 226.8135877293488,
+   "net": 807079716.5242043,
+   "network_failures_recovered": 48,
+   "network_failures_unrecovered": 0,
+   "peak_tree_rss_gib": 15.5999755859375,
+   "production_certified": true,
+   "streak_resets": [
+    284
+   ],
+   "terminal_step_eur": 45.56180500984192,
+   "terminal_step_over_threshold": 0.0005645266694840809,
+   "would_certify_each_of_last_W": false
+  },
+  "n7_y2025_p0.25_e1": {
+   "F": 808177340.799847,
+   "I": 317957.0085035586,
+   "S_eur": 87.68430662155151,
+   "TV": -1.0305011871201724e-35,
+   "bar_K_eur": 78.03866982460022,
+   "candidate_key": "0998d02182570fc09538c2b58e9a16313dbb0225db0595442fcaba0b3c308000",
+   "child_wall_h": 19.733738835520214,
+   "disk_P8_gib": 3.4778287522494793,
+   "esso_recovery_events": 0,
+   "eval_key": "8b2ac9681cd3d2073ff7202c6a3e3019485d8de1443a95e5dfeeb38cb92539bb",
+   "exit_view_F": 808178380.6287727,
+   "exit_view_bar": 5563.024813771248,
+   "gross": 807859383.7913435,
+   "ipopt_iterations_cycles_1_K": 724605,
+   "k_star": 220,
+   "lapses": [],
+   "mean_cycle_wall_2_K_s": 232.73358638788943,
+   "net": 807859383.7913435,
+   "network_failures_recovered": 5,
+   "network_failures_unrecovered": 0,
+   "peak_tree_rss_gib": 15.586502075195312,
+   "production_certified": true,
+   "streak_resets": [],
+   "terminal_step_eur": 61.40037441253662,
+   "terminal_step_over_threshold": 0.0007600378355168618,
+   "would_certify_each_of_last_W": true
+  },
+  "x0": {
+   "F": 808187368.2342727,
+   "I": 0.0,
+   "S_eur": 12.421619892120361,
+   "TV": 0.0,
+   "bar_K_eur": 5.341900825500488,
+   "candidate_key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+   "child_wall_h": 17.99705486615499,
+   "disk_P8_gib": 2.9285707157105207,
+   "esso_recovery_events": 0,
+   "eval_key": "b2e0028cc638bb442954d8b27ea2934d7729c555da312caa3b8f67c208403f8b",
+   "exit_view_F": 808186664.0071137,
+   "exit_view_bar": 7167.190217971802,
+   "gross": 808187368.2342727,
+   "ipopt_iterations_cycles_1_K": 578933,
+   "k_star": 209,
+   "lapses": [],
+   "mean_cycle_wall_2_K_s": 212.0153982033299,
+   "net": 808187368.2342727,
+   "network_failures_recovered": 0,
+   "network_failures_unrecovered": 0,
+   "peak_tree_rss_gib": 15.881942749023438,
+   "production_certified": true,
+   "streak_resets": [],
+   "terminal_step_eur": 1.7452685832977295,
+   "terminal_step_over_threshold": 2.1594850997756987e-05,
+   "would_certify_each_of_last_W": true
+  }
+ }
+}

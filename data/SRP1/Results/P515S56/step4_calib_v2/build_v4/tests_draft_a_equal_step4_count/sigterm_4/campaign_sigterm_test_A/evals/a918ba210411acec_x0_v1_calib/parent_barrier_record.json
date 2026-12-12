@@ -1,0 +1,87 @@
+{
+ "schema": "p515_s44_evaluation_record_v2",
+ "campaign_id": "sigterm_test_A",
+ "campaign_spec_path": "data/SRP1/Results/P515S56/step4_calib_v2/build_v4/tests_draft_a_equal_step4_count/sigterm_4/campaign_sigterm_test_A/campaign_spec_sigterm_test_a_e4daf9ac.json",
+ "campaign_spec_sha256": "e4daf9ac2e9262bdbd2569c68a729e51ad3e329f8769608300bcb0aae69a34da",
+ "candidate_label": "x0_V1_calib",
+ "candidate_canonical": {
+  "investment_year": 2025,
+  "nodes": {
+   "5": [
+    0.0,
+    0.0
+   ],
+   "7": [
+    0.0,
+    0.0
+   ],
+   "9": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "candidate_key": "8435c71859ddde68e7ae5818b4ff91c03b4171791bcfaa70edcc3ddb52bacb57",
+ "eval_key": "a918ba210411acece96b1c22bb4f948e603d3a77c789c454ca306d895e9913eb",
+ "status": "harness_error",
+ "barrier": true,
+ "barrier_cause": "child exited with code -15 and wrote no evaluation_record.json",
+ "stderr_tail": [],
+ "stdout_tail": [],
+ "synthesized_by_parent": true,
+ "anderson_acceleration_effective_in_child": null,
+ "case_file_sha256_in_child": null,
+ "convergence_depth_tail_declared_in_spec": {
+  "enabled": true,
+  "compl_inf_tol": 1e-06
+ },
+ "convergence_depth_per_round_append_recovered": null,
+ "ess_ageing_baseline": {
+  "calendar_life_years": 15,
+  "calendar_retention_per_year": 0.985,
+  "cycle_life_nominal": 10000,
+  "depth_of_discharge_nominal": 0.8,
+  "minimum_soh": 0.7,
+  "calibration": {
+   "status": "ACTIVE",
+   "cycles_n": 10000,
+   "reference_dod_d": 0.8,
+   "eol_retention_r": 0.8
+  }
+ },
+ "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+ "ess_params_sha256_in_child": null,
+ "derived_instance": {
+  "case_path": "data/SRP1/Results/P515S56/step4_instances_v1/SRP1__s56_step4_2025_Winter.json",
+  "case_sha256": "92e6283bdb1dafcb328ec951095ebf2173d314754e7f946c0c2210694ca7537e",
+  "changes_vs_source": [
+   {
+    "from": {
+     "2025": 5,
+     "2030": 5,
+     "2035": 5
+    },
+    "key": "Years",
+    "to": {
+     "2025": 5
+    }
+   },
+   {
+    "from": {
+     "Autumn": 91,
+     "Spring": 92,
+     "Summer": 91,
+     "Winter": 91
+    },
+    "key": "Days",
+    "to": {
+     "Winter": 91
+    }
+   }
+  ],
+  "instance_label": "s56_step4_2025_Winter",
+  "scenario_checksum": "58801929487a64d03c390d0a1cfeaa4a4955b3e6064b6a546f762ad05be2cb4e",
+  "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+  "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+ }
+}

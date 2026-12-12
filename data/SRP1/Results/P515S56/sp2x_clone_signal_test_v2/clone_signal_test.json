@@ -1,0 +1,67 @@
+{
+ "checks": {
+  "T8 SIGHUP: exit 129, record written with the signal, lock released, sleeper reaped": {
+   "detail": {
+    "error_head": "Terminated: SIGHUP received at 2026-11-30T10:59:56.892238+00:00",
+    "lock_released": true,
+    "rc": 129,
+    "record_written": true,
+    "signal": "SIGHUP",
+    "sleeper_alive_after": false
+   },
+   "ok": true
+  },
+  "T8 SIGTERM: exit 143, record written with the signal, lock released, sleeper reaped": {
+   "detail": {
+    "error_head": "Terminated: SIGTERM received at 2026-11-30T10:59:51.612879+00:00",
+    "lock_released": true,
+    "rc": 143,
+    "record_written": true,
+    "signal": "SIGTERM",
+    "sleeper_alive_after": false
+   },
+   "ok": true
+  }
+ },
+ "guards": {
+  "own": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "label": "P5.15 S56 SP launcher (this process never solves)",
+   "verify_0": []
+  },
+  "tests": {
+   "counts": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 0,
+    "permitted_solve": 0
+   },
+   "verify_0": []
+  }
+ },
+ "signals": {
+  "HUP": {
+   "error_head": "Terminated: SIGHUP received at 2026-11-30T10:59:56.892238+00:00",
+   "lock_released": true,
+   "rc": 129,
+   "record_written": true,
+   "signal": "SIGHUP",
+   "sleeper_alive_after": false
+  },
+  "TERM": {
+   "error_head": "Terminated: SIGTERM received at 2026-11-30T10:59:51.612879+00:00",
+   "lock_released": true,
+   "rc": 143,
+   "record_written": true,
+   "signal": "SIGTERM",
+   "sleeper_alive_after": false
+  }
+ },
+ "where": "/Users/micaelsimoes/Projects/s56_sp_clone_6b73641b",
+ "zero": true
+}

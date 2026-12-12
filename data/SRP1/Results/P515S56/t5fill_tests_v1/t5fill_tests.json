@@ -1,0 +1,645 @@
+{
+ "all_checks_ok": true,
+ "checks": [
+  {
+   "check": "A: the x0 settled key of the reference phase spec's own harness == the built spec's == the comparator record's eval_key (cad9c4b0c8e61a8a)",
+   "detail": {
+    "F_comparator": 665242478.8076568,
+    "comparator_eval_key": "cad9c4b0c8e61a8af5458b42d60de00e4e494199de5206633d18aa55bbac079a",
+    "domain_scan_by_root": {
+     "phase1x_ev_confirm_v1": 3
+    },
+    "plans": [
+     [
+      "n5_y2030_p1_e4",
+      "72ec9a5624e9fc8a",
+      944672.0860765042
+     ],
+     [
+      "n5_y2030_p1.25_e4",
+      "118d66145bb44ea2",
+      992268.1082843702
+     ],
+     [
+      "n9_y2030_p1_e4",
+      "f452fb0ac0d51f6a",
+      944672.0860765042
+     ]
+    ],
+    "reference": {
+     "label": "x0",
+     "settled_cache_eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/cad9c4b0c8e61a8a_x0__settled__ev_1x",
+     "source": "cache"
+    },
+    "served_how": "the built spec's own cache (phase_cache of t5fill_1x_v1 as built)",
+    "served_summary_equals_map_record_now": true,
+    "wall_s": 24.55755591392517,
+    "x0_settled_key_built_spec": "cad9c4b0c8e61a8af5458b42d60de00e4e494199de5206633d18aa55bbac079a",
+    "x0_settled_key_reference_spec": "cad9c4b0c8e61a8af5458b42d60de00e4e494199de5206633d18aa55bbac079a"
+   },
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "A: the comparator summary as served (the built spec's own cache (phase_cache of t5fill_1x_v1 as built)) == map_record of its eval dir now (byte-equal, served_as apart); F == the order's (665,242,478.81)",
+   "detail": null,
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "A: every comparator check true (cache_root)",
+   "detail": {
+    "F_equals_order_to_0.005_EUR": true,
+    "candidate_key_is_x0": true,
+    "eval_dir_name_carries_key16": true,
+    "eval_key_equals_this_spec_x0_settled_key": true,
+    "five_limits_pass": true,
+    "record_sha256_equals_predictions_file": true,
+    "settled_K300": true,
+    "the_spec_reference_is_x0_served_from_the_cache_root": true,
+    "zero_local_failures_reconciled": true
+   },
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "A: config equality: the harness == the reference spec's at 1 (diff empty) and the settled depth == the other level's with ('flex_price_multiplier',) masked (diff empty)",
+   "detail": {
+    "all_empty": true,
+    "price_keys_masked": [
+     "flex_price_multiplier"
+    ],
+    "reference_specs": {
+     "phase_spec_600bbceb.json": {
+      "level": 2.0,
+      "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+      "settled_diff_price_keys_masked": [],
+      "sha256": "600bbceb98b8d88a3a487f95ba8201bd037759b7696e1c182bc4c21a423facd7"
+     },
+     "phase_spec_feb487b7.json": {
+      "harness_diff_unmasked": [],
+      "level": 1.0,
+      "path": "data/SRP1/Results/P515S56/phase1x_ev_v1/phase_spec_feb487b7.json",
+      "settled_diff_price_keys_masked": [],
+      "sha256": "feb487b788c9a769113a1e24e32c4db8e8c296375553168aa12bcee118d8c0ac"
+     }
+    },
+    "tv_in_objective": [
+     1.0,
+     true
+    ]
+   },
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "A: capture paths: static all true; every quantity extracted from real eval dirs (F, I, gross, TV, nu, Pi, A, G, five_limits, k_star, efc_per_day, min_soh)",
+   "detail": null,
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "A: isolation: every check true; the plan-scoped scan 0 collisions over the tracked artefacts; the domain-wide scan (information) collides only in same-level roots ['phase1x_ev_confirm_v1']",
+   "detail": {
+    "by_root": {
+     "phase1x_ev_confirm_v1": 3
+    },
+    "checks": {
+     "cache_serves_no_plan": true,
+     "no_P56A_working_dir_with_the_phase_id_or_a_plan_key16": true,
+     "no_comparator_key_among_the_plans": true,
+     "plans_settled_keys_distinct": true,
+     "plans_settled_keys_in_no_tracked_artefact": true,
+     "plans_settled_keys_on_no_evaluation_record_on_disk": true,
+     "root_new_or_only_logs": true
+    }
+   },
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "A: plans in the order's order, each within B; instance identity per plan (staged plan, keys); the module plan count restored to 5; TV (i) at the declared level",
+   "detail": null,
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "B: the x0 settled key of the reference phase spec's own harness == the built spec's == the comparator record's eval_key (142a02890a1d630f)",
+   "detail": {
+    "F_comparator": 812007610.4495497,
+    "comparator_eval_key": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382",
+    "domain_scan_by_root": {
+     "phase2x_ev_v1": 1,
+     "phase2x_ev_v2": 21,
+     "phase2x_ev_v3": 7,
+     "pilot_ev_v1": 2
+    },
+    "plans": [
+     [
+      "n9_y2030_p1_e4",
+      "b92981620947f762",
+      944672.0860765042
+     ]
+    ],
+    "reference": {
+     "label": "n9_y2030_p1_e4",
+     "settled_cache_eval_dir": null,
+     "source": "plan"
+    },
+    "served_how": "the 2x phase's cache (phase_cache of phase_spec_600bbceb)",
+    "served_summary_equals_map_record_now": true,
+    "wall_s": 12.489224910736084,
+    "x0_settled_key_built_spec": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382",
+    "x0_settled_key_reference_spec": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382"
+   },
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "B: the comparator summary as served (the 2x phase's cache (phase_cache of phase_spec_600bbceb)) == map_record of its eval dir now (byte-equal, served_as apart); F == the order's (812,007,610.45)",
+   "detail": null,
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "B: every comparator check true (declared_record)",
+   "detail": {
+    "F_equals_order_to_0.005_EUR": true,
+    "candidate_key_is_x0": true,
+    "eval_dir_name_carries_key16": true,
+    "eval_key_equals_this_spec_x0_settled_key": true,
+    "five_limits_pass": true,
+    "no_cache_source_and_x0_not_a_plan": true,
+    "record_sha256_equals_predictions_file": true,
+    "settled_K300": true,
+    "the_published_2x_comparisons_used_this_record_with_this_key": true,
+    "zero_local_failures_reconciled": true
+   },
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "B: config equality: the harness == the reference spec's at 2 (diff empty) and the settled depth == the other level's with ('flex_price_multiplier',) masked (diff empty)",
+   "detail": {
+    "all_empty": true,
+    "price_keys_masked": [
+     "flex_price_multiplier"
+    ],
+    "reference_specs": {
+     "phase_spec_600bbceb.json": {
+      "harness_diff_unmasked": [],
+      "level": 2.0,
+      "path": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json",
+      "settled_diff_price_keys_masked": [],
+      "sha256": "600bbceb98b8d88a3a487f95ba8201bd037759b7696e1c182bc4c21a423facd7"
+     },
+     "phase_spec_feb487b7.json": {
+      "level": 1.0,
+      "path": "data/SRP1/Results/P515S56/phase1x_ev_v1/phase_spec_feb487b7.json",
+      "settled_diff_price_keys_masked": [],
+      "sha256": "feb487b788c9a769113a1e24e32c4db8e8c296375553168aa12bcee118d8c0ac"
+     }
+    },
+    "tv_in_objective": [
+     2.0,
+     true
+    ]
+   },
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "B: capture paths: static all true; every quantity extracted from real eval dirs (F, I, gross, TV, nu, Pi, A, G, five_limits, k_star, efc_per_day, min_soh)",
+   "detail": null,
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "B: isolation: every check true; the plan-scoped scan 0 collisions over the tracked artefacts; the domain-wide scan (information) collides only in same-level roots ['phase2x_ev_v1', 'phase2x_ev_v2', 'phase2x_ev_v3', 'pilot_ev_v1']",
+   "detail": {
+    "by_root": {
+     "phase2x_ev_v1": 1,
+     "phase2x_ev_v2": 21,
+     "phase2x_ev_v3": 7,
+     "pilot_ev_v1": 2
+    },
+    "checks": {
+     "cache_serves_no_plan": true,
+     "no_P56A_working_dir_with_the_phase_id_or_a_plan_key16": true,
+     "no_comparator_key_among_the_plans": true,
+     "plans_settled_keys_distinct": true,
+     "plans_settled_keys_in_no_tracked_artefact": true,
+     "plans_settled_keys_on_no_evaluation_record_on_disk": true,
+     "root_new_or_only_logs": true
+    }
+   },
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "B: plans in the order's order, each within B; instance identity per plan (staged plan, keys); the module plan count restored to 5; TV (i) at the declared level",
+   "detail": null,
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "the fixed-plan module is unchanged: sha256 == its blob at 223c92c2 == the value frozen in the three committed fixed-plan specs; none of them shows code drift",
+   "detail": {
+    "blob": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+    "drift": {
+     "ladder_1p5x_v1": [],
+     "ladder_3x_v1": [],
+     "phase2x_notv_v1": []
+    },
+    "frozen": {
+     "ladder_1p5x_v1": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+     "ladder_3x_v1": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+     "phase2x_notv_v1": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5"
+    },
+    "now": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5"
+   },
+   "ok": true,
+   "test": "T1"
+  },
+  {
+   "check": "refusals: the module alone (3 plans, its rule intact); x0 added to Launch B (its settled key is on disk: the pilot record); plan_count 0 / 6; a root holding a file; a comparator of another level; a harness differing in one settled field; a capture checklist with a false item",
+   "detail": {
+    "capture_checklist_false_item": "[\"t5fill capture path missing: ['module checklist frozen in the spec, all true', 'module checklist recomputes now']\"]",
+    "comparator_of_another_level": "[\"comparator data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1: ['F_equals_order_to_0.005_EUR', 'eval_key_equals_this_spec_x0_settled_key', 'record_sha256_equals_predictions_file', 'the_spec_reference_is_x0_served_from_the_cache_root']\"]",
+    "harness_differs_in_one_settled_field": "[\"harness configuration differs from the reference phase spec(s): {'phase_spec_feb487b7.json': {'path': 'data/SRP1/Results/P515S56/phase1x_ev_v1/phase_spec_feb487b7.json', 'sha256': 'feb487b788c9a769113a1e24e32c4db8e8c296375553168aa12bcee118d8c0ac', 'level': 1.0, 'settled_diff_price_keys_masked': [{",
+    "module_alone_refuses_3_plans": "['a real fixed-plan launch holds exactly 5 plans, got 3']",
+    "plan_count_0": "['plan count 0 not in 1..5']",
+    "plan_count_6": "['plan count 6 not in 1..5']",
+    "root_holding_a_file": "['cache isolation does not hold: [\\'root_new_or_only_logs\\']: {\\'checks\\': {\\'root_new_or_only_logs\\': False, \\'plans_settled_keys_in_no_tracked_artefact\\': True, \\'plans_settled_keys_on_no_evaluation_record_on_disk\\': True, \\'no_P56A_working_dir_with_the_phase_id_or_a_plan_key16\\': True, \\'no_compa",
+    "x0_added_to_B": "[\"settled evaluation(s) of the plans already exist on disk: [{'file': 'data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/evaluation_record.json', 'key16': '142a02890a1d630f'}]\"]"
+   },
+   "ok": true,
+   "test": "T2"
+  },
+  {
+   "check": "Q0 --check before the run: exit 0; 2 x \"would run\" (3 and 1 evaluations, with the disk need); nothing written (no launch log, no queue log)",
+   "detail": {
+    "err": "",
+    "out": "2026-12-09T18:27:36Z check step 1 t5fill_1x_v1: would run p515_s56_fixed_plan.py launch 001 (spec phase_spec_e249499d.json ); 3 evaluation(s); disk need 11 GiB, free 24 GiB\n2026-12-09T18:27:36Z check step 2 t5fill_2x_v1: would run p515_s56_fixed_plan.py launch 001 (spec phase_spec_f0329114.json ); 1 evaluation(s); disk need 5 GiB, free 24 GiB\n2026-12-09T18:27:36Z check complete: nothing run\n",
+    "rcs": [
+     0,
+     0
+    ]
+   },
+   "ok": true,
+   "test": "T3"
+  },
+  {
+   "check": "Q1 the whole queue: exit 0; one UTC \"launch 001 exit 0\" line per step (2); disk line before each step; each root launch_001 stdout + stderr only; one queue log holding the same lines; \"queue complete\"",
+   "detail": {
+    "qrc": 0,
+    "stderr": "",
+    "stdout": "s/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head a65d7385; queue log /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/s56_overnight_queue_logs/t5fill_queue_20261209T182736Z_56278.log)\n2026-12-09T18:27:36Z step 1 t5fill_1x_v1: disk free 24 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:27:36Z step 1 t5fill_1x_v1: launch 001 start\n2026-12-09T18:27:43Z step 1 t5fill_1x_v1: launch 001 exit 0 (stdout /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/t5fill_1x_v1/launch_001_stdout.log, stderr /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/t5fill_1x_v1/launch_001_stderr.log)\n2026-12-09T18:27:43Z step 2 t5fill_2x_v1: disk free 24 GiB, need 5 GiB (1 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:27:43Z step 2 t5fill_2x_v1: launch 001 start\n2026-12-09T18:27:49Z step 2 t5fill_2x_v1: launch 001 exit 0 (stdout /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/t5fill_2x_v1/launch_001_stdout.log, stderr /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/t5fill_2x_v1/launch_001_stderr.log)\n2026-12-09T18:27:49Z queue complete: 2/2 steps done\n"
+   },
+   "ok": true,
+   "test": "T3"
+  },
+  {
+   "check": "Q1 re-run: exit 0; both steps skipped; no new launch log",
+   "detail": "2026-12-09T18:27:50Z queue start (pid 56349; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head a65d7385; queue log /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/s56_overnight_queue_logs/t5fill_queue_20261209T182750Z_56349.log)\n2026-12-09T18:27:50Z step 1 t5fill_1x_v1: results exist (confirmation_complete): skipped\n2026-12-09T18:27:50Z step 2 t5fill_2x_v1: results exist (confirmation_complete): skipped\n2026-12-09T18:27:50Z queue complete: 2/2 steps done\n",
+   "ok": true,
+   "test": "T3"
+  },
+  {
+   "check": "Q1 --check after: both \"done (skip)\"",
+   "detail": "2026-12-09T18:27:50Z check step 1 t5fill_1x_v1: done (skip)\n2026-12-09T18:27:50Z check step 2 t5fill_2x_v1: done (skip)\n2026-12-09T18:27:50Z check complete: nothing run\n",
+   "ok": true,
+   "test": "T3"
+  },
+  {
+   "check": "Q2 stop on failure: step 1 exits 5 (a plan not settled) -> the queue exits 5; step 2 not run (no logs)",
+   "detail": "-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q2_fail/results/s56_overnight_queue_logs/t5fill_queue_20261209T182806Z_56470.log)\n2026-12-09T18:28:06Z step 1 t5fill_1x_v1: disk free 24 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:28:06Z step 1 t5fill_1x_v1: launch 001 start\n2026-12-09T18:28:13Z step 1 t5fill_1x_v1: launch 001 exit 5 (stdout /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q2_fail/results/t5fill_1x_v1/launch_001_stdout.log, stderr /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q2_fail/results/t5fill_1x_v1/launch_001_stderr.log)\n2026-12-09T18:28:13Z queue stopped at step 1 (exit 5)\n",
+   "ok": true,
+   "test": "T3"
+  },
+  {
+   "check": "Q2 re-run: step 1 terminated not-settled -> the queue stops again (exit 5), nothing run",
+   "detail": "2026-12-09T18:28:13Z queue start (pid 56516; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head a65d7385; queue log /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q2_fail/results/s56_overnight_queue_logs/t5fill_queue_20261209T182813Z_56516.log)\n2026-12-09T18:28:13Z step 1 t5fill_1x_v1: results exist with termination 'confirmation_not_all_settled' (not a success): queue stops\n2026-12-09T18:28:13Z queue stopped at step 1 (exit 5)\n",
+   "ok": true,
+   "test": "T3"
+  },
+  {
+   "check": "Q3 free disk short before step 1 -> exit 66, nothing launched; refusals before step 1 (exit 64, nothing run): a dirty checkout, a live T5 queue lock, a live overnight-queue lock, the harness campaign lock held by a live pid, a live process matching the campaign pattern",
+   "detail": {
+    "campaign_lock": "2026-12-09T18:28:29Z REFUSED: another campaign is running: the harness campaign lock is held by live pid 56665 (/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q3_refuse/campaign.lock); nothing run\n",
+    "campaign_process": "2026-12-09T18:28:29Z REFUSED: another campaign is running: live process(es) matching the campaign pattern: 56692 /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -c import time, sys; time.sleep(120) t5fill_test_marker_campaign;; nothing run\n",
+    "dirty": "2026-12-09T18:28:29Z REFUSED: the checkout (/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q3_refuse/dirty_repo) is not clean for tracked files; nothing run:\n M f.txt\n",
+    "disk": "209T182828Z_56611.log)\n2026-12-09T18:28:28Z step 1 t5fill_1x_v1: disk free 24 GiB, need 3000002 GiB (3 evaluation(s) x 1000000 GiB + 2 GiB)\n2026-12-09T18:28:28Z step 1 t5fill_1x_v1: free disk 24 GiB < need 3000002 GiB: not launched; queue stops\n2026-12-09T18:28:28Z queue stopped at step 1 (exit 66)\n",
+    "overnight_lock": "2026-12-09T18:28:29Z REFUSED: another campaign is running: the overnight queue is running (pid 56665, /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q3_refuse/overnight_lock.d); nothing run\n",
+    "t5_queue_lock": "2026-12-09T18:28:29Z REFUSED: another T5 queue is running (pid 56665, lock /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q3_refuse/queue_lock.d); nothing run\n"
+   },
+   "ok": true,
+   "test": "T3"
+  },
+  {
+   "check": "Q4 a kill during step 1 (the queue killed with it): the re-run takes the stale queue lock over, resumes step 1 with invocation 002 (the driver moves the interrupted launch aside), then runs step 2; exit 0",
+   "detail": {
+    "qrc": -9,
+    "qrc2": 0,
+    "stdout2": "esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/s56_overnight_queue_logs/t5fill_queue_20261209T182846Z_56843.log)\n2026-12-09T18:28:47Z step 1 t5fill_1x_v1: disk free 24 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:28:47Z step 1 t5fill_1x_v1: launch logs exist up to 001 without results: resuming with invocation 002 (the launcher's resume rule)\n2026-12-09T18:28:47Z step 1 t5fill_1x_v1: launch 002 start\n2026-12-09T18:28:53Z step 1 t5fill_1x_v1: launch 002 exit 0 (stdout /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/t5fill_1x_v1/launch_002_stdout.log, stderr /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/t5fill_1x_v1/launch_002_stderr.log)\n2026-12-09T18:28:53Z step 2 t5fill_2x_v1: disk free 24 GiB, need 5 GiB (1 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:28:53Z step 2 t5fill_2x_v1: launch 001 start\n2026-12-09T18:28:59Z step 2 t5fill_2x_v1: launch 001 exit 0 (stdout /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/t5fill_2x_v1/launch_001_stdout.log, stderr /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/t5fill_2x_v1/launch_001_stderr.log)\n2026-12-09T18:28:59Z queue complete: 2/2 steps done\n"
+   },
+   "ok": true,
+   "test": "T3"
+  },
+  {
+   "check": "no command line, nor the queue's name or contents, carries the harness hazard string",
+   "detail": [
+    "cd /repo && bash s56_t5fill_queue.sh",
+    "cd /repo && bash s56_t5fill_queue.sh --check",
+    "cd /repo && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/t5fill_1x_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_fixed_plan.py --phase-run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+    "cd /repo && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/t5fill_2x_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_fixed_plan.py --phase-run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+    "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_t5fill_freeze.py --launch A",
+    "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_t5fill_freeze.py --launch B"
+   ],
+   "ok": true,
+   "test": "T4"
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == [] (the tests' and the freeze module's)",
+   "detail": [
+    [],
+    []
+   ],
+   "ok": true,
+   "test": "guards"
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": [
+    {
+     "load": 0,
+     "loads": 0
+    },
+    {
+     "load": 0,
+     "loads": 0
+    }
+   ],
+   "ok": true,
+   "test": "guards"
+  }
+ ],
+ "code_files": {
+  "p513_solve_profile_guard.py": "9921682e5b825e0b76551b78c4765bfe039bccc414d727520f2c22b6f192a5ab",
+  "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "p515_s56_fixed_plan.py": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+  "p515_s56_fixed_plan_eval.py": "206dd8650c3caceba4b31239bb8cf21fffddd1d7c9abc2660eb8ae396edce256",
+  "p515_s56_fixed_plan_resume_check.py": "cb5410bb337ad36d26360decb96a61dfae2d4bd073b9d512c24619349ccc0c88",
+  "p515_s56_fixed_plan_tests.py": "2c4851230003772e92c5f6fec4456e3e702363400e11ddf003266d28d0f4dd87",
+  "p515_s56_phase_tests.py": "05d298ccace997ab2fe8155439b0545fed0f4e524beba7baa9567ad3ee222493",
+  "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+  "p515_s56_t5fill_freeze.py": "bceef71c0b413d4c15f6bc4e2f8074e5fe26934280f80a0de2a15cb2ee18aa47",
+  "p515_s56_t5fill_tests.py": "a5b41fc8f0739a76d53895ddef13b4c8d17fb6d851be264305e13f8974557dd8",
+  "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88",
+  "s56_t5fill_queue.sh": "481aaf25961907ac21ad8fbd108b8916b4dba88b965cd023493935b28ac293a3"
+ },
+ "code_files_dirty_vs_head": "",
+ "failed_checks": [],
+ "finished_utc": "2026-12-09T18:28:59.784502+00:00",
+ "git_head": "a65d738517a9ee37eccae5fb28ea20e1ef9a73c7",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "freeze_module_verify_0": [],
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "instance": {
+  "case": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+  "case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1",
+  "lattice": {
+   "block_widths": {
+    "2025": 5,
+    "2030": 5,
+    "2035": 5
+   },
+   "budget_eur": 1000000.0,
+   "cost_energy": {
+    "0": {
+     "2025": 212132.83090957787,
+     "2030": 167114.2595388713,
+     "2035": 152464.16443904658
+    },
+    "1": {
+     "2025": 264982.3635447595,
+     "2030": 222115.86276729195,
+     "2035": 204988.41411333327
+    },
+    "2": {
+     "2025": 338908.86670623126,
+     "2030": 275450.090999905,
+     "2035": 266020.3907359085
+    }
+   },
+   "cost_power": {
+    "0": {
+     "2025": 214171.32910223768,
+     "2030": 168720.15012439265,
+     "2035": 153929.27440020515
+    },
+    "1": {
+     "2025": 267528.7212530719,
+     "2030": 224250.2932694956,
+     "2035": 206958.25777164166
+    },
+    "2": {
+     "2025": 342165.6238488894,
+     "2030": 278097.0387178216,
+     "2035": 268576.723404457
+    }
+   },
+   "discount_factor": 0.02,
+   "max_capacity_mwh": 5.0,
+   "max_energy_to_power_ratio": 4.0,
+   "min_energy_to_power_ratio": 2.0,
+   "nodes": [
+    5,
+    7,
+    9
+   ],
+   "prob_market": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "sources": {
+    "case": {
+     "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+     "sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+    },
+    "cost_file": {
+     "cells": "Scenarios!B1 = number of market scenarios, Scenarios!C1.. = omega_m; 'Investment Cost, Power'/'Investment Cost, Energy' row 1 (from column B) = years, row 1 + m = scenario m (EUR/MVA, EUR/MWh, undiscounted)",
+     "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS.xlsx",
+     "sha256": "e17bd5887e1d0738005ae17c3144593527081c9a0776e19cfaa50aafefe39cd6",
+     "sheets": {
+      "energy": "Investment Cost, Energy",
+      "power": "Investment Cost, Power",
+      "scenarios": "Scenarios"
+     }
+    },
+    "note": "omega_m is read from the workbook Scenarios sheet, as production does; it is independent of the case file NumMarketScenarios",
+    "num_market_scenarios_case_file": 3,
+    "params_file": {
+     "fields": "budget, max_capacity, min_energy_to_power_factor, max_energy_to_power_factor, ageing.calendar_life_years",
+     "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS_Params.json",
+     "sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706"
+    }
+   },
+   "t_cal_years": 15.0,
+   "years": [
+    2025,
+    2030,
+    2035
+   ]
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "python": "3.11.11",
+ "results": {
+  "T1": {
+   "A": {
+    "F_comparator": 665242478.8076568,
+    "comparator_eval_key": "cad9c4b0c8e61a8af5458b42d60de00e4e494199de5206633d18aa55bbac079a",
+    "domain_scan_by_root": {
+     "phase1x_ev_confirm_v1": 3
+    },
+    "plans": [
+     [
+      "n5_y2030_p1_e4",
+      "72ec9a5624e9fc8a",
+      944672.0860765042
+     ],
+     [
+      "n5_y2030_p1.25_e4",
+      "118d66145bb44ea2",
+      992268.1082843702
+     ],
+     [
+      "n9_y2030_p1_e4",
+      "f452fb0ac0d51f6a",
+      944672.0860765042
+     ]
+    ],
+    "reference": {
+     "label": "x0",
+     "settled_cache_eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/cad9c4b0c8e61a8a_x0__settled__ev_1x",
+     "source": "cache"
+    },
+    "served_how": "the built spec's own cache (phase_cache of t5fill_1x_v1 as built)",
+    "served_summary_equals_map_record_now": true,
+    "wall_s": 24.55755591392517,
+    "x0_settled_key_built_spec": "cad9c4b0c8e61a8af5458b42d60de00e4e494199de5206633d18aa55bbac079a",
+    "x0_settled_key_reference_spec": "cad9c4b0c8e61a8af5458b42d60de00e4e494199de5206633d18aa55bbac079a"
+   },
+   "B": {
+    "F_comparator": 812007610.4495497,
+    "comparator_eval_key": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382",
+    "domain_scan_by_root": {
+     "phase2x_ev_v1": 1,
+     "phase2x_ev_v2": 21,
+     "phase2x_ev_v3": 7,
+     "pilot_ev_v1": 2
+    },
+    "plans": [
+     [
+      "n9_y2030_p1_e4",
+      "b92981620947f762",
+      944672.0860765042
+     ]
+    ],
+    "reference": {
+     "label": "n9_y2030_p1_e4",
+     "settled_cache_eval_dir": null,
+     "source": "plan"
+    },
+    "served_how": "the 2x phase's cache (phase_cache of phase_spec_600bbceb)",
+    "served_summary_equals_map_record_now": true,
+    "wall_s": 12.489224910736084,
+    "x0_settled_key_built_spec": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382",
+    "x0_settled_key_reference_spec": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382"
+   },
+   "module": {
+    "blob": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+    "drift": {
+     "ladder_1p5x_v1": [],
+     "ladder_3x_v1": [],
+     "phase2x_notv_v1": []
+    },
+    "frozen": {
+     "ladder_1p5x_v1": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+     "ladder_3x_v1": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+     "phase2x_notv_v1": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5"
+    },
+    "now": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5"
+   }
+  },
+  "T2": {
+   "capture_checklist_false_item": "[\"t5fill capture path missing: ['module checklist frozen in the spec, all true', 'module checklist recomputes now']\"]",
+   "comparator_of_another_level": "[\"comparator data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1: ['F_equals_order_to_0.005_EUR', 'eval_key_equals_this_spec_x0_settled_key', 'record_sha256_equals_predictions_file', 'the_spec_reference_is_x0_served_from_the_cache_root']\"]",
+   "harness_differs_in_one_settled_field": "[\"harness configuration differs from the reference phase spec(s): {'phase_spec_feb487b7.json': {'path': 'data/SRP1/Results/P515S56/phase1x_ev_v1/phase_spec_feb487b7.json', 'sha256': 'feb487b788c9a769113a1e24e32c4db8e8c296375553168aa12bcee118d8c0ac', 'level': 1.0, 'settled_diff_price_keys_masked': [{'path': '/cap', 'a': 299, 'b': 300}]}, 'phase_spec_600bbceb.json': {'path': 'data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json', 'sha256': '600bbceb98b8d88a3a487f95ba8201bd037759b7696e1c182bc4c21a423facd7', 'level': 2.0, 'settled_diff_price_keys_masked': [{'path': '/cap', 'a': 299, 'b': 300}], 'harness_diff_unmasked': [{'path': '/by_depth/settled/cap', 'a': 299, 'b': 300}]}}\"]",
+   "module_alone_refuses_3_plans": "['a real fixed-plan launch holds exactly 5 plans, got 3']",
+   "plan_count_0": "['plan count 0 not in 1..5']",
+   "plan_count_6": "['plan count 6 not in 1..5']",
+   "root_holding_a_file": "['cache isolation does not hold: [\\'root_new_or_only_logs\\']: {\\'checks\\': {\\'root_new_or_only_logs\\': False, \\'plans_settled_keys_in_no_tracked_artefact\\': True, \\'plans_settled_keys_on_no_evaluation_record_on_disk\\': True, \\'no_P56A_working_dir_with_the_phase_id_or_a_plan_key16\\': True, \\'no_comparator_key_among_the_plans\\': True, \\'cache_serves_no_plan\\': True, \\'plans_settled_keys_distinct\\': True}, \\'plan_settled_keys16\\': {\\'n9_y2030_p1_e4\\': \\'b92981620947f762\\'}, \\'disk_key_scan\\': {\\'scan_root\\': \\'data/SRP1/Results\\', \\'n_evaluation_records_scanned\\': 27752, \\'hits\\': []}, \\'p56a_evals\\': {\\'dir\\': \\'data/SRP1/Results/P56A/evals\\', \\'n_entries\\': 1872, \\'hits\\': [], \\'rule\\': \\'the harness working dirs are named p515s44_<phase_id>_l<NNN>_<eval_key16>_{run,precheck}: none may exist for this phase id or a plan key\\'}, \\'cache_served_labels_depths\\': [], \\'exit_keys_information\\': {\\'keys16\\': [\\'cd036b306cf0253f\\'], \\'collisions\\': [{\\'file\\': \\'/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_005.json\\', \\'n_keys\\': 1, \\'keys16\\': [\\'cd036b306cf0253f\\']}, {\\'file\\': \\'/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_005/campaign_spec_s56phase2x_ev_v2_l005_db985c27.json\\', \\'n_keys\\': 1, \\'keys16\\': [\\'cd036b306cf0253f\\']}, {\\'file\\': \\'/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase2x_ev_v3/phase_spec_600bbceb.json\\', \\'n_keys\\': 1, \\'keys16\\': [\\'cd036b306cf0253f\\']}], \\'note\\': \\'information: a fixed-plan launch never requests the exit depth\\'}, \\'domain_scan_information\\': {\\'n_keys\\': 74084, \\'n_files_scanned\\': 434, \\'n_colliding_files\\': 31, \\'colliding_files_by_root\\': {\\'phase2x_ev_v1\\': 1, \\'phase2x_ev_v2\\': 21, \\'phase2x_ev_v3\\': 7, \\'pilot_ev_v1\\': 2}, \\'note\\': \"information, NOT refusing: the module\\'s freeze scope (every domain key",
+   "x0_added_to_B": "[\"settled evaluation(s) of the plans already exist on disk: [{'file': 'data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/evaluation_record.json', 'key16': '142a02890a1d630f'}]\"]"
+  },
+  "T3": {
+   "q1": {
+    "check_after": "2026-12-09T18:27:50Z check step 1 t5fill_1x_v1: done (skip)\n2026-12-09T18:27:50Z check step 2 t5fill_2x_v1: done (skip)\n2026-12-09T18:27:50Z check complete: nothing run\n",
+    "check_before": "2026-12-09T18:27:36Z check step 1 t5fill_1x_v1: would run p515_s56_fixed_plan.py launch 001 (spec phase_spec_e249499d.json ); 3 evaluation(s); disk need 11 GiB, free 24 GiB\n2026-12-09T18:27:36Z check step 2 t5fill_2x_v1: would run p515_s56_fixed_plan.py launch 001 (spec phase_spec_f0329114.json ); 1 evaluation(s); disk need 5 GiB, free 24 GiB\n2026-12-09T18:27:36Z check complete: nothing run\n",
+    "rerun": "2026-12-09T18:27:50Z queue start (pid 56349; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head a65d7385; queue log /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/s56_overnight_queue_logs/t5fill_queue_20261209T182750Z_56349.log)\n2026-12-09T18:27:50Z step 1 t5fill_1x_v1: results exist (confirmation_complete): skipped\n2026-12-09T18:27:50Z step 2 t5fill_2x_v1: results exist (confirmation_complete): skipped\n2026-12-09T18:27:50Z queue complete: 2/2 steps done\n",
+    "stdout": "2026-12-09T18:27:36Z queue start (pid 56278; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head a65d7385; queue log /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/s56_overnight_queue_logs/t5fill_queue_20261209T182736Z_56278.log)\n2026-12-09T18:27:36Z step 1 t5fill_1x_v1: disk free 24 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:27:36Z step 1 t5fill_1x_v1: launch 001 start\n2026-12-09T18:27:43Z step 1 t5fill_1x_v1: launch 001 exit 0 (stdout /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/t5fill_1x_v1/launch_001_stdout.log, stderr /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/t5fill_1x_v1/launch_001_stderr.log)\n2026-12-09T18:27:43Z step 2 t5fill_2x_v1: disk free 24 GiB, need 5 GiB (1 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:27:43Z step 2 t5fill_2x_v1: launch 001 start\n2026-12-09T18:27:49Z step 2 t5fill_2x_v1: launch 001 exit 0 (stdout /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/t5fill_2x_v1/launch_001_stdout.log, stderr /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q1_all/results/t5fill_2x_v1/launch_001_stderr.log)\n2026-12-09T18:27:49Z queue complete: 2/2 steps done\n"
+   },
+   "q2": {
+    "stdout": "2026-12-09T18:28:06Z queue start (pid 56470; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head a65d7385; queue log /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q2_fail/results/s56_overnight_queue_logs/t5fill_queue_20261209T182806Z_56470.log)\n2026-12-09T18:28:06Z step 1 t5fill_1x_v1: disk free 24 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:28:06Z step 1 t5fill_1x_v1: launch 001 start\n2026-12-09T18:28:13Z step 1 t5fill_1x_v1: launch 001 exit 5 (stdout /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q2_fail/results/t5fill_1x_v1/launch_001_stdout.log, stderr /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q2_fail/results/t5fill_1x_v1/launch_001_stderr.log)\n2026-12-09T18:28:13Z queue stopped at step 1 (exit 5)\n"
+   },
+   "q3": {
+    "campaign_lock": "2026-12-09T18:28:29Z REFUSED: another campaign is running: the harness campaign lock is held by live pid 56665 (/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q3_refuse/campaign.lock); nothing run\n",
+    "campaign_process": "2026-12-09T18:28:29Z REFUSED: another campaign is running: live process(es) matching the campaign pattern: 56692 /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -c import time, sys; time.sleep(120) t5fill_test_marker_campaign;; nothing run\n",
+    "dirty": "2026-12-09T18:28:29Z REFUSED: the checkout (/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q3_refuse/dirty_repo) is not clean for tracked files; nothing run:\n M f.txt\n",
+    "disk": "2026-12-09T18:28:28Z queue start (pid 56611; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head a65d7385; queue log /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q3_refuse/results/s56_overnight_queue_logs/t5fill_queue_20261209T182828Z_56611.log)\n2026-12-09T18:28:28Z step 1 t5fill_1x_v1: disk free 24 GiB, need 3000002 GiB (3 evaluation(s) x 1000000 GiB + 2 GiB)\n2026-12-09T18:28:28Z step 1 t5fill_1x_v1: free disk 24 GiB < need 3000002 GiB: not launched; queue stops\n2026-12-09T18:28:28Z queue stopped at step 1 (exit 66)\n",
+    "overnight_lock": "2026-12-09T18:28:29Z REFUSED: another campaign is running: the overnight queue is running (pid 56665, /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q3_refuse/overnight_lock.d); nothing run\n",
+    "t5_queue_lock": "2026-12-09T18:28:29Z REFUSED: another T5 queue is running (pid 56665, lock /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q3_refuse/queue_lock.d); nothing run\n"
+   },
+   "q4": {
+    "rerun": "2026-12-09T18:28:46Z stale queue lock (pid 56803 dead): taken over\n2026-12-09T18:28:46Z queue start (pid 56843; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head a65d7385; queue log /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/s56_overnight_queue_logs/t5fill_queue_20261209T182846Z_56843.log)\n2026-12-09T18:28:47Z step 1 t5fill_1x_v1: disk free 24 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:28:47Z step 1 t5fill_1x_v1: launch logs exist up to 001 without results: resuming with invocation 002 (the launcher's resume rule)\n2026-12-09T18:28:47Z step 1 t5fill_1x_v1: launch 002 start\n2026-12-09T18:28:53Z step 1 t5fill_1x_v1: launch 002 exit 0 (stdout /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/t5fill_1x_v1/launch_002_stdout.log, stderr /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/t5fill_1x_v1/launch_002_stderr.log)\n2026-12-09T18:28:53Z step 2 t5fill_2x_v1: disk free 24 GiB, need 5 GiB (1 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:28:53Z step 2 t5fill_2x_v1: launch 001 start\n2026-12-09T18:28:59Z step 2 t5fill_2x_v1: launch 001 exit 0 (stdout /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/t5fill_2x_v1/launch_001_stdout.log, stderr /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/t5fill_2x_v1/launch_001_stderr.log)\n2026-12-09T18:28:59Z queue complete: 2/2 steps done\n",
+    "stdout": "2026-12-09T18:28:45Z queue start (pid 56803; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head a65d7385; queue log /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/t5fill_tests_v1/t3/q4_kill/results/s56_overnight_queue_logs/t5fill_queue_20261209T182845Z_56803.log)\n2026-12-09T18:28:45Z step 1 t5fill_1x_v1: disk free 24 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-09T18:28:45Z step 1 t5fill_1x_v1: launch 001 start\n"
+   }
+  },
+  "T4": {
+   "commands": [
+    "cd /repo && bash s56_t5fill_queue.sh",
+    "cd /repo && bash s56_t5fill_queue.sh --check",
+    "cd /repo && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/t5fill_1x_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_fixed_plan.py --phase-run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+    "cd /repo && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/t5fill_2x_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_fixed_plan.py --phase-run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+    "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_t5fill_freeze.py --launch A",
+    "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_t5fill_freeze.py --launch B"
+   ]
+  }
+ },
+ "schema": "p515_s56_t5fill_tests_v1",
+ "script": "p515_s56_t5fill_tests.py",
+ "solve_claim": "ZERO SOLVES, guard-verified (SolveProfileGuard(permitted=()) installed by the phase tests module before any other repository import, and by the freeze module, verify(0)); pickle blocked (0); every module / queue subprocess arms its own guard",
+ "started_utc": "2026-12-09T18:26:11.784610+00:00",
+ "tests": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "values_note": "T3 objective values are SYNTHETIC (stub children); T1-T2 build real specs in process and write no root",
+ "wall_s": 167.99976801872253
+}
