@@ -1,0 +1,72 @@
+# W-v8a: supplement v2-v7 regenerated with gen_supplement.py --out-dir <scratch>/regen8/v<N> --regenerate-version <N> (generator as committed at 36e33473f4392c84eaa0f26b0d3925725ca323ec, sha256 4ce39cf99683bfb86af31bf5dfbba523ce9076a811e7d245f2bea09567cd75c7); regenerated zip vs committed zip (v2-v7), and every file of v6 and v7
+# columns: version, regenerated zip sha256, committed zip path, committed zip sha256, cmp
+v2 864a57797f7b65ce004399f602f166d2d423336acd4592c5e57a15d2f1c0213a manuscript_review/supplement_v2/SRP1_supplement_v2_864a5779.zip 864a57797f7b65ce004399f602f166d2d423336acd4592c5e57a15d2f1c0213a identical
+v3 e6f5ce6a5ef9e11c25fb4ef0ee9c273f36fff160bf735e8a56a77c91d903155d manuscript_review/supplement_v3/SRP1_supplement_v3_e6f5ce6a.zip e6f5ce6a5ef9e11c25fb4ef0ee9c273f36fff160bf735e8a56a77c91d903155d identical
+v4 d175ea0e2c7b14b8f7712a202b8eace79ceeeecf702c93f689f93496d9029bb0 manuscript_review/supplement_v4/SRP1_supplement_v4_d175ea0e.zip d175ea0e2c7b14b8f7712a202b8eace79ceeeecf702c93f689f93496d9029bb0 identical
+v5 d2fa21725399d4f5666f7ba38f171b90f24f1a965a2e679607f92b378578cdf9 manuscript_review/supplement_v5/SRP1_supplement_v5_d2fa2172.zip d2fa21725399d4f5666f7ba38f171b90f24f1a965a2e679607f92b378578cdf9 identical
+v6 5982b57c916700a338040e3abdce2c5e99fe6caa08f132505d05c23f5e7fb534 manuscript_review/supplement_v6/SRP1_supplement_v6_5982b57c.zip 5982b57c916700a338040e3abdce2c5e99fe6caa08f132505d05c23f5e7fb534 identical
+v7 5982b57c916700a338040e3abdce2c5e99fe6caa08f132505d05c23f5e7fb534 manuscript_review/supplement_v7/SRP1_supplement_v7_5982b57c.zip 5982b57c916700a338040e3abdce2c5e99fe6caa08f132505d05c23f5e7fb534 identical
+# v6, every file other than the zip, gen_launch.log and SHA256_INVENTORY.txt: regenerated (scratch) vs committed manuscript_review/supplement_v6/ (cmp)
+v6 s1.tex identical
+v6 s2.tex identical
+v6 s3.tex identical
+v6 s4.tex identical
+v6 s5.tex identical
+v6 s6.tex identical
+v6 s7.tex identical
+v6 s8.tex identical
+v6 supplement.pdf identical
+v6 supplement.tex identical
+v6 supplement_v6_record.json DIFFERENT
+v6 figures/S1_energy_prices_2025.pdf identical
+v6 figures/S1_flexibility_prices_2025.pdf identical
+v6 figures/S2_tn_res_2025.pdf identical
+v6 figures/S3_adn5_demand_2025.pdf identical
+v6 figures/S3_adn5_flexibility_2025.pdf identical
+v6 figures/S3_adn5_res_2025.pdf identical
+v6 figures/S3_adn7_demand_2025.pdf identical
+v6 figures/S3_adn7_flexibility_2025.pdf identical
+v6 figures/S3_adn7_res_2025.pdf identical
+v6 figures/S3_adn9_demand_2025.pdf identical
+v6 figures/S3_adn9_flexibility_2025.pdf identical
+v6 figures/S3_adn9_res_2025.pdf identical
+v6 logs/supplement.aux identical
+v6 logs/supplement.log identical
+v6 logs/tectonic_stderr.log identical
+v6 logs/tectonic_stdout.log DIFFERENT: one line, the Tectonic rerun note names another changed file (see below)
+# v7, every file other than the zip, gen_launch.log and SHA256_INVENTORY.txt: regenerated (scratch) vs committed manuscript_review/supplement_v7/ (cmp)
+v7 s1.tex identical
+v7 s2.tex identical
+v7 s3.tex identical
+v7 s4.tex identical
+v7 s5.tex identical
+v7 s6.tex identical
+v7 s7.tex identical
+v7 s8.tex identical
+v7 supplement.pdf identical
+v7 supplement.tex identical
+v7 supplement_v7_record.json DIFFERENT
+v7 figures/S1_energy_prices_2025.pdf identical
+v7 figures/S1_flexibility_prices_2025.pdf identical
+v7 figures/S2_tn_res_2025.pdf identical
+v7 figures/S3_adn5_demand_2025.pdf identical
+v7 figures/S3_adn5_flexibility_2025.pdf identical
+v7 figures/S3_adn5_res_2025.pdf identical
+v7 figures/S3_adn7_demand_2025.pdf identical
+v7 figures/S3_adn7_flexibility_2025.pdf identical
+v7 figures/S3_adn7_res_2025.pdf identical
+v7 figures/S3_adn9_demand_2025.pdf identical
+v7 figures/S3_adn9_flexibility_2025.pdf identical
+v7 figures/S3_adn9_res_2025.pdf identical
+v7 logs/supplement.aux identical
+v7 logs/supplement.log identical
+v7 logs/tectonic_stderr.log identical
+v7 logs/tectonic_stdout.log same lines, different order
+# the v6 and v7 records differ only in run-specific fields (7 each): /canonical, /out_dir, /git_head, /generator/sha256, /files/16/sha256 (the tectonic_stdout.log hash), /manuscript/clone_head (the clone HEAD is 90030c1; v6 recorded f836bf5, v7 50065f7) and /terminology_scan/patterns/4/1 (def-name count 6593 / 6598 -> 6742: the new writer and verifier functions)
+# v6 tectonic_stdout.log: committed note "Rerunning TeX because "supplement.out" changed"; this regeneration "supplement.aux"; two further scratch regenerations of v6 (not kept as evidence) gave "supplement.toc" and "supplement.aux" -- Tectonic names a different changed file from run to run; supplement.pdf, .aux, .log and every other file identical
+# parts regenerated with the committed writers (supp6_inputs.py default; supp6_results.py default and --numbered-locations-at 6ecb61b, each with --compile-test into scratch); logs in parts/<name>/
+inputs_v2 36 files compared; identical 35 ; file sets equal True ; differ ['provenance.json']
+results_v2 12 files compared; identical 12 ; file sets equal True ; differ []
+results_v3 12 files compared; identical 12 ; file sets equal True ; differ []
+# inputs_v2 provenance.json differs in 3 run-specific fields: /git_head, /script/sha256 and /inputs_sha256/manuscript/.../main.tex (the clone working tree moved, as above); every CSV, figure and tex file identical
+# verify_supplement.py (committed at 36e33473) on v2-v5: verify_v<N>/ -- PASS, 0 failures; controls 21 / 21 / 22 / 25 all caught
