@@ -1374,6 +1374,26 @@ V8D2_CREDIT = ('For evaluations re-optimized without the terminal credit, $\\nu$
                '$F = I + Q - C^{\\text{Salvage}}$, the convention of the classifier of record.')
 V8D2_PARTC = os.path.join('data', 'SRP1', 'Results', 'P515S56', 'degr_ladder_n5_2x_eval_v1', 'degr_ladder_n5_eval.json')
 V8D2_S16_KEYS = {3: '/pairs/A_vs_C/V_pair', 4: '/pairs/C_vs_notv/V_pair'}     # S9_aging_selected_plan_pairs rows
+# ---- draft 3 (P5.15 S56 W-v8e; Planner rulings R1-R6 on the draft-2 report): D8 against draft 2
+V8D3_DIR = os.path.join(MR, 'supplement_v8_draft3_31667b4')
+V8D3_RECORD = 'supplement_v8_draft3_31667b4_record.json'
+V8D3_LOOKUP = {'1.0': '0.5x', '1.5': '0.75x', '2.0': '1x', '3.0': '1.5x'}          # R1 (the Planner's ruling)
+V8D3_PRICE_RX = r'multiplied by 2\b|divided by (?:the base-level multiplier )?2\b|(?:\u00d7|\$\\times\$|\bx) ?2\b|\btimes 2\b'
+V8D3_S1_LEVEL = ('flexibility rows: the base price level of the paper (1x); the levels 0.5x, 0.75x and 1.5x scale these '
+                 'values uniformly; energy rows: empty (wholesale prices are not scaled)')
+V8D3_SUPERSEDED = {1: (os.path.join(MR, 'supplement_v8_draft_0094530'), 'c05ebdab'),
+                   2: (os.path.join(MR, 'supplement_v8_draft2_31667b4'), '85e7637a')}
+V8D3_D80 = 'App.~C, Tables~C.1, C.2, C.4, C.5'
+# R6: the added locations -- (row, section) -> the anchor at 31667b4 and the heading title of its section
+V8D3_R6 = {('D20', '4.6'): 'Its converter rating and location remain unresolved among the closest alternatives evaluated',
+           ('D21', '4.6'): 'Its converter rating and location remain unresolved among the closest alternatives evaluated',
+           ('D20', '5'): 'Its converter rating and location remained unresolved among the closest alternatives evaluated',
+           ('D21', '5'): 'Its converter rating and location remained unresolved among the closest alternatives evaluated',
+           ('D47', '4.6'): 'At 1.5 times the base prices, the net saving of the same fixed investment more than doubles',
+           ('D51', '5'): 'at the tested discount rates up to 8\\% for which the plan met the budget',
+           ('D52', '5'): 'at the tested discount rates up to 8\\% for which the plan met the budget'}
+V8D3_SECTION_TITLE = {'4.6': 'Discussion', '5': 'Conclusions'}
+V8D3_MS_CLONE = os.path.join('manuscript', '6a67305f25e8348fb71380c3')
 
 
 def v8d_float(s):
@@ -1697,6 +1717,211 @@ def v8d2_against_draft1(sdir, rec, members, zcsv, prov, m):
     return out
 
 
+def v8d3_against_draft2(sdir, rec, members, zcsv, prov, res):
+    """D8 (task W-v8e): the draft-3 items R1-R6 checked against draft 2 (supplement_v8_draft2_31667b4)."""
+    d2 = os.path.join(REPO, V8D2_DIR)
+    rec2 = json.load(open(os.path.join(d2, V8D2_RECORD), encoding='utf-8'))
+    with zipfile.ZipFile(os.path.join(d2, rec2['zip']['name'])) as z:
+        mem2 = {n: z.read(n) for n in z.namelist()}
+    tex2 = {f: open(os.path.join(d2, f), encoding='utf-8').read() for f in sorted(os.listdir(d2)) if f.endswith('.tex')}
+    tex3 = {f: open(os.path.join(sdir, f), encoding='utf-8').read() for f in sorted(os.listdir(sdir))
+            if f.endswith('.tex')}
+    rd2, rd3 = mem2['README.md'].decode('utf-8'), members['README.md'].decode('utf-8')
+    out = {}
+    # (1) R1: the README and the column descriptions
+    hits3 = [[i, ln] for i, ln in enumerate(rd3.splitlines(), 1) if re.search(V8D3_PRICE_RX, ln, re.I)]
+    hits2 = [[i, ln[:120]] for i, ln in enumerate(rd2.splitlines(), 1) if re.search(V8D3_PRICE_RX, ln, re.I)]
+    conv = rd3.split('## Conventions', 1)[1].split('## Columns of each file', 1)[0]
+    lk = {}
+    for ln in conv.splitlines():
+        mm = re.fullmatch(r'\s*\| (\d\.\d) \| ([\d.]+x) \|', ln)
+        if mm:
+            lk[mm.group(1)] = mm.group(2)
+    pairs = {}
+    for n, b in sorted(zcsv.items()):
+        _, rows, _ = read_csv(b)
+        if rows and 'record_price_multiplier' in rows[0] and 'price_level' in rows[0]:
+            pairs[n] = sorted({(r['record_price_multiplier'], r['price_level']) for r in rows
+                               if r['record_price_multiplier'] != ''})
+    seen = sorted({x for v in pairs.values() for x in v})
+    lk_ok = lk == V8D3_LOOKUP and all(lk.get(a) == b for a, b in seen) and {a for a, _ in seen} == set(lk)
+
+    def col_desc(rd, f, c):
+        sec = rd.split(f'### `{f}`', 1)[1].split('\n### ', 1)[0]
+        ln = [x for x in sec.splitlines() if x.startswith(f'| `{c}` |')]
+        return ln[0].split(' | ', 2)[2].rstrip(' |') if len(ln) == 1 else None
+    rpm = {f: col_desc(rd3, f, 'record_price_multiplier') for f in pairs}
+    rpm_ok = len(rpm) == 4 and all(d and 'record identifier' in d and 'lookup' in d and 'multiplier applied' not in d
+                                   and 'divided' not in d for d in rpm.values())
+    s1l = col_desc(rd3, 'S1_market_scenarios.csv', 'price_level')
+    import difflib
+    rdiff = [ln for ln in difflib.unified_diff(rd2.splitlines(), rd3.splitlines(), lineterm='', n=0)
+             if ln[:1] in '+-' and not ln.startswith(('+++', '---'))]
+    allowed = ('- Price level:', '| `record_price_multiplier` |', '| `price_level` |', '| `V_pair_eur` |',
+               '| `V_pair_without_credit_eur` |', '  | ')
+    other = [ln for ln in rdiff if ln[1:] != '' and not ln[1:].startswith(allowed)]
+    _ok(not hits3 and hits2 and lk_ok and rpm_ok and s1l == V8D3_S1_LEVEL and not other,
+        f'D8.1 R1: README phrases "multiplied by 2" / "divided by 2" / "x 2" (applied to prices): {len(hits3)} hits '
+        f'(positive control, draft 2: {len(hits2)}); lookup table {lk} = the ruling and agrees with every CSV row '
+        f'{lk_ok}; record_price_multiplier described as the lookup in {sorted(rpm)} {rpm_ok}; S1 price_level '
+        f'{s1l == V8D3_S1_LEVEL}; README lines changed outside the R1 / R5 items {other[:4]}')
+    out['R1'] = {'hits_draft3': hits3, 'positive_control_draft2': hits2, 'lookup': lk, 'csv_pairs': pairs,
+                 'record_price_multiplier_descriptions': rpm, 's1_price_level': s1l, 'readme_diff': rdiff,
+                 'readme_diff_other': other, 'pattern': V8D3_PRICE_RX}
+    # (2) R2: the old-label term kept in the scan, with its positive control
+    t2 = [t for t, _ in V8D_TERMS]
+    r2 = [t[0] for t in rec2['v8']['term_scan']['terms']]
+    r3 = [t[0] for t in rec['v8']['term_scan']['terms']]
+    pc = res['D5']['v7_per_term'].get('old price label 2x / 3x', 0)
+    _ok('old price label 2x / 3x' in t2 and r2 == r3 == t2 and pc > 0 and not res['D5']['hits'],
+        f'D8.2 R2: the scan keeps "old price label 2x / 3x" (terms of the draft-2 record = draft-3 record = verifier: '
+        f'{r2 == r3 == t2}); positive control on v7: {pc} hits; 0 hits in draft 3')
+    out['R2'] = {'terms': t2, 'v7_hits_old_label': pc}
+    # (3) R3 and (6) R6: Table S12 against draft 2
+    w2, w3 = v8d2_where_cells(tex2['s8.tex']), v8d2_where_cells(tex3['s8.tex'])
+    two = {no: w for no, w in w3.items() for mm in re.finditer(r'(\d+)--(?:[A-Z]\.)?(\d+)', w)
+           if int(mm.group(2)) - int(mm.group(1)) < 2}
+    atoms_added, atoms_removed, changed = {}, {}, []
+    for no in w3:
+        a2 = {a for e in w2[no].split('; ') for a in v8d2_atoms(e)}
+        a3 = {a for e in w3[no].split('; ') for a in v8d2_atoms(e)}
+        if a3 - a2:
+            atoms_added[no] = sorted(a3 - a2, key=str)
+        if a2 - a3:
+            atoms_removed[no] = sorted(a2 - a3, key=str)
+        if w2[no] != w3[no]:
+            changed.append([no, w2[no], w3[no]])
+    want = {}
+    for (no, sec) in V8D3_R6:
+        want.setdefault(no, set()).add((sec, None))
+    r3_ok = not two and w3.get('D80') == V8D3_D80 and 'Tables~C.1--C.4' in w3.get('D1', '') and \
+        atoms_removed == {} and set(w2) == set(w3)
+    _ok(r3_ok, f'D8.3 R3: no range of two numbers ({two}); D80 {w3.get("D80")!r}; D1 keeps "Tables~C.1--C.4"; '
+               f'no location removed {atoms_removed}; the same rows')
+    out['R3'] = {'two_number_ranges': two, 'D80': [w2.get('D80'), w3.get('D80')], 'D1': [w2.get('D1'), w3.get('D1')],
+                 'atoms_removed': atoms_removed, 'changed_cells': changed}
+    ms = subprocess.run(['git', '-C', os.path.join(REPO, V8D3_MS_CLONE), 'show', '31667b4:main.tex'],
+                        capture_output=True, check=True).stdout.decode('utf-8').split('\n')
+    heads = [(i, re.sub(r'\\textcolor\{blue\}\{(.*)\}', r'\1', mm.group(2)))
+             for i, ln in enumerate(ms, 1) for mm in [re.match(r'\s*\\(section|subsection)\{(.*)\}\s*$', ln)] if mm]
+    loc = {}
+    for (no, sec), anchor in V8D3_R6.items():
+        hits = [i for i, ln in enumerate(ms, 1) if anchor in ln]
+        title = [t for i, t in heads if hits and i < hits[0]][-1:] if hits else []
+        loc[f'{no} {sec}'] = {'anchor': anchor, 'lines': hits, 'section_title': title[0] if title else None,
+                              'ok': len(hits) == 1 and title == [V8D3_SECTION_TITLE[sec]]}
+    got = {no: set(v) for no, v in atoms_added.items()}
+    _ok(got == want and all(v['ok'] for v in loc.values()),
+        f'D8.4 R6: locations added = {dict((k, sorted(v, key=str)) for k, v in got.items())} (expected '
+        f'{dict((k, sorted(v, key=str)) for k, v in want.items())}); each anchor once at 31667b4 in its section '
+        f'{ {k: (v["lines"], v["section_title"]) for k, v in loc.items()} }')
+    out['R6'] = {'atoms_added': {k: [list(x) for x in v] for k, v in atoms_added.items()}, 'anchors': loc,
+                 'manuscript': {'clone': V8D3_MS_CLONE, 'rev': '31667b4', 'main_tex_sha256': _sha('\n'.join(ms)
+                                                                                                  .encode('utf-8'))}}
+    # (4) R4: predecessor v7; drafts 1 and 2 named as superseded drafts
+    sd = {d['draft']: d for d in rec.get('superseded_drafts', [])}
+    sd_bad = []
+    for k, (dd, pre) in V8D3_SUPERSEDED.items():
+        d = sd.get(k)
+        if d is None:
+            sd_bad.append([k, 'missing'])
+            continue
+        r0 = json.load(open(os.path.join(REPO, dd, os.path.basename(d['record'])), encoding='utf-8'))
+        z0 = _sha(open(os.path.join(REPO, dd, r0['zip']['name']), 'rb').read())
+        p0 = _sha(open(os.path.join(REPO, dd, r0['pdf']['name']), 'rb').read())
+        if not (d['dir'] == dd and d['zip_sha256'] == z0 == r0['zip']['sha256'] and z0.startswith(pre) and
+                d['pdf_sha256'] == p0 == r0['pdf']['sha256'] and d['zip'] == r0['zip']['name']):
+            sd_bad.append([k, d, z0, p0])
+    pred_ok = rec['predecessor'].get('version') == 7 and rec['predecessor'] == rec2['predecessor']
+    _ok(pred_ok and not sd_bad and sorted(sd) == [1, 2] and rec['v8'].get('superseded_drafts') ==
+        rec.get('superseded_drafts'),
+        f'D8.5 R4: predecessor v7 ({rec["predecessor"].get("zip")}), as draft 2; superseded drafts '
+        f'{ {k: (d["dir"], d["zip_sha256"][:8], d["pdf_sha256"][:8]) for k, d in sd.items()} } = the files {sd_bad}')
+    out['R4'] = {'predecessor': rec['predecessor'], 'superseded_drafts': rec.get('superseded_drafts'), 'faults': sd_bad}
+    # (5) R5: the two V columns of S9_aging_selected_plan.csv, by form
+    _, s9r, _ = read_csv(zcsv['S9_aging_selected_plan.csv'])
+    pr = prov['results']['csv']['S9_aging_selected_plan.csv']['rows']
+    r5_bad = []
+    for i, r in enumerate(s9r):
+        for c, suf in (('V_pair_eur', '/V_pair'), ('V_pair_without_credit_eur', '/V_pair_no_credit_form')):
+            k = pr[i][c]['key_path']
+            v = v8d_pointer(json.loads(v8d_file(pr[i][c]['path']).decode('utf-8')), k)
+            if not (k.endswith(suf) and re.fullmatch(r'/table/\d+' + suf, k) and float(r[c]) == v):
+                r5_bad.append([i, c, k, r[c], v])
+    byrow = {r['evaluation']: r for r in s9r}
+    vline = [ln for ln in tex3['s9.tex'].splitlines() if ln.startswith('$V$ against no storage')]
+    printed = [x.strip().rstrip('\\').strip() for x in vline[0].split('&')[1:]] if len(vline) == 1 else None
+    want_p = [f"{float(byrow[e]['V_pair_eur']):.1f}" for e in ('E71', 'E72', 'E23')]
+    d_cr, d_nc = col_desc(rd3, 'S9_aging_selected_plan.csv', 'V_pair_eur'), \
+        col_desc(rd3, 'S9_aging_selected_plan.csv', 'V_pair_without_credit_eur')
+    forms_ok = bool(d_cr and d_nc and 'credit form' in d_cr and 'Table S15' in d_cr and 'no-credit form' in d_nc
+                    and 'no-credit form' not in d_cr)
+    _, s9r2, _ = read_csv(mem2['S9_aging_selected_plan.csv'])
+    _ok(not r5_bad and printed == want_p and forms_ok and s9r == s9r2,
+        f'D8.6 R5: S9_aging_selected_plan.csv V_pair_eur = /table/i/V_pair (credit form), V_pair_without_credit_eur = '
+        f'/table/i/V_pair_no_credit_form (5 rows each, exact) {r5_bad[:3]}; Table S15 prints the credit form '
+        f'{printed} = {want_p}; README describes both by form {forms_ok}; CSV unchanged from draft 2 {s9r == s9r2}')
+    out['R5'] = {'faults': r5_bad, 'table_s15_printed': printed, 'credit_form_of_rows_E71_E72_E23': want_p,
+                 'descriptions': {'V_pair_eur': d_cr, 'V_pair_without_credit_eur': d_nc},
+                 'csv_unchanged_from_draft2': s9r == s9r2, 'added_column': None,
+                 'note': 'the credit-form column (V_pair_eur) is already present beside the no-credit-form column; no '
+                         'column added'}
+    # (7) numeric diff draft 2 -> draft 3: every CSV cell; every number of the TeX outside the S12 Where cells
+    csv_diff = []
+    for n in sorted(set(n for n in mem2 if n.endswith('.csv')) | set(zcsv)):
+        if n not in mem2 or n not in zcsv:
+            csv_diff.append([n, 'file only in one draft'])
+            continue
+        h2, a2, _ = read_csv(mem2[n])
+        h3, a3, _ = read_csv(zcsv[n])
+        if h2 != h3 or len(a2) != len(a3):
+            csv_diff.append([n, 'shape', [len(h2), len(a2)], [len(h3), len(a3)]])
+            continue
+        for i, (x, y) in enumerate(zip(a2, a3)):
+            for c in h2:
+                if x[c] != y[c]:
+                    kind = 'numeric' if v8d_float(x[c]) is not None or v8d_float(y[c]) is not None else 'text'
+                    csv_diff.append([n, i, x.get('no') or x.get('row') or '', c, kind, x[c], y[c]])
+    num_cells = [d for d in csv_diff if len(d) > 4 and d[4] == 'numeric']
+    text_cells = [d for d in csv_diff if len(d) > 4 and d[4] == 'text']
+    text_ok = sorted((d[0], d[2], d[3]) for d in text_cells) == sorted(
+        ('S8_pairwise_comparisons.csv', no, 'where_in_paper') for no in ('D20', 'D21', 'D47', 'D51', 'D52', 'D80')) \
+        and all(d[6] == w3[d[2]] for d in text_cells)
+    tok = re.compile(r'(?<![A-Za-z])\d+(?:[.,]\d+)*')
+    tex_diff = {}
+    for f in sorted(set(tex2) | set(tex3)):
+        def strip(t):
+            return '\n'.join(' & '.join(ln.split(' & ')[:-1]) if re.match(r'^D\d+ & ', ln) else ln
+                             for ln in t.splitlines())
+        a, b = tok.findall(strip(tex2.get(f, ''))), tok.findall(strip(tex3.get(f, '')))
+        if a != b:
+            sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+            tex_diff[f] = [[op, a[i1:i2], b[j1:j2]] for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal']
+    same_tex = {f: tex2.get(f) == tex3.get(f) for f in sorted(set(tex2) | set(tex3))}
+    map_ok = sorted((x['kind'], x['number'], x['label']) for x in rec2['map']) == \
+        sorted((x['kind'], x['number'], x['label']) for x in rec['map'])
+    _ok(not num_cells and not [d for d in csv_diff if len(d) <= 4] and text_ok and not tex_diff and map_ok and
+        all(v for f, v in same_tex.items() if f != 's8.tex'),
+        f'D8.7 numeric diff draft 2 -> draft 3: {len(num_cells)} numeric CSV cells changed; {len(text_cells)} text '
+        f'cells (S8 where_in_paper of D20, D21, D47, D51, D52, D80 only: {text_ok}); TeX number changes outside the '
+        f'Where cells {tex_diff}; TeX identical except s8.tex {[f for f, v in same_tex.items() if not v]}; the same '
+        f'number for every label {map_ok}; pages {rec2["pdf"]["pages"]} -> {rec["pdf"]["pages"]}')
+    out['numeric_diff'] = {'csv_numeric_cells_changed': num_cells, 'csv_text_cells_changed': text_cells,
+                           'csv_other': [d for d in csv_diff if len(d) <= 4], 'tex_number_changes': tex_diff,
+                           'tex_identical': same_tex, 'map_identical': map_ok,
+                           'pages': [rec2['pdf']['pages'], rec['pdf']['pages']]}
+    # (8) the location status and commit, unchanged from draft 2
+    pv = prov['results']
+    st_ok = (rec.get('location_column_status') == rec2.get('location_column_status') == V8D2_STATUS and
+             pv['v8']['manuscript_rev'] == V8D2_REV and pv['v8'].get('draft') == 3 and
+             pv['s8_where_numbered_v8']['status'] == V8D2_STATUS and
+             'The locations in the paper are provisional.' in tex3['s8.tex'])
+    _ok(st_ok, f'D8.8 locations at {V8D2_REV}, status {V8D2_STATUS!r} (as draft 2) in the record, the results '
+               f'provenance (draft 3) and the S12 caption')
+    out['status'] = {'record': rec.get('location_column_status'), 'results_rev': pv['v8']['manuscript_rev']}
+    return out
+
+
 def main_v8_draft(args):
     sdir = os.path.join(REPO, args.supplement_dir) if not os.path.isabs(args.supplement_dir) else args.supplement_dir
     odir = args.out_dir or sdir
@@ -1705,7 +1930,8 @@ def main_v8_draft(args):
         _log(f'refused: {out_json} exists (never overwritten)')
         return 1
     res = {'stage': 'P5.15 S56 W-v8a: supplement v8 draft verifier (zero solves)' if V8D_DRAFT == 1 else
-                    'P5.15 S56 W-v8c: supplement v8 draft 2 verifier (zero solves)',
+                    'P5.15 S56 W-v8c: supplement v8 draft 2 verifier (zero solves)' if V8D_DRAFT == 2 else
+                    'P5.15 S56 W-v8e: supplement v8 draft 3 verifier (zero solves)',
            'supplement_dir': sdir if os.path.isabs(args.supplement_dir) else args.supplement_dir}
     # D0
     rec = json.load(open(os.path.join(sdir, V8D_RECORD), encoding='utf-8'))
@@ -1948,8 +2174,10 @@ def main_v8_draft(args):
         f'network {len(net) - len(net_bad)}/{len(net)}; numbers kept from v7 {not keep_bad} {keep_bad}')
     res['D6'] = {'sign_sentence': sign, 's8': s8_ok, 's9': s9_ok, 'b3_rows_not_summing': b3_bad,
                  'network_rows_not_summing': net_bad, 'kept_numbers_bad': keep_bad}
-    if V8D_DRAFT >= 2:
+    if V8D_DRAFT == 2:
         res['D7'] = v8d2_against_draft1(sdir, rec, members, zcsv, prov, m)
+    if V8D_DRAFT == 3:      # draft 3: D8 against draft 2 (draft 2 passed D7 against draft 1)
+        res['D8'] = v8d3_against_draft2(sdir, rec, members, zcsv, prov, res)
     g_fail = GUARD.verify(0) + A.GUARD.verify(0)
     _ok(not g_fail and not any(PICKLE_COUNTS.values()) and not any(A.PICKLE_COUNTS.values()),
         f'guards: {GUARD.counts} / W180a {A.GUARD.counts}; pickle {PICKLE_COUNTS} / {A.PICKLE_COUNTS}')
@@ -1976,9 +2204,21 @@ def main():
                     help=f'verify the supplement v8 draft (checks D0-D6); --supplement-dir defaults to {V8D_DIR}')
     ap.add_argument('--v8-draft2', action='store_true',
                     help=f'verify the supplement v8 draft 2 (checks D0-D7); --supplement-dir defaults to {V8D2_DIR}')
+    ap.add_argument('--v8-draft3', action='store_true',
+                    help=f'verify the supplement v8 draft 3 (checks D0-D6 and D8 against draft 2); --supplement-dir '
+                         f'defaults to {V8D3_DIR}')
     args = ap.parse_args()
+    global V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS, V8D_RESULT
+    if args.v8_draft3:
+        if args.v8_draft or args.v8_draft2:
+            _log('refused: --v8-draft3 excludes --v8-draft and --v8-draft2')
+            return 1
+        V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS = 3, V8D3_RECORD, V8D2_STATUS, V8D2_TERMS
+        V8D_RESULT = 'verify_supplement_v8_draft3_result.json'
+        if args.supplement_dir == os.path.join(MR, 'supplement'):
+            args.supplement_dir = V8D3_DIR
+        return main_v8_draft(args)
     if args.v8_draft2:
-        global V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS, V8D_RESULT
         if args.v8_draft:
             _log('refused: --v8-draft2 excludes --v8-draft')
             return 1

@@ -91,6 +91,12 @@ beside another copy of itself. Run it attached with both streams captured:
     of author decision 2, the credit form of V in Table S16, the natural wording restored and the term scan narrowed
     to price-level phrases (positive control on v7's TeX, negative control on ordinary phrases), the record
     supplement_v8_draft2_31667b4_record.json (location_column_status provisional). --v8-draft is --v8-draft-at 0094530.
+  version 8 DRAFT 3 (P5.15 S56 W-v8e, Overleaf 31667b4): --v8-draft-at 31667b4 --v8-rev 3 writes
+    manuscript_review/supplement_v8_draft3_31667b4/ (or --out-dir): main_v6 on inputs_v5 + results_v6
+    (V_ASSEMBLY['8-draft3']): rulings R1-R6 on the draft-2 report -- record_price_multiplier as a record-identifier
+    lookup with its table in the README, ranges only for three or more consecutive tables, drafts 1 and 2 named in
+    the record as superseded drafts (predecessor stays v7), the V columns of the S9 aging CSV described by form, the
+    class-only statements of 4.6 and 5 located; record supplement_v8_draft3_31667b4_record.json.
   ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
     again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
     reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
@@ -1559,6 +1565,8 @@ V_ASSEMBLY[8] = {
 # ---- version 8 DRAFT 2 (P5.15 S56 W-v8c, Overleaf 31667b4; author/Expert decisions on the v8 draft report 9953539c)
 V8_DRAFT_DIRS = {'0094530': V8_DRAFT_DIR, '31667b4': os.path.join(MR, 'supplement_v8_draft2_31667b4')}
 V8_DRAFT_ASSEMBLY = {'0094530': 8, '31667b4': '8-draft2'}
+V8D3_DIR = os.path.join(MR, 'supplement_v8_draft3_31667b4')
+V8_REV_DIRS = {('31667b4', 3): (V8D3_DIR, '8-draft3')}       # draft 3: --v8-draft-at 31667b4 --v8-rev 3
 # the narrowed term scan (Planner ruling, agreed by the Expert): the three banned terms; a multiple applied to prices
 # (twice / two times / three times / 2x / 3x followed within four words by "price(s)" in the same sentence); the old
 # level labels 2x / 3x themselves. The same expressions as supp6_results.V8D2_TERMS and verify_supplement.V8D2_TERMS.
@@ -1592,6 +1600,35 @@ V_ASSEMBLY['8-draft2'] = dict(
     location_column_status='provisional \u2014 Overleaf 31667b4, final commit not yet named',
     v8_terms=V8D2_TERMS, v8_scan_ordinary=V8D2_SCAN_ORDINARY,
     csv_changed=V8_CSV_CHANGED + ('S1_market_base_profiles.csv',))
+# ---- version 8 DRAFT 3 (P5.15 S56 W-v8e, Overleaf 31667b4; Planner rulings R1-R6 on the draft-2 report 9304ecf1)
+# R1: the README describes record_price_multiplier only as a record-identifier lookup, with the lookup as a table (no
+# "multiplied by 2" / "divided by 2"); the column descriptions come from the parts (inputs_v5, results_v6). R4: the
+# record keeps v7 as predecessor and names drafts 1 and 2 as superseded drafts (directories, zip and PDF sha256, read
+# from their committed records and checked against the files). R3, R5, R6 are in results_v6.
+V8D3_PRICE_LOOKUP = (('1.0', '0.5x'), ('1.5', '0.75x'), ('2.0', '1x'), ('3.0', '1.5x'))
+V8D3_README_CONVENTIONS = tuple(
+    x for c in V8_README_CONVENTIONS for x in (
+        ('- Price level: the flexibility prices as a multiple of the base flexibility prices of the paper (1x), given '
+         'in the column price_level. The column record_price_multiplier is the identifier of the price level recorded '
+         'with each evaluation, kept so that every row can be matched to its evaluation record; it denotes the price '
+         'levels as follows:', '', '  | record_price_multiplier (record identifier) | price_level |', '  |---|---|',
+         *[f'  | {a} | {b} |' for a, b in V8D3_PRICE_LOOKUP], '')
+        if c.startswith('- Price level:') else (c,)))
+assert len(V8D3_README_CONVENTIONS) == len(V8_README_CONVENTIONS) + 8
+V8D3_DRAFTS = (
+    {'draft': 1, 'dir': V8_DRAFT_DIR, 'record': 'supplement_v8_draft_0094530_record.json', 'manuscript_rev': '0094530'},
+    {'draft': 2, 'dir': os.path.join(MR, 'supplement_v8_draft2_31667b4'),
+     'record': 'supplement_v8_draft2_31667b4_record.json', 'manuscript_rev': '31667b4'})
+V_ASSEMBLY['8-draft3'] = dict(
+    V_ASSEMBLY['8-draft2'], parts={'inputs': 'inputs_v5', 'results': 'results_v6'},
+    superseded={'inputs': 'inputs_v4', 'results': 'results_v5'},
+    stage='P5.15 S56 W-v8e: supplement v8 DRAFT 3 at Overleaf 31667b4 (draft 2 on inputs_v5 and results_v6: '
+          'record_price_multiplier described as a record-identifier lookup with the lookup table in the README (R1); '
+          'table ranges only for three or more consecutive numbers (R3); drafts 1 and 2 named as superseded drafts '
+          '(R4); the V columns of S9_aging_selected_plan.csv described by form (R5); the class-only statements of 4.6 '
+          'and 5 located in Table S12 (R6); Table S12 locations provisional)',
+    conventions=V8D3_README_CONVENTIONS, name_tag='v8_draft3', record_name='supplement_v8_draft3_31667b4_record.json',
+    price_lookup=V8D3_PRICE_LOOKUP, superseded_drafts=V8D3_DRAFTS)
 
 
 def v8_term_scan(texts, terms=V8_TERMS):
@@ -1954,6 +1991,44 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None):
               removed == sorted(V8_CSV_REMOVED), {'changed': changed, 'added': added, 'removed': removed})
         v8_info['csv_against_v7'] = {'predecessor_record': predecessor['record'], 'identical': same,
                                      'changed': changed, 'added': added, 'removed': removed}
+        if conf.get('price_lookup'):        # draft 3, ruling R1
+            lk = dict(conf['price_lookup'])
+            pairs = {}
+            for f in sorted(csv_rel):
+                rr = list(csv.DictReader(io.StringIO(csv_bytes_[f].decode('utf-8'))))
+                if rr and 'record_price_multiplier' in rr[0] and 'price_level' in rr[0]:
+                    pairs[f] = sorted({(r['record_price_multiplier'], r['price_level']) for r in rr
+                                       if r['record_price_multiplier'] != ''})
+            seen = sorted({x for v in pairs.values() for x in v})
+            check('v8 draft 3 (R1): the README lookup record_price_multiplier -> price_level agrees with every CSV row '
+                  'that has both columns, and every recorded identifier is in it',
+                  all(lk.get(a) == b for a, b in seen) and {a for a, _ in seen} == set(lk),
+                  {'lookup': lk, 'pairs': pairs})
+            tab = [f'  | {a} | {b} |' for a, b in conf['price_lookup']]
+            mult = [ln for ln in rd.splitlines() if re.search(r'multiplied by 2|divided by( the base-level multiplier)? '
+                                                              r'?2|(?:\u00d7|\bx) ?2\b|\btimes 2\b', ln)]
+            check('v8 draft 3 (R1): the README holds the lookup table once and says nowhere that prices are multiplied by '
+                  '2 or that the level is a multiplier divided by 2', all(rd.count(t) == 1 for t in tab) and not mult,
+                  mult)
+            v8_info['price_lookup'] = {'table': [list(x) for x in conf['price_lookup']], 'csv_pairs': pairs,
+                                       'readme_multiplier_lines': mult}
+        if conf.get('superseded_drafts'):   # draft 3, ruling R4: the earlier drafts, from their committed records
+            sd = []
+            for d in conf['superseded_drafts']:
+                rp = os.path.join(d['dir'], d['record'])
+                r0 = _json(rp)
+                zp, pp = os.path.join(d['dir'], r0['zip']['name']), os.path.join(d['dir'], r0['pdf']['name'])
+                ent = {'draft': d['draft'], 'dir': d['dir'], 'record': rp, 'record_sha256': _sha(rp),
+                       'manuscript_rev': d['manuscript_rev'], 'location_column_status': r0.get('location_column_status'),
+                       'zip': r0['zip']['name'], 'zip_sha256': r0['zip']['sha256'], 'pdf': r0['pdf']['name'],
+                       'pdf_sha256': r0['pdf']['sha256'], 'pdf_pages': r0['pdf']['pages'],
+                       'commit': _git('log', '-1', '--format=%H', '--', d['dir'])}
+                check(f'v8 draft 3 (R4): superseded draft {d["draft"]} -- its zip and PDF on disk = its record; record, '
+                      f'zip and PDF committed and clean', _sha(zp) == ent['zip_sha256'] and _sha(pp) ==
+                      ent['pdf_sha256'] and all(_committed_clean(x) for x in (rp, zp, pp)) and
+                      r0['manuscript']['overleaf_head_at_assembly'] == d['manuscript_rev'], ent)
+                sd.append(ent)
+            v8_info['superseded_drafts'] = sd
 
     # ---- guards, then write --------------------------------------------------------------------------------------------
     fails = GUARD.verify(0)
@@ -2015,6 +2090,8 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None):
         record['location_column_status'] = conf['location_column_status']
         record['draft'] = True
         record['v8'] = v8_info
+        if conf.get('superseded_drafts'):       # draft 3 (R4): predecessor stays v7; drafts 1 and 2 named
+            record['superseded_drafts'] = v8_info['superseded_drafts']
     with open(os.path.join(out_dir, conf.get('record_name', f'supplement_v{version}_record.json')), 'x',
               encoding='utf-8') as h:
         h.write(GRIO.dumps(record, indent=1, sort_keys=True) + '\n')
@@ -2094,6 +2171,9 @@ def main():
     ap.add_argument('--v8-draft-at', choices=sorted(V8_DRAFT_DIRS),
                     help='the supplement v8 draft at this Overleaf commit (0094530: draft 1 = --v8-draft; 31667b4: '
                          'draft 2, V_ASSEMBLY[\'8-draft2\']) into its draft directory or --out-dir (scratch)')
+    ap.add_argument('--v8-rev', type=int, choices=[3], default=None,
+                    help='with --v8-draft-at 31667b4: draft 3 (V_ASSEMBLY[\'8-draft3\'], rulings R1-R6) into '
+                         f'{V8D3_DIR} or --out-dir (scratch); without it --v8-draft-at 31667b4 is draft 2')
     args = ap.parse_args()
     copies = other_copies('gen_supplement.py')
     if copies:
@@ -2101,6 +2181,9 @@ def main():
         return 1
     if args.v8_draft and args.v8_draft_at and args.v8_draft_at != '0094530':
         raise SystemExit('refused: --v8-draft is --v8-draft-at 0094530')
+    if args.v8_rev is not None and (args.v8_draft_at, args.v8_rev) not in V8_REV_DIRS:
+        raise SystemExit(f'refused: --v8-rev {args.v8_rev} needs --v8-draft-at one of '
+                         f'{sorted(k[0] for k in V8_REV_DIRS)}')
     if args.v8_draft or args.v8_draft_at:
         at = args.v8_draft_at or '0094530'
         if args.force_new_version or args.regenerate_version is not None:
@@ -2111,7 +2194,8 @@ def main():
                 raise SystemExit('refused: --out-dir must be outside the repository (scratch copies only)')
             canonical = False
         else:
-            out_dir, canonical = os.path.join(REPO, V8_DRAFT_DIRS[at]), True
+            out_dir, canonical = os.path.join(REPO, V8_REV_DIRS[(at, args.v8_rev)][0] if args.v8_rev else
+                                              V8_DRAFT_DIRS[at]), True
         recs = dict(_version_records())
         with open(recs[7], encoding='utf-8') as h:
             prev = json.load(h)
@@ -2120,7 +2204,8 @@ def main():
         if os.path.exists(out_dir) and set(os.listdir(out_dir)) - {LAUNCH_LOG}:
             _log(f'refused: {out_dir} is not empty; an existing draft is never overwritten')
             return 1
-        return main_v6(out_dir, 8, predecessor, canonical, assembly=V8_DRAFT_ASSEMBLY[at])
+        return main_v6(out_dir, 8, predecessor, canonical, assembly=V8_REV_DIRS[(at, args.v8_rev)][1] if args.v8_rev
+                       else V8_DRAFT_ASSEMBLY[at])
     out_dir, version, predecessor, canonical = resolve_out_dir(args)
     if os.path.exists(out_dir):
         extra = sorted(set(os.listdir(out_dir)) - {LAUNCH_LOG})

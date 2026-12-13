@@ -139,6 +139,15 @@ V8_CHANGED = {'s1.tex', 'csv/S1_market_scenarios.csv', 'figures/S1_flexibility_p
 V8D2 = False
 V8D2_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'inputs_v4')
 V8D2_CHANGED = {'s1.tex', 'csv/S1_market_base_profiles.csv'}
+# ---- inputs_v5 (supplement v8 draft 3, task W-v8e; Planner ruling R1 on the draft-2 report): --v8-draft3 = --v8-draft2
+# with the price_level column description of S1_market_scenarios.csv in the author's form (ruling 4 of 12 Dec applied
+# to the data dictionary): "the base price level of the paper (1x)" plus the uniform scaling of the other levels, no
+# "multiplied by 2". Only the description changes (provenance.json); every other output is asserted byte-identical to
+# inputs_v4 (draft 2). Off by default: --v8-draft2 reproduces inputs_v4 byte for byte.
+V8D3 = False
+V8D3_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'inputs_v5')
+V8D3_LEVEL_DESC = ('flexibility rows: the base price level of the paper (1x); the levels 0.5x, 0.75x and 1.5x scale '
+                   'these values uniformly; energy rows: empty (wholesale prices are not scaled)')
 EURO_PROVIDE = r'\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence'
 LAUNCH_LOGS = {'build_stdout.log', 'build_stderr.log'}
 
@@ -428,7 +437,7 @@ def resolve_out_dir(args):
         if out == REPO or out.startswith(REPO + os.sep):
             raise SystemExit('--out-dir must be outside the repository')
         return out, False
-    return os.path.join(REPO, V8D2_OUT if V8D2 else V8_OUT if V8 else OUT_DEFAULT), True
+    return os.path.join(REPO, V8D3_OUT if V8D3 else V8D2_OUT if V8D2 else V8_OUT if V8 else OUT_DEFAULT), True
 
 
 def v5_rows(name):
@@ -634,7 +643,8 @@ def build(out_dir):
                 rows.append([str(y), d, price] + lv + ['expected', ''] + [fmt(v) for v in E])
     v8_cols = []
     if V8:
-        v8_cols = [('price_level', '', 'flexibility rows: the base price level of the paper (1x), the arrays of the '
+        v8_cols = [('price_level', '', V8D3_LEVEL_DESC if V8D3 else
+                    'flexibility rows: the base price level of the paper (1x), the arrays of the '
                     'evaluation instances multiplied by 2 (as in the base-level evaluations); the levels 0.5x, 0.75x '
                     'and 1.5x scale these values uniformly; energy rows: empty (wholesale prices are not scaled)',
                     sp_read_src + [{'path': PHASE_SPEC, 'sha256': _src(PHASE_SPEC), 'key': V8_MULT_KEYS[0]}],
@@ -1646,12 +1656,17 @@ def main():
                     help=f'inputs_v4 (supplement v8 draft 2): --v8-base-level with the author\'s S1 wording (decision 1) '
                          f'and the flexibility rows of S1_market_base_profiles.csv at the base level (1x); default '
                          f'output {V8D2_OUT}; every other output byte-identical to {V8_OUT}')
+    ap.add_argument('--v8-draft3', action='store_true',
+                    help=f'inputs_v5 (supplement v8 draft 3): --v8-draft2 with the price_level description of '
+                         f'S1_market_scenarios.csv in the author\'s form (ruling R1); default output {V8D3_OUT}; every '
+                         f'output but provenance.json / checks.json byte-identical to {V8D2_OUT}')
     args = ap.parse_args()
-    global V8, V8D2
-    if args.v8_draft2 and args.v8_base_level:
-        _log('refused: --v8-draft2 includes --v8-base-level; give one of them')
+    global V8, V8D2, V8D3
+    if sum(map(bool, (args.v8_draft3, args.v8_draft2, args.v8_base_level))) > 1:
+        _log('refused: --v8-draft3 includes --v8-draft2, which includes --v8-base-level; give one of them')
         return 1
-    V8D2 = bool(args.v8_draft2)
+    V8D3 = bool(args.v8_draft3)
+    V8D2 = bool(args.v8_draft2) or V8D3
     V8 = bool(args.v8_base_level) or V8D2
     copies = GS.other_copies('supp6_inputs.py')
     if copies:
@@ -1707,6 +1722,37 @@ def main():
             '(1x)', bpc['description'].endswith('flexibility rows at the base price level of the case study (1x)')
             and 'multiplied' not in bpc['description'] and '0.5x' not in bpc['description'], True,
             bpc['description'])
+    if V8D3:    # inputs_v5: every output (CSVs, figures, fragments) is byte-identical to inputs_v4; only the description
+        ref = os.path.join(REPO, V8D2_OUT)
+        outs = sorted(list(files) + list(fig_rel.values()))
+        refs = sorted(os.path.relpath(os.path.join(r, f), ref) for r, _d, fs in os.walk(ref) for f in fs
+                      if f not in LAUNCH_LOGS and f not in ('provenance.json', 'checks.json'))
+        _ck('v8 draft 3: the output file set equals inputs_v4', outs == refs, refs, outs)
+        same, diff = [], []
+        for rel in outs:
+            with open(os.path.join(out_dir, rel), 'rb') as h:
+                a = h.read()
+            b = open(os.path.join(ref, rel), 'rb').read() if os.path.isfile(os.path.join(ref, rel)) else None
+            (same if a == b else diff).append(rel)
+        _ck('v8 draft 3: every output (CSVs, figures, fragments) is byte-identical to inputs_v4 (draft 2)', not diff,
+            [], sorted(diff))
+        findings.append({'v8_draft3_identical_to_inputs_v4': {'reference': V8D2_OUT, 'identical': same,
+                                                               'changed': diff}})
+        ref_prov = json.load(open(os.path.join(ref, 'provenance.json'), encoding='utf-8'))
+        lvl = {rel: [c['description'] for c in p.get('columns', []) if c['name'] == 'price_level']
+               for rel, p in prov_files.items()}
+        lvl = {k: v for k, v in lvl.items() if v}
+        dchg = [[rel, c0['name'], c0['description'], c1['description']]
+                for rel, p in sorted(prov_files.items()) for c1 in p.get('columns', [])
+                for c0 in ref_prov['files'].get(rel, {}).get('columns', []) if c0['name'] == c1['name'] and
+                c0['description'] != c1['description']]
+        _ck('v8 draft 3: the one changed column description is price_level of S1_market_scenarios.csv, in the author\'s '
+            'form (base level 1x, the other levels scale uniformly; no "multiplied", "divided", "x 2")',
+            lvl == {'csv/S1_market_scenarios.csv': [V8D3_LEVEL_DESC]} and
+            [d[:2] for d in dchg] == [['csv/S1_market_scenarios.csv', 'price_level']] and
+            not re.search(r'multipl|divided|\b2\b', V8D3_LEVEL_DESC), [['csv/S1_market_scenarios.csv', 'price_level']],
+            dchg)
+        findings.append({'v8_draft3_description_changes': dchg})
     if V8 and not V8D2:      # inputs_v3: every output but the three v8 changes is byte-identical to inputs_v2
         ref = os.path.join(REPO, OUT_DEFAULT)
         outs = sorted(list(files) + list(fig_rel.values()))

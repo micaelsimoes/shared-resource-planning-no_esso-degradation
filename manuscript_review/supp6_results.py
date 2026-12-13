@@ -35,6 +35,8 @@ Launch (attached, both streams captured):
   byte-identical to results_v2. Without the option the run reproduces results_v2 byte for byte.
   results_v4 (supplement v8 draft 1): --v8-at 0094530; results_v5 (supplement v8 draft 2, task W-v8c): --v8-at 31667b4
   (the commit is the parameter; each commit's configuration is its own, so draft 1 reproduces byte for byte).
+  results_v6 (supplement v8 draft 3, task W-v8e): --v8-at 31667b4 --v8-rev 3 (rulings R1, R3, R5, R6 on the draft-2
+  report; without --v8-rev the run reproduces results_v5 byte for byte).
 Exit: 0 every check holds; 3 a check failed (outputs written); 2 refused (nothing written).
 """
 import os
@@ -211,6 +213,23 @@ V8_DRAFT_AT = {'0094530': 1, '31667b4': 2}
 V8D2 = False                      # draft 2 or later (set from V8_DRAFT_AT by main)
 V8D2_CREDIT_SENTENCE = (r'For evaluations re-optimized without the terminal credit, $\nu$ and $V$ are those of '
                         r'$F = I + Q - C^{\text{Salvage}}$, the convention of the classifier of record.')
+# ---- results_v6 (supplement v8 draft 3, task W-v8e; Planner rulings R1-R6 on the draft-2 report): --v8-at 31667b4
+# --v8-rev 3. Over draft 2: (R1) record_price_multiplier described only as a record-identifier lookup (no "divided by
+# 2"); (R3) table ranges only for three or more consecutive numbers ('Tables~C.1, C.2, C.4, C.5'); (R5) the two V
+# columns of S9_aging_selected_plan.csv described by form (credit form = the V printed in Table S15; no-credit form);
+# (R6) the class-only statements of 4.6 and 5 located (explicit anchors at 31667b4). Same commit, same location status
+# (provisional). Without --v8-rev the run reproduces results_v4 / results_v5 byte for byte.
+V8_REV_OUT = {('31667b4', 3): os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'results_v6')}
+V8D3 = False                      # draft 3 (set by main from --v8-rev 3)
+V8D3_DESC_PRICE = ('record identifier of the flexibility-price level, kept to match each row to its evaluation '
+                   'record; the level it denotes is the column price_level (lookup: 1.0 = 0.5x, 1.5 = 0.75x, 2.0 = '
+                   '1x, 3.0 = 1.5x; see Conventions)')
+V8D3_V_DESC = {
+    'V_pair_eur': 'numerical variation V of the comparison with no storage, credit form: nu of F = I + Q - C_Salvage '
+                  'for every evaluation, including those re-optimized without the credit (the convention of the '
+                  'classifier of record; the V printed in Table S15 and used for every class), EUR',
+    'V_pair_without_credit_eur': 'numerical variation V of the same comparison, no-credit form: nu of I + Q for every '
+                                 'evaluation (not printed; not used for any class), EUR'}
 
 R = 10000.0
 BAND = 3000.0
@@ -3504,6 +3523,19 @@ def v8_locs():
     if V8D2:    # 31667b4 (author decision 3): the 1.25 MVA alternative at 1.5x is not significantly below
         at(M, 'although not significantly above that of its 1.25~MVA converter alternative',
            (F6P, 'not significantly above', NSIG))
+    if V8D3:    # draft 3 (ruling R6): the class-only statements of 4.6 and 5 at 31667b4, located in their rows
+        # 4.6 l. 1567: the net saving of the fixed investment at 1.5x more than doubles its net saving at 1x
+        at(M, 'At 1.5 times the base prices, the net saving of the same fixed investment more than doubles',
+           ('F5.2', 'more than doubles', {'cmp': 'ratio_gt', 'sign': -1, 'ref': 'F4.2', 'k': 2.0}))
+        # 4.6 l. 1572 and 5 l. 1628: converter rating (D20, F8) and location (D21, F14) not significant
+        at(M, 'Its converter rating and location remain unresolved among the closest alternatives evaluated',
+           ('F8', 'unresolved', NSIG), ('F14', 'unresolved', NSIG))
+        at(M, 'Its converter rating and location remained unresolved among the closest alternatives evaluated',
+           ('F8', 'unresolved', NSIG), ('F14', 'unresolved', NSIG))
+        # 5 l. 1634: positive savings at the tested discount rates up to 8 % at which the plan meets the budget (5 %
+        # and 8 %; 2 % is the base case, already located in 5; 0 % exceeds the budget, Table C.4 note a)
+        at(M, 'at the tested discount rates up to 8\\% for which the plan met the budget',
+           *[(pid, 'positive savings', {'cmp': 'pos', 'sign': -1}) for pid in ('R5.sel', 'R8.sel')])
     at(M, 'Under the scenario set, the selected plan yields a net saving of 163.0', ('U1', '163.0', N_), ('U4', '11'))
     at(M, 'Avoided DN flexibility costs fall from 845.4', ('F11.flex', '845.4', N_), ('U5.flex', '782.6', N_),
        ('F11.tv', '51.1'), ('U5.tv', '44.4'), ('F11.gen', '230.6', N_), ('U5.gen', '280.6', N_))
@@ -3587,6 +3619,9 @@ def v8_agrees(s, w, o):
         return sign * x > 0
     if cm == 'nsig':
         return s['class'] in ('indistinguishable', 'unresolved')
+    if cm == 'ratio_gt':        # draft 3: sign x value > k x sign x value of the comparison named by 'ref'
+        ref = [t for t in S8 if t['id'] == o['ref']]
+        return len(ref) == 1 and sign * x > o['k'] * sign * v8_q(ref[0], o.get('q'))
     if cm == 'sig':
         return s['class'] in ('improvement', 'worse', 'resolved')
     unit = o.get('u') or ('pct' if o.get('q') == 'rel' else 'gwh' if (o.get('q') or '').endswith('GWh')
@@ -3667,9 +3702,35 @@ def v8_s8_transform():
                              if [v8d2_entry_section(e) for e in s['where_numbered']].count(n) > 1] for s in S8}
         check('v8d2_one_entry_per_section', 'Table S12 (author decision 2): one entry per section in paper order; no '
               'section repeated in any cell', not any(rep_sec.values()), {k: v for k, v in rep_sec.items() if v})
+    if V8D3:    # rulings R3 and R6 against draft 2 (results_v5, read only)
+        two = {s['no']: s['where_numbered'] for s in S8
+               if any(int(m.group(2)) - int(m.group(1)) < 2 for e in s['where_numbered']
+                      for m in re.finditer(r'(\d+)--(?:[A-Z]\.)?(\d+)', e))}
+        check('v8d3_ranges_three_or_more', 'ruling R3: a table range only for three or more consecutive numbers',
+              not two, two)
+        d2 = {r['id']: r for r in json.load(open(V8_OUT_AT[V8] + '/provenance.json', encoding='utf-8'))[
+            's8_where_numbered_v8']['rows']}
+        same_order = [s['id'] for s in S8] == list(d2) and all(d2[s['id']]['no'] == s['no'] for s in S8)
+        added = {}
+        for s in S8:
+            old = {tuple(x[:4]) for x in d2[s['id']]['locations']}
+            new = [[n['file'], n['line'], n['entry'], n['written']] for n in s['v8_locations']
+                   if (n['file'], n['line'], n['entry'], n['written']) not in old]
+            gone = [x for x in d2[s['id']]['locations'] if tuple(x[:4]) not in
+                    {(n['file'], n['line'], n['entry'], n['written']) for n in s['v8_locations']}]
+            if new or gone:
+                added[s['id']] = {'no': s['no'], 'added': new, 'removed': gone,
+                                  'draft2': d2[s['id']]['entries'], 'draft3': s['where_numbered']}
+        want = {'F5.2': ['4.6'], 'F8': ['4.6', '5'], 'F14': ['4.6', '5'], 'R5.sel': ['5'], 'R8.sel': ['5']}
+        check('v8d3_r6_added_locations', 'ruling R6: the rows keep the numbers and order of draft 2; the only locations '
+              'added are the class-only statements of 4.6 and 5 (1.5x row: 4.6; D20 / D21: 4.6 and 5; discount rates 5 '
+              'and 8 %: 5); none removed', same_order and {k: sorted({x[2] for x in v['added']}) for k, v in
+                                                               added.items()} == want and
+              not any(v['removed'] for v in added.values()), {'same_order': same_order, 'changes': added})
+        PROV['v8d3_location_changes'] = {'against': V8_OUT_AT[V8] + '/provenance.json', 'rows': added}
     PROV['s8_where_numbered_v8'] = {
         'rev': V8, 'status': V8_LOCATION_STATUS,
-        'form': V8D2_FORM if V8D2 else
+        'form': V8D3_FORM if V8D3 else V8D2_FORM if V8D2 else
                 "'Abstract', 'Highlights', '<section>' for the text, '<section>, Table~<n>' inside a table "
                 "environment, 'App.~<A.n>' in the text of the appendices, 'Table~<A.n>' inside an appendix table (its number names the "
                 "appendix); one entry per location, no repeats, in paper order",
@@ -3687,9 +3748,15 @@ V8D2_FORM = ("draft 2 (author decision 2, option b): one entry per section, in p
              "'App.~C'; text and tables 'App.~C, Tables~C.1--C.3'")
 
 
+V8D3_FORM = V8D2_FORM.replace("ranges for consecutive numbers ('Tables~C.1--C.4', 'Tables~C.1, C.3', 'Table~C.2')",
+                              "ranges only for three or more consecutive numbers ('Tables~C.1--C.4'; 'Tables~C.1, "
+                              "C.2, C.4, C.5', 'Tables~C.1, C.3', 'Table~C.2'; ruling R3 of draft 3)")
+assert V8D3_FORM != V8D2_FORM
+
+
 def v8d2_tables(tabs):
     """'Table~5' / 'Tables~C.1--C.4' / 'Tables~C.1, C.3': table numbers in order, consecutive numbers (same prefix)
-    as ranges."""
+    as ranges (draft 3, ruling R3: a range only for three or more consecutive numbers, 'Tables~C.1, C.2, C.4, C.5')."""
     def split(t):
         return (t.rsplit('.', 1)[0], int(t.rsplit('.', 1)[1])) if isinstance(t, str) else ('', int(t))
     runs = []
@@ -3700,7 +3767,11 @@ def v8d2_tables(tabs):
         else:
             runs.append([p, k, k])
     name = lambda p, k: f'{p}.{k}' if p else str(k)  # noqa: E731
-    parts = [name(p, a) if a == b else f'{name(p, a)}--{name(p, b)}' for p, a, b in runs]
+    if V8D3:    # ruling R3: two consecutive numbers are listed, not ranged
+        parts = [x for p, a, b in runs for x in ([f'{name(p, a)}--{name(p, b)}'] if b - a >= 2 else
+                                                  [name(p, k) for k in range(a, b + 1)])]
+    else:
+        parts = [name(p, a) if a == b else f'{name(p, a)}--{name(p, b)}' for p, a, b in runs]
     return ('Tables~' if len(tabs) > 1 else 'Table~') + ', '.join(parts)
 
 
@@ -4068,6 +4139,11 @@ def build_s9(out):
                          ('e_available_mwh', f'available_energy_{lab}_MWh')):
                 row[c] = pp[k]
                 p[c] = sp(f'per_period/{per}/{k}')
+        if V8D3:
+            check(f'v8d3_r5_v_forms::{arm}', 'ruling R5: V_pair_eur = the credit form of the record (/table/<i>/V_pair), '
+                  'V_pair_without_credit_eur = the no-credit form (/table/<i>/V_pair_no_credit_form)',
+                  row['V_pair_eur'] == t['V_pair'] and row['V_pair_without_credit_eur'] == t['V_pair_no_credit_form'],
+                  [t['V_pair'], t['V_pair_no_credit_form']])
         check(f'v8_partc_identity::{arm}', 'F = I + Q - C_Salvage (credit in the objective) or I + Q; net saving = '
               'F(no storage) - F', feq(row['F_eur'], t['I'] + t['gross_K'] - (t['TV_K'] if t['tv_in_objective']
                                                                                else 0.0), 1e-3))
@@ -4091,8 +4167,9 @@ def build_s9(out):
         'other_saving_eur': 'other operating terms (penalty terms of the network models), EUR',
         'net_saving_with_credit_eur': 'net saving F(no storage) - (I + Q - C_Salvage), EUR',
         'net_saving_without_credit_eur': 'net saving without terminal credit F(no storage) - (I + Q), EUR',
-        'V_pair_eur': 'numerical variation V of the comparison with no storage, EUR',
-        'V_pair_without_credit_eur': 'the same for the cost without the credit (I + Q), EUR',
+        **(V8D3_V_DESC if V8D3 else {
+            'V_pair_eur': 'numerical variation V of the comparison with no storage, EUR',
+            'V_pair_without_credit_eur': 'the same for the cost without the credit (I + Q), EUR'}),
         'full_cycles_per_day_2030_2034': 'equivalent full cycles per day, planning period 2030-2034',
         'full_cycles_per_day_2035_2039': 'equivalent full cycles per day, planning period 2035-2039',
         'soh_end_2030_2034': 'state of health at the end of the planning period 2030-2034',
@@ -4515,7 +4592,7 @@ def v8_compile_test(out, scratch):
 
 def main_v8(a):
     global NUM_HEAD
-    out = a.out or V8_OUT_AT[V8]
+    out = a.out or (V8_REV_OUT[(V8, 3)] if V8D3 else V8_OUT_AT[V8])
     if os.path.exists(out) and set(os.listdir(out)) - {'logs'}:
         print(f'REFUSED: {out} exists and holds more than the logs directory; nothing written', flush=True)
         return 2
@@ -4523,6 +4600,8 @@ def main_v8(a):
           f'v8 at {V8}', flush=True)
     PROV['schema'] = 'supplement_v8_results_provenance_v1'
     PROV['v8'] = {'manuscript_rev': V8, 'location_column_status': V8_LOCATION_STATUS}
+    if V8D3:
+        PROV['v8']['draft'] = 3
     ms_load()                                   # MS_HEAD: the record of the build, as v6 / v7
     os.makedirs(os.path.join(out, 'csv'), exist_ok=True)
     v8_base()
@@ -4628,6 +4707,17 @@ def main_v8(a):
           'any v8 fragment', not hits, hits)
     if V8D2:
         PROV['v8_term_scan'] = v8d2_scan_controls()
+    if V8D3:    # ruling R1: record_price_multiplier described only as a record-identifier lookup, in every CSV
+        descs = {f: c.get('record_price_multiplier') for f, c in ((f, v['columns']) for f, v in PROV['csv'].items())
+                 if 'record_price_multiplier' in c}
+        bad = {f: d for f, d in descs.items() if d != V8D3_DESC_PRICE}
+        mult = {f: [n for n, d in v['columns'].items() if re.search(r'multiplied by 2|divided by|x 2\b|\u00d7 ?2\b', d or '')]
+                for f, v in PROV['csv'].items()}
+        check('v8d3_r1_price_identifier', 'ruling R1: record_price_multiplier described as the record-identifier lookup '
+              '(1.0 / 1.5 / 2.0 / 3.0 = 0.5x / 0.75x / 1x / 1.5x) in every CSV that has it; no column description says '
+              'prices are multiplied by 2 or the level is a multiplier divided by 2',
+              len(descs) == 4 and not bad and not any(mult.values()),
+              {'files': sorted(descs), 'bad': bad, 'multiplier_wording': {k: v for k, v in mult.items() if v}})
     v8_cmp_v2(out)
     summary = {'s7_rows': len(rows), 's8_n': len(S8), 's8_new': sum(1 for s in S8 if s.get('v8_new')),
                's8_dropped_from_v7': sorted(V8_DROP), 's6_rows': {str(k): len(v) - 1 for k, v in
@@ -4697,13 +4787,23 @@ def main():
                     help='results_v4 (supplement v8 draft, 0094530) / results_v5 (draft 2, 31667b4): relabelled price '
                          'levels, the paper\'s wording, the added evaluations and comparisons, section S9 and Table '
                          'S12\'s location column (provisional) at this Overleaf commit; excludes --numbered-locations-at')
+    ap.add_argument('--v8-rev', type=int, choices=[3], default=None,
+                    help='with --v8-at 31667b4: results_v6 (supplement v8 draft 3, rulings R1-R6 on the draft-2 report); '
+                         'without it --v8-at 31667b4 reproduces results_v5')
     a = ap.parse_args()
-    global NUM_HEAD, V8, V8D2, V8_LOCATION_STATUS
+    global NUM_HEAD, V8, V8D2, V8D3, V8_LOCATION_STATUS, V8_DESC_PRICE
+    if a.v8_rev is not None and (a.v8_at, a.v8_rev) not in V8_REV_OUT:
+        print(f'REFUSED: --v8-rev {a.v8_rev} needs --v8-at one of {sorted(k[0] for k in V8_REV_OUT)}; nothing written',
+              flush=True)
+        return 2
     if a.v8_at:
         if a.numbered_locations_at:
             print('REFUSED: --v8-at excludes --numbered-locations-at; nothing written', flush=True)
             return 2
         V8 = a.v8_at
+        V8D3 = a.v8_rev == 3
+        if V8D3:
+            V8_DESC_PRICE = V8D3_DESC_PRICE
         V8D2 = V8_DRAFT_AT[V8] >= 2
         V8_LOCATION_STATUS = V8_STATUS_AT[V8]
         return main_v8(a)
