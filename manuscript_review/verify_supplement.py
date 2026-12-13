@@ -1397,7 +1397,7 @@ V8D3_MS_CLONE = os.path.join('manuscript', '6a67305f25e8348fb71380c3')
 # ---- draft 4 (P5.15 S56 W-v8f; Planner rulings on the draft-3 report): D9 against draft 3
 V8D4_DIR = os.path.join(MR, 'supplement_v8_draft4_31667b4')
 V8D4_RECORD = 'supplement_v8_draft4_31667b4_record.json'
-V8D4_SUPERSEDED = dict(V8D3_SUPERSEDED, **{3: (V8D3_DIR, '230447e0')})
+V8D4_SUPERSEDED = {**V8D3_SUPERSEDED, 3: (V8D3_DIR, '230447e0')}
 V8D4_LOCMAP_DRAFT1 = os.path.join(MR, 'supplement_v8_evidence', 's12_location_changes.csv')
 # the added locations -- (row, section) -> the anchor at 31667b4; the words written there
 V8D4_ADDED = {
@@ -2015,6 +2015,28 @@ def v8d4_against_draft3(sdir, rec, members, zcsv, prov, res):
         f'{dict((k, sorted(v, key=str)) for k, v in want.items())}); none removed {removed}; the same rows; no '
         f'two-number range {two}; each anchor once at 31667b4 in its section '
         f'{ {k: (v["lines"], v["section_title"]) for k, v in loc.items()} }')
+    # D9.0 controls, in memory: a planted extra location, a planted removed location and a planted numeric CSV change
+    def atoms_diff(wa, wb):
+        ad, rm = {}, {}
+        for no in wb:
+            xa = {a for e in wa.get(no, '').split('; ') if e for a in v8d2_atoms(e)}
+            xb = {a for e in wb[no].split('; ') for a in v8d2_atoms(e)}
+            if xb - xa:
+                ad[no] = xb - xa
+            if xa - xb:
+                rm[no] = xa - xb
+        return ad, rm
+    p_add = dict(w4, D2=w4['D2'] + '; 4.7')
+    p_rm = dict(w4, D47=w4['D47'].replace('; 4.6', ''))
+    c_add, c_rm = atoms_diff(w3, p_add), atoms_diff(w3, p_rm)
+    _, s8p, _ = read_csv(zcsv['S8_pairwise_comparisons.csv'])
+    planted = dict(s8p[0], difference=repr(float(s8p[0]['difference']) + 1.0))
+    ctl = {'planted extra location D2 + 4.7 caught': c_add[0] != want,
+           'planted removed location D47 - 4.6 caught': bool(c_rm[1]),
+           'planted S8 difference + 1 classed numeric': v8d_float(planted['difference']) is not None and
+           planted['difference'] != s8p[0]['difference']}
+    _ok(all(ctl.values()), f'D9.0 controls (in memory): {ctl}')
+    out['controls'] = ctl
     out['locations'] = {'atoms_added': {k: sorted([list(x) for x in v]) for k, v in added.items()},
                         'atoms_removed': removed, 'changed_cells': changed, 'anchors': loc,
                         'manuscript': {'clone': V8D3_MS_CLONE, 'rev': '31667b4',
