@@ -1,0 +1,13 @@
+# W-v8g pre-build assertions 2026-12-13T12:18:50Z; repo HEAD 9b469f1dc69d318a8a0fba17b895d5d0a0ec7322
+PASS A1 clone HEAD = b5e6550bbe50f391ae439ef958efc800ecaeb288
+PASS A2 git -C <clone> diff --quiet b5e6550 -- main.tex highlights.tex (working tree = commit)
+     clone status --short: ?? .DS_Store 
+PASS A3 committed and clean: manuscript_review/supp6_results.py (9b469f1d)
+PASS A3 committed and clean: manuscript_review/gen_supplement.py (89795c25)
+PASS A3 committed and clean: manuscript_review/supp6_inputs.py (89795c25)
+PASS A3 committed and clean: manuscript_review/verify_supplement.py (9b469f1d)
+PASS A3 committed and clean: p515_s56_number_audit_v8b.py (9b469f1d)
+PASS A4 absent: manuscript_review/supplement_v8
+PASS A4 absent: manuscript_review/supplement_v8_final_evidence
+PASS A4 absent: data/SRP1/Results/P515S56/number_audit_v8_final_b5e6550
+RESULT fail=0
