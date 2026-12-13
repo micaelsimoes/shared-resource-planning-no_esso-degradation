@@ -130,6 +130,15 @@ V8_BASE_RECORD = os.path.join('data', 'SRP1', 'Results', 'P515S56', 'phase2x_ev_
                               '241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x', 'evaluation_record.json')
 V8_SPOT = (('Spring', 0), '48.90', '97.80')     # the Planner's spot value (task W-v8a): expected 2025 profile, h00
 V8_CHANGED = {'s1.tex', 'csv/S1_market_scenarios.csv', 'figures/S1_flexibility_prices_2025.pdf'}
+# ---- inputs_v4 (supplement v8 draft 2, task W-v8c; author decision 1 on the v8 draft report 9953539c): --v8-draft2
+# = --v8-base-level plus the author's S1 wording ("Flexibility procurement prices are based on profiles from the ATTEST
+# project repository, scaled to the base level of the case study (1x)"; the 0.5x / x2 sentence removed) and the
+# flexibility rows of S1_market_base_profiles.csv at the base level (1x) = the same multiplier (read, never typed) x
+# the values of the data, labelled so in its column description; wholesale rows unchanged. Every other output is
+# asserted byte-identical to inputs_v3 (draft 1). Off by default: --v8-base-level reproduces inputs_v3 byte for byte.
+V8D2 = False
+V8D2_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'inputs_v4')
+V8D2_CHANGED = {'s1.tex', 'csv/S1_market_base_profiles.csv'}
 EURO_PROVIDE = r'\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence'
 LAUNCH_LOGS = {'build_stdout.log', 'build_stderr.log'}
 
@@ -419,7 +428,7 @@ def resolve_out_dir(args):
         if out == REPO or out.startswith(REPO + os.sep):
             raise SystemExit('--out-dir must be outside the repository')
         return out, False
-    return os.path.join(REPO, V8_OUT if V8 else OUT_DEFAULT), True
+    return os.path.join(REPO, V8D2_OUT if V8D2 else V8_OUT if V8 else OUT_DEFAULT), True
 
 
 def v5_rows(name):
@@ -573,11 +582,27 @@ def build(out_dir):
                                                          'np.asarray(A, dtype=np.float64) * m (production)'}})
     lvl_txt = ('; flexibility rows: the profiles as provided by the data, which correspond to the 0.5x price level '
                'of the paper (the base level, 1x, is these values multiplied by 2)') if V8 else ''
-    add_csv('csv/S1_market_base_profiles.csv', ['price', 'season', 'base_profile'] + HOURS, mk_rows,
+    bp_rows, bp_hour_src, bp_formula = mk_rows, [colsrc(market_xlsx, 'hour columns 0-23')], None
+    if V8D2:    # draft 2 (author decision 1): flexibility rows at the base level (1x); wholesale rows unchanged
+        lvl_txt = '; flexibility rows at the base price level of the case study (1x)'
+        bp_rows = [r[:3] + [fmt(v) for v in v8_scale([float(x) for x in r[3:]])] if r[0] == 'flexibility' else r
+                   for r in mk_rows]
+        flex_i = [i for i, r in enumerate(mk_rows) if r[0] == 'flexibility']
+        _ck('v8 draft 2: S1_market_base_profiles.csv -- every flexibility cell = the base-level multiplier x the value '
+            'of the data (bitwise, every row and hour; shortest repr round-trips), every energy row unchanged',
+            len(flex_i) == 12 and all(bp_rows[i] == mk_rows[i] for i in range(len(mk_rows)) if i not in flex_i)
+            and all(float(a) == v8m * float(b) and repr(float(a)) == a for i in flex_i
+                    for a, b in zip(bp_rows[i][3:], mk_rows[i][3:])), [12, v8m], [len(flex_i)])
+        bp_hour_src = bp_hour_src + [{'path': PHASE_SPEC, 'sha256': _src(PHASE_SPEC), 'key': V8_MULT_KEYS[0]}]
+        bp_formula = ('flexibility rows: m x the value of the data, m = the base-level multiplier (production '
+                      'arithmetic, p515_s44_campaign_harness._scaled_cost_flex); energy rows: the value of the data')
+        findings.append({'v8_draft2_base_profiles_1x': {'multiplier': v8m, 'flexibility_rows': len(flex_i),
+                                                         'energy_rows': len(mk_rows) - len(flex_i)}})
+    add_csv('csv/S1_market_base_profiles.csv', ['price', 'season', 'base_profile'] + HOURS, bp_rows,
             [('price', '', 'energy (wholesale) or flexibility (procurement)' + lvl_txt, [colsrc(market_xlsx, 'sheet names Energy / Flexibility')], None),
              ('season', '', 'representative day', [colsrc(market_xlsx, 'column Season')], None),
-             ('base_profile', '', 'base profile of the data (1-3); not a model scenario', [colsrc(market_xlsx, 'column Scenario')], None)]
-            + hour_cols('EUR/MWh', 'price of the base profile, 2025', [colsrc(market_xlsx, 'hour columns 0-23')]),
+             ('base_profile', '', 'base profile (1-3); not a model scenario' if V8D2 else 'base profile of the data (1-3); not a model scenario', [colsrc(market_xlsx, 'column Scenario')], None)]
+            + hour_cols('EUR/MWh', 'price of the base profile, 2025', bp_hour_src, bp_formula),
             note='rows identical to the v5 supplement entry appendices_B_D/B_market_prices.csv (column scenario renamed base_profile)')
     mk = SRP._read_market_base_profiles(os.path.join(REPO, market_xlsx))
     gf = mk['growth_factors']
@@ -1437,9 +1462,13 @@ def build(out_dir):
     sty = 'Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.'
     s1 = '\n'.join([
         '\\section{Market prices}', '\\label{sec:supp-s1}', '',
-        'Wholesale energy prices were obtained from the Portuguese TSO platform and flexibility procurement prices from '
-        'the ATTEST project repository. For each of the four seasonal representative days, the data provide three '
-        'base profiles of 24 hourly prices for 2025.',
+        ('Wholesale energy prices were obtained from the Portuguese TSO platform. Flexibility procurement prices are '
+         'based on profiles from the ATTEST project repository, scaled to the base level of the case study '
+         '(1$\\times$). For each price and each of the four seasonal representative days, three base profiles of 24 '
+         'hourly prices for 2025 are used.' if V8D2 else
+         'Wholesale energy prices were obtained from the Portuguese TSO platform and flexibility procurement prices from '
+         'the ATTEST project repository. For each of the four seasonal representative days, the data provide three '
+         'base profiles of 24 hourly prices for 2025.'),
         '',
         'Market scenarios are generated from these base profiles separately for each price and season. A Gaussian '
         'copula with Gaussian kernel-density marginals (bandwidth factor 0.10) is fitted to the standardized base profiles, '
@@ -1453,6 +1482,9 @@ def build(out_dir):
         'scenarios for each representative year, day and hour. '
         f'Figures~\\ref{{fig:supp-energy-prices}} and~\\ref{{fig:supp-flexibility-prices}} show the {FIG_YEAR} '
         + ('scenarios and expected profiles. The flexibility prices shown are the base prices of the case study '
+           '(1$\\times$). The other price levels (0.5$\\times$, 0.75$\\times$ and 1.5$\\times$) scale the base prices '
+           'uniformly over all hours, days and years; wholesale energy prices are not scaled. ' if V8D2 else
+           'scenarios and expected profiles. The flexibility prices shown are the base prices of the case study '
            '(1$\\times$): the profiles generated from the data correspond to the 0.5$\\times$ level, and the base '
            'prices are these profiles multiplied by 2. The other price levels '
            '(0.5$\\times$, 0.75$\\times$ and 1.5$\\times$) scale the base prices uniformly over all hours, days and '
@@ -1610,9 +1642,17 @@ def main():
                     help=f'inputs_v3 (supplement v8 draft): Fig. S2 and the flexibility rows of S1_market_scenarios.csv '
                          f'at the base price level (1x); default output {V8_OUT}; every other output byte-identical '
                          f'to {OUT_DEFAULT}')
+    ap.add_argument('--v8-draft2', action='store_true',
+                    help=f'inputs_v4 (supplement v8 draft 2): --v8-base-level with the author\'s S1 wording (decision 1) '
+                         f'and the flexibility rows of S1_market_base_profiles.csv at the base level (1x); default '
+                         f'output {V8D2_OUT}; every other output byte-identical to {V8_OUT}')
     args = ap.parse_args()
-    global V8
-    V8 = bool(args.v8_base_level)
+    global V8, V8D2
+    if args.v8_draft2 and args.v8_base_level:
+        _log('refused: --v8-draft2 includes --v8-base-level; give one of them')
+        return 1
+    V8D2 = bool(args.v8_draft2)
+    V8 = bool(args.v8_base_level) or V8D2
     copies = GS.other_copies('supp6_inputs.py')
     if copies:
         _log(f'refused: another copy is running: {copies}')
@@ -1638,7 +1678,36 @@ def main():
     for rel in fig_rel.values():
         with open(os.path.join(out_dir, rel), 'rb') as h:
             prov_files[rel]['sha256'] = _sha_bytes(h.read())
-    if V8:      # inputs_v3: every output but the three v8 changes is byte-identical to inputs_v2
+    if V8D2:    # inputs_v4: every output but s1.tex and S1_market_base_profiles.csv is byte-identical to inputs_v3
+        ref = os.path.join(REPO, V8_OUT)
+        outs = sorted(list(files) + list(fig_rel.values()))
+        refs = sorted(os.path.relpath(os.path.join(r, f), ref) for r, _d, fs in os.walk(ref) for f in fs
+                      if f not in LAUNCH_LOGS and f not in ('provenance.json', 'checks.json'))
+        _ck('v8 draft 2: the output file set equals inputs_v3', outs == refs, refs, outs)
+        same, diff = [], []
+        for rel in outs:
+            with open(os.path.join(out_dir, rel), 'rb') as h:
+                a = h.read()
+            b = open(os.path.join(ref, rel), 'rb').read() if os.path.isfile(os.path.join(ref, rel)) else None
+            (same if a == b else diff).append(rel)
+        _ck('v8 draft 2: every output except s1.tex and S1_market_base_profiles.csv is byte-identical to inputs_v3 '
+            '(draft 1; Fig. S2 and S1_market_scenarios.csv included)', set(diff) == V8D2_CHANGED,
+            sorted(V8D2_CHANGED), sorted(diff))
+        findings.append({'v8_draft2_identical_to_inputs_v3': {'reference': V8_OUT, 'identical': same, 'changed': diff}})
+        s1t = files['s1.tex'].decode('utf-8')
+        author = ('Flexibility procurement prices are based on profiles from the ATTEST project repository, scaled to '
+                  'the base level of the case study (1$\\times$).')
+        _ck('v8 draft 2: s1.tex holds the author\'s sentence verbatim; no 0.5x / x2 sentence; the other levels scale the '
+            'base prices; wholesale prices not scaled', author in s1t and 'correspond to the 0.5' not in s1t and
+            'multiplied by 2' not in s1t and 'the data provide' not in s1t and
+            '(0.5$\\times$, 0.75$\\times$ and 1.5$\\times$) scale the base prices' in s1t and
+            'wholesale energy prices are not scaled' in s1t, True, None)
+        bpc = [c for c in prov_files['csv/S1_market_base_profiles.csv']['columns'] if c['name'] == 'price'][0]
+        _ck('v8 draft 2: the price column of S1_market_base_profiles.csv labels the flexibility rows as the base level '
+            '(1x)', bpc['description'].endswith('flexibility rows at the base price level of the case study (1x)')
+            and 'multiplied' not in bpc['description'] and '0.5x' not in bpc['description'], True,
+            bpc['description'])
+    if V8 and not V8D2:      # inputs_v3: every output but the three v8 changes is byte-identical to inputs_v2
         ref = os.path.join(REPO, OUT_DEFAULT)
         outs = sorted(list(files) + list(fig_rel.values()))
         refs = sorted(os.path.relpath(os.path.join(r, f), ref) for r, _d, fs in os.walk(ref) for f in fs
@@ -1654,6 +1723,7 @@ def main():
             'to inputs_v2 (the energy-price figure and S1_market_base_profiles.csv included)', set(diff) == V8_CHANGED,
             sorted(V8_CHANGED), sorted(diff))
         findings.append({'v8_identical_to_inputs_v2': {'reference': OUT_DEFAULT, 'identical': same, 'changed': diff}})
+    if V8:
         dbs = [(n, m.start()) for n in ('s1.tex', 's2.tex', 's3.tex', 's4.tex')
                for m in re.finditer(r'data-based|Data-based', files[n].decode('utf-8'))]
         dbs += [(f'{rel} column {c["name"]}', 0) for rel, p in prov_files.items() for c in p.get('columns', [])

@@ -33,6 +33,8 @@ Launch (attached, both streams captured):
   section and table numbers at 6ecb61b (NUM_*), the locations added at 6ecb61b (NUM_ADDED), the S8 page layout
   (S12_LAYOUT, \\newgeometry) and the measured column widths (S12_COLSPEC); s5-s7 and every CSV are asserted
   byte-identical to results_v2. Without the option the run reproduces results_v2 byte for byte.
+  results_v4 (supplement v8 draft 1): --v8-at 0094530; results_v5 (supplement v8 draft 2, task W-v8c): --v8-at 31667b4
+  (the commit is the parameter; each commit's configuration is its own, so draft 1 reproduces byte for byte).
 Exit: 0 every check holds; 3 a check failed (outputs written); 2 refused (nothing written).
 """
 import os
@@ -194,6 +196,21 @@ PARTC = f'{S56}/degr_ladder_n5_2x_eval_v1/degr_ladder_n5_eval.json'
 PARTC_SUPP = f'{S56}/degr_ladder_n5_2x_supplement_v1/degr_ladder_n5_supplement.json'
 MSF = {2: f'{S56}/ms_figures_v2', 3: f'{S56}/ms_figures_v3', 4: f'{S56}/ms_figures_v4'}
 V8_LOCATION_STATUS = 'provisional — Overleaf 0094530, map not yet confirmed'
+# ---- results_v5 (supplement v8 draft 2, task W-v8c; author/Expert decisions on the v8 draft report 9953539c):
+# --v8-at 31667b4. The commit is the parameter of the v8 writer; each commit carries its own configuration (output,
+# location status, numbering, anchors, S12 layout) and its draft number. Draft 2 adds, over draft 1: Table S12's
+# location form (author decision 2, option b: one entry per section, its text and tables merged; appendix C tables
+# grouped with ranges); the credit form of V in Table S16's no-credit pairs and the convention sentence in the S7, S8
+# and S16 captions (Planner ruling, agreed by the Expert); the natural wording "twice" / "three times" restored outside
+# price levels and the term scan narrowed to price-level phrases; locations at Overleaf 31667b4 (provisional).
+V8_OUT_AT = {'0094530': V8_OUT, '31667b4': os.path.join('manuscript_review', 'supplement_v6_build', 'parts',
+                                                        'results_v5')}
+V8_STATUS_AT = {'0094530': V8_LOCATION_STATUS,
+                '31667b4': 'provisional — Overleaf 31667b4, final commit not yet named'}
+V8_DRAFT_AT = {'0094530': 1, '31667b4': 2}
+V8D2 = False                      # draft 2 or later (set from V8_DRAFT_AT by main)
+V8D2_CREDIT_SENTENCE = (r'For evaluations re-optimized without the terminal credit, $\nu$ and $V$ are those of '
+                        r'$F = I + Q - C^{\text{Salvage}}$, the convention of the classifier of record.')
 
 R = 10000.0
 BAND = 3000.0
@@ -2664,6 +2681,52 @@ S12_COLSPEC['0094530'] = (r'{\scriptsize\setlength{\tabcolsep}{2pt}',
                           r'\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{7.48cm}r>{\raggedright'
                           r'\arraybackslash}p{1.91cm}>{\raggedright\arraybackslash}p{2.29cm}>{\raggedright'
                           r'\arraybackslash}p{3.10cm}@{}}')
+# ---- draft 2 at Overleaf 31667b4 (provisional; the Expert compiled a71ec3e, whose numbering equals the 0094530 map,
+# and 31667b4 is its successor with the author's edits at l. 1523 and l. 1556): the same section titles and table
+# labels as at 0094530 (checked: v8_numbering_identical_to_0094530), headings at the lines of 31667b4
+NUM_EXPECTED['31667b4'] = {
+    'sections': {'1': ('Introduction', 358), '2.3': ('Solution and Evaluation Procedure', 990),
+                 '3.3': ('Experimental Design and Evaluation', 1224), '4': ('Results', 1263),
+                 '4.1': ('Coordinated Operation Without Storage', 1275), '4.2': ('Shared ESS Investment Plan', 1317),
+                 '4.3': ('Effect of Battery Degradation', 1397), '4.4': ('Sensitivity Analysis', 1475),
+                 '4.5': ('Computational Performance', 1546), '4.6': ('Discussion', 1561),
+                 '4.7': ('Scope and Limitations', 1583), '5': ('Conclusions', 1615),
+                 'A.5': ('Numerical Acceptance and Comparison Criteria', 2065),
+                 'B.1': ('Planning-Search Settings', 2203), 'B.2': ('Numerical Record', 2226),
+                 'C': ('Detailed Sensitivity Results', 2242)},
+    'tables': dict(NUM_EXPECTED['0094530']['tables'])}
+# anchors of 0094530 whose sentence 31667b4 rewrote (Sections 4.3, 4.6, 5 and Appendix C); each new anchor is located
+# exactly once at 31667b4 and its line holds every value the old anchor carried (checked as written by num_locate)
+NUM_ANCHOR['31667b4'] = {
+    'The operating savings of the selected plan are 1\\,268.0': 'Operating savings decline from 1\\,268.0',
+    'Cycling aging thus reduces them by 7': 'cycling alone reduces these savings by 7',
+    'without terminal credit, it falls from 323.3': 'Without terminal credit, the net saving falls from 323.3',
+    'With the credit included, the net saving would be 362.8': 'The corresponding net savings with credit are 182.4',
+    'in that case, cycling and calendar aging reduce the operating savings by 21': 'Its operating savings are 21',
+    'since 62': '62\\% of the avoided flexibility cost occurs outside the host ADN',
+    'reduce the operating savings of the selected plan by 15':
+        'cycling and calendar aging reduce operating savings by 15',
+    'with a net saving of 182.4': 'It saved 182.4',
+    'Under the scenario set, the net saving was 163.0':
+        'Under the scenario set with common storage schedules, the net saving was 163.0',
+    'the reduction in operating savings was 21': 'recorded a 21',
+    'coordinated operation reduced operating costs by 12.2': 'coordination reduced operating costs by 12.2',
+    'its operating savings are 339.8': 'Cycling alone reduces operating savings by 10',
+    'its net saving falls from 111.8': 'with net savings falling from 111.8',
+    'the SoH of the unit is 0.878': 'SoH falls to 0.878'}
+NUM_WRITTEN['31667b4'] = {}
+# Table S12 at 31667b4 (draft 2, the location form of author decision 2), measured with supp7_measure_s12.py
+# (sweep: supplement_v8_draft2_evidence/supp8d2_s12_width_sweep.py): the v7 rule as in draft 1 -- Comparison 7.48
+# (its smallest width holding every row in three lines, unchanged), V or terms 1.91 and Class 2.29 cm as in draft 1
+# (content unchanged; 2.29 cm holds '(indistinguishable)' unhyphenated, 2.28 cm does not); Where 3.23 cm, the smallest
+# width (0.01 cm steps) at which every row measures at most three lines with no word wider than the column (3.22 cm:
+# D1 four lines). Largest equal side margin (0.01 cm steps, at most v7's 1.49 cm) whose text width holds the
+# 526.55 pt table: 1.24 cm (526.94 pt; 1.25 cm: 526.38 pt, overfull).
+S12_LAYOUT['31667b4'] = ((r'\newgeometry{left=1.24cm,right=1.24cm,top=1in,bottom=1in}',), (r'\restoregeometry',))
+S12_COLSPEC['31667b4'] = (r'{\scriptsize\setlength{\tabcolsep}{2pt}',
+                          r'\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{7.48cm}r>{\raggedright'
+                          r'\arraybackslash}p{1.91cm}>{\raggedright\arraybackslash}p{2.29cm}>{\raggedright'
+                          r'\arraybackslash}p{3.23cm}@{}}')
 
 
 def v8_base():
@@ -2711,10 +2774,12 @@ def v8_relabel(s):
                  ('Passive NRF', 'Passive DN operation'),
                  ('Coordinated with no DN-to-TN flow', 'Coordinated with nonnegative DN imports'),
                  ('the price-taker cost', 'the cost of independent DSO dispatch'),
-                 ('price-taker cost', 'cost of independent DSO dispatch'),
+                 ('price-taker cost', 'cost of independent DSO dispatch')) + (() if V8D2 else (
+                 # draft 1 only: reworded for its over-broad term scan; draft 2 restores the natural wording (Planner
+                 # ruling on the v8 draft report, agreed by the Expert)
                  ('twice the largest difference', 'two times the largest difference'),
                  ('exceeds three times the larger settling range',
-                  'exceeds the larger settling range multiplied by three')):
+                  'exceeds the larger settling range multiplied by three'))):
         s = s.replace(a, b)
     return s
 
@@ -3069,7 +3134,7 @@ def v8_s7_latex(rows):
           r'limits met (interface mismatch $\le 12.5$~kW, shared ESS slacks $\le 10^{-5}$, closure slacks '
           r'$\le \tau^{\text{Cl}}$, local solves successful, consistent cohort efficiencies). Every expected-profile '
           r'evaluation is settled. Scenario-set comparisons use only $\nu$; $\Pi$, $A$ and $G$ were not computed '
-          r'(n.c.) and the limits are not applied.}'
+          r'(n.c.) and the limits are not applied.' + (' ' + V8D2_CREDIT_SENTENCE if V8D2 else '') + '}'
           r'\label{tab:supp-record-terms}\\',
           r'\toprule', head_terms, r'\midrule', r'\endfirsthead',
           r'\multicolumn{8}{@{}l}{\emph{(continued)}}\\', r'\toprule', head_terms, r'\midrule', r'\endhead',
@@ -3436,6 +3501,9 @@ def v8_locs():
     at(M, 'the selected plan still raises cost by 49.6', ('F3.2', '49.6', P_))
     at(M, 'its net saving rises to 408.4', ('F5.2', '408.4', N_),
        *[(pid, 'the highest among the four fixed plans', {'cmp': 'pos', 'sign': 1}) for pid in (F6P, F6N, F6U)])
+    if V8D2:    # 31667b4 (author decision 3): the 1.25 MVA alternative at 1.5x is not significantly below
+        at(M, 'although not significantly above that of its 1.25~MVA converter alternative',
+           (F6P, 'not significantly above', NSIG))
     at(M, 'Under the scenario set, the selected plan yields a net saving of 163.0', ('U1', '163.0', N_), ('U4', '11'))
     at(M, 'Avoided DN flexibility costs fall from 845.4', ('F11.flex', '845.4', N_), ('U5.flex', '782.6', N_),
        ('F11.tv', '51.1'), ('U5.tv', '44.4'), ('F11.gen', '230.6', N_), ('U5.gen', '280.6', N_))
@@ -3579,6 +3647,9 @@ def v8_s8_transform():
     for i, s in enumerate(order, 1):
         s['no'] = f'D{i}'
         ns = sorted(s['v8_locations'], key=num_order_key)
+        if V8D2:
+            s['where_numbered'] = v8d2_entries(ns)
+            continue
         entries = []
         for n in ns:
             # a table of an appendix is named by its own number ('Table~C.1'), which already names the appendix:
@@ -3589,11 +3660,17 @@ def v8_s8_transform():
         s['where_numbered'] = entries
     S8[:] = order
     check('v8_entries', 'every comparison has at least one location entry; plain text only',
-          all(s['where_numbered'] and all(x and re.fullmatch(r'[A-Za-z0-9.,~ ]+', x) for x in s['where_numbered'])
-              for s in S8))
+          all(s['where_numbered'] and all(x and re.fullmatch(r'[A-Za-z0-9.,~ -]+' if V8D2 else r'[A-Za-z0-9.,~ ]+', x)
+                                          for x in s['where_numbered']) for s in S8))
+    if V8D2:
+        rep_sec = {s['no']: [n for n in {v8d2_entry_section(e) for e in s['where_numbered']}
+                             if [v8d2_entry_section(e) for e in s['where_numbered']].count(n) > 1] for s in S8}
+        check('v8d2_one_entry_per_section', 'Table S12 (author decision 2): one entry per section in paper order; no '
+              'section repeated in any cell', not any(rep_sec.values()), {k: v for k, v in rep_sec.items() if v})
     PROV['s8_where_numbered_v8'] = {
         'rev': V8, 'status': V8_LOCATION_STATUS,
-        'form': "'Abstract', 'Highlights', '<section>' for the text, '<section>, Table~<n>' inside a table "
+        'form': V8D2_FORM if V8D2 else
+                "'Abstract', 'Highlights', '<section>' for the text, '<section>, Table~<n>' inside a table "
                 "environment, 'App.~<A.n>' in the text of the appendices, 'Table~<A.n>' inside an appendix table (its number names the "
                 "appendix); one entry per location, no repeats, in paper order",
         'rows': [{'no': s['no'], 'v7_no': s.get('v7_no'), 'id': s['id'], 'entries': s['where_numbered'],
@@ -3601,6 +3678,64 @@ def v8_s8_transform():
                                 for n in sorted(s['v8_locations'], key=num_order_key)]} for s in S8],
         'dropped_v7': {pid: by_v7 for pid, by_v7 in ((p, [s0 for s0 in J(V8_V7_PROV)['s8_where_numbered']['rows']
                                                           if s0['id'] == p][0]['no']) for p in V8_DROP)}}
+
+
+V8D2_FORM = ("draft 2 (author decision 2, option b): one entry per section, in paper order; a section's text and its "
+             "tables merge into one entry ('4.2, Table~5'; a table alone in its section also '4.2, Table~5'; text alone "
+             "'4.2'); 'Abstract', 'Highlights', '5' and 'App.~<A.n>' as before; the tables of an appendix grouped with "
+             "ranges for consecutive numbers ('Tables~C.1--C.4', 'Tables~C.1, C.3', 'Table~C.2'); its text alone "
+             "'App.~C'; text and tables 'App.~C, Tables~C.1--C.3'")
+
+
+def v8d2_tables(tabs):
+    """'Table~5' / 'Tables~C.1--C.4' / 'Tables~C.1, C.3': table numbers in order, consecutive numbers (same prefix)
+    as ranges."""
+    def split(t):
+        return (t.rsplit('.', 1)[0], int(t.rsplit('.', 1)[1])) if isinstance(t, str) else ('', int(t))
+    runs = []
+    for t in sorted(tabs, key=split):
+        p, k = split(t)
+        if runs and runs[-1][0] == p and runs[-1][2] == k - 1:
+            runs[-1][2] = k
+        else:
+            runs.append([p, k, k])
+    name = lambda p, k: f'{p}.{k}' if p else str(k)  # noqa: E731
+    parts = [name(p, a) if a == b else f'{name(p, a)}--{name(p, b)}' for p, a, b in runs]
+    return ('Tables~' if len(tabs) > 1 else 'Table~') + ', '.join(parts)
+
+
+def v8d2_entries(ns):
+    """draft 2: one entry per section (paper order of its first location), its text and tables merged."""
+    secs = {}
+    for n in ns:
+        sec = n['section_number']
+        g = secs.setdefault(sec, {'text': False, 'tables': []})
+        if n['table_number'] is None:
+            g['text'] = True
+        elif n['table_number'] not in g['tables']:
+            g['tables'].append(n['table_number'])
+    out = []
+    for sec, g in secs.items():
+        if sec in ('Abstract', 'Highlights'):
+            out.append(sec)
+            continue
+        app = sec[0].isalpha()
+        head = f'App.~{sec}' if app else sec
+        if not g['tables']:
+            out.append(head)
+        elif app and not g['text']:
+            out.append(v8d2_tables(g['tables']))
+        else:
+            out.append(f'{head}, {v8d2_tables(g["tables"])}')
+    return out
+
+
+def v8d2_entry_section(e):
+    """the section an entry names (for the no-repeat check)."""
+    m = re.match(r'Tables?~([A-Z])\.', e)
+    if m:
+        return m.group(1)
+    return e.split(',')[0].replace('App.~', '')
 
 
 def v8_s8_csv_and_latex(out):
@@ -3700,7 +3835,9 @@ def v8_s8_csv_and_latex(out):
          'classified (---). For the coordination benchmark the terms are the range of the static arrangement across '
          'its three solver starts (starts), the reproducibility band of the coordinated cost (repr.) and, for '
          'coordinated operation under the nonnegative import condition, the settling ranges of the two coordinated '
-         'evaluations and the resulting resolution threshold (the larger range multiplied by three). Price levels are '
+         'evaluations and the resulting resolution threshold (' + ('three times the larger range' if V8D2 else
+                                                                    'the larger range multiplied by three') +
+         '). Price levels are '
          'multiples of the base flexibility prices (1$\\times$).', '',
          *S12_COLSPEC[V8],
          r'\caption{Pairwise comparisons reported in the paper. $\Delta F$ in k\euro{} of total discounted planning '
@@ -3708,7 +3845,8 @@ def v8_s8_csv_and_latex(out):
          r'(\% or GWh). $V = \nu(\boldsymbol{x}) + \nu(\boldsymbol{x}^{\prime}) + |\Pi(\boldsymbol{x}) - '
          r'\Pi(\boldsymbol{x}^{\prime})| + G(\boldsymbol{x}) + G(\boldsymbol{x}^{\prime})$; acceptance requires $V \le R/4$ and '
          r'$A(\boldsymbol{x}) + A(\boldsymbol{x}^{\prime}) \le R/2$. $R = 10\,000$~\euro{}; differences within about '
-         r'3~k\euro{} of $R$ are reported as not significant. The locations in the paper are provisional.}'
+         r'3~k\euro{} of $R$ are reported as not significant. ' + (V8D2_CREDIT_SENTENCE + ' ' if V8D2 else '') +
+         r'The locations in the paper are provisional.}'
          r'\label{tab:supp-pairs}\\',
          r'\toprule', head, r'\midrule', r'\endfirsthead',
          r'\multicolumn{6}{@{}l}{\emph{(continued)}}\\', r'\toprule', head, r'\midrule', r'\endhead',
@@ -3978,8 +4116,15 @@ def build_s9(out):
         ra, rb = rowsof[pc['rows'][pr['a']]['eval_dir']], rowsof[pc['rows'][pr['b']]['eval_dir']]
         nocred = key in ('A_vs_C', 'C_vs_notv')
         d = pr['d_net_saving_no_credit'] if nocred else pr['d_operating_saving']
-        vp = pr['V_pair_no_credit_form'] if nocred else pr['V_pair']
+        vp = pr['V_pair_no_credit_form'] if nocred and not V8D2 else pr['V_pair']
         cls = v8_step_class(d, vp, [ra, rb])
+        if V8D2 and nocred:     # draft 2: the credit form of V (record convention); the class is the same either form
+            cls1 = v8_step_class(d, pr['V_pair_no_credit_form'], [ra, rb])
+            check(f'v8d2_s16_credit_form::{key}', 'Table S16 no-credit pair: V = the credit form of the record '
+                  '(/pairs/<key>/V_pair, nu of F = I + Q - C_Salvage); class unchanged from the no-credit form of '
+                  'draft 1', cls == cls1 and feq(vp, pr['V_pair'], 0.0) and vp != pr['V_pair_no_credit_form'],
+                  {'V_pair': pr['V_pair'], 'V_pair_no_credit_form': pr['V_pair_no_credit_form'], 'class': cls,
+                   'class_no_credit_form': cls1})
         row = {'pair': f'{wa} - {wb}', 'first': ra['row'], 'second': rb['row'],
                'quantity': 'net saving without terminal credit' if nocred else 'operating savings',
                'difference_eur': d, 'relative_to_no_aging_operating_savings_pct': None if nocred else 100 * d / op_a,
@@ -3992,7 +4137,8 @@ def build_s9(out):
                  'formula': '100 difference / operating savings without aging',
                  'operands': {'difference': src(PARTC, f'/pairs/{key}/{k}')[1],
                               'reference': src(PARTC, f'/table/{tab["n5_no_ageing"][0]}/operating_saving')[1]}},
-             'V_pair_eur': src(PARTC, f'/pairs/{key}/{"V_pair_no_credit_form" if nocred else "V_pair"}')[1],
+             'V_pair_eur': src(PARTC, f'/pairs/{key}/'
+                                      f'{"V_pair_no_credit_form" if nocred and not V8D2 else "V_pair"}')[1],
              'class': {'formula': 'resolved iff |difference| >= R + 3 kEUR, V <= R/4 and the limits met'}}
         rows.append(row)
         prov.append(p)
@@ -4003,7 +4149,9 @@ def build_s9(out):
         'second': 'row of the evaluation record', 'quantity': 'quantity compared',
         'difference_eur': 'first less second, EUR', 'relative_to_no_aging_operating_savings_pct':
             'difference as % of the operating savings without aging (the reference of the paper)',
-        'V_pair_eur': 'numerical variation V of the pair, EUR (no-credit pairs: nu over I + Q)',
+        'V_pair_eur': 'numerical variation V of the pair, EUR (nu of F = I + Q - C_Salvage for every evaluation, '
+                      'including those re-optimized without the credit: the convention of the classifier of record)'
+        if V8D2 else 'numerical variation V of the pair, EUR (no-credit pairs: nu over I + Q)',
         'class': 'resolved: |difference| >= R + 3 kEUR with V <= R/4 and the evaluation limits met; else not '
                  'significant'})
     pairs = rows
@@ -4175,7 +4323,7 @@ def build_s9(out):
           r'\begin{table}[htbp]', r'\centering',
           r'\caption{Selected plan: differences between the aging settings (first minus second, k\euro{}), as a '
           r'share of the operating savings without aging where the paper states it so, with $V$ of each pair and '
-          r'its class. Rows: Table~\ref{tab:supp-record-costs}.}',
+          r'its class. Rows: Table~\ref{tab:supp-record-costs}.' + (' ' + V8D2_CREDIT_SENTENCE if V8D2 else '') + '}',
           r'\label{tab:supp-aging-selected-pairs}', r'\scriptsize', r'\setlength{\tabcolsep}{3pt}',
           r'\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.1cm}rrr'
           r'>{\raggedright\arraybackslash}p{2.2cm}@{}}', r'\toprule',
@@ -4232,8 +4380,48 @@ V8_TERMS = (('data-based', re.compile(r'data[- ]based', re.I)),
                                                       r'(?:\$\\times\$|×|x\b)', re.I)))
 
 
+# draft 2 (Planner ruling on the v8 draft report, agreed by the Expert): the scan is narrowed to price-level phrases --
+# the three banned terms, a multiple applied to prices (twice / two times / three times / 2x / 3x followed within four
+# words by "price(s)" within the same sentence: no '.' or ';' between) and the old level labels 2x / 3x themselves (never ordinary wording; the paper's levels are 0.5x,
+# 0.75x, 1x and 1.5x). Ordinary "twice" / "three times" (e.g. "twice the largest difference") is not flagged.
+V8D2_MULT = (r'(?:\b(?:twice|two\s+times|three\s+times)\b|(?<![\d.])[23](?:\.0)?\s*(?:times\b|\$\\times\$|×|x\b))'
+             r'(?:[^\w.;]+\w+){0,4}?[^\w.;]+prices?\b')
+V8D2_TERMS = (('data-based', re.compile(r'data[- ]based', re.I)),
+              ('price-taker / price taker', re.compile(r'price[- ]taker', re.I)),
+              ('original submission', re.compile(r'original[- ]submission', re.I)),
+              ('multiple applied to prices', re.compile(V8D2_MULT, re.I)),
+              ('old price label 2x / 3x', re.compile(r'(?<![\d.])[23](?:\.0)?(?:\$\\times\$|×|x\b)', re.I)))
+# controls of the narrowed scan: every planted phrase is caught by the term named; no ordinary phrase is flagged
+V8D2_SCAN_PLANTS = (('at twice the data-based prices', {'data-based', 'multiple applied to prices'}),
+                    ('the price-taker cost', {'price-taker / price taker'}),
+                    ('the formulation of the original submission', {'original submission'}),
+                    ('at twice the base flexibility prices', {'multiple applied to prices'}),
+                    ('three times these prices', {'multiple applied to prices'}),
+                    ('at 2$\\times$ the base prices', {'multiple applied to prices', 'old price label 2x / 3x'}),
+                    ('Expected-profile, 3x, price-level evaluations', {'multiple applied to prices',
+                                                                       'old price label 2x / 3x'}))
+V8D2_SCAN_ORDINARY = ('error allowance, twice the largest difference between a pair cost difference at the '
+                      'stopping-rule depth and after 175 cycles', 'the resulting resolution threshold (three times the '
+                      'larger range). Price levels are multiples of the base flexibility prices', 'determinate: the difference exceeds three times the larger settling range',
+                      'half the base flexibility prices (0.5$\\times$)', 'at 0.75$\\times$ the base flexibility prices',
+                      '1.5 times the base prices', 'the base prices (1$\\times$). The other price levels',
+                      'initial penalties $\\times$1, $\\times$0.5, $\\times$2')
+
+
 def v8_term_hits(text):
-    return [(name, m.group(0)) for name, rx in V8_TERMS for m in rx.finditer(text)]
+    return [(name, m.group(0)) for name, rx in (V8D2_TERMS if V8D2 else V8_TERMS) for m in rx.finditer(text)]
+
+
+def v8d2_scan_controls():
+    """draft 2: the narrowed scan catches every planted price-level phrase by the terms named and flags no ordinary
+    phrase (task W-v8c item 4)."""
+    caught = {p: sorted({n for n, _m in v8_term_hits(p)}) for p, _t in V8D2_SCAN_PLANTS}
+    flagged = {p: v8_term_hits(p) for p in V8D2_SCAN_ORDINARY if v8_term_hits(p)}
+    ok = all(set(caught[p]) == t for p, t in V8D2_SCAN_PLANTS) and not flagged
+    check('v8d2_term_scan_controls', 'narrowed term scan: every planted price-level phrase caught by the terms named; '
+          '"twice the largest difference", "three times the larger range" and the paper\'s own level wording not '
+          'flagged', ok, {'caught': caught, 'flagged': flagged})
+    return {'plants': caught, 'ordinary_flagged': flagged, 'terms': [[n, rx.pattern] for n, rx in V8D2_TERMS]}
 
 
 def v8_cmp_v2(out):
@@ -4327,7 +4515,7 @@ def v8_compile_test(out, scratch):
 
 def main_v8(a):
     global NUM_HEAD
-    out = a.out or V8_OUT
+    out = a.out or V8_OUT_AT[V8]
     if os.path.exists(out) and set(os.listdir(out)) - {'logs'}:
         print(f'REFUSED: {out} exists and holds more than the logs directory; nothing written', flush=True)
         return 2
@@ -4350,6 +4538,13 @@ def main_v8(a):
     v8_s8_v7_numbering()
     NUM_HEAD = V8                               # the paper at V8: numbering and every location
     num_load()
+    if V8D2:    # the Expert: the numbering at a71ec3e / 31667b4 is identical to the 0094530 map
+        e0, e1 = NUM_EXPECTED['0094530'], NUM_EXPECTED[V8]
+        check(f'v8_numbering_identical_to_0094530@{V8}', 'section numbers and titles and table numbers, labels and '
+              'sections at this commit = the 0094530 map (lines of the headings excepted)',
+              {k: v[0] for k, v in e0['sections'].items()} == {k: v[0] for k, v in e1['sections'].items()} and
+              e0['tables'] == e1['tables'] and {k: v[0] for k, v in NUM_HEADINGS.items() if k in e1['sections']} ==
+              {k: v[0] for k, v in e1['sections'].items()})
     v8_s8_transform()
     s8 = v8_s8_csv_and_latex(out)
     print(f'S8 built: {len(S8)} comparisons', flush=True)
@@ -4431,6 +4626,8 @@ def main_v8(a):
     hits = {n: v8_term_hits(t) for n, t in texts.items() if v8_term_hits(t)}
     check('v8_terms_absent', 'no "data-based", "price-taker", "original submission" or old price label as a level in '
           'any v8 fragment', not hits, hits)
+    if V8D2:
+        PROV['v8_term_scan'] = v8d2_scan_controls()
     v8_cmp_v2(out)
     summary = {'s7_rows': len(rows), 's8_n': len(S8), 's8_new': sum(1 for s in S8 if s.get('v8_new')),
                's8_dropped_from_v7': sorted(V8_DROP), 's6_rows': {str(k): len(v) - 1 for k, v in
@@ -4492,20 +4689,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=None, help=f'default {DEFAULT_OUT}; with --numbered-locations-at {V7_OUT}')
     ap.add_argument('--compile-test', default=None)
-    ap.add_argument('--numbered-locations-at', choices=sorted(k for k in NUM_EXPECTED if k != '0094530'), default=None,
+    ap.add_argument('--numbered-locations-at', choices=sorted(k for k in NUM_EXPECTED if k not in V8_DRAFT_AT),
+                    default=None,
                     help='results_v3 (supplement v7): the S8 "Where in the paper" column as section and table numbers '
                          'of the paper at this Overleaf commit; every other output must equal results_v2 byte for byte')
-    ap.add_argument('--v8-at', choices=['0094530'], default=None,
-                    help='results_v4 (supplement v8 draft): relabelled price levels, the paper\'s wording, the added '
-                         'evaluations and comparisons, section S9 and Table S12\'s location column (provisional) at '
-                         'this Overleaf commit; excludes --numbered-locations-at')
+    ap.add_argument('--v8-at', choices=sorted(V8_DRAFT_AT), default=None,
+                    help='results_v4 (supplement v8 draft, 0094530) / results_v5 (draft 2, 31667b4): relabelled price '
+                         'levels, the paper\'s wording, the added evaluations and comparisons, section S9 and Table '
+                         'S12\'s location column (provisional) at this Overleaf commit; excludes --numbered-locations-at')
     a = ap.parse_args()
-    global NUM_HEAD, V8
+    global NUM_HEAD, V8, V8D2, V8_LOCATION_STATUS
     if a.v8_at:
         if a.numbered_locations_at:
             print('REFUSED: --v8-at excludes --numbered-locations-at; nothing written', flush=True)
             return 2
         V8 = a.v8_at
+        V8D2 = V8_DRAFT_AT[V8] >= 2
+        V8_LOCATION_STATUS = V8_STATUS_AT[V8]
         return main_v8(a)
     NUM_HEAD = a.numbered_locations_at
     out = a.out or (V7_OUT if NUM_HEAD else DEFAULT_OUT)

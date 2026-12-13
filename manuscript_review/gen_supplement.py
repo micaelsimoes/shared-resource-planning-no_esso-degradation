@@ -85,6 +85,12 @@ beside another copy of itself. Run it attached with both streams captured:
     both parts, the CSV set of v7 with the declared changes, renames and additions, the v8 term scan with its positive
     control on v7's TeX, Sections S1-S8 / Table S5 / Figures S1-S2 at v7's numbers, the record
     supplement_v8_draft_0094530_record.json with location_column_status (provisional). Never a version directory.
+  version 8 DRAFT 2 (P5.15 S56 W-v8c, Overleaf 31667b4): --v8-draft-at 31667b4 writes
+    manuscript_review/supplement_v8_draft2_31667b4/ (or --out-dir): main_v6 on inputs_v4 + results_v5
+    (V_ASSEMBLY['8-draft2']): the author's S1 wording and S1_market_base_profiles.csv at 1x, Table S12's location form
+    of author decision 2, the credit form of V in Table S16, the natural wording restored and the term scan narrowed
+    to price-level phrases (positive control on v7's TeX, negative control on ordinary phrases), the record
+    supplement_v8_draft2_31667b4_record.json (location_column_status provisional). --v8-draft is --v8-draft-at 0094530.
   ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
     again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
     reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
@@ -1550,19 +1556,55 @@ V_ASSEMBLY[8] = {
     'front': V8_FRONT_MATTER, 'conventions': V8_README_CONVENTIONS, 'fig_parts': ('inputs', 'results'),
     'name_tag': 'v8_draft', 'record_name': 'supplement_v8_draft_0094530_record.json',
     'location_column_status': V8_LOCATION_STATUS}
+# ---- version 8 DRAFT 2 (P5.15 S56 W-v8c, Overleaf 31667b4; author/Expert decisions on the v8 draft report 9953539c)
+V8_DRAFT_DIRS = {'0094530': V8_DRAFT_DIR, '31667b4': os.path.join(MR, 'supplement_v8_draft2_31667b4')}
+V8_DRAFT_ASSEMBLY = {'0094530': 8, '31667b4': '8-draft2'}
+# the narrowed term scan (Planner ruling, agreed by the Expert): the three banned terms; a multiple applied to prices
+# (twice / two times / three times / 2x / 3x followed within four words by "price(s)" in the same sentence); the old
+# level labels 2x / 3x themselves. The same expressions as supp6_results.V8D2_TERMS and verify_supplement.V8D2_TERMS.
+V8D2_TERMS = (('data-based', re.compile(r'data[- ]based', re.I)),
+              ('price-taker / price taker', re.compile(r'price[- ]taker', re.I)),
+              ('original submission', re.compile(r'original[- ]submission', re.I)),
+              ('multiple applied to prices', re.compile(r'(?:\b(?:twice|two\s+times|three\s+times)\b|(?<![\d.])[23]'
+                                                        r'(?:\.0)?\s*(?:times\b|\$\\times\$|\u00d7|x\b))'
+                                                        r'(?:[^\w.;]+\w+){0,4}?[^\w.;]+prices?\b', re.I)),
+              ('old price label 2x / 3x', re.compile(r'(?<![\d.])[23](?:\.0)?(?:\$\\times\$|\u00d7|x\b)', re.I)))
+# negative control: ordinary phrases the narrowed scan must not flag (the restored wording and the paper's own levels)
+V8D2_SCAN_ORDINARY = ('error allowance, twice the largest difference between a pair cost difference at the '
+                      'stopping-rule depth and after 175 cycles', 'the resulting resolution threshold (three times the '
+                      'larger range). Price levels are multiples of the base flexibility prices',
+                      'determinate: the difference exceeds three times the larger settling range',
+                      'half the base flexibility prices (0.5$\\times$)', 'at 0.75$\\times$ the base flexibility prices',
+                      '1.5 times the base prices', 'the base prices (1$\\times$). The other price levels',
+                      'initial penalties $\\times$1, $\\times$0.5, $\\times$2')
+V8D2_FILE_TEXT = dict(V8_FILE_TEXT)
+V8D2_FILE_TEXT['S1_market_base_profiles.csv'] = (
+    'Base profiles: three hourly price profiles per price (wholesale energy; flexibility procurement at the base level, '
+    '1x) and season, 2025, from which the market scenarios are generated.')
+V_ASSEMBLY['8-draft2'] = dict(
+    V_ASSEMBLY[8], parts={'inputs': 'inputs_v4', 'results': 'results_v5'}, ms_rev='31667b4',
+    superseded={'inputs': 'inputs_v3', 'results': 'results_v4'},
+    stage='P5.15 S56 W-v8c: supplement v8 DRAFT 2 at Overleaf 31667b4 (draft 1 on inputs_v4 and results_v5: the '
+          'author\'s S1 wording and base profiles at 1x, Table S12 location form of author decision 2, credit form of V '
+          'in Table S16, natural wording restored with the term scan narrowed to price-level phrases; Table S12 '
+          'locations provisional)',
+    file_text=V8D2_FILE_TEXT, name_tag='v8_draft2', record_name='supplement_v8_draft2_31667b4_record.json',
+    location_column_status='provisional \u2014 Overleaf 31667b4, final commit not yet named',
+    v8_terms=V8D2_TERMS, v8_scan_ordinary=V8D2_SCAN_ORDINARY,
+    csv_changed=V8_CSV_CHANGED + ('S1_market_base_profiles.csv',))
 
 
-def v8_term_scan(texts):
+def v8_term_scan(texts, terms=V8_TERMS):
     """[(file, line, term, match)] over the texts with identifiers masked, and the masked identifiers holding a term."""
     hits, exempt = [], []
     for name, text in texts:
         for ln_no, ln in enumerate(text.splitlines(), 1):
             for m in V8_IDENT_RX.finditer(ln):
-                for term, rx in V8_TERMS:
+                for term, rx in terms:
                     if rx.search(m.group(0)):
                         exempt.append({'file': name, 'line': ln_no, 'term': term, 'identifier': m.group(0)})
             masked = V8_IDENT_RX.sub('IDENT', ln)
-            for term, rx in V8_TERMS:
+            for term, rx in terms:
                 for m in rx.finditer(masked):
                     hits.append({'file': name, 'line': ln_no, 'term': term, 'match': m.group(0)})
     return hits, exempt
@@ -1582,7 +1624,7 @@ def v8_ms_and_refs(tex, by_kind_num, cited):
     return out
 
 
-def main_v6(out_dir, version, predecessor, canonical):
+def main_v6(out_dir, version, predecessor, canonical, assembly=None):
     """Version >= 6: assemble, compile, package. Everything is built in a temporary directory first; out_dir is written
     only when every check holds."""
     checks = []
@@ -1592,10 +1634,11 @@ def main_v6(out_dir, version, predecessor, canonical):
         if not ok:
             _log(f'CHECK FAILED: {name}: {detail}')
 
-    if version not in V_ASSEMBLY:
+    key = version if assembly is None else assembly         # v8 draft 2: V_ASSEMBLY['8-draft2'] at version 8
+    if key not in V_ASSEMBLY:
         _log(f'refused: no assembly configured for version {version} (V_ASSEMBLY)')
         return 1
-    conf = V_ASSEMBLY[version]
+    conf = V_ASSEMBLY[key]
     ms_rev = conf['ms_rev']
     V8 = bool(conf.get('v8'))       # the v8 draft (V_ASSEMBLY[8]); versions 6 and 7 take the defaults below
     fragments = conf.get('fragments', V6_FRAGMENTS)
@@ -1878,19 +1921,25 @@ def main_v6(out_dir, version, predecessor, canonical):
     check('terminology negative control: every planted string caught', all(c['caught'] for c in ctrl),
           [c for c in ctrl if not c['caught']])
     if V8:      # task W-v8a fact 3: the v8 terms, over every TeX part and the README; positive control on v7's TeX
+        terms = conf.get('v8_terms', V8_TERMS)      # draft 2: narrowed to price-level phrases
         v8_texts = [(n, t) for n, k, t in texts if k == 'tex'] + [(README_NAME, rd)]
-        v8_hits, v8_exempt = v8_term_scan(v8_texts)
+        v8_hits, v8_exempt = v8_term_scan(v8_texts, terms)
         check('v8 term scan (data-based, price-taker, original submission, old price labels as levels): 0 hits in '
               'supplement.tex, the nine fragments and the README', not v8_hits, v8_hits[:50])
         v7_texts = [(f, open(os.path.join(REPO, V8_V7_TEX, f), encoding='utf-8').read())
                     for f in [V6_TEX] + [x for _, x in V6_FRAGMENTS]]
-        v7_hits, _ = v8_term_scan(v7_texts)
-        v7_count = {t: sum(h['term'] == t for h in v7_hits) for t, _ in V8_TERMS}
+        v7_hits, _ = v8_term_scan(v7_texts, terms)
+        v7_count = {t: sum(h['term'] == t for h in v7_hits) for t, _ in terms}
         check('v8 term scan positive control: every term found in supplement v7\'s TeX', all(v7_count.values()),
               v7_count)
-        csv_hits, csv_exempt = v8_term_scan([(f, csv_bytes_[f].decode('utf-8')) for f in sorted(csv_rel)])
+        csv_hits, csv_exempt = v8_term_scan([(f, csv_bytes_[f].decode('utf-8')) for f in sorted(csv_rel)], terms)
+        if conf.get('v8_scan_ordinary'):
+            ordinary = v8_term_scan([('ordinary', t) for t in conf['v8_scan_ordinary']], terms)[0]
+            check('v8 draft 2 term scan negative control: no ordinary phrase flagged ("twice the largest difference", '
+                  '"three times the larger range", the paper\'s own price levels)', not ordinary, ordinary)
+            v8_info['term_scan_negative_control'] = {'phrases': list(conf['v8_scan_ordinary']), 'flagged': ordinary}
         v8_info['term_scan'] = {
-            'terms': [[t, rx.pattern] for t, rx in V8_TERMS], 'identifier_mask': V8_IDENT_RX.pattern,
+            'terms': [[t, rx.pattern] for t, rx in terms], 'identifier_mask': V8_IDENT_RX.pattern,
             'texts': [n for n, _ in v8_texts], 'hits': v8_hits, 'exempt_identifiers': v8_exempt,
             'positive_control_v7': {'dir': V8_V7_TEX, 'files': {f: _sha(os.path.join(V8_V7_TEX, f))
                                                                 for f, _ in v7_texts},
@@ -1901,7 +1950,7 @@ def main_v6(out_dir, version, predecessor, canonical):
         changed = sorted(f for f in csv_rel if f in prev and prev[f] != _sha_bytes(csv_bytes_[f]))
         added, removed = sorted(set(csv_rel) - set(prev)), sorted(set(prev) - set(csv_rel))
         check('v8: CSVs against the v7 data package: changed, added and removed exactly as declared; every other CSV '
-              'byte-identical', changed == sorted(V8_CSV_CHANGED) and added == sorted(V8_CSV_ADDED) and
+              'byte-identical', changed == sorted(conf.get('csv_changed', V8_CSV_CHANGED)) and added == sorted(V8_CSV_ADDED) and
               removed == sorted(V8_CSV_REMOVED), {'changed': changed, 'added': added, 'removed': removed})
         v8_info['csv_against_v7'] = {'predecessor_record': predecessor['record'], 'identical': same,
                                      'changed': changed, 'added': added, 'removed': removed}
@@ -2042,12 +2091,18 @@ def main():
     ap.add_argument('--v8-draft', action='store_true',
                     help=f'the supplement v8 DRAFT at Overleaf 0094530 (V_ASSEMBLY[8]) into {V8_DRAFT_DIR}/, or into '
                          f'--out-dir (scratch); predecessor = the committed v7 record; never a version directory')
+    ap.add_argument('--v8-draft-at', choices=sorted(V8_DRAFT_DIRS),
+                    help='the supplement v8 draft at this Overleaf commit (0094530: draft 1 = --v8-draft; 31667b4: '
+                         'draft 2, V_ASSEMBLY[\'8-draft2\']) into its draft directory or --out-dir (scratch)')
     args = ap.parse_args()
     copies = other_copies('gen_supplement.py')
     if copies:
         _log(f'refused: another copy is running: {copies}')
         return 1
-    if args.v8_draft:
+    if args.v8_draft and args.v8_draft_at and args.v8_draft_at != '0094530':
+        raise SystemExit('refused: --v8-draft is --v8-draft-at 0094530')
+    if args.v8_draft or args.v8_draft_at:
+        at = args.v8_draft_at or '0094530'
         if args.force_new_version or args.regenerate_version is not None:
             raise SystemExit('refused: --v8-draft excludes --force-new-version and --regenerate-version')
         if args.out_dir:
@@ -2056,7 +2111,7 @@ def main():
                 raise SystemExit('refused: --out-dir must be outside the repository (scratch copies only)')
             canonical = False
         else:
-            out_dir, canonical = os.path.join(REPO, V8_DRAFT_DIR), True
+            out_dir, canonical = os.path.join(REPO, V8_DRAFT_DIRS[at]), True
         recs = dict(_version_records())
         with open(recs[7], encoding='utf-8') as h:
             prev = json.load(h)
@@ -2065,7 +2120,7 @@ def main():
         if os.path.exists(out_dir) and set(os.listdir(out_dir)) - {LAUNCH_LOG}:
             _log(f'refused: {out_dir} is not empty; an existing draft is never overwritten')
             return 1
-        return main_v6(out_dir, 8, predecessor, canonical)
+        return main_v6(out_dir, 8, predecessor, canonical, assembly=V8_DRAFT_ASSEMBLY[at])
     out_dir, version, predecessor, canonical = resolve_out_dir(args)
     if os.path.exists(out_dir):
         extra = sorted(set(os.listdir(out_dir)) - {LAUNCH_LOG})

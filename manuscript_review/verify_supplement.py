@@ -56,6 +56,13 @@ It reads the zip (never the generator's code) and checks:
   --v8-draft (P5.15 S56 W-v8a): the supplement v8 draft at Overleaf 0094530 instead -- checks D0-D6 of main_v8_draft
      (identity, parts, Fig. S2 at the base level, v7 numbers unchanged, trace of every changed or added number, the v8
      term scan with its positive control, the new content); writes verify_supplement_v8_draft_result.json.
+  --v8-draft2 (P5.15 S56 W-v8c): the supplement v8 draft 2 at Overleaf 31667b4 -- D0-D6 as for draft 1 (D5 with the
+     term scan narrowed to price-level phrases, its positive control on v7's TeX and a negative control on ordinary
+     phrases) and D7, the draft-2 items against draft 1: the author's S1 sentence and the base profiles at 1x; the
+     Table S12 location form (one entry per section, the same section / table atoms as draft 1); the credit form of V in
+     Table S16 with the caption sentence in S7, S8 and S16; the restored wording; the location status at 31667b4; and
+     the full numeric diff draft 1 -> draft 2 (every CSV cell and every number of the TeX); writes
+     verify_supplement_v8_draft2_result.json.
   Negative controls, in memory only: an altered cell of each kind must be caught where it was altered.
 Guards: SolveProfileGuard(permitted=()) before any project import, pickle.load / loads blocked; both verified at 0.
 Outputs (opened 'x', never overwritten): verify_supplement_v<N>_result.json (gate_result_io) and a summary on stdout.
@@ -1341,6 +1348,32 @@ V8D_MASK = (r'\\(?:label|ref|input|includegraphics|graphicspath)(?:\[[^\]]*\])?\
 V8D_SIGN = '$F(\\boldsymbol{0}) - F(\\boldsymbol{x})$'
 V8D_B3_NOTE = 'Cells sum to the totals before rounding; individual cells are not separately resolved'
 V8D_NO_CREDIT = ('131.8', '229.5', '323.3')
+V8D_DRAFT = 1                     # --v8-draft2 sets 2 and the draft-2 constants below
+V8D_RESULT = 'verify_supplement_v8_draft_result.json'
+# ---- draft 2 (P5.15 S56 W-v8c)
+V8D1_DIR = V8D_DIR                # draft 1: the reference of the D7 comparisons
+V8D2_DIR = os.path.join(MR, 'supplement_v8_draft2_31667b4')
+V8D2_RECORD = 'supplement_v8_draft2_31667b4_record.json'
+V8D2_STATUS = 'provisional \u2014 Overleaf 31667b4, final commit not yet named'
+V8D2_REV = '31667b4'
+V8D2_TERMS = (('data-based', r'data[- ]based'), ('price-taker', r'price[- ]taker'),
+              ('original submission', r'original[- ]submission'),
+              ('multiple applied to prices', r'(?:\b(?:twice|two\s+times|three\s+times)\b|(?<![\d.])[23](?:\.0)?\s*'
+                                             r'(?:times\b|\$\\times\$|\u00d7|x\b))(?:[^\w.;]+\w+){0,4}?[^\w.;]+prices?\b'),
+              ('old price label 2x / 3x', r'(?<![\d.])[23](?:\.0)?(?:\$\\times\$|\u00d7|x\b)'))
+V8D2_ORDINARY = ('error allowance, twice the largest difference between a pair cost difference at the stopping-rule '
+                 'depth and after 175 cycles', 'the resulting resolution threshold (three times the larger range). '
+                 'Price levels are multiples of the base flexibility prices',
+                 'determinate: the difference exceeds three times the larger settling range',
+                 'half the base flexibility prices (0.5$\\times$)', 'at 0.75$\\times$ the base flexibility prices',
+                 '1.5 times the base prices', 'the base prices (1$\\times$). The other price levels',
+                 'initial penalties $\\times$1, $\\times$0.5, $\\times$2')
+V8D2_AUTHOR_S1 = ('Flexibility procurement prices are based on profiles from the ATTEST project repository, scaled to '
+                  'the base level of the case study (1$\\times$).')
+V8D2_CREDIT = ('For evaluations re-optimized without the terminal credit, $\\nu$ and $V$ are those of '
+               '$F = I + Q - C^{\\text{Salvage}}$, the convention of the classifier of record.')
+V8D2_PARTC = os.path.join('data', 'SRP1', 'Results', 'P515S56', 'degr_ladder_n5_2x_eval_v1', 'degr_ladder_n5_eval.json')
+V8D2_S16_KEYS = {3: '/pairs/A_vs_C/V_pair', 4: '/pairs/C_vs_notv/V_pair'}     # S9_aging_selected_plan_pairs rows
 
 
 def v8d_float(s):
@@ -1449,14 +1482,230 @@ def v8d_trace_cell(cell, entry, s7_F):
     return 'NO SOURCE', entry
 
 
+V8D2_ENTRY_RX = re.compile(r'(?:(?P<sec>\d+(?:\.\d+)?)|App\.~(?P<app>[A-Z](?:\.\d+)?))?(?:, )?'
+                           r'(?:Tables?~(?P<tabs>[0-9A-Z.\-, ]+))?')
+
+
+def v8d2_atoms(entry):
+    """(section, table or None) atoms of one Table S12 location entry, draft-1 or draft-2 form: 'Abstract',
+    'Highlights', '4.2', '4.2, Table~5', 'App.~C', 'App.~C, Tables~C.1--C.3', 'Table~C.1', 'Tables~C.1, C.3'."""
+    if entry in ('Abstract', 'Highlights'):
+        return [(entry, None)]
+    mm = V8D2_ENTRY_RX.fullmatch(entry)
+    if not mm or not (mm.group('sec') or mm.group('app') or mm.group('tabs')):
+        raise ValueError(f'location entry not in either form: {entry!r}')
+    sec = mm.group('sec') or mm.group('app')
+    out = [(sec, None)] if sec else []
+    for part in (mm.group('tabs') or '').split(', ') if mm.group('tabs') else []:
+        a, _, b = part.partition('--')
+        pre = a.rsplit('.', 1)[0] if '.' in a else ''
+        lo, hi = int(a.rsplit('.', 1)[-1]), int((b or a).rsplit('.', 1)[-1])
+        for k in range(lo, hi + 1):
+            t = f'{pre}.{k}' if pre else str(k)
+            out.append((sec if sec else pre, t))
+    if sec and mm.group('tabs') and not mm.group('app'):
+        out = [(sec, None)] + [(sec, t) for _s, t in out[1:]]
+    return out
+
+
+def v8d2_where_cells(tex):
+    """{D-number: the Where cell} of Table S12 in s8.tex."""
+    return {ln.split(' & ')[0]: ln.split(' & ')[-1].rstrip().rstrip('\\\\').rstrip()
+            for ln in tex.splitlines() if re.match(r'^D\d+ & ', ln)}
+
+
+def v8d2_caption(tex, label):
+    """the caption text of the float / longtable whose label is given (the caption preceding the label)."""
+    i = tex.index('\\label{' + label + '}')
+    j = tex.rindex('\\caption{', 0, i)
+    return tex[j:i]
+
+
+def v8d2_sentences(t):
+    return [x.strip() for x in re.split(r'(?<=[.;])\s+(?=[A-Z])', re.sub(r'\s+', ' ', t)) if x.strip()]
+
+
+def v8d2_against_draft1(sdir, rec, members, zcsv, prov, m):
+    """D7 (task W-v8c): the draft-2 items checked against draft 1 (supplement_v8_draft_0094530)."""
+    d1 = os.path.join(REPO, V8D1_DIR)
+    rec1 = json.load(open(os.path.join(d1, 'supplement_v8_draft_0094530_record.json'), encoding='utf-8'))
+    with zipfile.ZipFile(os.path.join(d1, rec1['zip']['name'])) as z:
+        mem1 = {n: z.read(n) for n in z.namelist()}
+    tex1 = {f: open(os.path.join(d1, f), encoding='utf-8').read() for f in sorted(os.listdir(d1)) if f.endswith('.tex')}
+    tex2 = {f: open(os.path.join(sdir, f), encoding='utf-8').read() for f in sorted(os.listdir(sdir))
+            if f.endswith('.tex')}
+    out = {}
+    # (1) S1 wording and the base profiles at 1x
+    s1a, s1b = tex1['s1.tex'], tex2['s1.tex']
+    p1 = [p for p in re.split(r'\n\s*\n', s1a) if not p.lstrip().startswith(('\\', '%'))]
+    p2 = [p for p in re.split(r'\n\s*\n', s1b) if not p.lstrip().startswith(('\\', '%'))]
+    sa, sb = [x for p in p1 for x in v8d2_sentences(p)], [x for p in p2 for x in v8d2_sentences(p)]
+    removed, added = [x for x in sa if x not in sb], [x for x in sb if x not in sa]
+    s1_ok = (V8D2_AUTHOR_S1 in s1b and 'correspond to the 0.5' not in s1b and 'multiplied by 2' not in s1b and
+             'the data provide' not in s1b and '(0.5$\\times$, 0.75$\\times$ and 1.5$\\times$) scale the base prices'
+             in s1b and 'wholesale energy prices are not scaled' in s1b and
+             re.sub(r'\n\s*\n.*', '', s1a.split('\\begin{figure}', 1)[1], flags=re.S) ==
+             re.sub(r'\n\s*\n.*', '', s1b.split('\\begin{figure}', 1)[1], flags=re.S))
+    _, b2, _ = read_csv(zcsv['S1_market_base_profiles.csv'])
+    _, b1, _ = read_csv(mem1['S1_market_base_profiles.csv'])
+    hrs = [f'h{h:02d}' for h in range(24)]
+    bad, nf, ne = [], 0, 0
+    for x, y in zip(b1, b2):
+        if [x[c] for c in ('price', 'season', 'base_profile')] != [y[c] for c in ('price', 'season', 'base_profile')]:
+            bad.append(['key', x, y])
+        elif x['price'] == 'flexibility':
+            nf += 1
+            bad += [['flex', x['season'], x['base_profile'], h] for h in hrs if float(y[h]) != m * float(x[h])]
+        else:
+            ne += 1
+            bad += [['energy', x['season'], x['base_profile'], h] for h in hrs if y[h] != x[h]]
+    rd = members['README.md'].decode('utf-8')
+    sec = rd.split('### `S1_market_base_profiles.csv`', 1)[1].split('### ', 1)[0]
+    readme_ok = ('flexibility rows at the base price level of the case study (1x)' in sec and '0.5x' not in sec and
+                 'multiplied' not in sec)
+    _ok(s1_ok and not bad and len(b1) == len(b2) == 24 and nf == 12 and ne == 12 and readme_ok,
+        f'D7.1 s1.tex: the author\'s sentence verbatim, no 0.5x / x2 sentence, the figures unchanged ({len(removed)} '
+        f'sentences out, {len(added)} in); S1_market_base_profiles.csv: {nf} flexibility rows = {m} x draft 1 (every '
+        f'hour, exact), {ne} energy rows identical; README column description at 1x {readme_ok} {bad[:3]}')
+    out['s1'] = {'sentences_removed_draft1': removed, 'sentences_added_draft2': added,
+                 'base_profiles': {'flex_rows': nf, 'energy_rows': ne, 'cells_flex': nf * 24, 'faults': bad,
+                                   'multiplier': m}, 'readme_section_ok': readme_ok}
+    # (2) Table S12: the location form; the same section / table atoms as draft 1 row by row
+    w1, w2 = v8d2_where_cells(tex1['s8.tex']), v8d2_where_cells(tex2['s8.tex'])
+    rows, form_bad, atom_bad, rep_bad, changed = [], [], [], [], []
+    for no in w2:
+        e1, e2 = w1[no].split('; '), w2[no].split('; ')
+        try:
+            a1 = sorted({a for e in e1 for a in v8d2_atoms(e)}, key=str)
+            a2 = sorted({a for e in e2 for a in v8d2_atoms(e)}, key=str)
+        except ValueError as e:
+            form_bad.append([no, str(e)])
+            continue
+        secs = [v8d2_atoms(e)[0][0] for e in e2]
+        if len(secs) != len(set(secs)):
+            rep_bad.append([no, w2[no]])
+        order1 = list(dict.fromkeys(v8d2_atoms(e)[0][0] for e in e1))
+        if secs != order1:
+            rep_bad.append([no, 'order', secs, order1])
+        for e in e2:     # the form: appendix tables alone 'Table(s)~C.n'; 'App.~X' only with its text
+            if re.match(r'\d', e) and 'Table' in e and not re.fullmatch(r'\d+(\.\d+)?, Tables?~[0-9, \-]+', e):
+                form_bad.append([no, e])
+        if a1 != a2:
+            atom_bad.append([no, w1[no], w2[no]])
+        if w1[no] != w2[no]:
+            changed.append([no, w1[no], w2[no]])
+    _, s8r, _ = read_csv(zcsv['S8_pairwise_comparisons.csv'])
+    csv_ok = all(r['where_in_paper'] == w2[r['no']] for r in s8r)
+    _ok(set(w1) == set(w2) and not form_bad and not atom_bad and not rep_bad and csv_ok,
+        f'D7.2 Table S12 location form: {len(w2)} rows, one entry per section in draft-1 paper order, no section '
+        f'repeated; the same section / table atoms as draft 1 in every row; {len(changed)} rows changed form; CSV '
+        f'where_in_paper = the TeX cell {csv_ok} {form_bad[:3]} {atom_bad[:3]} {rep_bad[:3]}')
+    out['s12'] = {'rows': len(w2), 'changed_form': changed, 'form_faults': form_bad, 'atom_differences': atom_bad,
+                  'repeat_or_order_faults': rep_bad, 'csv_equals_tex': csv_ok,
+                  'location_status_caption': 'The locations in the paper are provisional.' in tex2['s8.tex']}
+    # (3) Table S16: the credit form of V; classes unchanged; the convention sentence in S7, S8 and S16 captions
+    pc = json.loads(v8d_file(V8D2_PARTC).decode('utf-8'))
+    _, q2, _ = read_csv(zcsv['S9_aging_selected_plan_pairs.csv'])
+    _, q1, _ = read_csv(mem1['S9_aging_selected_plan_pairs.csv'])
+    s16 = {i: {'key': k, 'record': v8d_pointer(pc, k), 'draft2': q2[i]['V_pair_eur'], 'draft1': q1[i]['V_pair_eur'],
+               'draft1_key': k + '_no_credit_form', 'draft1_record': v8d_pointer(pc, k + '_no_credit_form'),
+               'pair': q2[i]['pair']} for i, k in V8D2_S16_KEYS.items()}
+    v_ok = all(float(v['draft2']) == v['record'] and float(v['draft1']) == v['draft1_record'] for v in s16.values())
+    cls_ok = [r['class'] for r in q1] == [r['class'] for r in q2]
+    other_ok = all(q1[i] == q2[i] for i in range(len(q1)) if i not in V8D2_S16_KEYS) and len(q1) == len(q2)
+    printed = {f'{float(v["record"]):.1f}'.replace('.', '.'): (f'{float(v["record"]):.1f}' in tex2['s9.tex'],
+                                                             f'{float(v["draft1"]):.1f}' not in tex2['s9.tex'])
+               for v in s16.values()}
+    caps = {'s7.tex tab:supp-record-terms': V8D2_CREDIT in v8d2_caption(tex2['s7.tex'], 'tab:supp-record-terms'),
+            's8.tex tab:supp-pairs': V8D2_CREDIT in v8d2_caption(tex2['s8.tex'], 'tab:supp-pairs'),
+            's9.tex tab:supp-aging-selected-pairs': V8D2_CREDIT in v8d2_caption(tex2['s9.tex'],
+                                                                                'tab:supp-aging-selected-pairs')}
+    _ok(v_ok and cls_ok and other_ok and all(a and b for a, b in printed.values()) and all(caps.values()),
+        f'D7.3 Table S16: V of the no-credit pairs = the record credit form {[(v["key"], v["record"]) for v in s16.values()]} '
+        f'(draft 1: {[(v["draft1_key"], v["draft1"]) for v in s16.values()]}); classes unchanged {cls_ok}; other rows '
+        f'unchanged {other_ok}; printed {printed}; convention sentence in the captions {caps}')
+    out['s16'] = {'cells': s16, 'classes_unchanged': cls_ok, 'other_rows_unchanged': other_ok, 'printed': printed,
+                  'captions': caps, 'record': {'path': V8D2_PARTC, 'sha256': _sha(v8d_file(V8D2_PARTC))}}
+    # (4) natural wording restored
+    s8c = zcsv['S8_pairwise_comparisons.csv'].decode('utf-8')
+    rest = {'s8.tex: twice the largest difference': 'twice the largest difference' in tex2['s8.tex'],
+            's8.tex: (three times the larger range)': '(three times the larger range)' in tex2['s8.tex'],
+            'S8 CSV: twice the largest difference': 'twice the largest difference' in s8c,
+            'S8 CSV: exceeds three times the larger settling range': 'exceeds three times the larger settling range'
+                                                                      in s8c}
+    gone = {t: sum(t in x for x in list(tex2.values()) + [s8c, rd]) for t in
+            ('two times the largest difference', 'multiplied by three')}
+    _ok(all(rest.values()) and not any(gone.values()), f'D7.4 wording restored {rest}; draft-1 rewordings left {gone}')
+    out['wording'] = {'restored': rest, 'draft1_rewordings_left': gone}
+    # (5) the location status and the commit of the locations
+    pv = prov['results']
+    st_ok = (rec.get('location_column_status') == V8D2_STATUS and pv['v8']['manuscript_rev'] == V8D2_REV and
+             pv['v8']['location_column_status'] == V8D2_STATUS and pv['s8_where_numbered_v8']['rev'] == V8D2_REV and
+             pv['s8_where_numbered_v8']['status'] == V8D2_STATUS and rec['manuscript']['overleaf_head_at_assembly']
+             == V8D2_REV)
+    _ok(st_ok, f'D7.5 locations at {V8D2_REV}, status {V8D2_STATUS!r} in the record, the results provenance and the '
+               f'S12 caption')
+    out['status'] = {'record': rec.get('location_column_status'), 'results_rev': pv['v8']['manuscript_rev']}
+    # (6) full numeric diff draft 1 -> draft 2: every CSV cell; every number of the TeX outside the S12 Where cells
+    csv_diff = []
+    names = sorted(set(n for n in mem1 if n.endswith('.csv')) | set(zcsv))
+    for n in names:
+        if n not in mem1 or n not in zcsv:
+            csv_diff.append([n, 'file only in one draft'])
+            continue
+        h1, r1, _ = read_csv(mem1[n])
+        h2, r2, _ = read_csv(zcsv[n])
+        if h1 != h2 or len(r1) != len(r2):
+            csv_diff.append([n, 'shape', [len(h1), len(r1)], [len(h2), len(r2)]])
+            continue
+        for i, (x, y) in enumerate(zip(r1, r2)):
+            for c in h1:
+                if x[c] != y[c]:
+                    kind = 'numeric' if v8d_float(x[c]) is not None or v8d_float(y[c]) is not None else 'text'
+                    csv_diff.append([n, i, x.get('no') or x.get('row') or x.get('season', ''), c, kind, x[c], y[c]])
+    num_cells = [d for d in csv_diff if len(d) > 4 and d[4] == 'numeric']
+    want = {('S1_market_base_profiles.csv', c) for c in hrs} | {('S9_aging_selected_plan_pairs.csv', 'V_pair_eur')}
+    num_ok = (all((d[0], d[3]) in want for d in num_cells) and
+              sum(d[0] == 'S1_market_base_profiles.csv' for d in num_cells) == 12 * 24 and
+              sum(d[0] == 'S9_aging_selected_plan_pairs.csv' for d in num_cells) == 2 and
+              not [d for d in csv_diff if len(d) <= 4])
+    text_cells = [d for d in csv_diff if len(d) > 4 and d[4] == 'text']
+    tok = re.compile(r'(?<![A-Za-z])\d+(?:[.,]\d+)*')
+    tex_diff = {}
+    for f in sorted(set(tex1) | set(tex2)):
+        def strip(t):
+            L = []
+            for ln in t.splitlines():
+                if re.match(r'^D\d+ & ', ln):
+                    ln = ' & '.join(ln.split(' & ')[:-1])          # the Where cell (D7.2)
+                L.append(ln)
+            return '\n'.join(L)
+        a, b = tok.findall(strip(tex1.get(f, ''))), tok.findall(strip(tex2.get(f, '')))
+        if a != b:
+            import difflib
+            sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+            tex_diff[f] = [[op, a[i1:i2], b[j1:j2]] for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal']
+    map_ok = sorted((x['kind'], x['number'], x['label']) for x in rec1['map']) == \
+        sorted((x['kind'], x['number'], x['label']) for x in rec['map'])
+    _ok(num_ok and map_ok, f'D7.6 numeric diff draft 1 -> draft 2: {len(num_cells)} numeric CSV cells changed '
+                           f'(S1 base-profile flexibility cells and the two S16 V cells only: {num_ok}), {len(text_cells)} '
+                           f'text cells; TeX number changes in {sorted(tex_diff)}; sections / tables / figures: the '
+                           f'same number for every label {map_ok}')
+    out['numeric_diff'] = {'csv_numeric_cells_changed': num_cells, 'csv_text_cells_changed': text_cells,
+                           'csv_other': [d for d in csv_diff if len(d) <= 4], 'tex_number_changes': tex_diff,
+                           'map_identical': map_ok, 'pages': [rec1['pdf']['pages'], rec['pdf']['pages']]}
+    return out
+
+
 def main_v8_draft(args):
     sdir = os.path.join(REPO, args.supplement_dir) if not os.path.isabs(args.supplement_dir) else args.supplement_dir
     odir = args.out_dir or sdir
-    out_json = os.path.join(odir, 'verify_supplement_v8_draft_result.json')
+    out_json = os.path.join(odir, V8D_RESULT)
     if os.path.exists(out_json):
         _log(f'refused: {out_json} exists (never overwritten)')
         return 1
-    res = {'stage': 'P5.15 S56 W-v8a: supplement v8 draft verifier (zero solves)',
+    res = {'stage': 'P5.15 S56 W-v8a: supplement v8 draft verifier (zero solves)' if V8D_DRAFT == 1 else
+                    'P5.15 S56 W-v8c: supplement v8 draft 2 verifier (zero solves)',
            'supplement_dir': sdir if os.path.isabs(args.supplement_dir) else args.supplement_dir}
     # D0
     rec = json.load(open(os.path.join(sdir, V8D_RECORD), encoding='utf-8'))
@@ -1656,8 +1905,15 @@ def main_v8_draft(args):
                                                'submission')])[0]})
     c3 = sorted({h[2] for h in scan([('plant', 'at 2$\\times$ the prices')])[0]})
     ctl = {'altered S9 cell (F + 1 EUR)': c1, 'planted terms': c2, 'planted 2x label': c3}
-    _ok(c1 == 'VALUE DIFFERS' and c2 == sorted(t for t, _ in V8D_TERMS) and c3 == ['old price label as a level'],
-        f'D4 / D5 negative controls caught: {ctl}')
+    if V8D_DRAFT == 1:
+        _ok(c1 == 'VALUE DIFFERS' and c2 == sorted(t for t, _ in V8D_TERMS) and c3 == ['old price label as a level'],
+            f'D4 / D5 negative controls caught: {ctl}')
+    else:       # draft 2: the narrowed terms (the 2x label term is not in the first plant); ordinary phrases not flagged
+        ordinary = scan([('ordinary', t) for t in V8D2_ORDINARY])[0]
+        ctl['ordinary phrases flagged (must be none)'] = ordinary
+        _ok(c1 == 'VALUE DIFFERS' and c2 == sorted(t for t, _ in V8D_TERMS if t != 'old price label 2x / 3x') and
+            c3 == ['multiple applied to prices', 'old price label 2x / 3x'] and not ordinary,
+            f'D4 / D5 negative controls caught; ordinary phrases not flagged: {ctl}')
     res['controls'] = ctl
     res['D5'] = {'texts': texs + ['README.md'], 'hits': hits, 'exempt_identifiers': exempt, 'v7_per_term': per7,
                  'terms': [list(t) for t in V8D_TERMS], 'mask': V8D_MASK}
@@ -1692,6 +1948,8 @@ def main_v8_draft(args):
         f'network {len(net) - len(net_bad)}/{len(net)}; numbers kept from v7 {not keep_bad} {keep_bad}')
     res['D6'] = {'sign_sentence': sign, 's8': s8_ok, 's9': s9_ok, 'b3_rows_not_summing': b3_bad,
                  'network_rows_not_summing': net_bad, 'kept_numbers_bad': keep_bad}
+    if V8D_DRAFT >= 2:
+        res['D7'] = v8d2_against_draft1(sdir, rec, members, zcsv, prov, m)
     g_fail = GUARD.verify(0) + A.GUARD.verify(0)
     _ok(not g_fail and not any(PICKLE_COUNTS.values()) and not any(A.PICKLE_COUNTS.values()),
         f'guards: {GUARD.counts} / W180a {A.GUARD.counts}; pickle {PICKLE_COUNTS} / {A.PICKLE_COUNTS}')
@@ -1716,7 +1974,19 @@ def main():
     ap.add_argument('--out-dir', help='where the result JSON goes (default: the supplement directory)')
     ap.add_argument('--v8-draft', action='store_true',
                     help=f'verify the supplement v8 draft (checks D0-D6); --supplement-dir defaults to {V8D_DIR}')
+    ap.add_argument('--v8-draft2', action='store_true',
+                    help=f'verify the supplement v8 draft 2 (checks D0-D7); --supplement-dir defaults to {V8D2_DIR}')
     args = ap.parse_args()
+    if args.v8_draft2:
+        global V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS, V8D_RESULT
+        if args.v8_draft:
+            _log('refused: --v8-draft2 excludes --v8-draft')
+            return 1
+        V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS = 2, V8D2_RECORD, V8D2_STATUS, V8D2_TERMS
+        V8D_RESULT = 'verify_supplement_v8_draft2_result.json'
+        if args.supplement_dir == os.path.join(MR, 'supplement'):
+            args.supplement_dir = V8D2_DIR
+        return main_v8_draft(args)
     if args.v8_draft:
         if args.supplement_dir == os.path.join(MR, 'supplement'):
             args.supplement_dir = V8D_DIR
