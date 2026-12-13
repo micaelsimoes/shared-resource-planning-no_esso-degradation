@@ -1758,13 +1758,27 @@ def v8d3_against_draft2(sdir, rec, members, zcsv, prov, res):
     rdiff = [ln for ln in difflib.unified_diff(rd2.splitlines(), rd3.splitlines(), lineterm='', n=0)
              if ln[:1] in '+-' and not ln.startswith(('+++', '---'))]
     allowed = ('- Price level:', '| `record_price_multiplier` |', '| `price_level` |', '| `V_pair_eur` |',
-               '| `V_pair_without_credit_eur` |', '  | ')
+               '| `V_pair_without_credit_eur` |', '  | ', '  |---|')
     other = [ln for ln in rdiff if ln[1:] != '' and not ln[1:].startswith(allowed)]
     _ok(not hits3 and hits2 and lk_ok and rpm_ok and s1l == V8D3_S1_LEVEL and not other,
         f'D8.1 R1: README phrases "multiplied by 2" / "divided by 2" / "x 2" (applied to prices): {len(hits3)} hits '
         f'(positive control, draft 2: {len(hits2)}); lookup table {lk} = the ruling and agrees with every CSV row '
         f'{lk_ok}; record_price_multiplier described as the lookup in {sorted(rpm)} {rpm_ok}; S1 price_level '
         f'{s1l == V8D3_S1_LEVEL}; README lines changed outside the R1 / R5 items {other[:4]}')
+    plants = {'the arrays multiplied by 2': True, 'this value divided by the base-level multiplier 2': True,
+              'the base prices \u00d7 2': True, 'at 2$\\times$ the prices': False, 'x 2 the prices': True,
+              'all initial penalties multiplied by 0.5 and by 2': False, 'Tables~C.1--C.2 (range)': None,
+              'storage powers divided by 2 S_ref': True}
+    ctl = {}
+    for t, want_hit in plants.items():
+        if want_hit is None:
+            ctl[t] = any(int(mm.group(2)) - int(mm.group(1)) < 2
+                         for mm in re.finditer(r'(\d+)--(?:[A-Z]\.)?(\d+)', t))
+        else:
+            ctl[t] = bool(re.search(V8D3_PRICE_RX, t, re.I)) == want_hit
+    _ok(all(ctl.values()), f'D8.0 controls: planted multiplier phrases caught by the R1 pattern (and the 2$\\times$ '
+                           f'label left to the term scan), a planted two-number range caught by the R3 test {ctl}')
+    out['controls'] = ctl
     out['R1'] = {'hits_draft3': hits3, 'positive_control_draft2': hits2, 'lookup': lk, 'csv_pairs': pairs,
                  'record_price_multiplier_descriptions': rpm, 's1_price_level': s1l, 'readme_diff': rdiff,
                  'readme_diff_other': other, 'pattern': V8D3_PRICE_RX}
@@ -1773,9 +1787,12 @@ def v8d3_against_draft2(sdir, rec, members, zcsv, prov, res):
     r2 = [t[0] for t in rec2['v8']['term_scan']['terms']]
     r3 = [t[0] for t in rec['v8']['term_scan']['terms']]
     pc = res['D5']['v7_per_term'].get('old price label 2x / 3x', 0)
-    _ok('old price label 2x / 3x' in t2 and r2 == r3 == t2 and pc > 0 and not res['D5']['hits'],
-        f'D8.2 R2: the scan keeps "old price label 2x / 3x" (terms of the draft-2 record = draft-3 record = verifier: '
-        f'{r2 == r3 == t2}); positive control on v7: {pc} hits; 0 hits in draft 3')
+    pat2 = [t[1] for t in rec2['v8']['term_scan']['terms']]
+    pat3 = [t[1] for t in rec['v8']['term_scan']['terms']]
+    _ok('old price label 2x / 3x' in t2 and 'old price label 2x / 3x' in r3 and r2 == r3 and pat2 == pat3 and
+        pc > 0 and not res['D5']['hits'],
+        f'D8.2 R2: the scan keeps "old price label 2x / 3x" (verifier and draft-3 record; the draft-3 record\'s terms '
+        f'and patterns = draft 2\'s: {r2 == r3 and pat2 == pat3}); positive control on v7: {pc} hits; 0 hits in draft 3')
     out['R2'] = {'terms': t2, 'v7_hits_old_label': pc}
     # (3) R3 and (6) R6: Table S12 against draft 2
     w2, w3 = v8d2_where_cells(tex2['s8.tex']), v8d2_where_cells(tex3['s8.tex'])
@@ -1857,11 +1874,19 @@ def v8d3_against_draft2(sdir, rec, members, zcsv, prov, res):
     forms_ok = bool(d_cr and d_nc and 'credit form' in d_cr and 'Table S15' in d_cr and 'no-credit form' in d_nc
                     and 'no-credit form' not in d_cr)
     _, s9r2, _ = read_csv(mem2['S9_aging_selected_plan.csv'])
-    _ok(not r5_bad and printed == want_p and forms_ok and s9r == s9r2,
+    _, s8r, _ = read_csv(zcsv['S8_pairwise_comparisons.csv'])
+    s8v = {}       # the S8 comparisons of these evaluations with no storage (E14): their V = the credit-form column
+    for r in s8r:
+        mm = re.fullmatch(r'(?:I \+ Q of )?(E\d+) - (?:F\()?E14\)?', r['operands'])
+        if mm and mm.group(1) in byrow and r['V_pair_eur'] != '':      # classified comparisons (V given)
+            s8v[r['no']] = [mm.group(1), r['V_pair_eur'], byrow[mm.group(1)]['V_pair_eur']]
+    s8v_ok = len(s8v) >= 5 and all(a == b for _e, a, b in s8v.values())
+    _ok(not r5_bad and printed == want_p and forms_ok and s9r == s9r2 and s8v_ok,
         f'D8.6 R5: S9_aging_selected_plan.csv V_pair_eur = /table/i/V_pair (credit form), V_pair_without_credit_eur = '
         f'/table/i/V_pair_no_credit_form (5 rows each, exact) {r5_bad[:3]}; Table S15 prints the credit form '
-        f'{printed} = {want_p}; README describes both by form {forms_ok}; CSV unchanged from draft 2 {s9r == s9r2}')
-    out['R5'] = {'faults': r5_bad, 'table_s15_printed': printed, 'credit_form_of_rows_E71_E72_E23': want_p,
+        f'{printed} = {want_p}; README describes both by form {forms_ok}; CSV unchanged from draft 2 {s9r == s9r2}; '
+        f'the Table S12 rows of these comparisons use the credit form {s8v_ok} ({sorted(s8v)})')
+    out['R5'] = {'s12_rows_with_these_evaluations': s8v, 'faults': r5_bad, 'table_s15_printed': printed, 'credit_form_of_rows_E71_E72_E23': want_p,
                  'descriptions': {'V_pair_eur': d_cr, 'V_pair_without_credit_eur': d_nc},
                  'csv_unchanged_from_draft2': s9r == s9r2, 'added_column': None,
                  'note': 'the credit-form column (V_pair_eur) is already present beside the no-credit-form column; no '
@@ -1880,13 +1905,20 @@ def v8d3_against_draft2(sdir, rec, members, zcsv, prov, res):
         for i, (x, y) in enumerate(zip(a2, a3)):
             for c in h2:
                 if x[c] != y[c]:
-                    kind = 'numeric' if v8d_float(x[c]) is not None or v8d_float(y[c]) is not None else 'text'
+                    # the paper's own words and locations ('4.2', '85.7; positive savings') are text, not record numbers
+                    kind = 'text' if c in ('where_in_paper', 'written_in_paper') else 'numeric' if \
+                        v8d_float(x[c]) is not None or v8d_float(y[c]) is not None else 'text'
                     csv_diff.append([n, i, x.get('no') or x.get('row') or '', c, kind, x[c], y[c]])
     num_cells = [d for d in csv_diff if len(d) > 4 and d[4] == 'numeric']
     text_cells = [d for d in csv_diff if len(d) > 4 and d[4] == 'text']
+    # R6 adds the written words of the new locations: 'more than doubles' (D47), 'positive savings' (D51, D52); D20 /
+    # D21 already list 'unresolved'
+    added_words = {'D47': 'more than doubles', 'D51': 'positive savings', 'D52': 'positive savings'}
     text_ok = sorted((d[0], d[2], d[3]) for d in text_cells) == sorted(
-        ('S8_pairwise_comparisons.csv', no, 'where_in_paper') for no in ('D20', 'D21', 'D47', 'D51', 'D52', 'D80')) \
-        and all(d[6] == w3[d[2]] for d in text_cells)
+        [('S8_pairwise_comparisons.csv', no, 'where_in_paper') for no in ('D20', 'D21', 'D47', 'D51', 'D52', 'D80')] +
+        [('S8_pairwise_comparisons.csv', no, 'written_in_paper') for no in added_words]) and \
+        all(d[6] == w3[d[2]] if d[3] == 'where_in_paper' else d[6] == d[5] + '; ' + added_words[d[2]]
+            for d in text_cells)
     tok = re.compile(r'(?<![A-Za-z])\d+(?:[.,]\d+)*')
     tex_diff = {}
     for f in sorted(set(tex2) | set(tex3)):
@@ -1903,7 +1935,8 @@ def v8d3_against_draft2(sdir, rec, members, zcsv, prov, res):
     _ok(not num_cells and not [d for d in csv_diff if len(d) <= 4] and text_ok and not tex_diff and map_ok and
         all(v for f, v in same_tex.items() if f != 's8.tex'),
         f'D8.7 numeric diff draft 2 -> draft 3: {len(num_cells)} numeric CSV cells changed; {len(text_cells)} text '
-        f'cells (S8 where_in_paper of D20, D21, D47, D51, D52, D80 only: {text_ok}); TeX number changes outside the '
+        f'cells (S8 where_in_paper of D20, D21, D47, D51, D52, D80 and written_in_paper of D47, D51, D52 (the words '
+        f'of the added locations) only: {text_ok}); TeX number changes outside the '
         f'Where cells {tex_diff}; TeX identical except s8.tex {[f for f, v in same_tex.items() if not v]}; the same '
         f'number for every label {map_ok}; pages {rec2["pdf"]["pages"]} -> {rec["pdf"]["pages"]}')
     out['numeric_diff'] = {'csv_numeric_cells_changed': num_cells, 'csv_text_cells_changed': text_cells,
