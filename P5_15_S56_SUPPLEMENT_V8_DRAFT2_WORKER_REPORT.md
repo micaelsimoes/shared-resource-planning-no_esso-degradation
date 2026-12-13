@@ -280,7 +280,8 @@ Results:
   - s8: geometry 1.31 → 1.24 (×2) and the Where width 3.10 → 3.23 (layout);
   - s9: 918.9 → 852.4 and 882.7 → 745.4.
 - Section, table and figure numbers are the same for every label (map identical). Pages 39 → 39.
-- S1–S9 text is otherwise unchanged.
+- Apart from the text changes listed in F5–F8 (S1 sentences, S12 cells, the caption sentence, restored wording),
+  the S1–S9 text is unchanged.
 
 **F12. Zero solves.**
 - Every run (generator, writers, verifier) reports permitted/blocked solve 0 and exec 0, and pickle load/loads 0.
@@ -302,8 +303,9 @@ streams captured.
   <scratch> s12_width_margin_sweep.json`.
   - My first launch failed with FileExistsError: I had pre-created the workdir. Its stderr log was overwritten by
     the rerun, which used a fresh workdir.
-- `supp7_measure_s12.py` (MEAS_GEOMETRY 1.24 cm, MEAS_ROWS_CSV), producing `s12_measure_draft2.json` and
-  `s12_rows_draft2.csv`.
+- `supp7_measure_s12.py parts/results_v5/s8.tex supplement_v8_draft2_31667b4/supplement.tex <scratch>` with
+  MEAS_ROWS_CSV set, measuring the fragment as built (its own `\newgeometry` at 1.24 cm and its own column
+  specification; no override). This produced `s12_measure_draft2.json` and `s12_rows_draft2.csv`.
 - `s12_location_changes.py` and `dropped_v7_recheck.py`.
 
 ## Validation
