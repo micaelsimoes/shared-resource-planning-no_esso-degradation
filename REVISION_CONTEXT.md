@@ -31,7 +31,13 @@ plan n5_y2030_p1_e4, EV, 1×, 300 coordination cycles; spec `degr_ladder_n5_2x_v
 SoH figure `ms_figures_v4/fig_soh_selected_unit_n5.pdf`. **Author rulings (2026-12-12):** the SoH caption quotes the
 no-credit net saving (the paper's caption is shorter; the values go to the table); the aging-of-record no-credit value is
 **131.8 k€** (re-optimised, fc26835384f0c04b), not the fixed-dispatch 131.3, so all three come from re-optimised evaluations.
-Expert-facing report copies: `data/SRP1/Results/P515S56/reports/` (SHA256SUMS). Open: supplement build held for the numbering map.
+Expert-facing report copies: `data/SRP1/Results/P515S56/reports/` (SHA256SUMS, SHA256SUMS_2026-12-13).
+**Supplement v8 FINAL (2026-12-13; `P5_15_S56_SUPPLEMENT_V8_FINAL_REPORT.md`; commits `9b469f1d`, `c091a200`):**
+`manuscript_review/supplement_v8/` at Overleaf **b5e6550** (author-named; Expert compiled; 0094530 numbering map) — PDF
+39 pp sha256 e6598943…, data zip `SRP1_supplement_v8_9a1a760b.zip`. Fig. S2 at 1×; price levels 0.5×/0.75×/1×/1.5×;
+new S9 (selected plan: operation, savings, Part C aging); Table S12 locations final (≤ 3 lines per row). Final audit
+(`number_audit_v8_final_b5e6550/`): 672 match, 3 accepted boundary items, 0 mismatch / class-word mismatch / no-source.
+Drafts 1–4 superseded. Open: manuscript typo b5e6550 l. 1469 ("Appendix~" lost) — author.
 
 **Table 5 completion runs (author order 2026-12-09; `P5_15_S56_T5FILL_RESULT_REPORT.md`, `f692e325`).** Settled EV at new 0.5× (old 1×):
 node-5 1/4, node-5 1.25/4 and node-9 1/4 all worse than no storage by +238.5 / +254.3 / +248.0 k€. At new 1× (old 2×): node-9 1/4
