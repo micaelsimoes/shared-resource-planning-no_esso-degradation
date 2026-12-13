@@ -148,6 +148,11 @@ V8D3 = False
 V8D3_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'inputs_v5')
 V8D3_LEVEL_DESC = ('flexibility rows: the base price level of the paper (1x); the levels 0.5x, 0.75x and 1.5x scale '
                    'these values uniformly; energy rows: empty (wholesale prices are not scaled)')
+# ---- inputs_v6 (supplement v8 draft 4, task W-v8f; the draft-4 changes are all in the results part): --v8-draft4 =
+# --v8-draft3, its own output directory; every output (CSVs, figures, fragments) and every file description of
+# provenance.json is asserted identical to inputs_v5 (draft 3). Off by default: --v8-draft3 reproduces inputs_v5.
+V8D4 = False
+V8D4_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'inputs_v6')
 EURO_PROVIDE = r'\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence'
 LAUNCH_LOGS = {'build_stdout.log', 'build_stderr.log'}
 
@@ -437,7 +442,8 @@ def resolve_out_dir(args):
         if out == REPO or out.startswith(REPO + os.sep):
             raise SystemExit('--out-dir must be outside the repository')
         return out, False
-    return os.path.join(REPO, V8D3_OUT if V8D3 else V8D2_OUT if V8D2 else V8_OUT if V8 else OUT_DEFAULT), True
+    return os.path.join(REPO, V8D4_OUT if V8D4 else V8D3_OUT if V8D3 else V8D2_OUT if V8D2 else V8_OUT if V8 else
+                        OUT_DEFAULT), True
 
 
 def v5_rows(name):
@@ -1660,12 +1666,17 @@ def main():
                     help=f'inputs_v5 (supplement v8 draft 3): --v8-draft2 with the price_level description of '
                          f'S1_market_scenarios.csv in the author\'s form (ruling R1); default output {V8D3_OUT}; every '
                          f'output but provenance.json / checks.json byte-identical to {V8D2_OUT}')
+    ap.add_argument('--v8-draft4', action='store_true',
+                    help=f'inputs_v6 (supplement v8 draft 4): --v8-draft3 into {V8D4_OUT}; every output and every file '
+                         f'description identical to {V8D3_OUT}')
     args = ap.parse_args()
-    global V8, V8D2, V8D3
-    if sum(map(bool, (args.v8_draft3, args.v8_draft2, args.v8_base_level))) > 1:
-        _log('refused: --v8-draft3 includes --v8-draft2, which includes --v8-base-level; give one of them')
+    global V8, V8D2, V8D3, V8D4
+    if sum(map(bool, (args.v8_draft4, args.v8_draft3, args.v8_draft2, args.v8_base_level))) > 1:
+        _log('refused: --v8-draft4 includes --v8-draft3, which includes --v8-draft2, which includes --v8-base-level; '
+             'give one of them')
         return 1
-    V8D3 = bool(args.v8_draft3)
+    V8D4 = bool(args.v8_draft4)
+    V8D3 = bool(args.v8_draft3) or V8D4
     V8D2 = bool(args.v8_draft2) or V8D3
     V8 = bool(args.v8_base_level) or V8D2
     copies = GS.other_copies('supp6_inputs.py')
@@ -1753,6 +1764,27 @@ def main():
             not re.search(r'multipl|divided|\b2\b', V8D3_LEVEL_DESC), [['csv/S1_market_scenarios.csv', 'price_level']],
             dchg)
         findings.append({'v8_draft3_description_changes': dchg})
+    if V8D4:    # inputs_v6: every output and every file description identical to inputs_v5 (draft 3)
+        ref = os.path.join(REPO, V8D3_OUT)
+        outs = sorted(list(files) + list(fig_rel.values()))
+        refs = sorted(os.path.relpath(os.path.join(r, f), ref) for r, _d, fs in os.walk(ref) for f in fs
+                      if f not in LAUNCH_LOGS and f not in ('provenance.json', 'checks.json'))
+        _ck('v8 draft 4: the output file set equals inputs_v5', outs == refs, refs, outs)
+        same, diff = [], []
+        for rel in outs:
+            with open(os.path.join(out_dir, rel), 'rb') as h:
+                a = h.read()
+            b = open(os.path.join(ref, rel), 'rb').read() if os.path.isfile(os.path.join(ref, rel)) else None
+            (same if a == b else diff).append(rel)
+        _ck('v8 draft 4: every output (CSVs, figures, fragments) is byte-identical to inputs_v5 (draft 3)', not diff,
+            [], sorted(diff))
+        ref_files = json.load(open(os.path.join(ref, 'provenance.json'), encoding='utf-8'))['files']
+        mine = json.loads(GRIO.dumps(dict(sorted(prov_files.items())), default=GRIO.json_default_item))
+        fdiff = sorted(k for k in set(ref_files) | set(mine) if ref_files.get(k) != mine.get(k))
+        _ck('v8 draft 4: every file entry of provenance.json (descriptions, sources, sha256) equals inputs_v5', not fdiff,
+            [], fdiff)
+        findings.append({'v8_draft4_identical_to_inputs_v5': {'reference': V8D3_OUT, 'identical': same,
+                                                               'changed': diff, 'provenance_files_changed': fdiff}})
     if V8 and not V8D2:      # inputs_v3: every output but the three v8 changes is byte-identical to inputs_v2
         ref = os.path.join(REPO, OUT_DEFAULT)
         outs = sorted(list(files) + list(fig_rel.values()))

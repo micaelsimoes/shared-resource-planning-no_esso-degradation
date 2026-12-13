@@ -97,6 +97,16 @@ beside another copy of itself. Run it attached with both streams captured:
     lookup with its table in the README, ranges only for three or more consecutive tables, drafts 1 and 2 named in
     the record as superseded drafts (predecessor stays v7), the V columns of the S9 aging CSV described by form, the
     class-only statements of 4.6 and 5 located; record supplement_v8_draft3_31667b4_record.json.
+  version 8 DRAFT 4 (P5.15 S56 W-v8f, Overleaf 31667b4): --v8-draft-at 31667b4 --v8-rev 4 writes
+    manuscript_review/supplement_v8_draft4_31667b4/ (or --out-dir): main_v6 on inputs_v6 + results_v7
+    (V_ASSEMBLY['8-draft4']): three further class-only statements located in Table S12, drafts 1-3 named as superseded,
+    and the v7 -> v8 location map s12_location_map_v7_to_v8.csv in manuscript_review/supplement_v8_draft4_evidence/
+    (scratch: <out-dir>_evidence/), checked against the draft-1 map's v8_no <-> v7_no correspondence.
+  version 8 FINAL: --v8-final-at <commit> (one command) builds the results part at <commit> (supp6_results.py
+    --v8-final-at, temporary directory), assembles exactly as draft 4 on inputs_v6 and that part, and writes
+    manuscript_review/supplement_v8/ (or --out-dir) with the part copied to parts/results/, record
+    supplement_v8_record.json (location_column_status "final -- Overleaf <commit>", predecessor v7, drafts 1-4 named as
+    superseded) and the location map in manuscript_review/supplement_v8_final_evidence/ (scratch: <out-dir>_evidence/).
   ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
     again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
     reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
@@ -1629,6 +1639,43 @@ V_ASSEMBLY['8-draft3'] = dict(
           'and 5 located in Table S12 (R6); Table S12 locations provisional)',
     conventions=V8D3_README_CONVENTIONS, name_tag='v8_draft3', record_name='supplement_v8_draft3_31667b4_record.json',
     price_lookup=V8D3_PRICE_LOOKUP, superseded_drafts=V8D3_DRAFTS)
+# ---- version 8 DRAFT 4 (P5.15 S56 W-v8f, Overleaf 31667b4; Planner rulings on the draft-3 report): draft 3 on
+# inputs_v6 and results_v7 (three further class-only statements of 4.6 and 5 located in Table S12); drafts 1-3 named as
+# superseded drafts (predecessor stays v7); the v7 -> v8 location map of Table S12 (V8_LOCMAP_NAME) written into the
+# build's evidence directory -- the --locmap input of the number audit p515_s56_number_audit_v8b.py.
+# ---- version 8 FINAL (--v8-final-at <commit>; one command): the results part is built by supp6_results.py
+# --v8-final-at <commit> (the draft-4 configuration at that commit; status "final -- Overleaf <commit>") into a
+# temporary directory, the supplement is assembled on inputs_v6 and that part exactly as draft 4, and on success the
+# part is copied to <out_dir>/parts/results/ (with the writer's logs). Output manuscript_review/supplement_v8/, record
+# supplement_v8_record.json, zip SRP1_supplement_v8_<sha8>.zip, predecessor v7, drafts 1-4 named as superseded, the
+# location map in manuscript_review/supplement_v8_final_evidence/.
+V8D4_DIR = os.path.join(MR, 'supplement_v8_draft4_31667b4')
+V8_REV_DIRS[('31667b4', 4)] = (V8D4_DIR, '8-draft4')         # draft 4: --v8-draft-at 31667b4 --v8-rev 4
+V8_FINAL_DIR = os.path.join(MR, 'supplement_v8')
+V8_LOCMAP_NAME = 's12_location_map_v7_to_v8.csv'
+V8_V7_RESULTS_PROV = os.path.join(V6_PARTS, 'results_v3', 'provenance.json')   # Table S12 of v7 (Overleaf 6ecb61b)
+V8D4_DRAFTS = V8D3_DRAFTS + (
+    {'draft': 3, 'dir': V8D3_DIR, 'record': 'supplement_v8_draft3_31667b4_record.json', 'manuscript_rev': '31667b4'},)
+V_ASSEMBLY['8-draft4'] = dict(
+    V_ASSEMBLY['8-draft3'], parts={'inputs': 'inputs_v6', 'results': 'results_v7'},
+    superseded={'inputs': 'inputs_v5', 'results': 'results_v6'},
+    stage='P5.15 S56 W-v8f: supplement v8 DRAFT 4 at Overleaf 31667b4 (draft 3 on inputs_v6 and results_v7: three '
+          'further class-only statements located in Table S12 -- 4.6 discount rates, 5 every terminal-credit '
+          'convention, 5 more than twice the net saving; drafts 1-3 named as superseded drafts; the v7 -> v8 location '
+          'map of Table S12 in the evidence directory; Table S12 locations provisional)',
+    name_tag='v8_draft4', record_name='supplement_v8_draft4_31667b4_record.json', superseded_drafts=V8D4_DRAFTS,
+    location_map=True, evidence_dir=os.path.join(MR, 'supplement_v8_draft4_evidence'),
+    locmap_reference=os.path.join(MR, 'supplement_v8_evidence', 's12_location_changes.csv'),
+    locmap_reference_required=True, r4_label='v8 draft 4: superseded drafts')
+V8_FINAL_DRAFTS = V8D4_DRAFTS + (
+    {'draft': 4, 'dir': V8D4_DIR, 'record': 'supplement_v8_draft4_31667b4_record.json', 'manuscript_rev': '31667b4'},)
+V_ASSEMBLY['8-final'] = dict(
+    V_ASSEMBLY['8-draft4'], superseded={'inputs': 'inputs_v5', 'results': 'results_v7'},
+    stage='P5.15 S56: supplement v8 FINAL (draft 4 configuration on inputs_v6 and the results part built in this run '
+          'at the final Overleaf commit; Table S12 locations final)',
+    name_tag='v8', record_name='supplement_v8_record.json', superseded_drafts=V8_FINAL_DRAFTS, final=True,
+    evidence_dir=os.path.join(MR, 'supplement_v8_final_evidence'), locmap_reference_required=False,
+    r4_label='v8 final: superseded drafts')
 
 
 def v8_term_scan(texts, terms=V8_TERMS):
@@ -1661,9 +1708,36 @@ def v8_ms_and_refs(tex, by_kind_num, cited):
     return out
 
 
-def main_v6(out_dir, version, predecessor, canonical, assembly=None):
+def v8_location_map(results_prov, v7_prov):
+    """Table S12 v7 -> v8, row by row (draft 4 / final): the v8 rows in their order (carried: a v7 number; new), then
+    the v7 rows not reported in v8 (dropped: no v8 number). Returns (csv bytes, rows, header)."""
+    w8 = results_prov['s8_where_numbered_v8']
+    v7 = {r['no']: r for r in v7_prov['s8_where_numbered']['rows']}
+    rev = w8['rev']
+    header = ['v8_no', 'v7_no', 'id', 'status', 'v7_where_6ecb61b', f'v8_where_{rev}', 'where_changed']
+    rows = []
+    for r in w8['rows']:
+        o = v7.get(r['v7_no']) if r['v7_no'] else None
+        if r['v7_no'] and (o is None or o['id'] != r['id']):
+            raise RuntimeError(f'location map: v8 {r["no"]} ({r["id"]}) names v7 {r["v7_no"]}, which is {o and o["id"]}')
+        ow, nw = '; '.join(o['entries']) if o else '', '; '.join(r['entries'])
+        rows.append([r['no'], r['v7_no'] or 'new', r['id'], 'carried' if o else 'new', ow, nw,
+                     ('yes' if ow != nw else 'no') if o else ''])
+    for pid, no7 in sorted(w8['dropped_v7'].items(), key=lambda x: int(x[1][1:])):
+        if v7[no7]['id'] != pid:
+            raise RuntimeError(f'location map: dropped {pid} is v7 {no7} = {v7[no7]["id"]}')
+        rows.append(['', no7, pid, 'dropped', '; '.join(v7[no7]['entries']), '', ''])
+    buf = io.StringIO()
+    wr = csv.writer(buf, lineterminator='\n')
+    wr.writerow(header)
+    wr.writerows(rows)
+    return buf.getvalue().encode('utf-8'), rows, header
+
+
+def main_v6(out_dir, version, predecessor, canonical, assembly=None, evidence_dir=None, built=None):
     """Version >= 6: assemble, compile, package. Everything is built in a temporary directory first; out_dir is written
-    only when every check holds."""
+    only when every check holds. v8 draft 4 / final: the location map goes to evidence_dir; final: built = the results
+    part built in this run ({'results': {'tmp': abs dir, 'dest': rel dir under out_dir, 'logs': {name: bytes}, ...}})."""
     checks = []
 
     def check(name, ok, detail=None):
@@ -1695,7 +1769,9 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None):
     meta_rel = [os.path.join(part_rel[p], f) for p in ('inputs', 'results') for f in ('provenance.json', 'checks.json')]
     inputs = frag_rel + fig_rel + [csv_rel[f] for f in sorted(csv_rel)] + meta_rel
     if canonical:
-        dirty = [f for f in inputs + [SCRIPT_REL] if not _committed_clean(f)]
+        built_tmp = [b_['tmp'] for b_ in (built or {}).values()]
+        dirty = [f for f in inputs + [SCRIPT_REL] + [b_['writer'] for b_ in (built or {}).values()]
+                 if not any(f.startswith(t + os.sep) for t in built_tmp) and not _committed_clean(f)]
         if dirty:
             _log(f'refused: the canonical run needs these committed and clean: {dirty}')
             return 1
@@ -1825,6 +1901,7 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None):
           all(r['resolves_to'] == r['expected'] and r['expected'] for x in ms_refs for r in x['numbered_refs']),
           [r for x in ms_refs for r in x['numbered_refs']])
     v8_info = {}
+    locmap = None
     if V8:
         and_refs = v8_ms_and_refs(ms_now.decode('utf-8'), by_kind_num, conf['cited'])
         check(f'v8: the second numbers of plural citations at {ms_rev} ("Figures~S1 and~S2") resolve as expected',
@@ -2023,12 +2100,37 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None):
                        'zip': r0['zip']['name'], 'zip_sha256': r0['zip']['sha256'], 'pdf': r0['pdf']['name'],
                        'pdf_sha256': r0['pdf']['sha256'], 'pdf_pages': r0['pdf']['pages'],
                        'commit': _git('log', '-1', '--format=%H', '--', d['dir'])}
-                check(f'v8 draft 3 (R4): superseded draft {d["draft"]} -- its zip and PDF on disk = its record; record, '
-                      f'zip and PDF committed and clean', _sha(zp) == ent['zip_sha256'] and _sha(pp) ==
+                check(f'{conf.get("r4_label", "v8 draft 3 (R4)")}: superseded draft {d["draft"]} -- its zip and PDF on '
+                      f'disk = its record; record, zip and PDF committed and clean', _sha(zp) == ent['zip_sha256'] and _sha(pp) ==
                       ent['pdf_sha256'] and all(_committed_clean(x) for x in (rp, zp, pp)) and
                       r0['manuscript']['overleaf_head_at_assembly'] == d['manuscript_rev'], ent)
                 sd.append(ent)
             v8_info['superseded_drafts'] = sd
+        if conf.get('location_map'):     # draft 4 / final: Table S12 v7 -> v8, the audit's --locmap input
+            lm_bytes, lm_rows, lm_header = v8_location_map(prov['results'], _json(V8_V7_RESULTS_PROV))
+            cnt = {k: sum(r[3] == k for r in lm_rows) for k in ('carried', 'new', 'dropped')}
+            s8_rows = list(csv.DictReader(io.StringIO(csv_bytes_['S8_pairwise_comparisons.csv'].decode('utf-8'))))
+            v7_rows = _json(V8_V7_RESULTS_PROV)['s8_where_numbered']['rows']
+            check('v8 location map: every S8 row once (v8_no, v7_no as in S8_pairwise_comparisons.csv), every v7 row '
+                  'once (carried or dropped)',
+                  [(r[0], r[1]) for r in lm_rows if r[3] != 'dropped'] == [(r['no'], r['v7_no']) for r in s8_rows] and
+                  sorted(r[1] for r in lm_rows if r[3] != 'new') == sorted(r['no'] for r in v7_rows),
+                  cnt)
+            ref = {}
+            if conf.get('locmap_reference'):
+                with open(os.path.join(REPO, conf['locmap_reference']), encoding='utf-8') as h:
+                    ref = {r['v8_no']: r['v7_no'] for r in csv.DictReader(h)}
+            mine = {r[0]: r[1] for r in lm_rows if r[3] != 'dropped'}
+            agree = {'reference': conf.get('locmap_reference'),
+                     'reference_sha256': _sha(conf['locmap_reference']) if conf.get('locmap_reference') else None,
+                     'v8_v7_pairs_equal': mine == ref if ref else None,
+                     'differences': sorted([k, ref.get(k), mine.get(k)] for k in set(ref) | set(mine)
+                                           if ref.get(k) != mine.get(k)) if ref else None}
+            if conf.get('locmap_reference_required'):
+                check('v8 location map: the v8_no <-> v7_no correspondence equals the draft-1 map '
+                      f'({conf["locmap_reference"]})', agree['v8_v7_pairs_equal'] is True, agree['differences'])
+            locmap = {'name': V8_LOCMAP_NAME, 'bytes': lm_bytes, 'header': lm_header, 'counts': cnt,
+                      'agreement_with_reference': agree}
 
     # ---- guards, then write --------------------------------------------------------------------------------------------
     fails = GUARD.verify(0)
@@ -2088,10 +2190,50 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None):
     }
     if V8:
         record['location_column_status'] = conf['location_column_status']
-        record['draft'] = True
+        record['draft'] = not conf.get('final')
         record['v8'] = v8_info
         if conf.get('superseded_drafts'):       # draft 3 (R4): predecessor stays v7; drafts 1 and 2 named
             record['superseded_drafts'] = v8_info['superseded_drafts']
+    if locmap is not None:      # draft 4 / final: the location map, into the build's evidence directory
+        os.makedirs(evidence_dir, exist_ok=True)
+        lm_path = os.path.join(evidence_dir, locmap['name'])
+        with open(lm_path, 'xb') as h:
+            h.write(locmap['bytes'])
+        record['v8']['location_map'] = {
+            'path': os.path.relpath(lm_path, REPO) if canonical else lm_path, 'sha256': _sha_bytes(locmap['bytes']),
+            'bytes': len(locmap['bytes']), 'header': locmap['header'], 'counts': locmap['counts'],
+            'v7_source': {'path': V8_V7_RESULTS_PROV, 'sha256': _sha(V8_V7_RESULTS_PROV),
+                          'key_path': '/s8_where_numbered/rows'},
+            'v8_source': {'path': os.path.join(part_rel['results'], 'provenance.json'),
+                          'key_path': '/s8_where_numbered_v8'},
+            'agreement_with_reference': locmap['agreement_with_reference']}
+    if built:       # final: the results part built in this run, copied into out_dir with its writer's logs
+        for p, b_ in built.items():
+            dest = os.path.join(out_dir, b_['dest'])
+            shutil.copytree(b_['tmp'], dest)
+            os.makedirs(os.path.join(dest, 'logs'), exist_ok=True)
+            for n, lb in b_['logs'].items():
+                with open(os.path.join(dest, 'logs', n), 'xb') as h:
+                    h.write(lb)
+            tmp_files = {f: h_ for f, h_ in record['parts']['files_sha256'].items()
+                         if f.startswith(b_['tmp'] + os.sep)}
+            for f, h_ in tmp_files.items():
+                del record['parts']['files_sha256'][f]
+                rel = os.path.relpath(os.path.join(dest, os.path.relpath(f, b_['tmp'])), REPO) if canonical else \
+                    os.path.join(dest, os.path.relpath(f, b_['tmp']))
+                record['parts']['files_sha256'][rel] = h_
+            record['parts']['dirs'][p] = os.path.relpath(dest, REPO) if canonical else dest
+            record['parts']['commits'][p] = None
+            if p == 'results' and 'location_map' in record.get('v8', {}):
+                record['v8']['location_map']['v8_source']['path'] = os.path.join(record['parts']['dirs'][p],
+                                                                                 'provenance.json')
+            record['parts']['built_in_this_run'] = dict(record['parts'].get('built_in_this_run', {}), **{p: {
+                'command': b_['command'], 'exit_code': b_['exit_code'], 'writer': b_['writer'],
+                'writer_sha256': _sha(b_['writer']), 'writer_committed_clean': _committed_clean(b_['writer']),
+                'copied_to': record['parts']['dirs'][p],
+                'files_sha256_after_copy': {os.path.relpath(os.path.join(r_, f_), dest): _sha_bytes(
+                    open(os.path.join(r_, f_), 'rb').read()) for r_, _d, fs in os.walk(dest) for f_ in sorted(fs)}}})
+        record['final'] = conf['final_info']
     with open(os.path.join(out_dir, conf.get('record_name', f'supplement_v{version}_record.json')), 'x',
               encoding='utf-8') as h:
         h.write(GRIO.dumps(record, indent=1, sort_keys=True) + '\n')
@@ -2115,6 +2257,74 @@ def _version_records():
                 if m:
                     recs.append((int(m.group(1)), os.path.join(full, f)))
     return recs
+
+
+def main_v8_final(args):
+    """The FINAL supplement v8 at an Overleaf commit, one command: the results part at the commit (supp6_results.py
+    --v8-final-at, into a temporary directory outside the repository), then the draft-4 assembly on inputs_v6 and that
+    part; written only when the part's every check and every assembly check hold."""
+    if args.v8_draft or args.v8_draft_at or args.v8_rev is not None or args.force_new_version or \
+            args.regenerate_version is not None:
+        raise SystemExit('refused: --v8-final-at excludes --v8-draft, --v8-draft-at, --v8-rev, --force-new-version and '
+                         '--regenerate-version')
+    r = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', args.v8_final_at + '^{commit}'], capture_output=True,
+                       text=True, cwd=os.path.join(REPO, MS_CLONE))
+    if r.returncode or not re.fullmatch(r'[0-9a-f]{7,40}', args.v8_final_at) or \
+            not r.stdout.strip().startswith(args.v8_final_at):
+        raise SystemExit(f'refused: {args.v8_final_at!r} is not a commit (hex, 7-40 characters) of the clone {MS_CLONE}')
+    full = r.stdout.strip()
+    rev = full[:7]
+    if args.out_dir:
+        out_dir = os.path.abspath(args.out_dir)
+        if out_dir == REPO or out_dir.startswith(REPO + os.sep):
+            raise SystemExit('refused: --out-dir must be outside the repository (scratch copies only)')
+        canonical = False
+        evidence_dir = out_dir.rstrip(os.sep) + '_evidence'
+    else:
+        out_dir, canonical = os.path.join(REPO, V8_FINAL_DIR), True
+        evidence_dir = os.path.join(REPO, V_ASSEMBLY['8-final']['evidence_dir'])
+    if os.path.exists(out_dir) and set(os.listdir(out_dir)) - {LAUNCH_LOG}:
+        _log(f'refused: {out_dir} is not empty; an existing supplement is never overwritten')
+        return 1
+    if os.path.exists(os.path.join(evidence_dir, V8_LOCMAP_NAME)):
+        _log(f'refused: {os.path.join(evidence_dir, V8_LOCMAP_NAME)} exists; never overwritten')
+        return 1
+    writer = os.path.join(MR, 'supp6_results.py')
+    if canonical and not (_committed_clean(writer) and _committed_clean(SCRIPT_REL)):
+        _log(f'refused: the canonical final run needs {writer} and {SCRIPT_REL} committed and clean')
+        return 1
+    tmp = tempfile.mkdtemp(prefix=f'supp_v8_final_{rev}_')
+    part, ct = os.path.join(tmp, 'results'), os.path.join(tmp, 'compile_test')
+    cmd = [sys.executable, '-u', os.path.join(REPO, writer), '--v8-final-at', rev, '--out', part, '--compile-test', ct]
+    _log(f'final at {rev} ({full}): building the results part: {" ".join(cmd)}')
+    res = subprocess.run(cmd, cwd=REPO, capture_output=True)
+    _log(f'results part: exit {res.returncode}; stdout tail {res.stdout.decode("utf-8", "replace")[-400:]!r}')
+    if res.returncode != 0:
+        _log(f'refused: the results part at {rev} failed (exit {res.returncode}); nothing written to {out_dir}; the '
+             f'part and its checks are left in {tmp}; stderr tail {res.stderr.decode("utf-8", "replace")[-1500:]!r}')
+        return 1
+    recs = dict(_version_records())
+    with open(recs[7], encoding='utf-8') as h:
+        prev = json.load(h)
+    predecessor = {'version': 7, 'record': os.path.relpath(recs[7], REPO), 'zip': prev['zip']['name'],
+                   'zip_sha256': prev['zip']['sha256']}
+    key = f'8-final@{rev}'
+    V_ASSEMBLY[key] = dict(
+        V_ASSEMBLY['8-final'], ms_rev=rev, parts={'inputs': V_ASSEMBLY['8-final']['parts']['inputs'], 'results': part},
+        location_column_status=f'final \u2014 Overleaf {rev}',
+        final_info={'manuscript_rev': rev, 'manuscript_commit_full': full, 'clone': MS_CLONE,
+                    'results_part_command': [os.path.relpath(c, REPO) if c.startswith(REPO + os.sep) else
+                                             (c if not c.startswith(tmp) else '<tmp>' + c[len(tmp):]) for c in cmd],
+                    'results_part_compile_test': '<tmp>/compile_test (not kept)'})
+    built = {'results': {'tmp': part, 'dest': os.path.join('parts', 'results'), 'writer': writer,
+                         'exit_code': res.returncode, 'command': V_ASSEMBLY[key]['final_info']['results_part_command'],
+                         'logs': {'supp6_results_stdout.log': res.stdout, 'supp6_results_stderr.log': res.stderr}}}
+    rc = main_v6(out_dir, 8, predecessor, canonical, assembly=key, evidence_dir=evidence_dir, built=built)
+    if rc == 0:
+        shutil.rmtree(tmp)
+    else:
+        _log(f'the results part is left in {tmp}')
+    return rc
 
 
 def resolve_out_dir(args):
@@ -2171,14 +2381,21 @@ def main():
     ap.add_argument('--v8-draft-at', choices=sorted(V8_DRAFT_DIRS),
                     help='the supplement v8 draft at this Overleaf commit (0094530: draft 1 = --v8-draft; 31667b4: '
                          'draft 2, V_ASSEMBLY[\'8-draft2\']) into its draft directory or --out-dir (scratch)')
-    ap.add_argument('--v8-rev', type=int, choices=[3], default=None,
-                    help='with --v8-draft-at 31667b4: draft 3 (V_ASSEMBLY[\'8-draft3\'], rulings R1-R6) into '
-                         f'{V8D3_DIR} or --out-dir (scratch); without it --v8-draft-at 31667b4 is draft 2')
+    ap.add_argument('--v8-rev', type=int, choices=[3, 4], default=None,
+                    help='with --v8-draft-at 31667b4: 3 = draft 3 (V_ASSEMBLY[\'8-draft3\'], rulings R1-R6) into '
+                         f'{V8D3_DIR}; 4 = draft 4 (V_ASSEMBLY[\'8-draft4\']) into {V8D4_DIR}; or --out-dir '
+                         '(scratch); without it --v8-draft-at 31667b4 is draft 2')
+    ap.add_argument('--v8-final-at', metavar='COMMIT',
+                    help=f'the FINAL supplement v8 at this Overleaf commit (V_ASSEMBLY[\'8-final\']) into '
+                         f'{V8_FINAL_DIR}/ or --out-dir (scratch): builds the results part at the commit '
+                         f'(supp6_results.py --v8-final-at), assembles on inputs_v6 and that part; one command')
     args = ap.parse_args()
     copies = other_copies('gen_supplement.py')
     if copies:
         _log(f'refused: another copy is running: {copies}')
         return 1
+    if args.v8_final_at:
+        return main_v8_final(args)
     if args.v8_draft and args.v8_draft_at and args.v8_draft_at != '0094530':
         raise SystemExit('refused: --v8-draft is --v8-draft-at 0094530')
     if args.v8_rev is not None and (args.v8_draft_at, args.v8_rev) not in V8_REV_DIRS:
@@ -2204,8 +2421,15 @@ def main():
         if os.path.exists(out_dir) and set(os.listdir(out_dir)) - {LAUNCH_LOG}:
             _log(f'refused: {out_dir} is not empty; an existing draft is never overwritten')
             return 1
-        return main_v6(out_dir, 8, predecessor, canonical, assembly=V8_REV_DIRS[(at, args.v8_rev)][1] if args.v8_rev
-                       else V8_DRAFT_ASSEMBLY[at])
+        assembly = V8_REV_DIRS[(at, args.v8_rev)][1] if args.v8_rev else V8_DRAFT_ASSEMBLY[at]
+        evidence_dir = None
+        if V_ASSEMBLY[assembly].get('location_map'):    # draft 4: the location map into the build's evidence dir
+            evidence_dir = os.path.join(REPO, V_ASSEMBLY[assembly]['evidence_dir']) if canonical else \
+                out_dir.rstrip(os.sep) + '_evidence'
+            if os.path.exists(os.path.join(evidence_dir, V8_LOCMAP_NAME)):
+                _log(f'refused: {os.path.join(evidence_dir, V8_LOCMAP_NAME)} exists; never overwritten')
+                return 1
+        return main_v6(out_dir, 8, predecessor, canonical, assembly=assembly, evidence_dir=evidence_dir)
     out_dir, version, predecessor, canonical = resolve_out_dir(args)
     if os.path.exists(out_dir):
         extra = sorted(set(os.listdir(out_dir)) - {LAUNCH_LOG})

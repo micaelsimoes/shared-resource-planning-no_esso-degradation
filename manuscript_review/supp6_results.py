@@ -37,6 +37,9 @@ Launch (attached, both streams captured):
   (the commit is the parameter; each commit's configuration is its own, so draft 1 reproduces byte for byte).
   results_v6 (supplement v8 draft 3, task W-v8e): --v8-at 31667b4 --v8-rev 3 (rulings R1, R3, R5, R6 on the draft-2
   report; without --v8-rev the run reproduces results_v5 byte for byte).
+  results_v7 (supplement v8 draft 4, task W-v8f): --v8-at 31667b4 --v8-rev 4 (three further class-only statements of
+  4.6 and 5 located; --v8-rev 3 still reproduces results_v6). FINAL (called by gen_supplement.py --v8-final-at):
+  --v8-final-at <commit> --out DIR -- the draft-4 configuration at that commit, status "final -- Overleaf <commit>".
 Exit: 0 every check holds; 3 a check failed (outputs written); 2 refused (nothing written).
 """
 import os
@@ -230,6 +233,30 @@ V8D3_V_DESC = {
                   'classifier of record; the V printed in Table S15 and used for every class), EUR',
     'V_pair_without_credit_eur': 'numerical variation V of the same comparison, no-credit form: nu of I + Q for every '
                                  'evaluation (not printed; not used for any class), EUR'}
+# ---- results_v7 (supplement v8 draft 4, task W-v8f; Planner rulings on the draft-3 report): --v8-at 31667b4
+# --v8-rev 4 = draft 3 plus three further class-only statements located in Table S12 (explicit anchors, each found
+# exactly once in its stated section): 4.6 discount-rate sentence -> R5.sel, R8.sel; 5 "every terminal-credit
+# convention" -> T1.ii, T1.iii, T1.iv, T1.v; 5 "more than twice its net saving" -> F5.2. Same commit, same location
+# status (provisional). Without --v8-rev 4 the run reproduces results_v4 / results_v5 / results_v6 byte for byte.
+# The FINAL mode (--v8-final-at <commit> --out DIR, called by gen_supplement.py --v8-final-at): the draft-4
+# configuration at any commit of the clone -- the section titles and table labels of the 31667b4 map (heading lines
+# recorded, not compared), the 31667b4 anchors (a missing or repeated anchor fails a check, exit 3), the draft-4 S12
+# layout, status "final -- Overleaf <commit>" and no "provisional" wording in Table S12 or its column description.
+V8_REV_OUT[('31667b4', 4)] = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'results_v7')
+V8D4 = False                      # draft 4 or final (set by main from --v8-rev 4 / --v8-final-at)
+V8_FINAL = False                  # final mode (set by main from --v8-final-at)
+V8_FINAL_BASE = '31667b4'         # the configuration the final mode carries to its commit
+V8_FINAL_FULL = None              # the full hash of the final commit
+# the three statements of draft 4: (section, anchor at 31667b4, [(comparison id, written, options)])
+V8D4_LOCS = (
+    ('4.6', 'savings also remain positive at the tested discount rates up to 8\\% for which the plan meets the budget',
+     [(pid, 'remain positive', {'cmp': 'pos', 'sign': -1}) for pid in ('R5.sel', 'R8.sel')]),
+    ('5', 'retained positive savings under every terminal-credit convention examined',
+     [(pid, 'positive savings', {'cmp': 'pos', 'sign': -1}) for pid in ('T1.ii', 'T1.iii', 'T1.iv', 'T1.v')]),
+    ('5', 'the same fixed investment yielded more than twice its net saving at the base prices',
+     [('F5.2', 'more than twice', {'cmp': 'ratio_gt', 'sign': -1, 'ref': 'F4.2', 'k': 2.0})]))
+V8D4_WANT = {'R5.sel': ['4.6'], 'R8.sel': ['4.6'], 'T1.ii': ['5'], 'T1.iii': ['5'], 'T1.iv': ['5'], 'T1.v': ['5'],
+             'F5.2': ['5']}
 
 R = 10000.0
 BAND = 3000.0
@@ -1565,9 +1592,17 @@ def num_load():
             in_hl = False
     exp = NUM_EXPECTED[NUM_HEAD]
     got_secs = {k: headings.get(k) for k in exp['sections']}
-    check(f'num_sections@{NUM_HEAD}', 'section numbers derived from main.tex = the author\'s mapping (title and line '
-          'of each heading)', got_secs == exp['sections'], {k: [got_secs[k], exp['sections'][k]] for k in got_secs
-                                                            if got_secs[k] != exp['sections'][k]})
+    if V8_FINAL:    # final mode: the titles of the map; the heading lines of the final commit are recorded, not compared
+        got_t = {k: v and v[0] for k, v in got_secs.items()}
+        exp_t = {k: v[0] for k, v in exp['sections'].items()}
+        check(f'num_sections@{NUM_HEAD}', 'section numbers derived from main.tex = the author\'s mapping (title of '
+              'each heading; lines recorded)', got_t == exp_t, {k: [got_t[k], exp_t[k]] for k in got_t
+                                                                if got_t[k] != exp_t[k]})
+    else:
+        check(f'num_sections@{NUM_HEAD}', 'section numbers derived from main.tex = the author\'s mapping (title and '
+              'line of each heading)', got_secs == exp['sections'], {k: [got_secs[k], exp['sections'][k]]
+                                                                     for k in got_secs
+                                                                     if got_secs[k] != exp['sections'][k]})
     got_tabs = {k: (v['label'], v['section']) for k, v in tables.items()}
     check(f'num_tables@{NUM_HEAD}', 'table numbers derived from main.tex (table environments in source order) = the '
           'author\'s mapping (label and section of each table), no other table', got_tabs == exp['tables'],
@@ -3536,6 +3571,9 @@ def v8_locs():
         # and 8 %; 2 % is the base case, already located in 5; 0 % exceeds the budget, Table C.4 note a)
         at(M, 'at the tested discount rates up to 8\\% for which the plan met the budget',
            *[(pid, 'positive savings', {'cmp': 'pos', 'sign': -1}) for pid in ('R5.sel', 'R8.sel')])
+    if V8D4:    # draft 4 (Planner ruling on the draft-3 report): three further class-only statements of 4.6 and 5
+        for _sec, anchor, its in V8D4_LOCS:
+            at(M, anchor, *its)
     at(M, 'Under the scenario set, the selected plan yields a net saving of 163.0', ('U1', '163.0', N_), ('U4', '11'))
     at(M, 'Avoided DN flexibility costs fall from 845.4', ('F11.flex', '845.4', N_), ('U5.flex', '782.6', N_),
        ('F11.tv', '51.1'), ('U5.tv', '44.4'), ('F11.gen', '230.6', N_), ('U5.gen', '280.6', N_))
@@ -3702,13 +3740,23 @@ def v8_s8_transform():
                              if [v8d2_entry_section(e) for e in s['where_numbered']].count(n) > 1] for s in S8}
         check('v8d2_one_entry_per_section', 'Table S12 (author decision 2): one entry per section in paper order; no '
               'section repeated in any cell', not any(rep_sec.values()), {k: v for k, v in rep_sec.items() if v})
-    if V8D3:    # rulings R3 and R6 against draft 2 (results_v5, read only)
+    if V8D4:    # draft 4 / final: each of the three anchors found once, in its stated section, holding its rows
+        for sec, anchor, its in V8D4_LOCS:
+            got = [(s['id'], n['line'], n['section_number']) for s in S8 for n in s['v8_locations']
+                   if n['anchor'] == NUM_ANCHOR[NUM_HEAD].get(anchor, anchor)]
+            hits = [i for i, ln in enumerate(NUM_TEX['main.tex'], 1) if NUM_ANCHOR[NUM_HEAD].get(anchor, anchor) in ln]
+            check(f'v8d4_anchor_in_section::{sec}:{anchor[:40]}', f'draft 4: the anchor occurs exactly once at {V8}, in '
+                  f'Section {sec} ({NUM_HEADINGS.get(sec, ("?",))[0]}), and locates exactly its rows',
+                  len(hits) == 1 and sorted(g[0] for g in got) == sorted(i[0] for i in its) and
+                  all(g[1] == hits[0] and g[2] == sec for g in got), {'hits': hits, 'located': got})
+    if V8D3 and not V8_FINAL:    # rulings R3 and R6 against draft 2 (results_v5, read only); draft 4: against draft 3
         two = {s['no']: s['where_numbered'] for s in S8
                if any(int(m.group(2)) - int(m.group(1)) < 2 for e in s['where_numbered']
                       for m in re.finditer(r'(\d+)--(?:[A-Z]\.)?(\d+)', e))}
         check('v8d3_ranges_three_or_more', 'ruling R3: a table range only for three or more consecutive numbers',
               not two, two)
-        d2 = {r['id']: r for r in json.load(open(V8_OUT_AT[V8] + '/provenance.json', encoding='utf-8'))[
+        ref_prov = V8_REV_OUT[(V8, 3)] if V8D4 else V8_OUT_AT[V8]
+        d2 = {r['id']: r for r in json.load(open(ref_prov + '/provenance.json', encoding='utf-8'))[
             's8_where_numbered_v8']['rows']}
         same_order = [s['id'] for s in S8] == list(d2) and all(d2[s['id']]['no'] == s['no'] for s in S8)
         added = {}
@@ -3721,13 +3769,40 @@ def v8_s8_transform():
             if new or gone:
                 added[s['id']] = {'no': s['no'], 'added': new, 'removed': gone,
                                   'draft2': d2[s['id']]['entries'], 'draft3': s['where_numbered']}
-        want = {'F5.2': ['4.6'], 'F8': ['4.6', '5'], 'F14': ['4.6', '5'], 'R5.sel': ['5'], 'R8.sel': ['5']}
-        check('v8d3_r6_added_locations', 'ruling R6: the rows keep the numbers and order of draft 2; the only locations '
-              'added are the class-only statements of 4.6 and 5 (1.5x row: 4.6; D20 / D21: 4.6 and 5; discount rates 5 '
-              'and 8 %: 5); none removed', same_order and {k: sorted({x[2] for x in v['added']}) for k, v in
-                                                               added.items()} == want and
-              not any(v['removed'] for v in added.values()), {'same_order': same_order, 'changes': added})
-        PROV['v8d3_location_changes'] = {'against': V8_OUT_AT[V8] + '/provenance.json', 'rows': added}
+        if V8D4:    # draft 4 against draft 3 (results_v6): the three statements of the Planner's ruling only
+            for v in added.values():
+                v['draft3'], v['draft4'] = v.pop('draft2'), v.pop('draft3')
+            check('v8d4_added_locations', 'draft 4: the rows keep the numbers and order of draft 3; the only locations '
+                  'added are the three further class-only statements (4.6 discount rates: R5.sel, R8.sel; 5 every '
+                  'terminal-credit convention: T1.ii-T1.v; 5 more than twice: F5.2); none removed',
+                  same_order and {k: sorted({x[2] for x in v['added']}) for k, v in added.items()} == V8D4_WANT and
+                  not any(v['removed'] for v in added.values()), {'same_order': same_order, 'changes': added})
+            PROV['v8d4_location_changes'] = {'against': ref_prov + '/provenance.json', 'rows': added}
+        else:
+            want = {'F5.2': ['4.6'], 'F8': ['4.6', '5'], 'F14': ['4.6', '5'], 'R5.sel': ['5'], 'R8.sel': ['5']}
+            check('v8d3_r6_added_locations', 'ruling R6: the rows keep the numbers and order of draft 2; the only '
+                  'locations added are the class-only statements of 4.6 and 5 (1.5x row: 4.6; D20 / D21: 4.6 and 5; '
+                  'discount rates 5 and 8 %: 5); none removed', same_order and {k: sorted({x[2] for x in v['added']})
+                                                                               for k, v in added.items()} == want and
+                  not any(v['removed'] for v in added.values()), {'same_order': same_order, 'changes': added})
+            PROV['v8d3_location_changes'] = {'against': V8_OUT_AT[V8] + '/provenance.json', 'rows': added}
+    if V8_FINAL:    # final: the rows against draft 4 (results_v7), recorded (locations at the final commit may move)
+        two = {s['no']: s['where_numbered'] for s in S8
+               if any(int(m.group(2)) - int(m.group(1)) < 2 for e in s['where_numbered']
+                      for m in re.finditer(r'(\d+)--(?:[A-Z]\.)?(\d+)', e))}
+        check('v8d3_ranges_three_or_more', 'ruling R3: a table range only for three or more consecutive numbers',
+              not two, two)
+        ref_prov = V8_REV_OUT[(V8_FINAL_BASE, 4)]
+        d4 = {r['id']: r for r in json.load(open(ref_prov + '/provenance.json', encoding='utf-8'))[
+            's8_where_numbered_v8']['rows']}
+        PROV['v8_final_against_draft4'] = {
+            'against': ref_prov + '/provenance.json',
+            'same_ids_numbers_order': [s['id'] for s in S8] == list(d4) and all(d4[s['id']]['no'] == s['no']
+                                                                                for s in S8 if s['id'] in d4),
+            'rows_only_in_final': sorted(set(s['id'] for s in S8) - set(d4)),
+            'rows_only_in_draft4': sorted(set(d4) - set(s['id'] for s in S8)),
+            'where_changed': {s['id']: [d4[s['id']]['entries'], s['where_numbered']] for s in S8
+                              if s['id'] in d4 and d4[s['id']]['entries'] != s['where_numbered']}}
     PROV['s8_where_numbered_v8'] = {
         'rev': V8, 'status': V8_LOCATION_STATUS,
         'form': V8D3_FORM if V8D3 else V8D2_FORM if V8D2 else
@@ -3828,7 +3903,8 @@ def v8_s8_csv_and_latex(out):
                                                 ('V_pair_eur', 'nu_sum_eur', 'abs_dPi_eur', 'G_sum_eur', 'A_sum_eur',
                                                  'frozen_rule_class')}, sort_keys=True) if s['terms'] else '',
                      'class': V8_CLASS_TXT.get(s['class'], s['class']), 'note': s['note'] or ''})
-        p = {'no': {'formula': 'row number, in order of first appearance in the paper (provisional locations)'},
+        p = {'no': {'formula': 'row number, in order of first appearance in the paper' + (
+            '' if V8_FINAL else ' (provisional locations)')},
              'v7_no': {'formula': 'row number of the same comparison in supplement v7 (new: not in v7)',
                        'path': V8_V7_PROV, 'sha256': sha(V8_V7_PROV), 'key_path': '/s8_where_numbered/rows'},
              'comparison': {'formula': 'descriptive'}, 'model': {'formula': 'descriptive'},
@@ -3877,7 +3953,8 @@ def v8_s8_csv_and_latex(out):
             'relative_pct': 'the difference as a percentage, where the paper states it so (reference named in the '
                             'comparison)',
             'written_in_paper': 'the value(s) or words as printed in the paper',
-            'where_in_paper': 'sections and tables of the paper where the comparison is reported (provisional)',
+            'where_in_paper': 'sections and tables of the paper where the comparison is reported' + (
+                '' if V8_FINAL else ' (provisional)'),
             'V_pair_eur': 'numerical variation V of the pair (EUR), expected-profile settled pairs',
             'nu_sum_eur': 'nu(x) + nu(y) (EUR)', 'abs_dPi_eur': '|Pi(x) - Pi(y)| (EUR)',
             'G_sum_eur': 'G(x) + G(y) (EUR)', 'A_sum_eur': 'A(x) + A(y) (EUR)',
@@ -3915,9 +3992,10 @@ def v8_s8_csv_and_latex(out):
          r'cost (2\,\%), $F = I + Q - C^{\text{Salvage}}$, unless the comparison states another quantity '
          r'(\% or GWh). $V = \nu(\boldsymbol{x}) + \nu(\boldsymbol{x}^{\prime}) + |\Pi(\boldsymbol{x}) - '
          r'\Pi(\boldsymbol{x}^{\prime})| + G(\boldsymbol{x}) + G(\boldsymbol{x}^{\prime})$; acceptance requires $V \le R/4$ and '
-         r'$A(\boldsymbol{x}) + A(\boldsymbol{x}^{\prime}) \le R/2$. $R = 10\,000$~\euro{}; differences within about '
-         r'3~k\euro{} of $R$ are reported as not significant. ' + (V8D2_CREDIT_SENTENCE + ' ' if V8D2 else '') +
-         r'The locations in the paper are provisional.}'
+         r'$A(\boldsymbol{x}) + A(\boldsymbol{x}^{\prime}) \le R/2$. $R = 10\,000$~\euro{}; differences within about ' +
+         (r'3~k\euro{} of $R$ are reported as not significant. ' + (V8D2_CREDIT_SENTENCE + ' ' if V8D2 else '') +
+          r'The locations in the paper are provisional.' if not V8_FINAL else    # final: no provisional sentence
+          r'3~k\euro{} of $R$ are reported as not significant. ' + V8D2_CREDIT_SENTENCE) + '}'
          r'\label{tab:supp-pairs}\\',
          r'\toprule', head, r'\midrule', r'\endfirsthead',
          r'\multicolumn{6}{@{}l}{\emph{(continued)}}\\', r'\toprule', head, r'\midrule', r'\endhead',
@@ -4592,7 +4670,7 @@ def v8_compile_test(out, scratch):
 
 def main_v8(a):
     global NUM_HEAD
-    out = a.out or (V8_REV_OUT[(V8, 3)] if V8D3 else V8_OUT_AT[V8])
+    out = a.out or (V8_REV_OUT[(V8, 4)] if V8D4 else V8_REV_OUT[(V8, 3)] if V8D3 else V8_OUT_AT[V8])
     if os.path.exists(out) and set(os.listdir(out)) - {'logs'}:
         print(f'REFUSED: {out} exists and holds more than the logs directory; nothing written', flush=True)
         return 2
@@ -4601,7 +4679,12 @@ def main_v8(a):
     PROV['schema'] = 'supplement_v8_results_provenance_v1'
     PROV['v8'] = {'manuscript_rev': V8, 'location_column_status': V8_LOCATION_STATUS}
     if V8D3:
-        PROV['v8']['draft'] = 3
+        PROV['v8']['draft'] = 'final' if V8_FINAL else 4 if V8D4 else 3
+    if V8_FINAL:
+        PROV['v8']['final'] = {'commit_given': a.v8_final_at, 'commit_full': V8_FINAL_FULL,
+                               'configuration_of': V8_FINAL_BASE,
+                               'numbering': 'section titles and table labels of the 31667b4 map; heading lines recorded, '
+                                            'not compared'}
     ms_load()                                   # MS_HEAD: the record of the build, as v6 / v7
     os.makedirs(os.path.join(out, 'csv'), exist_ok=True)
     v8_base()
@@ -4743,7 +4826,7 @@ def main_v8(a):
                                      'interface_mismatch_rms_kW, interface_mismatch_max_dn_node, '
                                      'priced_interface_mismatch_eur'},
         'tab:supp-pairs': {'csv': 'S8_pairwise_comparisons.csv', 'cells': 'no, comparison + operands, difference, '
-                           'V_pair_eur or the terms, class, where_in_paper (provisional)'}})
+                           'V_pair_eur or the terms, class, where_in_paper' + ('' if V8_FINAL else ' (provisional)')}})
     PROV['summary'] = summary
     PROV['formulas'] = {
         'F': 'F = I + Q - C_Salvage (I + Q where the credit is not in the objective)',
@@ -4787,11 +4870,43 @@ def main():
                     help='results_v4 (supplement v8 draft, 0094530) / results_v5 (draft 2, 31667b4): relabelled price '
                          'levels, the paper\'s wording, the added evaluations and comparisons, section S9 and Table '
                          'S12\'s location column (provisional) at this Overleaf commit; excludes --numbered-locations-at')
-    ap.add_argument('--v8-rev', type=int, choices=[3], default=None,
-                    help='with --v8-at 31667b4: results_v6 (supplement v8 draft 3, rulings R1-R6 on the draft-2 report); '
-                         'without it --v8-at 31667b4 reproduces results_v5')
+    ap.add_argument('--v8-rev', type=int, choices=[3, 4], default=None,
+                    help='with --v8-at 31667b4: 3 = results_v6 (supplement v8 draft 3, rulings R1-R6 on the draft-2 '
+                         'report); 4 = results_v7 (draft 4, three further class-only statements located); without it '
+                         '--v8-at 31667b4 reproduces results_v5')
+    ap.add_argument('--v8-final-at', default=None, metavar='COMMIT',
+                    help='the FINAL results part (called by gen_supplement.py --v8-final-at): the draft-4 configuration '
+                         'at this commit of the manuscript clone, location status "final -- Overleaf <commit>"; needs '
+                         '--out (no default output); excludes --v8-at, --v8-rev, --numbered-locations-at')
     a = ap.parse_args()
-    global NUM_HEAD, V8, V8D2, V8D3, V8_LOCATION_STATUS, V8_DESC_PRICE
+    global NUM_HEAD, V8, V8D2, V8D3, V8D4, V8_FINAL, V8_FINAL_FULL, V8_LOCATION_STATUS, V8_DESC_PRICE
+    if a.v8_final_at:
+        if a.v8_at or a.v8_rev is not None or a.numbered_locations_at or not a.out:
+            print('REFUSED: --v8-final-at needs --out and excludes --v8-at, --v8-rev, --numbered-locations-at; nothing '
+                  'written', flush=True)
+            return 2
+        r = subprocess.run(['git', '-C', MS_DIR, 'rev-parse', '--verify', '--quiet', a.v8_final_at + '^{commit}'],
+                           capture_output=True, text=True)
+        if r.returncode != 0 or not re.fullmatch(r'[0-9a-f]{7,40}', a.v8_final_at) or \
+                not r.stdout.strip().startswith(a.v8_final_at):
+            print(f'REFUSED: {a.v8_final_at!r} is not a commit (hex, 7-40 characters) of the clone {MS_DIR}; nothing '
+                  f'written', flush=True)
+            return 2
+        V8_FINAL_FULL = r.stdout.strip()
+        V8 = V8_FINAL_FULL[:7]
+        V8_FINAL = V8D4 = V8D3 = V8D2 = True
+        V8_DESC_PRICE = V8D3_DESC_PRICE
+        V8_LOCATION_STATUS = f'final \u2014 Overleaf {V8}'
+        # the 31667b4 configuration carried to the final commit (numbering titles, anchors, S12 layout)
+        NUM_EXPECTED[V8] = NUM_EXPECTED.get(V8) or NUM_EXPECTED[V8_FINAL_BASE]
+        for d in (NUM_ANCHOR, NUM_WRITTEN, S12_LAYOUT, S12_COLSPEC):
+            d.setdefault(V8, d[V8_FINAL_BASE])
+        if NUM_EXPECTED[V8] is not NUM_EXPECTED[V8_FINAL_BASE] or any(
+                d[V8] is not d[V8_FINAL_BASE] for d in (NUM_ANCHOR, NUM_WRITTEN, S12_LAYOUT, S12_COLSPEC)):
+            print(f'REFUSED: {V8} carries its own configuration; the final mode applies the {V8_FINAL_BASE} '
+                  f'configuration only; nothing written', flush=True)
+            return 2
+        return main_v8(a)
     if a.v8_rev is not None and (a.v8_at, a.v8_rev) not in V8_REV_OUT:
         print(f'REFUSED: --v8-rev {a.v8_rev} needs --v8-at one of {sorted(k[0] for k in V8_REV_OUT)}; nothing written',
               flush=True)
@@ -4801,7 +4916,8 @@ def main():
             print('REFUSED: --v8-at excludes --numbered-locations-at; nothing written', flush=True)
             return 2
         V8 = a.v8_at
-        V8D3 = a.v8_rev == 3
+        V8D4 = a.v8_rev == 4
+        V8D3 = a.v8_rev in (3, 4)
         if V8D3:
             V8_DESC_PRICE = V8D3_DESC_PRICE
         V8D2 = V8_DRAFT_AT[V8] >= 2
