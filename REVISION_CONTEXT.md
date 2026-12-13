@@ -37,7 +37,17 @@ Expert-facing report copies: `data/SRP1/Results/P515S56/reports/` (SHA256SUMS, S
 39 pp sha256 e6598943…, data zip `SRP1_supplement_v8_9a1a760b.zip`. Fig. S2 at 1×; price levels 0.5×/0.75×/1×/1.5×;
 new S9 (selected plan: operation, savings, Part C aging); Table S12 locations final (≤ 3 lines per row). Final audit
 (`number_audit_v8_final_b5e6550/`): 672 match, 3 accepted boundary items, 0 mismatch / class-word mismatch / no-source.
-Drafts 1–4 superseded. Open: manuscript typo b5e6550 l. 1469 ("Appendix~" lost) — author.
+Drafts 1–4 superseded. The b5e6550 l. 1469 typo was fixed at `ff4bfeb` (now `Table~\ref{tab:res_ageing_reference}`).
+**v8 is stale at Overleaf `ff4bfeb`** (§4.2 rewritten, retitled "Economic Value and Operation of Shared Storage"): S12 D19,
+D21, D23–D26 cite §4.2 numbers no longer printed there; the S9 intro names the old title → a v9 build + audit at the final commit
+(proposed, `P5_15_S56_FIG_ADN7_REPORT.md` Decision 4).
+**Cross-network figure (2026-12-13; `P5_15_S56_FIG_ADN7_REPORT.md`; W-fig5 `1115515c`, `ms_figures_v5/`):** E14 vs E23,
+summer 2030. Period 21: ESS −0.999 MW, TN generators at Pmin in both, ADN 5/9 imports unchanged, ADN 7 import +1.007 MW,
+downward −0.999 MW; period 8 discharge absorbed mainly by TN generation (−0.65 MW); midday charging met by lower imports of
+all three ADNs (ADN 7 49 %), ADN 7 upward −1.382 MWh all in periods 10–17; ADN 7 up = down (daily neutrality, priced downward
+only) 76.57 → 75.19 MWh (−1.8 %). The day is ADN 7's largest 2030 effect, illustrative only. Recommended alternative B
+(changes on a common ±1.2 MW scale, e6d59001); §4.2 l. 1379, 1383–1386 rewording, FL definition sentence, reactive-flex
+wording at l. 1237/1787 (Addendum 35) proposed — author/Expert decisions pending.
 
 **Table 5 completion runs (author order 2026-12-09; `P5_15_S56_T5FILL_RESULT_REPORT.md`, `f692e325`).** Settled EV at new 0.5× (old 1×):
 node-5 1/4, node-5 1.25/4 and node-9 1/4 all worse than no storage by +238.5 / +254.3 / +248.0 k€. At new 1× (old 2×): node-9 1/4
