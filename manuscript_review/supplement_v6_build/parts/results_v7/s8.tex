@@ -1,0 +1,126 @@
+\newgeometry{left=1.24cm,right=1.24cm,top=1in,bottom=1in}
+\section{Pairwise comparisons}
+\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+\label{sec:supp-pairs}
+
+Differences between plans in this section are $\Delta F$ of the first minus the second; against no storage, the net saving of the paper, $F(\boldsymbol{0}) - F(\boldsymbol{x})$, is the negative of $\Delta F$.
+
+This section lists every difference reported in the paper, in order of first appearance, with its operands (rows of Table~\ref{tab:supp-record-costs}, E-numbers, or the benchmark of Section~\ref{sec:supp-benchmark}), its value from the records, the numerical variation $V(\boldsymbol{x},\boldsymbol{x}^{\prime})$ of the pair or the terms available, and its class. Classes follow the paper: improvement ($\Delta F \le -R$), worse ($\Delta F \ge R$) and not significant, which covers indistinguishable differences ($|\Delta F| < R$) and unresolved ones (within 3~k\euro{} of $R$, or a comparison criterion not met); the table names which of the two applies. For a comparison of the same plan under two settings, resolved means $|\Delta| \ge R + 3$~k\euro{} with the right sign, $V \le R/4$ and the evaluation limits met. ``Not established (fixed operation)'' marks a positive fixed-operation value that re-optimization can only reduce. Under the scenario set the class uses $|\Delta F| \ge R$ and the stability term ($\nu$ sum $\le R/4$) only. Components, shares, utilization and comparisons with the centralized solution are listed for completeness and are not classified (---). For the coordination benchmark the terms are the range of the static arrangement across its three solver starts (starts), the reproducibility band of the coordinated cost (repr.) and, for coordinated operation under the nonnegative import condition, the settling ranges of the two coordinated evaluations and the resulting resolution threshold (three times the larger range). Price levels are multiples of the base flexibility prices (1$\times$).
+
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{7.48cm}r>{\raggedright\arraybackslash}p{1.91cm}>{\raggedright\arraybackslash}p{2.29cm}>{\raggedright\arraybackslash}p{3.23cm}@{}}
+\caption{Pairwise comparisons reported in the paper. $\Delta F$ in k\euro{} of total discounted planning cost (2\,\%), $F = I + Q - C^{\text{Salvage}}$, unless the comparison states another quantity (\% or GWh). $V = \nu(\boldsymbol{x}) + \nu(\boldsymbol{x}^{\prime}) + |\Pi(\boldsymbol{x}) - \Pi(\boldsymbol{x}^{\prime})| + G(\boldsymbol{x}) + G(\boldsymbol{x}^{\prime})$; acceptance requires $V \le R/4$ and $A(\boldsymbol{x}) + A(\boldsymbol{x}^{\prime}) \le R/2$. $R = 10\,000$~\euro{}; differences within about 3~k\euro{} of $R$ are reported as not significant. For evaluations re-optimized without the terminal credit, $\nu$ and $V$ are those of $F = I + Q - C^{\text{Salvage}}$, the convention of the classifier of record. The locations in the paper are provisional.}\label{tab:supp-pairs}\\
+\toprule
+No. & Comparison & $\Delta$ (k\euro{}) & $V$ or terms (\euro{}) & Class & Where in the paper \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\emph{(continued)}}\\
+\toprule
+No. & Comparison & $\Delta$ (k\euro{}) & $V$ or terms (\euro{}) & Class & Where in the paper \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+D1 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E23 $-$ E14]} & $-$182.4 & $V$ = 469.4 & improvement & Abstract; Highlights; 4.2, Table~5; 4.3, Table~6; 4.4, Table~7; 5; Tables~C.1--C.4 \\
+D2 & Operating cost Q of the selected plan: No aging $-$ Cycling and calendar aging, 1$\times$ \emph{[Q(E71) $-$ Q(E23)]} & $-$192.0 (15.1\,\%) & $V$ = 947.8 & resolved & Abstract; Highlights; 4.3; 4.6; 5 \\
+D3 & Avoided DN flexibility cost of the selected plan, 1$\times$: part arising in the DNs at nodes 7 and 9 (\%) \emph{[E23 $-$ E14 (components by network)]} & 61.8\,\% & --- & --- & Highlights; 4.2; 4.6 \\
+D4 & Independent DSO dispatch (lowest start) $-$ coordinated \emph{[coordination benchmark, cost per start]} & $+$90\,896.6 & starts 0.004; repr. 71\,926 & --- & 4.1, Table~4 \\
+D5 & Independent DSO dispatch $-$ coordinated, \% of the cost of independent DSO dispatch \emph{[difference / cost of independent DSO dispatch]} & 12.2\,\% & --- & --- & 4.1; 5 \\
+D6 & Curtailed renewable energy, independent DSO dispatch (lowest start) $-$ coordinated (GWh) \emph{[coordination benchmark, curtailment]} & 807.6~GWh & --- & --- & 4.1, Table~4 \\
+D7 & TN part of the independent DSO dispatch $-$ coordinated difference (TSO model) \emph{[coordination benchmark by network]} & $+$70\,166.6 (77.2\,\%) & --- & --- & 4.1 \\
+D8 & DN part of the independent DSO dispatch $-$ coordinated difference (DSO models) \emph{[coordination benchmark by network]} & $+$20\,730.0 (22.8\,\%) & --- & --- & 4.1 \\
+D9 & Passive DN operation (lowest start) $-$ coordinated \emph{[coordination benchmark, cost per start]} & $+$241\,176.2 & starts 25\,805; repr. 71\,926 & --- & 4.1, Table~4 \\
+D10 & Coordinated with nonnegative DN imports $-$ coordinated \emph{[coordination benchmark, cost per start]} & $+$20.5 & ranges 4\,155, 4\,209; threshold 12\,628 & --- & 4.1 \\
+D11 & Operating cost Q: 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E24 $-$ E14]} & $-$1\,122.6 & --- & --- & 4.2, Table~5 \\
+D12 & Operating cost Q: 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E23 $-$ E14]} & $-$1\,076.0 & --- & --- & 4.2, Table~5; 4.3, Table~6 \\
+D13 & Terminal credit: selected plan $-$ no storage, 1$\times$ \emph{[E23 $-$ E14 (components)]} & $+$51.1 & --- & --- & 4.2, Table~5; 4.3, Table~6; 4.4; Table~C.2 \\
+D14 & Terminal credit: 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E24 $-$ E14 (components)]} & $+$49.4 & --- & --- & 4.2, Table~5 \\
+D15 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E24 $-$ E14]} & $-$179.7 & $V$ = 943.7 & improvement & 4.2, Table~5; Table~C.1 \\
+D16 & 1 MVA/4 MWh at node 5 in 2030, re-optimized without the terminal credit $-$ no storage, 1$\times$ \emph{[E54 $-$ E14]} & $-$131.8 & $V$ = 430.1 & improvement & 4.2, Table~5; 4.3, Table~6; 4.4, Table~7; 4.6; 5; Table~C.3 \\
+D17 & 1.25 MVA/4 MWh at node 5 in 2030, re-optimized without the terminal credit $-$ no storage, 1$\times$ \emph{[E55 $-$ E14]} & $-$128.3 & $V$ = 1\,177.2 & improvement & 4.2, Table~5 \\
+D18 & DN flexibility share of the operating savings of the selected plan, 1$\times$ (\%) \emph{[E23 $-$ E14 (components)]} & 78.6\,\% & --- & --- & 4.2 \\
+D19 & Net saving of the selected plan, 1$\times$, \% of its investment cost \emph{[(E23 $-$ E14) / I(E23)]} & 19.3\,\% & --- & --- & 4.2 \\
+D20 & 1.25 MVA/4 MWh $-$ 1 MVA/4 MWh at node 5 in 2030, 1$\times$ \emph{[E24 $-$ E23]} & $+$2.67 & $V$ = 1\,386.2 & not significant (indistinguishable) & 4.2; 4.6; 5; Table~C.3 \\
+D21 & 1 MVA/4 MWh at node 9 in 2030 $-$ selected plan, 1$\times$ \emph{[E70 $-$ E23]} & $+$12.8 & $V$ = 512.7 & not significant (unresolved) & 4.2; 4.6; 5 \\
+D22 & 1 MVA/4 MWh at node 9 in 2030 $-$ no storage, 1$\times$ \emph{[E70 $-$ E14]} & $-$169.6 & $V$ = 203.9 & improvement & 4.2; Table~C.1 \\
+D23 & DN flexibility cost: selected plan $-$ no storage, 1$\times$, planning period 2030-2034 \emph{[E23 $-$ E14 (components by planning period)]} & $-$403.1 & --- & --- & 4.2 \\
+D24 & DN flexibility cost: selected plan $-$ no storage, 1$\times$, planning period 2035-2039 \emph{[E23 $-$ E14 (components by planning period)]} & $-$439.6 & --- & --- & 4.2 \\
+D25 & TN generation cost: selected plan $-$ no storage, 1$\times$, planning period 2030-2034 \emph{[E23 $-$ E14 (components by planning period)]} & $-$150.4 & --- & --- & 4.2 \\
+D26 & TN generation cost: selected plan $-$ no storage, 1$\times$, planning period 2035-2039 \emph{[E23 $-$ E14 (components by planning period)]} & $-$82.9 & --- & --- & 4.2 \\
+D27 & Avoided DN flexibility cost of the selected plan, 1$\times$: part arising in the DN at node 5 (\%) \emph{[E23 $-$ E14 (components by network)]} & 38.2\,\% & --- & --- & 4.2 \\
+D28 & Operating cost Q: selected plan (Cycling aging only) $-$ no storage, 1$\times$ \emph{[E72 $-$ E14 (components)]} & $-$1\,174.9 & --- & --- & 4.3, Table~6 \\
+D29 & Operating cost Q: selected plan (No aging) $-$ no storage, 1$\times$ \emph{[E71 $-$ E14 (components)]} & $-$1\,268.0 & --- & --- & 4.3, Table~6 \\
+D30 & DN flexibility cost: selected plan $-$ no storage, 1$\times$ \emph{[E23 $-$ E14 (components)]} & $-$845.4 & --- & --- & 4.3, Table~6; 4.4; Table~C.2 \\
+D31 & DN flexibility cost: selected plan (Cycling aging only) $-$ no storage, 1$\times$ \emph{[E72 $-$ E14 (components)]} & $-$902.4 & --- & --- & 4.3, Table~6 \\
+D32 & DN flexibility cost: selected plan (No aging) $-$ no storage, 1$\times$ \emph{[E71 $-$ E14 (components)]} & $-$975.3 & --- & --- & 4.3, Table~6 \\
+D33 & TN generation cost: selected plan $-$ no storage, 1$\times$ \emph{[E23 $-$ E14 (components)]} & $-$230.6 & --- & --- & 4.3, Table~6; 4.4; Table~C.2 \\
+D34 & TN generation cost: selected plan (Cycling aging only) $-$ no storage, 1$\times$ \emph{[E72 $-$ E14 (components)]} & $-$272.5 & --- & --- & 4.3, Table~6 \\
+D35 & TN generation cost: selected plan (No aging) $-$ no storage, 1$\times$ \emph{[E71 $-$ E14 (components)]} & $-$292.6 & --- & --- & 4.3, Table~6 \\
+D36 & Selected plan (Cycling aging only), re-optimized without the terminal credit $-$ no storage, 1$\times$ \emph{[E73 $-$ E14]} & $-$229.5 & $V$ = 429.9 & improvement & 4.3, Table~6 \\
+D37 & Selected plan (No aging), credit omitted from F (constant credit, same evaluation) $-$ no storage, 1$\times$ \emph{[I + Q of E71 $-$ F(E14)]} & $-$323.3 & $V$ = 505.4 & improvement & 4.3, Table~6; 4.6; 5 \\
+D38 & Terminal credit: selected plan (Cycling aging only) $-$ no storage, 1$\times$ \emph{[E72 $-$ E14 (components)]} & $+$132.6 & --- & --- & 4.3, Table~6 \\
+D39 & Terminal credit: selected plan (No aging) $-$ no storage, 1$\times$ \emph{[E71 $-$ E14 (components)]} & $+$206.3 & --- & --- & 4.3, Table~6 \\
+D40 & Selected plan (Cycling aging only) $-$ no storage, 1$\times$ \emph{[E72 $-$ E14]} & $-$362.8 & $V$ = 455.8 & improvement & 4.3, Table~6 \\
+D41 & Selected plan (No aging) $-$ no storage, 1$\times$ \emph{[E71 $-$ E14]} & $-$529.5 & $V$ = 505.4 & improvement & 4.3, Table~6 \\
+D42 & Operating cost Q of the selected plan: No aging $-$ Cycling aging only, 1$\times$ \emph{[Q(E71) $-$ Q(E72)]} & $-$93.1 (7.3\,\%) & $V$ = 934.3 & resolved & 4.3 \\
+D43 & Operating cost Q of the selected plan: Cycling aging only $-$ Cycling and calendar aging, 1$\times$ \emph{[Q(E72) $-$ Q(E23)]} & $-$98.9 (7.8\,\%) & $V$ = 796.9 & resolved & 4.3 \\
+D44 & Value: No aging $-$ Cycling and calendar aging, reference investment, 1$\times$ \emph{[value(E22) $-$ value(E17) = F(E17) $-$ F(E22)]} & $+$89.9 (20.9\,\%) & $V$ = 94.4 & resolved & 4.3; 5; App.~C \\
+D45 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ \emph{[E67 $-$ E1]} & $+$238.5 & $V$ = 297.4 & worse & 4.4, Table~7; App.~C, Table~C.1 \\
+D46 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 0.75$\times$ \emph{[E11 $-$ E9]} & $+$49.6 & $V$ = 399.7 & worse & 4.4, Table~7; App.~C, Table~C.1 \\
+D47 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1.5$\times$ \emph{[E61 $-$ E59]} & $-$408.4 & $V$ = 597.4 & improvement & 4.4, Table~7; 4.6; 5; Table~C.1 \\
+D48 & Selected plan $-$ no storage, scenario set, 1$\times$ \emph{[E66 $-$ E64]} & $-$163.0 & $\Sigma\nu$ 1\,905.8 & improvement & 4.4, Table~7; 5; Table~C.2 \\
+D49 & Selected plan $-$ no storage, 1$\times$, convention (iv), exact \emph{[E23 $-$ E14, credit repriced]} & $-$234.5 & $V$ = 469.4 & improvement & 4.4, Table~7; 5; Table~C.3 \\
+D50 & Selected plan $-$ no storage, 1$\times$, convention (v), re-optimized \emph{[E54 $-$ E14, credit repriced]} & $-$390.1 & $V$ = 430.1 & improvement & 4.4, Table~7; 5; Table~C.3 \\
+D51 & Selected plan $-$ no storage, 1$\times$, discount rate 5 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$85.7 & bar 58.5 & improvement & 4.4, Table~7; 4.6; 5; Table~C.4 \\
+D52 & Selected plan $-$ no storage, 1$\times$, discount rate 8 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$22.7 & bar 58.5 & improvement & 4.4, Table~7; 4.6; 5; Table~C.4 \\
+D53 & 0.25 MVA/0.5 MWh at node 9 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E7 $-$ E1]} & $+$44.2 & $V$ = 105.2 & worse & 4.4 \\
+D54 & 0.25 MVA/0.5 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E4 $-$ E1]} & $+$38.6 & $V$ = 112.7 & worse & 4.4 \\
+D55 & 0.25 MVA/0.5 MWh at node 7 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E6 $-$ E1]} & $+$47.9 & $V$ = 24.2 & worse & 4.4 \\
+D56 & 0.25 MVA/1 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E5 $-$ E1]} & $+$56.5 & $V$ = 142.8 & worse & 4.4 \\
+D57 & 0.25 MVA/1 MWh at node 9 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E8 $-$ E1]} & $+$60.8 & $V$ = 63.0 & worse & 4.4 \\
+D58 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ selected plan, 1.5$\times$ (implied by ``the highest among the four fixed plans'') \emph{[E62 $-$ E61]} & $+$1.19 & $V$ = 1\,214.6 & not significant (indistinguishable) & 4.4; App.~C \\
+D59 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ selected plan, 1.5$\times$ (implied by ``the highest among the four fixed plans'') \emph{[E60 $-$ E61]} & $+$325.1 & $V$ = 635.8 & worse & 4.4 \\
+D60 & 1 MVA/4 MWh at node 9 in 2030 $-$ selected plan, 1.5$\times$ (implied by ``the highest among the four fixed plans'') \emph{[E63 $-$ E61]} & $+$17.3 & $V$ = 683.1 & worse & 4.4 \\
+D61 & Reduction of the selected plan: scenario set vs expected profiles (\% smaller) \emph{[(E66 $-$ E64) vs (E23 $-$ E14), within each model]} & 10.6\,\% & --- & --- & 4.4; 5 \\
+D62 & DN flexibility cost: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $-$782.6 & --- & --- & 4.4; Table~C.2 \\
+D63 & TN generation cost: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $-$280.6 & --- & --- & 4.4; Table~C.2 \\
+D64 & Terminal credit: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $+$44.4 & --- & --- & 4.4; Table~C.2 \\
+D65 & Selected plan $-$ no storage, 1$\times$, convention (ii), fixed dispatch \emph{[E23 $-$ E14, credit repriced]} & $-$284.5 & range $-$388.7 to $-$284.5 k\euro{} & improvement & 4.4; 5; Table~C.3 \\
+D66 & Selected plan $-$ no storage, 1$\times$, convention (iii), re-optimized \emph{[E54 $-$ E14, credit repriced]} & $-$338.1 & $V$ = 430.1 & improvement & 4.4; 5; Table~C.3 \\
+D67 & Priced interface active-power mismatch (reporting diagnostic) at cycle 300: largest difference between the compared scenario-set evaluations \emph{[E64, E66, E65]} & 2.17 & --- & --- & App.~A.5 \\
+D68 & Pilot: error allowance, twice the largest difference between a pair cost difference at the stopping-rule depth and after 175 cycles \emph{[E14, E15, E16, E17, E18, E19, E20]} & 17.5 & --- & --- & App.~A.5 \\
+D69 & Coordinated $-$ centralized cost, no storage, scenario set at 0.5$\times$, winter 2025 (\euro{} of discounted cost) \emph{[centralized multi-period AC OPF]} & 16.709~\euro{} & relative $2.1\times10^{-7}$ & --- & App.~B.2 \\
+D70 & Coordinated $-$ centralized cost, no storage, scenario set at 0.5$\times$, summer 2035 (\euro{} of discounted cost) \emph{[centralized multi-period AC OPF]} & 114.740~\euro{} & relative $2.0\times10^{-6}$ & --- & App.~B.2 \\
+D71 & Coordinated $-$ centralized cost per representative day of 2025, benchmark realization: largest absolute difference (\euro{} per day) \emph{[centralized multi-period AC OPF]} & 0.125~\euro{} & --- & --- & App.~B.2 \\
+D72 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ \emph{[E68 $-$ E1]} & $+$254.3 & $V$ = 641.8 & worse & App.~C, Table~C.1 \\
+D73 & 1 MVA/4 MWh at node 9 in 2030 $-$ no storage, 0.5$\times$ \emph{[E69 $-$ E1]} & $+$248.0 & $V$ = 177.8 & worse & App.~C, Table~C.1 \\
+D74 & Reference investment $-$ no storage, 0.5$\times$ \emph{[E2 $-$ E1]} & $+$78.7 & $V$ = 54.9 & worse & App.~C, Table~C.1 \\
+D75 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ no storage, 0.75$\times$ \emph{[E10 $-$ E9]} & $+$36.6 & $V$ = 54.4 & worse & App.~C, Table~C.1 \\
+D76 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 0.75$\times$ \emph{[E12 $-$ E9]} & $+$61.5 & $V$ = 597.6 & worse & App.~C, Table~C.1 \\
+D77 & 1 MVA/4 MWh at node 9 in 2030 $-$ no storage, 0.75$\times$ \emph{[E13 $-$ E9]} & $+$60.9 & $V$ = 151.4 & worse & App.~C, Table~C.1 \\
+D78 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1.5$\times$ \emph{[E62 $-$ E59]} & $-$407.2 & $V$ = 818.8 & improvement & Table~C.1 \\
+D79 & 1 MVA/4 MWh at node 9 in 2030 $-$ no storage, 1.5$\times$ \emph{[E63 $-$ E59]} & $-$391.1 & $V$ = 291.8 & improvement & Table~C.1 \\
+D80 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ no storage, 1$\times$ \emph{[E17 $-$ E14]} & $-$21.9 & $V$ = 48.6 & improvement & App.~C, Tables~C.1, C.2, C.4, C.5 \\
+D81 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ no storage, 1.5$\times$ \emph{[E60 $-$ E59]} & $-$83.3 & $V$ = 240.0 & improvement & Table~C.1 \\
+D82 & Reference investment $-$ no storage, scenario set, 1$\times$ \emph{[E65 $-$ E64]} & $-$10.0 & $\Sigma\nu$ 100.1 & not significant (unresolved) & App.~C, Table~C.2 \\
+D83 & Reference investment $-$ selected plan, 1$\times$ \emph{[E17 $-$ E23]} & $+$160.6 & $V$ = 462.6 & worse & App.~C \\
+D84 & Reference investment $-$ selected plan, scenario set, 1$\times$ \emph{[E65 $-$ E66]} & $+$153.0 & $\Sigma\nu$ 1\,981.1 & worse & App.~C \\
+D85 & 1.25 MVA $-$ 1 MVA plan at node 5 in 2030, 1$\times$, convention (iv), exact \emph{[E24 $-$ E23, credit repriced]} & $-$10.3 & $V$ = 1\,386.2 & not significant (unresolved) & App.~C, Table~C.3 \\
+D86 & 1.25 MVA $-$ 1 MVA plan at node 5 in 2030, 1$\times$, convention (v), re-optimized \emph{[E55 $-$ E54, credit repriced]} & $-$9.52 & $V$ = 1\,492.7 & not significant (unresolved) & App.~C, Table~C.3 \\
+D87 & 1.25 MVA $-$ 1 MVA plan at node 5 in 2030, 1$\times$, convention (iii), re-optimized \emph{[E55 $-$ E54, credit repriced]} & $+$3.50 & $V$ = 1\,492.7 & not significant (indistinguishable) & Table~C.3 \\
+D88 & 1.25 MVA $-$ 1 MVA plan, both re-optimized without the terminal credit, 1$\times$ \emph{[E55 $-$ E54]} & $+$3.50 & $V$ = 1\,492.7 & not significant (indistinguishable) & Table~C.3 \\
+D89 & Reference investment $-$ no storage, 1$\times$: discount rate at which the fixed-operation difference is zero (\%) \emph{[E17 $-$ E14, reweighted]} & 3.3\,\% & --- & --- & App.~C \\
+D90 & Reference investment $-$ no storage, 1$\times$, discount rate 0 \% (operation fixed at 2 \%) \emph{[E17 $-$ E14, reweighted]} & $-$60.0 & bar 31.9 & improvement & App.~C, Table~C.4 \\
+D91 & Reference investment $-$ no storage, 1$\times$, discount rate 5 \% (operation fixed at 2 \%) \emph{[E17 $-$ E14, reweighted]} & $+$23.8 & bar 26.2 & not established (fixed operation) & App.~C, Table~C.4 \\
+D92 & Reference investment $-$ no storage, 1$\times$, discount rate 8 \% (operation fixed at 2 \%) \emph{[E17 $-$ E14, reweighted]} & $+$59.0 & bar 26.2 & not established (fixed operation) & App.~C, Table~C.4 \\
+D93 & Selected plan $-$ no storage, 1$\times$, discount rate 0 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$273.8 & bar 71.4 & improvement & Table~C.4 \\
+D94 & Value of the reference investment (Cycling and calendar aging), 1$\times$: operating cost avoided relative to no storage plus terminal credit \emph{[Q(E14) $-$ Q(E17) + terminal credit(E17)]} & 339.8 & --- & --- & App.~C, Table~C.5 \\
+D95 & Value of the reference investment (No aging), 1$\times$: operating cost avoided relative to no storage plus terminal credit \emph{[Q(E14) $-$ Q(E22) + terminal credit(E22)]} & 429.7 & --- & --- & App.~C, Table~C.5 \\
+D96 & Value: No aging $-$ Cycling aging only, reference investment, 1$\times$ \emph{[value(E22) $-$ value(E21) = F(E21) $-$ F(E22)]} & $+$43.4 (10.1\,\%) & $V$ = 105.1 & resolved & App.~C \\
+D97 & Value: Cycling aging only $-$ Cycling and calendar aging, reference investment, 1$\times$ \emph{[value(E21) $-$ value(E17) = F(E17) $-$ F(E21)]} & $+$46.5 (10.8\,\%) & $V$ = 65.0 & resolved & App.~C \\
+D98 & Reference investment (No aging) $-$ no storage, 1$\times$ (margin = -dF) \emph{[E22 $-$ E14]} & $-$111.8 & $V$ = 101.2 & improvement & App.~C, Table~C.5 \\
+D99 & Value of the reference investment (Cycling aging only), 1$\times$: operating cost avoided relative to no storage plus terminal credit \emph{[Q(E14) $-$ Q(E21) + terminal credit(E21)]} & 386.3 & --- & --- & Table~C.5 \\
+D100 & Reference investment (Cycling aging only) $-$ no storage, 1$\times$ (margin = -dF) \emph{[E21 $-$ E14]} & $-$68.4 & $V$ = 71.8 & improvement & Table~C.5 \\
+\end{longtable}}
+\restoregeometry
+
