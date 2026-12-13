@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/manuscript_review/supp6_results.py", line 5042, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/manuscript_review/supp6_results.py", line 4909, in main
+    return main_v8(a)
+           ^^^^^^^^^^
+  File "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/manuscript_review/supp6_results.py", line 4710, in main_v8
+    v8_s8_transform()
+  File "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/manuscript_review/supp6_results.py", line 3719, in v8_s8_transform
+    order = sorted(S8, key=lambda s: (min(num_order_key(n) for n in s['v8_locations']), s['id']))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/manuscript_review/supp6_results.py", line 3719, in <lambda>
+    order = sorted(S8, key=lambda s: (min(num_order_key(n) for n in s['v8_locations']), s['id']))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'NoneType' and 'int'
