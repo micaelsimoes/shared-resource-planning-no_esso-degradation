@@ -24,6 +24,11 @@ What changed against p515_s56_number_audit_v8.py (b55d2c51; that script and its 
 W-v8f (Planner rulings on the dry run 6b5afa2f), extended scope only (--b55d2c51 unchanged): MS.4.5.gb ("about 15 GB")
   in binary units, GiB = 2^30 B, the unit of the paper's "32 GB" (record sp_rss_gib_mean); --locmap may be the
   build's v7 -> v8 map s12_location_map_v7_to_v8.csv, whose dropped v7 rows (no v8 number) are not S8 rows.
+W-v8g (final commit b5e6550), extended scope only (--b55d2c51 unchanged): class-word anchors with the b5e6550 wording
+  (l. 1371 "leave the preferred converter rating and location", l. 1572 / l. 1628 "The preferred converter rating and
+  location"); "undetermined" recorded as 'no class word (undetermined)' when every attached comparison is not
+  significant (rules.class_words); the machine memory "32" also against the launch records (MS.4.5.mem_l); the unit
+  written after the two memory tokens and "about 15" recorded and checked (unit_check: one unit, GiB or GB).
 
 Independence. The audit does NOT read the supplement's verifier (manuscript_review/verify_supplement.py), its writers
 (supp6_*.py, gen_supplement.py) or the supplement record JSON. Every audited value is recomputed here from the primary
@@ -454,6 +459,25 @@ def add_claim(obj, doc, rid, iid, location, span, text_value, holds, record_deta
     doc.claimed.append((span[0], span[1], iid))
     ITEMS.append(entry)
     return entry
+
+
+def unit_check(doc, iids, accepted):
+    """W-v8g: the unit written right after the audited token of each item (e.g. '15~GiB'): recorded on the item
+    (unit_written); every item must carry one unit, the same for all, from `accepted` (the paper's 'GB' was ruled the
+    binary unit, W-v8d ruling (a)); otherwise each item's verdict becomes 'mismatch' with the reason in its note."""
+    its = [i for i in ITEMS if i['id'] in iids and i['verdict'] != 'anchor-missing']
+    units = {}
+    for it in its:
+        ends = [b for (_a, b, i) in doc.claimed if i == it['id']]
+        m = re.match(r'(?:~|\\,|\s)*([A-Za-z]+)', doc.text[ends[-1]:ends[-1] + 16]) if ends else None
+        units[it['id']] = m.group(1) if m else None
+    ok = len(its) == len(iids) and len(set(units.values())) == 1 and next(iter(units.values())) in accepted
+    for it in its:
+        it['unit_written'] = units[it['id']]
+        it['unit_rule'] = f'unit after the token: one of {list(accepted)}, the same for {list(iids)}'
+        if not ok and it['verdict'] in ('match', 'boundary'):
+            it['verdict'] = 'mismatch'
+            it['note'] = (it.get('note') or '') + f'; unit check failed: units written {units}'
 
 
 def add_string(obj, doc, rid, iid, location, span, expected, sources, rule, note=None):
@@ -1441,12 +1465,14 @@ def build_records():
     plans_by_level = {'1x': set(), '0.5x': set()}
     hours_by_level = {'1x': 0.0, '0.5x': 0.0}
     max_conc = 0
+    launch_mem = []     # W-v8g: (launch record, /real_launch_preflight/memory/hw_memsize_gib), extended scope only
     for fname, fv in fam.items():
         fw, fe = 0.0, 0
         for L in fv['launches']:
             lp = L['launch_record']
             lr = J(lp)
             fw += lr['wall_s']
+            launch_mem.append((lp, ((lr.get('real_launch_preflight') or {}).get('memory') or {}).get('hw_memsize_gib')))
             n_runs += 1
             if 'records' in lr:
                 recs = lr['records']
@@ -1490,6 +1516,15 @@ def build_records():
     put('acc_runs_v2', acc['blocks']['a']['totals']['n_launches'], src(acc_p, '/blocks/a/totals/n_launches'))
     put('acc_evals_v2', acc['blocks']['a']['totals']['n_evaluations_run'], src(acc_p, '/blocks/a/totals/n_evaluations_run'))
     put('acc_h_v2', acc['blocks']['a']['totals']['launch_wall_h_sum'], src(acc_p, '/blocks/a/totals/launch_wall_h_sum'))
+    if CFG['scope'] != 'b55d2c51':      # W-v8g: the machine memory as recorded at run time by the launch records
+        mvals = sorted({v for _, v in launch_mem if v is not None})
+        put('hw_mem_gib_launch', mvals[0] if len(mvals) == 1 else None,
+            [src(lp, '/real_launch_preflight/memory/hw_memsize_gib') for lp, v in launch_mem if v is not None])
+        summary['hw_mem_gib_launch_records'] = {
+            'launch_records': len(launch_mem), 'with_hw_memsize_gib': sum(v is not None for _, v in launch_mem),
+            'values': mvals, 'without_field': [lp for lp, v in launch_mem if v is None],
+            'note': 'the main-campaign launch records of ms_accounting_v2 block a; the scenario-set launchers record no '
+                    'total machine memory (only vm_stat page counts)'}
     ct = acc['blocks']['c']['totals']
     put('acc_c_evals', ct['n_evaluations_run'], src(acc_p, '/blocks/c/totals/n_evaluations_run'))
     put('acc_c_h', ct['launch_wall_h_sum'], src(acc_p, '/blocks/c/totals/launch_wall_h_sum'))
@@ -1901,6 +1936,14 @@ def audit_manuscript(M, R, V, S):
         a('sec4', 'MS.4.5.gb', '4.5: scenario-set memory (about, GB = GiB)', 'uses about ', 0, 'sp_rss_gib_mean',
           scale=1, note='unit: GiB (2^30 B), the unit of the paper\'s "32 GB" (hw.memsize 34,359,738,368 B = 32 GiB); '
                         'mean child peak RSS over the three SP evaluations = 16.455e9 B = 15.3 GiB (16.5 GB decimal)')
+        # W-v8g (final at b5e6550, "32~GiB" l. 1550, "about 15~GiB" l. 1556): the machine memory against the launch
+        # records (run time; MS.4.5.mem keeps the accounting-time sysctl), and the unit written after each of the two
+        # memory tokens (unit_check)
+        a('sec4', 'MS.4.5.mem_l', '4.5: machine memory (GiB), launch records', 'Apple M2~Max processor (', 1,
+          'hw_mem_gib_launch', scale=1,
+          note='record /real_launch_preflight/memory/hw_memsize_gib of the main-campaign launch records (all equal); '
+               'the scenario-set launchers record no total memory')
+        unit_check(M, ('MS.4.5.mem', 'MS.4.5.mem_l', 'MS.4.5.gb'), ('GiB', 'GB'))
     for j, (rn, exp) in enumerate((('cal_rel_A', -7), ('cal_rel_B', -6))):
         with anchor_block(O, M, 'sec4', f'MS.4.5.rel{j}', f'4.5: coordinated vs centralized relative difference {j + 1}'):
             anchor = 'relative differences of $' if j == 0 else 'relative differences of $2\\times10^{-7}$ and $'
@@ -2576,7 +2619,10 @@ CLASS_WORD_RULE = (
     'unresolved; "significant" <- improvement, worse or resolved; "unresolved" <- unresolved only; "indistinguishable" <- '
     'indistinguishable only; "resolved" <- resolved; "improvement" <- improvement; "worse" <- worse; "no improvement" '
     '<- no neighbour classified improvement in the search record. A statement attached to several comparisons must be '
-    'compatible with every one. Verdicts: match / class-word mismatch.')
+    'compatible with every one. Verdicts: match / class-word mismatch. W-v8g (b5e6550): "undetermined" is not a class '
+    'word of the paper\'s rules; a checked statement whose word is "undetermined" (the preferred converter rating and '
+    'location) is recorded as "no class word (undetermined)" with its sentence when every comparison it is attached to '
+    'is not significant (indistinguishable or unresolved), and as class-word mismatch otherwise.')
 CLASS_RE = re.compile(r'(?i)\b(not\s+significant(?:ly)?|significant(?:ly)?|insignificant|indistinguishable|unresolved|'
                       r'resolved|improvements?|improves?|improved|worse|undetermined|not\s+determined)\b')
 SENT_END = re.compile(r'\.(?=[\s}]|$)')
@@ -2840,6 +2886,9 @@ def audit_class_words(M, R, V, S, rec, ms_scope):
         rcs = [c['record_class'] for c in comps]
         if any(r is None for r in rcs):
             verdict = 'no-source'
+        elif cls == 'undetermined':     # W-v8g: no class word; consistent only with comparisons not significant
+            verdict = ('no class word (undetermined)' if all(r in COMPAT['not significant'] for r in rcs)
+                       else 'class-word mismatch')
         else:
             verdict = 'match' if all(r in COMPAT.get(cls, set()) for r in rcs) else 'class-word mismatch'
         ITEMS.append({'id': iid, 'object': O, 'region': rid, 'location': loc, 'line': M.line_of(a_),
@@ -2868,22 +2917,26 @@ def audit_class_words(M, R, V, S, rec, ms_scope):
     listed('sec4', ('or exceeding it by less than the 3~k\\euro{} variation observed between repeated evaluations, are ',),
            'rule statement (definition of "not significant"), not a classified comparison')
     cw('sec4', 'CW.4.2.n9', '4.2: node-9 unit vs selected plan "not significant"', ('a difference of ',), [c_n9])
-    cw('sec4', 'CW.4.2.rl', '4.2: converter rating and location "unresolved"',
-       ('The comparisons therefore leave both the converter rating and the location ',), [c_rate, c_n9],
+    cw('sec4', 'CW.4.2.rl', '4.2: converter rating and location "unresolved" (b5e6550: "undetermined")',
+       ('The comparisons therefore leave both the converter rating and the location ',
+        'The comparisons therefore leave the preferred converter rating and location '), [c_rate, c_n9],
        note=rate_loc_note)
     cw('sec4', 'CW.4.2.noimp', '4.2: "no improvement" among the evaluated neighbours at termination',
        ('At termination, ',), [c_noimp])
-    cw('sec4', 'CW.4.3.credit', '4.3: cycling only, credit in vs out: operating-cost difference "unresolved"',
+    cw('sec4', 'CW.4.3.credit', '4.3: cycling only, credit in vs out: operating-cost difference "unresolved" '
+                                '(b5e6550: "is not significant")',
        ('lowers terminal SoH, while the operating-cost difference ',), [c_cred],
        note='E72 - E73 operating-cost difference (I equal) under the same-plan two-settings rule; the supplement S16 '
             'classes this pair "not significant (indistinguishable)"')
     cw('sec4', 'CW.4.4.15', '4.4: 1.5x, selected plan "not significantly" above the 1.25 MVA alternative',
        ('the highest among the four fixed plans evaluated at this level, although ',), [c_15])
-    cw('sec4', 'CW.4.6.rl', '4.6: converter rating and location "unresolved"',
-       ('Its converter rating and location ',), [c_rate, c_n9], note=rate_loc_note)
+    cw('sec4', 'CW.4.6.rl', '4.6: converter rating and location "unresolved" (b5e6550: "undetermined")',
+       ('Its converter rating and location ', 'The preferred converter rating and location '), [c_rate, c_n9],
+       note=rate_loc_note)
     # Conclusions
-    cw('concl', 'CW.5.rl', '5: converter rating and location "unresolved"',
-       ('Its converter rating and location ',), [c_rate, c_n9], note=rate_loc_note)
+    cw('concl', 'CW.5.rl', '5: converter rating and location "unresolved" (b5e6550: "undetermined")',
+       ('Its converter rating and location ', 'The preferred converter rating and location '), [c_rate, c_n9],
+       note=rate_loc_note)
     # Appendix C text and tables
     cw('appC', 'CW.C.15', 'App. C (C.1 text): 1.5x, selected vs 1.25 MVA "again not significant" (again = also at 1x)',
        ('converter alternative is again ',), [c_15, c_rate])

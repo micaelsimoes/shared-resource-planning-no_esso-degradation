@@ -257,6 +257,21 @@ V8D4_LOCS = (
      [('F5.2', 'more than twice', {'cmp': 'ratio_gt', 'sign': -1, 'ref': 'F4.2', 'k': 2.0})]))
 V8D4_WANT = {'R5.sel': ['4.6'], 'R8.sel': ['4.6'], 'T1.ii': ['5'], 'T1.iii': ['5'], 'T1.iv': ['5'], 'T1.v': ['5'],
              'F5.2': ['5']}
+# ---- FINAL at Overleaf b5e6550 (task W-v8g; the author named b5e6550 the final commit, 2026-12-13): the anchor
+# alternatives of the final commit -- the sentences b5e6550 reworded ("unresolved" -> "undetermined", author's class-word
+# edit on the Planner's suggestion), each the class-only location of D20 / D21 (F8, F14) in its section. Applied in the
+# final mode at that commit only, over the 31667b4 configuration (NUM_ANCHOR / NUM_WRITTEN); each new anchor must occur
+# exactly once at the commit, in its stated section (check v8_final_anchor_alternative). Every other mode is unchanged.
+# commit -> {anchor of v8_locs: (anchor at the commit, section, {written of v8_locs: written at the commit})}
+V8_FINAL_ALT = {'b5e6550': {
+    'leave both the converter rating and the location unresolved':
+        ('leave the preferred converter rating and location undetermined', '4.2', {'unresolved': 'undetermined'}),
+    'Its converter rating and location remain unresolved among the closest alternatives evaluated':
+        ('The preferred converter rating and location remain undetermined among the closest alternatives evaluated',
+         '4.6', {'unresolved': 'undetermined'}),
+    'Its converter rating and location remained unresolved among the closest alternatives evaluated':
+        ('The preferred converter rating and location remained undetermined among the closest alternatives evaluated',
+         '5', {'unresolved': 'undetermined'})}}
 
 R = 10000.0
 BAND = 3000.0
@@ -3701,7 +3716,7 @@ def v8_s8_transform():
     check('v8_ids_unique', 'comparison ids unique', len(by_id) == len(S8))
     for s in S8:
         s['v8_locations'] = []
-    unknown = []
+    unknown, unlocated = [], []
     for pid, f, anchor, w, o in v8_locs():
         s = by_id.get(pid)
         if s is None:
@@ -3712,11 +3727,21 @@ def v8_s8_transform():
         n['options'] = o
         check(f'v8_written::{pid}:{f}:{n["line"]}:{w}', f'{w!r} as written at {V8} agrees with the record '
               f'({o})', n['agrees'], {'value': s['value'], 'relative_pct': s.get('relative_pct'), 'class': s['class']})
+        if n['line'] is None or n['entry'] is None:
+            # W-v8g: an anchor not found (its ms_anchor check has failed) is not a location; it is listed and the run
+            # carries on to report every later check instead of stopping at the S8 sort. Never the case in a passing
+            # run (num_locate fails its check whenever the line or the entry is missing)
+            unlocated.append([pid, f, n['anchor'], n['written'], n['line'], n['entry']])
+            continue
         s['v8_locations'].append(n)
     check('v8_locations_known', 'every location names an S8 comparison', not unknown, unknown)
+    if unlocated:
+        check('v8_every_anchor_located', f'every anchor of the S8 locations is found at {V8} in a numbered place',
+              False, unlocated)
     check('v8_every_comparison_located', f'every S8 comparison has at least one location at {V8}',
           all(s['v8_locations'] for s in S8), [s['id'] for s in S8 if not s['v8_locations']])
-    order = sorted(S8, key=lambda s: (min(num_order_key(n) for n in s['v8_locations']), s['id']))
+    # a comparison left with no location (its check above has failed) sorts last instead of stopping the run (W-v8g)
+    order = sorted(S8, key=lambda s: (min((num_order_key(n) for n in s['v8_locations']), default=(9, 0)), s['id']))
     for i, s in enumerate(order, 1):
         s['no'] = f'D{i}'
         ns = sorted(s['v8_locations'], key=num_order_key)
@@ -3786,6 +3811,22 @@ def v8_s8_transform():
                                                                                for k, v in added.items()} == want and
                   not any(v['removed'] for v in added.values()), {'same_order': same_order, 'changes': added})
             PROV['v8d3_location_changes'] = {'against': V8_OUT_AT[V8] + '/provenance.json', 'rows': added}
+    if V8_FINAL and V8 in V8_FINAL_ALT:     # W-v8g: each anchor alternative once at the commit, in its section
+        alt_rec = {}
+        for old, (new, sec, ws) in V8_FINAL_ALT[V8].items():
+            hits = [i for i, ln in enumerate(NUM_TEX['main.tex'], 1) if new in ln]
+            old_hits = [i for i, ln in enumerate(NUM_TEX['main.tex'], 1) if old in ln]
+            got = sorted((s['id'], n['line'], n['section_number'], n['written']) for s in S8 for n in s['v8_locations']
+                         if n['anchor'] == new)
+            ok = (len(hits) == 1 and NUM_OF.get(hits[0], (None, None))[0] == sec and not old_hits and
+                  bool(got) and all(g[1] == hits[0] and g[2] == sec and g[3] in ws.values() for g in got))
+            check(f'v8_final_anchor_alternative::{sec}:{new[:40]}', f'final at {V8}: the anchor alternative occurs '
+                  f'exactly once, in Section {sec} ({NUM_HEADINGS.get(sec, ("?",))[0]}); the 31667b4 anchor does not '
+                  f'occur; it locates its rows with the written word of the commit', ok,
+                  {'hits': hits, 'section': [NUM_OF.get(h, (None, None))[0] for h in hits], 'old_hits': old_hits,
+                   'located': got})
+            alt_rec[old] = {'anchor': new, 'section': sec, 'written': ws, 'lines': hits, 'located': got}
+        PROV['v8_final_anchor_alternatives'] = {'commit': V8, 'anchors': alt_rec}
     if V8_FINAL:    # final: the rows against draft 4 (results_v7), recorded (locations at the final commit may move)
         two = {s['no']: s['where_numbered'] for s in S8
                if any(int(m.group(2)) - int(m.group(1)) < 2 for e in s['where_numbered']
@@ -4906,6 +4947,11 @@ def main():
             print(f'REFUSED: {V8} carries its own configuration; the final mode applies the {V8_FINAL_BASE} '
                   f'configuration only; nothing written', flush=True)
             return 2
+        if V8 in V8_FINAL_ALT:  # W-v8g: the anchor alternatives of this final commit over the 31667b4 anchors
+            NUM_ANCHOR[V8] = dict(NUM_ANCHOR[V8_FINAL_BASE], **{old: new for old, (new, _s, _w) in
+                                                                  V8_FINAL_ALT[V8].items()})
+            NUM_WRITTEN[V8] = {**NUM_WRITTEN[V8_FINAL_BASE], **{(old, w0): w1 for old, (_n, _s, ws) in
+                                                                  V8_FINAL_ALT[V8].items() for w0, w1 in ws.items()}}
         return main_v8(a)
     if a.v8_rev is not None and (a.v8_at, a.v8_rev) not in V8_REV_OUT:
         print(f'REFUSED: --v8-rev {a.v8_rev} needs --v8-at one of {sorted(k[0] for k in V8_REV_OUT)}; nothing written',

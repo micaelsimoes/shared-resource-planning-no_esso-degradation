@@ -1410,6 +1410,23 @@ V8D4_ADDED = {
     ('D47', '5'): 'the same fixed investment yielded more than twice its net saving at the base prices'}
 V8D4_WORDS = {'D51': 'remain positive', 'D52': 'remain positive', 'D49': 'positive savings', 'D50': 'positive savings',
               'D65': 'positive savings', 'D66': 'positive savings', 'D47': 'more than twice'}
+# ---- FINAL (P5.15 S56 W-v8g; the author named Overleaf b5e6550 the final commit): D0-D6 with the final status and D10
+# against draft 4 -- the same rows in the same order; Where cells changed only as the results part records; no
+# numeric cell or TeX number changed; text cells changed only in S8 where_in_paper / written_in_paper (written words
+# only as the anchor alternatives of the final commit record them); the two "provisional" phrases removed and nothing
+# else in the README / TeX; the v7 -> v8 location map = the draft-4 map (and the draft-1 map) on v8_no <-> v7_no;
+# predecessor v7, drafts 1-4 named as superseded; the status "final -- Overleaf b5e6550" in the record, the results
+# provenance and the S12 caption (no "provisional" wording).
+V8F_DIR = os.path.join(MR, 'supplement_v8')
+V8F_RECORD = 'supplement_v8_record.json'
+V8F_REV = 'b5e6550'
+V8F_FULL = 'b5e6550bbe50f391ae439ef958efc800ecaeb288'
+V8F_STATUS = f'final — Overleaf {V8F_REV}'
+V8F_SUPERSEDED = {**V8D4_SUPERSEDED, 4: (V8D4_DIR, 'b6d830a3')}
+V8F_LOCMAP_DRAFT4 = os.path.join(MR, 'supplement_v8_draft4_evidence', 's12_location_map_v7_to_v8.csv')
+V8F_CAPTION = 'The locations in the paper are provisional.'
+V8F_README = ('| `where_in_paper` |  | sections and tables of the paper where the comparison is reported (provisional) |',
+              '| `where_in_paper` |  | sections and tables of the paper where the comparison is reported |')
 
 
 def v8d_float(s):
@@ -2159,6 +2176,199 @@ def v8d4_against_draft3(sdir, rec, members, zcsv, prov, res):
     return out
 
 
+def v8_final_against_draft4(sdir, rec, members, zcsv, prov, res):
+    """D10 (task W-v8g): the FINAL supplement v8 (Overleaf b5e6550) against draft 4 (supplement_v8_draft4_31667b4)."""
+    import difflib
+    d4 = os.path.join(REPO, V8D4_DIR)
+    rec4 = json.load(open(os.path.join(d4, V8D4_RECORD), encoding='utf-8'))
+    with zipfile.ZipFile(os.path.join(d4, rec4['zip']['name'])) as z:
+        mem4 = {n: z.read(n) for n in z.namelist()}
+    tex4 = {f: open(os.path.join(d4, f), encoding='utf-8').read() for f in sorted(os.listdir(d4)) if f.endswith('.tex')}
+    texf = {f: open(os.path.join(sdir, f), encoding='utf-8').read() for f in sorted(os.listdir(sdir))
+            if f.endswith('.tex')}
+    pv = prov['results']
+    out = {}
+    # (1) Table S12: the same rows in the same order; every changed Where cell = the change the results part recorded
+    w4, wf = v8d2_where_cells(tex4['s8.tex']), v8d2_where_cells(texf['s8.tex'])
+    changed = [[no, w4.get(no), wf[no]] for no in wf if w4.get(no) != wf[no]]
+    fa = pv.get('v8_final_against_draft4') or {}
+    _, s8f, _ = read_csv(zcsv['S8_pairwise_comparisons.csv'])
+    id_of = {r['no']: r['id'] for r in pv['s8_where_numbered_v8']['rows']}     # the S8 CSV holds no id column
+    rec_changed = fa.get('where_changed') or {}
+    unexplained = [c for c in changed if id_of.get(c[0]) not in rec_changed]
+    two = {no: w for no, w in wf.items() for mm in re.finditer(r'(\d+)--(?:[A-Z]\.)?(\d+)', w)
+           if int(mm.group(2)) - int(mm.group(1)) < 2}
+    _ok(list(w4) == list(wf) and fa.get('same_ids_numbers_order') is True and not fa.get('rows_only_in_final') and
+        not fa.get('rows_only_in_draft4') and len(changed) == len(rec_changed) and not unexplained and not two,
+        f'D10.1 Table S12 against draft 4: the same {len(wf)} rows in the same order ({list(w4) == list(wf)}; results '
+        f'part: same ids, numbers, order {fa.get("same_ids_numbers_order")}); Where cells changed {changed} = the '
+        f'results part\'s record {rec_changed} (unexplained {unexplained}); no two-number range {two}')
+    out['locations'] = {'where_cells_changed': changed, 'results_part_where_changed': rec_changed}
+    # (2) the anchor alternatives of the final commit: recorded by the results part, each check passed
+    alts = (pv.get('v8_final_anchor_alternatives') or {}).get('anchors') or {}
+    ck = json.load(open(os.path.join(REPO, rec['parts']['dirs']['results'], 'checks.json'), encoding='utf-8'))
+    alt_checks = [c for c in ck['checks'] if c['id'].startswith('v8_final_anchor_alternative::')]
+    ms = subprocess.run(['git', '-C', os.path.join(REPO, V8D3_MS_CLONE), 'show', f'{V8F_FULL}:main.tex'],
+                        capture_output=True, check=True).stdout.decode('utf-8').split('\n')
+    alt_lines = {old: [i for i, ln in enumerate(ms, 1) if a['anchor'] in ln] for old, a in alts.items()}
+    _ok(len(alts) == 3 and len(alt_checks) == 3 and all(c['ok'] for c in alt_checks) and
+        all(len(v) == 1 and v == alts[k]['lines'] for k, v in alt_lines.items()) and ck['all_ok'] is True,
+        f'D10.2 anchor alternatives at {V8F_REV}: {[(a["anchor"][:50], a["section"], a["lines"]) for a in alts.values()]}'
+        f'; results-part checks {[(c["id"][:60], c["ok"]) for c in alt_checks]}; each once in git show '
+        f'{V8F_REV}:main.tex {alt_lines}; results part all checks ok {ck["all_ok"]} ({ck["n_ok"]}/{ck["n_checks"]})')
+    out['anchor_alternatives'] = {'recorded': alts, 'checks': alt_checks, 'lines_git_show': alt_lines}
+    # (3) numeric diff draft 4 -> final: every CSV cell; every number of the TeX outside the S12 Where cells
+    words = {w0: w1 for a in alts.values() for w0, w1 in a['written'].items()}
+    csv_diff = []
+    for n in sorted(set(n for n in mem4 if n.endswith('.csv')) | set(zcsv)):
+        if n not in mem4 or n not in zcsv:
+            csv_diff.append([n, 'file only in one build'])
+            continue
+        h4, a4_, _ = read_csv(mem4[n])
+        hf, af_, _ = read_csv(zcsv[n])
+        if h4 != hf or len(a4_) != len(af_):
+            csv_diff.append([n, 'shape', [len(h4), len(a4_)], [len(hf), len(af_)]])
+            continue
+        for i, (x, y) in enumerate(zip(a4_, af_)):
+            for c in h4:
+                if x[c] != y[c]:
+                    kind = 'text' if c in ('where_in_paper', 'written_in_paper') else 'numeric' if \
+                        v8d_float(x[c]) is not None or v8d_float(y[c]) is not None else 'text'
+                    csv_diff.append([n, i, x.get('no') or x.get('row') or '', c, kind, x[c], y[c]])
+    num_cells = [d for d in csv_diff if len(d) > 4 and d[4] == 'numeric']
+    text_cells = [d for d in csv_diff if len(d) > 4 and d[4] == 'text']
+    def explained(d):
+        return d[0] == 'S8_pairwise_comparisons.csv' and (
+            (d[3] == 'where_in_paper' and d[6] == wf.get(d[2]) and id_of.get(d[2]) in rec_changed) or
+            (d[3] == 'written_in_paper' and d[6].split('; ') == [words.get(w, w) for w in d[5].split('; ')]))
+    text_bad = [d for d in text_cells if not explained(d)]
+    tok = re.compile(r'(?<![A-Za-z])\d+(?:[.,]\d+)*')
+
+    def strip(t):
+        return '\n'.join(' & '.join(ln.split(' & ')[:-1]) if re.match(r'^D\d+ & ', ln) else ln for ln in t.splitlines())
+    tex_diff = {}
+    for f in sorted(set(tex4) | set(texf)):
+        a, b = tok.findall(strip(tex4.get(f, ''))), tok.findall(strip(texf.get(f, '')))
+        if a != b:
+            sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+            tex_diff[f] = [[op, a[i1:i2], b[j1:j2]] for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal']
+    same_tex = {f: tex4.get(f) == texf.get(f) for f in sorted(set(tex4) | set(texf))}
+    l4, lf = tex4['s8.tex'].splitlines(), texf['s8.tex'].splitlines()
+    s8_lines = [[x, y] for x, y in zip(l4, lf) if x != y]
+    s8_ok = len(l4) == len(lf) and all(
+        (x.rsplit(' & ', 1)[0] == y.rsplit(' & ', 1)[0] and re.match(r'^D\d+ & ', x)) or
+        (V8F_CAPTION in x and y == x.replace(' ' + V8F_CAPTION, '').replace(V8F_CAPTION + ' ', '').replace(
+            V8F_CAPTION, '')) for x, y in s8_lines)
+    caption_lines = [p for p in s8_lines if V8F_CAPTION in p[0]]
+    rd4, rdf = mem4['README.md'].decode('utf-8'), members['README.md'].decode('utf-8')
+    rd_diff = [ln for ln in difflib.unified_diff(rd4.splitlines(), rdf.splitlines(), lineterm='', n=0)
+               if ln[:1] in '+-' and not ln.startswith(('+++', '---'))]
+    rd_ok = rd_diff == ['-' + V8F_README[0], '+' + V8F_README[1]]
+    same_other = {n: mem4.get(n) == members.get(n) for n in sorted(set(mem4) | set(members))
+                  if n not in ('S8_pairwise_comparisons.csv', 'SHA256SUMS.txt', 'README.md')}
+    s8_csv_same = mem4['S8_pairwise_comparisons.csv'] == members['S8_pairwise_comparisons.csv']
+    map_ok = sorted((x['kind'], x['number'], x['label']) for x in rec4['map']) == \
+        sorted((x['kind'], x['number'], x['label']) for x in rec['map'])
+    _ok(not num_cells and not [d for d in csv_diff if len(d) <= 4] and not text_bad and not tex_diff and map_ok and
+        s8_ok and len(caption_lines) == 1 and all(v for f, v in same_tex.items() if f != 's8.tex') and rd_ok and
+        all(same_other.values()) and V8F_CAPTION not in texf['s8.tex'],
+        f'D10.3 numeric diff draft 4 -> final: {len(num_cells)} numeric CSV cells changed; {len(text_cells)} text '
+        f'cells changed {[d[2:4] + d[5:] for d in text_cells]} (outside S8 Where / written-as-recorded: {text_bad}); '
+        f'TeX number changes outside the Where cells {tex_diff}; s8.tex lines changed only in the Where cell or by the '
+        f'removed caption sentence {s8_ok} ({len(s8_lines)} lines, caption {len(caption_lines)}); TeX identical except '
+        f's8.tex {[f for f, v in same_tex.items() if not v]}; README only the "(provisional)" line {rd_ok} {rd_diff}; '
+        f'every other zip member identical {all(same_other.values())} (S8 CSV identical {s8_csv_same}); the same '
+        f'number for every label {map_ok}; pages {rec4["pdf"]["pages"]} -> {rec["pdf"]["pages"]}')
+    out['numeric_diff'] = {'csv_numeric_cells_changed': num_cells, 'csv_text_cells_changed': text_cells,
+                           'csv_text_cells_not_explained': text_bad, 'csv_other': [d for d in csv_diff if len(d) <= 4],
+                           'tex_number_changes': tex_diff, 'tex_identical': same_tex, 's8_changed_lines': s8_lines,
+                           'readme_diff': rd_diff, 'map_identical': map_ok, 'zip_members_identical': same_other,
+                           'pages': [rec4['pdf']['pages'], rec['pdf']['pages']]}
+    # D10.0 controls, in memory: a planted numeric CSV change, a planted written word, a planted Where change
+    planted_num = dict(s8f[0], difference=repr(float(s8f[0]['difference']) + 1.0))
+    r20 = [r for r in s8f if r['written_in_paper'].endswith('undetermined')][:1]
+    p_word = ['S8_pairwise_comparisons.csv', 0, r20[0]['no'] if r20 else 'D20', 'written_in_paper', 'text',
+              r20[0]['written_in_paper'].replace('undetermined', 'unresolved') if r20 else 'unresolved',
+              r20[0]['written_in_paper'].replace('undetermined', 'resolved') if r20 else 'resolved']
+    p_where = ['S8_pairwise_comparisons.csv', 1, 'D2', 'where_in_paper', 'text', wf.get('D2'), (wf.get('D2') or '') +
+               '; 4.7']
+    ctl = {'planted S8 difference + 1 classed numeric': v8d_float(planted_num['difference']) is not None and
+           planted_num['difference'] != s8f[0]['difference'],
+           'planted written word (undetermined -> resolved) not explained': not explained(p_word),
+           'planted Where change (D2 + 4.7) not explained': not explained(p_where),
+           'the recorded written change explained': bool(r20) and explained(
+               ['S8_pairwise_comparisons.csv', 0, r20[0]['no'], 'written_in_paper', 'text',
+                r20[0]['written_in_paper'].replace('undetermined', 'unresolved'), r20[0]['written_in_paper']])}
+    _ok(all(ctl.values()), f'D10.0 controls (in memory): {ctl}')
+    out['controls'] = ctl
+    # (4) the v7 -> v8 location map: its file = the record; v8_no <-> v7_no = the draft-4 map and the draft-1 map
+    lm = rec.get('v8', {}).get('location_map') or {}
+    lm_b = v8d_file(lm.get('path', '')) if lm.get('path') else None
+    lm_rows = list(csv.DictReader(io.StringIO(lm_b.decode('utf-8')))) if lm_b else []
+    refs = {}
+    for name, path in (('draft4', V8F_LOCMAP_DRAFT4), ('draft1', V8D4_LOCMAP_DRAFT1)):
+        with open(os.path.join(REPO, path), encoding='utf-8') as h:
+            refs[name] = {r['v8_no']: r['v7_no'] for r in csv.DictReader(h) if r.get('status', '') != 'dropped'}
+    mine = {r['v8_no']: r['v7_no'] for r in lm_rows if r['status'] != 'dropped'}
+    with open(os.path.join(REPO, V8F_LOCMAP_DRAFT4), encoding='utf-8') as h:
+        d4rows = list(csv.DictReader(h))
+    dropped = sorted((r['v7_no'], r['id']) for r in lm_rows if r['status'] == 'dropped')
+    dropped4 = sorted((r['v7_no'], r['id']) for r in d4rows if r['status'] == 'dropped')
+    s8w = {r['no']: r['where_in_paper'] for r in s8f}
+    wcol = [c for c in (lm_rows[0].keys() if lm_rows else []) if c.startswith('v8_where_')]
+    w_bad = [r['v8_no'] for r in lm_rows if r['status'] != 'dropped' and wcol and r[wcol[0]] != s8w.get(r['v8_no'])]
+    lm_ok = (lm_b is not None and _sha(lm_b) == lm.get('sha256') and mine == refs['draft4'] and
+             mine == refs['draft1'] and dropped == dropped4 and len(lm_rows) == len(d4rows) and not w_bad and
+             [(r['v8_no'], r['v7_no']) for r in lm_rows if r['status'] != 'dropped'] ==
+             [(r['no'], r['v7_no']) for r in s8f] and wcol == [f'v8_where_{V8F_REV}'])
+    _ok(lm_ok, f'D10.4 location map {lm.get("path")}: sha256 = record; {len(lm_rows)} rows '
+               f'({ {k: sum(r["status"] == k for r in lm_rows) for k in ("carried", "new", "dropped")} }); v8_no <-> '
+               f'v7_no = the draft-4 map {V8F_LOCMAP_DRAFT4} ({mine == refs["draft4"]}) and the draft-1 map '
+               f'({mine == refs["draft1"]}); dropped = draft 4 {dropped == dropped4} {dropped}; = S8 no / v7_no; v8 '
+               f'locations = S8 where_in_paper {w_bad[:5]}; column {wcol}')
+    out['location_map'] = {'path': lm.get('path'), 'sha256': _sha(lm_b) if lm_b else None, 'rows': len(lm_rows),
+                           'v8_v7_equal_to_draft4_map': mine == refs['draft4'],
+                           'v8_v7_equal_to_draft1_map': mine == refs['draft1'],
+                           'differences_draft4': sorted([k, refs['draft4'].get(k), mine.get(k)]
+                                                        for k in set(refs['draft4']) | set(mine)
+                                                        if refs['draft4'].get(k) != mine.get(k)),
+                           'dropped': dropped}
+    # (5) predecessor v7; drafts 1-4 named as superseded drafts
+    sd = {d['draft']: d for d in rec.get('superseded_drafts', [])}
+    sd_bad = []
+    for k, (dd, pre) in V8F_SUPERSEDED.items():
+        d = sd.get(k)
+        if d is None:
+            sd_bad.append([k, 'missing'])
+            continue
+        r0 = json.load(open(os.path.join(REPO, dd, os.path.basename(d['record'])), encoding='utf-8'))
+        z0 = _sha(open(os.path.join(REPO, dd, r0['zip']['name']), 'rb').read())
+        p0 = _sha(open(os.path.join(REPO, dd, r0['pdf']['name']), 'rb').read())
+        if not (d['dir'] == dd and d['zip_sha256'] == z0 == r0['zip']['sha256'] and z0.startswith(pre) and
+                d['pdf_sha256'] == p0 == r0['pdf']['sha256'] and d['zip'] == r0['zip']['name']):
+            sd_bad.append([k, d, z0, p0])
+    pred_ok = rec['predecessor'].get('version') == 7 and rec['predecessor'] == rec4['predecessor']
+    _ok(pred_ok and not sd_bad and sorted(sd) == [1, 2, 3, 4] and rec['v8'].get('superseded_drafts') ==
+        rec.get('superseded_drafts'),
+        f'D10.5 predecessor v7 ({rec["predecessor"].get("zip")}), as draft 4; superseded drafts '
+        f'{ {k: (d["dir"], d["zip_sha256"][:8], d["pdf_sha256"][:8]) for k, d in sd.items()} } = the files {sd_bad}')
+    out['superseded'] = {'predecessor': rec['predecessor'], 'superseded_drafts': rec.get('superseded_drafts'),
+                         'faults': sd_bad}
+    # (6) the final status and commit
+    fi = rec.get('final') or {}
+    st_ok = (rec.get('location_column_status') == V8F_STATUS and rec.get('draft') is False and
+             pv['v8']['manuscript_rev'] == V8F_REV and pv['v8'].get('draft') == 'final' and
+             pv['s8_where_numbered_v8']['status'] == V8F_STATUS and pv['s8_where_numbered_v8']['rev'] == V8F_REV and
+             (pv['v8'].get('final') or {}).get('commit_full') == V8F_FULL and fi.get('manuscript_commit_full') ==
+             V8F_FULL and fi.get('manuscript_rev') == V8F_REV and V8F_CAPTION not in texf['s8.tex'] and
+             'provisional' not in texf['s8.tex'] and 'provisional' not in rdf)
+    _ok(st_ok, f'D10.6 locations at {V8F_REV} ({V8F_FULL}), status {V8F_STATUS!r} in the record, the results '
+               f'provenance (draft "final") and the S12 caption; draft False; no "provisional" in s8.tex or the README')
+    out['status'] = {'record': rec.get('location_column_status'), 'results_rev': pv['v8']['manuscript_rev'],
+                     'results_draft': pv['v8'].get('draft'), 'final': fi}
+    return out
+
+
 def main_v8_draft(args):
     sdir = os.path.join(REPO, args.supplement_dir) if not os.path.isabs(args.supplement_dir) else args.supplement_dir
     odir = args.out_dir or sdir
@@ -2169,7 +2379,8 @@ def main_v8_draft(args):
     res = {'stage': 'P5.15 S56 W-v8a: supplement v8 draft verifier (zero solves)' if V8D_DRAFT == 1 else
                     'P5.15 S56 W-v8c: supplement v8 draft 2 verifier (zero solves)' if V8D_DRAFT == 2 else
                     'P5.15 S56 W-v8e: supplement v8 draft 3 verifier (zero solves)' if V8D_DRAFT == 3 else
-                    'P5.15 S56 W-v8f: supplement v8 draft 4 verifier (zero solves)',
+                    'P5.15 S56 W-v8f: supplement v8 draft 4 verifier (zero solves)' if V8D_DRAFT == 4 else
+                    'P5.15 S56 W-v8g: supplement v8 FINAL verifier (zero solves)',
            'supplement_dir': sdir if os.path.isabs(args.supplement_dir) else args.supplement_dir}
     # D0
     rec = json.load(open(os.path.join(sdir, V8D_RECORD), encoding='utf-8'))
@@ -2189,7 +2400,7 @@ def main_v8_draft(args):
         f'D0 zip {rec["zip"]["name"]} sha256 = record; {len(members)} entries sorted, dated, 0644, stored; SHA256SUMS '
         f'and the record inventory = the entries')
     _ok(not files_bad, f'D0 every file of the record present with its sha256 ({len(rec["files"])} files) {files_bad}')
-    _ok(rec.get('location_column_status') == V8D_STATUS and rec.get('draft') is True,
+    _ok(rec.get('location_column_status') == V8D_STATUS and rec.get('draft') is (V8D_DRAFT != 'final'),
         f'D0 record: location_column_status = {rec.get("location_column_status")!r}; draft {rec.get("draft")}')
     res['D0'] = {'zip': rec['zip']['name'], 'zip_sha256': _sha(zb), 'entries': sorted(members),
                  'files_bad': files_bad, 'location_column_status': rec.get('location_column_status')}
@@ -2392,7 +2603,7 @@ def main_v8_draft(args):
     sign = {f: opens_with_sign(t) for f, t in frag.items()}
     s8t = frag['s8.tex']
     s8_ok = ('resolved means' in s8t and 'not significant' in s8t and '(indistinguishable)' in s8t and
-             '(unresolved)' in s8t and 'The locations in the paper are provisional.' in s8t)
+             '(unresolved)' in s8t and ('The locations in the paper are provisional.' in s8t) is (V8D_DRAFT != 'final'))
     s9t = frag['s9.tex']
     s9_ok = V8D_B3_NOTE in s9t and all(v in s9t for v in V8D_NO_CREDIT) and '0.75$\\times$' in s9t
     _, b3, _ = read_csv(zcsv['S9_savings_by_period_and_season.csv'])
@@ -2418,6 +2629,8 @@ def main_v8_draft(args):
         res['D8'] = v8d3_against_draft2(sdir, rec, members, zcsv, prov, res)
     if V8D_DRAFT == 4:      # draft 4: D9 against draft 3 (draft 3 passed D8 against draft 2)
         res['D9'] = v8d4_against_draft3(sdir, rec, members, zcsv, prov, res)
+    if V8D_DRAFT == 'final':    # final: D10 against draft 4 (draft 4 passed D9 against draft 3)
+        res['D10'] = v8_final_against_draft4(sdir, rec, members, zcsv, prov, res)
     g_fail = GUARD.verify(0) + A.GUARD.verify(0)
     _ok(not g_fail and not any(PICKLE_COUNTS.values()) and not any(A.PICKLE_COUNTS.values()),
         f'guards: {GUARD.counts} / W180a {A.GUARD.counts}; pickle {PICKLE_COUNTS} / {A.PICKLE_COUNTS}')
@@ -2450,8 +2663,20 @@ def main():
     ap.add_argument('--v8-draft4', action='store_true',
                     help=f'verify the supplement v8 draft 4 (checks D0-D6 and D9 against draft 3); --supplement-dir '
                          f'defaults to {V8D4_DIR}')
+    ap.add_argument('--v8-final', action='store_true',
+                    help=f'verify the FINAL supplement v8 at Overleaf {V8F_REV} (checks D0-D6 with the final status and '
+                         f'D10 against draft 4); --supplement-dir defaults to {V8F_DIR}')
     args = ap.parse_args()
     global V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS, V8D_RESULT
+    if args.v8_final:
+        if args.v8_draft or args.v8_draft2 or args.v8_draft3 or args.v8_draft4:
+            _log('refused: --v8-final excludes --v8-draft, --v8-draft2, --v8-draft3 and --v8-draft4')
+            return 1
+        V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS = 'final', V8F_RECORD, V8F_STATUS, V8D2_TERMS
+        V8D_RESULT = 'verify_supplement_v8_final_result.json'
+        if args.supplement_dir == os.path.join(MR, 'supplement'):
+            args.supplement_dir = V8F_DIR
+        return main_v8_draft(args)
     if args.v8_draft4:
         if args.v8_draft or args.v8_draft2 or args.v8_draft3:
             _log('refused: --v8-draft4 excludes --v8-draft, --v8-draft2 and --v8-draft3')
