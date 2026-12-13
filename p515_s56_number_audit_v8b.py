@@ -21,6 +21,9 @@ What changed against p515_s56_number_audit_v8.py (b55d2c51; that script and its 
     on the two no-credit S9 pairs (Planner ruling on W-v8b), the S8 row set equal to the location map;
   * positive controls (extended): planted numeric change in main.tex and in s9.tex, planted class-word change,
     deleted anchor, moved anchor -- each compared with the run item by item.
+W-v8f (Planner rulings on the dry run 6b5afa2f), extended scope only (--b55d2c51 unchanged): MS.4.5.gb ("about 15 GB")
+  in binary units, GiB = 2^30 B, the unit of the paper's "32 GB" (record sp_rss_gib_mean); --locmap may be the
+  build's v7 -> v8 map s12_location_map_v7_to_v8.csv, whose dropped v7 rows (no v8 number) are not S8 rows.
 
 Independence. The audit does NOT read the supplement's verifier (manuscript_review/verify_supplement.py), its writers
 (supp6_*.py, gen_supplement.py) or the supplement record JSON. Every audited value is recomputed here from the primary
@@ -1306,6 +1309,9 @@ def build_records():
     er_rss = [J(f"{e['dir']}/evaluation_record.json")['peak_rss']['child_python_process_ru_maxrss'] for e in (spx, sp5, sp7)]
     put('sp_rss_gb_mean', sum(er_rss) / 3 / 1e9, [dict(e['er_src'], key='/peak_rss/child_python_process_ru_maxrss')
                                                    for e in (spx, sp5, sp7)])
+    if CFG['scope'] != 'b55d2c51':      # W-v8f (Planner ruling on the dry run): the same mean in GiB (2^30 B)
+        put('sp_rss_gib_mean', sum(er_rss) / 3 / 2 ** 30,
+            [dict(e['er_src'], key='/peak_rss/child_python_process_ru_maxrss (/2^30)') for e in (spx, sp5, sp7)])
     summary['sp_rss_bytes_evaluation_record'] = er_rss
     summary['sp_rss_wait4'] = rss
     # ---- reference unit aging (Table C.5)
@@ -1888,8 +1894,13 @@ def audit_manuscript(M, R, V, S):
           S('ev_max_parallel'), 'max evaluations per EV launch record (launched concurrently) == 5')
     a('sec4', 'MS.4.5.sphmin', '4.5: scenario-set hours, low', 'An evaluation under the full scenario set takes ', 0, 'sp_child_h_min', scale=1, nd=0)
     a('sec4', 'MS.4.5.sphmax', '4.5: scenario-set hours, high', 'An evaluation under the full scenario set takes ', 1, 'sp_child_h_max', scale=1, nd=0)
-    a('sec4', 'MS.4.5.gb', '4.5: scenario-set memory (about, GB)', 'uses about ', 0, 'sp_rss_gb_mean', scale=1,
-      note='mean child peak RSS over the three SP evaluations in GB (1e9 B); in GiB the same is 15.3')
+    if CFG['scope'] == 'b55d2c51':      # the b55d2c51 audit (0094530, "16 GB"): decimal GB, reproduced bitwise
+        a('sec4', 'MS.4.5.gb', '4.5: scenario-set memory (about, GB)', 'uses about ', 0, 'sp_rss_gb_mean', scale=1,
+          note='mean child peak RSS over the three SP evaluations in GB (1e9 B); in GiB the same is 15.3')
+    else:       # W-v8f (Planner ruling on the dry run 6b5afa2f): binary units, as the paper's "32 GB" (32 GiB machine)
+        a('sec4', 'MS.4.5.gb', '4.5: scenario-set memory (about, GB = GiB)', 'uses about ', 0, 'sp_rss_gib_mean',
+          scale=1, note='unit: GiB (2^30 B), the unit of the paper\'s "32 GB" (hw.memsize 34,359,738,368 B = 32 GiB); '
+                        'mean child peak RSS over the three SP evaluations = 16.455e9 B = 15.3 GiB (16.5 GB decimal)')
     for j, (rn, exp) in enumerate((('cal_rel_A', -7), ('cal_rel_B', -6))):
         with anchor_block(O, M, 'sec4', f'MS.4.5.rel{j}', f'4.5: coordinated vs centralized relative difference {j + 1}'):
             anchor = 'relative differences of $' if j == 0 else 'relative differences of $2\\times10^{-7}$ and $'
@@ -2338,7 +2349,8 @@ def audit_s8(D, R, V, S, rec):
         # the location map must describe this supplement: its v8 row numbers = the D-rows of s8.tex
         rows_tex = sorted(set(re.findall(r'(?m)^(D\d+) & ', D.text)), key=lambda x: int(x[1:]))
         with open(locmap) as f:
-            rows_map = sorted({r['v8_no'] for r in csv.DictReader(f)}, key=lambda x: int(x[1:]))
+            # W-v8f: the build's v7 -> v8 map also lists the dropped v7 rows (status dropped, no v8 number)
+            rows_map = sorted({r['v8_no'] for r in csv.DictReader(f) if r['v8_no']}, key=lambda x: int(x[1:]))
         ITEMS.append({'id': 'S8.rowset', 'object': O, 'region': 's8', 'location': 'S8 rows (D-numbers) vs the location map',
                       'line': None, 'text_value': f'{len(rows_tex)} rows {rows_tex[0]}..{rows_tex[-1]}',
                       'record_value': f'{len(rows_map)} rows in {locmap}', 'sources': [src(locmap, 'v8_no')],
