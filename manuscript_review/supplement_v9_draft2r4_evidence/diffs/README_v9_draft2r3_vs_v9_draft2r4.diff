@@ -1,0 +1,34 @@
+--- v9_draft2r3/SRP1_supplement_v9_draft2r3_3c42c8a2.zip/README.md
++++ v9_draft2r4/SRP1_supplement_v9_draft2r4_13bf937b.zip/README.md
+@@ -30,7 +30,7 @@
+ | S6 Investment Screening and Initialization | `S6_screening_base_prices.csv` | 23 | 18 | Table S8 |
+ | S6 Investment Screening and Initialization | `S6_screening_half_base_prices.csv` | 23 | 18 | Table S7 |
+ | S7 Investment Evaluation Results | `S7_evaluation_record.csv` | 73 | 34 | Tables S9, S10, S11 |
+-| S8 Investment Comparisons and Numerical Assessment | `S8_pairwise_comparisons.csv` | 100 | 21 | Tables S12, S17 |
++| S8 Investment Comparisons and Numerical Assessment | `S8_pairwise_comparisons.csv` | 100 | 20 | Tables S12, S17 |
+ | S9 Selected plan: operation, savings and aging | `S9_aging_selected_plan.csv` | 5 | 21 | Table S15 |
+ | S9 Selected plan: operation, savings and aging | `S9_aging_selected_plan_pairs.csv` | 6 | 8 | Table S16 |
+ | S9 Selected plan: operation, savings and aging | `S9_displaced_flexibility.csv` | 96 | 12 | Figures S17, S18, S19, S20 |
+@@ -450,12 +450,11 @@
+ 
+ ### `S8_pairwise_comparisons.csv`
+ 
+-Section S8 (Investment Comparisons and Numerical Assessment); shown in: Tables S12, S17. Every difference reported in the paper: operands, value from the records, resolution terms and class. Each comparison is assigned a unique identifier (D1–D100) that is used consistently throughout the supplementary material and accompanying data files. The column paper_status states how the revised article (43f4a56) reports each value: reported (the article prints the value at the precision shown, or prints the statement; written_in_paper lists the items as printed), derived (the article does not print the value, but it follows from quantities or a statement the article prints; written_in_paper lists those printed items) or supplement_only (the value is printed only in this supplementary material; written_in_paper is empty). Every item of written_in_paper was checked against the text of the revised article (43f4a56) at the locations of where_in_paper. 100 rows, 21 columns.
++Section S8 (Investment Comparisons and Numerical Assessment); shown in: Tables S12, S17. Every difference reported in the paper or in this supplement: operands, value from the records, resolution terms and class. Each comparison is assigned a unique identifier (D1–D100) that is used consistently throughout the supplementary material and accompanying data files. The column paper_status states how the revised article (43f4a56) reports each value: reported (the article prints the value at the precision shown, or prints the statement; written_in_paper lists the items as printed), derived (the article does not print the value, but it follows from quantities or a statement the article prints; written_in_paper lists those printed items) or supplement_only (the value is printed only in this supplementary material; written_in_paper is empty). Every item of written_in_paper was checked against the text of the revised article (43f4a56) at the locations of where_in_paper. 100 rows, 20 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+ | `no` |  | comparison number. Each comparison is assigned a unique identifier (D1–D100) that is used consistently throughout the supplementary material and accompanying data files. |
+-| `v7_no` |  | number of the same comparison in the previous version of this table (new: added in this version) |
+ | `comparison` |  | what is compared (first minus second) |
+ | `model` |  | model of the evaluations |
+ | `record_price_multiplier` |  | record identifier of the flexibility-price level, kept to match each row to its evaluation record; the level it denotes is the column price_level (lookup: 1.0 = 0.5x, 1.5 = 0.75x, 2.0 = 1x, 3.0 = 1.5x; see Conventions) |
+@@ -463,7 +462,7 @@
+ | `operands` |  | rows of the evaluation record (E-numbers) or the table of Section S5 |
+ | `difference` |  | difference as computed from the records, full precision (unit in difference_unit); for a plan against no storage it is dF = F(x) - F(no storage), the negative of the net saving of the paper |
+ | `difference_unit` |  | unit of the difference |
+-| `relative_pct` | % | the difference as a percentage, where the paper states it so (reference named in the comparison) |
++| `relative_pct` | % | the difference as a percentage of the reference named in the comparison; for the operating-cost rows of the selected plan under two aging settings (D2, D42, D43) it is the reduction of the operating savings caused by aging, as a percentage of the savings without aging |
+ | `written_in_paper` |  | the items printed in the revised article (43f4a56) for this comparison, separated by "; " (numbers and words as printed, LaTeX markup removed), found at the locations of where_in_paper: with paper_status reported, the value or statement as printed; with derived, the printed quantities or statement from which the value follows; empty with supplement_only |
+ | `where_in_paper` |  | related result in the paper, as in the last column of Table S12 ("Related result"): sections, tables or appendices of the paper, or the supporting data of this supplement, where a related result is reported, possibly rounded or aggregated; it points to related results and is not an exhaustive index of every place where the paper uses the comparison |
+ | `V_pair_eur` | EUR | numerical variation V of the pair (EUR), expected-profile settled pairs |
