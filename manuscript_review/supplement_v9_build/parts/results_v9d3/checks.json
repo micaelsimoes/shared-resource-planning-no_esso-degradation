@@ -1,0 +1,576 @@
+{
+ "all_ok": true,
+ "checks": [
+  {
+   "check": "every file of manuscript_review/supplement_v9_build/parts/results_v9d2r4 (31) is committed and clean",
+   "detail": [],
+   "id": "v9d3_source_committed_clean",
+   "ok": true
+  },
+  {
+   "check": "manuscript_review/supplement_v9_build/parts/results_v9d2r4/checks.json all_ok, revision 4",
+   "detail": {
+    "all_ok": true,
+    "n_checks": 192,
+    "n_ok": 192
+   },
+   "id": "v9d3_source_checks_all_ok",
+   "ok": true
+  },
+  {
+   "check": "the revision-4 part holds 15 results CSVs and neither new one",
+   "detail": [
+    "S5_centralized_cost_check.csv",
+    "S5_coordination_benchmark_networks.csv",
+    "S5_coordination_benchmark_starts.csv",
+    "S6_screening_base_prices.csv",
+    "S6_screening_half_base_prices.csv",
+    "S7_evaluation_record.csv",
+    "S8_pairwise_comparisons.csv",
+    "S9_aging_selected_plan.csv",
+    "S9_aging_selected_plan_pairs.csv",
+    "S9_displaced_flexibility.csv",
+    "S9_displaced_flexibility_daily.csv",
+    "S9_dn_savings_by_network.csv",
+    "S9_savings_by_period_and_season.csv",
+    "S9_soh_selected_unit.csv",
+    "S9_unit_operation.csv"
+   ],
+   "id": "v9d3_source_csv_set",
+   "ok": true
+  },
+  {
+   "check": "manuscript_review/supplement_v9_proposals/JES_S9_proposal.zip: sha256 = 6cc52da00d79..., committed and clean; the members read here have their recorded sha256",
+   "detail": {
+    "S9_adn7_interaction_2030_summer.csv": "5eba7918b3150df379e25272228ef7ade6aca18759d7063a45731b0bceb2474f",
+    "S9_tn_generation_2030_summer.csv": "881f5ee334d8f62c590b5dd0324463cada89463b3acf48ae7380c796e2c2d690",
+    "s9.tex": "53d0bf378852d6688558ad5999b4f2769987cfd3e7efb31fd3576290747dd9d4"
+   },
+   "id": "v9d3_proposal_sha256",
+   "ok": true
+  },
+  {
+   "check": "five table environments in the proposal and in revision 4, same labels, same order",
+   "detail": [
+    [
+     "tab:supp-savings-period-season",
+     "tab:supp-savings-network",
+     "tab:supp-aging-selected",
+     "tab:supp-aging-selected-pairs",
+     "tab:supp-075"
+    ],
+    [
+     "tab:supp-savings-period-season",
+     "tab:supp-savings-network",
+     "tab:supp-aging-selected",
+     "tab:supp-aging-selected-pairs",
+     "tab:supp-075"
+    ]
+   ],
+   "id": "v9d3_tables_five",
+   "ok": true
+  },
+  {
+   "check": "tab:supp-savings-period-season: the revision-4 environment with the proposal's caption = the proposal's environment (table body, label and layout unchanged)",
+   "detail": null,
+   "id": "v9d3_table_body::tab:supp-savings-period-season",
+   "ok": true
+  },
+  {
+   "check": "tab:supp-savings-network: the revision-4 environment with the proposal's caption = the proposal's environment (table body, label and layout unchanged)",
+   "detail": null,
+   "id": "v9d3_table_body::tab:supp-savings-network",
+   "ok": true
+  },
+  {
+   "check": "tab:supp-aging-selected: the revision-4 environment with the proposal's caption = the proposal's environment (table body, label and layout unchanged)",
+   "detail": null,
+   "id": "v9d3_table_body::tab:supp-aging-selected",
+   "ok": true
+  },
+  {
+   "check": "tab:supp-aging-selected-pairs: the revision-4 environment with the proposal's caption = the proposal's environment (table body, label and layout unchanged)",
+   "detail": null,
+   "id": "v9d3_table_body::tab:supp-aging-selected-pairs",
+   "ok": true
+  },
+  {
+   "check": "tab:supp-075: the revision-4 environment with the proposal's caption = the proposal's environment (table body, label and layout unchanged)",
+   "detail": null,
+   "id": "v9d3_table_body::tab:supp-075",
+   "ok": true
+  },
+  {
+   "check": "every tabular body of S9 (Tables S13-S17) byte-identical to revision 4",
+   "detail": null,
+   "id": "v9d3_table_bodies_rev4",
+   "ok": true
+  },
+  {
+   "check": "S3-C1: the declared edit applied exactly once",
+   "detail": 1,
+   "id": "v9d3_edit::S3-C1",
+   "ok": true
+  },
+  {
+   "check": "S3-C2: the declared edit applied exactly once",
+   "detail": 1,
+   "id": "v9d3_edit::S3-C2",
+   "ok": true
+  },
+  {
+   "check": "S3-L1: the declared edit applied exactly once",
+   "detail": 1,
+   "id": "v9d3_edit::S3-L1",
+   "ok": true
+  },
+  {
+   "check": "s9.tex = the proposal's s9.tex with exactly the edits S3-C1, S3-C2 and the layout edit S3-L1 (undoing them gives the proposal byte for byte; S3-C3 restores nothing)",
+   "detail": null,
+   "id": "v9d3_s9_equals_proposal_plus_edits",
+   "ok": true
+  },
+  {
+   "check": "S3-C1: the sentence is revision 4's strict same-plan sentence (once there), and it occurs once in s9.tex; no non-strict form",
+   "detail": 1,
+   "id": "v9d3_c1_sentence_from_rev4",
+   "ok": true
+  },
+  {
+   "check": "S3-C1 precondition: s8.tex states no numeric same-plan threshold (only the general margin 7-13 kEUR and the same-plan meaning of \"resolved\")",
+   "detail": [],
+   "id": "v9d3_c1_s8_has_no_same_plan_threshold",
+   "ok": true
+  },
+  {
+   "check": "the nine figure files of revision 4 are each included once; the eight grid figures with width=\\linewidth only, the SoH figure with width=0.8\\textwidth (as in revision 4)",
+   "detail": [
+    [
+     "width=\\linewidth",
+     "fig_b1_unit_operation_Spring.pdf"
+    ],
+    [
+     "width=\\linewidth",
+     "fig_b1_unit_operation_Summer.pdf"
+    ],
+    [
+     "width=\\linewidth",
+     "fig_b1_unit_operation_Autumn.pdf"
+    ],
+    [
+     "width=\\linewidth",
+     "fig_b1_unit_operation_Winter.pdf"
+    ],
+    [
+     "width=\\linewidth",
+     "fig_b2_displaced_flexibility_total_Spring.pdf"
+    ],
+    [
+     "width=\\linewidth",
+     "fig_b2_displaced_flexibility_total_Summer.pdf"
+    ],
+    [
+     "width=\\linewidth",
+     "fig_b2_displaced_flexibility_total_Autumn.pdf"
+    ],
+    [
+     "width=\\linewidth",
+     "fig_b2_displaced_flexibility_total_Winter.pdf"
+    ],
+    [
+     "width=0.8\\textwidth",
+     "fig_soh_selected_unit_n5.pdf"
+    ]
+   ],
+   "id": "v9d3_figures",
+   "ok": true
+  },
+  {
+   "check": "two 2 x 2 grids: eight minipages of 0.45\\textwidth, a 0.025\\textwidth gap after each left column (four), each figure environment centred",
+   "detail": {
+    "gaps": [
+     "0.025",
+     "0.025",
+     "0.025",
+     "0.025"
+    ],
+    "minipages": [
+     "0.45",
+     "0.45",
+     "0.45",
+     "0.45",
+     "0.45",
+     "0.45",
+     "0.45",
+     "0.45"
+    ]
+   },
+   "id": "v9d3_grid_geometry",
+   "ok": true
+  },
+  {
+   "check": "the labels of s9.tex = revision 4's, in the same order (each figure keeps its own caption and label)",
+   "detail": [
+    "sec:supp-selected-plan",
+    "fig:supp-unit-operation-spring",
+    "fig:supp-unit-operation-summer",
+    "fig:supp-unit-operation-autumn",
+    "fig:supp-unit-operation-winter",
+    "fig:supp-displaced-spring",
+    "fig:supp-displaced-summer",
+    "fig:supp-displaced-autumn",
+    "fig:supp-displaced-winter",
+    "tab:supp-savings-period-season",
+    "tab:supp-savings-network",
+    "tab:supp-aging-selected",
+    "tab:supp-aging-selected-pairs",
+    "fig:supp-soh-selected",
+    "tab:supp-075"
+   ],
+   "id": "v9d3_labels",
+   "ok": true
+  },
+  {
+   "check": "main.tex at 43f4a56: Section 4.2 is \"Shared ESS Investment and Operational Benefits\" and holds the figures fig:res_adn7_interaction and fig:res_unit_operation (summer and winter) and the times 07:00--08:00 and 20:00--21:00",
+   "detail": [
+    [
+     "1",
+     "Introduction",
+     363,
+     421
+    ],
+    [
+     "2",
+     "Shared ESS Planning Framework",
+     422,
+     439
+    ],
+    [
+     "2.1",
+     "Investment Formulation",
+     440,
+     773
+    ],
+    [
+     "2.2",
+     "Operational Problem",
+     774,
+     1054
+    ],
+    [
+     "2.3",
+     "Solution and Evaluation Procedure",
+     1055,
+     1129
+    ],
+    [
+     "3",
+     "Case Study",
+     1130,
+     1144
+    ],
+    [
+     "3.1",
+     "Test System and Operating Assumptions",
+     1145,
+     1195
+    ],
+    [
+     "3.2",
+     "Shared ESS Characteristics and Investment Assumptions",
+     1196,
+     1268
+    ],
+    [
+     "3.3",
+     "Experimental Design and Evaluation",
+     1269,
+     1306
+    ],
+    [
+     "4",
+     "Results",
+     1307,
+     1316
+    ],
+    [
+     "4.1",
+     "Performance of Coordinated Operation Without Storage",
+     1317,
+     1357
+    ],
+    [
+     "4.2",
+     "Shared ESS Investment and Operational Benefits",
+     1358,
+     1434
+    ],
+    [
+     "4.3",
+     "Impact of Battery Degradation on ESS Operation and Investment Value",
+     1435,
+     1503
+    ],
+    [
+     "4.4",
+     "Sensitivity Analysis",
+     1504,
+     1565
+    ],
+    [
+     "4.5",
+     "Computational Performance and Comparison with Centralized AC-OPF",
+     1566,
+     1590
+    ],
+    [
+     "4.6",
+     "Discussion",
+     1591,
+     1621
+    ],
+    [
+     "4.7",
+     "Scope and Limitations",
+     1622,
+     1655
+    ],
+    [
+     "5",
+     "Conclusions",
+     1656,
+     2659
+    ]
+   ],
+   "id": "v9d3_ms_section_4_2",
+   "ok": true
+  },
+  {
+   "check": "no former title of Section 4.2 ('Shared ESS Investment Plan', 'Flexibility Prices and Selected Plan') in s5-s9.tex",
+   "detail": [],
+   "id": "v9d3_old_42_title_absent",
+   "ok": true
+  },
+  {
+   "check": "data/SRP1/Results/P515S56/ms_figures_v5/S9_adn7_interaction_2030_summer.csv: committed and clean, sha256 5eba7918..., = the proposal's copy",
+   "detail": "5eba7918b3150df379e25272228ef7ade6aca18759d7063a45731b0bceb2474f",
+   "id": "v9d3_adn7_bytes",
+   "ok": true
+  },
+  {
+   "check": "the attribution budget and the figure data of ms_figures_v5 are committed and clean",
+   "detail": null,
+   "id": "v9d3_fig5_sources_clean",
+   "ok": true
+  },
+  {
+   "check": "the interaction CSV (24 periods): ESS power = S9_unit_operation.csv (2030 summer, hour = period), the four plotted series of ms_figures_v5 and the attribution budget (1e-8), with - without = each d_ column (1e-8)",
+   "detail": [],
+   "id": "v9d3_adn7_cross_checks",
+   "ok": true
+  },
+  {
+   "check": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/results/SRP1_distributed_terminal.xlsx: present, sha256 ac4e3b53...",
+   "detail": "ac4e3b53e7de8ee1f2d9742c16d1d4bce161cafaf9c74589c8a712ee78647fd0",
+   "id": "v9d3_workbook_sha::no_storage",
+   "ok": true
+  },
+  {
+   "check": "no_storage: Generation rows 2030 Summer TSO Pg Expected Conventional = generators 1, 2, 3",
+   "detail": [
+    1,
+    2,
+    3
+   ],
+   "id": "v9d3_workbook_rows::no_storage",
+   "ok": true
+  },
+  {
+   "check": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/results/SRP1_distributed_terminal.xlsx: present, sha256 1897bdb7...",
+   "detail": "1897bdb731b26bdf33c2af0f3e2dc8edede8450f66f5006ffee5837bb19024c5",
+   "id": "v9d3_workbook_sha::with_unit",
+   "ok": true
+  },
+  {
+   "check": "with_unit: Generation rows 2030 Summer TSO Pg Expected Conventional = generators 1, 2, 3",
+   "detail": [
+    1,
+    2,
+    3
+   ],
+   "id": "v9d3_workbook_rows::with_unit",
+   "ok": true
+  },
+  {
+   "check": "E14 and E23 of Table S9 are the two evaluations of the datasets: the evaluation directories of the workbooks (S7 provenance), F to the cent as in the ms_figures_v5 record, expected profile, 1x, 300 cycles; printed in Table S9",
+   "detail": {
+    "E14": {
+     "F_cents": true,
+     "eval_dir": true,
+     "expected_profile_1x_300": true
+    },
+    "E23": {
+     "F_cents": true,
+     "eval_dir": true,
+     "expected_profile_1x_300": true
+    }
+   },
+   "id": "v9d3_e14_e23",
+   "ok": true
+  },
+  {
+   "check": "TN: conventional_TN_with_unit - conventional_TN_no_storage = d_conventional_TN_MW within 1e-8 MW in all 24 periods (absolute levels read from the workbooks, never inferred from the changes)",
+   "detail": [],
+   "id": "v9d3_tn_absolute_vs_delta",
+   "ok": true
+  },
+  {
+   "check": "TN: period 8 change -0.649 MW (3 decimals); period 21 generators 1,2,3 at the lower limit in both evaluations",
+   "detail": null,
+   "id": "v9d3_tn_facts",
+   "ok": true
+  },
+  {
+   "check": "TN: where all three generators are flagged at the lower limit, the absolute total is -0.003 MW (three relaxed bounds of -0.001 MW) within 1e-4 MW",
+   "detail": [],
+   "id": "v9d3_tn_flags_vs_absolute",
+   "ok": true
+  },
+  {
+   "check": "every column of the interaction CSV is described",
+   "detail": [
+    "year",
+    "season",
+    "period",
+    "ess_net_power_n5_MW",
+    "adn7_import_no_storage_MW",
+    "adn7_import_with_unit_MW",
+    "d_adn7_import_MW",
+    "adn7_up_no_storage_MW",
+    "adn7_up_with_unit_MW",
+    "adn7_down_no_storage_MW",
+    "adn7_down_with_unit_MW",
+    "d_up_MW",
+    "d_down_MW"
+   ],
+   "id": "v9d3_adn7_described",
+   "ok": true
+  },
+  {
+   "check": "every column of S9_tn_generation_2030_summer.csv is described",
+   "detail": [],
+   "id": "csv_cols_described::S9_tn_generation_2030_summer.csv",
+   "ok": true
+  },
+  {
+   "check": "every non-empty cell of S9_tn_generation_2030_summer.csv has a provenance entry",
+   "detail": [],
+   "id": "csv_cells_provenanced::S9_tn_generation_2030_summer.csv",
+   "ok": true
+  },
+  {
+   "check": "TN: the proposal's copy (six columns, CRLF) = the first six columns of this file cell for cell; this file adds conventional_TN_no_storage_MW and conventional_TN_with_unit_MW and uses LF line ends like every other CSV of the archive",
+   "detail": {
+    "proposal_header": [
+     "year",
+     "season",
+     "period",
+     "d_conventional_TN_MW",
+     "at_lower_no_storage",
+     "at_lower_with_unit"
+    ]
+   },
+   "id": "v9d3_tn_vs_proposal_copy",
+   "ok": true
+  },
+  {
+   "check": "every revision-4 CSV (15), s5-s8.tex and the nine figures written byte for byte",
+   "detail": null,
+   "id": "v9d3_copied_byte_for_byte",
+   "ok": true
+  },
+  {
+   "check": "the 25 prose and caption numbers of s9.tex equal their source values",
+   "detail": {},
+   "id": "v9d3_prose_values",
+   "ok": true
+  },
+  {
+   "check": "discharge of approximately 1 MW in periods 8 and 21 (07:00-08:00, 20:00-21:00); D46, D75, D76, D77 at 0.75x all \"worse\" with positive differences (all four fixed plans cost more than operation without storage; S7); D1 at 1x \"improvement\" (the sign change); the 0.75x experiment named as four fixed plans with the investment search not repeated",
+   "detail": [
+    1,
+    1
+   ],
+   "id": "v9d3_prose_facts",
+   "ok": true
+  },
+  {
+   "check": "S3-C2: the SoH caption states 0.774, 0.893, 1.000 and 131.8, 229.5, 323.3 kEUR, once each, names the evaluations of each (E23, E72, E71 with the credit; E54, E73 re-optimized without it; E71 with the constant credit subtracted) and refers to Table S15",
+   "detail": "SoH at installation and at the end of each subsequent planning period, with the terminal credit included (E23, E72 and E71). The dash-dotted line marks the minimum admissible SoH of 0.70. At the end of the second planning period, the SoH is 0.774, 0.893 and 1.000 for cycling and calendar aging, cycling aging only and no aging, respectively. The net savings without terminal credit, 131.8, 229.5 and 323.3~k\\euro{}, come from different evaluations (E54 and E73, re-optimized without the credit, and E71 with the constant credit subtracted). Table~\\ref{tab:supp-aging-selected} compares the settings in detail.",
+   "id": "v9d3_c2_caption",
+   "ok": true
+  },
+  {
+   "check": "S3-C2: the plotted SoH (S9_soh_selected_unit.csv, both period ends) = the evaluations with the credit (E23, E72, E71) exactly and differs from the re-optimized ones (E54, E73); the no-aging net saving without credit = E71 net saving with credit - its credit (1e-6 EUR)",
+   "detail": {
+    "Cycling aging only": {
+     "plotted_end": 0.8928752762057585,
+     "with_credit": 0.8928752762057585,
+     "without_credit": 0.8819335795793997
+    },
+    "Cycling and calendar aging": {
+     "plotted_end": 0.7742823370594977,
+     "with_credit": 0.7742823370594977,
+     "without_credit": 0.7646107840428157
+    },
+    "No aging": {
+     "plotted_end": 1.0,
+     "with_credit": 1.0,
+     "without_credit": null
+    }
+   },
+   "id": "v9d3_c2_evaluations",
+   "ok": true
+  },
+  {
+   "check": "S3-C3: each of the 15 dropped caption facts located in the text (the quoted wording found in s9.tex), the figure or the caption",
+   "detail": [],
+   "id": "v9d3_c3_dropped_facts",
+   "ok": true
+  },
+  {
+   "check": "guards: 0 solves, 0 solver launches, pickle 0 / 0",
+   "detail": {
+    "pickle": {
+     "load": 0,
+     "loads": 0
+    },
+    "verify_0": []
+   },
+   "id": "v9d3_guards",
+   "ok": true
+  }
+ ],
+ "n_checks": 44,
+ "n_ok": 44,
+ "schema": "supplement_v9_draft3_results_checks_v1",
+ "summary": {
+  "csv_added": [
+   "S9_adn7_interaction_2030_summer.csv",
+   "S9_tn_generation_2030_summer.csv"
+  ],
+  "dropped_caption_facts": 15,
+  "restored_by_s3_c3": 0,
+  "s9_edits": [
+   "S3-C1",
+   "S3-C2",
+   "S3-L1"
+  ],
+  "source_part": "manuscript_review/supplement_v9_build/parts/results_v9d2r4",
+  "tn_sha256": "fc7d0207b9b93feeb85f61a355efa0a5f9433d934c67735f316a077e24bc32c2",
+  "workbooks": {
+   "no_storage": "ac4e3b53e7de8ee1f2d9742c16d1d4bce161cafaf9c74589c8a712ee78647fd0",
+   "with_unit": "1897bdb731b26bdf33c2af0f3e2dc8edede8450f66f5006ffee5837bb19024c5"
+  }
+ }
+}
