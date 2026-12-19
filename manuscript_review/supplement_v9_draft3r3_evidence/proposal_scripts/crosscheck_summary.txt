@@ -1,0 +1,15 @@
+extract_inputs.py output sha256 8f7b2adc45614161a4e5d93c9744a8147b6851d792132972d8331aba9461e9df; proposal CSV 8f7b2adc45614161a4e5d93c9744a8147b6851d792132972d8331aba9461e9df; archive CSV 1368c1f2dadce271937a67afcb2a9caca0172e5ecc2fc914000697322e11d529
+extract vs archive: rows equal True (27 data rows); values equal (float) True
+extract vs proposal: byte-identical True; rows equal True
+archive vs proposal: byte-identical False; rows equal True; archive == proposal with CRLF->LF True
+validate_sources.py (root, unpacked rev-3 archive): stdout 3 lines; stderr 0 bytes
+reproduce: vs results.csv: byte-identical False; rows 17; archived column equal True; max |reconstructed difference| 1.1920928955078125e-07; differing rows [('D51', '-85684.3033913374', '-85684.30339121819'), ('D52', '-22747.98555791378', '-22747.98555803299'), ('D89', '3.3352060269607464', '3.335206026966875')]; stderr 0 bytes
+  reproduce: max absolute_error column 4.76837158203125e-07
+reproduce_with_csv_arg: vs results.csv: byte-identical False; rows 17; archived column equal True; max |reconstructed difference| 1.1920928955078125e-07; differing rows [('D51', '-85684.3033913374', '-85684.30339121819'), ('D52', '-22747.98555791378', '-22747.98555803299'), ('D89', '3.3352060269607464', '3.335206026966875')]; stderr 0 bytes
+  reproduce_with_csv_arg: max absolute_error column 4.76837158203125e-07
+reproduce_stage2rev3_archive: vs results.csv: byte-identical False; rows 17; archived column equal True; max |reconstructed difference| 1.1920928955078125e-07; differing rows [('D51', '-85684.3033913374', '-85684.30339121819'), ('D52', '-22747.98555791378', '-22747.98555803299'), ('D89', '3.3352060269607464', '3.335206026966875')]; stderr 0 bytes
+  reproduce_stage2rev3_archive: max absolute_error column 4.76837158203125e-07
+reproduce_python3.14_noncanonical: vs results.csv: byte-identical True; rows 17; archived column equal True; max |reconstructed difference| 0.0; differing rows []; stderr 0 bytes
+  reproduce_python3.14_noncanonical: max absolute_error column 3.5762786865234375e-07
+reproduce_rev2_archive_only: vs archive_only.csv: byte-identical True; rows 7; archived column equal True; max |reconstructed difference| 0.0; differing rows []; stderr 0 bytes
+  reproduce_rev2_archive_only: max absolute_error column 3.023887984454632e-08

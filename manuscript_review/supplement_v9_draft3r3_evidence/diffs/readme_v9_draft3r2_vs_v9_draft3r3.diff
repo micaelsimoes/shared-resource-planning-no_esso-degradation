@@ -1,0 +1,76 @@
+--- draft3r2/README.md
++++ draft3r3/README.md
+@@ -30,6 +30,7 @@
+ | S6 Investment Screening and Initialization | `S6_screening_base_prices.csv` | 23 | 18 | Table S8 |
+ | S6 Investment Screening and Initialization | `S6_screening_half_base_prices.csv` | 23 | 18 | Table S7 |
+ | S7 Investment Evaluation Results | `S7_evaluation_record.csv` | 73 | 34 | Tables S9, S10, S11 |
++| S8 Investment Comparisons and Numerical Assessment | `S8_comparison_inputs.csv` | 27 | 4 | none (data only) |
+ | S8 Investment Comparisons and Numerical Assessment | `S8_pairwise_comparisons.csv` | 100 | 20 | Tables S12, S17 |
+ | S9 Operation and Economic Performance of the Selected Plan | `S9_adn7_interaction_2030_summer.csv` | 24 | 13 | none (data only) |
+ | S9 Operation and Economic Performance of the Selected Plan | `S9_aging_selected_plan.csv` | 5 | 21 | Table S15 |
+@@ -450,6 +451,65 @@
+ | `shared_ess_slack_max` |  | largest net shared ESS slack (MW or MVAr) |
+ | `closure_slack_max_MWh` | MWh | largest net network closure slack (MWh) |
+ 
++### `S8_comparison_inputs.csv`
++
++Section S8 (Investment Comparisons and Numerical Assessment); shown in: none (data only). Inputs for recalculating the difference of the 17 comparisons D49 to D52, D62, D63, D65, D66, D68, D85 to D87 and D89 to D93 of Table S12 from previously evaluated operating schedules: two cost components of two scenario-set evaluations, the undiscounted operating cost of three expected-profile evaluations by planning period, and the planning cost of the seven error-allowance evaluations at two depths. Each row is identified by evaluation, quantity and index. The quantities and the formulas follow the column table. 27 rows, 4 columns.
++
++| column | unit | definition |
++|---|---|---|
++| `evaluation` |  | row of the evaluation record (E-number), as in S7_evaluation_record.csv and Table S9 |
++| `quantity` |  | quantity given in the row: flexibility_cost_internal, generation_cost, operating_cost_undiscounted or pilot_planning_cost (defined below the column table) |
++| `index` |  | horizon (the whole planning horizon), the first year of a five-year planning period (2025, 2030, 2035) or a coordination cycle (pilot_planning_cost) |
++| `amount_EUR` | EUR | amount of the quantity, EUR, full precision |
++
++Quantities of the column quantity (amounts in EUR, full precision):
++
++| quantity | index | evaluations | definition |
++|---|---|---|---|
++| `flexibility_cost_internal` | horizon | E64, E66 | expected discounted cost of the flexibility activated in the ADNs over the planning horizon |
++| `generation_cost` | horizon | E64, E66 | expected discounted cost of conventional generation in the TN over the planning horizon |
++| `operating_cost_undiscounted` | 2025, 2030, 2035 | E14, E17, E23 | operating cost of the five-year planning period starting in the indicated year, weighted by the calendar years and days that the representative days stand for but not discounted; interface settlement excluded |
++| `pilot_planning_cost` | k_star of the evaluation, or 175 | E14 to E20 | total planning cost F at the cycle at which the residual-based stopping rule would have stopped the evaluation (column k_star of S7_evaluation_record.csv), or at cycle 175 |
++
++#### Recalculating the 17 comparisons
++
++The formulas below give the column difference of S8_pairwise_comparisons.csv for D49 to D52, D62, D63, D65, D66, D68, D85 to D87 and D89 to D93 from this file and S7_evaluation_record.csv. They use the evaluated operating schedules and do not rerun the investment selection or the operational optimization. They recalculate the difference only, not its resolution terms or its class.
++
++Notation: F, I and C are the columns F_eur, I_eur and C_salvage_eur of S7_evaluation_record.csv (total planning cost, investment cost and terminal credit in the objective; an empty credit counts as 0), with the E-number of the evaluation as subscript: F23 is F_eur of E23. Use the unrounded values. A negative difference against no storage is a positive net saving.
++
++**Terminal credit (D49, D50, D65, D66, D85, D86, D87).** These seven differences need only S7_evaluation_record.csv and the following assumptions. The 1 MVA and 1.25 MVA plans (E23 and E24 with the credit in the objective, E54 and E55 without it) have 4 MWh installed at node 5 in 2030; with a calendar lifetime of 15 years, 5 of the 15 years remain at the end of the horizon (2040). Set L = 5/15 and
++
++- B = C71, the credit of the selected plan without aging (E71): the full remaining-life credit of the energy capacity, its SoH headroom being complete;
++- H = C23 / B, the normalized SoH headroom of E23;
++- M = (B / L) * min(L, H), the credit of E23 under convention (ii);
++- K = (I24 - I23) / 0.25 * L / 1.02^10, the discounted residual value of the 1 MVA converter. The two plans differ only by 0.25 MVA of converter rating; I is discounted to 2025 from the installation year 2030, and the factor 1.02^10 moves it to the end of the horizon, from which every credit is discounted (15 years at 2 %). The 1.25 MVA converter has the residual value 1.25 * K.
++
++E54 and E55 have no terminal credit in their objectives; a credit that is constant for a plan does not change which of its operating schedules is optimal.
++
++| comparison | convention | difference (EUR) |
++|---|---|---|
++| D49 | (iv) | F23 - K - F14 |
++| D50 | (v) | F54 - B - K - F14 |
++| D65 | (ii) | F23 + C23 - M - F14 |
++| D66 | (iii) | F54 - B - F14 |
++| D85 | (iv) | F24 - F23 - 0.25 * K |
++| D86 | (v) | F55 - F54 - 0.25 * K |
++| D87 | (iii) | F55 - F54 (B cancels) |
++
++The conventions are those of Table C.3 of the paper: (i) remaining-life fraction times SoH headroom (the credit in the objective), (ii) the smaller of the two fractions, (iii) remaining-life fraction only, (iv) (i) plus the converter residual value, (v) (iii) plus the converter residual value. D65 keeps the operating schedule obtained under convention (i): the formula gives this fixed-dispatch value only, not the other end of the range of D65 (bracket_eur in the column other_terms).
++
++**Fixed operation at other discount rates (D51, D52, D89 to D93).** For plan i (E14, E17 or E23), let Q(i, y) be operating_cost_undiscounted of the planning period starting in year y, and t the installation year minus 2025 (t = 0 for E14 and E17, t = 5 for E23). For a discount rate r (a decimal):
++
++    F(i, r) = sum over y = 2025, 2030, 2035 of Q(i, y) / (1 + r)^(y - 2025)
++              + I(i) * (1.02 / (1 + r))^t
++              - C(i) * (1.02 / (1 + r))^15
++
++At r = 0.02 this is F_eur of S7_evaluation_record.csv. The difference is F(i, r) - F(E14, r): at r = 0, 0.05 and 0.08 it gives D93, D51 and D52 for i = E23, and D90, D91 and D92 for i = E17. D89 is 100 r at the zero of F(E17, r) - F(E14, r), found by bisection on the interval from 0.02 to 0.05. The operating schedules stay those evaluated at 2 %; D89 is a crossing for these fixed schedules and implies nothing about a plan re-optimized at another rate.
++
++**Scenario-set components (D62, D63).** D62 is flexibility_cost_internal of E66 minus that of E64; D63 is generation_cost of E66 minus that of E64. They are components: the total planning cost includes other terms.
++
++**Error allowance (D68).** For each of E14 to E20, let d(n) = P(n, k_star(n)) - P(n, 175), where P(n, k) is pilot_planning_cost of evaluation n at index k and k_star(n) the column k_star of S7_evaluation_record.csv. For the nine pairs (a, b) with a one of E17 to E19 and b one of E14 to E16, and the six pairs with a = E20 and b one of E14 to E19, the offset is |d(a) - d(b)|. D68 is twice the largest of these 15 offsets (other_terms gives the largest offset). The cycle-300 values of S7_evaluation_record.csv are not used here.
++
+ ### `S8_pairwise_comparisons.csv`
+ 
+ Section S8 (Investment Comparisons and Numerical Assessment); shown in: Tables S12, S17. Every difference reported in the paper or in this supplement: operands, value from the records, resolution terms and class. Each comparison is assigned a unique identifier (D1–D100) that is used consistently throughout the supplementary material and accompanying data files. The column paper_status states how the revised article (43f4a56) reports each value: reported (the article prints the value at the precision shown, or prints the statement; written_in_paper lists the items as printed), derived (the article does not print the value, but it follows from quantities or a statement the article prints; written_in_paper lists those printed items) or supplement_only (the value is printed only in this supplementary material; written_in_paper is empty). Every item of written_in_paper was checked against the text of the revised article (43f4a56) at the locations of where_in_paper. 100 rows, 20 columns.

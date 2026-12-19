@@ -1,0 +1,53 @@
+\section{Coordination and Centralized AC-OPF Benchmark}
+\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+\label{sec:supp-benchmark}
+
+Table~\ref{tab:supp-benchmark-starts} compares coordinated operation with passive DN operation and independent DSO dispatch for a single realization of market and operating conditions, without storage and at half the base flexibility prices. Both static arrangements require nonnegative DN active-power imports. Imposing the same restriction on coordinated operation increases its cost by only 20.5~k\euro{}. Table~\ref{tab:supp-benchmark-networks} separates the TN and DN contributions to the cost differences.
+
+Operating cost $Q$ excludes interface settlements and is discounted at 2\,\% over 15 years. Curtailed renewable energy is the positive part of available power less dispatched power, aggregated with day and year weights without discounting. The investment evaluations in Sections~\ref{sec:supp-screening}--\ref{sec:supp-pairs} use different profiles or scenario sets.
+
+Independent dispatch costs 90.9~million~\euro{} more than coordinated operation. This difference is 13.9\,\% of the coordinated cost, or a saving of 12.2\,\% relative to independent dispatch. The three starts for independent dispatch have the same displayed cost. The unrounded minimum corresponds to the coordinated warm start, with 808.3~GWh of curtailment.
+
+\begin{table}[htbp]
+\centering
+\caption{Operating cost and renewable curtailment by solver start. The asterisk marks the lowest unrounded cost among the three starts for each static arrangement. Percentage increases use coordinated operation as the reference.}
+\label{tab:supp-benchmark-starts}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.95cm}rrrrr@{}}
+\toprule
+Arrangement & Start & $Q$ (k\euro{}) & \shortstack{$Q$ less lowest\\start (k\euro{})} & \shortstack{Increase over\\coordinated (k\euro{})} & (\%) & \shortstack{Curtailment\\(GWh)} \\
+\midrule
+Coordinated & settled, cycle 181 & 653\,873.7 & --- & --- & --- & 0.7 \\
+Coordinated, nonneg.\ imports & settled, cycle 206 & 653\,894.2 & --- & 20.5 & 0.003 & --- \\
+Independent DSO dispatch & cold & 744\,770.3 & 0.000 & 90\,896.6 & 13.901 & 807.3 \\
+Independent DSO dispatch & warm (coordinated)$^{\ast}$ & 744\,770.3 & 0.000 & 90\,896.6 & 13.901 & 808.3 \\
+Independent DSO dispatch & perturbed warm & 744\,770.3 & 0.000 & 90\,896.6 & 13.901 & 807.9 \\
+Passive DN operation & cold & 895\,075.7 & 25.805 & 241\,202.0 & 36.888 & 983.1 \\
+Passive DN operation & warm (coordinated) & 895\,049.9 & 0.000 & 241\,176.2 & 36.884 & 983.1 \\
+Passive DN operation & perturbed warm$^{\ast}$ & 895\,049.9 & 0.000 & 241\,176.2 & 36.884 & 983.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Operating costs by network and contributions to the increase over coordinated operation. Each static arrangement uses its lowest-cost start.}
+\label{tab:supp-benchmark-networks}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arrangement & TN (k\euro{}) & DNs (k\euro{}) & $Q$ (k\euro{}) & \shortstack{TN part of\\increase (\%)} & \shortstack{DN part of\\increase (\%)} \\
+\midrule
+Coordinated & 445\,665.7 & 208\,208.0 & 653\,873.7 & --- & --- \\
+Independent DSO dispatch & 515\,832.3 & 228\,938.0 & 744\,770.3 & 77.2 & 22.8 \\
+Passive DN operation & 895\,062.3 & $-$12.4 & 895\,049.9 & 186.3 & $-$86.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Centralized AC-OPF.}
+Table~B.1 of the article compares daily costs without storage at half the base flexibility prices. The file S5\_centralized\_cost\_check.csv gives the six comparisons before rounding. Differences equal coordinated minus centralized cost, with centralized cost as the denominator for relative differences.
+
+For the four days of 2025 evaluated under a single realization, costs include generation and demand flexibility and exclude numerical penalties. The largest absolute difference was 0.125~\euro{} per day (D71). For the nine joint scenarios, the comparison uses expected daily operating costs excluding interface settlements. The coordinated evaluations ran for 140 cycles in winter 2025 and 320 in summer 2035. Multiplying the daily differences by the operating-cost weights $w_{y,d}=Y_yD_d(1+r)^{-(y-y_0)}$ of the two days (455 for winter 2025 and 373.258 for summer 2035) gives 16.709~\euro{} and 114.740~\euro{} (D69 and D70).

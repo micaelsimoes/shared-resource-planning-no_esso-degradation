@@ -1,0 +1,51 @@
+W-v9k (P5.15 S56, supplement v9 draft 3 revision 3, stage 3.5): the commands behind this evidence directory, in run order. Zero solves.
+P = /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python ; R = repository root ; S = /private/tmp/claude-501/s/455958068561/scratchpad/w_v9k
+E = manuscript_review/supplement_v9_draft3r3_evidence ; every run attached, stdout and stderr captured to the files named; TECTONIC_CACHE_DIR unset except where stated.
+Writers committed cc2ab490 (supp6_results.py --v9-draft3-rev 3, gen_supplement.py --v9-draft3-rev 3, verify_supplement.py --v9-draft3-rev 3; default revision 1).
+Proposal: manuscript_review/supplement_v9_proposals/JES_S8_reproducibility_proposal.zip (commit 67ccd948, sha256 77f0f562b67fe327cca1902f25fe07b54af6f8485e3871a1315d5db581676320, checked).
+The proposal's scripts are untrusted: run only with python -I (assertions on, no -O) from new empty scratch directories, paths as arguments; never imported or executed by the writers or the verifier.
+
+0. Canonical Tectonic cache inventory before any run:
+   cd ~/Library/Caches/TectonicProject.Tectonic && find . -type f | sort | xargs -I{} shasum -a 256 {} > cache/canonical_cache_before.sha256   (376 files; = draft 3 revision 2's canonical_cache_final)
+   mkdir $S/proposal && cd $S/proposal && unzip -q $R/manuscript_review/supplement_v9_proposals/JES_S8_reproducibility_proposal.zip   (read as data: guide, provenance.txt, CSVs)
+1. Pre-commit checks of the edited writers (scratch only; not evidence of record):
+   $P -u manuscript_review/supp6_results.py --v9-draft3 --v9-draft3-rev 3 --out $S/dry/results_v9d3r3   (11/11)
+   $P -u manuscript_review/gen_supplement.py --v9-draft3-at 43f4a56 --v9-draft3-rev 3 --out-dir $S/dry/draft3r3 --results-part $S/dry/results_v9d3r3   (246 checks, 0 failed)
+   $P -u manuscript_review/verify_supplement.py --v9-draft3 --v9-draft3-rev 3 --supplement-dir $S/dry/draft3r3 --out-dir $S/dry/verify   (FAIL only on Y0 results_part_scratch, as designed for a scratch part)
+   $P -u manuscript_review/supp6_results.py --v9-draft3 --v9-draft3-rev 2 --out $S/pre/results_v9d3r2 ; gen --v9-draft3-at 43f4a56 --v9-draft3-rev 2 --out-dir $S/pre/draft3r2 --results-part $S/pre/results_v9d3r2   (revision 2 reproduced byte for byte: part, zip 072b4cae, PDF 2fb131cd)
+2. Writers committed (cc2ab490). Results part:
+   $P -u manuscript_review/supp6_results.py --v9-draft3 --v9-draft3-rev 3 > $E/logs/supp6_results_v9_draft3r3.stdout.log 2> $E/logs/supp6_results_v9_draft3r3.stderr.log   (11/11; committed bd1de5b9)
+3. Draft:
+   $P -u manuscript_review/gen_supplement.py --v9-draft3-at 43f4a56 --v9-draft3-rev 3 > $E/logs/gen_v9_draft3r3.stdout.log 2> $E/logs/gen_v9_draft3r3.stderr.log   (246 checks, 0 failed; zip 47fcea26, PDF 2fb131cd = revision 2)
+4. Verifier:
+   $P -u manuscript_review/verify_supplement.py --v9-draft3 --v9-draft3-rev 3 --out-dir $E/verify_v9_draft3r3 > $E/verify_v9_draft3r3/verify.stdout.log 2> $E/verify_v9_draft3r3/verify.stderr.log   (PASS, 0 failures; 100-row table verify_supplement_v9_draft3r3_reconstruction.csv)
+5. The proposal's three scripts (proposal_scripts/), each from a new empty directory:
+   mkdir $S/xc/prop && cd $S/xc/prop && unzip -q $R/manuscript_review/supplement_v9_proposals/JES_S8_reproducibility_proposal.zip
+   mkdir $S/xc/r3zip && cd $S/xc/r3zip && unzip -q $R/manuscript_review/supplement_v9_draft3r3_43f4a56/SRP1_supplement_v9_draft3r3_47fcea26.zip   (38 entries)
+   cd $S/xc/extract   && $P -I $S/xc/prop/extract_inputs.py $R                                       > $E/proposal_scripts/extract_inputs.{stdout,stderr}.log   (rc 0; writes S8_comparison_inputs.csv in the cwd, copied to proposal_scripts/extract_inputs_output_S8_comparison_inputs.csv)
+   cd $S/xc/validate  && $P -I $S/xc/prop/validate_sources.py $R $S/xc/r3zip                          > $E/proposal_scripts/validate_sources.{stdout,stderr}.log   (rc 0)
+   cd $S/xc/reproduce && $P -I $S/xc/prop/reproduce.py $S/xc/r3zip                                    > $E/proposal_scripts/reproduce.{stdout,stderr}.log   (rc 0)
+   cd $S/xc/reproduce_arg && $P -I $S/xc/prop/reproduce.py $S/xc/r3zip $S/xc/r3zip/S8_comparison_inputs.csv > $E/proposal_scripts/reproduce_with_csv_arg.{stdout,stderr}.log   (rc 0)
+   cd $S/xc/reproduce_r2  && $P -I $S/xc/prop/reproduce.py $S/r2zip                                   > $E/proposal_scripts/reproduce_rev2_archive_only.{stdout,stderr}.log   (rc 0; $S/r2zip = the unpacked revision-2 zip 072b4cae; the seven-row run)
+   explanation of the reproduce.py vs results.csv difference (D51, D52, D89; reconstructed column only):
+   mkdir $S/xc/d2r3zip && cd $S/xc/d2r3zip && unzip -q $R/manuscript_review/supplement_v9_draft2r3_43f4a56/SRP1_supplement_v9_draft2r3_3c42c8a2.zip
+   cd $S/xc/reproduce_d2r3 && $P -I $S/xc/prop/reproduce.py $S/xc/d2r3zip $S/xc/prop/S8_comparison_inputs.csv > $E/proposal_scripts/reproduce_stage2rev3_archive.{stdout,stderr}.log   (rc 0; = the rev-3 output, not results.csv)
+   cd $S/xc/reproduce_py314 && /opt/homebrew/opt/python@3.14/bin/python3.14 -I $S/xc/prop/reproduce.py $S/xc/r3zip $S/xc/r3zip/S8_comparison_inputs.csv > $E/proposal_scripts/reproduce_python3.14_noncanonical.{stdout,stderr}.log   (rc 0; NON-CANONICAL interpreter, explanatory only: byte-identical to results.csv)
+   cd $E && $P -I tools/crosscheck_cmp.py $S/xc/prop $S/xc/r3zip $E/proposal_scripts > proposal_scripts/crosscheck_summary.txt 2> proposal_scripts/crosscheck_cmp.stderr.log
+6. Determinism (determinism/):
+   $P -u manuscript_review/supp6_results.py --v9-draft3 --v9-draft3-rev 3 --out $S/det/results_v9d3r3_a   > determinism/supp6_a.{stdout,stderr}.log
+   $P -u manuscript_review/gen_supplement.py --v9-draft3-at 43f4a56 --v9-draft3-rev 3 --out-dir $S/det/draft3r3_a   > determinism/gen_a.{stdout,stderr}.log   (committed part)
+   $P -u manuscript_review/gen_supplement.py --v9-draft3-at 43f4a56 --v9-draft3-rev 3 --out-dir $S/det/draft3r3_b --results-part $S/det/results_v9d3r3_a   > determinism/gen_b.{stdout,stderr}.log
+   cd $E && $P -I tools/determinism_cmp.py $S/det bd1de5b9 > determinism/determinism_v9_draft3r3.txt 2> determinism/determinism_cmp.stderr.log
+7. Diffs: cd $E && $P -I tools/make_diffs.py $R $E/diffs > logs/make_diffs.stdout.log 2> logs/make_diffs.stderr.log
+8. Model-build probe (tools/model_build_probe.py and its positive control copied unchanged from supplement_v9_draft3r2_evidence/tools/; third rebuild C in scratch):
+   $P -u $E/tools/model_build_probe.py manuscript_review/supp6_results.py --v9-draft3 --v9-draft3-rev 3 --out $S/probe/results_v9d3r3_c   > model_build_probe/supp6_c.{stdout,stderr}.log
+   $P -u $E/tools/model_build_probe.py manuscript_review/gen_supplement.py --v9-draft3-at 43f4a56 --v9-draft3-rev 3 --out-dir $S/probe/draft3r3_c   > model_build_probe/gen_c.{stdout,stderr}.log
+   $P -u $E/tools/model_build_probe.py manuscript_review/verify_supplement.py --v9-draft3 --v9-draft3-rev 3 --out-dir $S/probe/verify_c   > model_build_probe/verify_c.{stdout,stderr}.log
+   $P -u $E/tools/model_build_probe.py $E/tools/model_build_probe_positive_control.py   > model_build_probe/positive_control.{stdout,stderr}.log   (must report 2)
+9. Reproductions and earlier verifiers: bash $E/tools/run_regens.sh > $E/regen/driver.log 2> $E/regen/driver.stderr.log   (36 jobs, all rc 0; job logs copied to regen/job_logs/, verifier results to regen/verify_results/)
+   cd $E && $P -I tools/regen_cmp.py $S/rg > regen/regen_cmp.txt 2> regen/regen_cmp.stderr.log
+   (the draft 2 revision 1 job uses TECTONIC_CACHE_DIR=/private/tmp/claude-501/s/455958068561/scratchpad/w_v9e/tectonic_cache_lmtt_copy, as before)
+10. Boundary test: $P -u manuscript_review/p515_v9_same_plan_boundary_test.py --out $E/boundary_test/boundary_test.json > $E/boundary_test/boundary_test.stdout.log 2> $E/boundary_test/boundary_test.stderr.log
+11. Canonical Tectonic cache inventory: cache/canonical_cache_after.sha256 (after steps 2-10, the last compile in step 9) and cache/canonical_cache_final.sha256 (just before the commit); both = before
+12. SHA256_INVENTORY.txt: shasum -a 256 of every file of $E except itself, paths relative to $E
