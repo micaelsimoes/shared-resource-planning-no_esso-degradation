@@ -69,6 +69,13 @@ It reads the zip (never the generator's code) and checks:
      scenario audit of v8's four scenario CSVs (also written to e3_scenario_audit.json); W4 data facts; W5 wording =
      the committed proposal + C1-C3; W6 numbering (.aux) = v8; W7 compile diagnostics against v8; negative controls;
      writes verify_supplement_v9_draft1_result.json.
+  --v9-draft2 (P5.15 S56 W-v9b): the supplement v9 draft 2 at Overleaf 43f4a56 against v8 and draft 1 -- X0 identity;
+     X1 (F1) CSVs = v8 except the S8 location column (= the map) and the new S5_centralized_cost_check.csv, figures and
+     s9.tex = v8, s1-s4.tex and supplement.tex = draft 1; X2 the S5-S8 table environments = v8 with captions, the S12
+     header and location cells masked; X3 each new prose number from its source; X4 the centralized CSV and the 24
+     entries of Table B.1 recomputed from the records; X5 wording = the proposal; X6 README = draft 1's with the
+     declared edits; X7 numbering (.aux) = v8 and compile; negative controls; writes
+     verify_supplement_v9_draft2_result.json.
   Negative controls, in memory only: an altered cell of each kind must be caught where it was altered.
 Guards: SolveProfileGuard(permitted=()) before any project import, pickle.load / loads blocked; both verified at 0.
 Outputs (opened 'x', never overwritten): verify_supplement_v<N>_result.json (gate_result_io) and a summary on stdout.
@@ -3053,6 +3060,454 @@ def main_v9_draft1(args):
     return 0 if not FAILS else 3
 
 
+# ======================================================================================================================
+#  --v9-draft2 (P5.15 S56 W-v9b): the supplement v9 DRAFT 2 (stage 2: Sections S5-S8 from the proposal JES_S5-S8) at
+#  Overleaf 43f4a56, against supplement v8 and draft 1. Read from committed files, the records and the manuscript clone;
+#  the targets are written HERE from the task.
+# ======================================================================================================================
+V9D2_DIR = os.path.join(MR, 'supplement_v9_draft2_43f4a56')
+V9D2_RECORD = 'supplement_v9_draft2_43f4a56_record.json'
+V9D2_RESULT = 'verify_supplement_v9_draft2_result.json'
+V9D2_REV = '43f4a56'
+V9D2_PROPOSAL = os.path.join(MR, 'supplement_v9_proposals', 'JES_S5-S8_proposal.zip')
+V9D2_PROPOSAL_SHA = 'e34a0fb2e0fa95461b0f6d4acbec75c87b5db2982b313ec018951f1b64077e7e'
+V9D2_LOCMAP = os.path.join(MR, 'supplement_v9_build', 's12_location_map_draft2_proposal.csv')
+V9D2_CENTRAL = 'S5_centralized_cost_check.csv'
+V9D2_S8 = 'S8_pairwise_comparisons.csv'
+V9D2_OLD_CHECK = os.path.join('data', 'SRP1', 'Results', 'P515S55', 'central_check', 'run_v1',
+                              'central_check_results.json')
+V9D2_CALIB = os.path.join('data', 'SRP1', 'Results', 'P515S56', 'step4_calib_v2', 'calib_evaluation_20261130T082247.json')
+V9D2_TITLES = {'S5': ('Coordination benchmark', 'Coordination and Centralized AC-OPF Benchmark'),
+               'S6': ('Screening results', 'Investment Screening and Initialization'),
+               'S7': ('Evaluation record', 'Investment Evaluation Results'),
+               'S8': ('Pairwise comparisons', 'Investment Comparisons and Numerical Assessment')}
+V9D2_LOC_DESC = ('sections and tables of the paper where the comparison is reported',
+                 'related result in the paper, as in the last column of Table S12 ("Related result"): sections, tables '
+                 'or appendices of the paper, or the supporting data of this supplement, where a related result is '
+                 'reported, possibly rounded or aggregated; it points to related results and is not an exhaustive '
+                 'index of every place where the paper uses the comparison')
+V9D2_S5_CONV = ('its costs are not comparable with those of Sections S6 to S9.',
+                'its costs are not comparable with those of Sections S6 to S9. The centralized AC-OPF check '
+                '(`S5_centralized_cost_check.csv`) is also at half the base flexibility prices and without shared '
+                'storage: four days of that single realization and two days of the nine joint scenarios (column '
+                'scenario_count); its costs are EUR per representative day, except discounted_difference_EUR.')
+V9D2_CENTRAL_UNITS = {'year': '', 'season': '', 'scenario_count': '', 'flexibility_price_factor': '',
+                      'centralized_EUR_day': 'EUR/day', 'coordinated_EUR_day': 'EUR/day',
+                      'coordinated_minus_centralized_EUR_day': 'EUR/day', 'relative_difference': '',
+                      'coordination_cycles': '', 'discounted_block_weight': '', 'discounted_difference_EUR': 'EUR'}
+V9D2_ENV = re.compile(r'\\begin\{table\}\[htbp\]\n.*?\\end\{table\}|\\begin\{longtable\}.*?\\end\{longtable\}', re.S)
+V9D2_FRAGS = ('s5.tex', 's6.tex', 's7.tex', 's8.tex')
+
+
+def v9d2_balanced(t, i):
+    """Index just past the brace group opening at t[i] == '{'."""
+    depth = 0
+    for j in range(i, len(t)):
+        if t[j] == '{' and t[j - 1] != '\\':
+            depth += 1
+        elif t[j] == '}' and t[j - 1] != '\\':
+            depth -= 1
+            if depth == 0:
+                return j + 1
+    raise RuntimeError('unbalanced braces')
+
+
+def v9d2_tables(t):
+    """Every table environment with its caption, the S12 header and the last cell of each S12 row masked; returns
+    (masked environments, captions, {D-number: last cell})."""
+    envs, caps, last = [], [], {}
+    for e in V9D2_ENV.findall(t):
+        out, k = '', 0
+        while True:
+            i = e.find('\\caption{', k)
+            if i < 0:
+                out += e[k:]
+                break
+            j = v9d2_balanced(e, i + len('\\caption'))
+            caps.append(e[i + len('\\caption{'):j - 1])
+            out += e[k:i] + '\\caption{CAPTION}'
+            k = j
+        lines = []
+        for ln in out.split('\n'):
+            if ln.startswith('No. & Comparison & '):
+                ln = re.sub(r'& (Where in the paper|Related result) \\\\$', '& LOCATION-HEAD \\\\\\\\', ln)
+            m = re.match(r'^(D\d+) & ', ln)
+            if m and ln.endswith(' \\\\'):
+                cells = re.split(r'(?<!\\)&', ln[:-3])
+                last[m.group(1)] = cells[-1].strip()
+                ln = '&'.join(cells[:-1]) + '& LOCATION \\\\'
+            lines.append(ln)
+        envs.append('\n'.join(lines))
+    return envs, caps, last
+
+
+def v9d2_prose_numbers(t):
+    t = V9D2_ENV.sub(' ', t).replace('\\,', '')
+    return re.findall(r'(?<![\w.])-?\d+(?:\.\d+)?', t)
+
+
+def v9d2_central_expected():
+    """The six rows from the records, computed here independently of the writer: the single-realization days from the
+    central check (coordinated = comparator gen_plus_flex, centralized = primary C_gen_plus_flex); the nine-scenario
+    blocks from the calibration record (coordinated = Q_b of the terminal cycle of the series, centralized =
+    w_b_C_central_eur; both divided by w_b)."""
+    old = json.load(open(os.path.join(REPO, V9D2_OLD_CHECK), encoding='utf-8'))
+    cal = json.load(open(os.path.join(REPO, V9D2_CALIB), encoding='utf-8'))
+    rows = []
+    for day in ('Spring', 'Summer', 'Autumn', 'Winter'):
+        d = old['days'][day]
+        cen, coo = d['primary']['costs']['C_gen_plus_flex'], d['comparator']['gen_plus_flex']
+        rows.append({'year': 2025, 'season': day, 'scenario_count': 1, 'centralized': cen, 'coordinated': coo,
+                     'diff': coo - cen, 'archived_diff': d['primary']['diff_eur']})
+    for inst, year, day in (('A', 2025, 'Winter'), ('B', 2035, 'Summer')):
+        b = cal['instances'][inst]['blocks'][f'{year}|{day}']
+        term = b['decision']['terminal']
+        last = b['series'][-1]
+        w = b['w_b']
+        rows.append({'year': year, 'season': day, 'scenario_count': 9, 'centralized': b['w_b_C_central_eur'] / w,
+                     'coordinated': last['Q_b'] / w, 'diff': (last['Q_b'] - b['w_b_C_central_eur']) / w,
+                     'e_b': term['e_b'], 'series_last_cycle': last['cycle'], 'series_last_e_b': last['e_b'],
+                     'cycle': term['cycle'], 'w_b': w, 'calibrated': b['calibrated'],
+                     'w_formula': 5 * 91 / 1.02 ** (year - 2025)})   # Y_y D_d = 5 years x 91 days, r = 2 %
+    return rows, {V9D2_OLD_CHECK: _sha(open(os.path.join(REPO, V9D2_OLD_CHECK), 'rb').read()),
+                  V9D2_CALIB: _sha(open(os.path.join(REPO, V9D2_CALIB), 'rb').read())}
+
+
+V9D2_TOL = {'diff_abs_eur_day': 1e-8, 'coordinated_rel': 1e-12, 'relative_rel': 1e-6}
+
+
+def v9d2_central_compare(rc, rows_c):
+    """CSV rows against the recomputed rows. Exact (float equality) for the single-realization rows and every
+    centralized cost; for the nine-scenario coordinated cost, difference and relative difference, which are computed
+    here by another route (Q_b of the terminal cycle rather than C_central + e_b), within V9D2_TOL."""
+    bad = []
+    for r, e in zip(rc, rows_c):
+        got = {k: float(r[k]) for k in ('centralized_EUR_day', 'coordinated_EUR_day',
+                                        'coordinated_minus_centralized_EUR_day', 'relative_difference')}
+        want = {'centralized_EUR_day': e['centralized'], 'coordinated_EUR_day': e['coordinated'],
+                'coordinated_minus_centralized_EUR_day': e['diff'], 'relative_difference': e['diff'] / e['centralized']}
+        for k in got:
+            if e['scenario_count'] == 1 or k == 'centralized_EUR_day':
+                ok = got[k] == want[k]
+            elif k == 'coordinated_EUR_day':
+                ok = abs(got[k] - want[k]) <= V9D2_TOL['coordinated_rel'] * abs(want[k])
+            elif k == 'coordinated_minus_centralized_EUR_day':
+                ok = abs(got[k] - want[k]) <= V9D2_TOL['diff_abs_eur_day']
+            else:
+                ok = abs(got[k] - want[k]) <= V9D2_TOL['relative_rel'] * abs(want[k])
+            if not ok:
+                bad.append([r['season'], r['year'], k, got[k], want[k]])
+        if (int(r['year']), r['season'], int(r['scenario_count'])) != (e['year'], e['season'], e['scenario_count']):
+            bad.append([r['season'], r['year'], 'key'])
+        if e['scenario_count'] == 1:
+            if abs(e['diff'] + e['archived_diff']) > 1e-8 or r['coordination_cycles'] or \
+                    r['discounted_block_weight'] or r['discounted_difference_EUR']:
+                bad.append([r['season'], r['year'], 'single-realization sign or blanks'])
+        else:
+            if float(r['discounted_difference_EUR']) != e['e_b'] or int(r['coordination_cycles']) != e['cycle'] or \
+                    float(r['discounted_block_weight']) != e['w_b'] or e['series_last_cycle'] != e['cycle'] or \
+                    e['series_last_e_b'] != e['e_b'] or e['calibrated'] is not True or \
+                    abs(e['w_b'] - e['w_formula']) > 1e-9 or abs(e['diff'] * e['w_b'] - e['e_b']) > 1e-6:
+                bad.append([r['season'], r['year'], 'nine-scenario terms'])
+        if float(r['flexibility_price_factor']) != 0.5:
+            bad.append([r['season'], r['year'], 'price factor'])
+    return bad
+
+
+def main_v9_draft2(args):
+    import difflib
+    sdir = os.path.join(REPO, args.supplement_dir) if not os.path.isabs(args.supplement_dir) else args.supplement_dir
+    odir = args.out_dir or sdir
+    out_json = os.path.join(odir, V9D2_RESULT)
+    if os.path.exists(out_json):
+        _log(f'refused: {out_json} exists (never overwritten)')
+        return 1
+    res = {'stage': 'P5.15 S56 W-v9b: supplement v9 draft 2 verifier (zero solves)',
+           'supplement_dir': os.path.relpath(sdir, REPO) if sdir.startswith(REPO + os.sep) else sdir}
+    # ---- X0 identity --------------------------------------------------------------------------------------------------
+    rec = json.load(open(os.path.join(sdir, V9D2_RECORD), encoding='utf-8'))
+    zb = open(os.path.join(sdir, rec['zip']['name']), 'rb').read()
+    with zipfile.ZipFile(io.BytesIO(zb)) as z:
+        infos = z.infolist()
+        mem = {i.filename: z.read(i.filename) for i in infos}
+        meta_ok = [i.filename for i in infos] == sorted(mem) and all(
+            i.date_time == (1980, 1, 1, 0, 0, 0) and i.external_attr == 0o100644 << 16 and
+            i.compress_type == zipfile.ZIP_STORED for i in infos)
+    sums = dict(reversed(ln.split('  ', 1)) for ln in mem['SHA256SUMS.txt'].decode().splitlines())
+    files_bad = [f['name'] for f in rec['files'] if not os.path.isfile(os.path.join(sdir, f['name'])) or
+                 _sha(open(os.path.join(sdir, f['name']), 'rb').read()) != f['sha256']]
+    _ok(_sha(zb) == rec['zip']['sha256'] and meta_ok and rec['zip']['name'] ==
+        f'SRP1_supplement_v9_draft2_{_sha(zb)[:8]}.zip' and
+        sums == {n: _sha(b) for n, b in mem.items() if n != 'SHA256SUMS.txt'} and
+        {m['name']: m['sha256'] for m in rec['members']} == {n: _sha(b) for n, b in mem.items()},
+        f'X0 zip {rec["zip"]["name"]} sha256 = record = name; {len(mem)} entries sorted, dated, 0644, stored; '
+        f'SHA256SUMS and the record inventory = the entries')
+    _ok(not files_bad, f'X0 every file of the record present with its sha256 ({len(rec["files"])} files) {files_bad}')
+    v8rec = json.load(open(os.path.join(REPO, V9D1_V8_DIR, 'supplement_v8_record.json'), encoding='utf-8'))
+    v8zb = open(os.path.join(REPO, V9D1_V8_DIR, v8rec['zip']['name']), 'rb').read()
+    v8pdf = open(os.path.join(REPO, V9D1_V8_DIR, 'supplement.pdf'), 'rb').read()
+    d1rec = json.load(open(os.path.join(REPO, V9D1_DIR, V9D1_RECORD), encoding='utf-8'))
+    d1zb = open(os.path.join(REPO, V9D1_DIR, d1rec['zip']['name']), 'rb').read()
+    pred = rec.get('predecessor', {})
+    v9i = rec.get('v9') or {}
+    _ok(rec.get('draft') is True and rec.get('n_failed') == 0 and all(c['ok'] for c in rec['checks']) and
+        v9i.get('draft') == 2 and v9i.get('stage') == 2 and v9i.get('manuscript_rev') == V9D2_REV and
+        rec['manuscript']['overleaf_head_at_assembly'] == V9D2_REV and pred.get('version') == 8 and
+        _sha(v8zb) == pred.get('zip_sha256') == V9D1_V8_ZIP_SHA and _sha(v8pdf) == pred.get('pdf_sha256') ==
+        V9D1_V8_PDF_SHA and (v9i.get('draft_1') or {}).get('zip_sha256') == d1rec['zip']['sha256'] == _sha(d1zb) and
+        rec['guards']['solve_profile_guard'] == {'blocked_exec': 0, 'blocked_solve': 0, 'permitted_exec': 0,
+                                                 'permitted_solve': 0},
+        f'X0 record: draft {rec.get("draft")}, {rec.get("n_checks")} checks, {rec.get("n_failed")} failed; v9 draft '
+        f'{v9i.get("draft")} stage {v9i.get("stage")} at {v9i.get("manuscript_rev")}; predecessor v8 zip '
+        f'{pred.get("zip_sha256", "")[:8]} PDF {pred.get("pdf_sha256", "")[:8]} = the committed v8 files; draft 1 zip '
+        f'{d1rec["zip"]["sha256"][:8]} = the committed draft 1; generator guards 0 / 0')
+    res['X0'] = {'zip': rec['zip']['name'], 'zip_sha256': _sha(zb), 'pdf_sha256': rec['pdf']['sha256'],
+                 'pdf_pages': rec['pdf']['pages'], 'files_bad': files_bad, 'record_checks': rec.get('n_checks'),
+                 'predecessor': pred, 'draft_1': v9i.get('draft_1'), 'parts': rec['parts']['dirs']}
+    # ---- X1 (F1): CSVs, figures, s9, s1-s4 and supplement.tex ------------------------------------------------------
+    with zipfile.ZipFile(io.BytesIO(v8zb)) as z:
+        v8mem = {n: z.read(n) for n in z.namelist()}
+    with zipfile.ZipFile(io.BytesIO(d1zb)) as z:
+        d1mem = {n: z.read(n) for n in z.namelist()}
+    csv9 = {n: _sha(b) for n, b in mem.items() if n.endswith('.csv')}
+    csv8 = {n: _sha(b) for n, b in v8mem.items() if n.endswith('.csv')}
+    differ = sorted(k for k in set(csv9) | set(csv8) if csv9.get(k) != csv8.get(k))
+    _ok(differ == [V9D2_CENTRAL, V9D2_S8] and V9D2_CENTRAL not in csv8 and len(csv9) == 33,
+        f'X1 (F1) the {len(csv9)} CSVs of the draft-2 archive = v8\'s except {differ} (expected: {V9D2_S8} changed, '
+        f'{V9D2_CENTRAL} added)')
+    h8, r8, _ = read_csv(v8mem[V9D2_S8])
+    h9, r9, w9 = read_csv(mem[V9D2_S8])
+    cell_diff = [(a['no'], c) for a, b in zip(r8, r9) for c in h8 if a[c] != b[c]]
+    with open(os.path.join(REPO, V9D2_LOCMAP), encoding='utf-8', newline='') as h:
+        lm = list(csv.DictReader(h))
+    pzb = open(os.path.join(REPO, V9D2_PROPOSAL), 'rb').read()
+    with zipfile.ZipFile(io.BytesIO(pzb)) as z:
+        pmem = {n: z.read(n) for n in z.namelist()}
+    member_sha = _sha(pmem['S8_location_map.csv'])
+    loc_ok = ([x['no'] for x in lm] == [r['no'] for r in r9] and
+              all(x['location_v8'] == a['where_in_paper'] and x['location'] == b['where_in_paper']
+                  for x, a, b in zip(lm, r8, r9)) and
+              {x['source_sha256'] for x in lm} == {member_sha} and
+              {x['source'] for x in lm} == {f'{V9D2_PROPOSAL}:S8_location_map.csv'})
+    n_loc = sum(a['where_in_paper'] != b['where_in_paper'] for a, b in zip(r8, r9))
+    _ok(h8 == h9 and len(r8) == len(r9) == 100 and set(w9) == {len(h9)} and
+        {c for _, c in cell_diff} == {'where_in_paper'} and loc_ok and _sha(pzb) == V9D2_PROPOSAL_SHA,
+        f'X1 (F1) {V9D2_S8}: same header and 100 rows; only where_in_paper differs ({n_loc} cells); every cell = the '
+        f'map {V9D2_LOCMAP} (location_v8 = v8, location = draft 2; source = the proposal member, sha256 '
+        f'{member_sha[:8]})')
+    fig9 = {f: _sha(b) for f, b in v9_files(os.path.join(sdir, 'figures')).items()}
+    fig8 = {f: _sha(b) for f, b in v9_files(os.path.join(REPO, V9D1_V8_DIR, 'figures')).items()}
+    _ok(fig9 == fig8 and len(fig9) == 21, f'X1 (F1) the {len(fig9)} figure files = v8\'s (sha256)')
+    same = {f: [_sha(open(os.path.join(sdir, f), 'rb').read()), _sha(open(os.path.join(REPO, src, f), 'rb').read())]
+            for f, src in (('s9.tex', V9D1_V8_DIR), ('s1.tex', V9D1_DIR), ('s2.tex', V9D1_DIR), ('s3.tex', V9D1_DIR),
+                           ('s4.tex', V9D1_DIR), ('supplement.tex', V9D1_DIR))}
+    _ok(all(a == b for a, b in same.values()), f'X1 (F1) s9.tex = v8; s1-s4.tex and supplement.tex = draft 1 '
+                                                f'{[f for f, (a, b) in same.items() if a != b]}')
+    res['X1_F1'] = {'csv_differ': differ, 's8_cells_changed': n_loc, 's8_columns_changed': sorted({c for _, c in
+                                                                                                    cell_diff}),
+                    'figures_equal_v8': fig9 == fig8, 'files_equal': same,
+                    'location_map': {'path': V9D2_LOCMAP, 'sha256': _sha(open(os.path.join(REPO, V9D2_LOCMAP),
+                                                                              'rb').read()),
+                                     'source_member_sha256': member_sha}}
+    # ---- X2 (F1): the tables of S5-S8 = v8 except captions, the S12 header and the S12 location cells ----------------
+    t9 = {f: open(os.path.join(sdir, f), encoding='utf-8').read() for f in V9D2_FRAGS}
+    t8 = {f: open(os.path.join(REPO, V9D1_V8_DIR, f), encoding='utf-8').read() for f in V9D2_FRAGS}
+    tab = {}
+    for f in V9D2_FRAGS:
+        e9, c9, l9 = v9d2_tables(t9[f])
+        e8, c8, l8 = v9d2_tables(t8[f])
+        tab[f] = {'environments': [len(e8), len(e9)], 'bodies_equal': e8 == e9,
+                  'captions_changed': sum(a != b for a, b in zip(c8, c9)), 'captions': [len(c8), len(c9)],
+                  's12_cells_changed': sum(l8[k] != l9.get(k) for k in l8), 's12_rows': [len(l8), len(l9)],
+                  's12_cells_v8_equal_csv': all(l8[r['no']] == r['where_in_paper'] for r in r8) if l8 else None,
+                  's12_cells_equal_map': all(l9[x['no']] == x['location'] for x in lm) if l9 else None,
+                  'headers': sorted(set(re.findall(r'& (Where in the paper|Related result) \\\\', t9[f])))}
+    _ok(all(v['bodies_equal'] and v['environments'][0] == v['environments'][1] > 0 for v in tab.values()) and
+        [tab[f]['environments'][0] for f in V9D2_FRAGS] == [2, 2, 3, 1] and
+        tab['s8.tex']['s12_rows'] == [100, 100] and tab['s8.tex']['s12_cells_v8_equal_csv'] and
+        tab['s8.tex']['s12_cells_equal_map'] and tab['s8.tex']['headers'] == ['Related result'],
+        f'X2 (F1) the 8 table environments of S5-S8 = v8\'s after masking captions, the S12 header and the S12 location '
+        f'cells: { {f: [v["bodies_equal"], v["captions_changed"], v["s12_cells_changed"]] for f, v in tab.items()} }; '
+        f'S12 cells of v8 = the v8 CSV, of draft 2 = the map; header "Related result"')
+    res['X2_tables'] = tab
+    # ---- X3: new numbers in the prose, each from its source --------------------------------------------------------
+    rows_c, src_sha = v9d2_central_expected()
+    _, s5s, _ = read_csv(mem['S5_coordination_benchmark_starts.csv'])
+    coord = float(s5s[0]['Q_eur'])
+    ind = min((r for r in s5s if r['arrangement'] == 'Independent DSO dispatch'), key=lambda r: float(r['Q_eur']))
+    _, h6, _ = read_csv(mem['S6_screening_half_base_prices.csv'])
+    _, b6, _ = read_csv(mem['S6_screening_base_prices.csv'])
+    _, s7r, _ = read_csv(mem['S7_evaluation_record.csv'])
+    _, s8r, _ = read_csv(mem[V9D2_S8])
+    sv = {r['no']: r for r in s8r}
+    single = [r for r in rows_c if r['scenario_count'] == 1]
+    nine = [r for r in rows_c if r['scenario_count'] == 9]
+    src = {
+        's5.tex': {f'{max(abs(r["diff"]) for r in single):.3f}': 'max |coordinated - centralized|, single realization',
+                   f'{nine[0]["e_b"]:.3f}': 'e_b of 2025 winter (calibration record)',
+                   f'{nine[1]["e_b"]:.3f}': 'e_b of 2035 summer (calibration record)',
+                   str(nine[0]['cycle']): 'terminal cycle, 2025 winter', str(nine[1]['cycle']): 'terminal cycle, 2035 '
+                                                                                                 'summer',
+                   '2025': 'year', '2035': 'year',
+                   f'{(float(ind["Q_eur"]) - coord) / float(ind["Q_eur"]) * 100:.1f}': 'saving relative to independent '
+                                                                                      'dispatch (S5 CSV)',
+                   f'{(float(ind["Q_eur"]) - coord) / 1e6:.1f}': 'independent - coordinated, million EUR (S5 CSV)'},
+        's6.tex': {str(sum(r['stage'] == 'screen' and r['class'] == 'worse' for r in h6)): 'screen rows worse, 0.5x',
+                   str(sum(r['class'] == 'candidate' for r in b6)): 'candidates, 1x',
+                   str(sum(r['class'] == 'worse' for r in h6)): 'worse, 0.5x'},
+        's7.tex': {str(len(s7r)): 'rows of the evaluation record'},
+        's8.tex': {'10': 'R = 10 kEUR', '13': 'R + 3 kEUR (the margin of A.5)'}}
+    newnum = {f: sorted({x for x in v9d2_prose_numbers(t9[f]) if x not in set(v9d2_prose_numbers(t8[f])) |
+                         set(re.findall(r'(?<![\w.])-?\d+(?:\.\d+)?', t8[f].replace('\\,', '')))}) for f in V9D2_FRAGS}
+    _ok(all(sorted(src[f]) == newnum[f] for f in V9D2_FRAGS) and len(s7r) == 73,
+        f'X3 every number of the new prose that v8\'s fragment does not contain is computed here from its source: '
+        f'{ {f: newnum[f] for f in V9D2_FRAGS} }')
+    res['X3_new_prose_numbers'] = {'found': newnum, 'sources': src}
+    # ---- X4: S5_centralized_cost_check.csv and Table B.1, recomputed from the records --------------------------------
+    hc, rc, wc = read_csv(mem[V9D2_CENTRAL])
+    bad = v9d2_central_compare(rc, rows_c)
+    d69, d70, d71 = (float(sv[k]['difference']) for k in ('D69', 'D70', 'D71'))
+    _ok(not bad and len(rc) == 6 and set(wc) == {len(hc)} and d69 == nine[0]['e_b'] and d70 == nine[1]['e_b'] and
+        d71 == max(abs(r['diff']) for r in single) and
+        [f'{d69:.3f}', f'{d70:.3f}', f'{d71:.3f}'] == ['16.709', '114.740', '0.125'],
+        f'X4 {V9D2_CENTRAL}: six rows = the records recomputed here (coordinated - centralized; centralized the '
+        f'denominator; single realization = -archived diff_eur; nine scenarios: Q_b of the terminal cycle, w_b = '
+        f'5 x 91 / 1.02^(y - 2025), e_b = difference x w_b) {bad}; D69 {d69:.3f}, D70 {d70:.3f}, D71 {d71:.3f} (S8 CSV)')
+    ms = subprocess.run(['git', '-C', os.path.join(REPO, V8D3_MS_CLONE), 'show', f'{V9D2_REV}:main.tex'],
+                        capture_output=True).stdout.decode('utf-8')
+    i = ms.index('\\label{tab:central_cost_check}')
+    body = ms[ms.rindex('\\begin{table}', 0, i):ms.index('\\end{table}', i)]
+    printed = re.findall(r'^\s*(Spring|Summer|Autumn|Winter) (\d{4}) & (.*?) \\\\\s*$', body, re.M)
+
+    def fmt_k(x):
+        return f'{x:,.3f}'.replace(',', '\\,')
+
+    def fmt_rel(x):
+        m_, e_ = f'{x:+.2e}'.split('e')
+        return f'${m_}\\times10^{{{int(e_)}}}$'
+    b1 = []
+    for (day, year, cells), e in zip(printed, rows_c):
+        cl = [x.strip() for x in cells.split('&')]
+        want = [fmt_k(e['centralized']), fmt_k(e['coordinated']), f'${e["diff"]:+.3f}$',
+                fmt_rel(e['diff'] / e['centralized'])]
+        b1.append({'row': f'{day} {year}', 'printed': cl, 'recomputed': want,
+                   'equal': sum(a == b for a, b in zip(cl, want)), 'key': (day, int(year)) == (e['season'], e['year'])})
+    n_b1 = sum(x['equal'] for x in b1)
+    _ok(len(printed) == 6 and n_b1 == 24 and all(x['key'] for x in b1),
+        f'X4 Table B.1 of main.tex at {V9D2_REV}: {n_b1} of 24 printed entries = the recomputed rows, rounded as '
+        f'printed {[x["row"] for x in b1 if x["equal"] != 4]}')
+    res['X4_central'] = {'records_sha256': src_sha, 'rows_recomputed': rows_c, 'mismatches': bad,
+                         'table_b1': b1, 'main_tex_sha256': _sha(ms.encode('utf-8'))}
+    # ---- X5 wording = the proposal; titles -------------------------------------------------------------------------
+    prop = {n: pmem[n].decode('utf-8') for n in V9D2_FRAGS}
+    wdiff = {f: list(difflib.unified_diff(prop[f].splitlines(), t9[f].splitlines(), f'proposal/{f}',
+                                          f'v9_draft2/{f}', lineterm='')) for f in V9D2_FRAGS}
+    titles = {s: re.search(r'\\section\{([^}]*)\}', t9[f]).group(1) for s, f in zip(V9D2_TITLES, V9D2_FRAGS)}
+    _ok(all(t9[f] == prop[f] for f in V9D2_FRAGS) and all(titles[s] == b for s, (_a, b) in V9D2_TITLES.items()),
+        f'X5 wording: s5-s8.tex = the proposal\'s fragments byte for byte (zip sha256 {_sha(pzb)[:8]}); residual '
+        f'{ {f: len(d) for f, d in wdiff.items()} }; titles {titles}')
+    pcsv = pmem[V9D2_CENTRAL]
+    _ok(pcsv.replace(b'\r\n', b'\n') == mem[V9D2_CENTRAL],
+        f'X5 {V9D2_CENTRAL} = the proposal\'s prepare.py output with LF line ends (information: built from the records, '
+        f'not copied)')
+    res['X5_wording'] = {'proposal_zip_sha256': _sha(pzb), 'residual': wdiff, 'titles': titles}
+    # ---- X6 README: draft 1's README with exactly the declared edits, plus the new file's row and section --------------
+    rd1, rd2 = d1mem['README.md'].decode('utf-8'), mem['README.md'].decode('utf-8')
+    rebuilt, edits = rd1, []
+    for s, (a, b) in V9D2_TITLES.items():
+        for pat in (f'| {s} {a} |', f'Section {s} ({a})'):
+            edits.append([pat, rebuilt.count(pat)])
+            rebuilt = rebuilt.replace(pat, pat.replace(a, b))
+    for a, b in (V9D2_S5_CONV, (f'| `where_in_paper` |  | {V9D2_LOC_DESC[0]} |',
+                                f'| `where_in_paper` |  | {V9D2_LOC_DESC[1]} |')):
+        edits.append([a[:60], rebuilt.count(a)])
+        rebuilt = rebuilt.replace(a, b)
+    lines = rd2.split('\n')
+    row = [k for k, ln in enumerate(lines) if ln.startswith('| S5 ') and f'`{V9D2_CENTRAL}`' in ln]
+    sec = [k for k, ln in enumerate(lines) if ln == f'### `{V9D2_CENTRAL}`']
+    nxt = [k for k, ln in enumerate(lines) if ln.startswith('### ') and sec and k > sec[0]]
+    block = lines[sec[0]:nxt[0]] if sec and nxt else []
+    stripped = '\n'.join(ln for k, ln in enumerate(lines) if k not in row and not (sec and nxt and
+                                                                                   sec[0] <= k < nxt[0]))
+    unit_rows = {m.group(1): m.group(2) for ln in block for m in [re.match(r'^\| `([^`]+)` \| ([^|]*) \|', ln)] if m}
+    _ok(rebuilt == stripped and all(c == 1 for _, c in edits[-2:]) and all(c >= 1 for _, c in edits) and
+        len(row) == 1 and '| 6 | 11 | none (data only) |' in lines[row[0]] and
+        unit_rows == {k: v.strip() for k, v in V9D2_CENTRAL_UNITS.items()} and list(unit_rows) == hc and
+        any('Table B.1' in ln for ln in block),
+        f'X6 README.md = draft 1\'s with exactly the declared edits (four section titles, the S5 convention, the '
+        f'where_in_paper description) {edits}, plus one Files row and one column section for {V9D2_CENTRAL} '
+        f'(6 rows, 11 columns, units {unit_rows})')
+    res['X6_readme'] = {'edits': edits, 'new_block': block, 'readme_diff_draft1_to_draft2': list(
+        difflib.unified_diff(rd1.splitlines(), rd2.splitlines(), 'v9_draft1/README.md', 'v9_draft2/README.md',
+                             lineterm='', n=0))}
+    # ---- X7 numbering (.aux) = v8; compile ----------------------------------------------------------------------------
+    a9 = v9_aux(open(os.path.join(sdir, 'logs', 'supplement.aux'), 'rb').read())
+    a8 = v9_aux(open(os.path.join(REPO, V9D1_V8_DIR, 'logs', 'supplement.aux'), 'rb').read())
+    num_diff = sorted(k for k in set(a9) | set(a8) if (a9.get(k) or (None,))[0] != (a8.get(k) or (None,))[0])
+    pages = {k: [a8[k][1], a9[k][1]] for k in sorted(a8) if k in a9 and a8[k][1] != a9[k][1]}
+    map9 = [(m['kind'], m['number'], m['label']) for m in rec['map']]
+    map8 = [(m['kind'], m['number'], m['label']) for m in v8rec['map']]
+    cnt = {k: sum(m[0] == k for m in map9) for k in ('section', 'table', 'figure')}
+    _ok(not num_diff and set(a9) == set(a8) and map9 == map8 and cnt == {'section': 9, 'table': 17, 'figure': 21},
+        f'X7 numbering: {len(a9)} labels of the .aux, the same labels at the same numbers as v8 {num_diff}; record map = '
+        f'v8\'s ({cnt}); labels whose page changed: {len(pages)}')
+    c9, c8 = rec['compile'], v8rec['compile']
+    _ok(c9['exit_code'] == 0 and not c9['errors'] and not c9['undefined_references'] and not c9['multiply_defined']
+        and not c9['warning_lines'] and not c9['overfull_pt'] and not c9['rerun_requested'] and
+        c9['tectonic'] == c8['tectonic'] and c9['command'] == c8['command'] and
+        c9['SOURCE_DATE_EPOCH'] == c8['SOURCE_DATE_EPOCH'],
+        f'X7 compile: {c9["tectonic"]} exit {c9["exit_code"]}; errors {len(c9["errors"])}, undefined '
+        f'{c9["undefined_references"]}, multiply defined {c9["multiply_defined"]}, warning lines '
+        f'{len(c9["warning_lines"])}, overfull {c9["overfull_pt"]}, underfull {c9["underfull"]} (v8 {c8["underfull"]}); '
+        f'pages {rec["pdf"]["pages"]} (v8 {v8rec["pdf"]["pages"]}); tectonic cache '
+        f'{c9.get("TECTONIC_CACHE_DIR", "default")}')
+    res['X7'] = {'aux_labels': len(a9), 'number_differences': num_diff, 'page_changes_v8_to_v9': pages,
+                 'counts': cnt, 'compile': c9, 'pages': [v8rec['pdf']['pages'], rec['pdf']['pages']]}
+    # ---- negative controls, in memory only --------------------------------------------------------------------------
+    ctl = []
+    r9b = copy.deepcopy(r9)
+    r9b[19]['class'] = 'unresolved' if r9b[19]['class'] != 'unresolved' else 'worse'
+    ctl.append({'control': 'X1: the class of D20 altered in the S8 CSV',
+                'caught_exactly': sorted({(a['no'], c) for a, b in zip(r8, r9b) for c in h8 if a[c] != b[c]} -
+                                         {(a['no'], 'where_in_paper') for a in r8}) == [('D20', 'class')]})
+    bad8 = t9['s8.tex'].replace('& $-$182.4 &', '& $-$182.5 &', 1)
+    ctl.append({'control': 'X2: one Delta cell of Table S12 altered',
+                'caught_exactly': bad8 != t9['s8.tex'] and v9d2_tables(bad8)[0] != v9d2_tables(t8['s8.tex'])[0]})
+    bad5 = t9['s5.tex'].replace('16.709~\\euro{}', '16.710~\\euro{}', 1)
+    ctl.append({'control': 'X3: D69 in the S5 prose altered by 0.001',
+                'caught_exactly': bad5 != t9['s5.tex'] and
+                sorted({x for x in v9d2_prose_numbers(bad5) if x not in set(re.findall(
+                    r'(?<![\w.])-?\d+(?:\.\d+)?', t8['s5.tex'].replace('\\,', '')))}) != sorted(src['s5.tex'])})
+    import math
+    for k_row, k_col in ((0, 'centralized_EUR_day'), (4, 'coordinated_EUR_day')):
+        rcb = copy.deepcopy(rc)
+        x = float(rcb[k_row][k_col])
+        rcb[k_row][k_col] = repr(math.nextafter(x, math.inf) if k_row == 0 else x + 1e-6)
+        got = v9d2_central_compare(rcb, rows_c)
+        ctl.append({'control': f'X4: {k_col} of row {k_row + 1} moved ' + ('by one ulp' if k_row == 0 else
+                                                                            'by 1e-6 EUR/day'),
+                    'caught_exactly': [g[:3] for g in got] == [[rc[k_row]['season'], rc[k_row]['year'], k_col]]})
+    bad6 = t9['s6.tex'].replace('Investment Screening', 'Investment screening', 1)
+    ctl.append({'control': 'X5: one word of s6.tex altered',
+                'caught_exactly': [f for f in V9D2_FRAGS if ({**t9, 's6.tex': bad6})[f] != prop[f]] == ['s6.tex']})
+    _ok(all(c['caught_exactly'] for c in ctl), f'negative controls: {[(c["control"], c["caught_exactly"]) for c in ctl]}')
+    res['controls'] = ctl
+    # ---- guards -------------------------------------------------------------------------------------------------------
+    g_fail = GUARD.verify(0) + A.GUARD.verify(0)
+    _ok(not g_fail and not any(PICKLE_COUNTS.values()) and not any(A.PICKLE_COUNTS.values()),
+        f'guards: {GUARD.counts} / W180a {A.GUARD.counts}; pickle {PICKLE_COUNTS} / {A.PICKLE_COUNTS}')
+    res.update({'guards': {'verifier': dict(GUARD.counts), 'w180a_module': dict(A.GUARD.counts), 'verify_0': g_fail,
+                           'pickle': dict(PICKLE_COUNTS)},
+                'verifier_sha256': A._sha(os.path.join(MR, 'verify_supplement.py')),
+                'git_head': A._git('rev-parse', 'HEAD'), 'failures': list(FAILS), 'verdict_pass': not FAILS})
+    os.makedirs(odir, exist_ok=True)
+    with open(out_json, 'x', encoding='utf-8') as h:
+        h.write(GRIO.dumps(res, indent=1, sort_keys=True) + '\n')
+    _log(f'wrote {out_json}')
+    _log(f'VERDICT: {"PASS" if not FAILS else "FAIL"} ({len(FAILS)} failures)')
+    return 0 if not FAILS else 3
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--supplement-dir', default=os.path.join(MR, 'supplement'))
@@ -3074,8 +3529,20 @@ def main():
                     help=f'verify the supplement v9 DRAFT 1 at Overleaf {V9D1_REV} against v8 (W0-W7: identity, E1 '
                          f'files = v8, E2 archive and README, E3 scenario audit, data facts, wording = proposal + C1-C3, '
                          f'numbering, compile); --supplement-dir defaults to {V9D1_DIR}')
+    ap.add_argument('--v9-draft2', action='store_true',
+                    help=f'verify the supplement v9 DRAFT 2 at Overleaf {V9D2_REV} against v8 and draft 1 (X0-X7: '
+                         f'identity, F1 files and table cells, new prose numbers from their sources, the centralized '
+                         f'check and Table B.1 recomputed from the records, wording = proposal, README, numbering, '
+                         f'compile); --supplement-dir defaults to {V9D2_DIR}')
     args = ap.parse_args()
     global V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS, V8D_RESULT
+    if args.v9_draft2:
+        if args.v8_draft or args.v8_draft2 or args.v8_draft3 or args.v8_draft4 or args.v8_final or args.v9_draft1:
+            _log('refused: --v9-draft2 excludes the --v8-* modes and --v9-draft1')
+            return 1
+        if args.supplement_dir == os.path.join(MR, 'supplement'):
+            args.supplement_dir = V9D2_DIR
+        return main_v9_draft2(args)
     if args.v9_draft1:
         if args.v8_draft or args.v8_draft2 or args.v8_draft3 or args.v8_draft4 or args.v8_final:
             _log('refused: --v9-draft1 excludes the --v8-* modes')

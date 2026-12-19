@@ -115,6 +115,15 @@ beside another copy of itself. Run it attached with both streams captured:
     v8; record supplement_v9_draft1_43f4a56_record.json (draft). Launch:
     /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u manuscript_review/gen_supplement.py \\
         --v9-draft1-at 43f4a56 > <evidence>/logs/gen_v9_draft1.stdout.log 2> <evidence>/logs/gen_v9_draft1.stderr.log
+  version 9 DRAFT 2 (P5.15 S56 W-v9b, Overleaf 43f4a56; stage 2 of supplement v9): --v9-draft2-at 43f4a56 writes
+    manuscript_review/supplement_v9_draft2_43f4a56/ (refused if it exists; or --out-dir, scratch): main_v6 on inputs_v7
+    and the results part results_v8 (supplement_v9_build/parts/results_v8, supp6_results.py --v9-draft2: S5-S8 from the
+    proposal JES_S5-S8, the Table S12 column "Related result" from s12_location_map_draft2_proposal.csv, the new
+    S5_centralized_cost_check.csv), V_ASSEMBLY['9-draft2']; predecessor v8; figures and s9.tex checked equal to v8,
+    s1-s4.tex and supplement.tex equal to draft 1; record supplement_v9_draft2_43f4a56_record.json (draft).
+    ``--out-dir DIR --results-part PART`` assembles in scratch on a scratch results part. Launch:
+    /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u manuscript_review/gen_supplement.py \\
+        --v9-draft2-at 43f4a56 > <evidence>/logs/gen_v9_draft2.stdout.log 2> <evidence>/logs/gen_v9_draft2.stderr.log
   ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
     again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
     reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
@@ -1365,6 +1374,8 @@ def v6_mask(kind, text, own_names):
         text = re.sub(r'\\(?:input|includegraphics|graphicspath)(\[[^\]]*\])?\{(?:[^{}]|\{[^{}]*\})*\}', r'\\FILEARG',
                       text)
     for n in sorted(own_names, key=len, reverse=True):
+        if kind == 'tex':   # v9 draft 2: an archive entry named in the TeX, underscores escaped
+            text = text.replace(n.replace('_', '\\_'), 'OWNFILE')
         text = text.replace(n, 'OWNFILE')
     return text
 
@@ -1740,6 +1751,54 @@ V_ASSEMBLY['9-draft1'] = dict(
     same_files_as_predecessor=r'figures/.*\.pdf|s[5-9]\.tex',
     front_facts=(('108-bus test system', '108-bus test system'),),
     info_key='checks_v8_family', v9_info=None)
+# ---- version 9 DRAFT 2 (P5.15 S56 W-v9b, Overleaf 43f4a56; supplement v9 stage 2): draft 1 with Sections S5-S8 from
+# the external proposal JES_S5-S8 (supplement_v9_proposals/JES_S5-S8_proposal.zip). main_v6 on inputs_v7 (unchanged)
+# and the results part results_v8 (supp6_results.py --v9-draft2: the new S5-S8 text, Table S12's last column "Related
+# result" from the versioned map s12_location_map_draft2_proposal.csv, the S8 CSV location column synchronized with it,
+# and the new S5_centralized_cost_check.csv built from the records; S9, every figure and every other CSV as in v8).
+# Predecessor: supplement v8 (record, zip, PDF); s1-s4.tex and supplement.tex checked equal to draft 1. Written only to
+# manuscript_review/supplement_v9_draft2_43f4a56/ (or a scratch directory); a draft (nothing final).
+V9D2_REV = V9D1_REV
+V9D2_DIR = os.path.join(MR, 'supplement_v9_draft2_43f4a56')
+V9D2_RESULTS = os.path.join(MR, 'supplement_v9_build', 'parts', 'results_v8')
+V9D2_LOCMAP = os.path.join(MR, 'supplement_v9_build', 's12_location_map_draft2_proposal.csv')
+V9D2_PROPOSAL = os.path.join(MR, 'supplement_v9_proposals', 'JES_S5-S8_proposal.zip')
+V9D1_RECORD = os.path.join(V9D1_DIR, 'supplement_v9_draft1_43f4a56_record.json')
+V9D2_FILE_TEXT = dict(V9D1_FILE_TEXT)
+V9D2_FILE_TEXT['S5_centralized_cost_check.csv'] = (
+    'Centralized AC-OPF check (Table B.1 of the paper): daily operating cost of the centralized multi-period AC OPF '
+    'and of coordinated operation for six representative days without storage at half the base flexibility prices, '
+    'before rounding, with the difference coordinated minus centralized, the relative difference and, for the '
+    'nine-scenario days, the difference weighted and discounted.')
+V9D2_CONVENTIONS = tuple(
+    c + (' The centralized AC-OPF check (`S5_centralized_cost_check.csv`) is also at half the base flexibility prices '
+         'and without shared storage: four days of that single realization and two days of the nine joint scenarios '
+         '(column scenario_count); its costs are EUR per representative day, except discounted_difference_EUR.'
+         if c.startswith('- Section S5 (coordination benchmark)') else '')
+    for c in V8D3_README_CONVENTIONS)
+assert sum(c != d for c, d in zip(V9D2_CONVENTIONS, V8D3_README_CONVENTIONS)) == 1
+V9D2_UNITS = {('S5_centralized_cost_check.csv', c): u for c, u in (
+    ('centralized_EUR_day', 'EUR/day'), ('coordinated_EUR_day', 'EUR/day'),
+    ('coordinated_minus_centralized_EUR_day', 'EUR/day'), ('discounted_difference_EUR', 'EUR'))}
+V_ASSEMBLY['9-draft2'] = dict(
+    V_ASSEMBLY['9-draft1'], part_dirs={'inputs': V9D1_INPUTS, 'results': V9D2_RESULTS},
+    parts={'inputs': 'inputs_v7', 'results': 'supplement_v9_build/parts/results_v8'},
+    superseded={'inputs': 'inputs_v6'}, counts=dict(V8_EXPECTED_COUNTS, csv=V8_EXPECTED_COUNTS['csv'] + 1),
+    stage='P5.15 S56 W-v9b: supplement v9 DRAFT 2, stage 2, at Overleaf 43f4a56 (draft 1 with Sections S5-S8 from the '
+          'proposal JES_S5-S8 on results_v8: text, titles, captions and the Table S12 column "Related result"; the new '
+          'S5_centralized_cost_check.csv; every number, class, figure and S9 as in supplement v8)',
+    file_text=V9D2_FILE_TEXT, conventions=V9D2_CONVENTIONS, units=V9D2_UNITS,
+    name_tag='v9_draft2', record_name='supplement_v9_draft2_43f4a56_record.json',
+    location_column_status='provisional — Overleaf 43f4a56, Table S12 "Related result" from '
+                           'supplement_v9_build/s12_location_map_draft2_proposal.csv (the proposal\'s map)',
+    csv_as_predecessor=False, csv_changed=('S8_pairwise_comparisons.csv',),
+    csv_added=('S5_centralized_cost_check.csv',), csv_removed=(),
+    csv_label='v9 draft 2: CSVs against the v8 data package: S8_pairwise_comparisons.csv changed (location column), '
+              'S5_centralized_cost_check.csv added, none removed; every other CSV byte-identical',
+    same_files_as_predecessor=r'figures/.*\.pdf|s9\.tex',
+    same_files_label='v9 draft 2: every figure file and s9.tex byte-identical to the predecessor\'s (v8)',
+    same_files_as_record=((V9D1_RECORD, r's[1-4]\.tex|supplement\.tex',
+                           'v9 draft 2: s1-s4.tex and supplement.tex byte-identical to draft 1\'s'),))
 
 
 def v9_ms_range_refs(tex, by_kind_num, cited):
@@ -1882,7 +1941,8 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None, evidence_di
         else:
             pv = prov['results']['csv'][f]['columns']
             check(f'{f}: header = results provenance column set', set(header) == set(pv), sorted(set(header) ^ set(pv)))
-            columns[f] = [(h, v6_unit(h), pv.get(h, '')) for h in header]
+            units = conf.get('units', {})     # v9 draft 2: units of columns whose name suffix gives none
+            columns[f] = [(h, units.get((f, h), v6_unit(h)), pv.get(h, '')) for h in header]
         check(f'{f}: header = column descriptions, in order', [c[0] for c in columns[f]] == header)
         check(f'{f}: every column described', all(c[2] for c in columns[f]))
         check(f'{f}: every row has the header width', all(len(r) == len(header) for r in rows[1:]))
@@ -2179,13 +2239,22 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None, evidence_di
                     **{f: _sha_bytes(b) for f, b in frag_bytes.items()}}
             want = sorted(n for n in pf if re.fullmatch(conf['same_files_as_predecessor'], n))
             diff_ = [n for n in want if mine.get(n) != pf[n]]
-            check(f'v9: every figure file and fragment s5-s9.tex byte-identical to the predecessor\'s '
-                  f'({len(want)} files, sha256 of its record)',
+            check(conf.get('same_files_label', 'v9: every figure file and fragment s5-s9.tex byte-identical to the '
+                                               'predecessor\'s') + f' ({len(want)} files, sha256 of its record)',
                   bool(want) and not diff_ and sorted(n for n in mine if n in want) == want and
                   sorted(n for n in mine if n.startswith(V6_FIG_DIR + '/')) ==
                   sorted(n for n in want if n.startswith(V6_FIG_DIR + '/')), diff_)
             v8_info['files_against_predecessor'] = {'pattern': conf['same_files_as_predecessor'], 'compared': want,
                                                     'different': diff_}
+        for rec_, pat_, lab_ in conf.get('same_files_as_record', ()):   # v9 draft 2: s1-s4.tex as in draft 1
+            pf = {f['name']: f['sha256'] for f in _json(rec_)['files']}
+            mine = {V6_TEX: _sha_bytes(tex_bytes), **{f: _sha_bytes(b) for f, b in frag_bytes.items()}}
+            want = sorted(n for n in pf if re.fullmatch(pat_, n))
+            diff_ = [n for n in want if mine.get(n) != pf[n]]
+            check(f'{lab_} ({len(want)} files, sha256 of {rec_})',
+                  bool(want) and not diff_ and sorted(n for n in mine if re.fullmatch(pat_, n)) == want, diff_)
+            v8_info.setdefault('files_against_records', []).append(
+                {'record': rec_, 'record_sha256': _sha(rec_), 'pattern': pat_, 'compared': want, 'different': diff_})
         if conf.get('price_lookup'):        # draft 3, ruling R1
             lk = dict(conf['price_lookup'])
             pairs = {}
@@ -2286,7 +2355,9 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None, evidence_di
         'pdf': {'name': V6_PDF, 'sha256': _sha_bytes(outs['pdf']), 'bytes': len(outs['pdf']),
                 'pages': diag['pages'][-1] if diag['pages'] else None},
         'compile': {'command': cmd, 'tectonic': tect_version, 'exit_code': res.returncode,
-                    'SOURCE_DATE_EPOCH': V6_SOURCE_DATE_EPOCH, **diag},
+                    'SOURCE_DATE_EPOCH': V6_SOURCE_DATE_EPOCH, **diag,
+                    **({'TECTONIC_CACHE_DIR': os.environ['TECTONIC_CACHE_DIR']}      # recorded only when set
+                       if os.environ.get('TECTONIC_CACHE_DIR') else {})},
         'map': [{k: it.get(k) for k in ('kind', 'number', 'static_number', 'label', 'page', 'fragment', 'file')}
                 | {'title_or_caption_short': v6_short(it['text']), 'csv': sorted(f for f in csv_rel
                                                                                   if it in shown[f])} for it in items],
@@ -2495,6 +2566,78 @@ def main_v9_draft1(args):
     return main_v6(out_dir, 9, predecessor, canonical, assembly=key)
 
 
+def main_v9_draft2(args):
+    """The supplement v9 DRAFT 2 at Overleaf 43f4a56: main_v6 on inputs_v7 and the results part results_v8
+    (supp6_results.py --v9-draft2); predecessor = supplement v8 (record, zip, PDF); draft 1 named (its record, zip and
+    PDF committed and clean). --results-part DIR (scratch, with --out-dir only) assembles on an uncommitted results part
+    built outside the repository. The output directory must not exist."""
+    if args.v8_draft or args.v8_draft_at or args.v8_rev is not None or args.v8_final_at or args.force_new_version or \
+            args.regenerate_version is not None or args.v9_draft1_at:
+        raise SystemExit('refused: --v9-draft2-at excludes every --v8-* mode, --v9-draft1-at, --force-new-version and '
+                         '--regenerate-version')
+    results = V9D2_RESULTS
+    if args.out_dir:
+        out_dir = os.path.abspath(args.out_dir)
+        if out_dir == REPO or out_dir.startswith(REPO + os.sep):
+            raise SystemExit('refused: --out-dir must be outside the repository (scratch copies only)')
+        canonical = False
+        if args.results_part:
+            results = os.path.abspath(args.results_part)
+            if results == REPO or results.startswith(REPO + os.sep):
+                raise SystemExit('refused: --results-part must be outside the repository (a scratch part); the '
+                                 f'repository part is {V9D2_RESULTS}')
+    else:
+        if args.results_part:
+            raise SystemExit('refused: --results-part needs --out-dir (scratch only)')
+        out_dir, canonical = os.path.join(REPO, V9D2_DIR), True
+    if os.path.exists(out_dir):
+        _log(f'refused: {out_dir} exists; an existing draft is never overwritten')
+        return 1
+    if not os.path.isfile(os.path.join(REPO, results, 'provenance.json')):
+        _log(f'refused: no results part at {results} (supp6_results.py --v9-draft2 writes it)')
+        return 1
+    recs = dict(_version_records())
+    if max(recs) != 8:
+        _log(f'refused: the latest committed version is {max(recs)}, not 8')
+        return 1
+    v8rec = _json(os.path.relpath(recs[8], REPO))
+    v8dir = os.path.dirname(os.path.relpath(recs[8], REPO))
+    zp, pp = os.path.join(v8dir, v8rec['zip']['name']), os.path.join(v8dir, v8rec['pdf']['name'])
+    if not (_sha(zp) == v8rec['zip']['sha256'] and _sha(pp) == v8rec['pdf']['sha256'] and
+            all(_committed_clean(x) for x in (os.path.relpath(recs[8], REPO), zp, pp))):
+        _log('refused: the v8 zip / PDF on disk differ from the v8 record, or are not committed and clean')
+        return 1
+    d1 = _json(V9D1_RECORD)
+    d1z, d1p = os.path.join(V9D1_DIR, d1['zip']['name']), os.path.join(V9D1_DIR, d1['pdf']['name'])
+    if not (_sha(d1z) == d1['zip']['sha256'] and _sha(d1p) == d1['pdf']['sha256'] and
+            all(_committed_clean(x) for x in (V9D1_RECORD, d1z, d1p))):
+        _log('refused: the draft-1 zip / PDF on disk differ from its record, or are not committed and clean')
+        return 1
+    predecessor = {'version': 8, 'record': os.path.relpath(recs[8], REPO), 'zip': v8rec['zip']['name'],
+                   'zip_sha256': v8rec['zip']['sha256'], 'pdf': os.path.join(v8dir, v8rec['pdf']['name']),
+                   'pdf_sha256': v8rec['pdf']['sha256'], 'record_sha256': _sha(os.path.relpath(recs[8], REPO))}
+    r = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', V9D2_REV + '^{commit}'], capture_output=True,
+                       text=True, cwd=os.path.join(REPO, MS_CLONE))
+    if r.returncode or not r.stdout.strip().startswith(V9D2_REV):
+        _log(f'refused: {V9D2_REV} is not a commit of the clone {MS_CLONE}')
+        return 1
+    rprov = _json(os.path.join(results, 'provenance.json')).get('v9_draft2') or {}
+    key = f'9-draft2@{V9D2_REV}'
+    V_ASSEMBLY[key] = dict(V_ASSEMBLY['9-draft2'], part_dirs={'inputs': V9D1_INPUTS, 'results': results}, v9_info={
+        'draft': 2, 'stage': 2, 'status': 'draft (nothing final)', 'manuscript_rev': V9D2_REV,
+        'manuscript_commit_full': r.stdout.strip(), 'clone': MS_CLONE, 'predecessor': predecessor,
+        'parts': {'inputs': V9D1_INPUTS, 'results': results}, 'results_part_scratch': results != V9D2_RESULTS,
+        'draft_1': {'dir': V9D1_DIR, 'record': V9D1_RECORD, 'record_sha256': _sha(V9D1_RECORD),
+                    'zip': d1['zip']['name'], 'zip_sha256': d1['zip']['sha256'], 'pdf_sha256': d1['pdf']['sha256']},
+        'text_source': f'{V9D2_PROPOSAL} (sha256 {_sha(V9D2_PROPOSAL)}): s5-s8.tex',
+        'location_map': rprov.get('location_map'), 'proposal': rprov.get('proposal'),
+        'centralized_check': {'formulas': rprov.get('formulas'), 'table_b1_entries_equal':
+                              (rprov.get('table_b1') or {}).get('entries_equal')}})
+    _log(f'v9 draft 2 at {V9D2_REV}: out_dir {out_dir} (canonical {canonical}); results part {results}; predecessor v8 '
+         f'{predecessor["zip"]}')
+    return main_v6(out_dir, 9, predecessor, canonical, assembly=key)
+
+
 def resolve_out_dir(args):
     scratch = None
     if args.regenerate_version is not None:     # an earlier version again, into scratch only (never canonical)
@@ -2561,11 +2704,22 @@ def main():
                     help=f'the supplement v9 DRAFT 1 (stage 1: opening and S1-S4) at this Overleaf commit '
                          f'(V_ASSEMBLY[\'9-draft1\']) into {V9D1_DIR}/ (refused if it exists) or --out-dir (scratch); '
                          f'parts {V9D1_INPUTS} and {V9D1_RESULTS}; predecessor = the committed v8 record')
+    ap.add_argument('--v9-draft2-at', choices=[V9D2_REV],
+                    help=f'the supplement v9 DRAFT 2 (stage 2: S5-S8 from the proposal JES_S5-S8) at this Overleaf '
+                         f'commit (V_ASSEMBLY[\'9-draft2\']) into {V9D2_DIR}/ (refused if it exists) or --out-dir '
+                         f'(scratch); parts {V9D1_INPUTS} and {V9D2_RESULTS}; predecessor = the committed v8 record')
+    ap.add_argument('--results-part', metavar='DIR',
+                    help='with --v9-draft2-at and --out-dir only: a results part outside the repository (scratch '
+                         'output of supp6_results.py --v9-draft2 --out DIR) in place of ' + V9D2_RESULTS)
     args = ap.parse_args()
     copies = other_copies('gen_supplement.py')
     if copies:
         _log(f'refused: another copy is running: {copies}')
         return 1
+    if args.results_part and not args.v9_draft2_at:
+        raise SystemExit('refused: --results-part needs --v9-draft2-at')
+    if args.v9_draft2_at:
+        return main_v9_draft2(args)
     if args.v9_draft1_at:
         return main_v9_draft1(args)
     if args.v8_final_at:

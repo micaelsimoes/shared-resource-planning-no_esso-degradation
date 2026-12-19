@@ -40,6 +40,10 @@ Launch (attached, both streams captured):
   results_v7 (supplement v8 draft 4, task W-v8f): --v8-at 31667b4 --v8-rev 4 (three further class-only statements of
   4.6 and 5 located; --v8-rev 3 still reproduces results_v6). FINAL (called by gen_supplement.py --v8-final-at):
   --v8-final-at <commit> --out DIR -- the draft-4 configuration at that commit, status "final -- Overleaf <commit>".
+  results_v8 (supplement v9 draft 2, task W-v9b): --v9-draft2 [--locmap MAP.csv] [--out DIR] -- S5-S8 with the text of
+  the proposal JES_S5-S8 at Overleaf 43f4a56, Table S12's location column (and where_in_paper of the S8 CSV) from the
+  map (default manuscript_review/supplement_v9_build/s12_location_map_draft2_proposal.csv), the new
+  S5_centralized_cost_check.csv from the records; every other CSV, figure and s9.tex copied from supplement_v8's part.
 Exit: 0 every check holds; 3 a check failed (outputs written); 2 refused (nothing written).
 """
 import os
@@ -4897,6 +4901,769 @@ def main_v8(a):
 
 
 # ======================================================================================================================
+#  results_v8: supplement v9 DRAFT 2 (--v9-draft2, task W-v9b; author order of 2026-12-19, supplement v9 stage 2).
+#  Sections S5-S8 with the text of the external proposal JES_S5-S8 (manuscript_review/supplement_v9_proposals/
+#  JES_S5-S8_proposal.zip). Every table environment of the committed v8 results part (manuscript_review/supplement_v8/
+#  parts/results) is kept verbatim, the re-worded captions apart (each old caption replaced exactly once); Table S12's
+#  location column (header "Related result") and the column where_in_paper of S8_pairwise_comparisons.csv come from a
+#  versioned map CSV (--locmap, default V9D2_LOCMAP, the proposal-derived map), so a separately audited map can be
+#  substituted without code changes; the new S5_centralized_cost_check.csv is extracted from the records (OLD_CHECK,
+#  CALIB; their sha256 checked against the v8 part's provenance) and checked against Table B.1 of main.tex at V9D2_REV;
+#  every other CSV, every figure and s9.tex are copied byte for byte from the v8 part. The values in the new prose are
+#  read from the v8 part's CSVs, the accounting record, the search records and the records above, never typed; the
+#  prose itself is the proposal's (checked byte for byte against the proposal's fragments when the map is the
+#  proposal's). Off by default: no other mode reaches main_v9_draft2. ZERO SOLVES (the guard of this script).
+# ======================================================================================================================
+V9D2_REV = '43f4a56'
+V9D2_OUT = os.path.join('manuscript_review', 'supplement_v9_build', 'parts', 'results_v8')
+V9D2_SRC = os.path.join('manuscript_review', 'supplement_v8', 'parts', 'results')
+V9D2_LOCMAP = os.path.join('manuscript_review', 'supplement_v9_build', 's12_location_map_draft2_proposal.csv')
+V9D2_LOCMAP_COLS = ['no', 'location_v8', 'location', 'source', 'source_sha256']
+V9D2_PROPOSAL = os.path.join('manuscript_review', 'supplement_v9_proposals', 'JES_S5-S8_proposal.zip')
+V9D2_PROPOSAL_SHA = 'e34a0fb2e0fa95461b0f6d4acbec75c87b5db2982b313ec018951f1b64077e7e'
+V9D2_CENTRAL = 'S5_centralized_cost_check.csv'
+V9D2_S8 = 'S8_pairwise_comparisons.csv'
+V9D2_LOC_COL = 'where_in_paper'
+V9D2_FRAGS = ('s5.tex', 's6.tex', 's7.tex', 's8.tex')
+V9D2_TITLES = {'s5.tex': ('Coordination benchmark', 'Coordination and Centralized AC-OPF Benchmark'),
+               's6.tex': ('Screening results', 'Investment Screening and Initialization'),
+               's7.tex': ('Evaluation record', 'Investment Evaluation Results'),
+               's8.tex': ('Pairwise comparisons', 'Investment Comparisons and Numerical Assessment')}
+V9D2_CAPTIONS = {     # label -> the new caption (the old one is read from the v8 fragment and replaced once)
+    'tab:supp-benchmark-starts': 'Operating cost and renewable curtailment by solver start. The asterisk marks the '
+                                 'lowest unrounded cost among the three starts for each static arrangement. Percentage '
+                                 'increases use coordinated operation as the reference.',
+    'tab:supp-benchmark-networks': 'Operating costs by network and contributions to the increase over coordinated '
+                                   'operation. Each static arrangement uses its lowest-cost start.',
+    'tab:supp-screening-half-base': 'Screening at half the base flexibility prices ($0.5\\times$). Costs in euros at '
+                                    'the stopping cycle.',
+    'tab:supp-screening-base': 'Screening at the base flexibility prices ($1\\times$). Costs in euros at the stopping '
+                               'cycle.',
+    'tab:supp-record-costs': 'Investment evaluations at cycle 300. A dagger identifies an evaluation used in a table of '
+                             'the article.',
+    'tab:supp-record-terms': 'Stopping cycles and numerical checks for the evaluations in '
+                             'Table~\\ref{tab:supp-record-costs}.',
+    'tab:supp-record-scenario': 'TN--DN active-power mismatch at cycle 300 for the nine joint scenarios at base '
+                                'prices. The DN column identifies the largest mismatch.',
+    'tab:supp-pairs': 'Comparisons and numerical checks. Cost differences are in k\\euro{} and numerical checks in '
+                      'euros unless otherwise indicated. The final column points to related results, which may be '
+                      'rounded or aggregated.'}
+V9D2_ENV_RX = re.compile(r'\\begin\{table\}\[htbp\]\n.*?\\end\{table\}|'
+                         r'\{\\scriptsize\\setlength\{\\tabcolsep\}\{[0-9.]+pt\}\n\\begin\{longtable\}.*?'
+                         r'\\end\{longtable\}\}', re.S)
+V9D2_ENV_COUNTS = {'s5.tex': 2, 's6.tex': 2, 's7.tex': 3, 's8.tex': 1}
+V9D2_S12_HEAD = ('No. & Comparison & $\\Delta$ (k\\euro{}) & $V$ or terms (\\euro{}) & Class & @COLUMN@ \\\\')
+V9D2_LOC_DESC = ('related result in the paper, as in the last column of Table S12 ("Related result"): sections, tables '
+                 'or appendices of the paper, or the supporting data of this supplement, where a related result is '
+                 'reported, possibly rounded or aggregated; it points to related results and is not an exhaustive '
+                 'index of every place where the paper uses the comparison')
+V9D2_CENTRAL_COLS = ['year', 'season', 'scenario_count', 'flexibility_price_factor', 'centralized_EUR_day',
+                     'coordinated_EUR_day', 'coordinated_minus_centralized_EUR_day', 'relative_difference',
+                     'coordination_cycles', 'discounted_block_weight', 'discounted_difference_EUR']
+V9D2_CENTRAL_DESC = {
+    'year': 'representative year',
+    'season': 'representative day (season)',
+    'scenario_count': 'number of joint scenarios of the comparison: 1 = the single realization of the coordination '
+                      'benchmark (as Tables S5 and S6), 9 = the nine joint scenarios (expected daily cost)',
+    'flexibility_price_factor': 'flexibility-price level as a multiple of the base flexibility prices (0.5 = half the '
+                                'base prices, 0.5x)',
+    'centralized_EUR_day': 'daily operating cost of the centralized multi-period AC OPF (one model of the TN and the '
+                           'three DNs), EUR per representative day before weighting and discounting; single '
+                           'realization: generation and demand-flexibility cost, numerical penalties excluded; nine '
+                           'scenarios: expected operating cost excluding interface settlements',
+    'coordinated_EUR_day': 'daily operating cost of coordinated (TSO-DSO) operation, same convention as '
+                           'centralized_EUR_day; nine scenarios: the coordinated cost of the block at coordination_cycles '
+                           'divided by discounted_block_weight',
+    'coordinated_minus_centralized_EUR_day': 'coordinated_EUR_day - centralized_EUR_day, before rounding (EUR per '
+                                             'representative day); positive = coordinated operation costs more',
+    'relative_difference': 'coordinated_minus_centralized_EUR_day / centralized_EUR_day (a fraction, not a '
+                           'percentage)',
+    'coordination_cycles': 'coordination cycle of the coordinated evaluation at which its cost was taken (nine-scenario '
+                           'rows); empty for the single-realization rows, whose coordinated costs are those of the '
+                           'settled coordinated evaluation of Table S5',
+    'discounted_block_weight': 'weight w_{y,d} = Y_y D_d (1 + r)^-(y - y_0) of the representative day d in year y, as '
+                               'in the objective of the paper: calendar years represented by y times days represented '
+                               'by d times the discount factor of the representative year (r = 2 %, y_0 = 2025); '
+                               'nine-scenario rows only',
+    'discounted_difference_EUR': 'coordinated_minus_centralized_EUR_day x discounted_block_weight: the difference in '
+                                 'EUR of total discounted cost (nine-scenario rows only; D69 and D70 of Table S12)'}
+V9D2_SEASONS = ('Spring', 'Summer', 'Autumn', 'Winter')
+V9D2_WORDS = {3: 'three', 4: 'four', 6: 'six'}
+
+
+def _v9d2_word(n, cap=False):
+    if n not in V9D2_WORDS:
+        raise RuntimeError(f'no word for {n}')
+    w = V9D2_WORDS[n]
+    return w[0].upper() + w[1:] if cap else w
+
+
+def _v9d2_committed_clean(rel):
+    tracked = subprocess.run(['git', 'ls-files', '--error-unmatch', rel], capture_output=True, text=True).returncode == 0
+    st = subprocess.run(['git', 'status', '--porcelain', '--', rel], capture_output=True, text=True).stdout.strip()
+    return tracked and st == ''
+
+
+def _v9d2_caption(env):
+    """(start, end, text) of the one \\caption{...} of an environment (brace-matched)."""
+    i = env.find('\\caption{')
+    if i < 0 or env.find('\\caption{', i + 1) >= 0:
+        raise RuntimeError('environment without exactly one \\caption')
+    j, depth = i + len('\\caption{'), 1
+    while depth:
+        c = env[j]
+        if c == '\\':
+            j += 2
+            continue
+        depth += {'{': 1, '}': -1}.get(c, 0)
+        j += 1
+    return i, j, env[i + len('\\caption{'):j - 1]
+
+
+def _v9d2_csv_rows(b):
+    return list(csv.reader(io.StringIO(b.decode('utf-8'))))
+
+
+def _v9d2_csv_bytes(rows):
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator='\n')
+    w.writerows(rows)
+    return buf.getvalue().encode('utf-8')
+
+
+def _v9d2_locmap(path):
+    """The location map: rows D1..D100 in order; its source (path[:member]) verified against source_sha256."""
+    import zipfile
+    raw = open(path, 'rb').read()
+    rows = list(csv.DictReader(io.StringIO(raw.decode('utf-8'))))
+    hdr = _v9d2_csv_rows(raw)[0]
+    srcs = {}
+    for r in rows:
+        k = (r['source'], r['source_sha256'])
+        if k in srcs:
+            continue
+        p, _, member = r['source'].partition(':')
+        if member:
+            zb = open(p, 'rb').read()
+            with zipfile.ZipFile(io.BytesIO(zb)) as z:
+                got = hashlib.sha256(z.read(member)).hexdigest()
+            srcs[k] = {'path': p, 'path_sha256': hashlib.sha256(zb).hexdigest(), 'member': member,
+                       'member_sha256': got, 'ok': got == r['source_sha256']}
+        else:
+            got = sha256_file(p)
+            srcs[k] = {'path': p, 'path_sha256': got, 'ok': got == r['source_sha256']}
+    return {'path': path, 'sha256': hashlib.sha256(raw).hexdigest(), 'header': hdr, 'rows': rows,
+            'sources': list(srcs.values())}
+
+
+def _v9d2_central(s8v):
+    """The six rows of S5_centralized_cost_check.csv from the records (coordinated - centralized), with provenance."""
+    old, cal = J(OLD_CHECK), J(CALIB)
+    rows, prov = [], []
+    for day in V9D2_SEASONS:
+        p = old['days'][day]
+        c, pc = src(OLD_CHECK, f'/days/{day}/primary/costs/C_gen_plus_flex')
+        q, pq = src(OLD_CHECK, f'/days/{day}/comparator/gen_plus_flex')
+        arch, parch = src(OLD_CHECK, f'/days/{day}/primary/diff_eur')
+        check(f'v9d2_central_sign::{day}', 'the archived difference is centralized (primary) minus coordinated '
+              '(comparator): coordinated - centralized = -diff_eur (to 1e-8 EUR)', abs((q - c) + arch) < 1e-8,
+              [q - c, arch])
+        rows.append({'year': 2025, 'season': day, 'scenario_count': 1, 'flexibility_price_factor': 0.5,
+                     'centralized_EUR_day': c, 'coordinated_EUR_day': q, 'coordinated_minus_centralized_EUR_day': q - c,
+                     'relative_difference': (q - c) / c})
+        prov.append({'year': {'formula': 'the single-realization check covers the four representative days of 2025',
+                              'spec': src(OLD_CHECK, '/spec/path')[1]},
+                     'season': pc, 'scenario_count': {'formula': 'single realization of the coordination benchmark'},
+                     'flexibility_price_factor': {'formula': 'half the base flexibility prices (record multiplier '
+                                                             '1.0 = 0.5x; S8 rows D69-D71 price_level)'},
+                     'centralized_EUR_day': pc, 'coordinated_EUR_day': pq,
+                     'coordinated_minus_centralized_EUR_day': {'formula': 'coordinated - centralized',
+                                                               'operands': [pq, pc], 'archived_opposite_sign': parch},
+                     'relative_difference': {'formula': '(coordinated - centralized) / centralized',
+                                             'operands': [pq, pc]}})
+    big = max(abs(r['coordinated_minus_centralized_EUR_day']) for r in rows)
+    check('v9d2_central_D71', 'D71 = the largest absolute single-realization daily difference (S8 CSV, exact)',
+          big == float(s8v['D71']['difference']), [big, s8v['D71']['difference']])
+    for inst, year, day, did in (('A', 2025, 'Winter', 'D69'), ('B', 2035, 'Summer', 'D70')):
+        b = cal['instances'][inst]['blocks'][f'{year}|{day}']
+        w, pw = src(CALIB, f'/instances/{inst}/blocks/{year}|{day}/w_b')
+        wc, pwc = src(CALIB, f'/instances/{inst}/blocks/{year}|{day}/w_b_C_central_eur')
+        g, pg = src(CALIB, f'/instances/{inst}/blocks/{year}|{day}/decision/terminal/e_b')
+        k, pk = src(CALIB, f'/instances/{inst}/blocks/{year}|{day}/decision/terminal/cycle')
+        check(f'v9d2_central_{did}', f'{did} = e_b of the block (S8 CSV, exact); calibrated block',
+              g == float(s8v[did]['difference']) and b['calibrated'] is True, [g, s8v[did]['difference']])
+        c = wc / w
+        rows.append({'year': year, 'season': day, 'scenario_count': 9, 'flexibility_price_factor': 0.5,
+                     'centralized_EUR_day': c, 'coordinated_EUR_day': c + g / w,
+                     'coordinated_minus_centralized_EUR_day': g / w, 'relative_difference': g / w / c,
+                     'coordination_cycles': k, 'discounted_block_weight': w, 'discounted_difference_EUR': g})
+        prov.append({'year': pw, 'season': pw, 'scenario_count': {'formula': 'nine joint scenarios (3 market x 3 '
+                                                                             'operation), expected cost'},
+                     'flexibility_price_factor': {'formula': 'half the base flexibility prices (record multiplier '
+                                                             '1.0 = 0.5x; S8 rows D69-D71 price_level)'},
+                     'centralized_EUR_day': {'formula': 'w_b_C_central_eur / w_b', 'operands': [pwc, pw]},
+                     'coordinated_EUR_day': {'formula': '(w_b_C_central_eur + e_b) / w_b', 'operands': [pwc, pg, pw]},
+                     'coordinated_minus_centralized_EUR_day': {'formula': 'e_b / w_b', 'operands': [pg, pw]},
+                     'relative_difference': {'formula': 'e_b / w_b_C_central_eur', 'operands': [pg, pwc]},
+                     'coordination_cycles': pk,
+                     'discounted_block_weight': dict(pw, definition='shared_resources_planning._get_admm_block_weight '
+                                                                    '(years[y] x days[d] / (1 + r)^(y - y0)) of the '
+                                                                    'derived nine-scenario network (step 4 instances)'),
+                     'discounted_difference_EUR': pg})
+    return rows, prov
+
+
+def _v9d2_table_b1(rows):
+    """The 24 displayed entries of Table B.1 (tab:central_cost_check) of main.tex at V9D2_REV against the six rows."""
+    tex = git_show(f'{V9D2_REV}:main.tex').decode('utf-8')
+    i = tex.index('\\label{tab:central_cost_check}')
+    body = tex[i:tex.index('\\end{table}', i)]
+    got = re.findall(r'^\s*(Spring|Summer|Autumn|Winter) (\d{4}) & (.*?) \\\\\s*$', body, re.M)
+    out = []
+    for r, (day, year, cells) in zip(rows, got):
+        cl = [x.strip() for x in cells.split('&')]
+        m_, e_ = f"{r['relative_difference']:+.2e}".split('e')
+        want = [f"{r['centralized_EUR_day']:,.3f}".replace(',', '\\,'),
+                f"{r['coordinated_EUR_day']:,.3f}".replace(',', '\\,'),
+                f"${r['coordinated_minus_centralized_EUR_day']:+.3f}$", f'${m_}\\times10^{{{int(e_)}}}$']
+        out.append({'row': f'{day} {year}', 'scenario_count': r['scenario_count'], 'printed': cl, 'expected': want,
+                    'entries_equal': sum(a == b for a, b in zip(cl, want)),
+                    'day_year_equal': (day, int(year)) == (r['season'], r['year'])})
+    n_eq = sum(x['entries_equal'] for x in out)
+    check('v9d2_table_b1', f'Table B.1 of main.tex at {V9D2_REV}: six rows in the order of the CSV, all 24 displayed '
+          'entries (centralized, coordinated, difference, relative difference) equal the rounded CSV values',
+          len(got) == 6 == len(rows) and n_eq == 24 and all(x['day_year_equal'] for x in out), out)
+    return {'rows': out, 'entries_equal': n_eq, 'main_tex_sha256': hashlib.sha256(tex.encode('utf-8')).hexdigest()}
+
+
+def main_v9_draft2(a):
+    import shutil
+    import zipfile
+    from copy import deepcopy
+    out = a.out or V9D2_OUT
+    if os.path.exists(out) and set(os.listdir(out)) - {'logs'}:
+        print(f'REFUSED: {out} exists and holds more than the logs directory; nothing written', flush=True)
+        return 2
+    r = subprocess.run(['git', '-C', MS_DIR, 'rev-parse', '--verify', '--quiet', V9D2_REV + '^{commit}'],
+                       capture_output=True, text=True)
+    if r.returncode or not r.stdout.strip().startswith(V9D2_REV):
+        print(f'REFUSED: {V9D2_REV} is not a commit of the clone {MS_DIR}; nothing written', flush=True)
+        return 2
+    locmap_path = a.locmap or V9D2_LOCMAP
+    print(f'git HEAD {subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}; '
+          f'v9 draft 2 at {V9D2_REV}; out {out}; locmap {locmap_path}', flush=True)
+    # ---- the v8 results part: committed, clean, its own checks all held ---------------------------------------------
+    src_files = sorted(os.path.relpath(os.path.join(rr, f), V9D2_SRC) for rr, _d, fs in os.walk(V9D2_SRC) for f in fs)
+    dirty = [f for f in src_files if not _v9d2_committed_clean(os.path.join(V9D2_SRC, f))]
+    check('v9d2_source_committed_clean', f'every file of {V9D2_SRC} is committed and clean', not dirty, dirty)
+    prov0 = J(os.path.join(V9D2_SRC, 'provenance.json'))
+    chk0 = J(os.path.join(V9D2_SRC, 'checks.json'))
+    check('v9d2_source_checks_all_ok', f'{V9D2_SRC}/checks.json all_ok', chk0.get('all_ok') is True,
+          {k: chk0.get(k) for k in ('n_checks', 'n_ok', 'all_ok')})
+    old = {n: open(os.path.join(V9D2_SRC, n), encoding='utf-8').read() for n in V9D2_FRAGS + ('s9.tex',)}
+    for n in old:
+        sha(os.path.join(V9D2_SRC, n))
+    csv0 = {f: open(os.path.join(V9D2_SRC, 'csv', f), 'rb').read()
+            for f in sorted(os.listdir(os.path.join(V9D2_SRC, 'csv')))}
+    for f in csv0:
+        sha(os.path.join(V9D2_SRC, 'csv', f))
+    check('v9d2_source_csv_set', 'the v8 part holds the 14 results CSVs and not yet the new one',
+          len(csv0) == 14 and V9D2_CENTRAL not in csv0, sorted(csv0))
+    rd = {f: list(csv.DictReader(io.StringIO(b.decode('utf-8')))) for f, b in csv0.items()}
+    s8v = {x['no']: x for x in rd[V9D2_S8]}
+
+    # ---- the location map ---------------------------------------------------------------------------------------------
+    lm = _v9d2_locmap(locmap_path)
+    s8_rows_raw = _v9d2_csv_rows(csv0[V9D2_S8])
+    s8_hdr = s8_rows_raw[0]
+    loc_i = s8_hdr.index(V9D2_LOC_COL)
+    check('v9d2_s8_csv_roundtrip', 'the v8 S8 CSV re-serialized unchanged = its bytes (csv module, \\n line ends)',
+          _v9d2_csv_bytes(s8_rows_raw) == csv0[V9D2_S8])
+    nos = [x[0] for x in s8_rows_raw[1:]]
+    check('v9d2_locmap_rows', 'map header and rows: the columns no, location_v8, location, source, source_sha256; one '
+          'row per S8 comparison, in the order of S8_pairwise_comparisons.csv; every location non-empty and trimmed',
+          lm['header'] == V9D2_LOCMAP_COLS and [x['no'] for x in lm['rows']] == nos and
+          all(x['location'] and x['location'] == x['location'].strip() for x in lm['rows']), lm['header'])
+    check('v9d2_locmap_v8', 'every location_v8 of the map = where_in_paper of the v8 S8 CSV (the map is anchored to v8)',
+          all(x['location_v8'] == y[loc_i] for x, y in zip(lm['rows'], s8_rows_raw[1:])),
+          [x['no'] for x, y in zip(lm['rows'], s8_rows_raw[1:]) if x['location_v8'] != y[loc_i]])
+    check('v9d2_locmap_source', 'the map\'s source(s) verified: sha256 of the source (zip member or file) = '
+          'source_sha256', bool(lm['sources']) and all(s['ok'] for s in lm['sources']), lm['sources'])
+    loc = {x['no']: x['location'] for x in lm['rows']}
+    for k, v in loc.items():
+        bad = [c for c in ('&', '\\\\', '%') if c in v.replace('\\&', '')]
+        check(f'v9d2_locmap_cell::{k}', 'the location is one table cell (no unescaped &, no row end, no comment)',
+              not bad, bad)
+
+    # ---- CSVs: S8 location column from the map; the centralized check from the records; the rest byte for byte -------
+    new_s8 = [s8_hdr] + [x[:loc_i] + [loc[x[0]]] + x[loc_i + 1:] for x in s8_rows_raw[1:]]
+    s8_bytes = _v9d2_csv_bytes(new_s8)
+    diff_cells = [(i, j) for i, (x, y) in enumerate(zip(new_s8, s8_rows_raw)) for j, (u, v) in enumerate(zip(x, y))
+                  if u != v]
+    check('v9d2_s8_only_location_column', 'S8_pairwise_comparisons.csv: only cells of the location column differ from '
+          'v8 (same header, rows, columns and every other cell)',
+          len(new_s8) == len(s8_rows_raw) and all(len(x) == len(y) for x, y in zip(new_s8, s8_rows_raw)) and
+          all(j == loc_i for _i, j in diff_cells), {'n_cells_changed': len(diff_cells)})
+    for f in OLD_CHECK, CALIB:
+        check(f'v9d2_record_sha::{f}', 'record sha256 = the one the v8 results part read (its provenance)',
+              sha(f) == prov0['inputs']['files_sha256'].get(f), [sha(f), prov0['inputs']['files_sha256'].get(f)])
+    crow, cprov = _v9d2_central(s8v)
+    b1 = _v9d2_table_b1(crow)
+    os.makedirs(os.path.join(out, 'csv'), exist_ok=True)
+    os.makedirs(os.path.join(out, 'figures'), exist_ok=True)
+    for f, b in csv0.items():
+        with open(os.path.join(out, 'csv', f), 'xb') as h:
+            h.write(s8_bytes if f == V9D2_S8 else b)
+    PROV.clear()
+    PROV.update(deepcopy(prov0))
+    PROV['csv'][V9D2_S8]['columns'][V9D2_LOC_COL] = V9D2_LOC_DESC
+    for x, pr in zip(lm['rows'], PROV['csv'][V9D2_S8]['rows']):
+        pr[V9D2_LOC_COL] = {'map': lm['path'], 'map_sha256': lm['sha256'], 'no': x['no'], 'source': x['source'],
+                            'source_sha256': x['source_sha256']}
+    write_csv(out, V9D2_CENTRAL, V9D2_CENTRAL_COLS, crow, cprov, V9D2_CENTRAL_DESC)
+    for f in sorted(os.listdir(os.path.join(V9D2_SRC, 'figures'))):
+        shutil.copyfile(os.path.join(V9D2_SRC, 'figures', f), os.path.join(out, 'figures', f))
+    with open(os.path.join(out, 's9.tex'), 'x', encoding='utf-8') as h:
+        h.write(old['s9.tex'])
+
+    # ---- values of the prose, from the sources ------------------------------------------------------------------------
+    V = {}
+    st = rd['S5_coordination_benchmark_starts.csv']
+    nn = [x for x in st if x['arrangement'] == 'Coordinated, nonnegative DN imports'][0]
+    ind = [x for x in st if x['arrangement'] == 'Independent DSO dispatch']
+    ind_low = [x for x in ind if x['lowest_of_starts'] == 'yes'][0]
+    V['nonneg_keur'] = fmt(float(nn['increase_over_coordinated_eur']), 1, scale=1e3)
+    V['ind_meur'] = fmt(float(ind_low['increase_over_coordinated_eur']), 1, scale=1e6)
+    V['ind_pct'] = fmt(float(ind_low['increase_over_coordinated_pct']), 3)
+    V['ind_saving_pct'] = fmt(float(s8v['D5']['difference']), 1)
+    V['ind_curt'] = fmt(float(ind_low['curtailed_res_GWh']), 1)
+    shown = {x['solver_start']: fmt(float(x['Q_eur']), 1, scale=1e3) for x in ind}
+    warm = [k for k in shown if k.startswith(('warm', 'perturbed warm'))]
+    check('v9d2_s5_values', 'S5 prose values: D10 = the nonnegative-imports increase; D4 = the independent-dispatch '
+          'increase at its lowest start; the lowest start is the warm start from the coordinated solution; the two warm '
+          'starts show the same cost (k EUR, one decimal)',
+          float(s8v['D10']['difference']) == float(nn['increase_over_coordinated_eur']) and
+          abs(float(s8v['D4']['difference']) - float(ind_low['increase_over_coordinated_eur'])) < 1e-6 and
+          ind_low['solver_start'].startswith('warm start (coordinated') and len(warm) == 2 and
+          len({shown[k] for k in warm}) == 1, {'shown_k_eur': shown, 'values': dict(V)})
+    V['ind_all_three_same_display'] = len(set(shown.values())) == 1
+    V['D71'] = f"{float(s8v['D71']['difference']):.3f}"
+    V['D69'] = f"{float(s8v['D69']['difference']):.3f}"
+    V['D70'] = f"{float(s8v['D70']['difference']):.3f}"
+    V['cyc_w25'] = crow[4]['coordination_cycles']
+    V['cyc_s35'] = crow[5]['coordination_cycles']
+    # S6
+    s6 = {lvl: rd[f] for lvl, f in (('half', 'S6_screening_half_base_prices.csv'), ('base', 'S6_screening_base_prices.csv'))}
+    scr = {k: [x for x in v if x['stage'] == 'screen'] for k, v in s6.items()}
+    lad = {k: [x for x in v if x['stage'] == 'ladder'] for k, v in s6.items()}
+    cnt = {k: {c: sum(x['class'] == c for x in v if x['stage'] != 'reference') for c in ('worse', 'candidate',
+                                                                                       'unresolved')}
+           for k, v in s6.items()}
+    best = {}
+    for k, v in scr.items():
+        bb = {}
+        for x in v:
+            kk = (int(x['node']), int(x['installation_year']))
+            bb[kk] = min(bb.get(kk, math.inf), float(x['F_exit_eur']))
+        best[k] = sorted(sorted(bb, key=bb.get)[:2])
+    check('v9d2_s6_design', 'S6: per price level 18 screening rows (0.25 MVA with 0.5 and 1 MWh at nodes 5, 7, 9 in '
+          '2025, 2030, 2035) and 4 ladder rows (0.5 and 1 MVA at nodes 5 and 9 in 2030; 1 and 2 MWh at 0.5x, 2 and 4 MWh '
+          'at 1x) = 22 rows excluding the reference; the two lowest-cost node-year combinations of the screening rows '
+          'are nodes 5 and 9 in 2030 at both levels',
+          all(len(scr[k]) == 18 and len(lad[k]) == 4 and len(s6[k]) == 23 for k in s6) and
+          all({x['power_MVA'] for x in scr[k]} == {'0.25'} and {x['energy_MWh'] for x in scr[k]} == {'0.5', '1.0'} and
+              {x['node'] for x in scr[k]} == {'5', '7', '9'} and
+              {x['installation_year'] for x in scr[k]} == {'2025', '2030', '2035'} for k in s6) and
+          {(x['power_MVA'], x['energy_MWh'], x['node'], x['installation_year']) for x in lad['half']} ==
+          {(p, e, n, '2030') for p, e in (('0.5', '1.0'), ('1.0', '2.0')) for n in ('5', '9')} and
+          {(x['power_MVA'], x['energy_MWh'], x['node'], x['installation_year']) for x in lad['base']} ==
+          {(p, e, n, '2030') for p, e in (('0.5', '2.0'), ('1.0', '4.0')) for n in ('5', '9')} and
+          best['half'] == best['base'] == [(5, 2030), (9, 2030)], {'best_node_year': best})
+    check('v9d2_s6_counts', 'S6 class counts: 0.5x 19 worse / 3 unresolved; 1x 16 candidates / 6 unresolved',
+          cnt['half'] == {'worse': 19, 'candidate': 0, 'unresolved': 3} and
+          cnt['base'] == {'worse': 0, 'candidate': 16, 'unresolved': 6}, cnt)
+    lat, _info = SD.build_lattice(REPO)
+    import p515_s56_neighbourhood as NB
+    x0z = lat.x0() if callable(lat.x0) else lat.x0
+    nbp = NB.s56_neighbourhood(lat, tuple(x0z), keep_points=True)
+    nb_lab = sorted(lat.label(tuple(p['z'])) for p in nbp['points'] if p['class'] in NB.CLASS_ORDER)
+    lab_of = {}
+    for x in scr['half']:
+        lab_of[(f"n{x['node']}_y{x['installation_year']}_p0.25_e{float(x['energy_MWh']):g}")] = x['class']
+    nb_cls = {c: sum(lab_of.get(lb) == c for lb in nb_lab) for c in ('worse', 'unresolved')}
+    fp = J(PH1)['report']['search_report']
+    check('v9d2_s6_neighbours', 'the 18 neighbors of the plan without storage (lattice neighbourhood, recomputed) are '
+          'the 18 screening rows at 0.5x: 15 worse, 3 unresolved, = the final poll of the 0.5x search record',
+          len(nb_lab) == 18 and set(nb_lab) == set(lab_of) and nb_cls == {'worse': 15, 'unresolved': 3} and
+          fp['final_poll']['N'] == 18 and fp['class_partition_final_poll']['worse'] == 15 and
+          fp['class_partition_final_poll']['unresolved'] == 3, {'neighbours': nb_lab, 'classes': nb_cls,
+                                                                'final_poll': fp['class_partition_final_poll']})
+    pil = sorted(x['plan'] for x in s6['base'] if x['evaluated_at'] == 'stopping-rule view of the settled pilot '
+                                                                     'evaluation')
+    corr = [x for x in s6['base'] if x['plan'] == '0.25 MVA/0.5 MWh at node 9 in 2025']
+    check('v9d2_s6_records', 'S6 at 1x: exactly the plan without storage and the reference investment are taken from '
+          'the pilot evaluations; the corrected row (0.25 MVA/0.5 MWh at node 9 in 2025) is unresolved at its '
+          'stopping-rule depth; the 0.5x rows are all at the stopping-rule depth',
+          pil == ['0.25 MVA/1 MWh at node 7 in 2025', 'no storage'] and len(corr) == 1 and
+          corr[0]['class'] == 'unresolved' and corr[0]['evaluated_at'] == 'stopping-rule depth' and
+          all(x['evaluated_at'] == 'stopping-rule depth' for x in s6['half']), {'pilot_rows': pil, 'corrected': corr})
+    # S7: the campaign count (accounting record) and the E-ranges (the v8 part's provenance of each row)
+    acc = J(ACCOUNTING_V2)
+    ta = acc['blocks']['a']['totals']
+    fam = {v['root']: (b, k, v) for b in ('a', 'c') for k, v in acc['blocks'][b]['families'].items()}
+    s7 = rd['S7_evaluation_record.csv']
+    s7p = prov0['csv']['S7_evaluation_record.csv']['rows']
+    roots = []
+    for pr in s7p:
+        d = pr['F_eur'].get('path') or pr['F_eur'].get('eval_dir') or ''
+        m = [rt for rt in fam if d.startswith(rt + '/')]
+        roots.append(m[0] if len(m) == 1 else None)
+    rng = {'ep': [i for i, rt in enumerate(roots) if rt and fam[rt][0] == 'a' and s7[i]['model'] == 'Expected-profile'],
+           'sp': [i for i, rt in enumerate(roots) if rt and fam[rt][0] == 'a' and s7[i]['model'] == 'Scenario set'],
+           'c': [i for i, rt in enumerate(roots) if rt and fam[rt][0] == 'c'],
+           'none': [i for i, rt in enumerate(roots) if rt is None]}
+    per_fam = {}
+    for i, rt in enumerate(roots):
+        if rt:
+            per_fam[fam[rt][1]] = per_fam.get(fam[rt][1], 0) + 1
+    n_exit_half = fam[os.path.dirname(PH1)][2]['n_exit']
+    n_exit_base = fam[os.path.dirname(PH2_V2)][2]['n_exit']
+    check('v9d2_s7_campaign', 'accounting block a: 110 evaluations = 44 at the stopping-rule depth + 66 settled; the 44 = '
+          'the 23 exits of the 0.5x search (its 22 S6 rows and the plan without storage) + the 21 exits of the 1x '
+          'search (its S6 rows at the stopping-rule depth); block c: 4 evaluations',
+          ta['n_evaluations_run'] == 110 and ta['n_exit'] == 44 and ta['n_settled'] == 66 and
+          n_exit_half == 23 == len(s6['half']) and
+          n_exit_base == 21 == sum(x['evaluated_at'] == 'stopping-rule depth' for x in s6['base']) and
+          acc['blocks']['c']['totals']['n_evaluations_run'] == 4,
+          {'a': {k: ta[k] for k in ('n_evaluations_run', 'n_exit', 'n_settled')}, 'exit_half': n_exit_half,
+           'exit_base': n_exit_base})
+    check('v9d2_s7_ranges', 'E1-E63 = the 63 settled expected-profile evaluations of block a (per family = its '
+          'n_settled), E64-E66 = the three scenario-set evaluations of block a, E67-E70 = block c, E71-E73 outside the '
+          'accounting blocks (the selected plan under the alternative aging settings); 73 rows, cycle 300',
+          rng['ep'] == list(range(63)) and rng['sp'] == [63, 64, 65] and rng['c'] == [66, 67, 68, 69] and
+          rng['none'] == [70, 71, 72] and len(s7) == 73 and all(x['cycles'] == '300' for x in s7) and
+          all(per_fam[fam[rt][1]] == fam[rt][2]['n_settled'] for rt in fam if fam[rt][1] in per_fam) and
+          sum(per_fam.get(fam[rt][1], 0) for rt in fam if fam[rt][0] == 'a') == ta['n_settled'] and
+          all(s7[i]['plan'] == '1 MVA/4 MWh at node 5 in 2030' and s7[i]['model'] == 'Expected-profile'
+              for i in rng['none']), {k: [s7[i]['row'] for i in v] for k, v in rng.items()} | {'per_family': per_fam})
+    e14, e23 = s7[13], s7[22]
+    check('v9d2_s7_identities', 'E14 = no storage, expected-profile, 1x, C&C with credit; E23 = 1 MVA/4 MWh at node 5 '
+          'in 2030, expected-profile, 1x, C&C with credit; D1 = E23 - E14',
+          e14['row'] == 'E14' and e14['plan'] == 'no storage' and e14['price_level'] == '1x' and
+          e23['row'] == 'E23' and e23['plan'] == '1 MVA/4 MWh at node 5 in 2030' and e23['price_level'] == '1x' and
+          all(x['model'] == 'Expected-profile' and x['aging'] == 'Cycling and calendar aging' and
+              x['terminal_credit'] == 'in objective' for x in (e14, e23)) and s8v['D1']['operands'] == 'E23 - E14',
+          [e14, e23])
+    ep = [x for x in s7 if x['model'] == 'Expected-profile']
+    sp = [x for x in s7 if x['model'] == 'Scenario set']
+    check('v9d2_s7_checks', 'every expected-profile row 5/5 limits and settled; scenario-set rows: limits not applied, '
+          'Pi, A and G empty', all(x['gates_passed'] == '5/5' and x['settled'] == 'yes' for x in ep) and
+          all(x['gates_passed'] == 'not applied' and x['Pi_eur'] == x['A_eur'] == x['G_eur'] == '' for x in sp),
+          {'ep': len(ep), 'sp': len(sp)})
+    mm = [float(x['interface_mismatch_max_kW']) for x in sp]
+    V['mm_low'], V['mm_high'] = fmt(min(mm), 1), fmt(max(mm), 1)
+    # S8
+    d10 = json.loads(s8v['D10']['other_terms'])
+    d82 = s8v['D82']
+    d82_d, d82_nu = float(d82['difference']), float(d82['nu_sum_eur'])
+    check('v9d2_s8_examples', 'S8 prose: D82 meets |dF| >= R and nu sum <= R/4 and lies within the reporting margin '
+          '(class unresolved); D91, D92 are fixed-operation reweightings (not established); D10 threshold = 3 x the '
+          'larger settling range; D69-D71 are the centralized comparisons',
+          abs(d82_d) >= R and d82_nu <= R / 4 and abs(abs(d82_d) - R) <= BAND and
+          d82['class'] == 'not significant (unresolved)' and
+          all(s8v[k]['class'] == 'not established (fixed operation)' and 'operation fixed at 2 %' in
+              s8v[k]['comparison'] for k in ('D91', 'D92')) and
+          d10['resolution_threshold_eur'] == 3 * max(d10['settling_range_coordinated_eur'],
+                                                     d10['settling_range_nrf_eur']) and
+          all('centralized' in s8v[k]['comparison'] for k in ('D69', 'D70', 'D71')),
+          {'D82': [d82_d, d82_nu], 'D10': d10})
+    V['n_screen'] = len(scr['half'])
+
+    # ---- the fragments ------------------------------------------------------------------------------------------------
+    envs = {}
+    for n in V9D2_FRAGS:
+        e = [m.group(0) for m in V9D2_ENV_RX.finditer(old[n])]
+        check(f'v9d2_envs::{n}', f'{n} of v8 holds {V9D2_ENV_COUNTS[n]} table environments, each once',
+              len(e) == V9D2_ENV_COUNTS[n] and all(old[n].count(x) == 1 for x in e), len(e))
+        envs[n] = e
+    new_env, cap_rec = {}, {}
+    for n, es in envs.items():
+        new_env[n] = []
+        for x in es:
+            lab = re.search(r'\\label\{(tab:[^}]+)\}', x).group(1)
+            i, j, c_old = _v9d2_caption(x)
+            y = x[:i] + '\\caption{' + V9D2_CAPTIONS[lab] + '}' + x[j:]
+            cap_rec[lab] = {'v8': c_old, 'v9_draft2': V9D2_CAPTIONS[lab]}
+            new_env[n].append(y)
+    check('v9d2_captions', 'every caption of S5-S8 replaced once (8 labels)', sorted(cap_rec) == sorted(V9D2_CAPTIONS),
+          sorted(cap_rec))
+    # Table S12: header (twice) and the location cell of every row, from the map
+    t12 = new_env['s8.tex'][0]
+    h_old, h_new = (V9D2_S12_HEAD.replace('@COLUMN@', w) for w in ('Where in the paper', 'Related result'))
+    ok_h = t12.count(h_old) == 2
+    t12 = t12.replace(h_old, h_new)
+    lines, seen, cell_bad = t12.split('\n'), [], []
+    for k, ln in enumerate(lines):
+        m = re.match(r'(D\d+) & ', ln)
+        if not m:
+            continue
+        body, end = ln[:-len(' \\\\')], ln[-len(' \\\\'):]
+        head, _, cell = body.rpartition(' & ')
+        seen.append(m.group(1))
+        if end != ' \\\\' or cell != s8v[m.group(1)][V9D2_LOC_COL]:
+            cell_bad.append(m.group(1))
+        lines[k] = head + ' & ' + loc[m.group(1)] + end
+    t12 = '\n'.join(lines)
+    check('v9d2_s12_cells', 'Table S12: the header "Where in the paper" twice -> "Related result"; one row per S8 '
+          'comparison in order; every v8 location cell = the v8 CSV where_in_paper and is replaced by the map',
+          ok_h and seen == nos and not cell_bad, {'bad': cell_bad, 'n_rows': len(seen)})
+    new_env['s8.tex'][0] = t12
+    E = new_env
+    def EP(title, label):
+        return '\\section{' + title + '}\n' + EURO_PROVIDE + '\n\\label{' + label + '}\n\n'
+    for n, (t_old, t_new) in V9D2_TITLES.items():
+        check(f'v9d2_title::{n}', f'the v8 title of {n} is "{t_old}"', f'\\section{{{t_old}}}\n' in old[n], t_old)
+    s5 = (EP(V9D2_TITLES['s5.tex'][1], 'sec:supp-benchmark') +
+          'Table~\\ref{tab:supp-benchmark-starts} compares coordinated operation with passive DN operation and '
+          'independent DSO dispatch for a single realization of market and operating conditions, without storage and at '
+          'half the base flexibility prices. Both static arrangements require nonnegative DN active-power imports. '
+          f'Imposing the same restriction on coordinated operation increases its cost by only {V["nonneg_keur"]}'
+          '~k\\euro{}. Table~\\ref{tab:supp-benchmark-networks} separates the TN and DN contributions to the cost '
+          'differences.\n\n'
+          'Operating cost $Q$ excludes interface settlements and is discounted at 2\\,\\% over 15 years. Curtailed '
+          'renewable energy is the positive part of available power less dispatched power, aggregated with day and year '
+          'weights without discounting. The investment evaluations in '
+          'Sections~\\ref{sec:supp-screening}--\\ref{sec:supp-pairs} use different profiles or scenario sets.\n\n'
+          f'Independent dispatch costs {V["ind_meur"]}~million~\\euro{{}} more than coordinated operation. This '
+          f'difference is {V["ind_pct"]}\\,\\% of the coordinated cost, or a saving of {V["ind_saving_pct"]}\\,\\% '
+          'relative to independent dispatch. The two warm starts for independent dispatch have the same displayed '
+          'cost. The unrounded minimum corresponds to the coordinated warm start, with '
+          f'{V["ind_curt"]}~GWh of curtailment.\n\n' +
+          E['s5.tex'][0] + '\n\n' + E['s5.tex'][1] + '\n\n'
+          '\\paragraph{Centralized AC-OPF.}\n'
+          'Table~B.1 of the article compares daily costs without storage at half the base flexibility prices. The file '
+          '\\texttt{' + V9D2_CENTRAL.replace('_', '\\_') + f'}} gives the {_v9d2_word(len(crow))} comparisons before rounding. '
+          'Differences equal coordinated minus centralized cost, with centralized cost as the denominator for relative '
+          'differences.\n\n'
+          f'For the {_v9d2_word(sum(x["scenario_count"] == 1 for x in crow))} days of 2025 evaluated under a single realization, costs include generation and '
+          'demand flexibility and exclude numerical penalties. The largest absolute difference was '
+          f'{V["D71"]}~\\euro{{}} per day (D71). For the nine joint scenarios, the comparison uses expected daily '
+          'operating costs excluding interface settlements. The coordinated evaluations ran for '
+          f'{V["cyc_w25"]} cycles in winter 2025 and {V["cyc_s35"]} in summer 2035. Multiplying the daily differences '
+          f'by the respective discounted block weights gives {V["D69"]}~\\euro{{}} and {V["D70"]}~\\euro{{}} (D69 and '
+          'D70).\n')
+    s6t = (EP(V9D2_TITLES['s6.tex'][1], 'sec:supp-screening') +
+           f'At each price level, the search first screened {V["n_screen"]} configurations combining a 0.25~MVA '
+           f'converter and either 0.5 or 1~MWh with {_v9d2_word(3)} nodes (5, 7 and 9) and {_v9d2_word(3)} '
+           'installation years (2025, 2030 and 2035). The two lowest-cost node--year combinations were nodes~5 and~9 '
+           'in 2030. At each of these nodes, the search screened two additional units rated at 0.5 and 1~MVA, paired '
+           'respectively with 1 and 2~MWh at half prices or 2 and 4~MWh at base prices (Appendix~B.1).\n\n'
+           'Tables~\\ref{tab:supp-screening-half-base} and~\\ref{tab:supp-screening-base} give expected-profile costs '
+           'in euros at the cycle when the residual stopping rule was met. Total discounted cost at 2\\,\\% is '
+           '$F=I+Q-C^{\\text{Salvage}}$. A negative $\\Delta F=F(\\boldsymbol{x})-F(\\boldsymbol{0})$ favors '
+           'investment. Screening guides initialization and identifies candidates for confirmation. Final comparisons '
+           'use the evaluations in Section~\\ref{sec:supp-record}.\n\n'
+           'For each evaluation, $\\delta$ is the largest absolute one-cycle change in $F$ over the ten cycles ending at '
+           'the stopping cycle. The allowance $\\bar{\\varepsilon}$ is the larger of 17.49~k\\euro{} and the sum of '
+           '$\\delta$ for the candidate and the no-storage reference. With $R=10$~k\\euro{}, the search classifies a '
+           'plan as worse if $\\Delta F\\ge R+\\bar{\\varepsilon}$, as a candidate if '
+           '$\\Delta F\\le -R+\\bar{\\varepsilon}$, and as unresolved otherwise. The CSV files also give the '
+           'classification using the fixed allowance of 17.49~k\\euro{} alone.\n\n'
+           f'At half prices, {cnt["half"]["worse"]} of the {len(s6["half"]) - 1} configurations were worse and '
+           f'{_v9d2_word(cnt["half"]["unresolved"])} were unresolved. The {len(nb_lab)} neighbors of the no-storage '
+           f'plan in Appendix~B.1 form a subset of these configurations, with {nb_cls["worse"]} worse and '
+           f'{_v9d2_word(nb_cls["unresolved"])} unresolved. At base prices, {cnt["base"]["candidate"]} configurations '
+           f'were candidates for confirmation and {_v9d2_word(cnt["base"]["unresolved"])} were unresolved.\n\n'
+           '\\emph{Screening records.} At base prices, the no-storage and reference investment rows use the stopping '
+           'cycles of the pilot evaluations. Accounting for recovered local solves showed that the 0.25~MVA/0.5~MWh '
+           'unit at node~9 in 2025 met the stopping rule. Table~\\ref{tab:supp-screening-base} gives its corrected '
+           'class (unresolved). This correction left all other rows and the search decisions unchanged.\n\n' +
+           E['s6.tex'][0] + '\n\n' + E['s6.tex'][1] + '\n\n')
+    s7t = (EP(V9D2_TITLES['s7.tex'][1], 'sec:supp-record') +
+           f'The {ta["n_evaluations_run"]} evaluations in the main campaign comprised {ta["n_exit"]} screening '
+           f'evaluations (Section~\\ref{{sec:supp-screening}}), {len(rng["ep"])} expected-profile evaluations '
+           f'({s7[rng["ep"][0]]["row"]}--{s7[rng["ep"][-1]]["row"]}) and {_v9d2_word(len(rng["sp"]))} evaluations with '
+           f'nine joint scenarios ({s7[rng["sp"][0]]["row"]}--{s7[rng["sp"][-1]]["row"]}). '
+           f'{_v9d2_word(len(rng["c"]), cap=True)} further evaluations completed the price sensitivity analysis '
+           f'({s7[rng["c"][0]]["row"]}--{s7[rng["c"][-1]]["row"]}) and {_v9d2_word(len(rng["none"]))} examined '
+           f'alternative aging assumptions ({s7[rng["none"][0]]["row"]}--{s7[rng["none"][-1]]["row"]}). '
+           f'Table~\\ref{{tab:supp-record-costs}} therefore lists {len(s7)} evaluations continued to cycle 300 with the '
+           'stopping rule disabled. The same plan can appear under several settings.\n\n'
+           'Each entry gives the node, installation year and converter rating and energy capacity in MVA and MWh, '
+           f'respectively. A plus sign joins investment cohorts. {e23["row"]} denotes the selected 1~MVA/4~MWh unit '
+           f'installed at node~5 in 2030, and {e14["row"]} denotes operation without storage at the same prices. Price '
+           'factors are relative to the base flexibility prices.\n\n'
+           'Total discounted cost at 2\\,\\% is $F=I+Q-C^{\\text{Salvage}}$, where $I$ is investment cost and $Q$ is '
+           'expected operating cost excluding interface settlements. C\\&C includes cycling and calendar aging, Cyc '
+           'includes cycling alone, and None omits both. For rows marked \\emph{no credit}, operation was re-optimized '
+           'with $F=I+Q$. The terminal credit is then marked n.o.\\ (excluded from the objective).\n\n' +
+           E['s7.tex'][0] + '\n\n'
+           'Table~\\ref{tab:supp-record-terms} gives the cycle $k^\\ast$ at which the residual stopping rule would have '
+           'been met and the range $\\nu$ of the cost over the last ten cycles. The diagnostics $\\Pi$, $A$ and $G$ '
+           'denote the priced consensus residual, absolute priced consensus residual and priced physical slacks, '
+           'respectively. For runs without terminal credit in the objective, the numerical checks still use the '
+           'credit-inclusive cost to compute $\\nu$ and the pairwise variation $V$.\n\n'
+           'All expected-profile evaluations met the five checks on interface mismatch ($\\le 12.5$~kW), shared ESS '
+           'slacks ($\\le 10^{-5}$), closure slacks ($\\le\\tau^{\\text{Cl}}$), successful local solves and consistent '
+           f'cohort efficiencies. For {s7[rng["sp"][0]]["row"]}--{s7[rng["sp"][-1]]["row"]}, only $\\nu$ enters the '
+           'stability check. The five limits were not applied and $\\Pi$, $A$ and $G$ were not computed (n.c.).\n\n' +
+           E['s7.tex'][1] + '\n\n'
+           f'For {s7[rng["sp"][0]]["row"]}--{s7[rng["sp"][-1]]["row"]}, the maximum active-power mismatch across '
+           f'blocks, scenarios and hours ranged from {V["mm_low"]} to {V["mm_high"]}~kW '
+           '(Table~\\ref{tab:supp-record-scenario}). The priced mismatch uses the scenario energy price plus the '
+           'TSO-side dual variable for the active-power deviation. It covers only interface active power and is '
+           'reported separately from $\\Pi$. It plays no role in the comparison criteria.\n\n' +
+           E['s7.tex'][2] + '\n\n')
+    lead = S12_LAYOUT['31667b4']
+    check('v9d2_s8_layout', 'v8 s8.tex keeps the draft-2 S12 layout lines (margin 1.24 cm) around the section',
+          old['s8.tex'].startswith(lead[0][0] + '\n') and
+          old['s8.tex'].endswith('\\end{longtable}}\n' + lead[1][0] + '\n\n'), lead)
+    s8t = (lead[0][0] + '\n' + EP(V9D2_TITLES['s8.tex'][1], 'sec:supp-pairs') +
+           'Table~\\ref{tab:supp-pairs} identifies the evaluations behind each comparison by their row numbers in '
+           'Table~\\ref{tab:supp-record-costs} or by the benchmark in Section~\\ref{sec:supp-benchmark}. For two plans, '
+           '$\\Delta F=F(\\boldsymbol{x})-F(\\boldsymbol{x}^{\\prime})$. A negative value favors the first plan. Thus '
+           f'D1 compares {e23["row"]} with {e14["row"]}, and reversing its sign gives the net saving reported in the '
+           'article. Price factors refer to the base flexibility prices.\n\n'
+           'For expected-profile comparisons, the numerical variation is\n\\[\n'
+           ' V=\\nu(\\boldsymbol{x})+\\nu(\\boldsymbol{x}^{\\prime})\n'
+           ' +|\\Pi(\\boldsymbol{x})-\\Pi(\\boldsymbol{x}^{\\prime})|\n'
+           ' +G(\\boldsymbol{x})+G(\\boldsymbol{x}^{\\prime}).\n\\]\n'
+           'In addition to the five checks in Section~\\ref{sec:supp-record}, the comparison requires $V\\le R/4$ and '
+           '$A(\\boldsymbol{x})+A(\\boldsymbol{x}^{\\prime})\\le R/2$, with $R=10$~k\\euro{}. For the nine joint '
+           'scenarios, the only numerical stability check is $\\nu(\\boldsymbol{x})+\\nu(\\boldsymbol{x}^{\\prime})\\le '
+           'R/4$.\n\n'
+           '\\paragraph{Interpreting the classes.}\n'
+           'The nominal thresholds for improvement and higher cost are $\\Delta F\\le -R$ and $\\Delta F\\ge R$, '
+           'respectively. For reporting, the margin $\\bigl||\\Delta F|-R\\bigr|\\le 3$~k\\euro{} takes precedence. '
+           'Differences with magnitudes from 7 to 13~k\\euro{}, inclusive, remain unresolved, as do comparisons that '
+           'fail an applicable check. Smaller magnitudes passing the checks are numerically indistinguishable. Both '
+           'outcomes are termed \\emph{not significant} in the article. This designation concerns numerical resolution '
+           'and carries no statistical interpretation. For example, D82 meets the nominal magnitude and stability '
+           'criteria but falls within the reporting margin.\n\n'
+           'For comparisons of the same plan under different settings, \\emph{resolved} indicates that the direction '
+           'of the change can be distinguished under the applicable numerical checks. For D91 and D92, the schedules '
+           'obtained at a discount rate of 2\\,\\% were reweighted. The cost differences after re-optimizing both plans '
+           'at each alternative rate have yet to be established.\n\n'
+           '\\paragraph{Benchmark and component rows.}\n'
+           'For the coordination benchmark, \\emph{starts} gives the range across the three static starts and '
+           '\\emph{repr.} the reproducibility band of the coordinated cost. For the restriction on DN imports, the '
+           'resolution threshold is three times the larger of the two settling ranges. A dash in the class column '
+           'identifies descriptive quantities, including cost components, shares, utilization and differences from the '
+           'centralized AC-OPF.\n\n' +
+           E['s8.tex'][0] + '\n' + lead[1][0] + '\n\n')
+    texts = {'s5.tex': s5, 's6.tex': s6t, 's7.tex': s7t, 's8.tex': s8t}
+    for n, t in texts.items():
+        # environments = v8's, in order, captions (and Table S12's header and location cells) apart
+        got = [m.group(0) for m in V9D2_ENV_RX.finditer(t)]
+        check(f'v9d2_envs_kept::{n}', f'{n}: its environments = the edited v8 environments, in order, each once',
+              got == E[n] and all(t.count(x) == 1 for x in got), len(got))
+        back = []
+        for x, x0 in zip(got, envs[n]):
+            i, j, _c = _v9d2_caption(x)
+            i0, j0, c0 = _v9d2_caption(x0)
+            y = x[:i] + '\\caption{' + c0 + '}' + x[j:]
+            if n == 's8.tex':
+                y = y.replace(h_new, h_old)
+                yl = y.split('\n')
+                for k, ln in enumerate(yl):
+                    m = re.match(r'(D\d+) & ', ln)
+                    if m:
+                        yl[k] = ln[:-len(' \\\\')].rpartition(' & ')[0] + ' & ' + s8v[m.group(1)][V9D2_LOC_COL] + ' \\\\'
+                y = '\n'.join(yl)
+            back.append(y == x0)
+        check(f'v9d2_envs_verbatim::{n}', f'{n}: with the v8 caption (and, in Table S12, the v8 header and location '
+              f'cells) restored, every environment is byte-identical to v8\'s', all(back) and len(back) == len(envs[n]),
+              back)
+        labs = re.findall(r'\\label\{([^}]+)\}', t)
+        check(f'v9d2_labels::{n}', f'{n}: the labels of v8, in order', labs == re.findall(r'\\label\{([^}]+)\}', old[n]),
+              labs)
+        refs = set(re.findall(r'\\ref\{([^}]+)\}', t))
+        check(f'v9d2_refs::{n}', f'{n}: every \\ref is a label of the supplement', refs <= {
+            'tab:supp-benchmark-starts', 'tab:supp-benchmark-networks', 'tab:supp-screening-half-base',
+            'tab:supp-screening-base', 'tab:supp-record-costs', 'tab:supp-record-terms', 'tab:supp-record-scenario',
+            'tab:supp-pairs', 'sec:supp-benchmark', 'sec:supp-screening', 'sec:supp-record', 'sec:supp-pairs'},
+              sorted(refs))
+        with open(os.path.join(out, n), 'x', encoding='utf-8') as h:
+            h.write(t)
+        check(f'fragment_starts_with_section::{n}', 'fragment starts with \\section{ (after the S12 layout line in s8)',
+              t[len(lead[0][0]) + 1 if n == 's8.tex' else 0:].startswith('\\section{'))
+        check(f'no_hard_coded_table_number::{n}', 'no hard-coded "Table S<n>"',
+              not re.search(r'(Table|Section|Sect\.|Figure)s?[~ ]?S\d', t))
+        qp = quote_paren_faults(t)
+        check(f'quotes_and_parentheses_balanced::{n}', 'every line balances its LaTeX quotes and parentheses', not qp,
+              qp[:10])
+    hits = {n: v8_term_hits(t) for n, t in texts.items() if v8_term_hits(t)}
+    check('v8_terms_absent', 'no "data-based", "price-taker", "original submission" or old price label as a level in '
+          'S5-S8', not hits, hits)
+    # the proposal: wording and the proposal's own CSV (information when another map is used)
+    zb = open(V9D2_PROPOSAL, 'rb').read()
+    with zipfile.ZipFile(io.BytesIO(zb)) as z:
+        prop = {n: z.read(n).decode('utf-8') for n in V9D2_FRAGS}
+        prop_csv = z.read(V9D2_CENTRAL)
+    proposal_map = all(x['source'] == f'{V9D2_PROPOSAL}:S8_location_map.csv' for x in lm['rows'])
+    eq = {n: texts[n] == prop[n] for n in V9D2_FRAGS}
+    if proposal_map:
+        check('v9d2_wording_equals_proposal', 'with the proposal\'s map, s5-s8.tex = the proposal\'s fragments byte for '
+              f'byte (zip sha256 {V9D2_PROPOSAL_SHA[:8]})', hashlib.sha256(zb).hexdigest() == V9D2_PROPOSAL_SHA and
+              all(eq.values()), eq)
+    cb = open(os.path.join(out, 'csv', V9D2_CENTRAL), 'rb').read()
+    check('v9d2_central_equals_proposal_values', 'the six rows built from the records = the proposal\'s '
+          'S5_centralized_cost_check.csv (its prepare.py output), byte for byte once its CRLF line ends (Python csv '
+          'default) are read as the LF of every supplement CSV (information: the file is built, not copied)',
+          cb == prop_csv.replace(b'\r\n', b'\n') and b'\r' not in cb and prop_csv.count(b'\r\n') == 7,
+          {'built_sha256': hashlib.sha256(cb).hexdigest(), 'proposal_sha256': hashlib.sha256(prop_csv).hexdigest(),
+           'proposal_crlf_lines': prop_csv.count(b'\r\n')})
+
+    # ---- provenance, checks ------------------------------------------------------------------------------------------
+    GUARD.verify(0)
+    check('zero_solves', 'SolveProfileGuard verified at 0 solves; pickle blocked and never called',
+          GUARD.counts['permitted_solve'] == 0 and GUARD.counts['blocked_solve'] == 0 and
+          PICKLE_COUNTS == {'load': 0, 'loads': 0}, {'guard': GUARD.counts, 'pickle': PICKLE_COUNTS})
+    src_commit = subprocess.run(['git', 'log', '-1', '--format=%H', '--', V9D2_SRC], capture_output=True,
+                                text=True).stdout.strip()
+    PROV['schema'] = 'supplement_v9_draft2_results_provenance_v1'
+    PROV['v9_draft2'] = {
+        'manuscript_rev': V9D2_REV, 'manuscript_commit_full': r.stdout.strip(),
+        'source_part': {'dir': V9D2_SRC, 'commit': src_commit,
+                        'files_sha256': {f: sha256_file(os.path.join(V9D2_SRC, f)) for f in src_files}},
+        'copied_byte_for_byte': sorted([f'csv/{f}' for f in csv0 if f != V9D2_S8] +
+                                       [f'figures/{f}' for f in os.listdir(os.path.join(V9D2_SRC, 'figures'))] +
+                                       ['s9.tex']),
+        'location_map': {k: lm[k] for k in ('path', 'sha256', 'header', 'sources')},
+        'location_map_is_the_proposal_map': proposal_map,
+        's8_csv': {'changed_column': V9D2_LOC_COL, 'cells_changed': len(diff_cells),
+                   'v8_sha256': hashlib.sha256(csv0[V9D2_S8]).hexdigest(),
+                   'sha256': hashlib.sha256(s8_bytes).hexdigest()},
+        'proposal': {'zip': V9D2_PROPOSAL, 'zip_sha256': hashlib.sha256(zb).hexdigest(),
+                     'fragments_equal': eq},
+        'captions': cap_rec, 'titles': {n: list(v) for n, v in V9D2_TITLES.items()},
+        'prose_values': V, 'table_b1': b1, 'inputs_sha256': dict(sorted(SHA.items())),
+        'formulas': {'centralized_check': 'coordinated - centralized (the archived single-realization diff_eur is '
+                                          'centralized - coordinated); relative = difference / centralized; nine '
+                                          'scenarios: centralized = w_b_C_central_eur / w_b, difference = e_b / w_b, '
+                                          'discounted difference = e_b'}}
+    PROV['tables']['tab:supp-pairs']['cells'] = ('no, comparison + operands, difference, V_pair_eur or the terms, '
+                                                 'class, where_in_paper (the location map)')
+    PROV['summary'] = dict(PROV.get('summary', {}), v9_draft2={'csv_added': [V9D2_CENTRAL], 'csv_changed': [V9D2_S8],
+                                                                'location_map': lm['path']})
+    with open(os.path.join(out, 'provenance.json'), 'x', encoding='utf-8') as fh:
+        json.dump(PROV, fh, indent=1, sort_keys=True, default=str)
+        fh.write('\n')
+    n_ok = sum(1 for c in CHECKS if c['ok'])
+    summary = {'location_map': lm['path'], 'location_map_sha256': lm['sha256'], 'proposal_map': proposal_map,
+               'fragments_equal_proposal': eq, 'table_b1_entries_equal': b1['entries_equal'],
+               's8_location_cells_changed': len(diff_cells)}
+    with open(os.path.join(out, 'checks.json'), 'x', encoding='utf-8') as fh:
+        json.dump({'schema': 'supplement_v9_draft2_results_checks_v1', 'n_checks': len(CHECKS), 'n_ok': n_ok,
+                   'all_ok': n_ok == len(CHECKS), 'summary': summary, 'checks': CHECKS}, fh, indent=1, sort_keys=True,
+                  default=str)
+        fh.write('\n')
+    print(f'checks {n_ok}/{len(CHECKS)}', flush=True)
+    print(json.dumps(summary, indent=1, default=str), flush=True)
+    return 0 if n_ok == len(CHECKS) else 3
+
+
+# ======================================================================================================================
 #  main
 # ======================================================================================================================
 def main():
@@ -4919,8 +5686,25 @@ def main():
                     help='the FINAL results part (called by gen_supplement.py --v8-final-at): the draft-4 configuration '
                          'at this commit of the manuscript clone, location status "final -- Overleaf <commit>"; needs '
                          '--out (no default output); excludes --v8-at, --v8-rev, --numbered-locations-at')
+    ap.add_argument('--v9-draft2', action='store_true',
+                    help=f'results_v8 (supplement v9 draft 2, task W-v9b): Sections S5-S8 with the text of the proposal '
+                         f'JES_S5-S8 at Overleaf {V9D2_REV}, Table S12 locations from --locmap, the new '
+                         f'{V9D2_CENTRAL}; into --out or {V9D2_OUT}; excludes every other mode')
+    ap.add_argument('--locmap', default=None,
+                    help=f'with --v9-draft2: the location map CSV (default {V9D2_LOCMAP}); columns '
+                         f'{",".join(V9D2_LOCMAP_COLS)}')
     a = ap.parse_args()
     global NUM_HEAD, V8, V8D2, V8D3, V8D4, V8_FINAL, V8_FINAL_FULL, V8_LOCATION_STATUS, V8_DESC_PRICE
+    if a.locmap and not a.v9_draft2:
+        print('REFUSED: --locmap needs --v9-draft2; nothing written', flush=True)
+        return 2
+    if a.v9_draft2:
+        if a.v8_final_at or a.v8_at or a.v8_rev is not None or a.numbered_locations_at or a.compile_test:
+            print('REFUSED: --v9-draft2 excludes --v8-final-at, --v8-at, --v8-rev, --numbered-locations-at and '
+                  '--compile-test; nothing written', flush=True)
+            return 2
+        V8D2 = True  # the narrowed v8 term scan (draft 2 and later, as for the v8 final build)
+        return main_v9_draft2(a)
     if a.v8_final_at:
         if a.v8_at or a.v8_rev is not None or a.numbered_locations_at or not a.out:
             print('REFUSED: --v8-final-at needs --out and excludes --v8-at, --v8-rev, --numbered-locations-at; nothing '
