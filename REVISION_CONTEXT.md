@@ -41,6 +41,13 @@ Drafts 1–4 superseded. The b5e6550 l. 1469 typo was fixed at `ff4bfeb` (now `T
 **v8 is stale at Overleaf `ff4bfeb`** (§4.2 rewritten, retitled "Economic Value and Operation of Shared Storage"): S12 D19,
 D21, D23–D26 cite §4.2 numbers no longer printed there; the S9 intro names the old title → a v9 build + audit at the final commit
 (proposed, `P5_15_S56_FIG_ADN7_REPORT.md` Decision 4).
+**Supplement v9 stage 1 (2026-12-19; `P5_15_S56_SUPPLEMENT_V9_STAGE1_REPORT.md`):** manuscript frozen at Overleaf `43f4a56`
+(body = `16f003f`); external proposal for the opening and S1–S4 (`3e328e42`) implemented with Planner corrections C1–C3 as
+`manuscript_review/supplement_v9_draft1_43f4a56/` (PDF 1a6a7e32, 38 pp; zip b9de1544; `--v9-draft1-at` modes, inputs_v7).
+S5–S9, every CSV and figure = v8; only README text differs in the archive. Facts settled: ADN base demands differ (P 32/32,
+Q 24/32 loads); copulas fitted jointly (P/Q per load and season; flexibility + limits on pooled seasons), draws separate per
+quantity; expected = scenario mean (max 4.26e-14). Next stages (not started): S5–S8 incl. Table S12 locators at 43f4a56,
+centralized AC-OPF comparison, S9 + the Figure 3 cross-network evidence (`ms_figures_v5/`), final reproducibility package.
 **Cross-network figure (2026-12-13; `P5_15_S56_FIG_ADN7_REPORT.md`; W-fig5 `1115515c`, `ms_figures_v5/`):** E14 vs E23,
 summer 2030. Period 21: ESS −0.999 MW, TN generators at Pmin in both, ADN 5/9 imports unchanged, ADN 7 import +1.007 MW,
 downward −0.999 MW; period 8 discharge absorbed mainly by TN generation (−0.65 MW); midday charging met by lower imports of
