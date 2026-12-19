@@ -70,7 +70,11 @@ comparisons not reconstructible from the archive → final reproducibility revie
 vs no-credit savings E54/E73/E71 − credit; Table S15), S3-L1 (grids S13–S16 p. 30, S17–S20 p. 31); opening 0.75× sentence; hourly ADN 7
 interaction and TN conventional-generation CSVs (absolute profiles from verified workbooks). No number, class or label number changed.
 S3-L1 accepted; S3-C4/C5 applied in **draft 3 rev 2** (`supplement_v9_draft3r2_43f4a56/`, PDF 2fb131cd, zip 072b4cae;
-`P5_15_S56_SUPPLEMENT_V9_STAGE3_REV2_REPORT.md`) — provisionally accepted, awaiting the author's visual/editorial review; then stage 3.5.
+`P5_15_S56_SUPPLEMENT_V9_STAGE3_REV2_REPORT.md`) — **accepted** as the stage-3 baseline after the author's visual/editorial review.
+**Stage 3.5 (`P5_15_S56_SUPPLEMENT_V9_STAGE3_5_REPORT.md`; awaiting author):** draft 3 rev 3 (`supplement_v9_draft3r3_43f4a56/`, zip 47fcea26,
+PDF = rev 2) adds `S8_comparison_inputs.csv` (27 values from 4 hash-checked source records) and a README recalculation section; all 100
+S8 differences now reconstruct from the archive alone (max 4.8e-7 €; D89 5.4e-12 pp). Not certified: D65 bracket, resolution bars,
+V/ν/A, classes, trajectories.
 **Cross-network figure (2026-12-13; `P5_15_S56_FIG_ADN7_REPORT.md`; W-fig5 `1115515c`, `ms_figures_v5/`):** E14 vs E23,
 summer 2030. Period 21: ESS −0.999 MW, TN generators at Pmin in both, ADN 5/9 imports unchanged, ADN 7 import +1.007 MW,
 downward −0.999 MW; period 8 discharge absorbed mainly by TN generation (−0.65 MW); midday charging met by lower imports of
