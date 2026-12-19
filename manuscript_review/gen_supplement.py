@@ -135,6 +135,12 @@ beside another copy of itself. Run it attached with both streams captured:
     refreshed at 43f4a56 with the column paper_status, the D19 operand text), V_ASSEMBLY['9-draft2r3']; output
     manuscript_review/supplement_v9_draft2r3_43f4a56/ (refused if it exists); the record names revision 2 as
     v9.predecessor_revision. The default revision stays 2.
+    Revision 4 (P5.15 S56 W-v9h; --v9-draft2-rev 4; author rulings of 2026-12-19 on revision 3): the same command with
+    --v9-draft2-rev 4 on results_v9d2r4 (supp6_results.py --v9-draft2 --v9-draft2-rev 4: the relative_pct description,
+    the D58-D60 comparison text, the numbering sentence in the S8 text introducing Table S12, the column v7_no removed
+    from the S8 CSV), V_ASSEMBLY['9-draft2r4'] (the S8 file description "reported in the paper or in this supplement");
+    output manuscript_review/supplement_v9_draft2r4_43f4a56/ (refused if it exists); the record names revision 3 as
+    v9.predecessor_revision and keeps the D -> v7 mapping in v9_info (internal). The default revision stays 2.
   ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
     again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
     reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
@@ -1881,6 +1887,40 @@ V_ASSEMBLY['9-draft2r3'] = dict(
     same_files_as_record=V_ASSEMBLY['9-draft2r2']['same_files_as_record'] + (
         (V9D2R2_RECORD, r's[5-7]\.tex|s9\.tex',
          'v9 draft 2 revision 3: s5-s7.tex and s9.tex byte-identical to revision 2\'s (figures: = v8 = revision 2)'),))
+# revision 4 of draft 2 (P5.15 S56 W-v9h, --v9-draft2-rev 4; author rulings of 2026-12-19 on revision 3, TASKS.md
+# "Stage 2 revision 4"): the same assembly on the results part results_v9d2r4 (supp6_results.py --v9-draft2
+# --v9-draft2-rev 4: the relative_pct description, the D58-D60 comparison text "(comparison of the plans in Table C.1)",
+# the author's numbering sentence in the S8 text introducing Table S12, the column v7_no removed from the S8 CSV), into
+# manuscript_review/supplement_v9_draft2r4_43f4a56/ (refused if it exists). The S8 file description says "reported in
+# the paper or in this supplement" (the rest as in revision 3, the author's numbering sentence included); the record
+# names revision 3 (zip, PDF, record sha256, commit) as the predecessor revision and keeps the historical D -> v7 mapping
+# in v9_info (internal; not in the archive). s1-s4.tex and supplement.tex are checked equal to draft 1's, s5-s7.tex,
+# s9.tex (the Table S16 caption unchanged: stage 3) and every figure equal to revisions 2 and 3 (s8.tex differs in the
+# declared numbering sentence and D58-D60 texts, checked by the results part). The default revision stays 2.
+V9D2R4_DIR = os.path.join(MR, 'supplement_v9_draft2r4_43f4a56')
+V9D2R4_RESULTS = os.path.join(MR, 'supplement_v9_build', 'parts', 'results_v9d2r4')
+V9D2R3_RECORD = os.path.join(V9D2R3_DIR, 'supplement_v9_draft2r3_43f4a56_record.json')
+V9D2R4_FILE_TEXT = dict(V9D2R3_FILE_TEXT)
+V9D2R4_FILE_TEXT['S8_pairwise_comparisons.csv'] = V9D2R3_FILE_TEXT['S8_pairwise_comparisons.csv'].replace(
+    'Every difference reported in the paper: ', 'Every difference reported in the paper or in this supplement: ', 1)
+assert V9D2R4_FILE_TEXT['S8_pairwise_comparisons.csv'] != V9D2R3_FILE_TEXT['S8_pairwise_comparisons.csv']
+V_ASSEMBLY['9-draft2r4'] = dict(
+    V_ASSEMBLY['9-draft2r3'],
+    part_dirs={'inputs': V9D1_INPUTS, 'results': V9D2R4_RESULTS},
+    parts={'inputs': 'inputs_v7', 'results': 'supplement_v9_build/parts/results_v9d2r4'},
+    stage='P5.15 S56 W-v9h: supplement v9 DRAFT 2 revision 4, stage 2, at Overleaf 43f4a56 (revision 3 with the '
+          'author rulings of 2026-12-19 on revision 3: the S8 file description and the relative_pct description of the '
+          'README, the D58-D60 comparison text, the numbering sentence in the S8 text introducing Table S12, the column '
+          'v7_no removed from the S8 CSV; every number, class, D-identifier, figure and every other text as in '
+          'revision 3)',
+    file_text=V9D2R4_FILE_TEXT, name_tag='v9_draft2r4', record_name='supplement_v9_draft2r4_43f4a56_record.json',
+    csv_label='v9 draft 2 revision 4: CSVs against the v8 data package: S8_pairwise_comparisons.csv changed (location '
+              'column, the two declared D71 cells, the six same-plan notes, the refreshed written_in_paper cells, the '
+              'D19 operands, the D58-D60 comparison text, the new column paper_status, the column v7_no removed), '
+              'S5_centralized_cost_check.csv added, none removed; every other CSV byte-identical',
+    same_files_as_record=V_ASSEMBLY['9-draft2r3']['same_files_as_record'] + (
+        (V9D2R3_RECORD, r's[5-7]\.tex|s9\.tex',
+         'v9 draft 2 revision 4: s5-s7.tex and s9.tex byte-identical to revision 3\'s (figures: = v8 = revision 3)'),))
 
 
 def v9_ms_range_refs(tex, by_kind_num, cited):
@@ -2658,7 +2698,8 @@ def main_v9_draft2(args):
         raise SystemExit('refused: --v9-draft2-at excludes every --v8-* mode, --v9-draft1-at, --force-new-version and '
                          '--regenerate-version')
     rev = args.v9_draft2_rev
-    results = V9D2R3_RESULTS if rev == 3 else V9D2_RESULTS
+    rev_results = {3: V9D2R3_RESULTS, 4: V9D2R4_RESULTS}.get(rev, V9D2_RESULTS)
+    results = rev_results
     if args.out_dir:
         out_dir = os.path.abspath(args.out_dir)
         if out_dir == REPO or out_dir.startswith(REPO + os.sep):
@@ -2668,11 +2709,11 @@ def main_v9_draft2(args):
             results = os.path.abspath(args.results_part)
             if results == REPO or results.startswith(REPO + os.sep):
                 raise SystemExit('refused: --results-part must be outside the repository (a scratch part); the '
-                                 f'repository part is {V9D2R3_RESULTS if rev == 3 else V9D2_RESULTS}')
+                                 f'repository part is {rev_results}')
     else:
         if args.results_part:
             raise SystemExit('refused: --results-part needs --out-dir (scratch only)')
-        out_dir, canonical = os.path.join(REPO, V9D2R3_DIR if rev == 3 else V9D2_DIR), True
+        out_dir, canonical = os.path.join(REPO, {3: V9D2R3_DIR, 4: V9D2R4_DIR}.get(rev, V9D2_DIR)), True
         if rev == 1:
             raise SystemExit('refused: --v9-draft2-rev 1 (the W-v9b configuration) is reproducible into --out-dir only')
         if os.environ.get('TECTONIC_CACHE_DIR'):
@@ -2725,13 +2766,24 @@ def main_v9_draft2(args):
                     'zip': r2['zip']['name'], 'zip_sha256': r2['zip']['sha256'], 'pdf': r2p,
                     'pdf_sha256': r2['pdf']['sha256'], 'pdf_pages': r2['pdf']['pages'],
                     'results_part': V9D2_RESULTS, 'commit': _git('log', '-1', '--format=%H', '--', V9D2_DIR)}
+    if rev == 4:    # the predecessor revision: draft 2 revision 3 as committed (its record, zip and PDF)
+        r3 = _json(V9D2R3_RECORD)
+        r3z, r3p = os.path.join(V9D2R3_DIR, r3['zip']['name']), os.path.join(V9D2R3_DIR, r3['pdf']['name'])
+        if not (_sha(r3z) == r3['zip']['sha256'] and _sha(r3p) == r3['pdf']['sha256'] and
+                all(_committed_clean(x) for x in (V9D2R3_RECORD, r3z, r3p)) and (r3.get('v9') or {}).get('rev') == 3):
+            _log('refused: the revision-3 zip / PDF on disk differ from its record, or are not committed and clean')
+            return 1
+        pred_rev = {'draft': 2, 'rev': 3, 'dir': V9D2R3_DIR, 'record': V9D2R3_RECORD,
+                    'record_sha256': _sha(V9D2R3_RECORD), 'zip': r3['zip']['name'], 'zip_sha256': r3['zip']['sha256'],
+                    'pdf': r3p, 'pdf_sha256': r3['pdf']['sha256'], 'pdf_pages': r3['pdf']['pages'],
+                    'results_part': V9D2R3_RESULTS, 'commit': _git('log', '-1', '--format=%H', '--', V9D2R3_DIR)}
     key = f'9-draft2@{V9D2_REV}' + ('' if rev == 1 else f'r{rev}')
-    V_ASSEMBLY[key] = dict(V_ASSEMBLY[{1: '9-draft2', 2: '9-draft2r2', 3: '9-draft2r3'}[rev]],
+    V_ASSEMBLY[key] = dict(V_ASSEMBLY[{1: '9-draft2', 2: '9-draft2r2', 3: '9-draft2r3', 4: '9-draft2r4'}[rev]],
                            part_dirs={'inputs': V9D1_INPUTS, 'results': results}, v9_info={
         'draft': 2, 'stage': 2, 'status': 'draft (nothing final)', 'manuscript_rev': V9D2_REV,
         'manuscript_commit_full': r.stdout.strip(), 'clone': MS_CLONE, 'predecessor': predecessor,
         'parts': {'inputs': V9D1_INPUTS, 'results': results},
-        'results_part_scratch': results != (V9D2R3_RESULTS if rev == 3 else V9D2_RESULTS),
+        'results_part_scratch': results != rev_results,
         'draft_1': {'dir': V9D1_DIR, 'record': V9D1_RECORD, 'record_sha256': _sha(V9D1_RECORD),
                     'zip': d1['zip']['name'], 'zip_sha256': d1['zip']['sha256'], 'pdf_sha256': d1['pdf']['sha256']},
         'text_source': f'{V9D2_PROPOSAL} (sha256 {_sha(V9D2_PROPOSAL)}): s5-s8.tex',
@@ -2750,7 +2802,7 @@ def main_v9_draft2(args):
             'order_of_numbers': rprov.get('order_of_numbers'),
             's12_reference_form': 'Table~{\\let\\bfseries\\relax\\ref{label}} (candidate B; Planner ruling on the W-v9e '
                                   'review, TASKS 93b00e14)'})
-    if rev == 3:
+    if rev >= 3:
         V_ASSEMBLY[key]['v9_info'].update({
             'rev': 3, 'task': 'W-v9g', 'predecessor_revision': pred_rev,
             'author_order': rprov.get('author_order'),
@@ -2764,6 +2816,30 @@ def main_v9_draft2(args):
             'd19_operands': rprov.get('d19_operands'),
             'cells_changed_vs_rev2': rprov.get('cells_changed_vs_rev2'),
             'revision_2_part': rprov.get('revision_2_part')})
+    if rev == 4:
+        V_ASSEMBLY[key]['v9_info'].update({
+            'rev': 4, 'task': 'W-v9h', 'author_rulings_rev4': rprov.get('author_rulings_rev4'),
+            'author_rulings_rev4_items': [
+                'README: the S8 file description "Every difference reported in the paper or in this supplement"',
+                'README / provenance: the relative_pct column description (reduction of the operating savings for '
+                'D2, D42, D43)',
+                'D58-D60 comparison text "(comparison of the plans in Table C.1)" in the CSV, Table S12 and the '
+                'provenance',
+                'the author\'s numbering sentence in the S8 text introducing Table S12 (and in the README as in '
+                'revision 3)',
+                'the column v7_no removed from the reader-facing S8 CSV and its README row; the historical mapping '
+                'kept internally (v7_no_internal)',
+                'the Table S16 caption (s9.tex) unchanged: deferred to stage 3'],
+            'text_source': f'{V9D2_PROPOSAL} (sha256 {_sha(V9D2_PROPOSAL)}): s5-s8.tex with the Planner corrections '
+                           'C4-C8 (accepted by the author, 2026-12-19), the D19 operand description, the D58-D60 '
+                           'comparison text and the numbering sentence of Table S12\'s introduction',
+            'relative_pct_description': rprov.get('relative_pct_description'),
+            'd58_d60_comparison': rprov.get('d58_d60_comparison'),
+            'numbering_sentence_s8': rprov.get('numbering_sentence_s8'),
+            'v7_no_internal': rprov.get('v7_no_internal'),
+            'columns_removed_vs_rev3': rprov.get('columns_removed_vs_rev3'),
+            'cells_changed_vs_rev3': rprov.get('cells_changed_vs_rev3'),
+            'revision_3_part': rprov.get('revision_3_part')})
     _log(f'v9 draft 2 at {V9D2_REV}: out_dir {out_dir} (canonical {canonical}); results part {results}; predecessor v8 '
          f'{predecessor["zip"]}' + (f'; revision {rev}' if rev != 1 else ''))
     return main_v6(out_dir, 9, predecessor, canonical, assembly=key)
@@ -2839,11 +2915,13 @@ def main():
                     help=f'the supplement v9 DRAFT 2 (stage 2: S5-S8 from the proposal JES_S5-S8) at this Overleaf '
                          f'commit (V_ASSEMBLY[\'9-draft2\']) into {V9D2_DIR}/ (refused if it exists) or --out-dir '
                          f'(scratch); parts {V9D1_INPUTS} and {V9D2_RESULTS}; predecessor = the committed v8 record')
-    ap.add_argument('--v9-draft2-rev', type=int, choices=[1, 2, 3], default=2,
+    ap.add_argument('--v9-draft2-rev', type=int, choices=[1, 2, 3, 4], default=2,
                     help='with --v9-draft2-at: 2 (default, task W-v9e) = the committed results_v8 (audited map with the '
                          'author rulings, D71 exception, corrections C4-C8); 1 = the W-v9b configuration (the '
                          'proposal\'s map and wording), with --out-dir and --results-part only (scratch); 3 = revision 3 '
-                         f'(task W-v9g) on {V9D2R3_RESULTS} into {V9D2R3_DIR}/ (refused if it exists) or --out-dir')
+                         f'(task W-v9g) on {V9D2R3_RESULTS} into {V9D2R3_DIR}/ (refused if it exists) or --out-dir; '
+                         f'4 = revision 4 (task W-v9h) on {V9D2R4_RESULTS} into {V9D2R4_DIR}/ (refused if it exists) '
+                         'or --out-dir')
     ap.add_argument('--results-part', metavar='DIR',
                     help='with --v9-draft2-at and --out-dir only: a results part outside the repository (scratch '
                          'output of supp6_results.py --v9-draft2 --out DIR) in place of ' + V9D2_RESULTS)

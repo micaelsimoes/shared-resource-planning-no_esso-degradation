@@ -82,6 +82,13 @@ It reads the zip (never the generator's code) and checks:
      main.tex at 43f4a56, written here independently of the writer), the four values not printed, the operand table,
      the numbering text and the version-mention inventory; writes verify_supplement_v9_draft2r3_result.json and the
      two evidence tables verify_supplement_v9_draft2r3_{written_in_paper_evidence,operand_table}.csv.
+     --v9-draft2-rev 4 (P5.15 S56 W-v9h): the revision-3 checks on the revision-3 view of the draft (v7_no of the
+     committed revision 3 back in the S8 CSV, the D58-D60 text and the S8 numbering sentence masked back), plus X11:
+     every revision-4 delta against the committed revision 3 -- the S8 CSV (v7_no removed, the three D58-D60 cells,
+     byte-level rebuild), tex / figures / .aux / pages, the README (declared edits only), the numbering sentence right
+     after the sentence introducing Table S12, no reader-facing v7_no or version mention, the D -> v7 mapping in the
+     record and the provenance only; four new negative controls; writes verify_supplement_v9_draft2r4_result.json and
+     verify_supplement_v9_draft2r4_{written_in_paper_evidence,operand_table}.csv.
   Negative controls, in memory only: an altered cell of each kind must be caught where it was altered.
 Guards: SolveProfileGuard(permitted=()) before any project import, pickle.load / loads blocked; both verified at 0.
 Outputs (opened 'x', never overwritten): verify_supplement_v<N>_result.json (gate_result_io) and a summary on stdout.
@@ -3241,6 +3248,241 @@ V9D2R3_README = (     # (revision-2 text, revision-3 text), applied after V9D2R2
      f'| `note` |  | remarks |\n| `paper_status` |  | {V9D2R3_STATUS_DESC} |\n\n### `S9_aging_selected_plan.csv`'))
 V9D2R3_OLD_WORDING = ('numbered as in Supplement v8', 'the order follows v8', 'not the order of first appearance')
 V9D2R3_NUMBERING = os.path.join(MR, 'supplement_v9_s12_location_audit_43f4a56', 'ms_numbering_43f4a56.csv')
+# ---- revision 4 (--v9-draft2-rev 4; task W-v9h, author rulings of 2026-12-19 on revision 3, TASKS "Stage 2 revision
+# 4"), written HERE from the task: the README S8 file description ("or in this supplement") and relative_pct
+# description; the D58-D60 comparison text; the numbering sentence in the S8 text introducing Table S12; the column
+# v7_no removed from the S8 CSV (the mapping kept in the record / provenance only). Every number, class and D-identifier
+# = revision 3 (H1); the revision-3 checks run on the revision-3 view of the draft (the revision-4 deltas masked back),
+# and X11 checks the deltas exactly against the committed revision 3.
+V9D2R4_DIR = os.path.join(MR, 'supplement_v9_draft2r4_43f4a56')
+V9D2R4_RECORD = 'supplement_v9_draft2r4_43f4a56_record.json'
+V9D2R4_RESULT = 'verify_supplement_v9_draft2r4_result.json'
+V9D2R4_EVIDENCE = 'verify_supplement_v9_draft2r4_written_in_paper_evidence.csv'
+V9D2R4_OPERANDS = 'verify_supplement_v9_draft2r4_operand_table.csv'
+V9D2R3_DIR_RECORD = os.path.join(V9D2R3_DIR, V9D2R3_RECORD)
+V9D2R4_REL_OLD = 'the difference as a percentage, where the paper states it so (reference named in the comparison)'
+V9D2R4_REL_DESC = ('the difference as a percentage of the reference named in the comparison; for the operating-cost rows '
+                   'of the selected plan under two aging settings (D2, D42, D43) it is the reduction of the operating '
+                   'savings caused by aging, as a percentage of the savings without aging')
+V9D2R4_CMP_ROWS = ('D58', 'D59', 'D60')
+V9D2R4_CMP_CSV = ('(implied by "the highest among the four fixed plans")', '(comparison of the plans in Table C.1)')
+V9D2R4_CMP_S12 = ("(implied by ``the highest among the four fixed plans'')", '(comparison of the plans in Table~C.1)')
+V9D2R4_SENTENCE_TEX = ('Each comparison is assigned a unique identifier (D1--D100) that is used consistently throughout '
+                       'the supplementary material and accompanying data files.')
+V9D2R4_INTRO = ('Table~\\ref{tab:supp-pairs} identifies the evaluations behind each comparison by their row numbers in '
+                'Table~\\ref{tab:supp-record-costs} or by the benchmark in Section~\\ref{sec:supp-benchmark}.')
+V9D2R4_V7_LINE = ('| `v7_no` |  | number of the same comparison in the previous version of this table (new: added in this '
+                  'version) |\n')
+V9D2R4_README = (     # (revision-3 text, revision-4 text), applied after V9D2R3_README; each exactly once
+    ('`S8_pairwise_comparisons.csv` | 100 | 21 |', '`S8_pairwise_comparisons.csv` | 100 | 20 |'),
+    ('Every difference reported in the paper: operands',
+     'Every difference reported in the paper or in this supplement: operands'),
+    ('at the locations of where_in_paper. 100 rows, 21 columns.', 'at the locations of where_in_paper. 100 rows, 20 '
+                                                                  'columns.'),
+    (V9D2R4_V7_LINE, ''),
+    (f'| `relative_pct` | % | {V9D2R4_REL_OLD} |', f'| `relative_pct` | % | {V9D2R4_REL_DESC} |'))
+
+
+def v9d2r4_rev3_view(h4, r4, w4, v7_3):
+    """The revision-3 view of the revision-4 S8 CSV: v7_no (from the committed revision 3) back as the second column,
+    the D58-D60 comparison text masked back. The revision-4 deltas themselves are checked exactly in X11."""
+    h = h4[:1] + ['v7_no'] + h4[1:]
+    rows = []
+    for r in r4:
+        x = dict(r)
+        if r['no'] in V9D2R4_CMP_ROWS:
+            x['comparison'] = r['comparison'].replace(V9D2R4_CMP_CSV[1], V9D2R4_CMP_CSV[0])
+        x['v7_no'] = v7_3.get(r['no'], '')
+        rows.append({c: x[c] for c in h})
+    return h, rows, [w + 1 for w in w4]
+
+
+def v9d2r4_s8_rev3_view(t):
+    """s8.tex of revision 4 with the two declared revision-4 edits reverted (the D19 operand text kept)."""
+    return t.replace(V9D2R4_INTRO + ' ' + V9D2R4_SENTENCE_TEX + ' ', V9D2R4_INTRO + ' ', 1).replace(
+        V9D2R4_CMP_S12[1], V9D2R4_CMP_S12[0])
+
+
+def v9d2r4_x11(sdir, rec, mem, t9, a9):
+    """X11 (revision 4, task W-v9h): every revision-4 delta against the committed revision 3, exactly. H1/H2 the CSV
+    (v7_no removed, D58-D60 comparison text, nothing else), H3 tex / figures / .aux / pages, H4 the README, the numbering
+    sentence in the S8 text, no reader-facing v7_no or version mention, the historical mapping in the record and the
+    provenance only. Returns {'res', 'controls'}."""
+    import difflib
+    res = {}
+    v9i = rec.get('v9') or {}
+    r3rec_b = open(os.path.join(REPO, V9D2R3_DIR_RECORD), 'rb').read()
+    r3rec = json.loads(r3rec_b)
+    r3zb = open(os.path.join(REPO, V9D2R3_DIR, r3rec['zip']['name']), 'rb').read()
+    r3pdf = open(os.path.join(REPO, V9D2R3_DIR, r3rec['pdf']['name']), 'rb').read()
+    pr = v9i.get('predecessor_revision') or {}
+    dirty = subprocess.run(['git', 'status', '--porcelain', '--', V9D2R3_DIR], capture_output=True, text=True,
+                           cwd=REPO).stdout.strip()
+    r3commit = subprocess.run(['git', 'log', '-1', '--format=%H', '--', V9D2R3_DIR], capture_output=True, text=True,
+                              cwd=REPO).stdout.strip()
+    _ok(_sha(r3zb) == r3rec['zip']['sha256'] == pr.get('zip_sha256') and
+        _sha(r3pdf) == r3rec['pdf']['sha256'] == pr.get('pdf_sha256') and _sha(r3rec_b) == pr.get('record_sha256') and
+        (r3rec.get('v9') or {}).get('rev') == 3 and not dirty and pr.get('rev') == 3 and pr.get('commit') == r3commit
+        and r3commit.startswith('20102740'),
+        f'X11 predecessor revision = the committed revision 3 ({V9D2R3_DIR}, clean {not dirty}, commit {r3commit[:8]}): '
+        f'zip {r3rec["zip"]["sha256"][:8]}, PDF {r3rec["pdf"]["sha256"][:8]}, record {_sha(r3rec_b)[:8]} = '
+        f'v9.predecessor_revision of this record')
+    with zipfile.ZipFile(io.BytesIO(r3zb)) as z:
+        r3mem = {n: z.read(n) for n in z.namelist()}
+    zdiff = sorted(n for n in set(r3mem) | set(mem) if r3mem.get(n) != mem.get(n))
+    h3, r3rows, _ = read_csv(r3mem[V9D2_S8])
+    v7_3 = {r['no']: r['v7_no'] for r in r3rows}
+
+    def csv_fail(b4):
+        """H1/H2: the revision-4 S8 CSV bytes against revision 3: v7_no dropped, the three D58-D60 cells, nothing else
+        (byte-level rebuild and cell list)."""
+        bad = []
+        h4, r4, w4 = read_csv(b4)
+        if h4 != [c for c in h3 if c != 'v7_no']:
+            bad.append(f'header {h4}')
+        if [r['no'] for r in r4] != [r['no'] for r in r3rows]:
+            bad.append('D-identifiers / row order')
+        if set(w4) != {len(h3) - 1}:
+            bad.append(f'row widths {sorted(set(w4))}')
+        cells = sorted((a['no'], c, a[c], b.get(c)) for a, b in zip(r3rows, r4) for c in h3
+                       if c != 'v7_no' and a[c] != b.get(c))
+        if [(x[0], x[1]) for x in cells] != [(k, 'comparison') for k in V9D2R4_CMP_ROWS] or not all(
+                x[2].count(V9D2R4_CMP_CSV[0]) == 1 and x[3] == x[2].replace(*V9D2R4_CMP_CSV) for x in cells):
+            bad.append(f'cells {[(x[0], x[1]) for x in cells]}')
+        buf = io.StringIO()
+        w = csv.writer(buf, lineterminator='\n')
+        rows3 = list(csv.reader(io.StringIO(r3mem[V9D2_S8].decode('utf-8'))))
+        k7 = rows3[0].index('v7_no')
+        w.writerows([[(v.replace(*V9D2R4_CMP_CSV) if j == rows3[0].index('comparison') and row[0] in V9D2R4_CMP_ROWS
+                       else v) for j, v in enumerate(row) if j != k7] for row in rows3])
+        if buf.getvalue().encode('utf-8') != b4:
+            bad.append('bytes != revision 3 with v7_no dropped and the three declared texts')
+        return bad, cells
+    cf, cells = csv_fail(mem[V9D2_S8])
+    _ok(not cf and zdiff == ['README.md', V9D2_S8, 'SHA256SUMS.txt'] and len(cells) == 3,
+        f'X11 (H1, H2) the archive against revision 3: differing entries {zdiff}; {V9D2_S8}: header = revision 3\'s '
+        f'without v7_no, the same 100 D-identifiers in order, every other column\'s values unchanged; exactly the 3 '
+        f'comparison cells of D58-D60 differ ("{V9D2R4_CMP_CSV[0]}" -> "{V9D2R4_CMP_CSV[1]}"); the bytes = revision 3\'s '
+        f'rebuilt with the column dropped and the three texts replaced {cf}')
+    res['X11_csv'] = {'archive_entries_differing': zdiff, 'cells_changed': [list(x) for x in cells],
+                      'columns_removed': [c for c in h3 if c not in read_csv(mem[V9D2_S8])[0]]}
+    # the historical mapping: in the record (v9_info) and the results-part provenance only, all 100 pairs
+    rpart = (v9i.get('parts') or {}).get('results') or ''
+    rprov = json.load(open(os.path.join(REPO, rpart, 'provenance.json'), encoding='utf-8'))
+    m_rec = ((v9i.get('v7_no_internal') or {}).get('mapping_D_to_v7'))
+    m_prov = ((rprov.get('v9_draft2') or {}).get('v7_no_internal') or {}).get('mapping_D_to_v7')
+    pcols = rprov['csv'][V9D2_S8]['columns']
+    counts = {'D-number': sum(v.startswith('D') for v in v7_3.values()), 'new': sum(v == 'new' for v in v7_3.values())}
+    _ok(m_rec == m_prov == v7_3 and len(v7_3) == 100 and counts == {'D-number': 72, 'new': 28} and
+        'v7_no' not in pcols and all('v7_no' not in r for r in rprov['csv'][V9D2_S8]['rows']) and
+        'provenance.json' not in mem and pcols.get('relative_pct') == V9D2R4_REL_DESC,
+        f'X11 the D -> v7 mapping of revision 3 ({counts}) kept internally: = v9_info.v7_no_internal of the record and '
+        f'of the results-part provenance ({rpart}), all 100 pairs; v7_no absent from the provenance\'s column '
+        f'descriptions and rows; the provenance is not in the archive; its relative_pct description = the ruling')
+    res['X11_v7_mapping'] = {'counts': counts, 'mapping': v7_3}
+    # tex, figures, .aux against revision 3
+
+    def s8_fail(t8):
+        bad = []
+        if t8.count(V9D2R4_SENTENCE_TEX) != 1 or t8.count(V9D2R4_INTRO + ' ' + V9D2R4_SENTENCE_TEX + ' For two plans,') != 1:
+            bad.append('numbering sentence not once, right after the sentence introducing Table S12')
+        s8_3 = open(os.path.join(REPO, V9D2R3_DIR, 's8.tex'), encoding='utf-8').read()
+        want = s8_3.replace(V9D2R4_INTRO + ' ', V9D2R4_INTRO + ' ' + V9D2R4_SENTENCE_TEX + ' ', 1)
+        rows = {ln.split(' & ', 1)[0]: ln for ln in s8_3.split('\n') if re.match(r'D\d+ & ', ln)}
+        if s8_3.count(V9D2R4_CMP_S12[0]) != 3 or not all(rows[k].count(V9D2R4_CMP_S12[0]) == 1
+                                                        for k in V9D2R4_CMP_ROWS):
+            bad.append('revision 3: the old D58-D60 text not exactly once on each row')
+        if t8 != want.replace(*V9D2R4_CMP_S12):
+            bad.append('s8.tex != revision 3 + the sentence + the three D58-D60 texts')
+        if V9D2R4_CMP_S12[0] in t8 or 'highest among the four' in t8:
+            bad.append('old D58-D60 phrase present')
+        return bad
+    s8f = s8_fail(t9['s8.tex'])
+    tex_eq = {f: open(os.path.join(sdir, f), 'rb').read() == open(os.path.join(REPO, V9D2R3_DIR, f), 'rb').read()
+              for f in ('s1.tex', 's2.tex', 's3.tex', 's4.tex', 's5.tex', 's6.tex', 's7.tex', 's9.tex',
+                        'supplement.tex')}
+    fig4 = {f: _sha(b) for f, b in v9_files(os.path.join(sdir, 'figures')).items()}
+    fig3 = {f: _sha(b) for f, b in v9_files(os.path.join(REPO, V9D2R3_DIR, 'figures')).items()}
+    a3 = v9_aux(open(os.path.join(REPO, V9D2R3_DIR, 'logs', 'supplement.aux'), 'rb').read())
+    num_diff = sorted(k for k in set(a9) | set(a3) if (a9.get(k) or (None,))[0] != (a3.get(k) or (None,))[0])
+    page_diff = {k: [a3[k][1], a9[k][1]] for k in sorted(a3) if k in a9 and a3[k][1] != a9[k][1]}
+    _ok(not s8f and all(tex_eq.values()) and fig4 == fig3 and not num_diff and set(a9) == set(a3) and
+        rec['pdf']['pages'] == r3rec['pdf']['pages'] == 38,
+        f'X11 (H3) tex against revision 3: {tex_eq} (s9.tex, the Table S16 caption included, unchanged); s8.tex = '
+        f'revision 3\'s + the numbering sentence right after the sentence introducing Table S12 + the three D58-D60 '
+        f'texts, nothing else {s8f}; {len(fig4)} figures = revision 3\'s; .aux: the same labels at the same numbers '
+        f'{num_diff}; labels whose page changed {page_diff}; pages {rec["pdf"]["pages"]} (revision 3 '
+        f'{r3rec["pdf"]["pages"]})')
+    res['X11_tex'] = {'equal_rev3': tex_eq, 's8_failures': s8f, 'aux_number_changes': num_diff,
+                      'aux_page_changes': page_diff, 'pages': [r3rec['pdf']['pages'], rec['pdf']['pages']]}
+    # the README against revision 3
+
+    def readme_fail(rd4):
+        bad, rebuilt, n = [], r3mem['README.md'].decode('utf-8'), {}
+        for a, b in V9D2R4_README:
+            n[a[:40]] = rebuilt.count(a)
+            rebuilt = rebuilt.replace(a, b)
+        if any(v != 1 for v in n.values()):
+            bad.append(f'edit counts {n}')
+        if rebuilt != rd4:
+            bad.append('README != revision 3 + the declared edits')
+        if 'reported in the paper:' in rd4 or 'v7_no' in rd4:
+            bad.append('stale S8 description or v7_no')
+        return bad
+    rd4 = mem['README.md'].decode('utf-8')
+    rf = readme_fail(rd4)
+    rdiff = list(difflib.unified_diff(r3mem['README.md'].decode('utf-8').splitlines(), rd4.splitlines(),
+                                      'v9_draft2r3/README.md', 'v9_draft2r4/README.md', lineterm='', n=0))
+    _ok(not rf, f'X11 (H4) README = revision 3\'s with exactly the declared edits (S8 Files row 21 -> 20 columns; the S8 '
+                f'description "reported in the paper or in this supplement" and "20 columns"; the v7_no row removed; the '
+                f'relative_pct description) {rf}; the numbering sentence still twice (X10)')
+    res['X11_readme'] = {'failures': rf, 'diff_vs_rev3': rdiff}
+    # no reader-facing v7_no or earlier-version mention left (README, every CSV, every .tex)
+    tex_all = {f: open(os.path.join(sdir, f), encoding='utf-8').read() for f in sorted(os.listdir(sdir))
+               if f.endswith('.tex')}
+
+    def mentions(readme, csvs, texs):
+        out = []
+        for name, txt in [('README.md', readme)] + sorted(csvs.items()) + sorted(texs.items()):
+            for i, ln in enumerate(txt.split('\n'), 1):
+                out += [[name, i, m.group(0)] for m in V9D2R3_VERSION_RX.finditer(ln)]
+        return out
+    csvs = {n: b.decode('utf-8') for n, b in mem.items() if n.endswith('.csv')}
+    vm = mentions(rd4, csvs, tex_all)
+    _ok(not vm, f'X11 no reader-facing v7_no or earlier-version mention ({V9D2R3_VERSION_RX.pattern}) in the README, '
+                f'the {len(csvs)} CSVs or the {len(tex_all)} .tex files of the PDF: {vm}')
+    res['X11_version_mentions'] = vm
+
+    def controls():
+        ctl = []
+        h_, r_, _ = read_csv(mem[V9D2_S8])
+        rows_ = list(csv.reader(io.StringIO(mem[V9D2_S8].decode('utf-8'))))
+        buf = io.StringIO()
+        csv.writer(buf, lineterminator='\n').writerows([row[:1] + [('v7_no' if k == 0 else v7_3[row[0]])] + row[1:]
+                                                       for k, row in enumerate(rows_)])
+        bv = buf.getvalue()
+        ctl.append({'control': 'X11: v7_no reinstated in the S8 CSV',
+                    'caught_exactly': bool(csv_fail(bv.encode('utf-8'))[0]) and
+                    bool(mentions(rd4, dict(csvs, **{V9D2_S8: bv}), tex_all))})
+        bd = mem[V9D2_S8].decode('utf-8').replace(
+            '1.25 MVA/4 MWh at node 5 in 2030 - selected plan, 1.5x ' + V9D2R4_CMP_CSV[1],
+            '1.25 MVA/4 MWh at node 5 in 2030 - selected plan, 1.5x ' + V9D2R4_CMP_CSV[0].replace('"', '""'), 1)
+        cf_, cells_ = csv_fail(bd.encode('utf-8'))
+        ctl.append({'control': 'X11: the D58 old phrase reinstated in the S8 CSV',
+                    'caught_exactly': bd != mem[V9D2_S8].decode('utf-8') and bool(cf_) and
+                    [x[0] for x in cells_] == ['D59', 'D60']})
+        t8c = t9['s8.tex'].replace(V9D2R4_CMP_S12[1], V9D2R4_CMP_S12[0], 1)
+        ctl.append({'control': 'X11: the D58 old phrase reinstated in Table S12',
+                    'caught_exactly': t8c != t9['s8.tex'] and bool(s8_fail(t8c))})
+        t8n = t9['s8.tex'].replace(V9D2R4_SENTENCE_TEX + ' ', '', 1)
+        ctl.append({'control': 'X11: the numbering sentence missing from the PDF source (s8.tex)',
+                    'caught_exactly': t8n != t9['s8.tex'] and bool(s8_fail(t8n))})
+        rdc = rd4.replace('Every difference reported in the paper or in this supplement:',
+                          'Every difference reported in the paper:', 1)
+        ctl.append({'control': 'X11: the README S8 description "reported in the paper" without "or in this supplement"',
+                    'caught_exactly': rdc != rd4 and bool(readme_fail(rdc))})
+        return ctl
+    return {'res': res, 'controls': controls}
 
 
 def v9_rule_strict(d, v, limits):
@@ -3762,10 +4004,13 @@ V9D2R3_NUMERIC = ('record_price_multiplier', 'price_level', 'difference', 'diffe
 V9D2R3_VERSION_RX = re.compile(r'Supplement v\d|\bv[78]\b|version 8|version 7|v7_no|previous version|this version')
 
 
-def v9d2r3_x10(sdir, rec, mem, r9, h9, t9, a9, ms):
+def v9d2r3_x10(sdir, rec, mem, r9, h9, t9, a9, ms, rev=3):
     """X10 (revision 3, task W-v9g): G1 against the committed revision 2, the written_in_paper evidence of all 100
     rows, the supplement-only rows and the four values not printed, the operand table, the numbering text and the
-    version-mention inventory. Returns {'res', 'controls' (a callable), 'evidence', 'operand_rows'}."""
+    version-mention inventory. Returns {'res', 'controls' (a callable), 'evidence', 'operand_rows'}.
+    Revision 4 (W-v9h): called on the revision-3 view (r9, h9 and t9['s8.tex'] with the revision-4 deltas masked back);
+    the predecessor revision of the record is revision 3 (checked in X11), so here the committed revision 2 is checked
+    against its own record only."""
     res = {}
     v9i = rec.get('v9') or {}
     r2rec_b = open(os.path.join(REPO, V9D2R2_DIR_RECORD), 'rb').read()
@@ -3773,6 +4018,9 @@ def v9d2r3_x10(sdir, rec, mem, r9, h9, t9, a9, ms):
     r2zb = open(os.path.join(REPO, V9D2_DIR, r2rec['zip']['name']), 'rb').read()
     r2pdf = open(os.path.join(REPO, V9D2_DIR, r2rec['pdf']['name']), 'rb').read()
     pr = v9i.get('predecessor_revision') or {}
+    if rev == 4:    # revision 2 = its own record (the record's predecessor revision is revision 3: X11)
+        pr = {'zip_sha256': r2rec['zip']['sha256'], 'pdf_sha256': r2rec['pdf']['sha256'],
+              'record_sha256': _sha(r2rec_b), 'rev': 2}
     dirty = subprocess.run(['git', 'status', '--porcelain', '--', V9D2_DIR], capture_output=True, text=True,
                            cwd=REPO).stdout.strip()
     _ok(_sha(r2zb) == r2rec['zip']['sha256'] == pr.get('zip_sha256') and
@@ -3780,7 +4028,8 @@ def v9d2r3_x10(sdir, rec, mem, r9, h9, t9, a9, ms):
         (r2rec.get('v9') or {}).get('rev') == 2 and not dirty and pr.get('rev') == 2,
         f'X10 predecessor revision = the committed revision 2 ({V9D2_DIR}, clean {not dirty}): zip '
         f'{r2rec["zip"]["sha256"][:8]}, PDF {r2rec["pdf"]["sha256"][:8]}, record {_sha(r2rec_b)[:8]} = '
-        f'v9.predecessor_revision of this record')
+        + ('its record (revision 4: the predecessor revision is revision 3, X11)' if rev == 4 else
+           'v9.predecessor_revision of this record'))
     with zipfile.ZipFile(io.BytesIO(r2zb)) as z:
         r2mem = {n: z.read(n) for n in z.namelist()}
     zdiff = sorted(n for n in set(r2mem) | set(mem) if r2mem.get(n) != mem.get(n))
@@ -3910,8 +4159,9 @@ def v9d2r3_x10(sdir, rec, mem, r9, h9, t9, a9, ms):
     nb = numbering_bad(readme, tex_all)
     _ok(not nb, f'X10 numbering text: the author\'s sentence twice in the README (S8 file description, column no) with '
                 f'the en dash; the README\'s only non-ASCII characters are those two en dashes; the revision-2 wording '
-                f'{V9D2R3_OLD_WORDING} absent from the README, every CSV and every .tex of the PDF {nb}; the PDF has no '
-                f'text describing the D-numbering (information)')
+                f'{V9D2R3_OLD_WORDING} absent from the README, every CSV and every .tex of the PDF {nb}; '
+                + ('the PDF states the numbering in the S8 text (revision 4: X11)' if rev == 4 else
+                   'the PDF has no text describing the D-numbering (information)'))
     inv = []
     for name, txt in [('README.md', readme)] + [(n, b.decode('utf-8')) for n, b in sorted(mem.items())
                                                 if n.endswith('.csv')] + sorted(tex_all.items()):
@@ -3956,20 +4206,23 @@ def main_v9_draft2(args):
     sdir = os.path.join(REPO, args.supplement_dir) if not os.path.isabs(args.supplement_dir) else args.supplement_dir
     odir = args.out_dir or sdir
     rev = args.v9_draft2_rev
-    out_json = os.path.join(odir, V9D2R3_RESULT if rev == 3 else V9D2_RESULT)
+    out_json = os.path.join(odir, {3: V9D2R3_RESULT, 4: V9D2R4_RESULT}.get(rev, V9D2_RESULT))
     if os.path.exists(out_json):
         _log(f'refused: {out_json} exists (never overwritten)')
         return 1
-    r3_side = [os.path.join(odir, n) for n in (V9D2R3_EVIDENCE, V9D2R3_OPERANDS)] if rev == 3 else []
+    r3_side = [os.path.join(odir, n) for n in ((V9D2R4_EVIDENCE, V9D2R4_OPERANDS) if rev == 4 else
+                                               (V9D2R3_EVIDENCE, V9D2R3_OPERANDS))] if rev >= 3 else []
     if any(os.path.exists(x) for x in r3_side):
         _log(f'refused: {r3_side} exist (never overwritten)')
         return 1
     res = {'stage': 'P5.15 S56 W-v9b: supplement v9 draft 2 verifier (zero solves)' if rev == 1 else
            'P5.15 S56 W-v9e: supplement v9 draft 2 (revision 2) verifier (zero solves)' if rev == 2 else
-           'P5.15 S56 W-v9g: supplement v9 draft 2 (revision 3) verifier (zero solves)',
+           'P5.15 S56 W-v9g: supplement v9 draft 2 (revision 3) verifier (zero solves)' if rev == 3 else
+           'P5.15 S56 W-v9h: supplement v9 draft 2 (revision 4) verifier (zero solves)',
            'supplement_dir': os.path.relpath(sdir, REPO) if sdir.startswith(REPO + os.sep) else sdir, 'rev': rev}
     # ---- X0 identity --------------------------------------------------------------------------------------------------
-    rec = json.load(open(os.path.join(sdir, V9D2R3_RECORD if rev == 3 else V9D2_RECORD), encoding='utf-8'))
+    rec = json.load(open(os.path.join(sdir, {3: V9D2R3_RECORD, 4: V9D2R4_RECORD}.get(rev, V9D2_RECORD)),
+                         encoding='utf-8'))
     zb = open(os.path.join(sdir, rec['zip']['name']), 'rb').read()
     with zipfile.ZipFile(io.BytesIO(zb)) as z:
         infos = z.infolist()
@@ -3981,7 +4234,7 @@ def main_v9_draft2(args):
     files_bad = [f['name'] for f in rec['files'] if not os.path.isfile(os.path.join(sdir, f['name'])) or
                  _sha(open(os.path.join(sdir, f['name']), 'rb').read()) != f['sha256']]
     _ok(_sha(zb) == rec['zip']['sha256'] and meta_ok and rec['zip']['name'] ==
-        f'SRP1_supplement_v9_{"draft2r3" if rev == 3 else "draft2"}_{_sha(zb)[:8]}.zip' and
+        f'SRP1_supplement_v9_{ {3: "draft2r3", 4: "draft2r4"}.get(rev, "draft2") }_{_sha(zb)[:8]}.zip' and
         sums == {n: _sha(b) for n, b in mem.items() if n != 'SHA256SUMS.txt'} and
         {m['name']: m['sha256'] for m in rec['members']} == {n: _sha(b) for n, b in mem.items()},
         f'X0 zip {rec["zip"]["name"]} sha256 = record = name; {len(mem)} entries sorted, dated, 0644, stored; '
@@ -4005,7 +4258,7 @@ def main_v9_draft2(args):
         f'{v9i.get("draft")} stage {v9i.get("stage")} at {v9i.get("manuscript_rev")}; predecessor v8 zip '
         f'{pred.get("zip_sha256", "")[:8]} PDF {pred.get("pdf_sha256", "")[:8]} = the committed v8 files; draft 1 zip '
         f'{d1rec["zip"]["sha256"][:8]} = the committed draft 1; generator guards 0 / 0')
-    _ok(v9i.get('rev', 1) == rev and (rev == 1 or v9i.get('task') == {2: 'W-v9e', 3: 'W-v9g'}[rev]),
+    _ok(v9i.get('rev', 1) == rev and (rev == 1 or v9i.get('task') == {2: 'W-v9e', 3: 'W-v9g', 4: 'W-v9h'}[rev]),
         f'X0 revision: the record is revision {v9i.get("rev", 1)}, the verifier checks revision {rev}')
     res['X0'] = {'zip': rec['zip']['name'], 'zip_sha256': _sha(zb), 'pdf_sha256': rec['pdf']['sha256'],
                  'pdf_pages': rec['pdf']['pages'], 'files_bad': files_bad, 'record_checks': rec.get('n_checks'),
@@ -4023,10 +4276,16 @@ def main_v9_draft2(args):
         f'{V9D2_CENTRAL} added)')
     h8, r8, _ = read_csv(v8mem[V9D2_S8])
     h9, r9, w9 = read_csv(mem[V9D2_S8])
+    if rev == 4:    # the revision-3 view: v7_no of the committed revision 3 back, the D58-D60 text masked (X11 exact)
+        r3rec_ = json.load(open(os.path.join(REPO, V9D2R3_DIR_RECORD), encoding='utf-8'))
+        with zipfile.ZipFile(os.path.join(REPO, V9D2R3_DIR, r3rec_['zip']['name'])) as z:
+            _h3, _r3, _w3 = read_csv(z.read(V9D2_S8))
+        h9, r9, w9 = v9d2r4_rev3_view(h9, r9, w9, {r['no']: r['v7_no'] for r in _r3})
+        res['X1_rev3_view'] = {'header_equal_rev3': h9 == _h3, 'rows_equal_rev3': r9 == _r3}
     cell_diff = [(a['no'], c) for a, b in zip(r8, r9) for c in h8 if a[c] != b[c]]
     # revision 3: the declared cells against revision 2 (task items 2 and 3; checked exactly in X10)
     r3_declared = ({(k, 'written_in_paper') for k in V9D2R3_REFRESH + V9D2R3_EXTENSIONS} | {('D19', 'operands')}
-                   if rev == 3 else set())
+                   if rev >= 3 else set())
     with open(os.path.join(REPO, V9D2_LOCMAP if rev == 1 else V9D2R2_LOCMAP), encoding='utf-8', newline='') as h:
         lm = list(csv.DictReader(h))
     a9_ = v9_aux(open(os.path.join(sdir, 'logs', 'supplement.aux'), 'rb').read())
@@ -4080,7 +4339,7 @@ def main_v9_draft2(args):
         other = [x for x in other if (x[0], x[1]) not in r3_declared]
         notes_ok = all(dict((a['no'], (a['note'], b['note'])) for a, b in zip(r8, r9))[k] == v
                        for k, v in V9D2R2_NOTES.items())
-        _ok(h8 + (['paper_status'] if rev == 3 else []) == h9 and len(r8) == len(r9) == 100 and set(w9) == {len(h9)} and
+        _ok(h8 + (['paper_status'] if rev >= 3 else []) == h9 and len(r8) == len(r9) == 100 and set(w9) == {len(h9)} and
             [(x[0], x[1]) for x in other] == sorted([('D71', 'other_terms'), ('D71', 'written_in_paper')] +
                                                     [(k, 'note') for k in V9D2R2_NOTES]) and notes_ok and
             o9 == V9D2R2_D71_OTHER and all(o9['per_day_eur'][d] == -v for d, v in o8['per_day_eur'].items()) and
@@ -4091,7 +4350,9 @@ def main_v9_draft2(args):
             f'it exactly the two declared D71 cells (author exception 2026-12-19) and the six same-plan notes in the '
             f'strict form (author ruling 2026-12-19; notes = the declared texts: {notes_ok})'
             + (f' (revision 3: the {len(r3_declared)} declared revision-3 cells and the column paper_status '
-               f'checked in X10)' if rev == 3 else '') + ': '
+               f'checked in X10)' if rev >= 3 else '') + (' (revision 4: on the revision-3 view, v7_no and the D58-D60 '
+                                                          'text masked back; the deltas checked in X11)'
+                                                          if rev == 4 else '') + ': '
             + '; '.join(f'{n} {c}: {u!r} -> {v!r}' for n, c, u, v in other)
             + f'; difference unchanged {d71_9["difference"]} = max |per_day_eur|')
         res['X1_D71_exception'] = {'cells': [list(x) for x in other], 'other_terms_v8': o8, 'other_terms': o9}
@@ -4123,8 +4384,11 @@ def main_v9_draft2(args):
     t9 = {f: open(os.path.join(sdir, f), encoding='utf-8').read() for f in V9D2_FRAGS}
     t8 = {f: open(os.path.join(REPO, V9D1_V8_DIR, f), encoding='utf-8').read() for f in V9D2_FRAGS}
     t9x = dict(t9)     # revision 3: the D19 operand text of Table S12 masked back (checked in X10)
-    if rev == 3:
-        t9x['s8.tex'] = t9['s8.tex'].replace(V9D2R3_D19_S12[1], V9D2R3_D19_S12[0])
+    t9r3 = dict(t9)    # revision 4: the revision-3 view of s8.tex (the revision-4 edits reverted; checked in X11)
+    if rev == 4:
+        t9r3['s8.tex'] = v9d2r4_s8_rev3_view(t9['s8.tex'])
+    if rev >= 3:
+        t9x['s8.tex'] = t9r3['s8.tex'].replace(V9D2R3_D19_S12[1], V9D2R3_D19_S12[0])
     tab = {}
     for f in V9D2_FRAGS:
         e9, c9, l9 = v9d2_tables(t9x[f])
@@ -4248,9 +4512,20 @@ def main_v9_draft2(args):
             if m and ln.endswith(' \\\\'):
                 wl[k] = ln[:-3].rpartition(' & ')[0] + ' & ' + locs[m.group(1)] + ' \\\\'
         want['s8.tex'] = '\n'.join(wl)
-        if rev == 3:    # the D19 operand description (task item 3), exactly once
+        if rev >= 3:    # the D19 operand description (task item 3), exactly once
             c_n['D19'] = want['s8.tex'].count(V9D2R3_D19_S12[0])
             want['s8.tex'] = want['s8.tex'].replace(*V9D2R3_D19_S12)
+        if rev == 4:    # the D58-D60 comparison text (once on each row) and the numbering sentence (once)
+            wl = want['s8.tex'].split('\n')
+            for k, ln in enumerate(wl):
+                m = re.match(r'(D\d+) & ', ln)
+                if m and m.group(1) in V9D2R4_CMP_ROWS:
+                    c_n[m.group(1)] = ln.count(V9D2R4_CMP_S12[0])
+                    wl[k] = ln.replace(*V9D2R4_CMP_S12)
+            want['s8.tex'] = '\n'.join(wl)
+            c_n['numbering_sentence'] = want['s8.tex'].count(V9D2R4_INTRO + ' For two plans,')
+            want['s8.tex'] = want['s8.tex'].replace(V9D2R4_INTRO + ' For two plans,',
+                                                    V9D2R4_INTRO + ' ' + V9D2R4_SENTENCE_TEX + ' For two plans,')
         wdiff = {f: list(difflib.unified_diff(want[f].splitlines(), t9[f].splitlines(), f'proposal+C4-C8+map/{f}',
                                               f'v9_draft2/{f}', lineterm='')) for f in V9D2_FRAGS}
         res['X5_diff_proposal_to_draft2'] = {f: list(difflib.unified_diff(
@@ -4260,7 +4535,8 @@ def main_v9_draft2(args):
             all(titles[s] == b for s, (_a, b) in V9D2_TITLES.items()) and
             not any('\\texttt' in t9[f] for f in V9D2_FRAGS),
             f'X5 wording: s5-s8.tex = the proposal\'s fragments (zip sha256 {_sha(pzb)[:8]}) + C4-C8 '
-            + ('+ the D19 operand text ' if rev == 3 else '') + f'(occurrences '
+            + ('+ the D19 operand text ' if rev >= 3 else '') +
+            ('+ the D58-D60 comparison texts + the numbering sentence ' if rev == 4 else '') + f'(occurrences '
             f'{c_n}) + the Table S12 cells of the map; residual diff lines '
             f'{ {f: len(d) for f, d in wdiff.items()} }: {[ln for d in wdiff.values() for ln in d][:20]}; titles {titles}')
     pcsv = pmem[V9D2_CENTRAL]
@@ -4280,7 +4556,7 @@ def main_v9_draft2(args):
             rebuilt = rebuilt.replace(pat, pat.replace(a, b))
     once = (V9D2_S5_CONV, (f'| `where_in_paper` |  | {V9D2_LOC_DESC[0]} |',
                            f'| `where_in_paper` |  | {V9D2_LOC_DESC[1]} |')) + (V9D2R2_README if rev >= 2 else ()) + \
-        (V9D2R3_README if rev == 3 else ())
+        (V9D2R3_README if rev >= 3 else ()) + (V9D2R4_README if rev == 4 else ())
     for a, b in once:
         edits.append([a[:60], rebuilt.count(a)])
         rebuilt = rebuilt.replace(a, b)
@@ -4303,7 +4579,9 @@ def main_v9_draft2(args):
                                          if rev >= 2 else '') +
         (' and the revision-3 edits (the S8 file description with the author\'s numbering sentence and the '
          'paper_status convention, 21 columns, the no and written_in_paper descriptions, the paper_status row)'
-         if rev == 3 else '') +
+         if rev >= 3 else '') +
+        (' and the revision-4 edits (the S8 description "or in this supplement", 20 columns, the v7_no row removed, the '
+         'relative_pct description)' if rev == 4 else '') +
         f') {edits}, plus one Files row and one column section for {V9D2_CENTRAL} (6 rows, 11 columns, units '
         f'{unit_rows})')
     res['X6_readme'] = {'edits': edits, 'new_block': block, 'readme_diff_draft1_to_draft2': list(
@@ -4389,9 +4667,11 @@ def main_v9_draft2(args):
             r'\|difference\| >= R|in order of first appearance', s)]
         pv_bad = []
         prov_want = dict(V9D2R2_PROV_STRICT)
-        if rev == 3:    # the numbering text of revision 3 (the author's sentence)
+        if rev >= 3:    # the numbering text of revision 3 (the author's sentence)
             prov_want['csv/S8_pairwise_comparisons.csv/columns/no'] = f'comparison number. {V9D2R3_SENTENCE}'
             prov_want['csv/S8_pairwise_comparisons.csv/rows/*/no/formula'] = f'row number. {V9D2R3_SENTENCE}'
+        if rev == 4:    # the relative_pct description of revision 4 (author ruling)
+            prov_want['csv/S8_pairwise_comparisons.csv/columns/relative_pct'] = V9D2R4_REL_DESC
         for where, want_s in prov_want.items():
             nodes = [rprov]
             for k in where.split('/')[:-1]:
@@ -4400,7 +4680,7 @@ def main_v9_draft2(args):
         r9_notes = {r['no']: r['note'] for r in r9}
         _ok(not stale and not pv_bad and all(r9_notes[k] == v[1] for k, v in V9D2R2_NOTES.items()),
             f'X9 metadata: the results part provenance ({rpart}) states the strict rule and the '
-            + ('author\'s numbering sentence' if rev == 3 else 'v8 order') + f' at the '
+            + ('author\'s numbering sentence' if rev >= 3 else 'v8 order') + f' at the '
             f'{len(prov_want)} declared paths (bad {pv_bad}); no "|difference| >= R" or "in order of first '
             f'appearance" left in the provenance or the record outside the recorded v8 values ({len(stale)}: '
             f'{stale[:3]}); the six S8 notes strict')
@@ -4417,9 +4697,12 @@ def main_v9_draft2(args):
         res['X9_aux'] = {'labels': {lb: list(a9_[lb]) for lb in s12_refs}, 'rows': s12_rows}
     res['X7'] = {'aux_labels': len(a9), 'number_differences': num_diff, 'page_changes_v8_to_v9': pages,
                  'counts': cnt, 'compile': c9, 'pages': [v8rec['pdf']['pages'], rec['pdf']['pages']]}
-    if rev == 3:
-        x10 = v9d2r3_x10(sdir, rec, mem, r9, h9, t9, a9, ms)
+    if rev >= 3:
+        x10 = v9d2r3_x10(sdir, rec, mem, r9, h9, t9r3, a9, ms, rev=rev)
         res.update(x10['res'])
+    if rev == 4:
+        x11 = v9d2r4_x11(sdir, rec, mem, t9, a9)
+        res.update(x11['res'])
     # ---- negative controls, in memory only --------------------------------------------------------------------------
     ctl = []
     r9b = copy.deepcopy(r9)
@@ -4489,11 +4772,13 @@ def main_v9_draft2(args):
         s9_8c = open(os.path.join(REPO, V9D1_V8_DIR, 's9.tex'), encoding='utf-8').read()
         ctl.append({'control': 'X1: s9.tex with the v8 sentence (">=") instead of the strict one',
                     'caught_exactly': s9_8c.replace(*V9D2R2_S9_EDIT) != s9c})
-    if rev == 3:
+    if rev >= 3:
         ctl += x10['controls']()
+    if rev == 4:
+        ctl += x11['controls']()
     _ok(all(c['caught_exactly'] for c in ctl), f'negative controls: {[(c["control"], c["caught_exactly"]) for c in ctl]}')
     res['controls'] = ctl
-    if rev == 3:    # the per-row evidence and the operand table, saved beside the result (never overwritten)
+    if rev >= 3:    # the per-row evidence and the operand table, saved beside the result (never overwritten)
         for path, rows_ in zip(r3_side, (x10['evidence'], x10['operand_rows'])):
             with open(path, 'x', encoding='utf-8', newline='') as h:
                 w_ = csv.DictWriter(h, fieldnames=list(rows_[0]), lineterminator='\n')
@@ -4542,13 +4827,15 @@ def main():
                          f'identity, F1 files and table cells, new prose numbers from their sources, the centralized '
                          f'check and Table B.1 recomputed from the records, wording = proposal, README, numbering, '
                          f'compile); --supplement-dir defaults to {V9D2_DIR}')
-    ap.add_argument('--v9-draft2-rev', type=int, choices=[1, 2, 3], default=2,
+    ap.add_argument('--v9-draft2-rev', type=int, choices=[1, 2, 3, 4], default=2,
                     help='with --v9-draft2: 2 (default, tasks W-v9e/W-v9f: audited map + author rulings, D71 exception, '
                          'corrections C4-C8, boundary checks X8, the strict same-plan boundary, metadata and S12 aux '
                          'checks X9), 1 (the W-v9b configuration: proposal map and wording) or 3 (task W-v9g: the '
                          'revision-2 checks plus X10: G1 against the committed revision 2, written_in_paper evidence '
                          'with paper_status, the operand table, the numbering text; --supplement-dir defaults to '
-                         f'{V9D2R3_DIR})')
+                         f'{V9D2R3_DIR}) or 4 (task W-v9h: the revision-3 checks on the revision-3 view plus X11: every '
+                         'revision-4 delta against the committed revision 3; --supplement-dir defaults to '
+                         f'{V9D2R4_DIR})')
     args = ap.parse_args()
     global V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS, V8D_RESULT
     if '--v9-draft2-rev' in sys.argv and not args.v9_draft2:
@@ -4559,7 +4846,7 @@ def main():
             _log('refused: --v9-draft2 excludes the --v8-* modes and --v9-draft1')
             return 1
         if args.supplement_dir == os.path.join(MR, 'supplement'):
-            args.supplement_dir = V9D2R3_DIR if args.v9_draft2_rev == 3 else V9D2_DIR
+            args.supplement_dir = {3: V9D2R3_DIR, 4: V9D2R4_DIR}.get(args.v9_draft2_rev, V9D2_DIR)
         return main_v9_draft2(args)
     if args.v9_draft1:
         if args.v8_draft or args.v8_draft2 or args.v8_draft3 or args.v8_draft4 or args.v8_final:

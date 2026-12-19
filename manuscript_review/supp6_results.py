@@ -57,6 +57,11 @@ Launch (attached, both streams captured):
   revision 2 plus the author's numbering sentence, written_in_paper refreshed against main.tex at 43f4a56 with the new
   last S8 column paper_status (reported / derived / supplement_only), the D19 operands (E14 - E23) / I(E23); checked
   against the committed revision-2 part results_v8 (never overwritten). The default stays revision 2.
+  results_v9d2r4 (task W-v9h): --v9-draft2 --v9-draft2-rev 4 [--out DIR] -- revision 4 (author rulings of 2026-12-19
+  on revision 3): revision 3 plus the relative_pct column description, the D58-D60 comparison text "(comparison of the
+  plans in Table C.1)" (CSV, Table S12, provenance), the author's numbering sentence in the S8 text introducing Table
+  S12, and the column v7_no removed from the S8 CSV (the D -> v7 mapping kept in the provenance only); checked against
+  the committed revision-3 part results_v9d2r3 (never overwritten). The default stays revision 2.
 Exit: 0 every check holds; 3 a check failed (outputs written); 2 refused (nothing written).
 """
 import os
@@ -5201,6 +5206,31 @@ V9D2R3_EXTENSIONS = {
            'the value follows from Table C.5 (429.7 - 386.3)'}
 V9D2R3_D19 = {'no': 'D19', 'csv': ('(E23 - E14) / I(E23)', '(E14 - E23) / I(E23)'),
               's12': ('\\emph{[(E23 $-$ E14) / I(E23)]}', '\\emph{[(E14 $-$ E23) / I(E23)]}')}
+# ---- revision 4 of draft 2 (--v9-draft2-rev 4, task W-v9h; author rulings of 2026-12-19 on revision 3, TASKS.md
+# "Stage 2 revision 4"). Built as revision 3 plus exactly these declared changes, checked where they are made and
+# against the committed revision-3 part (V9D2R3_OUT, results_v9d2r3, never overwritten): (1) the column description of
+# relative_pct (README and provenance, V9D2R4_REL_DESC); (2) the D58-D60 comparison text (implied by "the highest among
+# the four fixed plans") -> (comparison of the plans in Table C.1), in the CSV, in Table S12 (Table~C.1: the article's
+# table, plain text) and in the provenance; (3) the author's numbering sentence (V9D2R3_ORDER, en dash as D1--D100) in
+# the S8 text that introduces Table S12, immediately after the sentence introducing the table; (4) the column v7_no
+# removed from the S8 CSV, its description and per-row provenance moved to the internal provenance block
+# v9_draft2.v7_no_internal with all 100 D -> v7 pairs (the provenance is not shipped in the archive). No number, class,
+# D-identifier or other cell changes. The S9 text (Table S16 caption included) stays as in revision 3 (stage 3).
+V9D2R4_OUT = os.path.join('manuscript_review', 'supplement_v9_build', 'parts', 'results_v9d2r4')
+V9D2R4_ORDER_TASK = 'author rulings of 2026-12-19 on revision 3 (TASKS.md, Supplement v9 stage 2, "Stage 2 revision 4")'
+V9D2R4_REL_DESC = ('the difference as a percentage of the reference named in the comparison; for the operating-cost '
+                   'rows of the selected plan under two aging settings (D2, D42, D43) it is the reduction of the '
+                   'operating savings caused by aging, as a percentage of the savings without aging')
+V9D2R4_CMP_ROWS = ('D58', 'D59', 'D60')
+V9D2R4_CMP = {'csv': ('(implied by "the highest among the four fixed plans")', '(comparison of the plans in Table C.1)'),
+              's12': ("(implied by ``the highest among the four fixed plans'')",
+                      '(comparison of the plans in Table~C.1)')}
+V9D2R4_S8_SENTENCE = ('Each comparison is assigned a unique identifier (D1--D100) that is used consistently throughout '
+                      'the supplementary material and accompanying data files.')
+assert V9D2R4_S8_SENTENCE.replace('--', '–') == V9D2R3_ORDER
+V9D2R4_S8_EDIT = ('or by the benchmark in Section~\\ref{sec:supp-benchmark}. For two plans,',
+                  'or by the benchmark in Section~\\ref{sec:supp-benchmark}. ' + V9D2R4_S8_SENTENCE + ' For two plans,')
+V9D2R4_V7_COL = 'v7_no'
 
 
 def _v9d2r3_tokens(loc, num):
@@ -5472,7 +5502,7 @@ def main_v9_draft2(a):
     import shutil
     import zipfile
     from copy import deepcopy
-    out = a.out or (V9D2R3_OUT if a.v9_draft2_rev == 3 else V9D2_OUT)
+    out = a.out or {3: V9D2R3_OUT, 4: V9D2R4_OUT}.get(a.v9_draft2_rev, V9D2_OUT)
     if os.path.exists(out) and set(os.listdir(out)) - {'logs'}:
         print(f'REFUSED: {out} exists and holds more than the logs directory; nothing written', flush=True)
         return 2
@@ -5657,7 +5687,7 @@ def main_v9_draft2(a):
             if V9D2R2_WEIGHT_COL[0] in p_:
                 p_[V9D2R2_WEIGHT_COL[1]] = p_.pop(V9D2R2_WEIGHT_COL[0])
     r3 = None
-    if rev == 3:
+    if rev >= 3:
         # (2) written_in_paper refreshed and paper_status added; (3) the D19 operands -- each checked here
         ms_tex = git_show(f'{V9D2_REV}:main.tex').decode('utf-8')
         ms_lines = ms_tex.split('\n')
@@ -5773,6 +5803,48 @@ def main_v9_draft2(a):
               'rev2_csv_sha256': hashlib.sha256(r2b).hexdigest(), 'main_tex_sha256':
               hashlib.sha256(ms_tex.encode('utf-8')).hexdigest(),
               'numbering': {'path': V9D2R3_NUMBERING[0], 'sha256': hashlib.sha256(num_raw).hexdigest()}}
+    r4 = None
+    if rev == 4:
+        # (2) the D58-D60 comparison text; (4) the column v7_no removed -- checked here and against revision 3
+        cmp_i, v7_i = new_s8[0].index('comparison'), new_s8[0].index(V9D2R4_V7_COL)
+        old_c, new_c = V9D2R4_CMP['csv']
+        cmp_old = {y_[0]: y_[cmp_i] for y_ in new_s8[1:] if old_c in y_[cmp_i]}
+        check('v9d2r4_csv_d58_d60_comparison', f'S8 CSV comparison text: {old_c} occurs exactly in D58, D59, D60, once '
+              f'each, at the end of the cell; each becomes {new_c} (the rest of the cell unchanged)',
+              sorted(cmp_old) == sorted(V9D2R4_CMP_ROWS) and
+              all(v.count(old_c) == 1 and v.endswith(' ' + old_c) for v in cmp_old.values()), cmp_old)
+        for y_ in new_s8[1:]:
+            if y_[0] in V9D2R4_CMP_ROWS:
+                y_[cmp_i] = y_[cmp_i].replace(old_c, new_c)
+        v7map = {y_[0]: y_[v7_i] for y_ in new_s8[1:]}
+        new_s8 = [y_[:v7_i] + y_[v7_i + 1:] for y_ in new_s8]
+        s8_bytes = _v9d2_csv_bytes(new_s8)
+        # against the committed revision-3 part: v7_no dropped there, exactly the three comparison cells differ
+        r3b = open(os.path.join(V9D2R3_OUT, 'csv', V9D2_S8), 'rb').read()
+        sha(os.path.join(V9D2R3_OUT, 'csv', V9D2_S8))
+        r3c = _v9d2_csv_rows(r3b)
+        r3v7 = r3c[0].index(V9D2R4_V7_COL)
+        r3_drop = [x[:r3v7] + x[r3v7 + 1:] for x in r3c]
+        diff4 = sorted((y[0], r3_drop[0][j], x[j], y[j]) for x, y in zip(r3_drop[1:], new_s8[1:])
+                       for j in range(len(r3_drop[0])) if x[j] != y[j])
+        v7_r3 = {x[0]: x[r3v7] for x in r3c[1:]}
+        v7_counts = {'D-number': sum(v.startswith('D') for v in v7map.values()),
+                     'new': sum(v == 'new' for v in v7map.values())}
+        check('v9d2r4_s8_vs_rev3', 'S8_pairwise_comparisons.csv against the committed revision 3 '
+              f'({V9D2R3_OUT}): header = revision 3\'s without v7_no (every other column in the same order); the 100 '
+              'rows in order with the same D-identifiers; every row one cell shorter; besides the removed column exactly '
+              'the comparison cells of D58, D59, D60 differ, each by the declared text only; the removed v7_no values = '
+              'revision 3\'s for all 100 rows (72 D-numbers, 28 new)',
+              new_s8[0] == r3_drop[0] and r3c[0][r3v7] == V9D2R4_V7_COL and r3v7 == 1 and
+              [x[0] for x in r3c[1:]] == [y[0] for y in new_s8[1:]] == [f'D{i}' for i in range(1, 101)] and
+              all(len(y) == len(r3c[0]) - 1 for y in new_s8) and
+              [(d[0], d[1]) for d in diff4] == [(k, 'comparison') for k in V9D2R4_CMP_ROWS] and
+              all(d[3] == d[2].replace(old_c, new_c) and d[2].count(old_c) == 1 for d in diff4) and
+              v7_r3 == v7map and v7_counts == {'D-number': 72, 'new': 28},
+              {'cells': diff4, 'v7_counts': v7_counts})
+        r4 = {'cmp_old': cmp_old, 'cmp_new': {k: dict((y[0], y[cmp_i]) for y in new_s8[1:])[k] for k in cmp_old},
+              'v7map': v7map, 'v7_counts': v7_counts, 'diff_vs_rev3': diff4,
+              'rev3_csv_sha256': hashlib.sha256(r3b).hexdigest()}
     os.makedirs(os.path.join(out, 'csv'), exist_ok=True)
     os.makedirs(os.path.join(out, 'figures'), exist_ok=True)
     for f, b in csv0.items():
@@ -5806,7 +5878,7 @@ def main_v9_draft2(a):
         check('v9d2r2_s9_strict_sentence', 's9.tex = v8\'s with the one declared edit (the same-plan rule: \\ge -> >, '
               'strict boundary); no other statement of the rule with \\ge', n_s9 == 1 and
               'ge R + 3' not in s9_text and s9_text.replace(*V9D2R2_S9_EDIT[::-1]) == old['s9.tex'], n_s9)
-    if rev == 3:    # the provenance of the S8 CSV: the new column, the refreshed cells, the numbering text, D19
+    if rev >= 3:    # the provenance of the S8 CSV: the new column, the refreshed cells, the numbering text, D19
         cols = PROV['csv'][V9D2_S8]['columns']
         cols_rev2 = {c: cols.get(c) for c in V9D2R3_COL_DESC}
         cols.update(V9D2R3_COL_DESC)
@@ -5843,6 +5915,35 @@ def main_v9_draft2(a):
               all(V9D2R3_STATUS_COL in pr for pr in PROV['csv'][V9D2_S8]['rows']), {'n_no': n_no,
                                                                                      'columns_rev2': cols_rev2})
         r3['columns_rev2'] = cols_rev2
+    if rev == 4:    # the provenance of the S8 CSV: relative_pct description, D58-D60 comparison, v7_no to internal
+        cols = PROV['csv'][V9D2_S8]['columns']
+        rel_rev3 = cols['relative_pct']
+        cols['relative_pct'] = V9D2R4_REL_DESC
+        v7_desc = cols.pop(V9D2R4_V7_COL)
+        v7_rows = [pr.pop(V9D2R4_V7_COL, None) for pr in PROV['csv'][V9D2_S8]['rows']]
+        for x, pr in zip(new_s8[1:], PROV['csv'][V9D2_S8]['rows']):
+            if x[0] in V9D2R4_CMP_ROWS:
+                pr['comparison'] = {'formula': (pr.get('comparison') or {}).get('formula'),
+                                    'authorized_change': V9D2R4_ORDER_TASK + ': the D58-D60 comparison text',
+                                    'rev3': r4['cmp_old'][x[0]], 'v9_draft2r4': r4['cmp_new'][x[0]],
+                                    'table_s12': {'rev3': V9D2R4_CMP['s12'][0], 'v9_draft2r4': V9D2R4_CMP['s12'][1]}}
+        v7_src = [json.dumps(v, sort_keys=True) for v in v7_rows]
+        check('v9d2r4_provenance_s8', 'provenance of the S8 CSV: the relative_pct column description = the ruling (the '
+              'README text); v7_no absent from the column descriptions and from all 100 rows (its description and the '
+              'one per-row source kept in v9_draft2.v7_no_internal); column descriptions = the 20 CSV columns; D58-D60 '
+              'comparison provenance records the change',
+              cols['relative_pct'] == V9D2R4_REL_DESC and rel_rev3 != V9D2R4_REL_DESC and
+              V9D2R4_V7_COL not in cols and sorted(cols) == sorted(new_s8[0]) and
+              all(V9D2R4_V7_COL not in pr for pr in PROV['csv'][V9D2_S8]['rows']) and len(set(v7_src)) == 1 and
+              v7_rows[0] is not None and
+              all('authorized_change' in PROV['csv'][V9D2_S8]['rows'][int(k[1:]) - 1]['comparison']
+                  for k in V9D2R4_CMP_ROWS),
+              {'relative_pct_rev3': rel_rev3, 'v7_no_description_rev3': v7_desc, 'v7_no_row_sources': len(set(v7_src))})
+        r4.update(relative_pct_rev3=rel_rev3, v7_internal={
+            'column': V9D2R4_V7_COL, 'ruling': V9D2R4_ORDER_TASK + ': the column v7_no removed from the reader-facing '
+                                                                   'CSV and README; the historical mapping kept here',
+            'column_description_rev3': v7_desc, 'row_provenance_rev3': v7_rows[0], 'rows': len(v7_rows),
+            'mapping_D_to_v7': r4['v7map'], 'counts': r4['v7_counts']})
     if rev >= 2:
         write_csv(out, V9D2_CENTRAL, V9D2R2_CENTRAL_COLS, crow, cprov, V9D2R2_CENTRAL_DESC)
     else:
@@ -6060,13 +6161,22 @@ def main_v9_draft2(a):
     check('v9d2_s12_cells', 'Table S12: the header "Where in the paper" twice -> "Related result"; one row per S8 '
           'comparison in order; every v8 location cell = the v8 CSV where_in_paper and is replaced by the map',
           ok_h and seen == nos and not cell_bad, {'bad': cell_bad, 'n_rows': len(seen)})
-    if rev == 3:    # (3) the D19 operand description in Table S12: once, on the D19 row
+    if rev >= 3:    # (3) the D19 operand description in Table S12: once, on the D19 row
         d19_ln = [ln for ln in t12.split('\n') if ln.startswith(V9D2R3_D19['no'] + ' & ')]
         check('v9d2r3_s12_d19_operands', 'Table S12: the bracketed operands of D19 (E23 $-$ E14) / I(E23) -> (E14 $-$ '
               'E23) / I(E23), the old text exactly once in the table and on the D19 row',
               t12.count(V9D2R3_D19['s12'][0]) == 1 and len(d19_ln) == 1 and V9D2R3_D19['s12'][0] in d19_ln[0] and
               V9D2R3_D19['s12'][1] not in t12, d19_ln)
         t12 = t12.replace(*V9D2R3_D19['s12'])
+    if rev == 4:    # (2) the D58-D60 comparison text in Table S12: once on each of the three rows, nowhere else
+        o12, n12 = V9D2R4_CMP['s12']
+        rows12 = {ln.split(' & ', 1)[0]: ln for ln in t12.split('\n') if re.match(r'D\d+ & ', ln)}
+        check('v9d2r4_s12_d58_d60_comparison', f'Table S12: {o12} exactly three times, once on each of the rows D58, '
+              f'D59, D60 (in the comparison cell, before the bracketed operands); each becomes {n12}',
+              t12.count(o12) == 3 and all(rows12[k].count(o12) == 1 for k in V9D2R4_CMP_ROWS) and n12 not in t12 and
+              all(o12 + ' \\emph{[' in rows12[k] for k in V9D2R4_CMP_ROWS),
+              {k: rows12[k] for k in V9D2R4_CMP_ROWS})
+        t12 = t12.replace(o12, n12)
     new_env['s8.tex'][0] = t12
     E = new_env
     def EP(title, label):
@@ -6211,6 +6321,28 @@ def main_v9_draft2(a):
               all(v == 1 for v in c_n.values()) and sorted(c_n) == ['C4', 'C5', 'C6', 'C7', 'C8'] and
               not any('\\texttt' in t for t in texts.values()), c_n)
         c_rec = [{'id': cid, 'fragment': f, 'from': o, 'to': nw, 'occurrences': c_n[cid]} for cid, f, o, nw in c_edits]
+    s8_sentence = None
+    if rev == 4:    # (3) the author's numbering sentence, right after the sentence introducing Table S12
+        t8_ = texts['s8.tex']
+        n_anchor = t8_.count(V9D2R4_S8_EDIT[0])
+        i_intro = t8_.find('Table~\\ref{tab:supp-pairs} identifies the evaluations behind each comparison')
+        i_anchor = t8_.find(V9D2R4_S8_EDIT[0])
+        texts['s8.tex'] = t8_.replace(*V9D2R4_S8_EDIT)
+        para = texts['s8.tex'][i_intro:texts['s8.tex'].index('\n\n', i_intro)]
+        check('v9d2r4_s8_numbering_sentence', 'S8 text: the author\'s numbering sentence (D1--D100) inserted once, '
+              'immediately after the first sentence of the section, which introduces Table S12 ("Table~\\ref{tab:supp-'
+              'pairs} identifies ... Section~\\ref{sec:supp-benchmark}."), in the same paragraph; the sentence absent '
+              'before; no other change of the text',
+              n_anchor == 1 and 0 <= i_intro < i_anchor and V9D2R4_S8_SENTENCE not in t8_ and
+              texts['s8.tex'].count(V9D2R4_S8_SENTENCE) == 1 and V9D2R4_S8_SENTENCE in para and
+              para.count('. ') >= 2 and para.split('. ')[1] + '.' == V9D2R4_S8_SENTENCE and
+              texts['s8.tex'].replace(V9D2R4_S8_SENTENCE + ' ', '', 1) == t8_,
+              {'paragraph': para})
+        s8_sentence = {'latex': V9D2R4_S8_SENTENCE, 'reader_facing': V9D2R3_ORDER,
+                       'placement': 'Section S8, first paragraph: immediately after its first sentence "Table S12 '
+                                    'identifies the evaluations behind each comparison by their row numbers in Table '
+                                    'S9 or by the benchmark in Section S5." and before "For two plans, ..."',
+                       'paragraph': para}
     for n, t in texts.items():
         # environments = v8's, in order, captions (and Table S12's header and location cells) apart
         got = [m.group(0) for m in V9D2_ENV_RX.finditer(t)]
@@ -6229,8 +6361,10 @@ def main_v9_draft2(a):
                     if m:
                         yl[k] = ln[:-len(' \\\\')].rpartition(' & ')[0] + ' & ' + s8v[m.group(1)][V9D2_LOC_COL] + ' \\\\'
                 y = '\n'.join(yl)
-                if rev == 3:    # the declared D19 operand edit restored
+                if rev >= 3:    # the declared D19 operand edit restored
                     y = y.replace(*V9D2R3_D19['s12'][::-1])
+                if rev == 4:    # the declared D58-D60 comparison edit restored
+                    y = y.replace(*V9D2R4_CMP['s12'][::-1])
             back.append(y == x0)
         check(f'v9d2_envs_verbatim::{n}', f'{n}: with the v8 caption (and, in Table S12, the v8 header and location '
               f'cells) restored, every environment is byte-identical to v8\'s', all(back) and len(back) == len(envs[n]),
@@ -6282,8 +6416,10 @@ def main_v9_draft2(a):
                 p_bad += [] if cell == pmap[m.group(1)] else [m.group(1)]
                 wl[k] = head + ' & ' + loc[m.group(1)] + ' \\\\'
         want['s8.tex'] = '\n'.join(wl)
-        if rev == 3:    # plus the declared D19 operand edit (once)
+        if rev >= 3:    # plus the declared D19 operand edit (once)
             want['s8.tex'] = want['s8.tex'].replace(*V9D2R3_D19['s12'])
+        if rev == 4:    # plus the declared D58-D60 comparison edit (three rows) and the numbering sentence (once)
+            want['s8.tex'] = want['s8.tex'].replace(*V9D2R4_CMP['s12']).replace(*V9D2R4_S8_EDIT)
         eq2 = {n: texts[n] == want[n] for n in V9D2_FRAGS}
         check('v9d2r2_wording_equals_proposal_plus_c4_c8', 's5-s8.tex = the proposal\'s fragments (zip sha256 '
               f'{V9D2_PROPOSAL_SHA[:8]}) with C4-C8 applied (each once) and the Table S12 location cells of the map in '
@@ -6343,7 +6479,7 @@ def main_v9_draft2(a):
             s9_tex={'v8': V9D2R2_S9_EDIT[0], 'v9_draft2': V9D2R2_S9_EDIT[1]})
         PROV['v9_draft2']['order_of_numbers'] = {'ruling': 'Planner ruling, W-v9e review (TASKS 93b00e14)',
                                                  'text': V9D2R2_ORDER}
-    if rev == 3:
+    if rev >= 3:
         PROV['schema'] = 'supplement_v9_draft2_results_provenance_v3'
         PROV['v9_draft2'].update({
             'rev': 3, 'task': 'W-v9g', 'author_order': V9D2R3_ORDER_TASK,
@@ -6363,6 +6499,22 @@ def main_v9_draft2(a):
             'ruling': V9D2R3_ORDER_TASK, 'text': V9D2R3_ORDER,
             'relation_to_v8': 'the D-numbers are those of supplement v8 (D1-D100 unchanged); internal record only',
             'rev2_text': V9D2R2_ORDER}
+    if rev == 4:
+        PROV['schema'] = 'supplement_v9_draft2_results_provenance_v4'
+        PROV['v9_draft2'].update({
+            'rev': 4, 'task': 'W-v9h', 'author_rulings_rev4': V9D2R4_ORDER_TASK,
+            'revision_3_part': {'dir': V9D2R3_OUT, 'commit': subprocess.run(
+                ['git', 'log', '-1', '--format=%H', '--', V9D2R3_OUT], capture_output=True, text=True).stdout.strip(),
+                'S8_csv_sha256': r4['rev3_csv_sha256']},
+            'relative_pct_description': {'rev3': r4['relative_pct_rev3'], 'v9_draft2r4': V9D2R4_REL_DESC},
+            'd58_d60_comparison': {'rows': list(V9D2R4_CMP_ROWS), 'csv': list(V9D2R4_CMP['csv']),
+                                   'table_s12': list(V9D2R4_CMP['s12']), 'rev3': r4['cmp_old'],
+                                   'v9_draft2r4': r4['cmp_new']},
+            'numbering_sentence_s8': s8_sentence,
+            'v7_no_internal': r4['v7_internal'],
+            'columns_removed_vs_rev3': [V9D2R4_V7_COL],
+            'cells_changed_vs_rev3': [list(x) for x in r4['diff_vs_rev3']],
+            's9_tex': 'unchanged from revision 3 (the Table S16 caption deferred to stage 3 by the author)'})
     PROV['tables']['tab:supp-pairs']['cells'] = ('no, comparison + operands, difference, V_pair_eur or the terms, '
                                                  'class, where_in_paper (the location map)')
     PROV['summary'] = dict(PROV.get('summary', {}), v9_draft2={'csv_added': [V9D2_CENTRAL], 'csv_changed': [V9D2_S8],
@@ -6378,9 +6530,13 @@ def main_v9_draft2(a):
         summary.update(rev=rev, fragments_equal_proposal_plus_c4_c8=eq2, d71_cells_changed=list(V9D2R2_D71['cells']),
                        s8_declared_cells_changed=[list(x) for x in declared],
                        same_plan_strict={s_['no']: s_['v9_step_class'] for s_ in same_rec})
-    if rev == 3:
+    if rev >= 3:
         summary.update(paper_status_counts=r3['counts'], written_in_paper_changed=r3['changed_written_in_paper'],
                        cells_changed_vs_rev2=[list(x) for x in r3['diff_vs_rev2']])
+    if rev == 4:
+        summary.update(cells_changed_vs_rev3=[list(x) for x in r4['diff_vs_rev3']],
+                       columns_removed_vs_rev3=[V9D2R4_V7_COL], v7_no_counts=r4['v7_counts'],
+                       numbering_sentence_s8=V9D2R4_S8_SENTENCE)
     with open(os.path.join(out, 'checks.json'), 'x', encoding='utf-8') as fh:
         json.dump({'schema': 'supplement_v9_draft2_results_checks_v1', 'n_checks': len(CHECKS), 'n_ok': n_ok,
                    'all_ok': n_ok == len(CHECKS), 'summary': summary, 'checks': CHECKS}, fh, indent=1, sort_keys=True,
@@ -6422,12 +6578,14 @@ def main():
                     help=f'with --v9-draft2: the location map CSV (default {V9D2R2_LOCMAP} with --v9-draft2-rev 2, '
                          f'{V9D2_LOCMAP} with --v9-draft2-rev 1); columns {",".join(V9D2_LOCMAP_COLS)} or '
                          f'{",".join(V9D2R2_LOCMAP_COLS)}')
-    ap.add_argument('--v9-draft2-rev', type=int, choices=[1, 2, 3], default=2,
+    ap.add_argument('--v9-draft2-rev', type=int, choices=[1, 2, 3, 4], default=2,
                     help='with --v9-draft2: 2 (default) = results_v8 as committed (task W-v9e: the revision-2 map, the '
                          'D71 exception, the corrections C4-C8, the column operating_cost_weight); 1 = the W-v9b '
                          'configuration (proposal wording, discounted_block_weight), reproducible into --out; 3 = '
                          f'revision 3 (task W-v9g) into {V9D2R3_OUT} or --out: the numbering sentence, '
-                         'written_in_paper refreshed at 43f4a56 with the column paper_status, the D19 operands')
+                         'written_in_paper refreshed at 43f4a56 with the column paper_status, the D19 operands; 4 = '
+                         f'revision 4 (task W-v9h) into {V9D2R4_OUT} or --out: the relative_pct description, the '
+                         'D58-D60 comparison text, the numbering sentence in S8, the column v7_no removed')
     a = ap.parse_args()
     global NUM_HEAD, V8, V8D2, V8D3, V8D4, V8_FINAL, V8_FINAL_FULL, V8_LOCATION_STATUS, V8_DESC_PRICE
     if (a.locmap or '--v9-draft2-rev' in sys.argv) and not a.v9_draft2:
