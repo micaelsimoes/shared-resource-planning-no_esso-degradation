@@ -62,6 +62,12 @@ Launch (attached, both streams captured):
   plans in Table C.1)" (CSV, Table S12, provenance), the author's numbering sentence in the S8 text introducing Table
   S12, and the column v7_no removed from the S8 CSV (the D -> v7 mapping kept in the provenance only); checked against
   the committed revision-3 part results_v9d2r3 (never overwritten). The default stays revision 2.
+  results_v9d3 (task W-v9d, supplement v9 stage 3): --v9-draft3 [--out DIR] -- the committed revision-4 part
+  (s5-s8.tex, every CSV and figure byte for byte) with s9.tex from the proposal JES_S9 (its five table environments
+  from revision 4, the proposal's captions; Planner corrections S3-C1 and S3-C2) and two hourly datasets: the ADN 7
+  interaction CSV copied byte for byte from data/SRP1/Results/P515S56/ms_figures_v5/ and the TN conventional-generation
+  CSV built from the ms_figures_v5 attribution budget and the two archived evaluation workbooks (openpyxl, read only).
+  Refused if the output exists; every other mode unchanged.
 Exit: 0 every check holds; 3 a check failed (outputs written); 2 refused (nothing written).
 """
 import os
@@ -6548,6 +6554,597 @@ def main_v9_draft2(a):
 
 
 # ======================================================================================================================
+#  results_v9d3: supplement v9 DRAFT 3 (--v9-draft3, task W-v9d; author order of 2026-12-19, supplement v9 stage 3,
+#  TASKS.md "Supplement v9 -- stage 3"). Built on the committed results part of draft 2 revision 4 (results_v9d2r4,
+#  never overwritten): s5-s8.tex, every CSV and every figure copied byte for byte; s9.tex = the external proposal's
+#  s9.tex (manuscript_review/supplement_v9_proposals/JES_S9_proposal.zip, member s9.tex) with its five table
+#  environments taken from the revision-4 part (table bodies from this writer; only the captions are the proposal's)
+#  and the Planner corrections S3-C1 (the strict same-plan sentence of revision 4, after the "criteria of
+#  Section S8" sentence) and S3-C2 (the SoH figure caption keeps the end-of-horizon SoH and the no-credit net savings,
+#  author ruling 2026-12-12); S3-C3 restores nothing (every fact the shortened figure captions drop is stated in the S9
+#  text or visible in the figure: V9D3_DROPPED); one layout edit S3-L1 (V9D3_L1_OLD: the grids on consecutive pages). Two hourly datasets are added: S9_adn7_interaction_2030_summer.csv,
+#  copied byte for byte from data/SRP1/Results/P515S56/ms_figures_v5/ (sha256 5eba7918...), and
+#  S9_tn_generation_2030_summer.csv, built here from the committed attribution budget of ms_figures_v5 (per-generator
+#  changes and lower-limit flags) and the two archived evaluation workbooks (absolute conventional TN generation, read
+#  with openpyxl; sha256 checked; no pickle, no model). Off by default; no other mode reaches main_v9_draft3. ZERO SOLVES.
+# ======================================================================================================================
+V9D3_OUT = os.path.join('manuscript_review', 'supplement_v9_build', 'parts', 'results_v9d3')
+V9D3_SRC = V9D2R4_OUT
+V9D3_TASK = 'W-v9d'
+V9D3_ORDER = ('author order of 2026-12-19 with the stage-2 acceptance (TASKS.md, "Supplement v9 -- stage 3"): S9, the '
+              'added 0.75x sentence of the opening and two hourly datasets from the committed proposal JES_S9; two '
+              '2 x 2 seasonal grids (Figures S13-S16, S17-S20; 45 % of the text width, 2.5 % gap; aspect ratios, '
+              'captions and numbering kept); the Table S16 caption from the proposal (deferred from stage 2); zero solves')
+V9D3_PROPOSAL = os.path.join('manuscript_review', 'supplement_v9_proposals', 'JES_S9_proposal.zip')
+V9D3_PROPOSAL_SHA = '6cc52da00d79838712bde68f9cdf5584b5aa7253dbb03038cdbcea3c3c84ec7c'
+V9D3_PROPOSAL_MEMBERS = {   # the proposal members this writer reads (sha256 checked)
+    's9.tex': '53d0bf378852d6688558ad5999b4f2769987cfd3e7efb31fd3576290747dd9d4',
+    'S9_adn7_interaction_2030_summer.csv': '5eba7918b3150df379e25272228ef7ade6aca18759d7063a45731b0bceb2474f',
+    'S9_tn_generation_2030_summer.csv': '881f5ee334d8f62c590b5dd0324463cada89463b3acf48ae7380c796e2c2d690'}
+V9D3_FIG5 = os.path.join('data', 'SRP1', 'Results', 'P515S56', 'ms_figures_v5')
+V9D3_ADN7 = 'S9_adn7_interaction_2030_summer.csv'
+V9D3_ADN7_SHA = '5eba7918b3150df379e25272228ef7ade6aca18759d7063a45731b0bceb2474f'
+V9D3_TN = 'S9_tn_generation_2030_summer.csv'
+V9D3_BUDGET = 'attribution_budget_2030_summer.csv'
+V9D3_FIGDATA = 'ms_figures_v5_data.json'
+V9D3_WB = (   # (tag, Table S9 row, evaluation directory, workbook sha256)
+    ('no_storage', 'E14', os.path.join('data', 'SRP1', 'Results', 'P515S56', 'pilot_ev_v1', 'launches', 'launch_001',
+                                       'evals', '142a02890a1d630f_x0_i1'),
+     'ac4e3b53e7de8ee1f2d9742c16d1d4bce161cafaf9c74589c8a712ee78647fd0'),
+    ('with_unit', 'E23', os.path.join('data', 'SRP1', 'Results', 'P515S56', 'phase2x_ev_v2', 'launches', 'launch_006',
+                                      'evals', '241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x'),
+     '1897bdb731b26bdf33c2af0f3e2dc8edede8450f66f5006ffee5837bb19024c5'))
+V9D3_WB_REL = os.path.join('results', 'SRP1_distributed_terminal.xlsx')
+V9D3_F_CENTS = {'E14': '812,007,610.45', 'E23': '811,825,206.34'}   # ms_figures_v5 README, checks C1 / C2 / I1
+V9D3_TN_COLS = ['year', 'season', 'period', 'd_conventional_TN_MW', 'at_lower_no_storage', 'at_lower_with_unit',
+                'conventional_TN_no_storage_MW', 'conventional_TN_with_unit_MW']
+V9D3_ADN7_DESC = {
+    'year': 'representative year (2030)',
+    'season': 'representative day (summer)',
+    'period': 'operating period t = 1 to 24 of one hour; period t runs from hour t - 1 to hour t',
+    'ess_net_power_n5_MW': 'net active power of the shared ESS at node 5 in the evaluation with the selected unit '
+                           '(E23), positive when charging; hourly mean',
+    'adn7_import_no_storage_MW': 'active power imported by the ADN at node 7 from the TN, measured on the DSO side of '
+                                 'the interface, positive into the ADN; evaluation without storage (E14); hourly mean',
+    'adn7_import_with_unit_MW': 'as adn7_import_no_storage_MW, evaluation with the selected unit (E23)',
+    'd_adn7_import_MW': 'adn7_import_with_unit_MW - adn7_import_no_storage_MW',
+    'adn7_up_no_storage_MW': 'upward flexibility activated in the ADN at node 7 (increase in demand), summed over its '
+                             '32 flexible loads, as a positive magnitude; evaluation without storage (E14)',
+    'adn7_up_with_unit_MW': 'as adn7_up_no_storage_MW, evaluation with the selected unit (E23)',
+    'adn7_down_no_storage_MW': 'downward flexibility activated in the ADN at node 7 (decrease in demand), summed over '
+                               'its 32 flexible loads, as a positive magnitude; evaluation without storage (E14)',
+    'adn7_down_with_unit_MW': 'as adn7_down_no_storage_MW, evaluation with the selected unit (E23)',
+    'd_up_MW': 'adn7_up_with_unit_MW - adn7_up_no_storage_MW',
+    'd_down_MW': 'adn7_down_with_unit_MW - adn7_down_no_storage_MW; negative = less downward activation with the unit'}
+V9D3_TN_DESC = {
+    'year': 'representative year (2030)',
+    'season': 'representative day (summer)',
+    'period': 'operating period t = 1 to 24 of one hour; period t runs from hour t - 1 to hour t',
+    'd_conventional_TN_MW': 'change in the total active-power output of the conventional TN generators 1, 2 and 3 '
+                            '(renewable generators excluded): evaluation with the selected unit (E23) minus evaluation '
+                            'without storage (E14), the sum of the three per-generator changes; small nonzero values '
+                            'are kept as computed',
+    'at_lower_no_storage': 'identifiers of the conventional TN generators at their lower output limit in the '
+                           'evaluation without storage (E14), comma-separated; empty when none. A generator is at its '
+                           'limit when its output is within 0.0001 MW of the lower bound of the model: 0 MW relaxed by '
+                           'the bound tolerance of 1e-5 p.u. (100 MVA base), i.e. -0.001 MW',
+    'at_lower_with_unit': 'as at_lower_no_storage, evaluation with the selected unit (E23)',
+    'conventional_TN_no_storage_MW': 'total active-power output of the conventional TN generators 1, 2 and 3 in the '
+                                     'evaluation without storage (E14); hourly mean. In periods with all three '
+                                     'generators at their lower limit the total is about -0.003 MW: each lower bound '
+                                     '(0 MW) is relaxed by -0.001 MW (see at_lower_no_storage)',
+    'conventional_TN_with_unit_MW': 'as conventional_TN_no_storage_MW, evaluation with the selected unit (E23); '
+                                    'conventional_TN_with_unit_MW - conventional_TN_no_storage_MW = '
+                                    'd_conventional_TN_MW within 1e-8 MW in every period'}
+# S3-C1 (Planner correction; author ruling 2026-12-19, strict same-plan boundary): the revision-4 sentence stating the
+# rule, after the proposal's "using the criteria of Section S8" sentence (S8 states no numeric same-plan threshold)
+V9D3_C1_ANCHOR = 'reports the pairwise differences using the criteria of Section~\\ref{sec:supp-pairs}.'
+V9D3_C1_SENTENCE = ('A comparison of the same plan under two settings is resolved when $|\\Delta| > R + 3$~k\\euro{}, '
+                    '$V \\le R/4$ and the evaluation limits are met.')
+# S3-C2 (Planner correction; author ruling 2026-12-12, refined by the author's ruling of 2026-12-19 recorded in TASKS.md
+# 68d34c8a): the SoH caption keeps the end-of-horizon SoH and the no-credit net savings, in the proposal's style, and
+# distinguishes the evaluations behind them -- the SoH trajectories are those with the terminal credit included (E23,
+# E72, E71; = S9_soh_selected_unit.csv), the net savings without terminal credit come from E54 and E73 (re-optimized
+# without the credit) and, without aging, from E71 with the constant credit subtracted -- and refers to Table S15
+V9D3_C2_ANCHOR = ('\\caption{SoH at installation and at the end of each subsequent planning period. The dash-dotted line '
+                  'marks the minimum admissible SoH of 0.70.}')
+V9D3_C2_CAPTION = (
+    '\\caption{SoH at installation and at the end of each subsequent planning period, with the terminal credit included '
+    '(E23, E72 and E71). The dash-dotted line marks the minimum admissible SoH of 0.70. At the end of the second '
+    'planning period, the SoH is 0.774, 0.893 and 1.000 for cycling and calendar aging, cycling aging only and no '
+    'aging, respectively. The net savings without terminal credit, 131.8, 229.5 and 323.3~k\\euro{}, come from '
+    'different evaluations (E54 and E73, re-optimized without the credit, and E71 with the constant credit '
+    'subtracted). Table~\\ref{tab:supp-aging-selected} compares the settings in detail.}')
+# S3-L1 (Worker layout adjustment, reported as a deviation; author order: the grids on consecutive pages): at 10 pt
+# neither grid fits on a page with its introducing text, so the proposal's \clearpage between the first grid and the
+# subsection "Impact on Flexibility Procurement" would put a nearly empty text page between the two grid pages. Without
+# it, the text of both subsections stays together before the grids and the grids take two consecutive float pages; the
+# \clearpage after the second grid is kept.
+V9D3_L1_OLD = '\\end{minipage}\\end{figure}\n\n\\clearpage\n\\begingroup\\setlength{\\intextsep}{6pt}\n'
+V9D3_L1_NEW = '\\end{minipage}\\end{figure}\n\n\\begingroup\\setlength{\\intextsep}{6pt}\n'
+V9D3_EDITS = (('S3-C1', V9D3_C1_ANCHOR, V9D3_C1_ANCHOR + ' ' + V9D3_C1_SENTENCE),
+              ('S3-C2', V9D3_C2_ANCHOR, V9D3_C2_CAPTION),
+              ('S3-L1', V9D3_L1_OLD, V9D3_L1_NEW))
+# S3-C3: every fact of the revision-4 figure captions that the proposal's captions drop, and where it is stated now
+# (S9 text = the proposal's paragraph introducing the figure group; figure = visible in the unchanged figure asset).
+# A fact needed to read a figure and found in neither would be restored once in the introducing paragraph; none is.
+V9D3_DROPPED = (
+    ('S13-S16', 'panel layout: stored energy (top), net active power (bottom)', 'figure',
+     'axis labels "Stored energy (MWh)" (upper panel) and "Net power (MW)" (lower panel)', None),
+    ('S13-S16', 'sign convention: net power positive when charging', 'text',
+     'Positive power denotes charging.', 'Positive power denotes charging.'),
+    ('S13-S16', 'the unit shown is the selected unit', 'text',
+     'section opening: the selected plan installs a 1 MVA/4 MWh shared ESS at node 5 in 2030',
+     'The selected plan installs a 1~MVA/4~MWh shared ESS at node~5 in 2030.'),
+    ('S13-S16', 'representative day of the season, 2030 and 2035', 'text, caption and figure',
+     'caption "(2030 and 2035)", legend 2030 / 2035, text "Each representative day"', 'Each representative day'),
+    ('S13-S16', 'dashed lines = 10 % and 90 % of the available energy of each planning period', 'text and figure',
+     'text sentence; figure legend "10 % and 90 % of available energy"',
+     'Dashed lines mark 10\\,\\% and 90\\,\\% of available capacity.'),
+    ('S13-S16', 'available energy 3.51 MWh (2030-2034) and 3.10 MWh (2035-2039)', 'text',
+     'text sentence', 'which falls from 3.51~MWh in 2030--2034 to 3.10~MWh in 2035--2039'),
+    ('S17-S20', 'active-power flexibility', 'figure', 'axis label "Flexibility (MW)"', None),
+    ('S17-S20', 'the three ADNs (nodes 5, 7 and 9), summed', 'text',
+     'text: aggregate downward flexibility across the three ADNs', 'aggregate downward flexibility across the three ADNs'),
+    ('S17-S20', 'procured hourly, without storage and with the selected unit (upper panel)', 'figure',
+     'hourly step lines; legend "No storage" / "With the selected unit"', None),
+    ('S17-S20', 'flexibility displaced by the unit (lower panel), sign', 'text and figure',
+     'text sentences; axis label "Displaced (MW)"',
+     'The lower panels show activation without storage minus activation with storage. Positive values indicate a '
+     'reduction.'),
+    ('S17-S20', 'two separately coordinated solutions: hourly differences not individually resolved', 'text',
+     'reworded in the text', 'The numerical resolution criterion applies to the plan comparison as a whole. Individual '
+     'hourly changes describe the two coordinated solutions.'),
+    ('S17-S20', 'daily displaced energy (1.87, 2.51, 0.97, 5.45 MWh)', 'caption', 'kept in each caption as the daily '
+     'reduction', None),
+    ('S21', 'the SoH shown is that of the selected unit', 'text',
+     'paragraph introducing the figure (selected plan, Table S15)', 'shows the corresponding changes in state of health'),
+    ('S21', 'the three aging settings', 'figure', 'legend: cycling and calendar aging, cycling aging only, no aging',
+     None),
+    ('S21', 'end-of-horizon SoH 0.774 / 0.893 / 1.000 and no-credit net savings 131.8 / 229.5 / 323.3 kEUR', 'caption',
+     'kept in the caption by S3-C2', None))
+V9D3_OLD_42_TITLES = ('Shared ESS Investment Plan', 'Flexibility Prices and Selected Plan')
+V9D3_42_TITLE = 'Shared ESS Investment and Operational Benefits'
+V9D3_TABLE_RX = re.compile(r'\\begin\{table\}\[htbp\]\n.*?\\end\{table\}', re.S)
+
+
+def _v9d3_ms_sections(tex):
+    """(number, title, first line, last line) of the numbered sections and subsections of main.tex before the
+    appendices (\\section / \\subsection without star; comment lines skipped)."""
+    out, s, ss = [], 0, 0
+    lines = tex.splitlines()
+    for i, ln in enumerate(lines, 1):
+        if ln.lstrip().startswith('%'):
+            continue
+        if ln.startswith('\\appendix'):
+            break
+        m = re.match(r'\\(sub)?section\{(.*)\}\s*$', ln)
+        if m:
+            title = re.sub(r'\\textcolor\{blue\}\{(.*)\}$', r'\1', m.group(2))
+            if m.group(1):
+                ss += 1
+                out.append((f'{s}.{ss}', title, i))
+            else:
+                s, ss = s + 1, 0
+                out.append((f'{s}', title, i))
+    return [(n, t, a, (out[k + 1][2] - 1) if k + 1 < len(out) else len(lines)) for k, (n, t, a) in enumerate(out)]
+
+
+def _v9d3_tn_rows(budget_rows, wb_abs):
+    """The TN rows, as check_s9.py computes them (the sum of the per-generator changes in column order; the flags
+    as recorded; the absolute totals as the sum over the workbook rows in sheet order)."""
+    out = []
+    for i, t in enumerate(budget_rows):
+        dg = sum(float(v) for k, v in t.items() if k.endswith('_conventional_mw'))
+        r = {'year': 2030, 'season': 'Summer', 'period': i + 1, 'd_conventional_TN_MW': dg,
+             'at_lower_no_storage': t['x0_tn_conv_gens_at_lower'], 'at_lower_with_unit': t['plan_tn_conv_gens_at_lower']}
+        for tag, vals in wb_abs.items():
+            r[f'conventional_TN_{tag}_MW'] = vals[i]
+        out.append(r)
+    return out
+
+
+def _v9d3_wb_conventional(path):
+    """Sheet Generation of an evaluation workbook: Year 2030, Day Summer, Operator TSO, Quantity 'Pg, [MW]', Market
+    Scenario Expected, Type Conventional; the 24 hourly values of each generator and their sum (sheet row order)."""
+    import openpyxl
+    w = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    try:
+        rows = w['Generation'].iter_rows(values_only=True)
+        h = list(next(rows))
+        start = h.index(0)
+        if h[start:start + 24] != list(range(24)):
+            raise RuntimeError(f'{path}: Generation hour columns are not 0..23')
+        g = [row for row in rows if [row[h.index(k)] for k in ('Year', 'Day', 'Operator', 'Quantity', 'Market Scenario',
+                                                               'Type')] ==
+             [2030, 'Summer', 'TSO', 'Pg, [MW]', 'Expected', 'Conventional']]
+        ids = sorted(int(v[h.index('Generator ID')]) for v in g)
+        per = {int(v[h.index('Generator ID')]): [float(v[start + j]) for j in range(24)] for v in g}
+        tot = [sum(float(v[start + j]) for v in g) for j in range(24)]
+        return {'ids': ids, 'per_generator': per, 'total': tot, 'start_column': start, 'n_rows': len(g)}
+    finally:
+        w.close()
+
+
+def main_v9_draft3(a):
+    import shutil
+    import zipfile
+    from copy import deepcopy
+    out = a.out or V9D3_OUT
+    if os.path.exists(out):
+        print(f'REFUSED: {out} exists; a results part is never overwritten; nothing written', flush=True)
+        return 2
+    r = subprocess.run(['git', '-C', MS_DIR, 'rev-parse', '--verify', '--quiet', V9D2_REV + '^{commit}'],
+                       capture_output=True, text=True)
+    if r.returncode or not r.stdout.strip().startswith(V9D2_REV):
+        print(f'REFUSED: {V9D2_REV} is not a commit of the clone {MS_DIR}; nothing written', flush=True)
+        return 2
+    ms_full = r.stdout.strip()
+    print(f'git HEAD {subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}; '
+          f'v9 draft 3 at {V9D2_REV}; out {out}; source part {V9D3_SRC}', flush=True)
+    # ---- the revision-4 part: committed, clean, its own checks all held ------------------------------------------------
+    src_files = sorted(os.path.relpath(os.path.join(rr, f), V9D3_SRC) for rr, _d, fs in os.walk(V9D3_SRC) for f in fs)
+    dirty = [f for f in src_files if not _v9d2_committed_clean(os.path.join(V9D3_SRC, f))]
+    check('v9d3_source_committed_clean', f'every file of {V9D3_SRC} ({len(src_files)}) is committed and clean',
+          not dirty and len(src_files) == 31, dirty)
+    prov0 = J(os.path.join(V9D3_SRC, 'provenance.json'))
+    chk0 = J(os.path.join(V9D3_SRC, 'checks.json'))
+    check('v9d3_source_checks_all_ok', f'{V9D3_SRC}/checks.json all_ok, revision 4',
+          chk0.get('all_ok') is True and (prov0.get('v9_draft2') or {}).get('rev') == 4,
+          {k: chk0.get(k) for k in ('n_checks', 'n_ok', 'all_ok')})
+    csv0 = {f: open(os.path.join(V9D3_SRC, 'csv', f), 'rb').read() for f in sorted(os.listdir(os.path.join(V9D3_SRC,
+                                                                                                       'csv')))}
+    check('v9d3_source_csv_set', 'the revision-4 part holds 15 results CSVs and neither new one',
+          len(csv0) == 15 and V9D3_ADN7 not in csv0 and V9D3_TN not in csv0, sorted(csv0))
+    rd = {f: list(csv.DictReader(io.StringIO(b.decode('utf-8')))) for f, b in csv0.items()}
+    old = {n: open(os.path.join(V9D3_SRC, n), encoding='utf-8').read() for n in V9D2_FRAGS + ('s9.tex',)}
+    # ---- the proposal: zip and members by sha256 ---------------------------------------------------------------------
+    pz = open(V9D3_PROPOSAL, 'rb').read()
+    with zipfile.ZipFile(io.BytesIO(pz)) as z:
+        pmem = {n: z.read(n) for n in z.namelist()}
+    check('v9d3_proposal_sha256', f'{V9D3_PROPOSAL}: sha256 = {V9D3_PROPOSAL_SHA[:12]}..., committed and clean; the '
+          'members read here have their recorded sha256',
+          hashlib.sha256(pz).hexdigest() == V9D3_PROPOSAL_SHA and _v9d2_committed_clean(V9D3_PROPOSAL) and
+          all(hashlib.sha256(pmem.get(n, b'')).hexdigest() == h_ for n, h_ in V9D3_PROPOSAL_MEMBERS.items()),
+          {n: hashlib.sha256(pmem.get(n, b'')).hexdigest() for n in V9D3_PROPOSAL_MEMBERS})
+    prop = pmem['s9.tex'].decode('utf-8')
+    # ---- s9.tex: the proposal's text, the table environments of revision 4 with the proposal's captions ---------------
+    pt, rt = V9D3_TABLE_RX.findall(prop), V9D3_TABLE_RX.findall(old['s9.tex'])
+    lab = lambda e: re.search(r'\\label\{([^}]+)\}', e).group(1)  # noqa: E731
+    check('v9d3_tables_five', 'five table environments in the proposal and in revision 4, same labels, same order',
+          len(pt) == len(rt) == 5 and [lab(e) for e in pt] == [lab(e) for e in rt], [[lab(e) for e in x] for x in (pt, rt)])
+    built, caps = prop, {}
+    for ep, er in zip(pt, rt):
+        i0, i1, cap_p = _v9d2_caption(ep)
+        j0, j1, cap_r = _v9d2_caption(er)
+        env = er[:j0] + '\\caption{' + cap_p + '}' + er[j1:]     # the revision-4 environment, the proposal's caption
+        caps[lab(er)] = {'rev4': cap_r, 'v9_draft3': cap_p}
+        check(f'v9d3_table_body::{lab(er)}', f'{lab(er)}: the revision-4 environment with the proposal\'s caption = the '
+              'proposal\'s environment (table body, label and layout unchanged)', env == ep and built.count(ep) == 1)
+        built = built.replace(ep, env, 1)
+    check('v9d3_table_bodies_rev4', 'every tabular body of S9 (Tables S13-S17) byte-identical to revision 4',
+          [e[e.index('\\begin{tabular}'):] for e in V9D3_TABLE_RX.findall(built)] ==
+          [e[e.index('\\begin{tabular}'):] for e in rt])
+    s9_text = built
+    for cid, a_, b_ in V9D3_EDITS:
+        n_ = s9_text.count(a_)
+        s9_text = s9_text.replace(a_, b_, 1)
+        check(f'v9d3_edit::{cid}', f'{cid}: the declared edit applied exactly once', n_ == 1, n_)
+    undo = s9_text
+    for cid, a_, b_ in V9D3_EDITS[::-1]:
+        undo = undo.replace(b_, a_, 1)
+    check('v9d3_s9_equals_proposal_plus_edits', 's9.tex = the proposal\'s s9.tex with exactly the edits S3-C1, '
+          'S3-C2 and the layout edit S3-L1 (undoing them gives the proposal byte for byte; S3-C3 restores nothing)',
+          undo == prop)
+    c1_rev4 = old['s9.tex'].count(V9D3_C1_SENTENCE)
+    check('v9d3_c1_sentence_from_rev4', 'S3-C1: the sentence is revision 4\'s strict same-plan sentence (once there), '
+          'and it occurs once in s9.tex; no non-strict form', c1_rev4 == 1 and s9_text.count(V9D3_C1_SENTENCE) == 1 and
+          'ge R + 3' not in s9_text, c1_rev4)
+    s8_thr = re.findall(r'same plan[^.]*(?:R \+ 3|13~k)', old['s8.tex'])
+    check('v9d3_c1_s8_has_no_same_plan_threshold', 'S3-C1 precondition: s8.tex states no numeric same-plan threshold '
+          '(only the general margin 7-13 kEUR and the same-plan meaning of "resolved")', not s8_thr, s8_thr)
+    # ---- the figures: the nine assets of revision 4, each included once, width only ---------------------------------
+    figs = sorted(os.listdir(os.path.join(V9D3_SRC, 'figures')))
+    inc = re.findall(r'\\includegraphics\[([^\]]*)\]\{([^}]+)\}', s9_text)
+    check('v9d3_figures', 'the nine figure files of revision 4 are each included once; the eight grid figures with '
+          'width=\\linewidth only, the SoH figure with width=0.8\\textwidth (as in revision 4)',
+          sorted(f for _o, f in inc) == figs and len(figs) == 9 and
+          all(o == ('width=0.8\\textwidth' if f == 'fig_soh_selected_unit_n5.pdf' else 'width=\\linewidth')
+              for o, f in inc), inc)
+    grid = re.findall(r'\\begin\{minipage\}\[t\]\{([0-9.]+)\\textwidth\}', s9_text)
+    gaps = re.findall(r'\\end\{minipage\}\\hspace\{([0-9.]+)\\textwidth\}%', s9_text)
+    check('v9d3_grid_geometry', 'two 2 x 2 grids: eight minipages of 0.45\\textwidth, a 0.025\\textwidth gap after '
+          'each left column (four), each figure environment centred',
+          grid == ['0.45'] * 8 and gaps == ['0.025'] * 4 and s9_text.count(
+              '\\begin{figure}[!htbp]\\captionsetup{font=small,skip=3pt}\\centering\\begin{minipage}') == 2,
+          {'minipages': grid, 'gaps': gaps})
+    lab9 = re.findall(r'\\label\{([^}]+)\}', s9_text)
+    check('v9d3_labels', 'the labels of s9.tex = revision 4\'s, in the same order (each figure keeps its own caption '
+          'and label)', lab9 == re.findall(r'\\label\{([^}]+)\}', old['s9.tex']), lab9)
+    # ---- the article at 43f4a56: Section 4.2 and the figures it holds ------------------------------------------------
+    ms = git_show(f'{V9D2_REV}:main.tex').decode('utf-8')
+    secs = _v9d3_ms_sections(ms)
+    s42 = [x for x in secs if x[0] == '4.2']
+    msl = ms.splitlines()
+    in42 = lambda key: bool(s42) and any(key in msl[i - 1] for i in range(s42[0][2], s42[0][3] + 1))  # noqa: E731
+    check('v9d3_ms_section_4_2', f'main.tex at {V9D2_REV}: Section 4.2 is "{V9D3_42_TITLE}" and holds the figures '
+          'fig:res_adn7_interaction and fig:res_unit_operation (summer and winter) and the times 07:00--08:00 and '
+          '20:00--21:00', bool(s42) and s42[0][1] == V9D3_42_TITLE and in42('\\label{fig:res_adn7_interaction}') and
+          in42('\\label{fig:res_unit_operation}') and in42('07:00 and 08:00') and in42('20:00--21:00'),
+          [list(x) for x in secs])
+    old_titles = [t for t in V9D3_OLD_42_TITLES if t in s9_text or any(t in old[n] for n in V9D2_FRAGS)]
+    check('v9d3_old_42_title_absent', f'no former title of Section 4.2 {V9D3_OLD_42_TITLES} in s5-s9.tex', not old_titles,
+          old_titles)
+    # ---- the hourly datasets -----------------------------------------------------------------------------------------
+    adn7_path = os.path.join(V9D3_FIG5, V9D3_ADN7)
+    adn7 = open(adn7_path, 'rb').read()
+    check('v9d3_adn7_bytes', f'{adn7_path}: committed and clean, sha256 {V9D3_ADN7_SHA[:8]}..., = the proposal\'s copy',
+          hashlib.sha256(adn7).hexdigest() == V9D3_ADN7_SHA and _v9d2_committed_clean(adn7_path) and
+          adn7 == pmem[V9D3_ADN7], hashlib.sha256(adn7).hexdigest())
+    budget_path = os.path.join(V9D3_FIG5, V9D3_BUDGET)
+    figdata_path = os.path.join(V9D3_FIG5, V9D3_FIGDATA)
+    check('v9d3_fig5_sources_clean', 'the attribution budget and the figure data of ms_figures_v5 are committed and '
+          'clean', _v9d2_committed_clean(budget_path) and _v9d2_committed_clean(figdata_path))
+    A7 = list(csv.DictReader(io.StringIO(adn7.decode('utf-8'))))
+    B = list(csv.DictReader(open(budget_path, encoding='utf-8', newline='')))
+    plot = J(figdata_path)['plotted']
+    uo = [x for x in rd['S9_unit_operation.csv'] if x['year'] == '2030' and x['season'] == 'Summer' and int(x['hour'])]
+    feq8 = lambda x, y: abs(float(x) - float(y)) < 1e-8  # noqa: E731
+    xc = []
+    for i, (r_, t_, u_) in enumerate(zip(A7, B, uo)):
+        ok = int(r_['period']) == int(t_['period']) == int(u_['hour']) == i + 1 and feq8(r_['ess_net_power_n5_MW'],
+                                                                                        u_['net_power_MW'])
+        for fld, pk, bk in (('ess_net_power_n5_MW', 'ess_mw', 'd_p_ess_mw'), ('d_adn7_import_MW', 'd_import_mw',
+                                                                             'd_import_adn7_dso_mw'),
+                            ('d_up_MW', 'd_up_mw', 'd_adn7_up_mw'), ('d_down_MW', 'd_down_mw', 'd_adn7_down_mw')):
+            ok = ok and feq8(r_[fld], plot[pk][i]) and feq8(r_[fld], t_[bk])
+        for s_, f_ in (('import', 'd_adn7_import_MW'), ('up', 'd_up_MW'), ('down', 'd_down_MW')):
+            ok = ok and feq8(float(r_[f'adn7_{s_}_with_unit_MW']) - float(r_[f'adn7_{s_}_no_storage_MW']), r_[f_])
+        if not ok:
+            xc.append(i + 1)
+    check('v9d3_adn7_cross_checks', 'the interaction CSV (24 periods): ESS power = S9_unit_operation.csv (2030 summer, '
+          'hour = period), the four plotted series of ms_figures_v5 and the attribution budget (1e-8), with - without = '
+          'each d_ column (1e-8)', len(A7) == len(B) == len(uo) == 24 and not xc, xc)
+    # the workbooks: sha256, then the absolute conventional TN generation (openpyxl, read only; no pickle, no model)
+    wb_abs, wb_rec = {}, {}
+    for tag, row_, edir, wsha in V9D3_WB:
+        p_ = os.path.join(edir, V9D3_WB_REL)
+        ok_sha = os.path.isfile(p_) and sha256_file(p_) == wsha
+        check(f'v9d3_workbook_sha::{tag}', f'{p_}: present, sha256 {wsha[:8]}...', ok_sha,
+              sha256_file(p_) if os.path.isfile(p_) else 'missing')
+        if not ok_sha:
+            continue
+        g = _v9d3_wb_conventional(p_)
+        check(f'v9d3_workbook_rows::{tag}', f'{tag}: Generation rows 2030 Summer TSO Pg Expected Conventional = '
+              'generators 1, 2, 3', g['ids'] == [1, 2, 3], g['ids'])
+        wb_abs[tag] = g['total']
+        wb_rec[tag] = {'path': p_, 'sha256': wsha, 'row': row_, 'sheet': 'Generation',
+                       'selector': {'Year': 2030, 'Day': 'Summer', 'Operator': 'TSO', 'Quantity': 'Pg, [MW]',
+                                    'Market Scenario': 'Expected', 'Type': 'Conventional'},
+                       'hour_columns_start': g['start_column'], 'generator_ids': g['ids'],
+                       'per_generator_MW': {str(k): v for k, v in g['per_generator'].items()}}
+    # E14 / E23 = the evaluation directories of Table S9 (S7 CSV provenance), F to the cent
+    s7 = {x['row']: (i, x) for i, x in enumerate(rd['S7_evaluation_record.csv'])}
+    s7p = prov0['csv']['S7_evaluation_record.csv']['rows']
+    e_ok = {}
+    for tag, row_, edir, _w in V9D3_WB:
+        i_, x_ = s7[row_]
+        e_ok[row_] = {'eval_dir': s7p[i_]['F_eur']['path'].startswith(edir + os.sep),
+                      'F_cents': f'{float(x_["F_eur"]):,.2f}' == V9D3_F_CENTS[row_],
+                      'expected_profile_1x_300': (x_['model'], x_['price_level'], x_['cycles']) ==
+                      ('Expected-profile', '1x', '300')}
+    s9tab = re.findall(r'^(E14|E23)(?:\$\^\{\\dagger\}\$)? & [^\n]*', old['s7.tex'], re.M)
+    check('v9d3_e14_e23', 'E14 and E23 of Table S9 are the two evaluations of the datasets: the evaluation directories of '
+          'the workbooks (S7 provenance), F to the cent as in the ms_figures_v5 record, expected profile, 1x, 300 '
+          'cycles; printed in Table S9', all(all(v.values()) for v in e_ok.values()) and len(s9tab) >= 2, e_ok)
+    tn = _v9d3_tn_rows(B, wb_abs) if len(wb_abs) == 2 else []
+    d_ok = [o['period'] for o in tn if abs(o['conventional_TN_with_unit_MW'] - o['conventional_TN_no_storage_MW'] -
+                                          o['d_conventional_TN_MW']) >= 1e-8]
+    check('v9d3_tn_absolute_vs_delta', 'TN: conventional_TN_with_unit - conventional_TN_no_storage = '
+          'd_conventional_TN_MW within 1e-8 MW in all 24 periods (absolute levels read from the workbooks, never '
+          'inferred from the changes)', len(tn) == 24 and not d_ok, d_ok)
+    check('v9d3_tn_facts', 'TN: period 8 change -0.649 MW (3 decimals); period 21 generators 1,2,3 at the lower limit '
+          'in both evaluations', len(tn) == 24 and round(tn[7]['d_conventional_TN_MW'], 3) == -0.649 and
+          tn[20]['at_lower_no_storage'] == tn[20]['at_lower_with_unit'] == '1,2,3')
+    low = [o['period'] for o in tn for tag in ('no_storage', 'with_unit')
+           if '1,2,3' == o[f'at_lower_{tag}'] and abs(o[f'conventional_TN_{tag}_MW'] - (-0.003)) > 1e-4]
+    check('v9d3_tn_flags_vs_absolute', 'TN: where all three generators are flagged at the lower limit, the absolute '
+          'total is -0.003 MW (three relaxed bounds of -0.001 MW) within 1e-4 MW', bool(tn) and not low, low)
+    os.makedirs(os.path.join(out, 'csv'))
+    os.makedirs(os.path.join(out, 'figures'))
+    for f, b in csv0.items():
+        with open(os.path.join(out, 'csv', f), 'xb') as h:
+            h.write(b)
+    with open(os.path.join(out, 'csv', V9D3_ADN7), 'xb') as h:
+        h.write(adn7)
+    PROV.clear()
+    PROV.update(deepcopy(prov0))
+    PROV['csv'][V9D3_ADN7] = {
+        'columns': {c: V9D3_ADN7_DESC[c] for c in A7[0]},
+        'rows': [{c: {'path': adn7_path, 'sha256': V9D3_ADN7_SHA,
+                      'key_path': f'row {i} (0-based, after the header) column {c}'} for c in A7[0]}
+                 for i in range(len(A7))]}
+    check('v9d3_adn7_described', 'every column of the interaction CSV is described', list(A7[0]) ==
+          list(V9D3_ADN7_DESC), list(A7[0]))
+    bsha = sha256_file(budget_path)
+    prov_tn = []
+    for i, o in enumerate(tn):
+        p = {c: {'formula': f'constant of the dataset (row {i})'} for c in ('year', 'season', 'period')}
+        p['d_conventional_TN_MW'] = {'formula': 'sum of the per-generator changes (with unit - no storage) of the '
+                                                'conventional generators 1, 2, 3, in column order', 'path': budget_path,
+                                     'sha256': bsha, 'key_path': f'row {i} columns d_tn_gen_{{1,2,3}}_bus{{1,2,3}}_'
+                                                                 f'conventional_mw'}
+        p['at_lower_no_storage'] = {'path': budget_path, 'sha256': bsha, 'key_path': f'row {i} column '
+                                                                                     f'x0_tn_conv_gens_at_lower'}
+        p['at_lower_with_unit'] = {'path': budget_path, 'sha256': bsha, 'key_path': f'row {i} column '
+                                                                                    f'plan_tn_conv_gens_at_lower'}
+        for tag, row_, edir, wsha in V9D3_WB:
+            p[f'conventional_TN_{tag}_MW'] = {
+                'path': os.path.join(edir, V9D3_WB_REL), 'sha256': wsha,
+                'key_path': f'sheet Generation, Year 2030, Day Summer, Operator TSO, Quantity "Pg, [MW]", Market '
+                            f'Scenario Expected, Type Conventional (generators 1, 2, 3), hour column {i}',
+                'formula': 'sum over the three generator rows, in sheet order'}
+        prov_tn.append(p)
+    if tn:
+        write_csv(out, V9D3_TN, V9D3_TN_COLS, tn, prov_tn, V9D3_TN_DESC)
+    tn_bytes = open(os.path.join(out, 'csv', V9D3_TN), 'rb').read() if tn else b''
+    # the proposal's copy (check_s9.py without --absolute; CRLF line ends of the csv module default) = the first six
+    # columns of this file, cell for cell
+    pr_rows = list(csv.reader(io.StringIO(pmem[V9D3_TN].decode('utf-8'))))
+    my_rows = list(csv.reader(io.StringIO(tn_bytes.decode('utf-8'))))
+    check('v9d3_tn_vs_proposal_copy', 'TN: the proposal\'s copy (six columns, CRLF) = the first six columns of this '
+          'file cell for cell; this file adds conventional_TN_no_storage_MW and conventional_TN_with_unit_MW and uses '
+          'LF line ends like every other CSV of the archive',
+          bool(my_rows) and [x[:6] for x in my_rows] == pr_rows and b'\r' not in tn_bytes and
+          my_rows[0] == V9D3_TN_COLS, {'proposal_header': pr_rows[0] if pr_rows else None})
+    for f in figs:
+        shutil.copyfile(os.path.join(V9D3_SRC, 'figures', f), os.path.join(out, 'figures', f))
+    for n in V9D2_FRAGS:
+        with open(os.path.join(out, n), 'x', encoding='utf-8') as h:
+            h.write(old[n])
+    with open(os.path.join(out, 's9.tex'), 'x', encoding='utf-8') as h:
+        h.write(s9_text)
+    same = [f for f in sorted(os.listdir(os.path.join(out, 'csv'))) if f in csv0 and
+            open(os.path.join(out, 'csv', f), 'rb').read() == csv0[f]]
+    same_t = [n for n in V9D2_FRAGS if open(os.path.join(out, n), 'rb').read() ==
+              open(os.path.join(V9D3_SRC, n), 'rb').read()]
+    same_f = [f for f in figs if sha256_file(os.path.join(out, 'figures', f)) == sha256_file(os.path.join(V9D3_SRC,
+                                                                                                         'figures', f))]
+    check('v9d3_copied_byte_for_byte', 'every revision-4 CSV (15), s5-s8.tex and the nine figures written byte for byte',
+          len(same) == 15 and same_t == list(V9D2_FRAGS) and same_f == figs)
+
+    # ---- the prose numbers of s9.tex, from their sources -------------------------------------------------------------
+    ag = {x['evaluation']: x for x in rd['S9_aging_selected_plan.csv']}
+    dn = rd['S9_dn_savings_by_network.csv'][-1]
+    daily = {(x['year'], x['season']): float(x['displaced_total_MWh']) for x in rd['S9_displaced_flexibility_daily.csv']}
+    s8 = {x['no']: x for x in rd[V9D2_S8]}
+    k1 = lambda v: f'{v / 1000:,.1f}'.replace(',', '\\,')  # noqa: E731
+    PV = {   # printed string -> (value from the source, source)
+        '1\\,076.0': (k1(float(ag['E23']['operating_saving_eur'])), 'S9_aging_selected_plan.csv E23 operating_saving'),
+        '845.4': (k1(float(ag['E23']['dn_flexibility_saving_eur'])), 'E23 dn_flexibility_saving'),
+        '230.6': (k1(float(ag['E23']['tn_generation_saving_eur'])), 'E23 tn_generation_saving'),
+        '61.8': (f'{100 * (float(dn["DN7_eur"]) + float(dn["DN9_eur"])) / float(dn["total_eur"]):.1f}',
+                 'S9_dn_savings_by_network.csv total: (DN7 + DN9) / total'),
+        '192.0': (k1(float(ag['E71']['operating_saving_eur']) - float(ag['E23']['operating_saving_eur'])),
+                  'E71 - E23 operating savings'),
+        '155.2': (k1(float(ag['E71']['C_salvage_eur']) - float(ag['E23']['C_salvage_eur'])),
+                  'E71 - E23 terminal credit'),
+        '65.6': (f'{100 * (1 - float(ag["E23"]["net_saving_with_credit_eur"]) / float(ag["E71"]["net_saving_with_credit_eur"])):.1f}',
+                 '1 - net saving with credit E23 / E71'),
+        '3.51': (f'{float(ag["E23"]["available_energy_2030_2034_MWh"]):.2f}', 'E23 available energy 2030-2034'),
+        '3.10': (f'{float(ag["E23"]["available_energy_2035_2039_MWh"]):.2f}', 'E23 available energy 2035-2039'),
+        '0.97': (f'{min(v for (y, _s), v in daily.items() if y == "2035"):.2f}', 'daily 2035 minimum (autumn)'),
+        '5.45': (f'{max(v for (y, _s), v in daily.items() if y == "2035"):.2f}', 'daily 2035 maximum (winter)'),
+        '0.06': (f'{max(abs(v) for (y, _s), v in daily.items() if y == "2025"):.2f}', 'daily 2025 largest |difference|'),
+        '0.65': (f'{-tn[7]["d_conventional_TN_MW"]:.2f}' if tn else None, 'TN period 8 (07:00-08:00), sign: falls'),
+        '1.01': (f'{float(A7[20]["d_adn7_import_MW"]):.2f}', 'ADN 7 period 21 import change (rises)'),
+        '1.00': (f'{-float(A7[20]["d_down_MW"]):.2f}', 'ADN 7 period 21 downward change (falls)'),
+        '$-49.6$': (f'${-float(s8["D46"]["difference"]) / 1000:.1f}$', 'D46 at 0.75x, net saving = -difference'),
+        '$182.4$': (f'${-float(s8["D1"]["difference"]) / 1000:.1f}$', 'D1 at 1x, net saving = -difference'),
+        '0.774': (f'{float(ag["E23"]["soh_end_2035_2039"]):.3f}', 'E23 SoH end 2035-2039'),
+        '0.893': (f'{float(ag["E72"]["soh_end_2035_2039"]):.3f}', 'E72 SoH end 2035-2039'),
+        '1.000': (f'{float(ag["E71"]["soh_end_2035_2039"]):.3f}', 'E71 SoH end 2035-2039'),
+        '131.8': (k1(float(ag['E54']['net_saving_without_credit_eur'])), 'E54 net saving without credit'),
+        '229.5': (k1(float(ag['E73']['net_saving_without_credit_eur'])), 'E73 net saving without credit'),
+        '323.3': (k1(float(ag['E71']['net_saving_without_credit_eur'])), 'E71 net saving without credit'),
+        '1.87': (f'{daily[("2035", "Spring")]:.2f}', 'daily 2035 spring'),
+        '2.51': (f'{daily[("2035", "Summer")]:.2f}', 'daily 2035 summer')}
+    pv_bad = {k: v for k, v in PV.items() if v[0] != k or k not in s9_text}
+    check('v9d3_prose_values', f'the {len(PV)} prose and caption numbers of s9.tex equal their source values', not pv_bad,
+          pv_bad)
+    one = [round(-float(A7[k]['ess_net_power_n5_MW'])) for k in (7, 20)]
+    check('v9d3_prose_facts', 'discharge of approximately 1 MW in periods 8 and 21 (07:00-08:00, 20:00-21:00); D46, '
+          'D75, D76, D77 at 0.75x all "worse" with positive differences (all four fixed plans cost more than operation '
+          'without storage; S7); D1 at 1x "improvement" (the sign change); the 0.75x experiment named as four fixed '
+          'plans with the investment search not repeated',
+          one == [1, 1] and all(s8[k]['class'] == 'worse' and float(s8[k]['difference']) > 0 and
+                                s8[k]['price_level'] == '0.75x' for k in ('D46', 'D75', 'D76', 'D77')) and
+          s8['D1']['class'] == 'improvement' and 'all four fixed plans cost more than operation without storage' in
+          s9_text and 'The investment search was not repeated at $0.75\\times$.' in s9_text and
+          'final comparison of four fixed plans' in s9_text, one)
+    caps_fig = {m.group(2): m.group(1) for m in re.finditer(r'\\caption\{((?:[^{}]|\{[^{}]*\})*)\}\s*\\label\{(fig:[^}]+)\}',
+                                                            s9_text)}
+    soh_cap = caps_fig.get('fig:supp-soh-selected', '')
+    check('v9d3_c2_caption', 'S3-C2: the SoH caption states 0.774, 0.893, 1.000 and 131.8, 229.5, 323.3 kEUR, once each, '
+          'names the evaluations of each (E23, E72, E71 with the credit; E54, E73 re-optimized without it; E71 with the '
+          'constant credit subtracted) and refers to Table S15',
+          all(soh_cap.count(x) == 1 for x in ('0.774', '0.893', '1.000', '131.8', '229.5', '323.3')) and
+          '(E23, E72 and E71)' in soh_cap and '(E54 and E73, re-optimized without the credit, and E71 with the constant '
+          'credit subtracted)' in soh_cap and 'Table~\\ref{tab:supp-aging-selected} compares' in soh_cap, soh_cap)
+    sohc = {(x['setting'], x['point']): float(x['soh']) for x in rd['S9_soh_selected_unit.csv']}
+    sev = {'Cycling and calendar aging': ('E23', 'E54'), 'Cycling aging only': ('E72', 'E73'), 'No aging': ('E71', None)}
+    soh_map = {st: {'plotted_end': sohc[(st, 'end of 2035-2039')], 'with_credit': float(ag[w]['soh_end_2035_2039']),
+                    'without_credit': float(ag[n]['soh_end_2035_2039']) if n else None} for st, (w, n) in sev.items()}
+    check('v9d3_c2_evaluations', 'S3-C2: the plotted SoH (S9_soh_selected_unit.csv, both period ends) = the evaluations '
+          'with the credit (E23, E72, E71) exactly and differs from the re-optimized ones (E54, E73); the no-aging net '
+          'saving without credit = E71 net saving with credit - its credit (1e-6 EUR)',
+          all(sohc[(st, 'end of 2035-2039')] == float(ag[w]['soh_end_2035_2039']) and
+              sohc[(st, 'end of 2030-2034')] == float(ag[w]['soh_end_2030_2034']) and
+              (n is None or sohc[(st, 'end of 2035-2039')] != float(ag[n]['soh_end_2035_2039']))
+              for st, (w, n) in sev.items()) and
+          abs(float(ag['E71']['net_saving_with_credit_eur']) - float(ag['E71']['C_salvage_eur']) -
+              float(ag['E71']['net_saving_without_credit_eur'])) < 1e-6, soh_map)
+    drop_bad = [d[1] for d in V9D3_DROPPED if d[4] is not None and d[4] not in s9_text]
+    check('v9d3_c3_dropped_facts', f'S3-C3: each of the {len(V9D3_DROPPED)} dropped caption facts located in the text '
+          '(the quoted wording found in s9.tex), the figure or the caption', not drop_bad, drop_bad)
+
+    # ---- provenance and checks ----------------------------------------------------------------------------------------
+    PROV['schema'] = 'supplement_v9_draft3_results_provenance_v1'
+    PROV['v9_draft3'] = {
+        'task': V9D3_TASK, 'order': V9D3_ORDER, 'manuscript_rev': V9D2_REV, 'manuscript_commit_full': ms_full,
+        'source_part': {'dir': V9D3_SRC, 'rev': 4, 'files_sha256': {f: sha256_file(os.path.join(V9D3_SRC, f))
+                                                                    for f in src_files}},
+        'proposal': {'path': V9D3_PROPOSAL, 'sha256': V9D3_PROPOSAL_SHA, 'members_read': V9D3_PROPOSAL_MEMBERS},
+        's9_tex': {'base': 'the proposal\'s s9.tex; the five table environments of revision 4 with the proposal\'s '
+                           'captions (table bodies unchanged)',
+                   'edits': [{'id': c, 'old': a_, 'new': b_} for c, a_, b_ in V9D3_EDITS],
+                   'planner_corrections': {
+                       'S3-C1': 'the strict same-plan sentence of revision 4 kept in S9 (s8.tex states no numeric '
+                                'same-plan threshold), after the "criteria of Section S8" sentence',
+                       'S3-C2': 'the SoH caption keeps 0.774 / 0.893 / 1.000 and 131.8 / 229.5 / 323.3 kEUR (author '
+                                'ruling 2026-12-12) and distinguishes the SoH trajectories with the terminal credit '
+                                '(E23, E72, E71) from the net savings without it (E54, E73; E71 with the constant '
+                                'credit subtracted), with a reference to Table S15 (author refinement 2026-12-19, '
+                                'TASKS.md 68d34c8a)',
+                       'S3-L1': 'Worker layout adjustment (deviation, reported): the proposal\'s \\clearpage between '
+                                'the first grid and "Impact on Flexibility Procurement" removed, so that the two grids '
+                                'take consecutive pages at 10 pt',
+                       'S3-C3': 'nothing restored: every dropped caption fact is in the S9 text or visible in the '
+                                'figure (dropped_caption_facts)'},
+                   'dropped_caption_facts': [dict(zip(('figures', 'fact', 'now_in', 'where', 'quoted'), d))
+                                             for d in V9D3_DROPPED],
+                   'table_captions': caps, 'section_4_2': {'title': V9D3_42_TITLE, 'old_titles_absent':
+                                                           list(V9D3_OLD_42_TITLES)}},
+        'datasets': {
+            V9D3_ADN7: {'source': adn7_path, 'sha256': V9D3_ADN7_SHA, 'copied_byte_for_byte': True},
+            V9D3_TN: {'sha256': hashlib.sha256(tn_bytes).hexdigest(), 'budget': {'path': budget_path, 'sha256': bsha},
+                      'workbooks': wb_rec, 'line_ends': 'LF (archive convention; check_s9.py writes CRLF)',
+                      'columns': V9D3_TN_COLS}},
+        'prose_values': {k: {'printed': k, 'source_value': v[0], 'source': v[1]} for k, v in PV.items()},
+        'e14_e23': e_ok}
+    PROV['summary'] = dict(PROV.get('summary', {}), v9_draft3={'csv_added': [V9D3_ADN7, V9D3_TN], 'csv_changed': [],
+                                                               's9_edits': [c for c, _a, _b in V9D3_EDITS]})
+    fails = GUARD.verify(0)
+    check('v9d3_guards', 'guards: 0 solves, 0 solver launches, pickle 0 / 0', not fails and not any(PICKLE_COUNTS.values()),
+          {'verify_0': fails, 'pickle': dict(PICKLE_COUNTS)})
+    with open(os.path.join(out, 'provenance.json'), 'x', encoding='utf-8') as fh:
+        json.dump(PROV, fh, indent=1, sort_keys=True, default=str)
+        fh.write('\n')
+    n_ok = sum(1 for c in CHECKS if c['ok'])
+    summary = {'source_part': V9D3_SRC, 'csv_added': [V9D3_ADN7, V9D3_TN], 'tn_sha256': hashlib.sha256(tn_bytes).hexdigest(),
+               's9_edits': [c for c, _a, _b in V9D3_EDITS], 'dropped_caption_facts': len(V9D3_DROPPED),
+               'restored_by_s3_c3': 0, 'workbooks': {k: v['sha256'] for k, v in wb_rec.items()}}
+    with open(os.path.join(out, 'checks.json'), 'x', encoding='utf-8') as fh:
+        json.dump({'schema': 'supplement_v9_draft3_results_checks_v1', 'n_checks': len(CHECKS), 'n_ok': n_ok,
+                   'all_ok': n_ok == len(CHECKS), 'summary': summary, 'checks': CHECKS}, fh, indent=1, sort_keys=True,
+                  default=str)
+        fh.write('\n')
+    print(f'checks {n_ok}/{len(CHECKS)}', flush=True)
+    print(json.dumps(summary, indent=1, default=str), flush=True)
+    return 0 if n_ok == len(CHECKS) else 3
+
+
+# ======================================================================================================================
 #  main
 # ======================================================================================================================
 def main():
@@ -6586,8 +7183,20 @@ def main():
                          'written_in_paper refreshed at 43f4a56 with the column paper_status, the D19 operands; 4 = '
                          f'revision 4 (task W-v9h) into {V9D2R4_OUT} or --out: the relative_pct description, the '
                          'D58-D60 comparison text, the numbering sentence in S8, the column v7_no removed')
+    ap.add_argument('--v9-draft3', action='store_true',
+                    help=f'results_v9d3 (supplement v9 draft 3, task W-v9d): the revision-4 part {V9D3_SRC} with S9 '
+                         f'from the proposal JES_S9 (Planner corrections S3-C1, S3-C2) and the two hourly datasets '
+                         f'{V9D3_ADN7} and {V9D3_TN}; into --out or {V9D3_OUT} (refused if it exists); excludes every '
+                         f'other mode')
     a = ap.parse_args()
     global NUM_HEAD, V8, V8D2, V8D3, V8D4, V8_FINAL, V8_FINAL_FULL, V8_LOCATION_STATUS, V8_DESC_PRICE
+    if a.v9_draft3:
+        if a.v9_draft2 or a.locmap or '--v9-draft2-rev' in sys.argv or a.v8_final_at or a.v8_at or \
+                a.v8_rev is not None or a.numbered_locations_at or a.compile_test:
+            print('REFUSED: --v9-draft3 excludes every other mode, --locmap and --compile-test; nothing written',
+                  flush=True)
+            return 2
+        return main_v9_draft3(a)
     if (a.locmap or '--v9-draft2-rev' in sys.argv) and not a.v9_draft2:
         print('REFUSED: --locmap and --v9-draft2-rev need --v9-draft2; nothing written', flush=True)
         return 2
