@@ -156,6 +156,14 @@ beside another copy of itself. Run it attached with both streams captured:
     manuscript_review/supplement_v9_draft3r2_43f4a56/ (refused if it exists; or --out-dir, scratch); record
     supplement_v9_draft3r2_43f4a56_record.json naming draft 3 (revision 1) as v9.predecessor_revision; s1-s8.tex and
     supplement.tex checked equal to draft 3's, every CSV equal to draft 3's (none added). The default revision stays 1.
+    Revision 3 = stage 3.5 (P5.15 S56 W-v9k; author order of 2026-12-19): --v9-draft3-at 43f4a56 --v9-draft3-rev 3 on
+    the results part results_v9d3r3 (supp6_results.py --v9-draft3 --v9-draft3-rev 3: results_v9d3r2 byte for byte plus
+    S8_comparison_inputs.csv from the source records), V_ASSEMBLY['9-draft3r3'], into
+    manuscript_review/supplement_v9_draft3r3_43f4a56/ (refused if it exists; or --out-dir, scratch): the data archive
+    adds that CSV and its README section (Files row, file block, quantity table and the formulas of the 17 comparisons,
+    file_notes); s1-s9.tex and supplement.tex checked equal to revision 2's, the PDF and the .aux byte-identical to
+    revision 2's (printed_as_record); record supplement_v9_draft3r3_43f4a56_record.json naming revision 2 as
+    v9.predecessor_revision.
   ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
     again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
     reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
@@ -2024,6 +2032,137 @@ V_ASSEMBLY['9-draft3r2'] = dict(
          'v9 draft 3 revision 2: s1-s8.tex and supplement.tex byte-identical to draft 3\'s'),),
     csv_against_record=(V9D3_RECORD, ()))
 
+# revision 3 of draft 3 = stage 3.5 (P5.15 S56 W-v9k, --v9-draft3-rev 3; author order of 2026-12-19, TASKS.md
+# "Supplement v9 -- stage 3.5"): the same assembly on the results part results_v9d3r3 (supp6_results.py --v9-draft3
+# --v9-draft3-rev 3: every file of results_v9d3r2 byte for byte plus csv/S8_comparison_inputs.csv, written from the
+# source records), into manuscript_review/supplement_v9_draft3r3_43f4a56/ (refused if it exists). The data archive adds
+# that CSV, its row in the Files table, its file block (description, column table) and, after the column table, the
+# quantity table and the formulas of the 17 comparisons (README_NOTES below, adapted from the proposal's
+# S8_calculation_guide.md without its "Optional calculation check"). The printed supplement is unchanged: s1-s9.tex and
+# supplement.tex are checked equal to revision 2's, and the PDF and the .aux byte-identical to revision 2's (sha256 of
+# its record). The record names revision 2 (zip, PDF, record sha256, commit) as v9.predecessor_revision. The default
+# revision stays 1.
+V9D3R3_DIR = os.path.join(MR, 'supplement_v9_draft3r3_43f4a56')
+V9D3R3_RESULTS = os.path.join(MR, 'supplement_v9_build', 'parts', 'results_v9d3r3')
+V9D3R2_RECORD = os.path.join(V9D3R2_DIR, 'supplement_v9_draft3r2_43f4a56_record.json')
+V9D3R3_PROPOSAL = os.path.join(MR, 'supplement_v9_proposals', 'JES_S8_reproducibility_proposal.zip')
+V9D3R3_CSV = 'S8_comparison_inputs.csv'
+V9D3R3_FILE_TEXT = dict(V9D3_FILE_TEXT)
+V9D3R3_FILE_TEXT[V9D3R3_CSV] = (
+    'Inputs for recalculating the difference of the 17 comparisons D49 to D52, D62, D63, D65, D66, D68, D85 to D87 and '
+    'D89 to D93 of Table S12 from previously evaluated operating schedules: two cost components of two scenario-set '
+    'evaluations, the undiscounted operating cost of three expected-profile evaluations by planning period, and the '
+    'planning cost of the seven error-allowance evaluations at two depths. Each row is identified by evaluation, '
+    'quantity and index. The quantities and the formulas follow the column table.')
+V9D3R3_README_NOTES = (
+    '',
+    'Quantities of the column quantity (amounts in EUR, full precision):',
+    '',
+    '| quantity | index | evaluations | definition |',
+    '|---|---|---|---|',
+    '| `flexibility_cost_internal` | horizon | E64, E66 | expected discounted cost of the flexibility activated in the '
+    'ADNs over the planning horizon |',
+    '| `generation_cost` | horizon | E64, E66 | expected discounted cost of conventional generation in the TN over the '
+    'planning horizon |',
+    '| `operating_cost_undiscounted` | 2025, 2030, 2035 | E14, E17, E23 | operating cost of the five-year planning period '
+    'starting in the indicated year, weighted by the calendar years and days that the representative days stand for '
+    'but not discounted; interface settlement excluded |',
+    '| `pilot_planning_cost` | k_star of the evaluation, or 175 | E14 to E20 | total planning cost F at the cycle at '
+    'which the residual-based stopping rule would have stopped the evaluation (column k_star of '
+    'S7_evaluation_record.csv), or at cycle 175 |',
+    '',
+    '#### Recalculating the 17 comparisons',
+    '',
+    'The formulas below give the column difference of S8_pairwise_comparisons.csv for D49 to D52, D62, D63, D65, D66, '
+    'D68, D85 to D87 and D89 to D93 from this file and S7_evaluation_record.csv. They use the evaluated operating '
+    'schedules and do not rerun the investment selection or the operational optimization. They recalculate the '
+    'difference only, not its resolution terms or its class.',
+    '',
+    'Notation: F, I and C are the columns F_eur, I_eur and C_salvage_eur of S7_evaluation_record.csv (total planning '
+    'cost, investment cost and terminal credit in the objective; an empty credit counts as 0), with the E-number of the '
+    'evaluation as subscript: F23 is F_eur of E23. Use the unrounded values. A negative difference against no storage '
+    'is a positive net saving.',
+    '',
+    '**Terminal credit (D49, D50, D65, D66, D85, D86, D87).** These seven differences need only '
+    'S7_evaluation_record.csv and the following assumptions. The 1 MVA and 1.25 MVA plans (E23 and E24 with the credit '
+    'in the objective, E54 and E55 without it) have 4 MWh installed at node 5 in 2030; with a calendar lifetime of 15 '
+    'years, 5 of the 15 years remain at the end of the horizon (2040). Set L = 5/15 and',
+    '',
+    '- B = C71, the credit of the selected plan without aging (E71): the full remaining-life credit of the energy '
+    'capacity, its SoH headroom being complete;',
+    '- H = C23 / B, the normalized SoH headroom of E23;',
+    '- M = (B / L) * min(L, H), the credit of E23 under convention (ii);',
+    '- K = (I24 - I23) / 0.25 * L / 1.02^10, the discounted residual value of the 1 MVA converter. The two plans differ '
+    'only by 0.25 MVA of converter rating; I is discounted to 2025 from the installation year 2030, and the factor '
+    '1.02^10 moves it to the end of the horizon, from which every credit is discounted (15 years at 2 %). The 1.25 MVA '
+    'converter has the residual value 1.25 * K.',
+    '',
+    'E54 and E55 have no terminal credit in their objectives; a credit that is constant for a plan does not change '
+    'which of its operating schedules is optimal.',
+    '',
+    '| comparison | convention | difference (EUR) |',
+    '|---|---|---|',
+    '| D49 | (iv) | F23 - K - F14 |',
+    '| D50 | (v) | F54 - B - K - F14 |',
+    '| D65 | (ii) | F23 + C23 - M - F14 |',
+    '| D66 | (iii) | F54 - B - F14 |',
+    '| D85 | (iv) | F24 - F23 - 0.25 * K |',
+    '| D86 | (v) | F55 - F54 - 0.25 * K |',
+    '| D87 | (iii) | F55 - F54 (B cancels) |',
+    '',
+    'The conventions are those of Table C.3 of the paper: (i) remaining-life fraction times SoH headroom (the credit in '
+    'the objective), (ii) the smaller of the two fractions, (iii) remaining-life fraction only, (iv) (i) plus the '
+    'converter residual value, (v) (iii) plus the converter residual value. D65 keeps the operating schedule obtained '
+    'under convention (i): the formula gives this fixed-dispatch value only, not the other end of the range of D65 '
+    '(bracket_eur in the column other_terms).',
+    '',
+    '**Fixed operation at other discount rates (D51, D52, D89 to D93).** For plan i (E14, E17 or E23), let Q(i, y) be '
+    'operating_cost_undiscounted of the planning period starting in year y, and t the installation year minus 2025 '
+    '(t = 0 for E14 and E17, t = 5 for E23). For a discount rate r (a decimal):',
+    '',
+    '    F(i, r) = sum over y = 2025, 2030, 2035 of Q(i, y) / (1 + r)^(y - 2025)',
+    '              + I(i) * (1.02 / (1 + r))^t',
+    '              - C(i) * (1.02 / (1 + r))^15',
+    '',
+    'At r = 0.02 this is F_eur of S7_evaluation_record.csv. The difference is F(i, r) - F(E14, r): at r = 0, 0.05 and '
+    '0.08 it gives D93, D51 and D52 for i = E23, and D90, D91 and D92 for i = E17. D89 is 100 r at the zero of '
+    'F(E17, r) - F(E14, r), found by bisection on the interval from 0.02 to 0.05. The operating schedules stay those '
+    'evaluated at 2 %; D89 is a crossing for these fixed schedules and implies nothing about a plan re-optimized at '
+    'another rate.',
+    '',
+    '**Scenario-set components (D62, D63).** D62 is flexibility_cost_internal of E66 minus that of E64; D63 is '
+    'generation_cost of E66 minus that of E64. They are components: the total planning cost includes other terms.',
+    '',
+    '**Error allowance (D68).** For each of E14 to E20, let d(n) = P(n, k_star(n)) - P(n, 175), where P(n, k) is '
+    'pilot_planning_cost of evaluation n at index k and k_star(n) the column k_star of S7_evaluation_record.csv. For '
+    'the nine pairs (a, b) with a one of E17 to E19 and b one of E14 to E16, and the six pairs with a = E20 and b one of '
+    'E14 to E19, the offset is |d(a) - d(b)|. D68 is twice the largest of these 15 offsets (other_terms gives the '
+    'largest offset). The cycle-300 values of S7_evaluation_record.csv are not used here.')
+V_ASSEMBLY['9-draft3r3'] = dict(
+    V_ASSEMBLY['9-draft3r2'],
+    part_dirs={'inputs': V9D1_INPUTS, 'results': V9D3R3_RESULTS},
+    parts={'inputs': 'inputs_v7', 'results': 'supplement_v9_build/parts/results_v9d3r3'},
+    counts=dict(V8_EXPECTED_COUNTS, csv=V8_EXPECTED_COUNTS['csv'] + 4),
+    stage='P5.15 S56 W-v9k: supplement v9 DRAFT 3 revision 3 (stage 3.5), at Overleaf 43f4a56 (revision 2 with the '
+          'author order of 2026-12-19 for stage 3.5: the data archive adds S8_comparison_inputs.csv, written from the '
+          'source records, and its README section with the formulas of the 17 comparisons; the printed supplement, '
+          'every number, class, D-identifier and every other CSV as in revision 2)',
+    file_text=V9D3R3_FILE_TEXT,
+    units={**V_ASSEMBLY['9-draft3r2'].get('units', {}), (V9D3R3_CSV, 'amount_EUR'): 'EUR'},
+    name_tag='v9_draft3r3', record_name='supplement_v9_draft3r3_43f4a56_record.json',
+    csv_added=V_ASSEMBLY['9-draft3r2']['csv_added'] + (V9D3R3_CSV,),
+    csv_label='v9 draft 3 revision 3: CSVs against the v8 data package: S8_pairwise_comparisons.csv changed (as in '
+              'draft 2 revision 4), S5_centralized_cost_check.csv, S9_adn7_interaction_2030_summer.csv, '
+              'S9_tn_generation_2030_summer.csv and S8_comparison_inputs.csv added, none removed; every other CSV '
+              'byte-identical',
+    same_files_as_record=V_ASSEMBLY['9-draft3r2']['same_files_as_record'] + (
+        (V9D3R2_RECORD, r's[1-9]\.tex|supplement\.tex',
+         'v9 draft 3 revision 3: s1-s9.tex and supplement.tex byte-identical to revision 2\'s'),),
+    csv_against_record=(V9D3R2_RECORD, (V9D3R3_CSV,)),
+    file_notes={V9D3R3_CSV: V9D3R3_README_NOTES},
+    data_identifiers=((V9D3R3_CSV, 'quantity'),),
+    printed_as_record=V9D3R2_RECORD)
+
 
 def main_v9_draft3(args):
     """The supplement v9 DRAFT 3 at Overleaf 43f4a56: main_v6 on inputs_v7 and the results part results_v9d3
@@ -2031,13 +2170,15 @@ def main_v9_draft3(args):
     (their records, zips and PDFs committed and clean). --results-part DIR (scratch, with --out-dir only) assembles on a
     results part built outside the repository. The output directory must not exist. --v9-draft3-rev 2 (task W-v9j):
     revision 2 on results_v9d3r2 into supplement_v9_draft3r2_43f4a56/, draft 3 (revision 1) as the predecessor
-    revision."""
+    revision. --v9-draft3-rev 3 (task W-v9k, stage 3.5): revision 3 on results_v9d3r3 into
+    supplement_v9_draft3r3_43f4a56/, revision 2 as the predecessor revision (draft 3 revision 1 named)."""
     if args.v8_draft or args.v8_draft_at or args.v8_rev is not None or args.v8_final_at or args.force_new_version or \
             args.regenerate_version is not None or args.v9_draft1_at or args.v9_draft2_at:
         raise SystemExit('refused: --v9-draft3-at excludes every --v8-* mode, --v9-draft1-at, --v9-draft2-at, '
                          '--force-new-version and --regenerate-version')
     rev = args.v9_draft3_rev
-    rev_results, rev_dir = (V9D3R2_RESULTS, V9D3R2_DIR) if rev == 2 else (V9D3_RESULTS, V9D3_DIR)
+    rev_results, rev_dir = {1: (V9D3_RESULTS, V9D3_DIR), 2: (V9D3R2_RESULTS, V9D3R2_DIR),
+                            3: (V9D3R3_RESULTS, V9D3R3_DIR)}[rev]
     results = rev_results
     if args.out_dir:
         out_dir = os.path.abspath(args.out_dir)
@@ -2060,7 +2201,7 @@ def main_v9_draft3(args):
         _log(f'refused: {out_dir} exists; an existing draft is never overwritten')
         return 1
     if not os.path.isfile(os.path.join(REPO, results, 'provenance.json')):
-        _log(f'refused: no results part at {results} (supp6_results.py --v9-draft3 [--v9-draft3-rev 2] writes it)')
+        _log(f'refused: no results part at {results} (supp6_results.py --v9-draft3 [--v9-draft3-rev 2|3] writes it)')
         return 1
     recs = dict(_version_records())
     if max(recs) != 8:
@@ -2105,11 +2246,13 @@ def main_v9_draft3(args):
         _log(f'refused: the results part {results} is not a draft-3 part (provenance v9_draft3 missing)')
         return 1
     r2prov = prov_all.get('v9_draft3r2') or {}
-    if (rev == 2) != bool(r2prov) or (rev == 2 and (r2prov.get('task'), r2prov.get('rev')) != ('W-v9j', 2)):
+    r3prov = prov_all.get('v9_draft3r3') or {}
+    if (rev >= 2) != bool(r2prov) or (rev >= 2 and (r2prov.get('task'), r2prov.get('rev')) != ('W-v9j', 2)) or \
+            (rev == 3) != bool(r3prov) or (rev == 3 and (r3prov.get('task'), r3prov.get('rev')) != ('W-v9k', 3)):
         _log(f'refused: the results part {results} is not a revision-{rev} part of draft 3 (provenance v9_draft3r2 '
-             f'{"missing" if rev == 2 else "present"})')
+             f'{"present" if r2prov else "missing"}, v9_draft3r3 {"present" if r3prov else "missing"})')
         return 1
-    if rev == 2:    # the predecessor revision: draft 3 (revision 1) as committed (its record, zip and PDF)
+    if rev >= 2:    # the predecessor revision: draft 3 (revision 1) as committed (its record, zip and PDF)
         d3 = _json(V9D3_RECORD)
         d3z, d3p = os.path.join(V9D3_DIR, d3['zip']['name']), os.path.join(V9D3_DIR, d3['pdf']['name'])
         if not (_sha(d3z) == d3['zip']['sha256'] and _sha(d3p) == d3['pdf']['sha256'] and
@@ -2123,8 +2266,25 @@ def main_v9_draft3(args):
                     'zip': d3['zip']['name'], 'zip_sha256': d3['zip']['sha256'], 'pdf': d3p,
                     'pdf_sha256': d3['pdf']['sha256'], 'pdf_pages': d3['pdf']['pages'], 'results_part': V9D3_RESULTS,
                     'commit': _git('log', '-1', '--format=%H', '--', V9D3_DIR)}
+    if rev == 3:    # the predecessor revision: revision 2 as committed (its record, zip, PDF and supplement.tex)
+        d3r2 = _json(V9D3R2_RECORD)
+        r2z, r2p = os.path.join(V9D3R2_DIR, d3r2['zip']['name']), os.path.join(V9D3R2_DIR, d3r2['pdf']['name'])
+        if not (_sha(r2z) == d3r2['zip']['sha256'] and _sha(r2p) == d3r2['pdf']['sha256'] and
+                all(_committed_clean(x) for x in (V9D3R2_RECORD, r2z, r2p, os.path.join(V9D3R2_DIR, V6_TEX))) and
+                ((d3r2.get('v9') or {}).get('task'), (d3r2.get('v9') or {}).get('rev')) == ('W-v9j', 2)):
+            _log('refused: the revision-2 zip / PDF / supplement.tex on disk differ from its record, or are not '
+                 'committed and clean')
+            return 1
+        pred_rev_d3 = pred_rev
+        pred_rev = {'draft': 3, 'rev': 2, 'dir': V9D3R2_DIR, 'record': V9D3R2_RECORD,
+                    'record_sha256': _sha(V9D3R2_RECORD), 'zip': d3r2['zip']['name'], 'zip_sha256': d3r2['zip']['sha256'],
+                    'pdf': r2p, 'pdf_sha256': d3r2['pdf']['sha256'], 'pdf_pages': d3r2['pdf']['pages'],
+                    'results_part': V9D3R2_RESULTS, 'commit': _git('log', '-1', '--format=%H', '--', V9D3R2_DIR)}
+        if not _committed_clean(V9D3R3_PROPOSAL):
+            _log(f'refused: {V9D3R3_PROPOSAL} is not committed and clean')
+            return 1
     key = f'9-draft3@{V9D3_REV}' + ('' if rev == 1 else f'r{rev}')
-    V_ASSEMBLY[key] = dict(V_ASSEMBLY['9-draft3' if rev == 1 else '9-draft3r2'],
+    V_ASSEMBLY[key] = dict(V_ASSEMBLY[{1: '9-draft3', 2: '9-draft3r2', 3: '9-draft3r3'}[rev]],
                            part_dirs={'inputs': V9D1_INPUTS, 'results': results}, v9_info={
         'draft': 3, 'stage': 3, 'task': 'W-v9d', 'status': 'draft (nothing final)', 'manuscript_rev': V9D3_REV,
         'manuscript_commit_full': r.stdout.strip(), 'clone': MS_CLONE, 'predecessor': predecessor,
@@ -2146,7 +2306,7 @@ def main_v9_draft3(args):
                   'package (loaded in the preamble since v6) \\captionsetup{font=small,skip=3pt} inside each grid',
         'unchanged_from_rev4': 'every number, class, D-identifier, table body (Tables S13-S17), figure asset, s1-s8.tex '
                                'and every CSV of revision 4'})
-    if rev == 2:
+    if rev >= 2:
         V_ASSEMBLY[key]['v9_info'].update({
             'rev': 2, 'task': 'W-v9j', 'draft_3_task': 'W-v9d', 'draft_2_rev4': pred_rev_r4,
             'author_rulings_rev2': r2prov.get('author_rulings'),
@@ -2164,14 +2324,37 @@ def main_v9_draft3(args):
             'dropped_caption_facts': (r2prov.get('s9_tex') or {}).get('dropped_caption_facts'),
             'dropped_caption_facts_quote_updated': (r2prov.get('s9_tex') or {}).get('dropped_caption_facts_quote_updated'),
             'unchanged_from_draft3': r2prov.get('unchanged_from_draft3')})
+    if rev == 3:
+        ci = r3prov.get('comparison_inputs') or {}
+        V_ASSEMBLY[key]['v9_info'].update({
+            'rev': 3, 'task': 'W-v9k', 'stage_label': '3.5', 'draft_3_rev2_task': 'W-v9j', 'draft_3_rev1': pred_rev_d3,
+            'baseline': 'draft 3 revision 2, accepted by the author on 2026-12-19 after independent visual and '
+                        'editorial review (the approved baseline; v9.predecessor_revision)',
+            'stage_3_5_order': r3prov.get('order'),
+            'stage_3_5_proposal': dict(r3prov.get('proposal') or {}, path=V9D3R3_PROPOSAL,
+                                       sha256_on_disk=_sha(V9D3R3_PROPOSAL)),
+            'stage_3_5_added': {'csv': V9D3R3_CSV, 'rows': ci.get('n_rows'), 'columns': ci.get('columns'),
+                                'writer': ci.get('writer'), 'sources': ci.get('sources'),
+                                'against_proposal': ci.get('against_proposal'),
+                                'readme': 'the Files row, the file block (description and column table) and, after '
+                                          'the column table, the quantity table and the formulas of the 17 '
+                                          'comparisons, adapted from the proposal\'s S8_calculation_guide.md without '
+                                          'its "Optional calculation check" (the proposal\'s reproduce.py stays an '
+                                          'internal verification tool and is not shipped)',
+                                'readme_notes': list(V9D3R3_README_NOTES)},
+            'comparisons_made_reproducible': ['D49', 'D50', 'D51', 'D52', 'D62', 'D63', 'D65', 'D66', 'D68', 'D85',
+                                              'D86', 'D87', 'D89', 'D90', 'D91', 'D92', 'D93'],
+            'printed_supplement': 'unchanged: s1-s9.tex, supplement.tex, the PDF and the .aux byte-identical to '
+                                  'revision 2',
+            'unchanged_from_rev2': r3prov.get('unchanged_from_rev2')})
     if rev == 1:
         _log(f'v9 draft 3 at {V9D3_REV}: out_dir {out_dir} (canonical {canonical}); results part {results}; predecessor '
              f'v8 {predecessor["zip"]}; predecessor revision draft 2 rev 4 {pred_rev["zip"]} (commit '
              f'{pred_rev["commit"][:8]})')
     else:
         _log(f'v9 draft 3 rev {rev} at {V9D3_REV}: out_dir {out_dir} (canonical {canonical}); results part {results}; '
-             f'predecessor v8 {predecessor["zip"]}; predecessor revision draft 3 {pred_rev["zip"]} (commit '
-             f'{pred_rev["commit"][:8]})')
+             f'predecessor v8 {predecessor["zip"]}; predecessor revision draft 3' + (' rev 2' if rev == 3 else '') +
+             f' {pred_rev["zip"]} (commit {pred_rev["commit"][:8]})')
     return main_v6(out_dir, 9, predecessor, canonical, assembly=key)
 
 
@@ -2398,6 +2581,13 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None, evidence_di
     check(f'no overfull box above {V6_OVERFULL_LIMIT_PT} pt', all(x <= V6_OVERFULL_LIMIT_PT for x in diag['overfull_pt']),
           diag['overfull_pt'])
     check('no rerun requested in the final pass', not diag['rerun_requested'])
+    if conf.get('printed_as_record'):   # v9 draft 3 rev 3: the printed supplement = the predecessor revision's
+        pr_files = {x['name']: x['sha256'] for x in _json(conf['printed_as_record'])['files']}
+        check(f'the PDF and the .aux byte-identical to {conf["printed_as_record"]} (sha256 of its record)',
+              _sha_bytes(outs['pdf']) == pr_files.get(V6_PDF) and
+              _sha_bytes(outs['aux']) == pr_files.get(f'{V6_LOG_DIR}/supplement.aux'),
+              {'pdf': [_sha_bytes(outs['pdf']), pr_files.get(V6_PDF)],
+               'aux': [_sha_bytes(outs['aux']), pr_files.get(f'{V6_LOG_DIR}/supplement.aux')]})
 
     # ---- the map: .aux numbers against the static count ------------------------------------------------------------
     aux = {m.group(1): (m.group(2), m.group(3)) for m in V6_AUX_RX.finditer(outs['aux'].decode('utf-8'))}
@@ -2530,6 +2720,8 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None, evidence_di
         P('|---|---|---|')
         for name, unit, dfn in v6_column_rows(columns[f]):
             P(f'| {name} | {v6_md(unit)} | {v6_md(dfn)} |')
+        for ln in conf.get('file_notes', {}).get(f, ()):     # v9 draft 3 rev 3: text after the column table
+            P(ln)
     readme_bytes = ('\n'.join(R) + '\n').encode('utf-8')
     rd = readme_bytes.decode('utf-8')
     check('README names every CSV and every column',
@@ -2564,9 +2756,23 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None, evidence_di
              [(f, 'tex', frag_bytes[f].decode('utf-8')) for _, f in fragments] +
              [(README_NAME, 'readme', rd)] +
              [(f + ' (header)', 'csv header', csv_bytes_[f].decode('utf-8').split('\n', 1)[0]) for f in sorted(csv_rel)])
-    hits = v6_scan(texts, pats, own)
+    data_ids = sorted({r[c_] for f_, c_ in conf.get('data_identifiers', ())
+                       for r in csv.DictReader(io.StringIO(csv_bytes_[f_].decode('utf-8')))})
+    if data_ids:    # v9 draft 3 rev 3: the archive's own data identifiers (values of a declared CSV column) are
+        # masked like its own file names; the exemption must mask nothing but function-name matches of those values
+        hits_plain = v6_scan(texts, pats, own)
+        own_scan = own | set(data_ids)
+        hits = v6_scan(texts, pats, own_scan)
+        extra = [h for h in hits_plain if h not in hits]
+        check(f'terminology scan: the declared data identifiers {data_ids} (values of '
+              f'{list(conf["data_identifiers"])}) mask only function-name matches of themselves',
+              all(h['pattern'] == 'function name' and h['match'] in data_ids for h in extra) and
+              len(hits_plain) == len(hits) + len(extra), extra)
+    else:
+        own_scan = own
+        hits = v6_scan(texts, pats, own)
     check('terminology scan: 0 hits', not hits, hits[:50])
-    ctrl = v6_negative_control(texts, pats, own)
+    ctrl = v6_negative_control(texts, pats, own_scan)
     check('terminology negative control: every planted string caught', all(c['caught'] for c in ctrl),
           [c for c in ctrl if not c['caught']])
     if V8:      # task W-v8a fact 3: the v8 terms, over every TeX part and the README; positive control on v7's TeX
@@ -2764,7 +2970,13 @@ def main_v6(out_dir, version, predecessor, canonical, assembly=None, evidence_di
                   'files_sha256': {f: _sha(f) for f in sorted(inputs)}},
         'terminology_scan': {'patterns': [[n, rx.pattern if n != 'function name' else
                                             f'{len(v6_def_names())} def names of the project .py files'] for n, rx in pats],
-                             'texts': [t[0] for t in texts], 'hits': hits, 'negative_control': ctrl},
+                             'texts': [t[0] for t in texts], 'hits': hits, 'negative_control': ctrl,
+                             **({'data_identifier_exemption': {
+                                 'columns': [list(x) for x in conf['data_identifiers']], 'identifiers': data_ids,
+                                 'hits_masked': extra,
+                                 'reason': 'values of the declared column are the archive\'s own data identifiers '
+                                           '(defined in the README), masked like its own file names; a project '
+                                           'function of the same name is a coincidence'}} if data_ids else {})},
         'checks': checks, 'n_checks': len(checks), 'n_failed': n_fail,
         'generator': {'path': SCRIPT_REL, 'sha256': _sha(SCRIPT_REL), 'committed_clean': _committed_clean(SCRIPT_REL)},
         'git_head': _git('rev-parse', 'HEAD'),
@@ -3201,8 +3413,10 @@ def main():
                          f'{V9D3_DIR}/ (refused if it exists) or --out-dir (scratch); parts {V9D1_INPUTS} and '
                          f'{V9D3_RESULTS}; predecessor = the committed v8 record; predecessor revision = draft 2 '
                          f'revision 4')
-    ap.add_argument('--v9-draft3-rev', type=int, choices=[1, 2], default=1,
-                    help=f'with --v9-draft3-at: 1 (default, task W-v9d) = draft 3 as committed; 2 = revision 2 (task '
+    ap.add_argument('--v9-draft3-rev', type=int, choices=[1, 2, 3], default=1,
+                    help=f'with --v9-draft3-at: 1 (default, task W-v9d) = draft 3 as committed; 3 = revision 3 (task '
+                         f'W-v9k, stage 3.5: {V9D3R3_CSV} and its README section) on {V9D3R3_RESULTS} into '
+                         f'{V9D3R3_DIR}/ (refused if it exists) or --out-dir; 2 = revision 2 (task '
                          f'W-v9j: the author rulings S3-C4 and S3-C5 on s9.tex) on {V9D3R2_RESULTS} into {V9D3R2_DIR}/ '
                          f'(refused if it exists) or --out-dir; predecessor revision = draft 3')
     ap.add_argument('--results-part', metavar='DIR',

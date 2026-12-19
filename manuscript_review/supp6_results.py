@@ -72,6 +72,12 @@ Launch (attached, both streams captured):
   2026-12-19 on draft 3): the committed draft-3 part results_v9d3 byte for byte except s9.tex, which carries exactly the
   S3-C4 sentence and the two S3-C5 replacements ("available capacity" -> "available energy"); checked against
   results_v9d3 (never overwritten). The default revision stays 1 (--v9-draft3 alone reproduces results_v9d3).
+  results_v9d3r3 (task W-v9k, stage 3.5): --v9-draft3 --v9-draft3-rev 3 [--out DIR] -- draft 3 revision 3 (author order
+  of 2026-12-19, TASKS.md "Supplement v9 -- stage 3.5"): the committed revision-2 part results_v9d3r2 byte for byte plus
+  csv/S8_comparison_inputs.csv, the 27 inputs of the 17 comparisons D49-D52, D62, D63, D65, D66, D68, D85-D87,
+  D89-D93, written by v9d3r3_comparison_inputs from four source JSONs under data/SRP1/Results/P515S56/ (each hashed
+  against provenance.txt of the committed proposal JES_S8_reproducibility_proposal.zip before it is parsed; every label
+  asserted against its S7 row); compared with the proposal's CSV (data). Refused if the output exists.
 Exit: 0 every check holds; 3 a check failed (outputs written); 2 refused (nothing written).
 """
 import os
@@ -7313,6 +7319,329 @@ def main_v9_draft3r2(a):
 
 
 # ======================================================================================================================
+#  results_v9d3r3: supplement v9 DRAFT 3 REVISION 3 = stage 3.5 (--v9-draft3 --v9-draft3-rev 3, task W-v9k; author order
+#  of 2026-12-19, TASKS.md "Supplement v9 -- stage 3.5"). Built on the committed revision-2 part results_v9d3r2 (never
+#  overwritten): every file byte for byte (s5-s9.tex, the 17 CSVs, the nine figures) plus ONE new CSV,
+#  csv/S8_comparison_inputs.csv: the 27 additional inputs with which the 17 comparisons D49-D52, D62, D63, D65, D66,
+#  D68, D85-D87, D89-D93 can be recalculated from the data archive. The CSV is WRITTEN HERE from the source records
+#  (v9d3r3_comparison_inputs), never copied from the proposal: each source JSON is hashed against provenance.txt of the
+#  committed proposal JES_S8_reproducibility_proposal.zip BEFORE it is parsed, and every source label is asserted
+#  against its row of S7_evaluation_record.csv (pilot runs: stopping cycle k_star, the evaluation directory of the S7
+#  provenance and the per-cycle F at k_star / 175 / 300; scenario-set runs and repricing instances: F, I, credit, Q).
+#  The proposal's CSV is read as data only, to compare (row for row, value for value; bytes). Every number, class,
+#  identifier, .tex fragment and figure unchanged. Off by default (--v9-draft3 alone is revision 1). ZERO SOLVES.
+# ======================================================================================================================
+V9D3R3_OUT = os.path.join('manuscript_review', 'supplement_v9_build', 'parts', 'results_v9d3r3')
+V9D3R3_SRC = V9D3R2_OUT
+V9D3R3_TASK = 'W-v9k'
+V9D3R3_SRC_COMMITS = {'part': '6f686b23', 'draft': '8bb86797'}   # the committed revision 2 (W-v9j)
+V9D3R3_ORDER = ('author order of 2026-12-19 (TASKS.md, "Supplement v9 -- stage 3.5"): make the 17 S8 comparisons that '
+                'cannot be reconstructed from the data archive alone reproducible from it, with the committed proposal '
+                'JES_S8_reproducibility_proposal.zip (67ccd948); independently validate the 27 additional inputs against '
+                'the source records and verify all 100 comparisons against the resulting archive; keep the printed '
+                'supplement unchanged; preserve every number, class, identifier, manuscript reference and numbering; no '
+                'new optimization runs')
+V9D3R3_PROPOSAL = os.path.join('manuscript_review', 'supplement_v9_proposals', 'JES_S8_reproducibility_proposal.zip')
+V9D3R3_PROPOSAL_SHA = '77f0f562b67fe327cca1902f25fe07b54af6f8485e3871a1315d5db581676320'
+V9D3R3_PROPOSAL_COMMIT = '67ccd948'
+V9D3R3_CSV = 'S8_comparison_inputs.csv'
+V9D3R3_COLUMNS = ('evaluation', 'quantity', 'index', 'amount_EUR')
+V9D3R3_SRC_ROOT = os.path.join('data', 'SRP1', 'Results', 'P515S56')
+V9D3R3_PILOT = 'pilot_ev_v1_result_r2/pilot_result.json'
+V9D3R3_SP = 'sp2x_v1/compare_n7_three_run/sp_compare.json'
+V9D3R3_DR = 'discount_repricing_v1/discount_repricing.json'
+V9D3R3_TV = 'tv_repricing_v1/tv_repricing.json'
+V9D3R3_SP_RUNS = (('E64', 'x0'), ('E66', 'n5_y2030_p1_e4'))                    # scenario-set evaluations
+V9D3R3_SP_QUANTITIES = ('flexibility_cost_internal', 'generation_cost')
+V9D3R3_DR_RUNS = (('E14', 'x0'), ('E17', 'unit'), ('E23', 'n5'))                 # repricing instances
+V9D3R3_YEARS = ('2025', '2030', '2035')
+V9D3R3_PILOT_RUNS = (('E14', 'x0_i1'), ('E15', 'x0_i2'), ('E16', 'x0_i3'), ('E17', 'unit_i1'), ('E18', 'unit_i2'),
+                     ('E19', 'unit_i3'), ('E20', 'staged_i1'))
+V9D3R3_K_SET = 175
+V9D3R3_TV_RUNS = (('E23', 'n5_y2030_p1_e4', 1.0), ('E24', 'n5_y2030_p1.25_e4', 1.25))  # credit table check
+V9D3R3_COL_DESC = {
+    'evaluation': 'row of the evaluation record (E-number), as in S7_evaluation_record.csv and Table S9',
+    'quantity': 'quantity given in the row: flexibility_cost_internal, generation_cost, operating_cost_undiscounted or '
+                'pilot_planning_cost (defined below the column table)',
+    'index': 'horizon (the whole planning horizon), the first year of a five-year planning period (2025, 2030, 2035) or a '
+             'coordination cycle (pilot_planning_cost)',
+    'amount_EUR': 'amount of the quantity, EUR, full precision'}
+
+
+def v9d3r3_comparison_inputs(s7_rows, s7_prov_rows, expected_sha):
+    """The 27 rows of S8_comparison_inputs.csv from the source records (zero solves; JSON reads only).
+
+    s7_rows: the rows of S7_evaluation_record.csv (committed part); s7_prov_rows: their provenance rows (same order);
+    expected_sha: {relative path under V9D3R3_SRC_ROOT: sha256} from provenance.txt of the committed proposal. Each source
+    is hashed BEFORE it is parsed; on any mismatch nothing is parsed and no row is returned. Returns a dict: rows (dicts
+    with the four columns, amount as float), row_prov (one provenance dict per row), sources, mapping (evidence of every
+    label -> E-row assertion) and failures (empty when every assertion holds)."""
+    out = {'rows': None, 'row_prov': None, 'sources': {}, 'mapping': {}, 'failures': []}
+    fails = out['failures']
+    raw = {}
+    for rel in sorted(expected_sha):
+        path = os.path.join(V9D3R3_SRC_ROOT, rel)
+        b = open(path, 'rb').read()
+        h = hashlib.sha256(b).hexdigest()
+        out['sources'][rel] = {'path': path, 'sha256': h, 'expected_sha256': expected_sha[rel],
+                               'matches_provenance_txt': h == expected_sha[rel], 'bytes': len(b)}
+        if h != expected_sha[rel]:
+            fails.append(f'source {rel}: sha256 {h} != provenance.txt {expected_sha[rel]}')
+        raw[rel] = b
+    if set(expected_sha) != {V9D3R3_PILOT, V9D3R3_SP, V9D3R3_DR, V9D3R3_TV}:
+        fails.append(f'provenance.txt names {sorted(expected_sha)}, not the four expected sources')
+    if fails:
+        return out      # nothing parsed
+    pilot, spc, drp, tvr = (json.loads(raw[r].decode('utf-8')) for r in (V9D3R3_PILOT, V9D3R3_SP, V9D3R3_DR, V9D3R3_TV))
+    s7 = {r['row']: r for r in s7_rows}
+    s7p = {r['row']: p for r, p in zip(s7_rows, s7_prov_rows)}
+
+    def f7(e, k):
+        return float(s7[e][k]) if s7[e][k] != '' else 0.0
+
+    def eval_dir(e):
+        return os.path.dirname(s7p[e]['F_eur']['path'])
+    rows, row_prov = [], []
+
+    def add(e, q, idx, val, prov):
+        rows.append({'evaluation': e, 'quantity': q, 'index': idx, 'amount_EUR': float(val)})
+        row_prov.append({'evaluation': {'formula': prov['label_to_row']}, 'quantity': {'formula': 'constant'},
+                         'index': {'formula': prov.get('index', 'constant')},
+                         'amount_EUR': {k: v for k, v in prov.items() if k in ('path', 'sha256', 'key_path')}})
+    # ---- scenario-set components (E64, E66): label -> row by F, I, credit and Q of S7 ----------------------------------
+    lv = spc['levels']['SP']
+    mp = []
+    for e, lab in V9D3R3_SP_RUNS:
+        x = lv[lab]
+        ok = (x['F'] == f7(e, 'F_eur') and x['I'] == f7(e, 'I_eur') and x['TV'] == f7(e, 'C_salvage_eur') and
+              x['gross'] == f7(e, 'Q_eur') and s7[e]['model'] == 'Scenario set')
+        mp.append({'label': lab, 'row': e, 'F': x['F'], 'S7_F': f7(e, 'F_eur'), 'F_I_credit_Q_equal_exactly': ok})
+        if not ok:
+            fails.append(f'sp_compare {lab} -> {e}: F / I / credit / Q differ from S7 or not a scenario-set row')
+        for q in V9D3R3_SP_QUANTITIES:
+            add(e, q, 'horizon', x['components'][q],
+                {'path': os.path.join(V9D3R3_SRC_ROOT, V9D3R3_SP), 'sha256': out['sources'][V9D3R3_SP]['sha256'],
+                 'key_path': f'/levels/SP/{lab}/components/{q}',
+                 'label_to_row': f'scenario-set label {lab} = {e}: F, I, credit and Q of /levels/SP/{lab} = S7 exactly'})
+    out['mapping']['sp_compare'] = mp
+    # ---- undiscounted operating cost by planning period (E14, E17, E23) ------------------------------------------------
+    res = drp['result']
+    mp = []
+    for e, lab in V9D3R3_DR_RUNS:
+        inst, gate = res['instance'][lab], res['reproduction_gate']['per_plan'][lab]
+        g = res['undiscounted_inputs'][lab]['gross_undiscounted_per_year']
+        q2 = sum(g[y] / 1.02 ** (int(y) - 2025) for y in V9D3R3_YEARS)
+        ok = (inst['eval_dir'] == eval_dir(e) and gate['F_recorded_cost_breakdown'] == f7(e, 'F_eur') and
+              gate['I_recorded'] == f7(e, 'I_eur') and gate['TV_recorded'] == f7(e, 'C_salvage_eur') and
+              sorted(g) == list(V9D3R3_YEARS) and abs(q2 - f7(e, 'Q_eur')) <= 1e-5)
+        mp.append({'label': lab, 'row': e, 'eval_dir': inst['eval_dir'], 'S7_eval_dir': eval_dir(e),
+                   'F_recorded': gate['F_recorded_cost_breakdown'], 'S7_F': f7(e, 'F_eur'),
+                   'sum_Q_discounted_2pct_minus_S7_Q': q2 - f7(e, 'Q_eur'), 'ok': ok})
+        if not ok:
+            fails.append(f'discount_repricing {lab} -> {e}: evaluation directory, F, I, credit or Q at 2 % differ')
+        for y in V9D3R3_YEARS:
+            add(e, 'operating_cost_undiscounted', y, g[y],
+                {'path': os.path.join(V9D3R3_SRC_ROOT, V9D3R3_DR), 'sha256': out['sources'][V9D3R3_DR]['sha256'],
+                 'key_path': f'/result/undiscounted_inputs/{lab}/gross_undiscounted_per_year/{y}',
+                 'label_to_row': f'repricing instance {lab} = {e}: its evaluation directory = the S7 provenance\'s; F, '
+                                 f'I and credit of /result/reproduction_gate/per_plan/{lab} = S7 exactly'})
+    out['mapping']['discount_repricing'] = mp
+    # ---- pilot planning costs at k_star and 175 (E14-E20) --------------------------------------------------------------
+    mp = []
+    if pilot.get('K_EV') != V9D3R3_K_SET:
+        fails.append(f'pilot K_EV {pilot.get("K_EV")} != {V9D3R3_K_SET}')
+    for e, lab in V9D3R3_PILOT_RUNS:
+        r = pilot['runs'][lab]
+        d = eval_dir(e)
+        files_sha = s7p[e]['A_eur']['files_sha256']
+        pc_path, cb_path = os.path.join(d, 'per_cycle_record.jsonl'), os.path.join(d, 's56_cost_breakdown.json')
+        pc_b, cb_b = open(pc_path, 'rb').read(), open(cb_path, 'rb').read()
+        sha_ok = (hashlib.sha256(pc_b).hexdigest() == files_sha['per_cycle_record.jsonl'] and
+                  hashlib.sha256(cb_b).hexdigest() == files_sha['s56_cost_breakdown.json'])
+        inv = json.loads(cb_b.decode('utf-8'))['investment_cost_eur'] if sha_ok else None
+        fk = {}
+        if sha_ok:
+            for ln in pc_b.decode('utf-8').splitlines():
+                if ln.strip():
+                    c = json.loads(ln)
+                    fk[c['cycle']] = inv + c['gross_operational_cost'] - c['terminal_salvage_value']
+        ok = (sha_ok and r['c_star'] == int(s7[e]['k_star']) and os.path.basename(d).endswith('_' + lab) and
+              os.sep + 'pilot_ev_v1' + os.sep in d and s7[e]['role'].startswith('error-allowance pilot') and
+              (s7[e]['plan'] == 'no storage') == lab.startswith('x0_') and
+              fk.get(r['c_star']) == r['F_exit'] and fk.get(V9D3R3_K_SET) == r['F_set'] and
+              fk.get(300) == f7(e, 'F_eur'))
+        mp.append({'label': lab, 'row': e, 'c_star': r['c_star'], 'S7_k_star': s7[e]['k_star'], 'eval_dir': d,
+                   'per_cycle_and_cost_breakdown_sha256_equal_S7_provenance': sha_ok,
+                   'per_cycle_F_at_c_star_minus_F_exit': None if not sha_ok else fk[r['c_star']] - r['F_exit'],
+                   'per_cycle_F_at_175_minus_F_set': None if not sha_ok else fk[V9D3R3_K_SET] - r['F_set'],
+                   'per_cycle_F_at_300_minus_S7_F': None if not sha_ok else fk[300] - f7(e, 'F_eur'), 'ok': ok})
+        if not ok:
+            fails.append(f'pilot {lab} -> {e}: k_star, evaluation directory, role / plan or per-cycle F differ')
+        for k, key in ((r['c_star'], 'F_exit'), (V9D3R3_K_SET, 'F_set')):
+            add(e, 'pilot_planning_cost', str(k), r[key],
+                {'path': os.path.join(V9D3R3_SRC_ROOT, V9D3R3_PILOT), 'sha256': out['sources'][V9D3R3_PILOT]['sha256'],
+                 'key_path': f'/runs/{lab}/{key}',
+                 'index': f'/runs/{lab}/c_star' if key == 'F_exit' else f'K_EV ({V9D3R3_K_SET})',
+                 'label_to_row': f'pilot run {lab} = {e}: c_star = S7 k_star; its evaluation directory (S7 provenance) '
+                                 f'ends with {lab}; per-cycle F = I + gross - credit equals F_exit at c_star, F_set at '
+                                 f'{V9D3R3_K_SET} and S7 F at 300 exactly'})
+    pair_bad = []
+    for pr in pilot['pairs']:
+        a, b = (pilot['runs'][x] for x in pr['pair'].split(' - '))
+        if abs((a['F_exit'] - b['F_exit']) - pr['dF_exit']) > 1e-6 or abs((a['F_set'] - b['F_set']) - pr['dF_set']) > 1e-6:
+            pair_bad.append(pr['pair'])
+    if pair_bad or len(pilot['pairs']) != 15:
+        fails.append(f'pilot pairs: {len(pilot["pairs"])} pairs; F differences differ from dF in {pair_bad}')
+    out['mapping']['pilot'] = mp
+    out['mapping']['pilot_pairs'] = {'n': len(pilot['pairs']), 'pairs': [x['pair'] for x in pilot['pairs']],
+                                     'dF_reproduced_within_1e-6': not pair_bad}
+    # ---- the credit table (information for the README's credit formulas): E23 / E24 at 2x, settled ---------------------
+    lr = 5 / 15
+    conv = (f7('E24', 'I_eur') - f7('E23', 'I_eur')) / 0.25 * lr / 1.02 ** 10
+    tv_err = {}
+    for e, lab, power in V9D3R3_TV_RUNS:
+        hits = [x for x in tvr['per_evaluation_table'] if x['label'] == lab and x['depth'] == 'settled' and
+                x['multiplier'] == 2]
+        if len(hits) != 1:
+            fails.append(f'tv_repricing: {len(hits)} settled 2x rows for {lab}')
+            continue
+        x = hits[0]
+        b71, c_e = f7('E71', 'C_salvage_eur'), f7(e, 'C_salvage_eur')
+        want = {'i_product': c_e, 'ii_min': b71 / lr * min(lr, c_e / b71), 'iii_remaining_life': b71,
+                'iv_product_plus_converter': c_e + power * conv, 'v_remaining_life_plus_converter': b71 + power * conv}
+        tv_err[e] = {k: x['tv'][k] - v for k, v in want.items()}
+        tv_err[e]['F_i_product_minus_S7_F'] = x['F']['i_product'] - f7(e, 'F_eur')
+        if any(abs(v) > 1e-5 for v in tv_err[e].values()):
+            fails.append(f'tv_repricing {lab} -> {e}: a credit convention differs from the formula by more than 1e-5')
+    out['mapping']['credit_table'] = {'L': lr, 'K_1MVA': conv, 'errors': tv_err}
+    if len(rows) != 27 or len({(r['evaluation'], r['quantity'], r['index']) for r in rows}) != 27:
+        fails.append(f'{len(rows)} rows, not 27 unique keys')
+    out['rows'], out['row_prov'] = rows, row_prov
+    return out
+
+
+def main_v9_draft3r3(a):
+    import shutil
+    import zipfile
+    from copy import deepcopy
+    out = a.out or V9D3R3_OUT
+    if os.path.exists(out):
+        print(f'REFUSED: {out} exists; a results part is never overwritten; nothing written', flush=True)
+        return 2
+    print(f'git HEAD {subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}; '
+          f'v9 draft 3 revision 3 (stage 3.5); out {out}; source part {V9D3R3_SRC}', flush=True)
+    # ---- the revision-2 part: committed, clean, its own checks all held --------------------------------------------------
+    src_files = sorted(os.path.relpath(os.path.join(rr, f), V9D3R3_SRC) for rr, _d, fs in os.walk(V9D3R3_SRC) for f in fs)
+    dirty = [f for f in src_files if not _v9d2_committed_clean(os.path.join(V9D3R3_SRC, f))]
+    check('v9d3r3_source_committed_clean', f'every file of {V9D3R3_SRC} ({len(src_files)}) is committed and clean',
+          not dirty and len(src_files) == 33, {'dirty': dirty, 'n': len(src_files)})
+    prov0 = J(os.path.join(V9D3R3_SRC, 'provenance.json'))
+    chk0 = J(os.path.join(V9D3R3_SRC, 'checks.json'))
+    check('v9d3r3_source_checks_all_ok', f'{V9D3R3_SRC}/checks.json all_ok; provenance v9_draft3r2 of task '
+          f'{V9D3R2_TASK}; no revision-3 entry; no {V9D3R3_CSV}', chk0.get('all_ok') is True and
+          (prov0.get('v9_draft3r2') or {}).get('task') == V9D3R2_TASK and 'v9_draft3r3' not in prov0 and
+          V9D3R3_CSV not in (prov0.get('csv') or {}) and f'csv/{V9D3R3_CSV}' not in src_files,
+          {k: chk0.get(k) for k in ('n_checks', 'n_ok', 'all_ok')})
+    # ---- the proposal (data only): zip sha256, provenance.txt, the proposal's CSV for the comparison ------------------
+    zb = open(V9D3R3_PROPOSAL, 'rb').read()
+    zsha = hashlib.sha256(zb).hexdigest()
+    with zipfile.ZipFile(io.BytesIO(zb)) as z:
+        pmem = {n: z.read(n) for n in z.namelist()}
+    check('v9d3r3_proposal_sha256', f'{V9D3R3_PROPOSAL} sha256 = {V9D3R3_PROPOSAL_SHA} (committed {V9D3R3_PROPOSAL_COMMIT}); '
+          'clean', zsha == V9D3R3_PROPOSAL_SHA and _v9d2_committed_clean(V9D3R3_PROPOSAL),
+          {'sha256': zsha, 'members': sorted(pmem)})
+    expected = {}
+    for ln in pmem['provenance.txt'].decode('utf-8').splitlines():
+        if ln.strip():
+            h_, rel_ = ln.split(None, 1)
+            expected[rel_.strip()] = h_
+    # ---- the 27 inputs, from the source records ------------------------------------------------------------------------
+    s7b = open(os.path.join(V9D3R3_SRC, 'csv', 'S7_evaluation_record.csv'), 'rb').read()
+    s7_rows = list(csv.DictReader(io.StringIO(s7b.decode('utf-8'))))
+    s7_prov = prov0['csv']['S7_evaluation_record.csv']['rows']
+    ci = v9d3r3_comparison_inputs(s7_rows, s7_prov, expected)
+    check('v9d3r3_sources_hashed_before_read', 'the four source JSONs named in provenance.txt match its sha256 (checked '
+          'before parsing)', len(ci['sources']) == 4 and all(v['matches_provenance_txt'] for v in ci['sources'].values()),
+          ci['sources'])
+    check('v9d3r3_mapping_and_rows', 'every source label maps to its S7 row (pilot: k_star, evaluation directory, per-cycle '
+          'F at k_star / 175 / 300; scenario set: F, I, credit, Q; repricing: evaluation directory, F, I, credit, Q at '
+          '2 %); 15 pilot pairs reproduce dF; the credit table matches the five conventions within 1e-5 EUR; 27 unique '
+          'rows', not ci['failures'] and ci['rows'] is not None, ci['failures'])
+    if ci['rows'] is None:
+        print('REFUSED: the source records failed their checks; nothing written', flush=True)
+        return 3
+    # ---- write: every file of revision 2 byte for byte, then the new CSV ----------------------------------------------
+    os.makedirs(out)
+    for f in src_files:
+        if f in ('provenance.json', 'checks.json'):
+            continue
+        os.makedirs(os.path.dirname(os.path.join(out, f)) or out, exist_ok=True)
+        shutil.copyfile(os.path.join(V9D3R3_SRC, f), os.path.join(out, f))
+    same = [f for f in src_files if f not in ('provenance.json', 'checks.json') and
+            sha256_file(os.path.join(out, f)) == sha256_file(os.path.join(V9D3R3_SRC, f))]
+    check('v9d3r3_copied_byte_for_byte', 'every file of the revision-2 part except provenance.json and checks.json (the 17 '
+          'CSVs, the nine figures, s5-s9.tex) written byte for byte', len(same) == len(src_files) - 2 == 31)
+    PROV.clear()
+    PROV.update(deepcopy(prov0))
+    path = write_csv(out, V9D3R3_CSV, list(V9D3R3_COLUMNS), ci['rows'], ci['row_prov'], V9D3R3_COL_DESC)
+    nb = open(path, 'rb').read()
+    # ---- the written file against the proposal's CSV (data) -------------------------------------------------------------
+    pb = pmem[V9D3R3_CSV]
+    mine = list(csv.reader(io.StringIO(nb.decode('utf-8'))))
+    theirs = list(csv.reader(io.StringIO(pb.decode('utf-8'))))
+    rows_eq = len(mine) == len(theirs) and all(x[:3] == y[:3] for x, y in zip(mine[1:], theirs[1:])) and \
+        mine[0] == theirs[0]
+    vals_eq = rows_eq and all(float(x[3]) == float(y[3]) and x[3] == y[3] for x, y in zip(mine[1:], theirs[1:]))
+    crlf = pb.replace(b'\r\n', b'\n') == nb
+    cmp_ = {'proposal_sha256': hashlib.sha256(pb).hexdigest(), 'written_sha256': hashlib.sha256(nb).hexdigest(),
+            'header_and_keys_equal_row_for_row': rows_eq, 'values_equal_float_and_text': vals_eq,
+            'byte_identical': pb == nb, 'equal_after_crlf_to_lf': crlf,
+            'line_endings': {'proposal': 'CRLF' if b'\r\n' in pb else 'LF', 'written': 'CRLF' if b'\r\n' in nb else 'LF'}}
+    check('v9d3r3_equals_proposal_csv', f'{V9D3R3_CSV} = the proposal\'s, row for row and value for value (bytes: '
+          f'identical {pb == nb}; after CRLF -> LF {crlf})', rows_eq and vals_eq and crlf, cmp_)
+    check('v9d3r3_csv_conventions', f'{V9D3R3_CSV}: UTF-8, LF line endings, one header row, 27 data rows, amounts as the '
+          'shortest repr of the stored double', b'\r' not in nb and nb.endswith(b'\n') and len(mine) == 28 and
+          all(x[3] == repr(float(x[3])) for x in mine[1:]))
+    # ---- provenance and checks ------------------------------------------------------------------------------------------
+    PROV['schema'] = 'supplement_v9_draft3r3_results_provenance_v1'
+    PROV['csv'][V9D3R3_CSV]['sha256'] = hashlib.sha256(nb).hexdigest()
+    PROV['csv'][V9D3R3_CSV]['n_rows'] = len(mine) - 1
+    PROV['v9_draft3r3'] = {
+        'task': V9D3R3_TASK, 'rev': 3, 'stage': '3.5', 'order': V9D3R3_ORDER,
+        'source_part': {'dir': V9D3R3_SRC, 'rev': 2, 'task': V9D3R2_TASK, 'commit': V9D3R3_SRC_COMMITS['part'],
+                        'draft_commit': V9D3R3_SRC_COMMITS['draft'],
+                        'files_sha256': {f: sha256_file(os.path.join(V9D3R3_SRC, f)) for f in src_files}},
+        'proposal': {'path': V9D3R3_PROPOSAL, 'sha256': zsha, 'commit': V9D3R3_PROPOSAL_COMMIT,
+                     'members_sha256': {n: hashlib.sha256(b).hexdigest() for n, b in sorted(pmem.items())},
+                     'provenance_txt': expected,
+                     'use': 'data only: provenance.txt (the source hashes) and S8_comparison_inputs.csv (comparison); no '
+                            'proposal code imported or executed by this writer'},
+        'comparison_inputs': {'file': f'csv/{V9D3R3_CSV}', 'writer': 'supp6_results.py v9d3r3_comparison_inputs',
+                              'columns': list(V9D3R3_COLUMNS), 'n_rows': len(mine) - 1,
+                              'sources': ci['sources'], 'mapping': ci['mapping'], 'against_proposal': cmp_},
+        'unchanged_from_rev2': 'every number, class, D-identifier, .tex fragment (s5-s9.tex), figure and every other CSV'}
+    PROV['summary'] = dict(PROV.get('summary', {}), v9_draft3r3={'csv_added': [V9D3R3_CSV], 'csv_changed': [],
+                                                                 'tex_changed': []})
+    fails = GUARD.verify(0)
+    check('v9d3r3_guards', 'guards: 0 solves, 0 solver launches, pickle 0 / 0', not fails and
+          not any(PICKLE_COUNTS.values()), {'verify_0': fails, 'pickle': dict(PICKLE_COUNTS)})
+    with open(os.path.join(out, 'provenance.json'), 'x', encoding='utf-8') as fh:
+        json.dump(PROV, fh, indent=1, sort_keys=True, default=str)
+        fh.write('\n')
+    n_ok = sum(1 for c in CHECKS if c['ok'])
+    summary = {'source_part': V9D3R3_SRC, 'csv_added': V9D3R3_CSV, 'rows': len(mine) - 1, 'files_copied': len(same),
+               'csv_sha256': hashlib.sha256(nb).hexdigest(), 'against_proposal': cmp_}
+    with open(os.path.join(out, 'checks.json'), 'x', encoding='utf-8') as fh:
+        json.dump({'schema': 'supplement_v9_draft3r3_results_checks_v1', 'n_checks': len(CHECKS), 'n_ok': n_ok,
+                   'all_ok': n_ok == len(CHECKS), 'summary': summary, 'checks': CHECKS}, fh, indent=1, sort_keys=True,
+                  default=str)
+        fh.write('\n')
+    print(f'checks {n_ok}/{len(CHECKS)}', flush=True)
+    print(json.dumps(summary, indent=1, default=str), flush=True)
+    return 0 if n_ok == len(CHECKS) else 3
+
+
+# ======================================================================================================================
 #  main
 # ======================================================================================================================
 def main():
@@ -7356,10 +7685,12 @@ def main():
                          f'from the proposal JES_S9 (Planner corrections S3-C1, S3-C2) and the two hourly datasets '
                          f'{V9D3_ADN7} and {V9D3_TN}; into --out or {V9D3_OUT} (refused if it exists); excludes every '
                          f'other mode')
-    ap.add_argument('--v9-draft3-rev', type=int, choices=[1, 2], default=1,
+    ap.add_argument('--v9-draft3-rev', type=int, choices=[1, 2, 3], default=1,
                     help=f'with --v9-draft3: 1 (default) = results_v9d3 as committed (task W-v9d); 2 = revision 2 '
                          f'(task W-v9j: the S3-C4 sentence and the two S3-C5 replacements in s9.tex) on the committed '
-                         f'{V9D3_OUT} into {V9D3R2_OUT} or --out (refused if it exists)')
+                         f'{V9D3_OUT} into {V9D3R2_OUT} or --out (refused if it exists); 3 = revision 3 (task W-v9k, '
+                         f'stage 3.5: the new {V9D3R3_CSV} written from the source records) on the committed '
+                         f'{V9D3R2_OUT} into {V9D3R3_OUT} or --out (refused if it exists)')
     a = ap.parse_args()
     global NUM_HEAD, V8, V8D2, V8D3, V8D4, V8_FINAL, V8_FINAL_FULL, V8_LOCATION_STATUS, V8_DESC_PRICE
     if '--v9-draft3-rev' in sys.argv and not a.v9_draft3:
@@ -7373,6 +7704,8 @@ def main():
             return 2
         if a.v9_draft3_rev == 2:
             return main_v9_draft3r2(a)
+        if a.v9_draft3_rev == 3:
+            return main_v9_draft3r3(a)
         return main_v9_draft3(a)
     if (a.locmap or '--v9-draft2-rev' in sys.argv) and not a.v9_draft2:
         print('REFUSED: --locmap and --v9-draft2-rev need --v9-draft2; nothing written', flush=True)
