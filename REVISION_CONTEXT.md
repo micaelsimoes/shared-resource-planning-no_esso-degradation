@@ -61,6 +61,10 @@ for v8 reproducibility; no class changes (no same-plan |Δ| within 0.5 k€ of 1
 zip 3c42c8a2); author's numbering sentence (no reader-facing v8 reference); `written_in_paper` refreshed at 43f4a56 with new CSV column
 `paper_status` (reported 81 / derived 10 / supplement_only 9: D23–D26, D53–D57); D19 operands corrected to (E14 − E23)/I(E23)
 (+19.3087 %); no number or class changed. Open: three stale wordings, PDF numbering sentence, `v7_no` column.
+**Stage 2 accepted — revision 4 (`P5_15_S56_SUPPLEMENT_V9_STAGE2_COMPLETION_REPORT.md`, pushed):** `supplement_v9_draft2r4_43f4a56/`
+(PDF 33459c21, zip 13bf937b, 38 pp): README "…in the paper or in this supplement", `relative_pct` reduction convention (D2, D42, D43),
+D58–D60 "(comparison of the plans in Table C.1)", numbering sentence in S8 and README, `v7_no` removed (mapping internal). 17
+comparisons not reconstructible from the archive → final reproducibility review. Stage 3 (S9) active.
 **Cross-network figure (2026-12-13; `P5_15_S56_FIG_ADN7_REPORT.md`; W-fig5 `1115515c`, `ms_figures_v5/`):** E14 vs E23,
 summer 2030. Period 21: ESS −0.999 MW, TN generators at Pmin in both, ADN 5/9 imports unchanged, ADN 7 import +1.007 MW,
 downward −0.999 MW; period 8 discharge absorbed mainly by TN generation (−0.65 MW); midday charging met by lower imports of
