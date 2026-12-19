@@ -1,0 +1,161 @@
+{
+ "all_ok": true,
+ "checks": [
+  {
+   "check": "every file of manuscript_review/supplement_v9_build/parts/results_v9d3 (33) is committed and clean",
+   "detail": {
+    "dirty": [],
+    "n": 33
+   },
+   "id": "v9d3r2_source_committed_clean",
+   "ok": true
+  },
+  {
+   "check": "manuscript_review/supplement_v9_build/parts/results_v9d3/checks.json all_ok; provenance v9_draft3 of task W-v9d; no revision-2 entry",
+   "detail": {
+    "all_ok": true,
+    "n_checks": 44,
+    "n_ok": 44
+   },
+   "id": "v9d3r2_source_checks_all_ok",
+   "ok": true
+  },
+  {
+   "check": "S3-C4: the declared edit applied exactly once (anchor once in draft 3)",
+   "detail": 1,
+   "id": "v9d3r2_edit::S3-C4",
+   "ok": true
+  },
+  {
+   "check": "S3-C5a: the declared edit applied exactly once (anchor once in draft 3)",
+   "detail": 1,
+   "id": "v9d3r2_edit::S3-C5a",
+   "ok": true
+  },
+  {
+   "check": "S3-C5b: the declared edit applied exactly once (anchor once in draft 3)",
+   "detail": 1,
+   "id": "v9d3r2_edit::S3-C5b",
+   "ok": true
+  },
+  {
+   "check": "s9.tex = draft 3's s9.tex with exactly S3-C4, S3-C5a and S3-C5b (undoing them gives draft 3 byte for byte)",
+   "detail": null,
+   "id": "v9d3r2_s9_equals_draft3_plus_edits",
+   "ok": true
+  },
+  {
+   "check": "only two source lines change: line 9 (both \"available capacity\") and the line of the S3-C4 sentence; same line count",
+   "detail": {
+    "available_capacity_lines_draft3": [
+     9
+    ],
+    "changed_lines": [
+     9,
+     41
+    ]
+   },
+   "id": "v9d3r2_lines_changed",
+   "ok": true
+  },
+  {
+   "check": "S3-C4: the new sentence once; the draft-3 sentence and the parenthetical \"(Section~4.2 of the article)\" nowhere; \"Section~4.2 of the article\" twice in s9.tex (as in draft 3)",
+   "detail": null,
+   "id": "v9d3r2_c4_wording",
+   "ok": true
+  },
+  {
+   "check": "S3-C4: the LaTeX sentence, read with \"~\" as a space and \"--\" as an en dash, is the author's wording verbatim",
+   "detail": "On the representative summer day of 2030 discussed in Section 4.2 of the article, the unit discharges at approximately 1 MW during both 07:00\u201308:00 and 20:00\u201321:00.",
+   "id": "v9d3r2_c4_verbatim",
+   "ok": true
+  },
+  {
+   "check": "S3-C5: \"available capacity\" in no fragment s5-s9.tex and no CSV column description of the provenance; \"available energy\" twice in s9.tex (none in draft 3)",
+   "detail": {},
+   "id": "v9d3r2_c5_wording",
+   "ok": true
+  },
+  {
+   "check": "every number token of s9.tex unchanged (same multiset as draft 3)",
+   "detail": {
+    "only_draft3": [],
+    "only_rev2": []
+   },
+   "id": "v9d3r2_numbers_unchanged",
+   "ok": true
+  },
+  {
+   "check": "the \\label and \\ref sequence of s9.tex unchanged",
+   "detail": null,
+   "id": "v9d3r2_labels_refs_unchanged",
+   "ok": true
+  },
+  {
+   "check": "S3-C3: the quoted wording of every dropped caption fact is found in the new s9.tex (one quote follows S3-C5)",
+   "detail": {
+    "bad": [],
+    "updated": [
+     "dashed lines = 10 % and 90 % of the available energy of each planning period"
+    ]
+   },
+   "id": "v9d3r2_c3_dropped_facts",
+   "ok": true
+  },
+  {
+   "check": "main.tex at 43f4a56: Section 4.2 \"Shared ESS Investment and Operational Benefits\" mentions \"the representative summer day of 2030\"",
+   "detail": {
+    "lines": [
+     1402,
+     1408
+    ],
+    "section": [
+     "4.2",
+     "Shared ESS Investment and Operational Benefits",
+     1358,
+     1434
+    ]
+   },
+   "id": "v9d3r2_ms_4_2_summer_day",
+   "ok": true
+  },
+  {
+   "check": "every file of draft 3's part except s9.tex, provenance.json and checks.json (the 17 CSVs, the nine figures, s5-s8.tex) written byte for byte",
+   "detail": null,
+   "id": "v9d3r2_copied_byte_for_byte",
+   "ok": true
+  },
+  {
+   "check": "guards: 0 solves, 0 solver launches, pickle 0 / 0",
+   "detail": {
+    "pickle": {
+     "load": 0,
+     "loads": 0
+    },
+    "verify_0": []
+   },
+   "id": "v9d3r2_guards",
+   "ok": true
+  }
+ ],
+ "n_checks": 16,
+ "n_ok": 16,
+ "schema": "supplement_v9_draft3r2_results_checks_v1",
+ "summary": {
+  "files_copied": 30,
+  "lines_changed": [
+   9,
+   41
+  ],
+  "s9_edits": [
+   "S3-C4",
+   "S3-C5a",
+   "S3-C5b"
+  ],
+  "s9_sha256": {
+   "draft3": "0e8fb50591fb7e904e48fb41c7291f00913aa537ba652f6599576f0fe004908e",
+   "rev2": "659ae4ded829badef5d4e5f4ae01d0300ce2692a2c7176fcd6feb3a1aaa3839a"
+  },
+  "source_part": "manuscript_review/supplement_v9_build/parts/results_v9d3"
+ }
+}
