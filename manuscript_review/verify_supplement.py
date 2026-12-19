@@ -3097,6 +3097,159 @@ V9D2_CENTRAL_UNITS = {'year': '', 'season': '', 'scenario_count': '', 'flexibili
                       'coordination_cycles': '', 'discounted_block_weight': '', 'discounted_difference_EUR': 'EUR'}
 V9D2_ENV = re.compile(r'\\begin\{table\}\[htbp\]\n.*?\\end\{table\}|\\begin\{longtable\}.*?\\end\{longtable\}', re.S)
 V9D2_FRAGS = ('s5.tex', 's6.tex', 's7.tex', 's8.tex')
+# ---- revision 2 (--v9-draft2-rev 2, the default; task W-v9e): the declared changes against revision 1, written HERE
+# from the task (not read from the writer): the audited map with the author rulings of 2026-12-19, the author's D71
+# exception, the Planner corrections C4-C8, the column operating_cost_weight; plus the boundary checks of the task.
+V9D2R2_LOCMAP = os.path.join(MR, 'supplement_v9_build', 's12_location_map_draft2_final.csv')
+V9D2R2_AUDITED = os.path.join(MR, 'supplement_v9_s12_location_audit_43f4a56', 's12_location_map_draft2_audited.csv')
+V9D2R2_AUDITED_SHA = 'e893f664e8664c7730eee9b1592956aa885e4ea30deb9d1760e2ad6f9930cc68'   # committed in 7e9d72c2
+# S12 reference form = candidate B {\let\bfseries\relax\ref{label}} (Planner ruling on the W-v9e review, TASKS 93b00e14).
+V9D2R2_REF = '{\\let\\bfseries\\relax\\ref{%s}}'
+V9D2R2_TEX_OVERRIDES = {**{f'D{i}': 'Table~' + V9D2R2_REF % 'tab:supp-savings-period-season' + '; Tables~6, C.2'
+                           for i in (23, 24, 25, 26)},
+                        **{f'D{i}': 'Supporting data (Table~' + V9D2R2_REF % 'tab:supp-record-costs' + ')'
+                           for i in range(53, 58)},
+                        **{f'D{i}': '4.5, App.~B.2, Table~B.1' for i in (69, 70, 71)}}
+V9D2R2_REF_NUMBERS = {'tab:supp-savings-period-season': 'S13', 'tab:supp-record-costs': 'S9'}
+V9D2R2_D71_OTHER = {'per_day_eur': {'Spring': -0.12454068881925195, 'Summer': 0.01614972235984169,
+                                    'Autumn': 0.001042967283865437, 'Winter': 0.010822696815012023}}
+V9D2R2_D71_WRITTEN = ('0.12', '-0.125; never exceeded 0.13')
+V9D2R2_D71_PRINTED = {'-0.125': ('tab:central_cost_check', 'Spring 2025 & 139\\,122.530 & 139\\,122.406 & $-0.125$'),
+                      'never exceeded 0.13': ('Section 4.5', 'never exceeded 0.13~\\euro{}')}
+V9D2R2_C = (
+    ('C4', 's5.tex', '\\texttt{S5\\_centralized\\_cost\\_check.csv}', 'S5\\_centralized\\_cost\\_check.csv'),
+    ('C5', 's5.tex', 'The two warm starts for independent dispatch have the same displayed cost.',
+     'The three starts for independent dispatch have the same displayed cost.'),
+    ('C6', 's5.tex', '13.901\\,\\%', '13.9\\,\\%'),
+    ('C7', 's5.tex', 'Multiplying the daily differences by the respective discounted block weights gives 16.709~\\euro{} '
+                     'and 114.740~\\euro{} (D69 and D70).',
+     'Multiplying the daily differences by the operating-cost weights $w_{y,d}=Y_yD_d(1+r)^{-(y-y_0)}$ of the two days '
+     '(455 for winter 2025 and 373.258 for summer 2035) gives 16.709~\\euro{} and 114.740~\\euro{} (D69 and D70).'),
+    ('C8', 's8.tex', 'Differences with magnitudes from 7 to 13~k\\euro{}, inclusive, remain unresolved, as do comparisons '
+                     'that fail an applicable check.',
+     'Differences with magnitudes from 7 to 13~k\\euro{}, inclusive, remain unresolved, as do larger differences that '
+     'fail an applicable check.'))
+V9D2R2_WEIGHT = ('discounted_block_weight', 'operating_cost_weight')
+V9D2R2_R, V9D2R2_BAND = 10000.0, 3000.0     # R and the reporting margin of App. A.5 (main.tex l. 2243 at 43f4a56)
+# W-v9f (TASKS 93b00e14), written HERE from the task: the strict same-plan boundary of the author ruling of 2026-12-19
+# (resolved iff |d| > R + 3 kEUR, V <= R/4, limits met; exactly 13 kEUR unresolved), in the six S8 notes, the S9
+# sentence, the README and the provenance; the D-number order wording; the CSV tilde style of D23-D26 and D53-D57.
+V9D2R2_RULE = ('resolved iff |difference| > R + 3 kEUR (i.e. outside the inclusive reporting margin), V <= R/4 and the '
+               'limits met')
+V9D2R2_NOTES = {
+    **{k: ('same plan under two aging settings: resolved = |difference| >= R + 3 kEUR with V <= R/4 and the limits '
+           'met; percentage of the operating savings without aging',
+           f'same plan under two aging settings: {V9D2R2_RULE}; percentage of the operating savings without aging')
+       for k in ('D2', 'D42', 'D43')},
+    **{k: ('same plan under two aging settings: resolved = |difference| >= R with V <= R/4 and the limits met; '
+           'percentage relative to the value without aging',
+           f'same plan under two aging settings: {V9D2R2_RULE}; percentage relative to the value without aging')
+       for k in ('D44', 'D96', 'D97')}}
+V9D2R2_CSV_LOC = {**{f'D{i}': 'Table~S13; Tables~6, C.2' for i in (23, 24, 25, 26)},
+                  **{f'D{i}': 'Supporting data (Table~S9)' for i in range(53, 58)}}
+V9D2R2_S9_EDIT = ('A comparison of the same plan under two settings is resolved when $|\\Delta| \\ge R + 3$~k\\euro{}, ',
+                  'A comparison of the same plan under two settings is resolved when $|\\Delta| > R + 3$~k\\euro{}, ')
+V9D2R2_ORDER = ('numbered as in Supplement v8 (D1, D2, ...); the order follows v8, not the order of first appearance in '
+                'the revised article')
+V9D2R2_README = (     # (old line or text, new) in the README of draft 1 -> draft 2
+    ('Every difference reported in the paper, in order of first appearance: operands, value from the records, '
+     'resolution terms and class.',
+     'Every difference reported in the paper: operands, value from the records, resolution terms and class; '
+     f'{V9D2R2_ORDER}.'),
+    ('| `no` |  | comparison number (D1, D2, ...), in order of first appearance in the paper |',
+     f'| `no` |  | comparison number, {V9D2R2_ORDER} |'),
+    ('| `class` |  | resolved: \\|difference\\| >= R + 3 kEUR with V <= R/4 and the evaluation limits met; else not '
+     'significant |',
+     '| `class` |  | resolved: \\|difference\\| > R + 3 kEUR (i.e. outside the inclusive reporting margin) with V <= R/4 '
+     'and the evaluation limits met; else not significant |'))
+V9D2R2_PROV_STRICT = {    # provenance of the results part: path -> the strict / v8-order text (every element of '*')
+    'csv/S8_pairwise_comparisons.csv/columns/no': f'comparison number, {V9D2R2_ORDER}',
+    'csv/S8_pairwise_comparisons.csv/rows/*/no/formula': f'row number, {V9D2R2_ORDER}',
+    'csv/S9_aging_selected_plan_pairs.csv/columns/class':
+        'resolved: |difference| > R + 3 kEUR (i.e. outside the inclusive reporting margin) with V <= R/4 and the '
+        'evaluation limits met; else not significant',
+    'csv/S9_aging_selected_plan_pairs.csv/rows/*/class/formula': V9D2R2_RULE,
+    'formulas/class_step': 'same plan under two settings: resolved iff |difference| > R + 3000 (outside the inclusive '
+                           'reporting margin ||difference| - R| <= 3000), V <= R/4, limits met'}
+
+
+def v9_rule_strict(d, v, limits):
+    """The v9 same-plan rule (author ruling 2026-12-19), written here independently of the writer: resolved iff
+    |d| > R + 3 kEUR, V <= R/4 and the limits met; else unresolved if |d| >= R - 3 kEUR; else indistinguishable."""
+    if abs(d) > V9D2R2_R + V9D2R2_BAND and v <= V9D2R2_R / 4 and limits:
+        return 'resolved'
+    return 'unresolved' if abs(d) >= V9D2R2_R - V9D2R2_BAND else 'indistinguishable'
+
+
+def v8_rule_historical(d, v, limits):
+    """The historical v8 same-plan rule (>=; v8_step_class of supp6_results, retained for v8), for comparison only."""
+    if abs(d) >= V9D2R2_R + V9D2R2_BAND and v <= V9D2R2_R / 4 and limits:
+        return 'resolved'
+    return 'unresolved' if abs(d) >= V9D2R2_R - V9D2R2_BAND else 'indistinguishable'
+
+
+def v9d2r2_rule_rows(r8rows, s9pairs, s7rows):
+    """Every S8 row D1-D100 and every Table S16 pair under both rules: (d, V (inf if none), limits of the E operands).
+    Returns the rows, the twelve same-plan comparisons and the rows where the rules differ."""
+    s7 = {r['row']: r for r in s7rows}
+    out = []
+    for r in r8rows:
+        es = sorted(set(re.findall(r'E\d+', r['operands'])))
+        d, v = float(r['difference']), float(r['V_pair_eur']) if r['V_pair_eur'] else float('inf')
+        lim = all(s7[e]['gates_passed'] == '5/5' for e in es)
+        out.append({'no': r['no'], 'difference': d, 'V': v, 'limits': lim, 'same_plan': 'same plan' in r['note'],
+                    'recorded': r['class'], 'v9': v9_rule_strict(d, v, lim), 'v8': v8_rule_historical(d, v, lim)})
+    for p in s9pairs:
+        d, v = float(p['difference_eur']), float(p['V_pair_eur'])
+        lim = all(s7[e]['gates_passed'] == '5/5' for e in (p['first'], p['second']))
+        out.append({'no': f"S16: {p['pair']}", 'difference': d, 'V': v, 'limits': lim, 'same_plan': True,
+                    'recorded': p['class'], 'v9': v9_rule_strict(d, v, lim), 'v8': v8_rule_historical(d, v, lim)})
+    txt = {'resolved': 'resolved'}
+    same = [x for x in out if x['same_plan']]
+    return {'rows': out, 'same_plan': same, 'rules_differ': [x['no'] for x in out if x['v9'] != x['v8']],
+            'same_plan_class_mismatch': [x['no'] for x in same if
+                                         txt.get(x['v9'], f'not significant ({x["v9"]})') != x['recorded']]}
+
+
+def v9d2r2_apply(texts, edits):
+    out, n = dict(texts), {}
+    for cid, f, old, new in edits:
+        n[cid] = out[f].count(old)
+        out[f] = out[f].replace(old, new)
+    return out, n
+
+
+def v9d2r2_boundaries(r8rows, s9pairs, s7rows):
+    """Task item 4: (a) no same-plan comparison (S8 rows noted "same plan", Table S16 pairs) with |d| within 0.5 kEUR of
+    R + 3 kEUR = 13 kEUR (so the strict v9 rule and the historical >= of v8 agree on every class);
+    (b) C8: no expected-profile pair with |dF| < 7 kEUR (R - 3 kEUR) fails an applicable check (V <= R/4,
+    A(x) + A(x') <= R/2, the five limits of both evaluations)."""
+    s7 = {r['row']: r for r in s7rows}
+    same = [(r['no'], float(r['difference'])) for r in r8rows if 'same plan' in r['note']] + \
+           [(f"S16: {p['pair']}", float(p['difference_eur'])) for p in s9pairs]
+    near = [x for x in same if abs(abs(x[1]) - (V9D2R2_R + V9D2R2_BAND)) <= 500.0]
+    small = []
+    for r in r8rows:
+        if r['model'] != 'expected-profile' or r['difference_unit'] != 'EUR' or r['class'] == 'not classified' or \
+                not r['V_pair_eur'] or abs(float(r['difference'])) >= V9D2R2_R - V9D2R2_BAND:
+            continue
+        es = re.findall(r'E\d+', r['operands'])
+        fails = [k for k, ok in (('V', float(r['V_pair_eur']) <= V9D2R2_R / 4),
+                                 ('A', float(r['A_sum_eur'] or 0) <= V9D2R2_R / 2),
+                                 ('limits', all(s7[e]['gates_passed'] == '5/5' for e in es))) if not ok]
+        small.append({'no': r['no'], 'difference': float(r['difference']), 'V': float(r['V_pair_eur']),
+                      'A_sum': r['A_sum_eur'], 'operands': es, 'class': r['class'], 'fails': fails})
+    for p in s9pairs:
+        if abs(float(p['difference_eur'])) < V9D2R2_R - V9D2R2_BAND:
+            a_sum = sum(float(s7[e]['A_eur']) for e in (p['first'], p['second']))
+            fails = [k for k, ok in (('V', float(p['V_pair_eur']) <= V9D2R2_R / 4), ('A', a_sum <= V9D2R2_R / 2),
+                                     ('limits', all(s7[e]['gates_passed'] == '5/5' for e in (p['first'], p['second']))))
+                     if not ok]
+            small.append({'no': f"S16: {p['pair']}", 'difference': float(p['difference_eur']),
+                          'V': float(p['V_pair_eur']), 'A_sum': a_sum, 'operands': [p['first'], p['second']],
+                          'class': p['class'], 'fails': fails})
+    return {'same_plan': same, 'same_plan_min_abs': min(abs(x[1]) for x in same), 'same_plan_near_13k': near,
+            'small_expected_profile_pairs': small, 'small_failing': [x for x in small if x['fails']]}
 
 
 def v9d2_balanced(t, i):
@@ -3176,10 +3329,11 @@ def v9d2_central_expected():
 V9D2_TOL = {'diff_abs_eur_day': 1e-8, 'coordinated_rel': 1e-12, 'relative_rel': 1e-6}
 
 
-def v9d2_central_compare(rc, rows_c):
+def v9d2_central_compare(rc, rows_c, wcol='discounted_block_weight'):
     """CSV rows against the recomputed rows. Exact (float equality) for the single-realization rows and every
     centralized cost; for the nine-scenario coordinated cost, difference and relative difference, which are computed
-    here by another route (Q_b of the terminal cycle rather than C_central + e_b), within V9D2_TOL."""
+    here by another route (Q_b of the terminal cycle rather than C_central + e_b), within V9D2_TOL. wcol: the name of
+    the weight column (revision 2: operating_cost_weight)."""
     bad = []
     for r, e in zip(rc, rows_c):
         got = {k: float(r[k]) for k in ('centralized_EUR_day', 'coordinated_EUR_day',
@@ -3201,11 +3355,11 @@ def v9d2_central_compare(rc, rows_c):
             bad.append([r['season'], r['year'], 'key'])
         if e['scenario_count'] == 1:
             if abs(e['diff'] + e['archived_diff']) > 1e-8 or r['coordination_cycles'] or \
-                    r['discounted_block_weight'] or r['discounted_difference_EUR']:
+                    r[wcol] or r['discounted_difference_EUR']:
                 bad.append([r['season'], r['year'], 'single-realization sign or blanks'])
         else:
             if float(r['discounted_difference_EUR']) != e['e_b'] or int(r['coordination_cycles']) != e['cycle'] or \
-                    float(r['discounted_block_weight']) != e['w_b'] or e['series_last_cycle'] != e['cycle'] or \
+                    float(r[wcol]) != e['w_b'] or e['series_last_cycle'] != e['cycle'] or \
                     e['series_last_e_b'] != e['e_b'] or e['calibrated'] is not True or \
                     abs(e['w_b'] - e['w_formula']) > 1e-9 or abs(e['diff'] * e['w_b'] - e['e_b']) > 1e-6:
                 bad.append([r['season'], r['year'], 'nine-scenario terms'])
@@ -3222,8 +3376,10 @@ def main_v9_draft2(args):
     if os.path.exists(out_json):
         _log(f'refused: {out_json} exists (never overwritten)')
         return 1
-    res = {'stage': 'P5.15 S56 W-v9b: supplement v9 draft 2 verifier (zero solves)',
-           'supplement_dir': os.path.relpath(sdir, REPO) if sdir.startswith(REPO + os.sep) else sdir}
+    rev = args.v9_draft2_rev
+    res = {'stage': 'P5.15 S56 W-v9b: supplement v9 draft 2 verifier (zero solves)' if rev == 1 else
+           'P5.15 S56 W-v9e: supplement v9 draft 2 (revision 2) verifier (zero solves)',
+           'supplement_dir': os.path.relpath(sdir, REPO) if sdir.startswith(REPO + os.sep) else sdir, 'rev': rev}
     # ---- X0 identity --------------------------------------------------------------------------------------------------
     rec = json.load(open(os.path.join(sdir, V9D2_RECORD), encoding='utf-8'))
     zb = open(os.path.join(sdir, rec['zip']['name']), 'rb').read()
@@ -3261,6 +3417,8 @@ def main_v9_draft2(args):
         f'{v9i.get("draft")} stage {v9i.get("stage")} at {v9i.get("manuscript_rev")}; predecessor v8 zip '
         f'{pred.get("zip_sha256", "")[:8]} PDF {pred.get("pdf_sha256", "")[:8]} = the committed v8 files; draft 1 zip '
         f'{d1rec["zip"]["sha256"][:8]} = the committed draft 1; generator guards 0 / 0')
+    _ok(v9i.get('rev', 1) == rev and (rev == 1 or v9i.get('task') == 'W-v9e'),
+        f'X0 revision: the record is revision {v9i.get("rev", 1)}, the verifier checks revision {rev}')
     res['X0'] = {'zip': rec['zip']['name'], 'zip_sha256': _sha(zb), 'pdf_sha256': rec['pdf']['sha256'],
                  'pdf_pages': rec['pdf']['pages'], 'files_bad': files_bad, 'record_checks': rec.get('n_checks'),
                  'predecessor': pred, 'draft_1': v9i.get('draft_1'), 'parts': rec['parts']['dirs']}
@@ -3278,31 +3436,89 @@ def main_v9_draft2(args):
     h8, r8, _ = read_csv(v8mem[V9D2_S8])
     h9, r9, w9 = read_csv(mem[V9D2_S8])
     cell_diff = [(a['no'], c) for a, b in zip(r8, r9) for c in h8 if a[c] != b[c]]
-    with open(os.path.join(REPO, V9D2_LOCMAP), encoding='utf-8', newline='') as h:
+    with open(os.path.join(REPO, V9D2_LOCMAP if rev == 1 else V9D2R2_LOCMAP), encoding='utf-8', newline='') as h:
         lm = list(csv.DictReader(h))
+    a9_ = v9_aux(open(os.path.join(sdir, 'logs', 'supplement.aux'), 'rb').read())
     pzb = open(os.path.join(REPO, V9D2_PROPOSAL), 'rb').read()
     with zipfile.ZipFile(io.BytesIO(pzb)) as z:
         pmem = {n: z.read(n) for n in z.namelist()}
     member_sha = _sha(pmem['S8_location_map.csv'])
-    loc_ok = ([x['no'] for x in lm] == [r['no'] for r in r9] and
-              all(x['location_v8'] == a['where_in_paper'] and x['location'] == b['where_in_paper']
-                  for x, a, b in zip(lm, r8, r9)) and
-              {x['source_sha256'] for x in lm} == {member_sha} and
-              {x['source'] for x in lm} == {f'{V9D2_PROPOSAL}:S8_location_map.csv'})
     n_loc = sum(a['where_in_paper'] != b['where_in_paper'] for a, b in zip(r8, r9))
-    _ok(h8 == h9 and len(r8) == len(r9) == 100 and set(w9) == {len(h9)} and
-        {c for _, c in cell_diff} == {'where_in_paper'} and loc_ok and _sha(pzb) == V9D2_PROPOSAL_SHA,
-        f'X1 (F1) {V9D2_S8}: same header and 100 rows; only where_in_paper differs ({n_loc} cells); every cell = the '
-        f'map {V9D2_LOCMAP} (location_v8 = v8, location = draft 2; source = the proposal member, sha256 '
-        f'{member_sha[:8]})')
+    if rev == 1:
+        loc_ok = ([x['no'] for x in lm] == [r['no'] for r in r9] and
+                  all(x['location_v8'] == a['where_in_paper'] and x['location'] == b['where_in_paper']
+                      for x, a, b in zip(lm, r8, r9)) and
+                  {x['source_sha256'] for x in lm} == {member_sha} and
+                  {x['source'] for x in lm} == {f'{V9D2_PROPOSAL}:S8_location_map.csv'})
+        _ok(h8 == h9 and len(r8) == len(r9) == 100 and set(w9) == {len(h9)} and
+            {c for _, c in cell_diff} == {'where_in_paper'} and loc_ok and _sha(pzb) == V9D2_PROPOSAL_SHA,
+            f'X1 (F1) {V9D2_S8}: same header and 100 rows; only where_in_paper differs ({n_loc} cells); every cell = '
+            f'the map {V9D2_LOCMAP} (location_v8 = v8, location = draft 2; source = the proposal member, sha256 '
+            f'{member_sha[:8]})')
+    else:
+        # the map, derived here independently: the audited map + the task's overrides; CSV = the LaTeX cell with every
+        # Table~\ref{label} written "Table S<n>", n from THIS draft's .aux (= the declared S13, S9)
+        aud_b = open(os.path.join(REPO, V9D2R2_AUDITED), 'rb').read()
+        aud = {x['id']: x for x in csv.DictReader(io.StringIO(aud_b.decode('utf-8')))}
+
+        def conv(t):     # the CSV tilde style (Planner ruling, TASKS 93b00e14)
+            return re.sub(r'Table~\{\\let\\bfseries\\relax\\ref\{([^}]+)\}\}',
+                          lambda m: 'Table~' + a9_[m.group(1)][0], t)
+        want_tex = {k: V9D2R2_TEX_OVERRIDES.get(k, aud[k]['audited_tex']) for k in aud}
+        map_bad = [x['no'] for x, a, b in zip(lm, r8, r9) if not (
+            x['location_v8'] == a['where_in_paper'] == aud[x['no']]['v8_tex'] and
+            x['location_audited'] == aud[x['no']]['audited_tex'] and x['location'] == want_tex[x['no']] and
+            x['location_csv'] == conv(want_tex[x['no']]) == b['where_in_paper'] and '\\ref' not in b['where_in_paper']
+            and b['where_in_paper'] == V9D2R2_CSV_LOC.get(x['no'], b['where_in_paper']) and
+            x['source'] == os.path.relpath(os.path.join(REPO, V9D2R2_AUDITED), REPO) and
+            x['source_sha256'] == V9D2R2_AUDITED_SHA)]
+        ref_nums = {k: a9_.get(k, (None,))[0] for k in V9D2R2_REF_NUMBERS}
+        _ok(_sha(aud_b) == V9D2R2_AUDITED_SHA and [x['no'] for x in lm] == [r['no'] for r in r9] and not map_bad and
+            ref_nums == V9D2R2_REF_NUMBERS and
+            sum(want_tex[k] != aud[k]['audited_tex'] for k in aud) == len(V9D2R2_TEX_OVERRIDES) == 12,
+            f'X1 (F1) map {V9D2R2_LOCMAP}: location_v8 = v8 = the audited map\'s v8_tex; location = the audited map '
+            f'(sha256 {V9D2R2_AUDITED_SHA[:8]}) except the 12 author rulings (D23-D26, D53-D57, D69-D71); location_csv '
+            f'= the draft-2 CSV = location with Table~\\ref written by the .aux of this draft {ref_nums}, in the tilde '
+            f'style of the Planner ruling (D23-D26 "Table~S13; Tables~6, C.2", D53-D57 "Supporting data (Table~S9)"); '
+            f'bad {map_bad}')
+        other = sorted((a['no'], c, a[c], b[c]) for a, b in zip(r8, r9) for c in h8 if a[c] != b[c] and
+                       c != 'where_in_paper')
+        d71_9 = [b for b in r9 if b['no'] == 'D71'][0]
+        d71_8 = [a for a in r8 if a['no'] == 'D71'][0]
+        o9, o8 = json.loads(d71_9['other_terms']), json.loads(d71_8['other_terms'])
+        notes_ok = all(dict((a['no'], (a['note'], b['note'])) for a, b in zip(r8, r9))[k] == v
+                       for k, v in V9D2R2_NOTES.items())
+        _ok(h8 == h9 and len(r8) == len(r9) == 100 and set(w9) == {len(h9)} and
+            [(x[0], x[1]) for x in other] == sorted([('D71', 'other_terms'), ('D71', 'written_in_paper')] +
+                                                    [(k, 'note') for k in V9D2R2_NOTES]) and notes_ok and
+            o9 == V9D2R2_D71_OTHER and all(o9['per_day_eur'][d] == -v for d, v in o8['per_day_eur'].items()) and
+            list(o8) == list(o9) == ['per_day_eur'] and
+            (d71_8['written_in_paper'], d71_9['written_in_paper']) == V9D2R2_D71_WRITTEN and
+            d71_9['difference'] == d71_8['difference'] == repr(max(abs(v) for v in o9['per_day_eur'].values())),
+            f'X1 (F1) {V9D2_S8}: same header and 100 rows; where_in_paper differs in {n_loc} cells (the map); besides '
+            f'it exactly the two declared D71 cells (author exception 2026-12-19) and the six same-plan notes in the '
+            f'strict form (author ruling 2026-12-19; notes = the declared texts: {notes_ok}): '
+            + '; '.join(f'{n} {c}: {u!r} -> {v!r}' for n, c, u, v in other)
+            + f'; difference unchanged {d71_9["difference"]} = max |per_day_eur|')
+        res['X1_D71_exception'] = {'cells': [list(x) for x in other], 'other_terms_v8': o8, 'other_terms': o9}
     fig9 = {f: _sha(b) for f, b in v9_files(os.path.join(sdir, 'figures')).items()}
     fig8 = {f: _sha(b) for f, b in v9_files(os.path.join(REPO, V9D1_V8_DIR, 'figures')).items()}
     _ok(fig9 == fig8 and len(fig9) == 21, f'X1 (F1) the {len(fig9)} figure files = v8\'s (sha256)')
     same = {f: [_sha(open(os.path.join(sdir, f), 'rb').read()), _sha(open(os.path.join(REPO, src, f), 'rb').read())]
             for f, src in (('s9.tex', V9D1_V8_DIR), ('s1.tex', V9D1_DIR), ('s2.tex', V9D1_DIR), ('s3.tex', V9D1_DIR),
                            ('s4.tex', V9D1_DIR), ('supplement.tex', V9D1_DIR))}
-    _ok(all(a == b for a, b in same.values()), f'X1 (F1) s9.tex = v8; s1-s4.tex and supplement.tex = draft 1 '
-                                                f'{[f for f, (a, b) in same.items() if a != b]}')
+    if rev == 1:
+        _ok(all(a == b for a, b in same.values()), f'X1 (F1) s9.tex = v8; s1-s4.tex and supplement.tex = draft 1 '
+                                                    f'{[f for f, (a, b) in same.items() if a != b]}')
+    else:   # s9.tex: v8's with the one declared edit (the strict same-plan rule), nothing else
+        s9_9 = open(os.path.join(sdir, 's9.tex'), encoding='utf-8').read()
+        s9_8 = open(os.path.join(REPO, V9D1_V8_DIR, 's9.tex'), encoding='utf-8').read()
+        s9_ok = s9_8.count(V9D2R2_S9_EDIT[0]) == 1 and s9_8.replace(*V9D2R2_S9_EDIT) == s9_9 and 'ge R + 3' not in s9_9
+        same['s9.tex'].append('v8 with the declared edit' if s9_ok else 'MISMATCH')
+        _ok(s9_ok and all(a == b for f, (a, b, *_x) in same.items() if f != 's9.tex'),
+            f'X1 (F1) s9.tex = v8\'s with exactly the declared edit (strict same-plan rule: "\\ge R + 3" -> "> R + 3", '
+            f'author ruling 2026-12-19) {s9_ok}; s1-s4.tex and supplement.tex = draft 1 '
+            f'{[f for f, (a, b, *_x) in same.items() if a != b and f != "s9.tex"]}')
     res['X1_F1'] = {'csv_differ': differ, 's8_cells_changed': n_loc, 's8_columns_changed': sorted({c for _, c in
                                                                                                     cell_diff}),
                     'figures_equal_v8': fig9 == fig8, 'files_equal': same,
@@ -3357,6 +3573,14 @@ def main_v9_draft2(args):
                    str(sum(r['class'] == 'worse' for r in h6)): 'worse, 0.5x'},
         's7.tex': {str(len(s7r)): 'rows of the evaluation record'},
         's8.tex': {'10': 'R = 10 kEUR', '13': 'R + 3 kEUR (the margin of A.5)'}}
+    if rev == 2:    # C6, C7: the increase in % to one decimal; the operating-cost weights (calibration record)
+        src['s5.tex'][f'{(float(ind["Q_eur"]) - coord) / coord * 100:.1f}'] = 'independent - coordinated, % of ' \
+                                                                                'coordinated (S5 CSV), C6'
+        for e in nine:
+            w = e['w_b']
+            src['s5.tex'][f'{w:.0f}' if w == round(w) else f'{w:.3f}'] = f'w_b of {e["year"]} {e["season"]} ' \
+                                                                        f'(calibration record), C7'
+        src['s5.tex']['1'] = 'the 1 of (1 + r) in the weight formula w_{y,d} = Y_y D_d (1 + r)^-(y - y_0), C7'
     newnum = {f: sorted({x for x in v9d2_prose_numbers(t9[f]) if x not in set(v9d2_prose_numbers(t8[f])) |
                          set(re.findall(r'(?<![\w.])-?\d+(?:\.\d+)?', t8[f].replace('\\,', '')))}) for f in V9D2_FRAGS}
     _ok(all(sorted(src[f]) == newnum[f] for f in V9D2_FRAGS) and len(s7r) == 73,
@@ -3365,7 +3589,7 @@ def main_v9_draft2(args):
     res['X3_new_prose_numbers'] = {'found': newnum, 'sources': src}
     # ---- X4: S5_centralized_cost_check.csv and Table B.1, recomputed from the records --------------------------------
     hc, rc, wc = read_csv(mem[V9D2_CENTRAL])
-    bad = v9d2_central_compare(rc, rows_c)
+    bad = v9d2_central_compare(rc, rows_c, V9D2R2_WEIGHT[0] if rev == 1 else V9D2R2_WEIGHT[1])
     d69, d70, d71 = (float(sv[k]['difference']) for k in ('D69', 'D70', 'D71'))
     _ok(not bad and len(rc) == 6 and set(wc) == {len(hc)} and d69 == nine[0]['e_b'] and d70 == nine[1]['e_b'] and
         d71 == max(abs(r['diff']) for r in single) and
@@ -3396,20 +3620,55 @@ def main_v9_draft2(args):
     _ok(len(printed) == 6 and n_b1 == 24 and all(x['key'] for x in b1),
         f'X4 Table B.1 of main.tex at {V9D2_REV}: {n_b1} of 24 printed entries = the recomputed rows, rounded as '
         f'printed {[x["row"] for x in b1 if x["equal"] != 4]}')
+    if rev == 2:    # the D71 written_in_paper items, each where it is printed in main.tex at 43f4a56
+        i45 = ms.index('Computational Performance and Comparison with Centralized AC-OP')
+        s45 = ms[i45:ms.index('\\subsection', i45)]
+        hits71 = {'-0.125': V9D2R2_D71_PRINTED['-0.125'][1] in body,
+                  'never exceeded 0.13': V9D2R2_D71_PRINTED['never exceeded 0.13'][1] in s45 and
+                  ms.count(V9D2R2_D71_PRINTED['never exceeded 0.13'][1]) == 1}
+        _ok(all(hits71.values()) and
+            [x.strip() for x in V9D2R2_D71_WRITTEN[1].split(';')] == list(V9D2R2_D71_PRINTED),
+            f'X4 D71 written_in_paper "{V9D2R2_D71_WRITTEN[1]}": each item printed at its place in main.tex at '
+            f'{V9D2_REV} (Table B.1 Spring 2025 difference; Section 4.5 bound) {hits71}')
+        res['X4_d71_written'] = hits71
     res['X4_central'] = {'records_sha256': src_sha, 'rows_recomputed': rows_c, 'mismatches': bad,
                          'table_b1': b1, 'main_tex_sha256': _sha(ms.encode('utf-8'))}
     # ---- X5 wording = the proposal; titles -------------------------------------------------------------------------
     prop = {n: pmem[n].decode('utf-8') for n in V9D2_FRAGS}
-    wdiff = {f: list(difflib.unified_diff(prop[f].splitlines(), t9[f].splitlines(), f'proposal/{f}',
-                                          f'v9_draft2/{f}', lineterm='')) for f in V9D2_FRAGS}
     titles = {s: re.search(r'\\section\{([^}]*)\}', t9[f]).group(1) for s, f in zip(V9D2_TITLES, V9D2_FRAGS)}
-    _ok(all(t9[f] == prop[f] for f in V9D2_FRAGS) and all(titles[s] == b for s, (_a, b) in V9D2_TITLES.items()),
-        f'X5 wording: s5-s8.tex = the proposal\'s fragments byte for byte (zip sha256 {_sha(pzb)[:8]}); residual '
-        f'{ {f: len(d) for f, d in wdiff.items()} }; titles {titles}')
+    if rev == 1:
+        wdiff = {f: list(difflib.unified_diff(prop[f].splitlines(), t9[f].splitlines(), f'proposal/{f}',
+                                              f'v9_draft2/{f}', lineterm='')) for f in V9D2_FRAGS}
+        _ok(all(t9[f] == prop[f] for f in V9D2_FRAGS) and all(titles[s] == b for s, (_a, b) in V9D2_TITLES.items()),
+            f'X5 wording: s5-s8.tex = the proposal\'s fragments byte for byte (zip sha256 {_sha(pzb)[:8]}); residual '
+            f'{ {f: len(d) for f, d in wdiff.items()} }; titles {titles}')
+    else:   # the proposal + C4-C8 (the task's texts, each exactly once) + the Table S12 cells of the map
+        want, c_n = v9d2r2_apply(prop, V9D2R2_C)
+        wl = want['s8.tex'].split('\n')
+        locs = {x['no']: x['location'] for x in lm}
+        for k, ln in enumerate(wl):
+            m = re.match(r'(D\d+) & ', ln)
+            if m and ln.endswith(' \\\\'):
+                wl[k] = ln[:-3].rpartition(' & ')[0] + ' & ' + locs[m.group(1)] + ' \\\\'
+        want['s8.tex'] = '\n'.join(wl)
+        wdiff = {f: list(difflib.unified_diff(want[f].splitlines(), t9[f].splitlines(), f'proposal+C4-C8+map/{f}',
+                                              f'v9_draft2/{f}', lineterm='')) for f in V9D2_FRAGS}
+        res['X5_diff_proposal_to_draft2'] = {f: list(difflib.unified_diff(
+            prop[f].splitlines(), t9[f].splitlines(), f'proposal/{f}', f'v9_draft2/{f}', lineterm='', n=0))
+            for f in V9D2_FRAGS}
+        _ok(all(v == 1 for v in c_n.values()) and all(t9[f] == want[f] for f in V9D2_FRAGS) and
+            all(titles[s] == b for s, (_a, b) in V9D2_TITLES.items()) and
+            not any('\\texttt' in t9[f] for f in V9D2_FRAGS),
+            f'X5 wording: s5-s8.tex = the proposal\'s fragments (zip sha256 {_sha(pzb)[:8]}) + C4-C8 (occurrences '
+            f'{c_n}) + the Table S12 cells of the map; residual diff lines '
+            f'{ {f: len(d) for f, d in wdiff.items()} }: {[ln for d in wdiff.values() for ln in d][:20]}; titles {titles}')
     pcsv = pmem[V9D2_CENTRAL]
-    _ok(pcsv.replace(b'\r\n', b'\n') == mem[V9D2_CENTRAL],
-        f'X5 {V9D2_CENTRAL} = the proposal\'s prepare.py output with LF line ends (information: built from the records, '
-        f'not copied)')
+    if rev == 2:
+        pcsv = pcsv.replace(V9D2R2_WEIGHT[0].encode(), V9D2R2_WEIGHT[1].encode())
+    _ok(pcsv.replace(b'\r\n', b'\n') == mem[V9D2_CENTRAL] and pmem[V9D2_CENTRAL].count(V9D2R2_WEIGHT[0].encode()) == 1,
+        f'X5 {V9D2_CENTRAL} = the proposal\'s prepare.py output with LF line ends' +
+        (' and the column discounted_block_weight named operating_cost_weight (C7; values unchanged)' if rev == 2 else '')
+        + ' (information: built from the records, not copied)')
     res['X5_wording'] = {'proposal_zip_sha256': _sha(pzb), 'residual': wdiff, 'titles': titles}
     # ---- X6 README: draft 1's README with exactly the declared edits, plus the new file's row and section --------------
     rd1, rd2 = d1mem['README.md'].decode('utf-8'), mem['README.md'].decode('utf-8')
@@ -3418,8 +3677,9 @@ def main_v9_draft2(args):
         for pat in (f'| {s} {a} |', f'Section {s} ({a})'):
             edits.append([pat, rebuilt.count(pat)])
             rebuilt = rebuilt.replace(pat, pat.replace(a, b))
-    for a, b in (V9D2_S5_CONV, (f'| `where_in_paper` |  | {V9D2_LOC_DESC[0]} |',
-                                f'| `where_in_paper` |  | {V9D2_LOC_DESC[1]} |')):
+    once = (V9D2_S5_CONV, (f'| `where_in_paper` |  | {V9D2_LOC_DESC[0]} |',
+                           f'| `where_in_paper` |  | {V9D2_LOC_DESC[1]} |')) + (V9D2R2_README if rev == 2 else ())
+    for a, b in once:
         edits.append([a[:60], rebuilt.count(a)])
         rebuilt = rebuilt.replace(a, b)
     lines = rd2.split('\n')
@@ -3430,13 +3690,17 @@ def main_v9_draft2(args):
     stripped = '\n'.join(ln for k, ln in enumerate(lines) if k not in row and not (sec and nxt and
                                                                                    sec[0] <= k < nxt[0]))
     unit_rows = {m.group(1): m.group(2) for ln in block for m in [re.match(r'^\| `([^`]+)` \| ([^|]*) \|', ln)] if m}
-    _ok(rebuilt == stripped and all(c == 1 for _, c in edits[-2:]) and all(c >= 1 for _, c in edits) and
+    _ok(rebuilt == stripped and all(c == 1 for _, c in edits[-len(once):]) and all(c >= 1 for _, c in edits) and
         len(row) == 1 and '| 6 | 11 | none (data only) |' in lines[row[0]] and
-        unit_rows == {k: v.strip() for k, v in V9D2_CENTRAL_UNITS.items()} and list(unit_rows) == hc and
+        unit_rows == {(V9D2R2_WEIGHT[1] if rev == 2 and k == V9D2R2_WEIGHT[0] else k): v.strip()
+                      for k, v in V9D2_CENTRAL_UNITS.items()} and list(unit_rows) == hc and
         any('Table B.1' in ln for ln in block),
         f'X6 README.md = draft 1\'s with exactly the declared edits (four section titles, the S5 convention, the '
-        f'where_in_paper description) {edits}, plus one Files row and one column section for {V9D2_CENTRAL} '
-        f'(6 rows, 11 columns, units {unit_rows})')
+        f'where_in_paper description' + (', the S8 file and no-column descriptions (numbered as in v8, not in order of '
+                                         'first appearance), the S9 pairs class rule in the strict form'
+                                         if rev == 2 else '') +
+        f') {edits}, plus one Files row and one column section for {V9D2_CENTRAL} (6 rows, 11 columns, units '
+        f'{unit_rows})')
     res['X6_readme'] = {'edits': edits, 'new_block': block, 'readme_diff_draft1_to_draft2': list(
         difflib.unified_diff(rd1.splitlines(), rd2.splitlines(), 'v9_draft1/README.md', 'v9_draft2/README.md',
                              lineterm='', n=0))}
@@ -3461,6 +3725,86 @@ def main_v9_draft2(args):
         f'{len(c9["warning_lines"])}, overfull {c9["overfull_pt"]}, underfull {c9["underfull"]} (v8 {c8["underfull"]}); '
         f'pages {rec["pdf"]["pages"]} (v8 {v8rec["pdf"]["pages"]}); tectonic cache '
         f'{c9.get("TECTONIC_CACHE_DIR", "default")}')
+    if rev == 2:
+        _ok('TECTONIC_CACHE_DIR' not in c9 and '--only-cached' in c9['command'],
+            f'X7 canonical toolchain: no TECTONIC_CACHE_DIR recorded (the canonical cache), --only-cached; '
+            f'{rec["pdf"]["pages"]} pages (v8 {v8rec["pdf"]["pages"]}, draft 1 {d1rec["pdf"]["pages"]})')
+        _, s9p, _ = read_csv(mem['S9_aging_selected_plan_pairs.csv'])
+        bd = v9d2r2_boundaries(r9, s9p, s7r)
+        _ok(not bd['same_plan_near_13k'] and len(bd['same_plan']) == 12,
+            f'X8 (task 4a) no same-plan comparison within 0.5 kEUR of 13 kEUR (the strict v9 rule and the historical '
+            f'>= of v8 change no class): {len(bd["same_plan"])} same-plan differences (S8 rows noted '
+            f'"same plan", Table S16 pairs), min |d| {bd["same_plan_min_abs"]:.2f} EUR; within the band '
+            f'{bd["same_plan_near_13k"]}')
+        _ok(not bd['small_failing'] and bd['small_expected_profile_pairs'] and
+            all(x['class'] == 'not significant (indistinguishable)' for x in bd['small_expected_profile_pairs']),
+            f'X8 (task 4b, C8) no expected-profile pair with |dF| < 7 kEUR fails a check (V <= R/4, A sum <= R/2, '
+            f'limits 5/5): ' + '; '.join(f'{x["no"]} {x["difference"]:.1f} V {x["V"]:.1f} -> {x["class"]}'
+                                         for x in bd['small_expected_profile_pairs']))
+        res['X8_boundaries'] = bd
+        # ---- X9 (W-v9f): the strict same-plan boundary (author ruling 2026-12-19) ---------------------------------------
+        pts = [(13000.0, 100.0, True, 'unresolved'), (13000.01, 100.0, True, 'resolved'),
+               (12999.99, 100.0, True, 'unresolved'), (7000.0, 100.0, True, 'unresolved'),
+               (6999.99, 100.0, True, 'indistinguishable'), (14000.0, 2500.01, True, 'unresolved'),
+               (14000.0, 2500.0, True, 'resolved'), (14000.0, 100.0, False, 'unresolved')]
+        pts += [(-d, v, lim, c) for d, v, lim, c in pts]
+        bnd = [{'d': d, 'V': v, 'limits': lim, 'expected': c, 'v9': v9_rule_strict(d, v, lim),
+                'v8_historical': v8_rule_historical(d, v, lim)} for d, v, lim, c in pts]
+        _ok(all(x['v9'] == x['expected'] for x in bnd) and
+            [x['v8_historical'] for x in bnd if abs(x['d']) == 13000.0] == ['resolved', 'resolved'],
+            'X9 boundary points of the v9 rule (resolved iff |d| > 13 kEUR, V <= R/4, limits met): '
+            + '; '.join(f'{x["d"]:+.2f} V {x["V"]} lim {x["limits"]} -> {x["v9"]}' for x in bnd)
+            + ' (historical v8 >= rule at |d| = 13 kEUR: resolved, the recorded v8 behaviour, not a failure)')
+        rr = v9d2r2_rule_rows(r9, s9p, s7r)
+        _ok(len(rr['rows']) == 106 and [x['no'] for x in rr['rows'][:100]] == [f'D{i}' for i in range(1, 101)] and
+            not rr['rules_differ'] and len(rr['same_plan']) == 12 and not rr['same_plan_class_mismatch'] and
+            not any(abs(x['difference']) in (V9D2R2_R + V9D2R2_BAND, V9D2R2_R - V9D2R2_BAND) for x in rr['rows']),
+            f'X9 no class change: every S8 row D1-D100 and every Table S16 pair ({len(rr["rows"])}) gets the same class '
+            f'under the strict v9 rule as under the historical v8 rule (differ: {rr["rules_differ"]}); the '
+            f'{len(rr["same_plan"])} same-plan comparisons: strict class = the class in the draft (mismatch '
+            f'{rr["same_plan_class_mismatch"]}); no |d| equals 13 or 7 kEUR')
+        res['X9_strict_boundary'] = {'points': bnd, 'same_plan': rr['same_plan'], 'rules_differ': rr['rules_differ'],
+                                     'rows_compared': len(rr['rows'])}
+        # the provenance of the results part and the record state the strict rule and the v8 order (v8 texts kept only
+        # as recorded old values: keys "v8", subtrees strict_same_plan_boundary / d71_exception)
+        rpart = (v9i.get('parts') or {}).get('results') or ''
+        rprov = json.load(open(os.path.join(REPO, rpart, 'provenance.json'), encoding='utf-8'))
+
+        def _walk(o, pth=''):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k not in ('v8', 'strict_same_plan_boundary', 'd71_exception'):
+                        yield from _walk(v, f'{pth}/{k}')
+            elif isinstance(o, list):
+                for i, v in enumerate(o):
+                    yield from _walk(v, f'{pth}/{i}')
+            elif isinstance(o, str):
+                yield pth, o
+        stale = [(pth, s) for o in (rprov, rec) for pth, s in _walk(o) if re.search(
+            r'\|difference\| >= R|in order of first appearance', s)]
+        pv_bad = []
+        for where, want_s in V9D2R2_PROV_STRICT.items():
+            nodes = [rprov]
+            for k in where.split('/')[:-1]:
+                nodes = [x for n in nodes for x in (n if k == '*' else [n[k]])]
+            pv_bad += [where for n in nodes if n.get(where.split('/')[-1]) != want_s]
+        r9_notes = {r['no']: r['note'] for r in r9}
+        _ok(not stale and not pv_bad and all(r9_notes[k] == v[1] for k, v in V9D2R2_NOTES.items()),
+            f'X9 metadata: the results part provenance ({rpart}) states the strict rule and the v8 order at the '
+            f'{len(V9D2R2_PROV_STRICT)} declared paths (bad {pv_bad}); no "|difference| >= R" or "in order of first '
+            f'appearance" left in the provenance or the record outside the recorded v8 values ({len(stale)}: '
+            f'{stale[:3]}); the six S8 notes strict')
+        # the aux check: every \ref in Table S12 resolves, in this draft's .aux, to the intended number
+        _e, _c, l12 = v9d2_tables(t9['s8.tex'])
+        s12_refs = sorted({lb for v in l12.values() for lb in re.findall(r'\\ref\{([^}]+)\}', v)})
+        s12_rows = sorted((k for k, v in l12.items() if '\\ref' in v), key=lambda k: int(k[1:]))
+        _ok(s12_refs == sorted(V9D2R2_REF_NUMBERS) and all(a9_[lb][0] == n for lb, n in V9D2R2_REF_NUMBERS.items()) and
+            s12_rows == sorted(V9D2R2_CSV_LOC, key=lambda k: int(k[1:])) and
+            all(l12[k] == V9D2R2_TEX_OVERRIDES[k] for k in s12_rows),
+            f'X9 aux: the \\ref of Table S12 ({len(s12_rows)} rows {s12_rows[0]}-{s12_rows[-1]}) resolve in this draft\'s '
+            f'.aux to the intended numbers { {lb: a9_[lb][0] for lb in s12_refs} } (expected {V9D2R2_REF_NUMBERS}); '
+            f'form {V9D2R2_REF % "label"}')
+        res['X9_aux'] = {'labels': {lb: list(a9_[lb]) for lb in s12_refs}, 'rows': s12_rows}
     res['X7'] = {'aux_labels': len(a9), 'number_differences': num_diff, 'page_changes_v8_to_v9': pages,
                  'counts': cnt, 'compile': c9, 'pages': [v8rec['pdf']['pages'], rec['pdf']['pages']]}
     # ---- negative controls, in memory only --------------------------------------------------------------------------
@@ -3469,7 +3813,10 @@ def main_v9_draft2(args):
     r9b[19]['class'] = 'unresolved' if r9b[19]['class'] != 'unresolved' else 'worse'
     ctl.append({'control': 'X1: the class of D20 altered in the S8 CSV',
                 'caught_exactly': sorted({(a['no'], c) for a, b in zip(r8, r9b) for c in h8 if a[c] != b[c]} -
-                                         {(a['no'], 'where_in_paper') for a in r8}) == [('D20', 'class')]})
+                                         {(a['no'], 'where_in_paper') for a in r8} -
+                                         ({('D71', 'other_terms'), ('D71', 'written_in_paper')} |
+                                          {(k, 'note') for k in V9D2R2_NOTES} if rev == 2 else set()))
+                == [('D20', 'class')]})
     bad8 = t9['s8.tex'].replace('& $-$182.4 &', '& $-$182.5 &', 1)
     ctl.append({'control': 'X2: one Delta cell of Table S12 altered',
                 'caught_exactly': bad8 != t9['s8.tex'] and v9d2_tables(bad8)[0] != v9d2_tables(t8['s8.tex'])[0]})
@@ -3483,13 +3830,51 @@ def main_v9_draft2(args):
         rcb = copy.deepcopy(rc)
         x = float(rcb[k_row][k_col])
         rcb[k_row][k_col] = repr(math.nextafter(x, math.inf) if k_row == 0 else x + 1e-6)
-        got = v9d2_central_compare(rcb, rows_c)
+        got = v9d2_central_compare(rcb, rows_c, V9D2R2_WEIGHT[0] if rev == 1 else V9D2R2_WEIGHT[1])
         ctl.append({'control': f'X4: {k_col} of row {k_row + 1} moved ' + ('by one ulp' if k_row == 0 else
                                                                             'by 1e-6 EUR/day'),
                     'caught_exactly': [g[:3] for g in got] == [[rc[k_row]['season'], rc[k_row]['year'], k_col]]})
     bad6 = t9['s6.tex'].replace('Investment Screening', 'Investment screening', 1)
     ctl.append({'control': 'X5: one word of s6.tex altered',
-                'caught_exactly': [f for f in V9D2_FRAGS if ({**t9, 's6.tex': bad6})[f] != prop[f]] == ['s6.tex']})
+                'caught_exactly': [f for f in V9D2_FRAGS if ({**t9, 's6.tex': bad6})[f] != (prop if rev == 1 else
+                                                                                           want)[f]] == ['s6.tex']})
+    if rev == 2:
+        r9c = copy.deepcopy(r9)
+        r9c[70]['difference'] = repr(float(r9c[70]['difference']) + 1e-9)
+        ctl.append({'control': 'X1: a third D71 cell (difference) altered beside the two declared ones',
+                    'caught_exactly': sorted((a['no'], c) for a, b in zip(r8, r9c) for c in h8 if a[c] != b[c] and
+                                             c != 'where_in_paper' and c != 'note') ==
+                    [('D71', 'difference'), ('D71', 'other_terms'), ('D71', 'written_in_paper')]})
+        bad5c = t9['s5.tex'].replace('The three starts', 'The two warm starts', 1)
+        ctl.append({'control': 'X5: correction C5 reverted in s5.tex',
+                    'caught_exactly': [f for f in V9D2_FRAGS if ({**t9, 's5.tex': bad5c})[f] != want[f]] == ['s5.tex']})
+        bd_c = v9d2r2_boundaries([dict(r, difference=repr(-12800.0)) if r['no'] == 'D96' else r for r in r9], s9p, s7r)
+        ctl.append({'control': 'X8: a same-plan difference moved to 12.8 kEUR',
+                    'caught_exactly': [x[0] for x in bd_c['same_plan_near_13k']] == ['D96']})
+        bd_c = v9d2r2_boundaries([dict(r, V_pair_eur='2600.0') if r['no'] == 'D58' else r for r in r9], s9p, s7r)
+        ctl.append({'control': 'X8: V of D58 (|dF| 1.19 kEUR) moved above R/4',
+                    'caught_exactly': [x['no'] for x in bd_c['small_failing']] == ['D58']})
+        syn = (v9_rule_strict(13000.0, 100.0, True), v8_rule_historical(13000.0, 100.0, True))
+        ctl.append({'control': 'X9: a synthetic same-plan row with |d| = 13,000 EUR, V 100, limits met: the strict and '
+                               'the historical rule differ (unresolved vs resolved)',
+                    'caught_exactly': syn == ('unresolved', 'resolved')})
+        rr_c = v9d2r2_rule_rows([dict(r, difference=repr(13000.0)) if r['no'] == 'D96' else r for r in r9], s9p, s7r)
+        ctl.append({'control': 'X9: D96 moved to exactly 13,000 EUR: the rules differ on D96 only and its strict class '
+                               '(unresolved) no longer matches the recorded class',
+                    'caught_exactly': rr_c['rules_differ'] == ['D96'] and rr_c['same_plan_class_mismatch'] == ['D96']})
+        n_c = {r['no']: r['note'] for r in r9}
+        n_c['D44'] = V9D2R2_NOTES['D44'][0]
+        ctl.append({'control': 'X9: the note of D44 reverted to the v8 text (">= R")',
+                    'caught_exactly': [k for k, v in V9D2R2_NOTES.items() if n_c[k] != v[1]] == ['D44']})
+        bad12 = t9['s8.tex'].replace('\\relax\\ref{tab:supp-record-costs}', '\\relax\\ref{tab:supp-record-terms}', 1)
+        _e, _c, l12c = v9d2_tables(bad12)
+        ctl.append({'control': 'X9: one Table S12 \\ref pointed at another label (Table S10)',
+                    'caught_exactly': sorted({lb for v in l12c.values() for lb in re.findall(r'\\ref\{([^}]+)\}', v)})
+                    != sorted(V9D2R2_REF_NUMBERS) and a9_['tab:supp-record-terms'][0] != 'S9'})
+        s9c = open(os.path.join(sdir, 's9.tex'), encoding='utf-8').read().replace(*V9D2R2_S9_EDIT[::-1])
+        s9_8c = open(os.path.join(REPO, V9D1_V8_DIR, 's9.tex'), encoding='utf-8').read()
+        ctl.append({'control': 'X1: s9.tex with the v8 sentence (">=") instead of the strict one',
+                    'caught_exactly': s9_8c.replace(*V9D2R2_S9_EDIT) != s9c})
     _ok(all(c['caught_exactly'] for c in ctl), f'negative controls: {[(c["control"], c["caught_exactly"]) for c in ctl]}')
     res['controls'] = ctl
     # ---- guards -------------------------------------------------------------------------------------------------------
@@ -3534,8 +3919,15 @@ def main():
                          f'identity, F1 files and table cells, new prose numbers from their sources, the centralized '
                          f'check and Table B.1 recomputed from the records, wording = proposal, README, numbering, '
                          f'compile); --supplement-dir defaults to {V9D2_DIR}')
+    ap.add_argument('--v9-draft2-rev', type=int, choices=[1, 2], default=2,
+                    help='with --v9-draft2: 2 (default, tasks W-v9e/W-v9f: audited map + author rulings, D71 exception, '
+                         'corrections C4-C8, boundary checks X8, the strict same-plan boundary, metadata and S12 aux '
+                         'checks X9) or 1 (the W-v9b configuration: proposal map and wording)')
     args = ap.parse_args()
     global V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS, V8D_RESULT
+    if '--v9-draft2-rev' in sys.argv and not args.v9_draft2:
+        _log('refused: --v9-draft2-rev needs --v9-draft2')
+        return 1
     if args.v9_draft2:
         if args.v8_draft or args.v8_draft2 or args.v8_draft3 or args.v8_draft4 or args.v8_final or args.v9_draft1:
             _log('refused: --v9-draft2 excludes the --v8-* modes and --v9-draft1')

@@ -124,6 +124,12 @@ beside another copy of itself. Run it attached with both streams captured:
     ``--out-dir DIR --results-part PART`` assembles in scratch on a scratch results part. Launch:
     /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u manuscript_review/gen_supplement.py \\
         --v9-draft2-at 43f4a56 > <evidence>/logs/gen_v9_draft2.stdout.log 2> <evidence>/logs/gen_v9_draft2.stderr.log
+    Revision 2 (P5.15 S56 W-v9e; --v9-draft2-rev 2, the default): the same command on results_v8 as committed
+    (supp6_results.py --v9-draft2 --v9-draft2-rev 2: map s12_location_map_draft2_final.csv, the D71 exception, the
+    corrections C4-C8), V_ASSEMBLY['9-draft2r2']; the canonical build refuses TECTONIC_CACHE_DIR (canonical cache).
+    --v9-draft2-rev 1 (W-v9b, scratch only: --out-dir --results-part) reproduces the proposal-map draft. W-v9f (TASKS
+    93b00e14): S12 form {\\let\\bfseries\\relax\\ref{label}}, CSV tilde style, the strict same-plan boundary (S9 sentence,
+    notes, provenance) and the S8 order wording (V9D2R2_FILE_TEXT); output manuscript_review/supplement_v9_draft2_43f4a56/.
   ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
     again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
     reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
@@ -1799,6 +1805,38 @@ V_ASSEMBLY['9-draft2'] = dict(
     same_files_label='v9 draft 2: every figure file and s9.tex byte-identical to the predecessor\'s (v8)',
     same_files_as_record=((V9D1_RECORD, r's[1-4]\.tex|supplement\.tex',
                            'v9 draft 2: s1-s4.tex and supplement.tex byte-identical to draft 1\'s'),))
+# revision 2 of draft 2 (P5.15 S56 W-v9e, --v9-draft2-rev 2, the default): the same assembly on results_v8 as committed
+# (supp6_results.py --v9-draft2 --v9-draft2-rev 2: the map s12_location_map_draft2_final.csv = the audited map of W-v9c
+# with the author rulings of 2026-12-19, the author's D71 exception, the Planner corrections C4-C8, the column
+# operating_cost_weight). Revision 1 (W-v9b, the proposal's map and wording) stays reproducible into scratch only.
+# W-v9f (TASKS 93b00e14): the S8 file description no longer says "in order of first appearance" (false at 43f4a56: 14
+# inversions; Planner ruling), and s9.tex carries one declared edit (the same-plan rule in the strict form, author
+# ruling 2026-12-19), so only the figure files are compared with v8 byte for byte here (s9.tex: checked by the results
+# part, v9d2r2_s9_strict_sentence, and by the verifier).
+V9D2R2_ORDER = ('numbered as in Supplement v8 (D1, D2, ...); the order follows v8, not the order of first appearance in '
+                'the revised article')
+V9D2R2_FILE_TEXT = dict(V9D2_FILE_TEXT)
+V9D2R2_FILE_TEXT['S8_pairwise_comparisons.csv'] = (
+    'Every difference reported in the paper: operands, value from the records, resolution terms and class; '
+    + V9D2R2_ORDER + '.')
+V_ASSEMBLY['9-draft2r2'] = dict(
+    V_ASSEMBLY['9-draft2'],
+    stage='P5.15 S56 W-v9e/W-v9f: supplement v9 DRAFT 2, stage 2, at Overleaf 43f4a56 (draft 1 with Sections S5-S8 '
+          'from the proposal JES_S5-S8 with the Planner corrections C4-C8 on results_v8: text, titles, captions and the '
+          'Table S12 column "Related result" from the audited map with the author rulings of 2026-12-19; the new '
+          'S5_centralized_cost_check.csv; the author\'s D71 exception (other_terms, written_in_paper); the strict '
+          'same-plan boundary of the author ruling of 2026-12-19 in the v9 notes, provenance and the one S9 sentence '
+          'stating the rule (no class changes); every other number, class, figure and S9 as in supplement v8)',
+    file_text=V9D2R2_FILE_TEXT,
+    location_column_status='provisional — Overleaf 43f4a56, Table S12 "Related result" from '
+                           'supplement_v9_build/s12_location_map_draft2_final.csv (the audited map of W-v9c with the '
+                           'author rulings of 2026-12-19)',
+    csv_label='v9 draft 2: CSVs against the v8 data package: S8_pairwise_comparisons.csv changed (location column, '
+              'the two declared D71 cells and the six same-plan notes), S5_centralized_cost_check.csv added, none '
+              'removed; every other CSV byte-identical',
+    same_files_as_predecessor=r'figures/.*\.pdf',
+    same_files_label='v9 draft 2: every figure file byte-identical to the predecessor\'s (v8); s9.tex = v8\'s with the '
+                     'one declared edit (checked by the results part)')
 
 
 def v9_ms_range_refs(tex, by_kind_num, cited):
@@ -2576,6 +2614,7 @@ def main_v9_draft2(args):
         raise SystemExit('refused: --v9-draft2-at excludes every --v8-* mode, --v9-draft1-at, --force-new-version and '
                          '--regenerate-version')
     results = V9D2_RESULTS
+    rev = args.v9_draft2_rev
     if args.out_dir:
         out_dir = os.path.abspath(args.out_dir)
         if out_dir == REPO or out_dir.startswith(REPO + os.sep):
@@ -2590,6 +2629,11 @@ def main_v9_draft2(args):
         if args.results_part:
             raise SystemExit('refused: --results-part needs --out-dir (scratch only)')
         out_dir, canonical = os.path.join(REPO, V9D2_DIR), True
+        if rev != 2:
+            raise SystemExit('refused: --v9-draft2-rev 1 (the W-v9b configuration) is reproducible into --out-dir only')
+        if os.environ.get('TECTONIC_CACHE_DIR'):
+            raise SystemExit('refused: the canonical draft 2 compiles with the canonical Tectonic cache; unset '
+                             'TECTONIC_CACHE_DIR')
     if os.path.exists(out_dir):
         _log(f'refused: {out_dir} exists; an existing draft is never overwritten')
         return 1
@@ -2622,8 +2666,12 @@ def main_v9_draft2(args):
         _log(f'refused: {V9D2_REV} is not a commit of the clone {MS_CLONE}')
         return 1
     rprov = _json(os.path.join(results, 'provenance.json')).get('v9_draft2') or {}
-    key = f'9-draft2@{V9D2_REV}'
-    V_ASSEMBLY[key] = dict(V_ASSEMBLY['9-draft2'], part_dirs={'inputs': V9D1_INPUTS, 'results': results}, v9_info={
+    if rprov.get('rev', 1) != rev:
+        _log(f'refused: the results part {results} is revision {rprov.get("rev", 1)}, not --v9-draft2-rev {rev}')
+        return 1
+    key = f'9-draft2@{V9D2_REV}' + ('' if rev == 1 else f'r{rev}')
+    V_ASSEMBLY[key] = dict(V_ASSEMBLY['9-draft2' if rev == 1 else '9-draft2r2'],
+                           part_dirs={'inputs': V9D1_INPUTS, 'results': results}, v9_info={
         'draft': 2, 'stage': 2, 'status': 'draft (nothing final)', 'manuscript_rev': V9D2_REV,
         'manuscript_commit_full': r.stdout.strip(), 'clone': MS_CLONE, 'predecessor': predecessor,
         'parts': {'inputs': V9D1_INPUTS, 'results': results}, 'results_part_scratch': results != V9D2_RESULTS,
@@ -2633,8 +2681,20 @@ def main_v9_draft2(args):
         'location_map': rprov.get('location_map'), 'proposal': rprov.get('proposal'),
         'centralized_check': {'formulas': rprov.get('formulas'), 'table_b1_entries_equal':
                               (rprov.get('table_b1') or {}).get('entries_equal')}})
+    if rev == 2:
+        V_ASSEMBLY[key]['v9_info'].update({
+            'rev': 2, 'task': 'W-v9e',
+            'text_source': f'{V9D2_PROPOSAL} (sha256 {_sha(V9D2_PROPOSAL)}): s5-s8.tex with the Planner corrections '
+                           'C4-C8 (pending the author\'s approval)',
+            'planner_corrections': rprov.get('planner_corrections'), 'd71_exception': rprov.get('d71_exception'),
+            'location_map_columns': rprov.get('location_map_columns'),
+            'central_csv_column_renamed': rprov.get('central_csv_column_renamed'),
+            'strict_same_plan_boundary': rprov.get('strict_same_plan_boundary'),
+            'order_of_numbers': rprov.get('order_of_numbers'),
+            's12_reference_form': 'Table~{\\let\\bfseries\\relax\\ref{label}} (candidate B; Planner ruling on the W-v9e '
+                                  'review, TASKS 93b00e14)'})
     _log(f'v9 draft 2 at {V9D2_REV}: out_dir {out_dir} (canonical {canonical}); results part {results}; predecessor v8 '
-         f'{predecessor["zip"]}')
+         f'{predecessor["zip"]}' + (f'; revision {rev}' if rev != 1 else ''))
     return main_v6(out_dir, 9, predecessor, canonical, assembly=key)
 
 
@@ -2708,6 +2768,10 @@ def main():
                     help=f'the supplement v9 DRAFT 2 (stage 2: S5-S8 from the proposal JES_S5-S8) at this Overleaf '
                          f'commit (V_ASSEMBLY[\'9-draft2\']) into {V9D2_DIR}/ (refused if it exists) or --out-dir '
                          f'(scratch); parts {V9D1_INPUTS} and {V9D2_RESULTS}; predecessor = the committed v8 record')
+    ap.add_argument('--v9-draft2-rev', type=int, choices=[1, 2], default=2,
+                    help='with --v9-draft2-at: 2 (default, task W-v9e) = the committed results_v8 (audited map with the '
+                         'author rulings, D71 exception, corrections C4-C8); 1 = the W-v9b configuration (the '
+                         'proposal\'s map and wording), with --out-dir and --results-part only (scratch)')
     ap.add_argument('--results-part', metavar='DIR',
                     help='with --v9-draft2-at and --out-dir only: a results part outside the repository (scratch '
                          'output of supp6_results.py --v9-draft2 --out DIR) in place of ' + V9D2_RESULTS)
@@ -2716,8 +2780,8 @@ def main():
     if copies:
         _log(f'refused: another copy is running: {copies}')
         return 1
-    if args.results_part and not args.v9_draft2_at:
-        raise SystemExit('refused: --results-part needs --v9-draft2-at')
+    if (args.results_part or '--v9-draft2-rev' in sys.argv) and not args.v9_draft2_at:
+        raise SystemExit('refused: --results-part and --v9-draft2-rev need --v9-draft2-at')
     if args.v9_draft2_at:
         return main_v9_draft2(args)
     if args.v9_draft1_at:
