@@ -53,6 +53,10 @@ Launch (attached, both streams captured):
   (TASKS 93b00e14): CSV where_in_paper in the tilde style (Table~S13, Table~S9); the strict same-plan boundary (author
   ruling 2026-12-19: v9_step_class, resolved iff |d| > R + 3 kEUR; six S8 notes, provenance strings, one s9.tex sentence;
   no class changes, checked); the D-number order wording (as in v8, not the order of first appearance).
+  results_v9d2r3 (task W-v9g): --v9-draft2 --v9-draft2-rev 3 [--out DIR] -- revision 3 (author order of 2026-12-19):
+  revision 2 plus the author's numbering sentence, written_in_paper refreshed against main.tex at 43f4a56 with the new
+  last S8 column paper_status (reported / derived / supplement_only), the D19 operands (E14 - E23) / I(E23); checked
+  against the committed revision-2 part results_v8 (never overwritten). The default stays revision 2.
 Exit: 0 every check holds; 3 a check failed (outputs written); 2 refused (nothing written).
 """
 import os
@@ -5094,6 +5098,174 @@ V9D2R2_PROV_STRINGS = (    # (where, old string, new string, occurrences): exact
      '||difference| - R| <= 3000), V <= R/4, limits met', 1))
 V9D2R2_S9_EDIT = ('A comparison of the same plan under two settings is resolved when $|\\Delta| \\ge R + 3$~k\\euro{}, ',
                   'A comparison of the same plan under two settings is resolved when $|\\Delta| > R + 3$~k\\euro{}, ')
+# ---- revision 3 of draft 2 (--v9-draft2-rev 3, task W-v9g; author order of 2026-12-19 for revision 3, TASKS.md
+# "Stage 2 revision 3"). Built as revision 2 plus exactly these declared changes, checked where they are made and
+# against the committed revision-2 part (V9D2_OUT, results_v8, never overwritten): (1) the reader-facing description of
+# the D-numbering is the author's sentence V9D2R3_ORDER (the relation to supplement v8 stays in internal documentation:
+# the provenance's v9_draft2 block and the record's v9_info); (2) written_in_paper refreshed against main.tex at 43f4a56
+# (the 40 rows of the W-v9e trace and the extensions D6, D42, D90, D96 listed in V9D2R3_EXTENSIONS) and the new last
+# column paper_status (reported / derived / supplement_only) for all 100 rows, every item checked at the row's mapped
+# location in main.tex at 43f4a56 (V9D2R3_NUMBERING: the line ranges of W-v9c's audit), every derived value recomputed
+# from its printed items within the printed precision, every supplement-only value checked in the cited supplement
+# table and absent from main.tex; (3) the D19 operand description (E23 - E14) / I(E23) -> (E14 - E23) / I(E23) (the
+# stored value is 100 (F(E14) - F(E23)) / I(E23); in the CSV, in Table S12 and in the provenance). No number, class or
+# other cell changes.
+V9D2R3_OUT = os.path.join('manuscript_review', 'supplement_v9_build', 'parts', 'results_v9d2r3')
+V9D2R3_ORDER_TASK = 'author order of 2026-12-19 for revision 3 (TASKS.md, Supplement v9 stage 2, "Stage 2 revision 3")'
+V9D2R3_ORDER = ('Each comparison is assigned a unique identifier (D1–D100) that is used consistently throughout the '
+                'supplementary material and accompanying data files.')
+V9D2R3_STATUS_COL = 'paper_status'
+V9D2R3_STATUSES = ('reported', 'derived', 'supplement_only')
+V9D2R3_NUMBERING = (os.path.join('manuscript_review', 'supplement_v9_s12_location_audit_43f4a56',
+                                 'ms_numbering_43f4a56.csv'),
+                    '')     # sha256 checked against the committed file at run time (recorded in the provenance)
+V9D2R3_COL_DESC = {
+    'no': f'comparison number. {V9D2R3_ORDER}',
+    'written_in_paper': 'the items printed in the revised article (43f4a56) for this comparison, separated by "; " '
+                        '(numbers and words as printed, LaTeX markup removed), found at the locations of '
+                        'where_in_paper: with paper_status reported, the value or statement as printed; with derived, '
+                        'the printed quantities or statement from which the value follows; empty with supplement_only',
+    V9D2R3_STATUS_COL: 'how the revised article (43f4a56) reports the value: reported = the article prints the value '
+                       'at the precision shown, or prints the statement; derived = the article does not print the '
+                       'value, but it follows from quantities or a statement the article prints (listed in '
+                       'written_in_paper); supplement_only = the value is printed only in this supplementary material '
+                       '(written_in_paper empty)'}
+# no -> (paper_status, written_in_paper at revision 3, derivation). Rows not listed: reported, the revision-2 text.
+# Derived rows: 'calc' recomputes the row's value from the printed items p (interval arithmetic over the printed
+# precision); 'rel' likewise for relative_pct; 'scale' converts the stored value to the printed unit.
+V9D2R3_SUPP = 'supplement_only'
+V9D2R3_WIP = {
+    'D1': ('reported', '182.4', None), 'D16': ('reported', '131.8', None),
+    'D19': ('derived', '182.4; 944.7', '100 x 182.4 / 944.7: net saving / investment cost of the selected plan (Table 5)'),
+    'D20': ('reported', '+2.7; 2.7; below the comparison threshold', None),
+    'D21': ('reported', '12.8; unresolved', None),
+    **{f'D{i}': (V9D2R3_SUPP, '', None) for i in (23, 24, 25, 26, 53, 54, 55, 56, 57)},
+    'D27': ('derived', '62', '100 - 62: the ADNs at nodes 7 and 9 account for approximately 62 % of the savings in '
+                             'flexibility procurement (4.2); the three ADNs are at nodes 5, 7 and 9'),
+    'D43': ('reported', '98.9', None),
+    'D45': ('reported', '-238.5; 238.5; increase total planning costs', None),
+    'D46': ('reported', '-49.6; none of the four investment configurations examined recovers its investment cost', None),
+    'D47': ('reported', '408.4; more than doubles', None),
+    'D49': ('reported', '234.5; remains economically attractive under all conventions examined', None),
+    'D50': ('reported', '390.1; remains economically attractive under all conventions examined', None),
+    'D51': ('reported', '85.7', None), 'D52': ('reported', '22.7', None),
+    'D58': ('derived', '408.4; 407.2; still offers no discernible economic advantage',
+            '408.4 - 407.2: net savings at 1.5x of the selected plan and of the 1.25 MVA alternative (Table C.1)'),
+    'D59': ('derived', '408.4; 83.3', '408.4 - 83.3: net savings at 1.5x of the selected plan and of the 0.25 MVA/1 MWh '
+                                      'unit at node 7 in 2025 (Table C.1)'),
+    'D60': ('derived', '408.4; 391.1', '408.4 - 391.1: net savings at 1.5x of the selected plan and of the 1 MVA/4 MWh '
+                                       'unit at node 9 in 2030 (Table C.1)'),
+    'D65': ('reported', '284.5', None), 'D66': ('reported', '338.1', None),
+    **{k: ('reported', f'{v}; none of the four plans recovers its investment cost', None) for k, v in (
+        ('D72', '-254.3'), ('D73', '-248.0'), ('D74', '-78.7'), ('D75', '-36.6'), ('D76', '-61.5'), ('D77', '-60.9'))},
+    'D80': ('reported', '21.9', None),
+    'D83': ('derived', '182.4; 21.9; yields a larger net saving than the reference unit',
+            '182.4 - 21.9: net savings at 1x with expected profiles of the selected plan and of the reference unit '
+            '(Tables C.1, C.2); the sign as stated in App. C'),
+    'D84': ('derived', '163.0; 10.0; yields a larger net saving than the reference unit',
+            '163.0 - 10.0: net savings under the scenario set of the selected plan and of the reference unit (Table '
+            'C.2); the sign as stated in App. C'),
+    'D85': ('reported', '-10.3; None of the reported differences is significant', None),
+    'D86': ('reported', '-9.5; None of the reported differences is significant', None),
+    'D97': ('derived', '429.7; 386.3; 339.8',
+            '386.3 - 339.8, and 100 x (386.3 - 339.8) / 429.7 for relative_pct: operating savings of the reference unit '
+            'with cycling aging only, with cycling and calendar aging and without aging (Table C.5); the unit receives '
+            'no terminal credit (App. C), so its value equals its operating savings'),
+    # extensions among the other 60 rows: an item the article does not print as a value or statement of this row
+    'D42': ('reported', '93.1', None),
+    'D90': ('reported', '60.0', None),
+    'D96': ('derived', '429.7; 386.3',
+            '429.7 - 386.3, and 100 x (429.7 - 386.3) / 429.7 for relative_pct: operating savings of the reference unit '
+            'without aging and with cycling aging only (Table C.5); the unit receives no terminal credit (App. C), so '
+            'its value equals its operating savings'),
+    # status only (text unchanged): the difference is not printed, its two printed operands are
+    'D6': ('derived', '0.7; 808.3', '808.3 - 0.7: renewable curtailment of independent DSO dispatch and of coordinated '
+                                    'operation (Table 4)')}
+V9D2R3_CALC = {     # no -> (calc over the printed items, scale of the stored difference, rel calc or None)
+    'D6': (lambda p: p[1] - p[0], 1.0, None),
+    'D19': (lambda p: 100 * p[0] / p[1], 1.0, None),
+    'D27': (lambda p: 100 - p[0], 1.0, None),
+    'D58': (lambda p: p[0] - p[1], 1e-3, None), 'D59': (lambda p: p[0] - p[1], 1e-3, None),
+    'D60': (lambda p: p[0] - p[1], 1e-3, None), 'D83': (lambda p: p[0] - p[1], 1e-3, None),
+    'D84': (lambda p: p[0] - p[1], 1e-3, None),
+    'D96': (lambda p: p[0] - p[1], 1e-3, lambda p: 100 * (p[0] - p[1]) / p[0]),
+    'D97': (lambda p: p[1] - p[2], 1e-3, lambda p: 100 * (p[1] - p[2]) / p[0])}
+V9D2R3_40 = ('D1', 'D16', 'D19', 'D20', 'D21', 'D23', 'D24', 'D25', 'D26', 'D27', 'D43', 'D45', 'D46', 'D47', 'D49',
+             'D50', 'D51', 'D52', 'D53', 'D54', 'D55', 'D56', 'D57', 'D58', 'D59', 'D60', 'D65', 'D66', 'D72', 'D73',
+             'D74', 'D75', 'D76', 'D77', 'D80', 'D83', 'D84', 'D85', 'D86', 'D97')
+V9D2R3_EXTENSIONS = {
+    'D42': '"7" (a 7 % reduction) is not printed at 4.3 or in Table 6; the article prints the difference 93.1 (l. 1481)',
+    'D90': '"positive" is not printed for this row; the one "positive" in App. C (l. 2533) concerns the 1.25 MVA '
+           'alternative of Table C.3',
+    'D96': '"10" (a 10 % step) is not printed in App. C; the one "10\\%" there (l. 2618) is the SoC band of Figure C.1; '
+           'the value follows from Table C.5 (429.7 - 386.3)'}
+V9D2R3_D19 = {'no': 'D19', 'csv': ('(E23 - E14) / I(E23)', '(E14 - E23) / I(E23)'),
+              's12': ('\\emph{[(E23 $-$ E14) / I(E23)]}', '\\emph{[(E14 $-$ E23) / I(E23)]}')}
+
+
+def _v9d2r3_tokens(loc, num):
+    """The locations of a where_in_paper cell: [(kind, key)], kind section / table (keys of the numbering) or
+    supplement; ranges (Tables~5--7, C.1--C.4) expanded; a bare number after Table(s)~ is a table if it is one."""
+    out, kind = [], None
+    for part in re.split(r'[;,]\s*', loc):
+        p = part.strip()
+        if not p:
+            continue
+        if p.startswith('Supporting data') or re.search(r'Table~S\d', p):
+            out.append(('supplement', p))
+            kind = None
+            continue
+        m = re.match(r'(Tables?|App\.)~(.*)$', p)
+        if m:
+            kind = 'table' if m.group(1).startswith('Table') else 'app'
+            p = m.group(2)
+        rng = re.match(r'^([A-C]\.)?(\d+)--([A-C]\.)?(\d+)$', p)
+        items = [p] if not rng else [f'{rng.group(1) or ""}{k}' for k in range(int(rng.group(2)), int(rng.group(4)) + 1)]
+        for it in items:
+            if kind == 'table' and f'Table~{it}' in num:
+                out.append(('table', f'Table~{it}'))
+            elif kind == 'app' and f'App.~{it}' in num:
+                out.append(('section', f'App.~{it}'))
+            elif it in num:
+                out.append(('section', it))
+                kind = None if kind == 'table' else kind
+            else:
+                out.append(('unknown', it))
+    return out
+
+
+_V9D2R3_NUMRX = re.compile(r'^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$|^[+-]?\d+(\.\d+)?$')
+
+
+def _v9d2r3_reduce(s):
+    """A main.tex line with the markup the CSV drops: thin space -> comma, $, ~, \\%, footnote marks."""
+    s = s.replace('\\,', ',').replace('$', '').replace('~', ' ').replace('\\%', '%')
+    return re.sub(r'\^\{\\text\{[a-z]\}\}', '', s)
+
+
+def _v9d2r3_find(item, lines, tex_lines):
+    """Lines (1-based) of tex_lines among `lines` printing item: a number as a whole token (an unsigned item does not
+    match a signed print), words as a substring (the first letter's case free: sentence-initial capitals)."""
+    if _V9D2R3_NUMRX.match(item):
+        rx = re.compile(r'(?<![\d.,+\-])' + re.escape(item) + r'(?![\d]|\.\d|,\d)')
+    else:
+        rx = re.compile(re.escape(item) + '|' + re.escape(item[0].swapcase() + item[1:]))
+    return [i for i in lines if rx.search(_v9d2r3_reduce(tex_lines[i - 1]))]
+
+
+def _v9d2r3_interval(item):
+    x = float(item.replace(',', ''))
+    h = 0.5 * 10 ** -(len(item.split('.')[1]) if '.' in item else 0)
+    return x - h, x + h
+
+
+def _v9d2r3_calc_interval(fn, items):
+    """The range of fn over the printed precision of the numeric items (fn is monotone in each argument here: the
+    corners of the box bound it)."""
+    import itertools
+    iv = [_v9d2r3_interval(x) for x in items if _V9D2R3_NUMRX.match(x)]
+    vals = [fn(c) for c in itertools.product(*iv)]
+    return min(vals), max(vals)
 
 
 def _v9d2r2_prov_strings(prov):
@@ -5300,7 +5472,7 @@ def main_v9_draft2(a):
     import shutil
     import zipfile
     from copy import deepcopy
-    out = a.out or V9D2_OUT
+    out = a.out or (V9D2R3_OUT if a.v9_draft2_rev == 3 else V9D2_OUT)
     if os.path.exists(out) and set(os.listdir(out)) - {'logs'}:
         print(f'REFUSED: {out} exists and holds more than the logs directory; nothing written', flush=True)
         return 2
@@ -5310,7 +5482,7 @@ def main_v9_draft2(a):
         print(f'REFUSED: {V9D2_REV} is not a commit of the clone {MS_DIR}; nothing written', flush=True)
         return 2
     rev = a.v9_draft2_rev
-    locmap_path = a.locmap or (V9D2R2_LOCMAP if rev == 2 else V9D2_LOCMAP)
+    locmap_path = a.locmap or (V9D2R2_LOCMAP if rev >= 2 else V9D2_LOCMAP)
     print(f'git HEAD {subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}; '
           f'v9 draft 2 at {V9D2_REV}; out {out}; locmap {locmap_path}' + (f'; revision {rev}' if rev != 1 else ''),
           flush=True)
@@ -5400,7 +5572,7 @@ def main_v9_draft2(a):
     crow, cprov = _v9d2_central(s8v)
     b1 = _v9d2_table_b1(crow)
     d71_rec = None
-    if rev == 2:
+    if rev >= 2:
         # the author's authorized exception to v8 field preservation (2026-12-19): D71 other_terms.per_day_eur as
         # coordinated - centralized (Table B.1 convention) and written_in_paper; the only cells beside where_in_paper
         k71 = nos.index(V9D2R2_D71['no']) + 1
@@ -5484,6 +5656,123 @@ def main_v9_draft2(a):
                 r_[V9D2R2_WEIGHT_COL[1]] = r_.pop(V9D2R2_WEIGHT_COL[0])
             if V9D2R2_WEIGHT_COL[0] in p_:
                 p_[V9D2R2_WEIGHT_COL[1]] = p_.pop(V9D2R2_WEIGHT_COL[0])
+    r3 = None
+    if rev == 3:
+        # (2) written_in_paper refreshed and paper_status added; (3) the D19 operands -- each checked here
+        ms_tex = git_show(f'{V9D2_REV}:main.tex').decode('utf-8')
+        ms_lines = ms_tex.split('\n')
+        num_raw = open(V9D2R3_NUMBERING[0], 'rb').read()
+        sha(V9D2R3_NUMBERING[0])
+        num = {x['number']: (int(x['start_line']), int(x['end_line']))
+               for x in csv.DictReader(io.StringIO(num_raw.decode('utf-8')))}
+        wip_i, op_i = s8_hdr.index('written_in_paper'), s8_hdr.index('operands')
+        loc_csv_of = {x[0]: x[loc_i] for x in new_s8[1:]}
+        s7r = {x['row']: x for x in rd['S7_evaluation_record.csv']}
+        s9_cells = re.findall(r'(?<=& )\$?-?[\d.]+\$?(?= &| \\\\)',
+                              old['s9.tex'][old['s9.tex'].index('\\label{tab:supp-savings-period-season}'):
+                                            old['s9.tex'].index('\\end{tabular}', old['s9.tex'].index(
+                                                '\\label{tab:supp-savings-period-season}'))])
+        i9 = old['s7.tex'].index('\\label{tab:supp-record-costs}')
+        s9F = {}    # Table S9 (v8 environment, unchanged): row -> printed F (k EUR), the fourth cell
+        for ln in old['s7.tex'][i9:old['s7.tex'].index('\\end{longtable}', i9)].split('\n'):
+            m = re.match(r'(E\d+)(?:\$\^\{\\dagger\}\$)? & ', ln)
+            if m:
+                s9F[m.group(1)] = re.split(r'(?<!\\)&', ln)[3].strip().replace('\\,', '')
+        rows3, bad3, ev3 = [], [], {}
+        for x in new_s8[1:]:
+            no = x[0]
+            st, wip, der = V9D2R3_WIP.get(no, ('reported', x[wip_i], None))
+            toks = _v9d2r3_tokens(loc_csv_of[no], num)
+            lines = sorted({i for k, t in toks if k in ('section', 'table') for i in range(num[t][0], num[t][1] + 1)})
+            items = wip.split('; ') if wip else []
+            found = [{'item': it, 'lines': _v9d2r3_find(it, lines, ms_lines)} for it in items]
+            d = float(x[s8_hdr.index('difference')])
+            rel = x[s8_hdr.index('relative_pct')]
+            e = {'status': st, 'written_in_paper': wip, 'rev2': x[wip_i], 'derivation': der, 'items': found,
+                 'locations': [list(t) for t in toks], 'checks': {}}
+            ok = st in V9D2R3_STATUSES and not any(k == 'unknown' for k, _t in toks)
+            if st in ('reported', 'derived'):
+                ok = ok and bool(items) and all(f_['lines'] for f_ in found)
+            nums = [it for it in items if _V9D2R3_NUMRX.match(it)]
+            if st == 'reported':     # every printed number = the value (k / M scale, either sign) at its precision
+                cand = [d, d / 1e3, d / 1e6] + ([float(rel)] if rel else [])
+                e['checks']['numbers_equal_value_at_printed_precision'] = {
+                    it: any(abs(abs(c) - abs(float(it.replace(',', '')))) <= 0.5 * 10 ** -(
+                        len(it.split('.')[1]) if '.' in it else 0) + 1e-12 for c in cand) for it in nums}
+                ok = ok and all(e['checks']['numbers_equal_value_at_printed_precision'].values())
+            elif st == 'derived':
+                fn, scale, fr = V9D2R3_CALC[no]
+                lo, hi = _v9d2r3_calc_interval(fn, nums)
+                e['checks']['value_in_printed_precision'] = [d * scale, [lo, hi], lo <= d * scale <= hi]
+                ok = ok and lo <= d * scale <= hi and bool(der)
+                if fr:
+                    lo, hi = _v9d2r3_calc_interval(fr, nums)
+                    e['checks']['relative_in_printed_precision'] = [float(rel), [lo, hi], lo <= float(rel) <= hi]
+                    ok = ok and lo <= float(rel) <= hi
+            else:   # supplement only: empty cell; the value not in main.tex; the value in the cited supplement table
+                k_ = f'{abs(d) / 1e3:.1f}'
+                in_ms = [i + 1 for i, ln in enumerate(ms_lines) if re.search(
+                    r'(?<![\d.])' + re.escape(k_) + r'(?![\d])', _v9d2r3_reduce(ln))]
+                cited = [t for k, t in toks if k == 'supplement']
+                if 'Table~S13' in loc_csv_of[no]:
+                    in_supp = {'table': 'S13 (tab:supp-savings-period-season, s9.tex)', 'printed': k_,
+                               'found': k_ in s9_cells}
+                else:
+                    a_, b_ = re.findall(r'E\d+', x[op_i])
+                    lo, hi = _v9d2r3_calc_interval(lambda p: p[0] - p[1], [s9F[a_], s9F[b_]])
+                    in_supp = {'table': 'S9 (tab:supp-record-costs, s7.tex)', 'F_printed': [s9F[a_], s9F[b_]],
+                               'difference_interval_keur': [lo, hi], 'found': lo <= d / 1e3 <= hi}
+                e['checks'].update(value_keur=k_, main_tex_lines=in_ms, cited=cited, supplement_table=in_supp)
+                ok = ok and wip == '' and not in_ms and bool(cited) and in_supp['found']
+            if no == V9D2R3_D19['no']:    # (3) the operands: the stored value is 100 (F(E14) - F(E23)) / I(E23)
+                fv = {k: float(s7r[k]['F_eur']) for k in ('E14', 'E23')}
+                iv = float(s7r['E23']['I_eur'])
+                e['d19'] = {'F_E14': fv['E14'], 'F_E23': fv['E23'], 'I_E23': iv,
+                            'F_E14_minus_F_E23': fv['E14'] - fv['E23'],
+                            'corrected': 100 * (fv['E14'] - fv['E23']) / iv,
+                            'as_written': 100 * (fv['E23'] - fv['E14']) / iv, 'stored': d}
+                ok = ok and x[op_i] == V9D2R3_D19['csv'][0] and e['d19']['corrected'] == d and \
+                    e['d19']['as_written'] == -d
+            if not ok:
+                bad3.append(no)
+            ev3[no] = e
+            rows3.append(x[:wip_i] + [wip] + x[wip_i + 1:] + [st])
+        for y_ in rows3:   # the D19 operands
+            if y_[0] == V9D2R3_D19['no']:
+                y_[op_i] = V9D2R3_D19['csv'][1]
+        cnt3 = {s_: sum(v['status'] == s_ for v in ev3.values()) for s_ in V9D2R3_STATUSES}
+        check('v9d2r3_written_in_paper', 'written_in_paper and paper_status of D1-D100 at 43f4a56: every reported and '
+              'derived item printed at a mapped location of the row (numbering of W-v9c, line ranges); every number of '
+              'a reported row = the value at its printed precision; every derived value (and relative_pct) recomputed '
+              'from its printed items within the printed precision; every supplement-only row empty, its value absent '
+              'from main.tex and printed in the cited supplement table (S13; S9 as a difference of two printed F); D19 '
+              'stored = 100 (F(E14) - F(E23)) / I(E23) exactly', not bad3, {'bad': bad3, 'counts': cnt3})
+        changed_wip = sorted((x[0] for x in new_s8[1:] if ev3[x[0]]['written_in_paper'] != x[wip_i]),
+                             key=lambda k: int(k[1:]))
+        check('v9d2r3_refresh_scope', 'written_in_paper changes in exactly the 40 rows of the W-v9e trace (D23-D26 and '
+              'D53-D57 supplement-only) plus the listed extensions D42, D90, D96; D6 changes status only',
+              changed_wip == sorted(set(V9D2R3_40) | set(V9D2R3_EXTENSIONS), key=lambda k: int(k[1:])) and
+              [k for k, v in ev3.items() if v['status'] == V9D2R3_SUPP] == [f'D{i}' for i in (23, 24, 25, 26, 53, 54,
+                                                                                               55, 56, 57)],
+              {'changed': changed_wip})
+        new_s8 = [s8_hdr + [V9D2R3_STATUS_COL]] + rows3
+        s8_bytes = _v9d2_csv_bytes(new_s8)
+        # against the committed revision-2 part: the declared cells only
+        r2b = open(os.path.join(V9D2_OUT, 'csv', V9D2_S8), 'rb').read()
+        sha(os.path.join(V9D2_OUT, 'csv', V9D2_S8))
+        r2 = _v9d2_csv_rows(r2b)
+        diff3 = sorted((y[0], r2[0][j]) for x, y in zip(r2[1:], new_s8[1:]) for j in range(len(r2[0])) if x[j] != y[j])
+        want3 = sorted([(k, 'written_in_paper') for k in changed_wip] + [(V9D2R3_D19['no'], 'operands')])
+        check('v9d2r3_s8_declared_cells_vs_rev2', 'S8_pairwise_comparisons.csv against the committed revision 2 '
+              f'({V9D2_OUT}): the header + paper_status (last column); the 100 rows in order; besides the new column '
+              'exactly the refreshed written_in_paper cells and the D19 operands differ (no number, class or other cell)',
+              new_s8[0] == r2[0] + [V9D2R3_STATUS_COL] and [x[0] for x in r2[1:]] == [y[0] for y in new_s8[1:]] and
+              all(len(y) == len(r2[0]) + 1 for y in new_s8) and diff3 == want3,
+              {'n_cells': len(diff3), 'cells': diff3})
+        r3 = {'ev': ev3, 'counts': cnt3, 'changed_written_in_paper': changed_wip, 'diff_vs_rev2': diff3,
+              'rev2_csv_sha256': hashlib.sha256(r2b).hexdigest(), 'main_tex_sha256':
+              hashlib.sha256(ms_tex.encode('utf-8')).hexdigest(),
+              'numbering': {'path': V9D2R3_NUMBERING[0], 'sha256': hashlib.sha256(num_raw).hexdigest()}}
     os.makedirs(os.path.join(out, 'csv'), exist_ok=True)
     os.makedirs(os.path.join(out, 'figures'), exist_ok=True)
     for f, b in csv0.items():
@@ -5502,11 +5791,11 @@ def main_v9_draft2(a):
                 pr[c] = {'authorized_exception': d71_rec['authorized_by'], 'v8': pr.get(c), **d71_rec[c]}
             pr['other_terms']['operands'] = [p_['coordinated_minus_centralized_EUR_day'] for p_, r_ in
                                              zip(cprov, crow) if r_['scenario_count'] == 1]
-        if rev == 2 and x['no'] in V9D2R2_NOTES:
+        if rev >= 2 and x['no'] in V9D2R2_NOTES:
             pr['note'] = {'authorized_change': V9D2R2_STRICT, 'v8': pr.get('note'),
                           'v9_draft2': V9D2R2_NOTES[x['no']][1]}
     s9_text, prov_str = old['s9.tex'], None
-    if rev == 2:
+    if rev >= 2:
         prov_str = _v9d2r2_prov_strings(PROV)
         check('v9d2r2_provenance_strings', 'provenance strings stating the same-plan rule (strict form) and the order of '
               'the D-numbers (as in v8): each declared old string replaced at its path exactly the declared number of '
@@ -5517,7 +5806,44 @@ def main_v9_draft2(a):
         check('v9d2r2_s9_strict_sentence', 's9.tex = v8\'s with the one declared edit (the same-plan rule: \\ge -> >, '
               'strict boundary); no other statement of the rule with \\ge', n_s9 == 1 and
               'ge R + 3' not in s9_text and s9_text.replace(*V9D2R2_S9_EDIT[::-1]) == old['s9.tex'], n_s9)
-    if rev == 2:
+    if rev == 3:    # the provenance of the S8 CSV: the new column, the refreshed cells, the numbering text, D19
+        cols = PROV['csv'][V9D2_S8]['columns']
+        cols_rev2 = {c: cols.get(c) for c in V9D2R3_COL_DESC}
+        cols.update(V9D2R3_COL_DESC)
+        n_no = 0
+        for x, pr in zip(new_s8[1:], PROV['csv'][V9D2_S8]['rows']):
+            e = r3['ev'][x[0]]
+            if (pr.get('no') or {}).get('formula') == f'row number, {V9D2R2_ORDER}':
+                pr['no']['formula'] = f'row number. {V9D2R3_ORDER}'
+                n_no += 1
+            pr['written_in_paper'] = {
+                'formula': 'items printed in main.tex at the manuscript commit, at the locations of where_in_paper '
+                           '(see paper_status); checked by v9d2r3_written_in_paper',
+                'manuscript': V9D2_REV, 'paper_status': e['status'], 'items': e['items'],
+                'locations': e['locations'], 'derivation': e['derivation'], 'checks': e['checks'],
+                'changed_from_rev2': e['written_in_paper'] != e['rev2'],
+                'rev2': {'written_in_paper': e['rev2'], 'provenance': pr.get('written_in_paper')},
+                **({'authorized_change': V9D2R3_ORDER_TASK + ': refreshed against 43f4a56'} if x[0] in V9D2R3_40 else {}),
+                **({'extension': V9D2R3_EXTENSIONS[x[0]]} if x[0] in V9D2R3_EXTENSIONS else {})}
+            pr[V9D2R3_STATUS_COL] = {'formula': 'how main.tex at the manuscript commit reports the value: reported / '
+                                                'derived / supplement_only (the evidence: written_in_paper)',
+                                     'value': e['status'], 'manuscript': V9D2_REV}
+            if x[0] == V9D2R3_D19['no']:
+                pr['operands'] = {'formula': (pr.get('operands') or {}).get('formula'),
+                                  'authorized_change': V9D2R3_ORDER_TASK + ': the operand description of D19',
+                                  'rev2': V9D2R3_D19['csv'][0], 'v9_draft2r3': V9D2R3_D19['csv'][1],
+                                  'table_s12': {'rev2': V9D2R3_D19['s12'][0], 'v9_draft2r3': V9D2R3_D19['s12'][1]},
+                                  'meaning': '100 (F(E14) - F(E23)) / I(E23) = the value stored (unchanged)',
+                                  'check': e['d19']}
+        check('v9d2r3_provenance_s8', 'provenance of the S8 CSV: column descriptions of no (the author\'s numbering '
+              'sentence), written_in_paper and paper_status replaced (the revision-2 texts recorded); every row\'s '
+              'no formula carries the sentence (100), its written_in_paper evidence and paper_status; D19 operands '
+              'recorded', n_no == 100 and cols_rev2['no'] == f'comparison number, {V9D2R2_ORDER}' and
+              cols_rev2[V9D2R3_STATUS_COL] is None and
+              all(V9D2R3_STATUS_COL in pr for pr in PROV['csv'][V9D2_S8]['rows']), {'n_no': n_no,
+                                                                                     'columns_rev2': cols_rev2})
+        r3['columns_rev2'] = cols_rev2
+    if rev >= 2:
         write_csv(out, V9D2_CENTRAL, V9D2R2_CENTRAL_COLS, crow, cprov, V9D2R2_CENTRAL_DESC)
     else:
         write_csv(out, V9D2_CENTRAL, V9D2_CENTRAL_COLS, crow, cprov, V9D2_CENTRAL_DESC)
@@ -5552,7 +5878,7 @@ def main_v9_draft2(a):
     V['D70'] = f"{float(s8v['D70']['difference']):.3f}"
     V['cyc_w25'] = crow[4]['coordination_cycles']
     V['cyc_s35'] = crow[5]['coordination_cycles']
-    if rev == 2:    # C5-C7 values, from the sources
+    if rev >= 2:    # C5-C7 values, from the sources
         V['ind_n_starts_word'] = _v9d2_word(len(ind))
         V['ind_pct_1'] = fmt(float(ind_low['increase_over_coordinated_pct']), 1)
         for k_, r_ in (('w_b_1', crow[4]), ('w_b_2', crow[5])):
@@ -5734,6 +6060,13 @@ def main_v9_draft2(a):
     check('v9d2_s12_cells', 'Table S12: the header "Where in the paper" twice -> "Related result"; one row per S8 '
           'comparison in order; every v8 location cell = the v8 CSV where_in_paper and is replaced by the map',
           ok_h and seen == nos and not cell_bad, {'bad': cell_bad, 'n_rows': len(seen)})
+    if rev == 3:    # (3) the D19 operand description in Table S12: once, on the D19 row
+        d19_ln = [ln for ln in t12.split('\n') if ln.startswith(V9D2R3_D19['no'] + ' & ')]
+        check('v9d2r3_s12_d19_operands', 'Table S12: the bracketed operands of D19 (E23 $-$ E14) / I(E23) -> (E14 $-$ '
+              'E23) / I(E23), the old text exactly once in the table and on the D19 row',
+              t12.count(V9D2R3_D19['s12'][0]) == 1 and len(d19_ln) == 1 and V9D2R3_D19['s12'][0] in d19_ln[0] and
+              V9D2R3_D19['s12'][1] not in t12, d19_ln)
+        t12 = t12.replace(*V9D2R3_D19['s12'])
     new_env['s8.tex'][0] = t12
     E = new_env
     def EP(title, label):
@@ -5870,7 +6203,7 @@ def main_v9_draft2(a):
            E['s8.tex'][0] + '\n' + lead[1][0] + '\n\n')
     texts = {'s5.tex': s5, 's6.tex': s6t, 's7.tex': s7t, 's8.tex': s8t}
     c_rec = None
-    if rev == 2:    # the Planner corrections C4-C8 (declared in _v9d2r2_edits), each applied to exactly one place
+    if rev >= 2:    # the Planner corrections C4-C8 (declared in _v9d2r2_edits), each applied to exactly one place
         c_edits = _v9d2r2_edits(V, crow)
         texts, c_n = _v9d2r2_apply(texts, c_edits)
         check('v9d2r2_corrections_applied', 'C4-C8: each declared revision-1 (proposal) text occurs exactly once in its '
@@ -5896,6 +6229,8 @@ def main_v9_draft2(a):
                     if m:
                         yl[k] = ln[:-len(' \\\\')].rpartition(' & ')[0] + ' & ' + s8v[m.group(1)][V9D2_LOC_COL] + ' \\\\'
                 y = '\n'.join(yl)
+                if rev == 3:    # the declared D19 operand edit restored
+                    y = y.replace(*V9D2R3_D19['s12'][::-1])
             back.append(y == x0)
         check(f'v9d2_envs_verbatim::{n}', f'{n}: with the v8 caption (and, in Table S12, the v8 header and location '
               f'cells) restored, every environment is byte-identical to v8\'s', all(back) and len(back) == len(envs[n]),
@@ -5936,7 +6271,7 @@ def main_v9_draft2(a):
               f'byte (zip sha256 {V9D2_PROPOSAL_SHA[:8]})', hashlib.sha256(zb).hexdigest() == V9D2_PROPOSAL_SHA and
               all(eq.values()), eq)
     eq2 = None
-    if rev == 2:    # the proposal + C4-C8 + the Table S12 cells of the map in use
+    if rev >= 2:    # the proposal + C4-C8 + the Table S12 cells of the map in use
         want, _n = _v9d2r2_apply(prop, c_edits)
         pmap = {x['no']: x['location'] for x in _v9d2_locmap(V9D2_LOCMAP)['rows']}
         wl, p_bad = want['s8.tex'].split('\n'), []
@@ -5947,6 +6282,8 @@ def main_v9_draft2(a):
                 p_bad += [] if cell == pmap[m.group(1)] else [m.group(1)]
                 wl[k] = head + ' & ' + loc[m.group(1)] + ' \\\\'
         want['s8.tex'] = '\n'.join(wl)
+        if rev == 3:    # plus the declared D19 operand edit (once)
+            want['s8.tex'] = want['s8.tex'].replace(*V9D2R3_D19['s12'])
         eq2 = {n: texts[n] == want[n] for n in V9D2_FRAGS}
         check('v9d2r2_wording_equals_proposal_plus_c4_c8', 's5-s8.tex = the proposal\'s fragments (zip sha256 '
               f'{V9D2_PROPOSAL_SHA[:8]}) with C4-C8 applied (each once) and the Table S12 location cells of the map in '
@@ -5957,7 +6294,7 @@ def main_v9_draft2(a):
     check('v9d2_central_equals_proposal_values', 'the six rows built from the records = the proposal\'s '
           'S5_centralized_cost_check.csv (its prepare.py output), byte for byte once its CRLF line ends (Python csv '
           'default) are read as the LF of every supplement CSV' + (' and its column discounted_block_weight is named '
-                                                                  'operating_cost_weight (C7)' if rev == 2 else '') +
+                                                                  'operating_cost_weight (C7)' if rev >= 2 else '') +
           ' (information: the file is built, not copied)',
           cb == prop_cmp.replace(b'\r\n', b'\n') and b'\r' not in cb and prop_csv.count(b'\r\n') == 7 and
           prop_csv.count(V9D2R2_WEIGHT_COL[0].encode()) == 1,
@@ -5992,7 +6329,7 @@ def main_v9_draft2(a):
                                           'centralized - coordinated); relative = difference / centralized; nine '
                                           'scenarios: centralized = w_b_C_central_eur / w_b, difference = e_b / w_b, '
                                           'discounted difference = e_b'}}
-    if rev == 2:
+    if rev >= 2:
         PROV['schema'] = 'supplement_v9_draft2_results_provenance_v2'
         PROV['v9_draft2'].update({
             'rev': 2, 'task': 'W-v9e', 'location_map_columns': {'Table S12': 'location', V9D2_LOC_COL: 'location_csv'},
@@ -6006,6 +6343,26 @@ def main_v9_draft2(a):
             s9_tex={'v8': V9D2R2_S9_EDIT[0], 'v9_draft2': V9D2R2_S9_EDIT[1]})
         PROV['v9_draft2']['order_of_numbers'] = {'ruling': 'Planner ruling, W-v9e review (TASKS 93b00e14)',
                                                  'text': V9D2R2_ORDER}
+    if rev == 3:
+        PROV['schema'] = 'supplement_v9_draft2_results_provenance_v3'
+        PROV['v9_draft2'].update({
+            'rev': 3, 'task': 'W-v9g', 'author_order': V9D2R3_ORDER_TASK,
+            'revision_2_part': {'dir': V9D2_OUT, 'commit': subprocess.run(
+                ['git', 'log', '-1', '--format=%H', '--', V9D2_OUT], capture_output=True, text=True).stdout.strip(),
+                'S8_csv_sha256': r3['rev2_csv_sha256']},
+            'written_in_paper_refresh': {
+                'manuscript_rev': V9D2_REV, 'main_tex_sha256': r3['main_tex_sha256'], 'numbering': r3['numbering'],
+                'rows_of_the_w_v9e_trace': list(V9D2R3_40), 'extensions': V9D2R3_EXTENSIONS,
+                'status_only': ['D6'], 'changed': r3['changed_written_in_paper'], 'status_counts': r3['counts'],
+                'statuses': {k: v['status'] for k, v in r3['ev'].items()}},
+            'd19_operands': {'csv': list(V9D2R3_D19['csv']), 'table_s12': list(V9D2R3_D19['s12']),
+                             'check': r3['ev'][V9D2R3_D19['no']]['d19']},
+            'columns_rev2': r3['columns_rev2'], 'columns_rev3': V9D2R3_COL_DESC,
+            'cells_changed_vs_rev2': [list(x) for x in r3['diff_vs_rev2']]})
+        PROV['v9_draft2']['order_of_numbers'] = {
+            'ruling': V9D2R3_ORDER_TASK, 'text': V9D2R3_ORDER,
+            'relation_to_v8': 'the D-numbers are those of supplement v8 (D1-D100 unchanged); internal record only',
+            'rev2_text': V9D2R2_ORDER}
     PROV['tables']['tab:supp-pairs']['cells'] = ('no, comparison + operands, difference, V_pair_eur or the terms, '
                                                  'class, where_in_paper (the location map)')
     PROV['summary'] = dict(PROV.get('summary', {}), v9_draft2={'csv_added': [V9D2_CENTRAL], 'csv_changed': [V9D2_S8],
@@ -6017,10 +6374,13 @@ def main_v9_draft2(a):
     summary = {'location_map': lm['path'], 'location_map_sha256': lm['sha256'], 'proposal_map': proposal_map,
                'fragments_equal_proposal': eq, 'table_b1_entries_equal': b1['entries_equal'],
                's8_location_cells_changed': len(diff_cells)}
-    if rev == 2:
-        summary.update(rev=2, fragments_equal_proposal_plus_c4_c8=eq2, d71_cells_changed=list(V9D2R2_D71['cells']),
+    if rev >= 2:
+        summary.update(rev=rev, fragments_equal_proposal_plus_c4_c8=eq2, d71_cells_changed=list(V9D2R2_D71['cells']),
                        s8_declared_cells_changed=[list(x) for x in declared],
                        same_plan_strict={s_['no']: s_['v9_step_class'] for s_ in same_rec})
+    if rev == 3:
+        summary.update(paper_status_counts=r3['counts'], written_in_paper_changed=r3['changed_written_in_paper'],
+                       cells_changed_vs_rev2=[list(x) for x in r3['diff_vs_rev2']])
     with open(os.path.join(out, 'checks.json'), 'x', encoding='utf-8') as fh:
         json.dump({'schema': 'supplement_v9_draft2_results_checks_v1', 'n_checks': len(CHECKS), 'n_ok': n_ok,
                    'all_ok': n_ok == len(CHECKS), 'summary': summary, 'checks': CHECKS}, fh, indent=1, sort_keys=True,
@@ -6062,10 +6422,12 @@ def main():
                     help=f'with --v9-draft2: the location map CSV (default {V9D2R2_LOCMAP} with --v9-draft2-rev 2, '
                          f'{V9D2_LOCMAP} with --v9-draft2-rev 1); columns {",".join(V9D2_LOCMAP_COLS)} or '
                          f'{",".join(V9D2R2_LOCMAP_COLS)}')
-    ap.add_argument('--v9-draft2-rev', type=int, choices=[1, 2], default=2,
+    ap.add_argument('--v9-draft2-rev', type=int, choices=[1, 2, 3], default=2,
                     help='with --v9-draft2: 2 (default) = results_v8 as committed (task W-v9e: the revision-2 map, the '
                          'D71 exception, the corrections C4-C8, the column operating_cost_weight); 1 = the W-v9b '
-                         'configuration (proposal wording, discounted_block_weight), reproducible into --out')
+                         'configuration (proposal wording, discounted_block_weight), reproducible into --out; 3 = '
+                         f'revision 3 (task W-v9g) into {V9D2R3_OUT} or --out: the numbering sentence, '
+                         'written_in_paper refreshed at 43f4a56 with the column paper_status, the D19 operands')
     a = ap.parse_args()
     global NUM_HEAD, V8, V8D2, V8D3, V8D4, V8_FINAL, V8_FINAL_FULL, V8_LOCATION_STATUS, V8_DESC_PRICE
     if (a.locmap or '--v9-draft2-rev' in sys.argv) and not a.v9_draft2:
