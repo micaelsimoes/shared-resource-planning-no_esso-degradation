@@ -1,0 +1,18 @@
+# W-v9g determinism of supplement v9 draft 2 revision 3 (zero solves). Three independent builds, canonical Tectonic cache (--only-cached, no TECTONIC_CACHE_DIR):
+#  A = scratch trial before any commit (writers = the working tree before 4ec7db24; differ from the committed writers only in docstrings and one line wrap; results part in scratch, identical to the committed part)
+#  B = canonical: supp6_results.py --v9-draft2 --v9-draft2-rev 3 at 4ec7db24 (part committed as 7f2c1036); gen_supplement.py --v9-draft2-at 43f4a56 --v9-draft2-rev 3 -> manuscript_review/supplement_v9_draft2r3_43f4a56
+#  C = scratch rebuild after the commits (regen/job_logs/supp6_rev3_b, gen_rev3_b): supp6_results --out <scratch>/results_rev3_b; gen_supplement --out-dir <scratch>/draft2_rev3_b --results-part <scratch>/results_rev3_b
+A zip 3c42c8a23a8cfb8a9bfecc9cf01e6c051c27543cbc5ab41dffe543cbf868754f SRP1_supplement_v9_draft2r3_3c42c8a2.zip  PDF 88b1b25d644ead1282d675ec1e9eb14d9078eaa423713a0a414ca235acf14beb (38 pages)  record sha256 9dbb012df9abd9e64ecdd13996eb33bf360f7642b62f62011ca9f195d12ec4a1
+B zip 3c42c8a23a8cfb8a9bfecc9cf01e6c051c27543cbc5ab41dffe543cbf868754f SRP1_supplement_v9_draft2r3_3c42c8a2.zip  PDF 88b1b25d644ead1282d675ec1e9eb14d9078eaa423713a0a414ca235acf14beb (38 pages)  record sha256 6c8146cce534c567bbcd6ab42a3fa36b636fe2154ae3040a17d6a4a8da757b58
+C zip 3c42c8a23a8cfb8a9bfecc9cf01e6c051c27543cbc5ab41dffe543cbf868754f SRP1_supplement_v9_draft2r3_3c42c8a2.zip  PDF 88b1b25d644ead1282d675ec1e9eb14d9078eaa423713a0a414ca235acf14beb (38 pages)  record sha256 3be9d56273ae3d607e5146ec7bb257367979e35494270d602e0136cf036856e5
+s1.tex A/B/C: True True
+s2.tex A/B/C: True True
+s3.tex A/B/C: True True
+s4.tex A/B/C: True True
+s5.tex A/B/C: True True
+s6.tex A/B/C: True True
+s7.tex A/B/C: True True
+s8.tex A/B/C: True True
+s9.tex A/B/C: True True
+supplement.tex A/B/C: True True
+logs/supplement.aux A/B/C: True True

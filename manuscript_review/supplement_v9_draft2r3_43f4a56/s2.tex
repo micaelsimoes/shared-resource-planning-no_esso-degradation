@@ -1,0 +1,41 @@
+\section{Transmission Network Data}
+\label{sec:supp-s2}
+
+Table~\ref{tab:supp-tn-generators} lists the three conventional generators and six renewable generators in the IEEE 9-bus TN. The installed capacities of the wind and solar photovoltaic (PV) generators vary across planning periods.
+
+\begin{table}[htbp]
+\centering
+\caption{Generators of the TN and installed capacity in each representative year.}
+\label{tab:supp-tn-generators}
+\begin{tabular}{cclrrr}
+\toprule
+Generator & Node & Type & \multicolumn{3}{c}{Installed capacity, [MW]} \\
+\cmidrule(lr){4-6}
+& & & 2025 & 2030 & 2035 \\
+\midrule
+1 & 1 & Conventional & 250 & 250 & 250 \\
+2 & 2 & Conventional & 300 & 300 & 300 \\
+3 & 3 & Conventional & 270 & 270 & 270 \\
+4 & 4 & Wind & 20 & 30 & 50 \\
+5 & 6 & Wind & 40 & 60 & 60 \\
+6 & 8 & Wind & 25 & 40 & 40 \\
+7 & 4 & Solar PV & 12 & 20 & 20 \\
+8 & 6 & Solar PV & 20 & 30 & 50 \\
+9 & 8 & Solar PV & 15 & 25 & 25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each technology and season, three profiles of available power per unit of installed capacity were normalized using min--max scaling. A Gaussian copula with kernel density marginals (bandwidth factor 0.10) was fitted to these profiles to generate 100 synthetic daily profiles. For each representative year and day, three profiles were drawn for each generator and scaled by its installed capacity in that year.
+
+Figure~\ref{fig:supp-tn-res} shows the available wind and solar PV generation in 2025, aggregated by technology. The archive provides the base profiles and the scenario and expected profiles for each generator in all representative years.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S2_tn_res_2025.pdf}
+\caption{Available TN wind and solar PV generation, 2025, summed over generators. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-tn-res}
+\end{figure}
+
+\clearpage
+
