@@ -69,7 +69,8 @@ comparisons not reconstructible from the archive → final reproducibility revie
 34 pp; zip 072b4cae): S9 from proposal 6cc52da0 + S3-C1 (explicit strict same-plan rule), S3-C2 (Figure S21: SoH with credit E23/E72/E71
 vs no-credit savings E54/E73/E71 − credit; Table S15), S3-L1 (grids S13–S16 p. 30, S17–S20 p. 31); opening 0.75× sentence; hourly ADN 7
 interaction and TN conventional-generation CSVs (absolute profiles from verified workbooks). No number, class or label number changed.
-Open: S3-C4/C5 wording; then stage 3.5 (17 comparisons, author proposal).
+S3-L1 accepted; S3-C4/C5 applied in **draft 3 rev 2** (`supplement_v9_draft3r2_43f4a56/`, PDF 2fb131cd, zip 072b4cae;
+`P5_15_S56_SUPPLEMENT_V9_STAGE3_REV2_REPORT.md`) — provisionally accepted, awaiting the author's visual/editorial review; then stage 3.5.
 **Cross-network figure (2026-12-13; `P5_15_S56_FIG_ADN7_REPORT.md`; W-fig5 `1115515c`, `ms_figures_v5/`):** E14 vs E23,
 summer 2030. Period 21: ESS −0.999 MW, TN generators at Pmin in both, ADN 5/9 imports unchanged, ADN 7 import +1.007 MW,
 downward −0.999 MW; period 8 discharge absorbed mainly by TN generation (−0.65 MW); midday charging met by lower imports of

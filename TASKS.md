@@ -1035,6 +1035,7 @@ Planner pre-review (facts checked against records): morning −0.65 MW TN genera
 - [x] Planner review (hashes, archive diff, TN CSV, previews pp. 29/30/34) → `P5_15_S56_SUPPLEMENT_V9_STAGE3_REPORT.md`. Correction to the pre-review: 65.6 % uses Table S15's 529.5 k€ (not "529.6")
 - [x] Author rulings (2026-12-19): S3-L1 accepted (consecutive grids at current size; whitespace acceptable); S3-C4 wording verbatim: "On the representative summer day of 2030 discussed in Section 4.2 of the article, the unit discharges at approximately 1 MW during both 07:00–08:00 and 20:00–21:00."; S3-C5 both "available capacity" → "available energy". Stage 3 provisionally accepted pending the author's visual/editorial review of rev 2; **commit and push** the candidate (authorized); hold stage 3.5.
 **Predictions (draft 3 rev 2, recorded before the run):** T1 every archive member except the PDF-independent build files is byte-identical to draft 3 (all CSVs, figures, README); T2 the PDF text differs from draft 3 only in the two S9 sentences; T3 all 47 `.aux` label numbers and pages equal draft 3; 34 pages; T4 v2–v8, v8 drafts 1–4, v9 draft 1, draft 2 revs 1–4 and draft 3 reproduce byte for byte.
-- [ ] **← ACTIVE: W-v9j** — draft 3 rev 2 (Worker)
-- [ ] Planner review → report → push (authorized) → hold for the author's review; stage 3.5 held
+- [x] W-v9j — draft 3 rev 2: `ca2e10b0` writers, `6f686b23` part `results_v9d3r2/`, `8bb86797` draft `supplement_v9_draft3r2_43f4a56/` (zip 072b4cae = draft 3, PDF 2fb131cd, 34 pp); T1–T4 held; 10/10 controls
+- [x] Planner review (hashes, s9 diff, aux cmp, preview p. 29) → `P5_15_S56_SUPPLEMENT_V9_STAGE3_REV2_REPORT.md` → push
+- [ ] **← ACTIVE: STOP — author's visual and editorial review of draft 3 rev 2**; stage 3.5 held until then
 - [ ] Stage 3.5 (after stage 3): author's Git proposal for the 17 comparisons
