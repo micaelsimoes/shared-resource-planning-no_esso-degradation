@@ -63,6 +63,12 @@ It reads the zip (never the generator's code) and checks:
      Table S16 with the caption sentence in S7, S8 and S16; the restored wording; the location status at 31667b4; and
      the full numeric diff draft 1 -> draft 2 (every CSV cell and every number of the TeX); writes
      verify_supplement_v8_draft2_result.json.
+  --v9-draft1 (P5.15 S56 W-v9a): the supplement v9 draft 1 at Overleaf 43f4a56 against supplement v8 -- W0 identity
+     and predecessor; W1 (E1) every CSV, figure and s5-s9.tex = v8, inputs_v7 data = inputs_v6; W2 (E2) archive members
+     = v8's, only README.md / SHA256SUMS.txt differ, README = v8's with the declared edits, README facts; W3 (E3) the
+     scenario audit of v8's four scenario CSVs (also written to e3_scenario_audit.json); W4 data facts; W5 wording =
+     the committed proposal + C1-C3; W6 numbering (.aux) = v8; W7 compile diagnostics against v8; negative controls;
+     writes verify_supplement_v9_draft1_result.json.
   Negative controls, in memory only: an altered cell of each kind must be caught where it was altered.
 Guards: SolveProfileGuard(permitted=()) before any project import, pickle.load / loads blocked; both verified at 0.
 Outputs (opened 'x', never overwritten): verify_supplement_v<N>_result.json (gate_result_io) and a summary on stdout.
@@ -2649,6 +2655,404 @@ def main_v8_draft(args):
 # ======================================================================================================================
 #  main
 # ======================================================================================================================
+# ======================================================================================================================
+#  --v9-draft1 (P5.15 S56 W-v9a): the supplement v9 DRAFT 1 (stage 1: opening and S1-S4) at Overleaf 43f4a56, against
+#  supplement v8. Everything below is read from committed files; the targets are written HERE from the task.
+# ======================================================================================================================
+V9D1_DIR = os.path.join(MR, 'supplement_v9_draft1_43f4a56')
+V9D1_RECORD = 'supplement_v9_draft1_43f4a56_record.json'
+V9D1_RESULT = 'verify_supplement_v9_draft1_result.json'
+V9D1_E3_NAME = 'e3_scenario_audit.json'
+V9D1_REV = '43f4a56'
+V9D1_V8_DIR = os.path.join(MR, 'supplement_v8')
+V9D1_V8_ZIP_SHA = '9a1a760b57ec1b5de1cdaf22c1a9607edc923eb27289cea5f268989cd15cb47a'
+V9D1_V8_PDF_SHA = 'e6598943d799259ac5e56d49fbec81cfbeafd26af471c81740d9faaa94b45ba3'
+V9D1_INPUTS_V7 = os.path.join(MR, 'supplement_v9_build', 'parts', 'inputs_v7')
+V9D1_INPUTS_V6 = os.path.join(MR, 'supplement_v6_build', 'parts', 'inputs_v6')
+V9D1_RESULTS = os.path.join(MR, 'supplement_v8', 'parts', 'results')
+V9D1_PROPOSAL = os.path.join(MR, 'supplement_v9_proposals', 'JES_S1-S4_proposal.zip')
+V9D1_PROPOSAL_SHA = '9197173ba5137a6a7c28cbc823abd290a9d79a2446dd0d4c65097d29dc1062d9'
+# the Planner's corrections C1-C3 (TASKS.md, "Supplement v9 - stage 1"), as (fragment, proposal text, corrected text)
+V9D1_CORRECTIONS = (
+    ('C1', 's1.tex', 'Prices for downward demand flexibility were derived from the ATTEST project profiles. ',
+     'Prices for downward demand flexibility were derived from the ATTEST project profiles, scaled to the base level '
+     'of the case study (1$\\times$). '),
+    ('C2', 's4.tex', '\\caption{Numerical settings for storage planning with expected profiles and with nine joint '
+                     'scenarios.}',
+     '\\caption{Numerical settings of the evaluations with expected profiles and with nine joint scenarios.}'),
+    ('C3', 's4.tex', 'described in Appendix~A of the main article. The two rightmost',
+     'described in Appendix~A of the main article. Symbols follow the nomenclature of the main article. The two '
+     'rightmost'))
+V9D1_TITLES = {'S1': ('Market prices', 'Market Prices and Scenario Generation'),
+               'S2': ('Transmission network', 'Transmission Network Data'),
+               'S3': ('Distribution networks', 'Distribution Network Data and Demand Flexibility'),
+               'S4': ('Numerical settings', 'Numerical and Coordination Settings')}
+V9D1_README_DESC = {   # file -> (v8 description, v9 draft 1 description)
+    'S3_adn_loads.csv': ('Loads of the ADNs: bus, flexible-load ratio (identical in the three ADNs) and the base '
+                         'active and reactive load in each ADN.',
+                         'Loads of the ADNs: load identifier, bus and flexible-load ratio, which are identical in the '
+                         'three ADNs, and the base active and reactive loads, given separately for each ADN because '
+                         'they are not identical in the three ADNs.'),
+    'S3_ieee33_tn_connection.csv': ('Interface of each ADN with the TN: bus, power limits and voltage set point of the '
+                                    'interface (reference) generator.',
+                                    'Interface of each ADN with the TN: bus, power limits and voltage set point of the '
+                                    'interface (reference) generator. These limits bound the interface generator; '
+                                    'they are not the rating of the interface transformer, which is the thermal '
+                                    'rating of branch 1 in `S3_ieee33_branches.csv`.')}
+V9D1_SCEN = {'S1_market_scenarios.csv': 24, 'S2_tn_res_scenarios.csv': 72, 'S3_adn_demand_scenarios.csv': 4608,
+             'S3_adn_res_scenarios.csv': 144}    # expected number of (expected + 3 scenarios) groups per file
+V9D1_DEV_BAR = 4.27e-14
+
+
+def v9_files(d):
+    return {os.path.relpath(os.path.join(r, f), d): open(os.path.join(r, f), 'rb').read()
+            for r, _d, fs in os.walk(d) for f in fs}
+
+
+def v9_e3_audit(zcsv):
+    """E3: every expected value of the four scenario CSVs against the arithmetic mean and the probability-weighted mean
+    (sum_s p_s x_s, p_s as stored, summed left to right) of scenarios 1-3, per group and hour, in the stored units."""
+    hours = [f'h{h:02d}' for h in range(24)]
+    out = {'files': {}, 'formula': {
+        'group_key': 'every column except profile, probability and h00..h23',
+        'arithmetic_mean': '(x_1 + x_2 + x_3) / 3 (Python float, left to right)',
+        'probability_weighted_mean': 'p_1 x_1 + p_2 x_2 + p_3 x_3 (p_s parsed from the probability column, left to '
+                                     'right; = production np.sum(w[:, None] * A, axis=0) order)',
+        'deviation': '|expected - mean| in the stored units of the file (p.u. on base_MVA, or EUR/MWh for prices)'}}
+    tot_groups = tot_vals = 0
+    for name, n_exp in V9D1_SCEN.items():
+        hdr, rows, widths = read_csv(zcsv[name])
+        key_cols = [c for c in hdr if c not in hours and c not in ('profile', 'probability')]
+        groups = {}
+        for r in rows:
+            groups.setdefault(tuple(r[c] for c in key_cols), {})
+            g = groups[tuple(r[c] for c in key_cols)]
+            if r['profile'] in g:
+                raise RuntimeError(f'{name}: duplicate profile {r["profile"]} in group')
+            g[r['profile']] = r
+        bad_groups = [k for k, g in groups.items() if sorted(g) != ['expected', 'scenario_1', 'scenario_2',
+                                                                      'scenario_3']]
+        probs = sorted({g[s]['probability'] for g in groups.values() for s in ('scenario_1', 'scenario_2', 'scenario_3')
+                        if s in g})
+        exp_probs = sorted({g['expected']['probability'] for g in groups.values() if 'expected' in g})
+        psum = sorted({sum(float(g[s]['probability']) for s in ('scenario_1', 'scenario_2', 'scenario_3'))
+                       for g in groups.values() if not set(('scenario_1', 'scenario_2', 'scenario_3')) - set(g)})
+        mx_a = mx_w = -1.0
+        at_a = at_w = None
+        n_vals = n_eq_a = n_eq_w = 0
+        for k, g in groups.items():
+            if set(g) != {'expected', 'scenario_1', 'scenario_2', 'scenario_3'}:
+                continue
+            p = [float(g[s]['probability']) for s in ('scenario_1', 'scenario_2', 'scenario_3')]
+            for h in hours:
+                x = [float(g[s][h]) for s in ('scenario_1', 'scenario_2', 'scenario_3')]
+                e = float(g['expected'][h])
+                a = (x[0] + x[1] + x[2]) / 3
+                w = p[0] * x[0] + p[1] * x[1] + p[2] * x[2]
+                n_vals += 1
+                n_eq_a += e == a
+                n_eq_w += e == w
+                if abs(e - a) > mx_a:
+                    mx_a, at_a = abs(e - a), dict(zip(key_cols, k)) | {'hour': h, 'expected': e, 'scenarios': x,
+                                                                         'mean': a}
+                if abs(e - w) > mx_w:
+                    mx_w, at_w = abs(e - w), dict(zip(key_cols, k)) | {'hour': h, 'expected': e, 'scenarios': x,
+                                                                         'mean': w}
+        out['files'][name] = {'rows': len(rows), 'groups': len(groups), 'groups_expected': n_exp,
+                              'groups_not_expected_plus_3_scenarios': len(bad_groups), 'hourly_values': n_vals,
+                              'scenario_probabilities_stored': probs, 'expected_row_probability_stored': exp_probs,
+                              'scenario_probability_sums': psum, 'max_abs_dev_arithmetic': mx_a,
+                              'max_abs_dev_weighted': mx_w, 'values_exactly_equal_arithmetic': n_eq_a,
+                              'values_exactly_equal_weighted': n_eq_w, 'argmax_arithmetic': at_a,
+                              'argmax_weighted': at_w, 'key_columns': key_cols,
+                              'units': 'EUR/MWh' if name.startswith('S1_') else 'p.u. (MW = value x base_MVA)'}
+        tot_groups += len(groups)
+        tot_vals += n_vals
+    f = out['files']
+    out['totals'] = {'groups': tot_groups, 'hourly_values': tot_vals,
+                     'max_abs_dev_arithmetic': max(v['max_abs_dev_arithmetic'] for v in f.values()),
+                     'max_abs_dev_weighted': max(v['max_abs_dev_weighted'] for v in f.values()),
+                     'scenario_probabilities_stored': sorted({p for v in f.values()
+                                                              for p in v['scenario_probabilities_stored']})}
+    return out
+
+
+def v9_aux(b):
+    return {m.group(1): (m.group(2), m.group(3)) for m in
+            re.finditer(r'^\\newlabel\{([^}]*)\}\{\{([^}]*)\}\{([^}]*)\}', b.decode('utf-8'), re.M)}
+
+
+def main_v9_draft1(args):
+    import difflib
+    sdir = os.path.join(REPO, args.supplement_dir) if not os.path.isabs(args.supplement_dir) else args.supplement_dir
+    odir = args.out_dir or sdir
+    out_json, e3_json = os.path.join(odir, V9D1_RESULT), os.path.join(odir, V9D1_E3_NAME)
+    for p in (out_json, e3_json):
+        if os.path.exists(p):
+            _log(f'refused: {p} exists (never overwritten)')
+            return 1
+    res = {'stage': 'P5.15 S56 W-v9a: supplement v9 draft 1 verifier (zero solves)',
+           'supplement_dir': os.path.relpath(sdir, REPO) if sdir.startswith(REPO + os.sep) else sdir}
+    # ---- W0 identity --------------------------------------------------------------------------------------------------
+    rec = json.load(open(os.path.join(sdir, V9D1_RECORD), encoding='utf-8'))
+    zb = open(os.path.join(sdir, rec['zip']['name']), 'rb').read()
+    with zipfile.ZipFile(io.BytesIO(zb)) as z:
+        infos = z.infolist()
+        mem = {i.filename: z.read(i.filename) for i in infos}
+        meta_ok = [i.filename for i in infos] == sorted(mem) and all(
+            i.date_time == (1980, 1, 1, 0, 0, 0) and i.external_attr == 0o100644 << 16 and
+            i.compress_type == zipfile.ZIP_STORED for i in infos)
+    sums = dict(reversed(ln.split('  ', 1)) for ln in mem['SHA256SUMS.txt'].decode().splitlines())
+    files_bad = [f['name'] for f in rec['files'] if not os.path.isfile(os.path.join(sdir, f['name'])) or
+                 _sha(open(os.path.join(sdir, f['name']), 'rb').read()) != f['sha256']]
+    _ok(_sha(zb) == rec['zip']['sha256'] and meta_ok and rec['zip']['name'] ==
+        f'SRP1_supplement_v9_draft1_{_sha(zb)[:8]}.zip' and
+        sums == {n: _sha(b) for n, b in mem.items() if n != 'SHA256SUMS.txt'} and
+        {m['name']: m['sha256'] for m in rec['members']} == {n: _sha(b) for n, b in mem.items()},
+        f'W0 zip {rec["zip"]["name"]} sha256 = record = name; {len(mem)} entries sorted, dated, 0644, stored; '
+        f'SHA256SUMS and the record inventory = the entries')
+    _ok(not files_bad, f'W0 every file of the record present with its sha256 ({len(rec["files"])} files) {files_bad}')
+    v8rec = json.load(open(os.path.join(REPO, V9D1_V8_DIR, 'supplement_v8_record.json'), encoding='utf-8'))
+    v8zb = open(os.path.join(REPO, V9D1_V8_DIR, v8rec['zip']['name']), 'rb').read()
+    v8pdf = open(os.path.join(REPO, V9D1_V8_DIR, 'supplement.pdf'), 'rb').read()
+    pred = rec.get('predecessor', {})
+    v9i = rec.get('v9') or {}
+    _ok(rec.get('draft') is True and rec.get('n_failed') == 0 and all(c['ok'] for c in rec['checks']) and
+        v9i.get('draft') == 1 and v9i.get('stage') == 1 and v9i.get('manuscript_rev') == V9D1_REV and
+        rec['manuscript']['overleaf_head_at_assembly'] == V9D1_REV and pred.get('version') == 8 and
+        _sha(v8zb) == pred.get('zip_sha256') == V9D1_V8_ZIP_SHA and _sha(v8pdf) == pred.get('pdf_sha256') ==
+        V9D1_V8_PDF_SHA and rec['guards']['solve_profile_guard'] == {'blocked_exec': 0, 'blocked_solve': 0,
+                                                                       'permitted_exec': 0, 'permitted_solve': 0},
+        f'W0 record: draft {rec.get("draft")}, {rec.get("n_checks")} checks, {rec.get("n_failed")} failed; v9 draft '
+        f'{v9i.get("draft")} stage {v9i.get("stage")} at {v9i.get("manuscript_rev")}; predecessor v8 zip '
+        f'{pred.get("zip_sha256", "")[:8]} PDF {pred.get("pdf_sha256", "")[:8]} = the committed v8 files; generator '
+        f'guards 0 / 0')
+    res['W0'] = {'zip': rec['zip']['name'], 'zip_sha256': _sha(zb), 'pdf_sha256': rec['pdf']['sha256'],
+                 'pdf_pages': rec['pdf']['pages'], 'files_bad': files_bad, 'record_checks': rec.get('n_checks'),
+                 'predecessor': pred}
+    # ---- W1 (E1): every CSV and figure = v8; s5-s9.tex = v8; the parts ----------------------------------------------
+    with zipfile.ZipFile(io.BytesIO(v8zb)) as z:
+        v8mem = {n: z.read(n) for n in z.namelist()}
+    csv9 = {n: _sha(b) for n, b in mem.items() if n.endswith('.csv')}
+    csv8 = {n: _sha(b) for n, b in v8mem.items() if n.endswith('.csv')}
+    fig9 = {f: _sha(b) for f, b in v9_files(os.path.join(sdir, 'figures')).items()}
+    fig8 = {f: _sha(b) for f, b in v9_files(os.path.join(REPO, V9D1_V8_DIR, 'figures')).items()}
+    fr = {f: [_sha(open(os.path.join(sdir, f), 'rb').read()), _sha(open(os.path.join(REPO, V9D1_V8_DIR, f), 'rb').read())]
+          for f in ('s5.tex', 's6.tex', 's7.tex', 's8.tex', 's9.tex')}
+    _ok(csv9 == csv8 and len(csv9) == 32, f'W1 (E1) the {len(csv9)} CSVs of the v9 draft archive = v8\'s (sha256) '
+                                         f'{sorted(k for k in set(csv9) | set(csv8) if csv9.get(k) != csv8.get(k))}')
+    _ok(fig9 == fig8 and len(fig9) == 21, f'W1 (E1) the {len(fig9)} figure files of the v9 draft = v8\'s (sha256) '
+                                         f'{sorted(k for k in set(fig9) | set(fig8) if fig9.get(k) != fig8.get(k))}')
+    _ok(all(a == b for a, b in fr.values()), f'W1 (E1) s5.tex-s9.tex byte-identical to v8 '
+                                             f'{[f for f, (a, b) in fr.items() if a != b]}')
+    p7 = v9_files(os.path.join(REPO, V9D1_INPUTS_V7))
+    p6 = v9_files(os.path.join(REPO, V9D1_INPUTS_V6))
+    data_keys = sorted(k for k in set(p7) | set(p6) if k.startswith(('csv/', 'figures/')))
+    part_diff = [k for k in data_keys if p7.get(k) != p6.get(k)]
+    part_csv = {os.path.basename(k): _sha(b) for k, b in p7.items() if k.startswith('csv/')}
+    part_csv.update({os.path.basename(k): _sha(b) for k, b in v9_files(os.path.join(REPO, V9D1_RESULTS)).items()
+                     if k.startswith('csv/')})
+    _ok(not part_diff and len(data_keys) == 30 and rec['parts']['dirs'] == {'inputs': V9D1_INPUTS_V7,
+                                                                           'results': V9D1_RESULTS} and
+        part_csv == csv9,
+        f'W1 (E1) parts: inputs_v7 csv/ and figures/ = inputs_v6 byte for byte ({len(data_keys)} files) {part_diff}; '
+        f'results part = {V9D1_RESULTS} (v8 as committed); the archive CSVs = the parts\' CSVs')
+    res['W1_E1'] = {'csv': {'n': len(csv9), 'equal_v8': csv9 == csv8}, 'figures': {'n': len(fig9), 'equal_v8': fig9 == fig8,
+                    'sha256': fig9}, 's5_s9': fr, 'inputs_v7_vs_inputs_v6': {'compared': data_keys,
+                                                                           'different': part_diff},
+                    'parts': rec['parts']['dirs']}
+    # ---- W2 (E2): members; only README.md and SHA256SUMS.txt differ; the README diff = the declared edits ----------
+    diff_m = sorted(n for n in set(mem) | set(v8mem) if mem.get(n) != v8mem.get(n))
+    s9 = mem['SHA256SUMS.txt'].decode().splitlines()
+    s8 = v8mem['SHA256SUMS.txt'].decode().splitlines()
+    sums_diff = [[a, b] for a, b in zip(s8, s9) if a != b]
+    _ok(sorted(mem) == sorted(v8mem) and diff_m == ['README.md', 'SHA256SUMS.txt'] and len(s8) == len(s9) and
+        len(sums_diff) == 1 and sums_diff[0][0].endswith('  README.md') and sums_diff[0][1].endswith('  README.md'),
+        f'W2 (E2) member list = v8\'s ({len(mem)} entries); differing entries {diff_m}; SHA256SUMS differs only in the '
+        f'README.md line')
+    rd8, rd9 = v8mem['README.md'].decode('utf-8'), mem['README.md'].decode('utf-8')
+    rebuilt = rd8
+    edits = []
+    for f, (a, b) in V9D1_README_DESC.items():
+        edits.append([f, rebuilt.count(a)])
+        rebuilt = rebuilt.replace(a, b)
+    for s, (a, b) in V9D1_TITLES.items():
+        for pat in (f'| {s} {a} |', f'Section {s} ({a})'):
+            edits.append([pat, rebuilt.count(pat)])
+            rebuilt = rebuilt.replace(pat, pat.replace(a, b))
+    _ok(rebuilt == rd9 and all(c >= 1 for _, c in edits),
+        f'W2 (E2) README.md = v8\'s README with exactly the declared edits (four section titles; the descriptions of '
+        f'S3_adn_loads.csv and S3_ieee33_tn_connection.csv) {edits}')
+    ident = [ln for ln in rd9.splitlines() if 'identical in the three ADNs' in ln]
+    allowed = ('| `load_id` |  | load identifier (identical in the three ADNs) |',
+               '| `fl_ratio` | fraction | flexible-load ratio: share of the ADN flexible-load profile and flexibility '
+               'limits allocated to the load (identical in the three ADNs) |')
+    desc_ln = [ln for ln in ident if ln not in allowed]
+    base_claims = [ln for ln in rd9.splitlines() if re.search(r'(identical|same|common)', ln, re.I) and
+                   re.search(r'base (active|reactive)? ?(load|demand)', ln, re.I) and
+                   'not identical in the three ADNs' not in ln]
+    tn_ln = [ln for ln in rd9.splitlines() if ln.startswith('Section S3') and 'Interface of each ADN' in ln]
+    _ok(len(ident) == 3 and all(a in ident for a in allowed) and len(desc_ln) == 1 and
+        'load identifier, bus and flexible-load ratio, which are identical in the three ADNs' in desc_ln[0] and
+        'not identical in the three ADNs' in desc_ln[0] and not base_claims and len(tn_ln) == 1 and
+        'not the rating of the interface transformer' in tn_ln[0] and 'branch 1 in `S3_ieee33_branches.csv`' in tn_ln[0],
+        f'W2 README facts: "identical in the three ADNs" only for load identifier, bus and ratio ({len(ident)} lines); '
+        f'no line implies identical base demands {base_claims}; the interface file distinguishes the generator limits '
+        f'from the transformer rating (branch 1)')
+    res['W2_E2'] = {'members_equal': sorted(mem) == sorted(v8mem), 'differing': diff_m, 'sha256sums_diff': sums_diff,
+                    'readme_edits': edits, 'readme_diff': list(difflib.unified_diff(
+                        rd8.splitlines(), rd9.splitlines(), 'v8/README.md', 'v9_draft1/README.md', lineterm='', n=0)),
+                    'identical_lines': ident, 'tn_connection_line': tn_ln}
+    # ---- W3 (E3): expected = mean of the three equiprobable scenarios ------------------------------------------------
+    e3 = v9_e3_audit({n: b for n, b in v8mem.items() if n.endswith('.csv')})
+    t = e3['totals']
+    f3 = e3['files']
+    _ok(all(f3[n]['groups'] == k and f3[n]['groups_not_expected_plus_3_scenarios'] == 0 for n, k in V9D1_SCEN.items())
+        and t['groups'] == 4848 and t['hourly_values'] == 116352 and
+        t['max_abs_dev_arithmetic'] <= V9D1_DEV_BAR and t['max_abs_dev_weighted'] <= V9D1_DEV_BAR and
+        t['scenario_probabilities_stored'] == [repr(1 / 3)] and
+        all(v['expected_row_probability_stored'] == [''] for v in f3.values()),
+        f'W3 (E3) v8 archive scenario CSVs: groups {[f3[n]["groups"] for n in V9D1_SCEN]} (expected '
+        f'{list(V9D1_SCEN.values())}), {t["hourly_values"]} hourly values; max |expected - arithmetic mean| '
+        f'{t["max_abs_dev_arithmetic"]:.3e}, max |expected - weighted mean| {t["max_abs_dev_weighted"]:.3e} (bar '
+        f'{V9D1_DEV_BAR}); scenario probabilities {t["scenario_probabilities_stored"]}')
+    e3['source'] = {'zip': os.path.join(V9D1_V8_DIR, v8rec['zip']['name']), 'zip_sha256': _sha(v8zb),
+                    'files_sha256': {n: _sha(v8mem[n]) for n in V9D1_SCEN}}
+    res['W3_E3'] = {'totals': t, 'per_file': {n: {k: v for k, v in f3[n].items() if not k.startswith('argmax')}
+                                              for n in f3}}
+    # ---- W4 data facts ---------------------------------------------------------------------------------------------
+    _, loads, _ = read_csv(mem['S3_adn_loads.csv'])
+    nodes = (5, 7, 9)
+    ratios = [float(r['fl_ratio']) for r in loads]
+    p_diff = sum(len({r[f'pc_base_adn_node{k}_MW'] for k in nodes}) > 1 for r in loads)
+    q_diff = sum(len({r[f'qc_base_adn_node{k}_MVAr'] for k in nodes}) > 1 for r in loads)
+    q_neg = {k: sum(float(r[f'qc_base_adn_node{k}_MVAr']) < 0 for r in loads) for k in nodes}
+    _, br, _ = read_csv(mem['S3_ieee33_branches.csv'])
+    b1 = [r for r in br if r['branch_id'] == '1'][0]
+    _, tc, _ = read_csv(mem['S3_ieee33_tn_connection.csv'])
+    s4 = open(os.path.join(sdir, 's4.tex'), encoding='utf-8').read()
+    spec = re.search(r'\\begin\{longtable\}\{(.*)\}\n', s4).group(1)
+    ncol = len(re.findall(r'p\{', spec))
+    heads = sorted(set(re.findall(r'^(Symbol & .*) \\\\$', s4, re.M)))
+    _, s7, _ = read_csv(mem['S7_evaluation_record.csv'])
+    facts = {'n_loads': len(loads), 'fl_ratio_sum': sum(ratios), 'fl_ratio_sum_minus_1': sum(ratios) - 1,
+             'fl_ratio_fsum_minus_1': __import__('math').fsum(ratios) - 1,
+             'load_ids_buses': [[r['load_id'], r['bus_id']] for r in loads],
+             'pc_base_differs_between_adns': p_diff, 'qc_base_differs_between_adns': q_diff,
+             'qc_base_negative_per_adn': q_neg,
+             'branch_1': {k: b1[k] for k in ('element', 'from_bus', 'to_bus', 'rating_adn_node5_MVA',
+                                             'rating_adn_node7_MVA', 'rating_adn_node9_MVA')},
+             'tn_connection_p_max_MW': {r['adn_node']: r['p_max_MW'] for r in tc},
+             'tn_connection': tc, 'table_s4_columns': ncol, 'table_s4_header': heads,
+             's7_cycles': sorted({r['cycles'] for r in s7}), 's7_rows': len(s7)}
+    _ok(len(loads) == 32 and abs(sum(ratios) - 1) < 1e-12 and p_diff == 32 and q_diff == 24 and
+        b1['element'] == 'transformer' and [float(b1[f'rating_adn_node{k}_MVA']) for k in nodes] == [200, 100, 150] and
+        [float(r['p_max_MW']) for r in tc] == [250, 100, 250] and [r['adn_node'] for r in tc] == ['5', '7', '9'] and
+        ncol == 4 and heads == ['Symbol & Setting & Expected profiles & Scenario set'] and
+        facts['s7_cycles'] == ['300'],
+        f'W4 data facts: {len(loads)} loads, one ratio column (common), sum - 1 = {sum(ratios) - 1:.1e}; P base differs '
+        f'between the ADNs at {p_diff}/32 loads, Q base at {q_diff}/32 (Q < 0: {q_neg}); branch 1 {b1["element"]} '
+        f'{[b1[f"rating_adn_node{k}_MVA"] for k in nodes]} MVA; interface generator p_max '
+        f'{[r["p_max_MW"] for r in tc]} MW; Table S4: {ncol} columns, header {heads}; S7 cycles {facts["s7_cycles"]} '
+        f'({len(s7)} rows)')
+    res['W4_facts'] = facts
+    # ---- W5 wording: generated = proposal + C1-C3 -------------------------------------------------------------------
+    pzb = open(os.path.join(REPO, V9D1_PROPOSAL), 'rb').read()
+    with zipfile.ZipFile(io.BytesIO(pzb)) as z:
+        prop = {n.split('/')[-1]: z.read(n).decode('utf-8') for n in z.namelist()
+                if n.startswith('proposal/') and n.endswith('.tex')}
+    target = dict(prop)
+    ccount = []
+    for cid, f, a, b in V9D1_CORRECTIONS:
+        ccount.append([cid, f, target[f].count(a)])
+        target[f] = target[f].replace(a, b)
+    gen = {f: open(os.path.join(sdir, f), encoding='utf-8').read() for f in sorted(target)}
+    wdiff = {f: list(difflib.unified_diff(target[f].splitlines(), gen[f].splitlines(), f'target/{f}', f'v9_draft1/{f}',
+                                          lineterm='')) for f in sorted(target)}
+    cdiff = {f: list(difflib.unified_diff(prop[f].splitlines(), target[f].splitlines(), f'proposal/{f}',
+                                          f'target/{f}', lineterm='', n=0)) for f in sorted(target)}
+    _ok(_sha(pzb) == V9D1_PROPOSAL_SHA and sorted(target) == ['s1.tex', 's2.tex', 's3.tex', 's4.tex',
+                                                              'supplement.tex'] and
+        all(c == 1 for *_x, c in ccount) and all(gen[f] == target[f] for f in target),
+        f'W5 wording: proposal zip sha256 {_sha(pzb)[:8]}; C1-C3 applied once each {ccount}; generated supplement.tex '
+        f'and s1-s4.tex = proposal + C1-C3 exactly; residual differences '
+        f'{ {f: len(d) for f, d in wdiff.items()} }')
+    res['W5_wording'] = {'proposal_zip_sha256': _sha(pzb), 'corrections': [list(c) for c in V9D1_CORRECTIONS],
+                         'correction_counts': ccount, 'residual_diff_generated_vs_target': wdiff,
+                         'diff_proposal_vs_target': cdiff}
+    # ---- negative controls, in memory only: a planted defect must be caught where it was planted ----------------------
+    ctl = []
+    m3 = dict(v8mem)
+    hdr3, rows3, _ = read_csv(m3['S3_adn_res_scenarios.csv'])
+    j = next(i for i, r in enumerate(rows3) if r['profile'] == 'expected')
+    rows3[j]['h12'] = repr(float(rows3[j]['h12']) + 1e-12)
+    buf = io.StringIO()
+    wr = csv.writer(buf, lineterminator='\n')
+    wr.writerow(hdr3)
+    wr.writerows([[r[c] for c in hdr3] for r in rows3])
+    m3['S3_adn_res_scenarios.csv'] = buf.getvalue().encode('utf-8')
+    e3c = v9_e3_audit({n: b for n, b in m3.items() if n.endswith('.csv')})['files']['S3_adn_res_scenarios.csv']
+    ctl.append({'control': 'E3: one expected value of S3_adn_res_scenarios.csv moved by 1e-12',
+                'caught_exactly': e3c['max_abs_dev_arithmetic'] > V9D1_DEV_BAR and
+                e3c['argmax_arithmetic']['hour'] == 'h12'})
+    g2 = dict(gen)
+    g2['s3.tex'] = g2['s3.tex'].replace('pooled across all four seasons', 'pooled across all seasons', 1)
+    ctl.append({'control': 'W5: one phrase of s3.tex altered',
+                'caught_exactly': [f for f in target if g2[f] != target[f]] == ['s3.tex']})
+    plant = '| `pc_base_adn_node5_MW` | MW | base active load of the ADN at TN node 5 |'
+    rd_bad = rd9.replace(plant, plant[:-2] + ' (identical in the three ADNs) |', 1)
+    ctl.append({'control': 'W2: the README column line of a base load says "identical in the three ADNs"',
+                'caught_exactly': rd_bad != rd9 and [ln for ln in rd_bad.splitlines()
+                                                     if re.search(r'(identical|same|common)', ln, re.I) and
+                                                     re.search(r'base (active|reactive)? ?(load|demand)', ln, re.I) and
+                                                     'not identical in the three ADNs' not in ln] ==
+                [plant[:-2] + ' (identical in the three ADNs) |']})
+    _ok(all(c['caught_exactly'] for c in ctl), f'negative controls: {[(c["control"], c["caught_exactly"]) for c in ctl]}')
+    res['controls'] = ctl
+    # ---- W6 numbering: .aux of v9 vs v8 -------------------------------------------------------------------------------
+    a9 = v9_aux(open(os.path.join(sdir, 'logs', 'supplement.aux'), 'rb').read())
+    a8 = v9_aux(open(os.path.join(REPO, V9D1_V8_DIR, 'logs', 'supplement.aux'), 'rb').read())
+    num_diff = sorted(k for k in set(a9) | set(a8) if (a9.get(k) or (None,))[0] != (a8.get(k) or (None,))[0])
+    pages = {k: [a8[k][1], a9[k][1]] for k in sorted(a8) if k in a9 and a8[k][1] != a9[k][1]}
+    map9 = [(m['kind'], m['number'], m['label']) for m in rec['map']]
+    map8 = [(m['kind'], m['number'], m['label']) for m in v8rec['map']]
+    cnt = {k: sum(m[0] == k for m in map9) for k in ('section', 'table', 'figure')}
+    _ok(not num_diff and set(a9) == set(a8) and map9 == map8 and cnt == {'section': 9, 'table': 17, 'figure': 21},
+        f'W6 numbering: {len(a9)} labels of the .aux, the same labels at the same numbers as v8 {num_diff}; record map = '
+        f'v8\'s ({cnt}); labels whose page changed: {len(pages)}')
+    res['W6_numbering'] = {'aux_labels': len(a9), 'number_differences': num_diff, 'page_changes_v8_to_v9': pages,
+                           'counts': cnt}
+    # ---- W7 compile diagnostics against v8 --------------------------------------------------------------------------
+    c9, c8 = rec['compile'], v8rec['compile']
+    new_over = sorted(set(c9['overfull_pt']) - set(c8['overfull_pt']))
+    _ok(c9['exit_code'] == 0 and not c9['errors'] and not c9['undefined_references'] and not c9['multiply_defined']
+        and not c9['warning_lines'] and not new_over and not c9['rerun_requested'] and
+        c9['tectonic'] == c8['tectonic'] and c9['command'] == c8['command'] and
+        c9['SOURCE_DATE_EPOCH'] == c8['SOURCE_DATE_EPOCH'] and '\\documentclass[a4paper]{article}' in gen['supplement.tex'],
+        f'W7 compile: {c9["tectonic"]} exit {c9["exit_code"]}; errors {len(c9["errors"])}, undefined '
+        f'{c9["undefined_references"]}, multiply defined {c9["multiply_defined"]}, warning lines '
+        f'{len(c9["warning_lines"])}, overfull {c9["overfull_pt"]} (v8 {c8["overfull_pt"]}), underfull '
+        f'{c9["underfull"]} (v8 {c8["underfull"]}); 10 pt article class (no size option) as v8; pages '
+        f'{rec["pdf"]["pages"]} (v8 {v8rec["pdf"]["pages"]})')
+    res['W7_compile'] = {'v9': c9, 'v8': c8, 'pages': [v8rec['pdf']['pages'], rec['pdf']['pages']]}
+    # ---- guards -------------------------------------------------------------------------------------------------------
+    g_fail = GUARD.verify(0) + A.GUARD.verify(0)
+    _ok(not g_fail and not any(PICKLE_COUNTS.values()) and not any(A.PICKLE_COUNTS.values()),
+        f'guards: {GUARD.counts} / W180a {A.GUARD.counts}; pickle {PICKLE_COUNTS} / {A.PICKLE_COUNTS}')
+    res.update({'guards': {'verifier': dict(GUARD.counts), 'w180a_module': dict(A.GUARD.counts), 'verify_0': g_fail,
+                           'pickle': dict(PICKLE_COUNTS)},
+                'verifier_sha256': A._sha(os.path.join(MR, 'verify_supplement.py')),
+                'git_head': A._git('rev-parse', 'HEAD'), 'failures': list(FAILS), 'verdict_pass': not FAILS})
+    os.makedirs(odir, exist_ok=True)
+    with open(e3_json, 'x', encoding='utf-8') as h:
+        h.write(GRIO.dumps(e3, indent=1, sort_keys=True) + '\n')
+    with open(out_json, 'x', encoding='utf-8') as h:
+        h.write(GRIO.dumps(res, indent=1, sort_keys=True) + '\n')
+    _log(f'wrote {out_json} and {e3_json}')
+    _log(f'VERDICT: {"PASS" if not FAILS else "FAIL"} ({len(FAILS)} failures)')
+    return 0 if not FAILS else 3
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--supplement-dir', default=os.path.join(MR, 'supplement'))
@@ -2666,8 +3070,19 @@ def main():
     ap.add_argument('--v8-final', action='store_true',
                     help=f'verify the FINAL supplement v8 at Overleaf {V8F_REV} (checks D0-D6 with the final status and '
                          f'D10 against draft 4); --supplement-dir defaults to {V8F_DIR}')
+    ap.add_argument('--v9-draft1', action='store_true',
+                    help=f'verify the supplement v9 DRAFT 1 at Overleaf {V9D1_REV} against v8 (W0-W7: identity, E1 '
+                         f'files = v8, E2 archive and README, E3 scenario audit, data facts, wording = proposal + C1-C3, '
+                         f'numbering, compile); --supplement-dir defaults to {V9D1_DIR}')
     args = ap.parse_args()
     global V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS, V8D_RESULT
+    if args.v9_draft1:
+        if args.v8_draft or args.v8_draft2 or args.v8_draft3 or args.v8_draft4 or args.v8_final:
+            _log('refused: --v9-draft1 excludes the --v8-* modes')
+            return 1
+        if args.supplement_dir == os.path.join(MR, 'supplement'):
+            args.supplement_dir = V9D1_DIR
+        return main_v9_draft1(args)
     if args.v8_final:
         if args.v8_draft or args.v8_draft2 or args.v8_draft3 or args.v8_draft4:
             _log('refused: --v8-final excludes --v8-draft, --v8-draft2, --v8-draft3 and --v8-draft4')

@@ -38,6 +38,9 @@ whole run; every guard (this script's and those installed by the imported module
     /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u manuscript_review/supp6_inputs.py \\
         > manuscript_review/supplement_v6_build/parts/inputs_v2/build_stdout.log \\
         2> manuscript_review/supplement_v6_build/parts/inputs_v2/build_stderr.log
+--v9-draft1 (supplement v9 draft 1, task W-v9a): the inputs_v7 part into manuscript_review/supplement_v9_build/parts/
+inputs_v7/: the new S1-S4 text only (build_v9_draft1); every CSV and figure copied byte for byte from inputs_v6, no
+production read, nothing regenerated or resampled.
 Exit: 0 = written and every check holds; 1 = precondition, guard or check failure.
 """
 import os
@@ -153,6 +156,29 @@ V8D3_LEVEL_DESC = ('flexibility rows: the base price level of the paper (1x); th
 # provenance.json is asserted identical to inputs_v5 (draft 3). Off by default: --v8-draft3 reproduces inputs_v5.
 V8D4 = False
 V8D4_OUT = os.path.join('manuscript_review', 'supplement_v6_build', 'parts', 'inputs_v6')
+# ---- inputs_v7 (supplement v9 draft 1, task W-v9a; author order of 2026-12-19, Overleaf 43f4a56): --v9-draft1 writes
+# the new S1-S4 text (the external proposal JES_S1-S4 with the Planner's corrections C1-C3) into the v9 draft's own
+# build path. NOTHING IS READ FROM PRODUCTION AND NOTHING IS REGENERATED: every CSV and figure is copied byte for byte
+# from inputs_v6 (each asserted = inputs_v6's provenance sha256, inputs_v6 committed and clean); the table and figure
+# environments of the fragments are inputs_v6's s1-s4.tex verbatim, with the three re-worded captions replaced (each
+# old caption asserted = inputs_v6's provenance caption and replaced exactly once); the values in the prose are read
+# from inputs_v6's CSVs (growth rates, transformer ratings, loads, scenario counts, S4 settings rows) and from
+# definitions.EQUALITY_TOLERANCE, never typed. Off by default: no other mode reaches build_v9_draft1.
+V9D1 = False
+V9D1_OUT = os.path.join('manuscript_review', 'supplement_v9_build', 'parts', 'inputs_v7')
+V9D1_SRC = V8D4_OUT
+V9D1_CAPTIONS = {     # label -> (inputs_v6 caption, v9 draft 1 caption); '{n_joint}' = market x operating scenarios
+    'tab:supp-adn-res-generators': ('RES generators of the ADNs and installed capacity in each representative year.',
+                                    'Renewable generators in each ADN and their installed capacities by '
+                                    'representative year.'),
+    'tab:supp-adn-loads': ('Flexible loads of the ADNs (identical in the three ADNs): bus and flexible-load ratio.',
+                           'Load locations and flexible-load allocation ratios common to the three ADNs.'),
+    'tab:supp-numerical-settings': ('Numerical settings of the evaluations. Where the expected-profile evaluations and '
+                                    'the evaluations under the scenario set differ, both values are given.',
+                                    'Numerical settings of the evaluations with expected profiles and with '
+                                    '{n_joint} joint scenarios.'),     # Planner correction C2
+}
+V9D1_WORDS = {3: 'three', 6: 'six', 9: 'nine', 10: 'ten'}
 EURO_PROVIDE = r'\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence'
 LAUNCH_LOGS = {'build_stdout.log', 'build_stderr.log'}
 
@@ -1651,6 +1677,385 @@ def build(out_dir):
     return files, prov_files, tables, settings, {'scenario_set': rec_sp, 'expected_profile': rec_ev}, findings, fig_rel
 
 
+# ======================================================================================================================
+#  inputs_v7: supplement v9 draft 1 (--v9-draft1). Text only; every number and every data / figure file from inputs_v6.
+# ======================================================================================================================
+V9D1_ENV_RX = re.compile(r'\\begin\{(table|figure)\}\[htbp\]\n.*?\\end\{\1\}|'
+                         r'\{\\small\n\\begin\{longtable\}.*?\\end\{longtable\}\n\}', re.S)
+V9D1_ENV_COUNTS = {'s1.tex': 2, 's2.tex': 2, 's3.tex': 11, 's4.tex': 1}
+
+
+def _v9_rows(src_dir, name):
+    with open(os.path.join(REPO, src_dir, 'csv', name), encoding='utf-8', newline='') as h:
+        return list(csv.DictReader(h))
+
+
+def _v9_word(n):
+    if n not in V9D1_WORDS:
+        raise RuntimeError(f'no word for {n}')
+    return V9D1_WORDS[n]
+
+
+def _v9_call_keywords(rel, func, called):
+    """Keyword names passed in every call of `called` inside the function `func` of the file `rel` (ast; read only)."""
+    import ast
+    tree = ast.parse(open(os.path.join(REPO, rel), encoding='utf-8').read())
+    fn = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == func]
+    if len(fn) != 1:
+        raise RuntimeError(f'{rel}: function {func} found {len(fn)} times')
+    calls = [n for n in ast.walk(fn[0]) if isinstance(n, ast.Call) and getattr(n.func, 'id', None) == called]
+    return [sorted(k.arg for k in c.keywords) for c in calls], [len(c.args) for c in calls]
+
+
+def build_v9_draft1():
+    """The inputs_v7 part (supplement v9 draft 1): returns (files {rel: bytes}, provenance dict). Reads only inputs_v6
+    (committed) and two production source files (ast, the sampling defaults); writes nothing."""
+    import inspect
+    import network_data as NDATA
+    src = V9D1_SRC
+    ref_prov = _json(os.path.join(src, 'provenance.json'))
+    ref_checks = _json(os.path.join(src, 'checks.json'))
+    _ck('v9 draft 1: inputs_v6 checks.json all_ok', ref_checks.get('all_ok') is True, True, ref_checks.get('all_ok'))
+    src_files = sorted(os.path.relpath(os.path.join(r, f), os.path.join(REPO, src))
+                       for r, _d, fs in os.walk(os.path.join(REPO, src)) for f in fs if f not in LAUNCH_LOGS)
+    dirty = [f for f in src_files if not GS._committed_clean(os.path.join(src, f))]
+    _ck('v9 draft 1: every file of inputs_v6 is committed and clean', not dirty, [], dirty)
+    data = {}
+    for rel in src_files:
+        if rel.startswith(('csv/', 'figures/')):
+            data[rel] = open(os.path.join(REPO, src, rel), 'rb').read()
+            _src(os.path.join(src, rel))
+    bad = [rel for rel, b in data.items() if ref_prov['files'].get(rel, {}).get('sha256') != _sha_bytes(b)]
+    _ck('v9 draft 1: every CSV and figure of inputs_v6 = its provenance sha256 (copied byte for byte, never '
+        'regenerated)', not bad and set(data) == set(ref_prov['files']), [], bad + sorted(set(data) ^ set(ref_prov['files'])))
+    old = {n: open(os.path.join(REPO, src, n), encoding='utf-8').read() for n in ('s1.tex', 's2.tex', 's3.tex', 's4.tex')}
+    for n in old:
+        _src(os.path.join(src, n))
+
+    # ---- values, read from inputs_v6's CSVs (never typed) -----------------------------------------------------------
+    g = {r['price']: float(r['annual_growth_rate']) for r in _v9_rows(src, 'S1_market_growth_rates.csv')}
+    _ck('v9 draft 1: market growth rates for energy and flexibility', set(g) == {'energy', 'flexibility'}, None, g)
+    ag = {}
+    for r in _v9_rows(src, 'S3_adn_growth_rates.csv'):
+        ag.setdefault(r['quantity'], set()).add(float(r['annual_growth_rate']))
+    _ck('v9 draft 1: ADN growth rates (static, flexible) are the same in the three ADNs',
+        set(ag) == {'static_demand', 'flexible_demand'} and all(len(v) == 1 for v in ag.values()), None,
+        {k: sorted(v) for k, v in ag.items()})
+    adn_nodes = [k for _n, k in ADNS]
+    br = [r for r in _v9_rows(src, 'S3_ieee33_branches.csv') if r['branch_id'] == '1']
+    ri = [float(br[0][f'rating_adn_node{k}_MVA']) for k in adn_nodes] if len(br) == 1 else []
+    _ck('v9 draft 1: branch 1 of the IEEE 33-bus data is the interface transformer, rated per ADN',
+        len(br) == 1 and br[0]['element'] == 'transformer' and len(ri) == 3, None, br)
+    loads = _v9_rows(src, 'S3_adn_loads.csv')
+    buses = [int(r['bus_id']) for r in loads]
+    fl_sum = math.fsum(float(r['fl_ratio']) for r in loads)
+    _ck('v9 draft 1: one load at each bus from 2 to the last bus; ratios sum to one (|sum - 1| < 1e-12)',
+        buses == list(range(2, 2 + len(loads))) and abs(fl_sum - 1) < 1e-12, None,
+        {'n_loads': len(loads), 'buses': [buses[0], buses[-1]], 'fl_ratio_sum': fl_sum})
+    n_bus = len(_v9_rows(src, 'S3_ieee33_buses.csv'))
+    _ck('v9 draft 1: 33 buses in the IEEE 33-bus data (bus 1 + one load bus each)', n_bus == 33 == len(loads) + 1, 33,
+        n_bus)
+    tn = _v9_rows(src, 'S2_tn_generators.csv')
+    n_conv = sum(r['type'] == 'Conventional' for r in tn)
+    n_res = sum(r['type'] in ('Wind', 'Solar PV') for r in tn)
+    _ck('v9 draft 1: TN generators = conventional + wind / solar PV', n_conv + n_res == len(tn), len(tn),
+        [n_conv, n_res])
+    scen = {}
+    for name in ('S1_market_scenarios.csv', 'S2_tn_res_scenarios.csv', 'S3_adn_demand_scenarios.csv',
+                 'S3_adn_res_scenarios.csv'):
+        rr = _v9_rows(src, name)
+        scen[name] = (sorted({r['profile'] for r in rr if r['profile'].startswith('scenario_')}),
+                      sorted({r['probability'] for r in rr if r['profile'].startswith('scenario_')}))
+    n_m = len(scen['S1_market_scenarios.csv'][0])
+    n_o = {len(v[0]) for k, v in scen.items() if not k.startswith('S1_')}
+    _ck('v9 draft 1: three market and three operating scenarios, each with probability 1/3 (as stored)',
+        n_m == 3 and n_o == {3} and all(v[1] == [repr(1 / 3)] for v in scen.values()), None, scen)
+    n_o = n_o.pop()
+    n_joint = n_m * n_o
+    st = {int(r['row']): r for r in _v9_rows(src, 'S4_numerical_settings.csv')}
+    stop_n = int(st[22]['expected_profile'].split()[0])
+    cyc = int(st[23]['expected_profile'].split()[0])
+    _ck('v9 draft 1: S4 settings rows: stopping rule "<n> consecutive cycles"; cycle limit "<n> cycles"; scenario-set '
+        'probability omega_s = 1/(market x operation)',
+        st[22]['setting'] == 'Stopping rule' and st[22]['expected_profile'].startswith(f'{stop_n} consecutive cycles')
+        and st[23]['expected_profile'].startswith(f'{cyc} cycles') and
+        st[32]['scenario_set'] == f'{n_m} market x {n_o} operation scenarios; omega_s = 1/{n_joint}', None,
+        [st[22]['expected_profile'], st[23]['expected_profile'], st[32]['scenario_set']])
+    nbase = {}
+    for name in ('S1_market_base_profiles.csv', 'S2_tn_res_base_profiles.csv', 'S3_adn_load_base_profiles.csv',
+                 'S3_adn_flexibility_base_profiles.csv', 'S3_adn_res_base_profiles.csv'):
+        rr = _v9_rows(src, name)
+        nbase[name] = sorted({r['base_profile'] for r in rr})
+    _ck('v9 draft 1: three base profiles in every base-profile CSV', all(v == ['1', '2', '3'] for v in nbase.values()),
+        None, nbase)
+    n_hours = sum(1 for c in _v9_rows(src, 'S1_market_base_profiles.csv')[0] if re.fullmatch(r'h\d\d', c))
+    _ck('v9 draft 1: 24 hourly values per profile', n_hours == 24, 24, n_hours)
+    # the typed constants of the sampling description (bandwidth factor 0.10, 100 synthetic profiles): production's
+    # defaults, and the two call sites pass neither
+    sig_m = inspect.signature(SRP._generate_market_price_scenarios).parameters
+    sig_o = inspect.signature(NDATA._generate_operational_scenarios).parameters
+    kw_m = _v9_call_keywords('shared_resources_planning.py', '_read_market_data_from_file',
+                             '_generate_market_price_scenarios')
+    kw_o = _v9_call_keywords('network_data.py', '_read_network_data', '_generate_operational_scenarios')
+    sampling = {'market_defaults': [sig_m['n_samples'].default, sig_m['bandwidth'].default],
+                'operational_defaults': [sig_o['n_samples'].default, sig_o['bandwidth'].default],
+                'market_call_keywords': kw_m, 'operational_call_keywords': kw_o,
+                'sources': [_src('shared_resources_planning.py'), _src('network_data.py')]}
+    _ck('v9 draft 1: 100 synthetic profiles and bandwidth factor 0.10 = production\'s defaults; the market and '
+        'operational call sites pass neither (one call each, one positional argument, random_seed only)',
+        sampling['market_defaults'] == [100, 0.10] and sampling['operational_defaults'] == [100, 0.10] and
+        kw_m == ([['random_seed']], [1]) and kw_o == ([['random_seed']], [1]), None, sampling)
+    pct = lambda v: f'{v * 100:.2f}'
+    nodes_tilde = '~' + ', '.join(str(k) for k in adn_nodes[:-1]) + f' and~{adn_nodes[-1]}'
+    ri_text = ', '.join(f'{r:g}' for r in ri[:-1]) + f' and {ri[-1]:g}'
+    W3, WJ = _v9_word(n_m), _v9_word(n_joint)
+
+    # ---- environments of inputs_v6, verbatim (three captions re-worded) ---------------------------------------------
+    envs = {}
+    for n, t in old.items():
+        e = [m.group(0) for m in V9D1_ENV_RX.finditer(t)]
+        _ck(f'v9 draft 1: {n} of inputs_v6 holds {V9D1_ENV_COUNTS[n]} table / figure environments, each once',
+            len(e) == V9D1_ENV_COUNTS[n] and all(t.count(x) == 1 for x in e), V9D1_ENV_COUNTS[n], len(e))
+        envs[n] = e
+    caps = {}
+    for lab, (c_old, c_new) in V9D1_CAPTIONS.items():
+        c_new = c_new.format(n_joint=WJ)
+        hit = [(n, i) for n, es in envs.items() for i, x in enumerate(es) if f'\\label{{{lab}}}' in x]
+        ok = len(hit) == 1 and ref_prov['tables'][lab]['caption'] == c_old
+        if ok:
+            n, i = hit[0]
+            x = envs[n][i]
+            ok = x.count(f'\\caption{{{c_old}}}') == 1
+            envs[n][i] = x.replace(f'\\caption{{{c_old}}}', f'\\caption{{{c_new}}}')
+        _ck(f'v9 draft 1: caption of {lab} = inputs_v6 provenance caption, replaced exactly once', ok, c_old,
+            ref_prov['tables'].get(lab, {}).get('caption'))
+        caps[lab] = {'inputs_v6': c_old, 'v9_draft1': c_new}
+    E = envs
+
+    # ---- the text (external proposal JES_S1-S4 with the Planner's corrections C1-C3) --------------------------------
+    s1 = '\n'.join([
+        '\\section{Market Prices and Scenario Generation}', '\\label{sec:supp-s1}', '',
+        'Wholesale energy prices were obtained from the Portuguese transmission system operator\'s platform. Prices for '
+        'downward demand flexibility were derived from the ATTEST project profiles, scaled to the base level of the '
+        'case study (1$\\times$). '      # Planner correction C1 (the author's ruling of 2026-12-13)
+        'Figures~\\ref{fig:supp-energy-prices} and~\\ref{fig:supp-flexibility-prices} show the '
+        f'{W3} market scenarios and their expected hourly prices for each representative day in {FIG_YEAR}.',
+        '',
+        'For each price series and season, a Gaussian copula with Gaussian kernel density marginals (bandwidth factor '
+        f'0.10) was fitted to {_v9_word(len(nbase["S1_market_base_profiles.csv"]))} standardized {n_hours}-hour '
+        'profiles. Each fitted model generated 100 synthetic daily profiles using a fixed random seed. For each '
+        f'representative year and day, {W3} profiles were drawn separately for each price series and paired by index '
+        f'to form {W3} equally probable market scenarios. The annual growth rates relative to 2025 were '
+        f'{pct(g["energy"])}\\% for wholesale prices and {pct(g["flexibility"])}\\% for flexibility prices. '
+        'Conventional generation in the transmission network (TN) was valued at the corresponding hourly wholesale '
+        'price.',
+        '',
+        'The investment search used the probability-weighted mean price in each hour. The flexibility prices in '
+        'Figure~\\ref{fig:supp-flexibility-prices} define the base case ($1\\times$). The alternative price levels '
+        '($0.5\\times$, $0.75\\times$ and $1.5\\times$) scale the base flexibility prices uniformly across all hours, '
+        'days and years, leaving wholesale prices unchanged. The archive provides the base profiles, annual growth '
+        'rates, scenario prices and expected prices for all representative years.',
+        '', E['s1.tex'][0], '', E['s1.tex'][1], '', '\\clearpage', ''])
+    s2 = '\n'.join([
+        '\\section{Transmission Network Data}', '\\label{sec:supp-s2}', '',
+        f'Table~\\ref{{tab:supp-tn-generators}} lists the {_v9_word(n_conv)} conventional generators and '
+        f'{_v9_word(n_res)} renewable generators in the IEEE 9-bus TN. The installed capacities of the wind and solar '
+        'photovoltaic (PV) generators vary across planning periods.',
+        '', E['s2.tex'][0], '',
+        f'For each technology and season, {_v9_word(len(nbase["S2_tn_res_base_profiles.csv"]))} profiles of available '
+        'power per unit of installed capacity were normalized using min--max scaling. A Gaussian copula with kernel '
+        'density marginals (bandwidth factor 0.10) was fitted to these profiles to generate 100 synthetic daily '
+        f'profiles. For each representative year and day, {_v9_word(n_o)} profiles were drawn for each generator and '
+        'scaled by its installed capacity in that year.',
+        '',
+        f'Figure~\\ref{{fig:supp-tn-res}} shows the available wind and solar PV generation in {FIG_YEAR}, aggregated by '
+        'technology. The archive provides the base profiles and the scenario and expected profiles for each generator '
+        'in all representative years.',
+        '', E['s2.tex'][1], '', '\\clearpage', ''])
+    s3 = '\n'.join([
+        '\\section{Distribution Network Data and Demand Flexibility}', '\\label{sec:supp-s3}', '',
+        f'The active distribution networks (ADNs) connected to TN nodes{nodes_tilde} share the IEEE {n_bus}-bus '
+        'topology, line parameters and load locations. Their base demands and renewable generation portfolios differ. '
+        'Table~\\ref{tab:supp-adn-res-generators} lists the renewable generators in each ADN. The interface '
+        f'transformers at nodes{nodes_tilde} are rated at {ri_text}~MVA, respectively. The archive provides the bus, '
+        'branch and interface data.',
+        '', E['s3.tex'][0], '',
+        f'Each ADN supplies {len(loads)} flexible loads (FLs), one at each bus from {buses[0]} to {buses[-1]}. Hourly '
+        'multipliers applied to the base active and reactive demands determine the static component of active demand '
+        'and the reactive demand, respectively. Table~\\ref{tab:supp-adn-loads} gives the share of the ADN-level '
+        'flexible demand and of the upward and downward flexibility limits allocated to each load. These shares are '
+        f'common to all {_v9_word(len(adn_nodes))} ADNs and sum to one within each network.',
+        '',
+        f'From 2025 onwards, static active demand and reactive demand grow by {pct(ag["static_demand"].copy().pop())}\\% '
+        f'per year. Flexible demand and both activation limits grow by {pct(ag["flexible_demand"].copy().pop())}\\% per '
+        'year. Each FL can shift demand between hours while preserving its daily energy consumption. Only downward '
+        f'activation is remunerated. The model sets the reactive flexibility limits to {tex_sci(DEF.EQUALITY_TOLERANCE)}'
+        '~p.u. to represent the absence of this service.',
+        '', E['s3.tex'][1], '',
+        f'The input data include {_v9_word(len(nbase["S3_adn_load_base_profiles.csv"]))} daily profiles per season for '
+        'each demand multiplier, the flexible component of demand, both activation limits and renewable generation per '
+        'unit of capacity. For each load and season, a joint model was fitted to the active and reactive demand '
+        'multipliers. For flexible demand and its two activation limits, the joint model used observations pooled '
+        'across all four seasons. Each fit used min--max normalization and a Gaussian copula with kernel density '
+        'marginals (bandwidth factor 0.10) to generate 100 synthetic profiles. For each representative year and day, '
+        f'{_v9_word(n_o)} profiles per load were then sampled separately for each quantity. Renewable generation '
+        'profiles were obtained as described in Section~\\ref{sec:supp-s2}.',
+        '',
+        f'The TN and the {_v9_word(len(adn_nodes))} ADNs were sampled independently. Pairing their profiles by index '
+        f'yielded {_v9_word(n_o)} equally probable operating scenarios. Market and operating scenarios were assumed '
+        f'independent. Their {WJ} combinations therefore have probability $1/{n_joint}$ each. The expected operating '
+        f'profiles are the hourly probability-weighted means of the {_v9_word(n_o)} operating scenarios.',
+        '',
+        f'Figures~\\ref{{fig:supp-adn5-res}}--\\ref{{fig:supp-adn9-flexibility}} show the {FIG_YEAR} profiles of '
+        'renewable generation, demand and flexibility limits aggregated within each ADN. The archive provides the '
+        'underlying base data and the scenario and expected profiles for each load and generator in all '
+        'representative years.',
+        '', *[x for e in E['s3.tex'][2:] for x in (e, '')], '\\clearpage', ''])
+    s4 = '\n'.join([
+        '\\section{Numerical and Coordination Settings}', EURO_PROVIDE, '\\label{sec:supp-s4}', '',
+        'Table~\\ref{tab:supp-numerical-settings} gives the solver and coordination settings for the investment '
+        'evaluations described in Appendix~A of the main article. '
+        'Symbols follow the nomenclature of the main article. '      # Planner correction C3
+        f'The two rightmost columns distinguish evaluations using expected profiles from those using all {WJ} joint '
+        'scenarios. A single entry spanning both columns applies to both formulations.',
+        '',
+        'During screening, a plan can be classified once the residual test is satisfied for '
+        f'{_v9_word(stop_n)} consecutive coordination cycles. Evaluations used to confirm investment decisions and '
+        f'report storage savings run for {cyc} cycles. The {WJ}-scenario evaluations use a common storage schedule and '
+        'day-ahead interface commitments across scenarios. The physical acceptance checks used for the '
+        'expected-profile comparisons do not apply to these evaluations (Appendix~A.5).',
+        '', E['s4.tex'][0], ''])
+    texs = {'s1.tex': s1, 's2.tex': s2, 's3.tex': s3, 's4.tex': s4}
+
+    # ---- checks on the fragments (the v6 builder's, on the new text) -------------------------------------------------
+    all_tex = '\n'.join(texs.values())
+    for n, t in texs.items():
+        env_new = [m.group(0) for m in V9D1_ENV_RX.finditer(t)]
+        _ck(f'v9 draft 1: {n}: its environments = inputs_v6\'s, in order, the re-worded captions apart',
+            env_new == E[n], len(E[n]), len(env_new))
+        _ck(f'{n} starts with \\section', t.startswith('\\section{'), True, t[:30])
+        qp = GS.v6_quote_paren_faults(t)
+        _ck(f'{n}: every line balances its LaTeX quotes and parentheses', not qp, [], qp[:10])
+    n_tables = len(re.findall(r'\\begin\{(table|longtable)\}', all_tex))
+    _ck('S1-S4 hold exactly four tables (the manuscript cites Table S5 for the first table of S5)',
+        n_tables == N_TABLES_EXPECTED, N_TABLES_EXPECTED, n_tables)
+    labels = re.findall(r'\\label\{([^}]+)\}', all_tex)
+    refs = re.findall(r'\\ref\{([^}]+)\}', all_tex)
+    old_labels = re.findall(r'\\label\{([^}]+)\}', '\n'.join(old.values()))
+    _ck('labels = inputs_v6\'s labels, in order; unique; every \\ref resolves to a label of these fragments',
+        labels == old_labels and len(labels) == len(set(labels)) and set(refs) <= set(labels),
+        sorted(set(refs) - set(labels)), labels)
+    _ck('every table and figure is referenced in the text', {l for l in labels if l.startswith(('tab:', 'fig:'))}
+        - set(refs) <= {f'fig:supp-adn{k}-{w}' for _n, k in ADNS for w in ('res', 'demand', 'flexibility')}
+        - {'fig:supp-adn5-res', 'fig:supp-adn9-flexibility'}, set(),
+        sorted({l for l in labels if l.startswith(('tab:', 'fig:'))} - set(refs)))
+    _ck('no hard-coded supplement numbering ("S1".."S8", "Table S") in the fragments',
+        not re.search(r'\bS[1-8]\b|Table~?S\d', all_tex), None, re.findall(r'\bS[1-8]\b|Table~?S\d', all_tex))
+    pkgs_cmds = set(re.findall(r'\\(usepackage|documentclass|subfloat|subfigure|resizebox)', all_tex))
+    _ck('no preamble commands, subfigures or resizebox in the fragments', not pkgs_cmds, set(), pkgs_cmds)
+    missed = [t for t in GS.V6_QP_PLANTS if not GS.v6_quote_paren_faults(t)]
+    _ck('quote / parenthesis balance check: every planted defect flagged (negative control)', not missed, [], missed)
+    eur = [(n, m.start()) for n, t in texs.items() for m in re.finditer(r'EUR', t)]
+    _ck('no "EUR" in the LaTeX fragments (the euro sign is \\euro, as in S5-S8)', not eur, [], eur)
+    figs_in_tex = re.findall(r'\\includegraphics\[[^\]]*\]\{([^}]+)\}', all_tex)
+    _ck('every figure of inputs_v6 is included exactly once and nothing else is included',
+        sorted(figs_in_tex) == sorted(os.path.basename(r) for r in data if r.startswith('figures/')),
+        sorted(os.path.basename(r) for r in data if r.startswith('figures/')), sorted(figs_in_tex))
+    hits = []
+    for n, t in texs.items():
+        hits += scan_text(t, n)
+    _ck('terminology scan: no internal code names, plan codes, keys, paths or process terms in the LaTeX', not hits,
+        [], hits[:20])
+    c123 = {'C1': 'Prices for downward demand flexibility were derived from the ATTEST project profiles, scaled to the '
+                  'base level of the case study (1$\\times$).' in s1,
+            'C2': f'\\caption{{Numerical settings of the evaluations with expected profiles and with {WJ} joint '
+                  'scenarios.}' in s4,
+            'C3': 'Appendix~A of the main article. Symbols follow the nomenclature of the main article. The two '
+                  'rightmost' in s4}
+    _ck('v9 draft 1: the Planner\'s corrections C1-C3 are in the text verbatim', all(c123.values()), None, c123)
+
+    files = {**data, **{n: (t + '\n').encode('utf-8') for n, t in texs.items()}}
+    prov = json.loads(json.dumps(ref_prov))
+    for lab, c in caps.items():
+        prov['tables'][lab]['caption'] = c['v9_draft1']
+    prov['v9_draft1'] = {
+        'source_part': src, 'source_commit': GS._git('log', '-1', '--format=%H', '--', src),
+        'source_provenance_sha256': _src(os.path.join(src, 'provenance.json')),
+        'copied_byte_for_byte': sorted(data),
+        'fragments_inputs_v6_sha256': {n: _src(os.path.join(src, n)) for n in old},
+        'fragments_sha256': {n: _sha_bytes(files[n]) for n in texs},
+        'captions': caps,
+        'values_read': {'market_growth': g, 'adn_growth': {k: sorted(v) for k, v in ag.items()},
+                        'interface_transformer_MVA': dict(zip(adn_nodes, ri)), 'n_loads': len(loads),
+                        'load_buses': [buses[0], buses[-1]], 'fl_ratio_sum': fl_sum, 'n_buses': n_bus,
+                        'tn_generators': {'conventional': n_conv, 'renewable': n_res}, 'n_market': n_m,
+                        'n_operating': n_o, 'n_joint': n_joint, 'stopping_rule_cycles': stop_n, 'cycle_limit': cyc,
+                        'base_profiles': nbase, 'n_hours': n_hours, 'equality_tolerance': DEF.EQUALITY_TOLERANCE,
+                        'sampling_constants': sampling, 'fig_year': FIG_YEAR},
+        'text': 'the external proposal JES_S1-S4 (manuscript_review/supplement_v9_proposals/JES_S1-S4_proposal.zip) '
+                'with the Planner corrections C1-C3, written in build_v9_draft1 of this script',
+        'corrections_present': c123,
+    }
+    prov['findings'] = list(prov.get('findings', [])) + [{'v9_draft1': 'text only; every CSV and figure copied from '
+                                                                       'inputs_v6; three captions re-worded'}]
+    return files, prov
+
+
+def main_v9_draft1(args):
+    """--v9-draft1: the inputs_v7 part into V9D1_OUT (or --out-dir, scratch). Writes only when every check holds."""
+    copies = GS.other_copies('supp6_inputs.py')
+    if copies:
+        _log(f'refused: another copy is running: {copies}')
+        return 1
+    if args.out_dir:
+        out_dir = os.path.abspath(args.out_dir)
+        if out_dir == REPO or out_dir.startswith(REPO + os.sep):
+            raise SystemExit('--out-dir must be outside the repository')
+        canonical = False
+    else:
+        out_dir, canonical = os.path.join(REPO, V9D1_OUT), True
+    if os.path.exists(out_dir) and set(os.listdir(out_dir)) - LAUNCH_LOGS:
+        _log(f'refused: {out_dir} holds {sorted(set(os.listdir(out_dir)) - LAUNCH_LOGS)[:5]}; never overwritten')
+        return 1
+    _log(f'v9 draft 1 (inputs_v7): out_dir = {out_dir} (canonical: {canonical}); source {V9D1_SRC}')
+    try:
+        files, prov = build_v9_draft1()
+    except Exception:
+        traceback.print_exc()
+        _log('FAILED during the build; nothing written')
+        return 1
+    guards = {'own': GUARD, 'gen_supplement': GS.GUARD, 'expected_profiles': AA.GUARD}
+    gfail = {k: g.verify(0) for k, g in guards.items()}
+    _ck('every armed guard at exactly 0 solves and 0 process launches', not any(gfail.values()), {}, gfail)
+    _ck('pickle.load / pickle.loads never called', PICKLE_COUNTS == {'load': 0, 'loads': 0}, {'load': 0, 'loads': 0},
+        dict(PICKLE_COUNTS))
+    all_ok = all(c['ok'] for c in CHECKS)
+    if not all_ok:
+        _log(f'refused: {sum(not c["ok"] for c in CHECKS)} check(s) failed; nothing written')
+        return 1
+    with open(os.path.abspath(__file__), 'rb') as h:
+        script_sha = _sha_bytes(h.read())
+    prov['script'] = {'path': SCRIPT_REL, 'sha256': script_sha, 'committed_clean': GS._committed_clean(SCRIPT_REL),
+                      'mode': '--v9-draft1'}
+    prov['git_head'] = GS._git('rev-parse', 'HEAD')
+    prov['v9_draft1']['inputs_sha256_this_build'] = dict(sorted(SOURCES.items()))
+    prov_text = GRIO.dumps(prov, indent=1, default=GRIO.json_default_item)
+    checks_text = GRIO.dumps({'schema': 'supplement_v6_inputs_checks_v1', 'all_ok': all_ok, 'n_checks': len(CHECKS),
+                              'n_failed': sum(not c['ok'] for c in CHECKS), 'checks': CHECKS,
+                              'guards': {k: dict(g.counts) for k, g in guards.items()},
+                              'pickle_counts': dict(PICKLE_COUNTS)}, indent=1, default=GRIO.json_default_item)
+    os.makedirs(os.path.join(out_dir, 'figures'), exist_ok=True)
+    os.makedirs(os.path.join(out_dir, 'csv'), exist_ok=True)
+    for rel, b in sorted(files.items()):
+        with open(os.path.join(out_dir, rel), 'xb') as h:
+            h.write(b)
+    for name, text in (('provenance.json', prov_text), ('checks.json', checks_text)):
+        with open(os.path.join(out_dir, name), 'x') as h:
+            h.write(text + '\n')
+    _log(f'{len(CHECKS)} checks, 0 failed; wrote {len(files)} files + provenance.json + checks.json')
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--out-dir', help='scratch output directory OUTSIDE the repository (determinism checks)')
@@ -1669,8 +2074,17 @@ def main():
     ap.add_argument('--v8-draft4', action='store_true',
                     help=f'inputs_v6 (supplement v8 draft 4): --v8-draft3 into {V8D4_OUT}; every output and every file '
                          f'description identical to {V8D3_OUT}')
+    ap.add_argument('--v9-draft1', action='store_true',
+                    help=f'inputs_v7 (supplement v9 draft 1): the new S1-S4 text into {V9D1_OUT}; every CSV and figure '
+                         f'copied byte for byte from {V9D1_SRC} (no production read, nothing regenerated)')
     args = ap.parse_args()
-    global V8, V8D2, V8D3, V8D4
+    global V8, V8D2, V8D3, V8D4, V9D1
+    if args.v9_draft1:
+        if args.v8_draft4 or args.v8_draft3 or args.v8_draft2 or args.v8_base_level:
+            _log('refused: --v9-draft1 excludes the --v8-* modes')
+            return 1
+        V9D1 = True
+        return main_v9_draft1(args)
     if sum(map(bool, (args.v8_draft4, args.v8_draft3, args.v8_draft2, args.v8_base_level))) > 1:
         _log('refused: --v8-draft4 includes --v8-draft3, which includes --v8-draft2, which includes --v8-base-level; '
              'give one of them')
