@@ -1,0 +1,2572 @@
+{
+ "all_ok": true,
+ "checks": [
+  {
+   "check": "every file of manuscript_review/supplement_v8/parts/results is committed and clean",
+   "detail": [],
+   "id": "v9d2_source_committed_clean",
+   "ok": true
+  },
+  {
+   "check": "manuscript_review/supplement_v8/parts/results/checks.json all_ok",
+   "detail": {
+    "all_ok": true,
+    "n_checks": 1533,
+    "n_ok": 1533
+   },
+   "id": "v9d2_source_checks_all_ok",
+   "ok": true
+  },
+  {
+   "check": "the v8 part holds the 14 results CSVs and not yet the new one",
+   "detail": [
+    "S5_coordination_benchmark_networks.csv",
+    "S5_coordination_benchmark_starts.csv",
+    "S6_screening_base_prices.csv",
+    "S6_screening_half_base_prices.csv",
+    "S7_evaluation_record.csv",
+    "S8_pairwise_comparisons.csv",
+    "S9_aging_selected_plan.csv",
+    "S9_aging_selected_plan_pairs.csv",
+    "S9_displaced_flexibility.csv",
+    "S9_displaced_flexibility_daily.csv",
+    "S9_dn_savings_by_network.csv",
+    "S9_savings_by_period_and_season.csv",
+    "S9_soh_selected_unit.csv",
+    "S9_unit_operation.csv"
+   ],
+   "id": "v9d2_source_csv_set",
+   "ok": true
+  },
+  {
+   "check": "the v8 S8 CSV re-serialized unchanged = its bytes (csv module, \\n line ends)",
+   "detail": null,
+   "id": "v9d2_s8_csv_roundtrip",
+   "ok": true
+  },
+  {
+   "check": "map header and rows: the columns no, location_v8, location_audited, location, location_csv, basis, source, source_sha256; one row per S8 comparison, in the order of S8_pairwise_comparisons.csv; every location non-empty and trimmed",
+   "detail": [
+    "no",
+    "location_v8",
+    "location_audited",
+    "location",
+    "location_csv",
+    "basis",
+    "source",
+    "source_sha256"
+   ],
+   "id": "v9d2_locmap_rows",
+   "ok": true
+  },
+  {
+   "check": "every location_v8 of the map = where_in_paper of the v8 S8 CSV (the map is anchored to v8)",
+   "detail": [],
+   "id": "v9d2_locmap_v8",
+   "ok": true
+  },
+  {
+   "check": "the map's source(s) verified: sha256 of the source (zip member or file) = source_sha256",
+   "detail": [
+    {
+     "ok": true,
+     "path": "manuscript_review/supplement_v9_s12_location_audit_43f4a56/s12_location_map_draft2_audited.csv",
+     "path_sha256": "e893f664e8664c7730eee9b1592956aa885e4ea30deb9d1760e2ad6f9930cc68"
+    }
+   ],
+   "id": "v9d2_locmap_source",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D1",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D2",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D3",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D4",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D5",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D6",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D7",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D8",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D9",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D10",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D11",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D12",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D13",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D14",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D15",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D16",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D17",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D18",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D19",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D20",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D21",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D22",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D23",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D24",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D25",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D26",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D27",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D28",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D29",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D30",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D31",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D32",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D33",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D34",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D35",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D36",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D37",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D38",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D39",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D40",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D41",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D42",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D43",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D44",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D45",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D46",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D47",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D48",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D49",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D50",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D51",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D52",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D53",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D54",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D55",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D56",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D57",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D58",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D59",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D60",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D61",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D62",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D63",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D64",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D65",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D66",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D67",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D68",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D69",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D70",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D71",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D72",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D73",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D74",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D75",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D76",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D77",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D78",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D79",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D80",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D81",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D82",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D83",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D84",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D85",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D86",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D87",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D88",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D89",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D90",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D91",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D92",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D93",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D94",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D95",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D96",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D97",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D98",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D99",
+   "ok": true
+  },
+  {
+   "check": "the location is one table cell (no unescaped &, no row end, no comment)",
+   "detail": [],
+   "id": "v9d2_locmap_cell::D100",
+   "ok": true
+  },
+  {
+   "check": "revision-2 map: source = the audited map manuscript_review/supplement_v9_s12_location_audit_43f4a56/s12_location_map_draft2_audited.csv (sha256 checked); location_audited = its audited_tex; location = audited_tex except the declared author rulings (D23-D26, D53-D57, D69-D71); location_csv = location with each Table~ reference written \"Table~S<n>\" (n from the .aux of draft 1, manuscript_review/supplement_v9_draft1_43f4a56/logs/supplement.aux) = the declared CSV form; no \\ref in the CSV text, no literal Table S<n> in the LaTeX cell",
+   "detail": {
+    "aux": {
+     "tab:supp-record-costs": "S9",
+     "tab:supp-savings-period-season": "S13"
+    },
+    "bad": [],
+    "overridden": {
+     "D23": [
+      "Tables~6, C.2 (horizon totals)",
+      "Table~{\\let\\bfseries\\relax\\ref{tab:supp-savings-period-season}}; Tables~6, C.2",
+      "Table~S13; Tables~6, C.2"
+     ],
+     "D24": [
+      "Tables~6, C.2 (horizon totals)",
+      "Table~{\\let\\bfseries\\relax\\ref{tab:supp-savings-period-season}}; Tables~6, C.2",
+      "Table~S13; Tables~6, C.2"
+     ],
+     "D25": [
+      "Tables~6, C.2 (horizon totals)",
+      "Table~{\\let\\bfseries\\relax\\ref{tab:supp-savings-period-season}}; Tables~6, C.2",
+      "Table~S13; Tables~6, C.2"
+     ],
+     "D26": [
+      "Tables~6, C.2 (horizon totals)",
+      "Table~{\\let\\bfseries\\relax\\ref{tab:supp-savings-period-season}}; Tables~6, C.2",
+      "Table~S13; Tables~6, C.2"
+     ],
+     "D53": [
+      "Supporting data (S7)",
+      "Supporting data (Table~{\\let\\bfseries\\relax\\ref{tab:supp-record-costs}})",
+      "Supporting data (Table~S9)"
+     ],
+     "D54": [
+      "Supporting data (S7)",
+      "Supporting data (Table~{\\let\\bfseries\\relax\\ref{tab:supp-record-costs}})",
+      "Supporting data (Table~S9)"
+     ],
+     "D55": [
+      "Supporting data (S7)",
+      "Supporting data (Table~{\\let\\bfseries\\relax\\ref{tab:supp-record-costs}})",
+      "Supporting data (Table~S9)"
+     ],
+     "D56": [
+      "Supporting data (S7)",
+      "Supporting data (Table~{\\let\\bfseries\\relax\\ref{tab:supp-record-costs}})",
+      "Supporting data (Table~S9)"
+     ],
+     "D57": [
+      "Supporting data (S7)",
+      "Supporting data (Table~{\\let\\bfseries\\relax\\ref{tab:supp-record-costs}})",
+      "Supporting data (Table~S9)"
+     ],
+     "D69": [
+      "4.5, B.2, Table~B.1",
+      "4.5, App.~B.2, Table~B.1",
+      "4.5, App.~B.2, Table~B.1"
+     ],
+     "D70": [
+      "4.5, B.2, Table~B.1",
+      "4.5, App.~B.2, Table~B.1",
+      "4.5, App.~B.2, Table~B.1"
+     ],
+     "D71": [
+      "4.5, B.2, Table~B.1",
+      "4.5, App.~B.2, Table~B.1",
+      "4.5, App.~B.2, Table~B.1"
+     ]
+    }
+   },
+   "id": "v9d2r2_locmap_derivation",
+   "ok": true
+  },
+  {
+   "check": "S8_pairwise_comparisons.csv: only cells of the location column differ from v8 (same header, rows, columns and every other cell)",
+   "detail": {
+    "n_cells_changed": 50
+   },
+   "id": "v9d2_s8_only_location_column",
+   "ok": true
+  },
+  {
+   "check": "record sha256 = the one the v8 results part read (its provenance)",
+   "detail": [
+    "e512da819fcf2625eaed412f7b99c1281bed47275608b807f6f3476581ea7ba1",
+    "e512da819fcf2625eaed412f7b99c1281bed47275608b807f6f3476581ea7ba1"
+   ],
+   "id": "v9d2_record_sha::data/SRP1/Results/P515S55/central_check/run_v1/central_check_results.json",
+   "ok": true
+  },
+  {
+   "check": "record sha256 = the one the v8 results part read (its provenance)",
+   "detail": [
+    "20d4b06428f50da167bc87fe4ca0a3211967672a5b1aadf486867626dd317a23",
+    "20d4b06428f50da167bc87fe4ca0a3211967672a5b1aadf486867626dd317a23"
+   ],
+   "id": "v9d2_record_sha::data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+   "ok": true
+  },
+  {
+   "check": "the archived difference is centralized (primary) minus coordinated (comparator): coordinated - centralized = -diff_eur (to 1e-8 EUR)",
+   "detail": [
+    -0.12454068881925195,
+    0.12454068881925195
+   ],
+   "id": "v9d2_central_sign::Spring",
+   "ok": true
+  },
+  {
+   "check": "the archived difference is centralized (primary) minus coordinated (comparator): coordinated - centralized = -diff_eur (to 1e-8 EUR)",
+   "detail": [
+    0.01614972235984169,
+    -0.01614972235984169
+   ],
+   "id": "v9d2_central_sign::Summer",
+   "ok": true
+  },
+  {
+   "check": "the archived difference is centralized (primary) minus coordinated (comparator): coordinated - centralized = -diff_eur (to 1e-8 EUR)",
+   "detail": [
+    0.001042967283865437,
+    -0.001042967283865437
+   ],
+   "id": "v9d2_central_sign::Autumn",
+   "ok": true
+  },
+  {
+   "check": "the archived difference is centralized (primary) minus coordinated (comparator): coordinated - centralized = -diff_eur (to 1e-8 EUR)",
+   "detail": [
+    0.010822696815012023,
+    -0.010822696815012023
+   ],
+   "id": "v9d2_central_sign::Winter",
+   "ok": true
+  },
+  {
+   "check": "D71 = the largest absolute single-realization daily difference (S8 CSV, exact)",
+   "detail": [
+    0.12454068881925195,
+    "0.12454068881925195"
+   ],
+   "id": "v9d2_central_D71",
+   "ok": true
+  },
+  {
+   "check": "D69 = e_b of the block (S8 CSV, exact); calibrated block",
+   "detail": [
+    16.709244713187218,
+    "16.709244713187218"
+   ],
+   "id": "v9d2_central_D69",
+   "ok": true
+  },
+  {
+   "check": "D70 = e_b of the block (S8 CSV, exact); calibrated block",
+   "detail": [
+    114.74030991643667,
+    "114.74030991643667"
+   ],
+   "id": "v9d2_central_D70",
+   "ok": true
+  },
+  {
+   "check": "Table B.1 of main.tex at 43f4a56: six rows in the order of the CSV, all 24 displayed entries (centralized, coordinated, difference, relative difference) equal the rounded CSV values",
+   "detail": [
+    {
+     "day_year_equal": true,
+     "entries_equal": 4,
+     "expected": [
+      "139\\,122.530",
+      "139\\,122.406",
+      "$-0.125$",
+      "$-8.95\\times10^{-7}$"
+     ],
+     "printed": [
+      "139\\,122.530",
+      "139\\,122.406",
+      "$-0.125$",
+      "$-8.95\\times10^{-7}$"
+     ],
+     "row": "Spring 2025",
+     "scenario_count": 1
+    },
+    {
+     "day_year_equal": true,
+     "entries_equal": 4,
+     "expected": [
+      "180\\,444.151",
+      "180\\,444.168",
+      "$+0.016$",
+      "$+8.95\\times10^{-8}$"
+     ],
+     "printed": [
+      "180\\,444.151",
+      "180\\,444.168",
+      "$+0.016$",
+      "$+8.95\\times10^{-8}$"
+     ],
+     "row": "Summer 2025",
+     "scenario_count": 1
+    },
+    {
+     "day_year_equal": true,
+     "entries_equal": 4,
+     "expected": [
+      "169\\,308.536",
+      "169\\,308.537",
+      "$+0.001$",
+      "$+6.16\\times10^{-9}$"
+     ],
+     "printed": [
+      "169\\,308.536",
+      "169\\,308.537",
+      "$+0.001$",
+      "$+6.16\\times10^{-9}$"
+     ],
+     "row": "Autumn 2025",
+     "scenario_count": 1
+    },
+    {
+     "day_year_equal": true,
+     "entries_equal": 4,
+     "expected": [
+      "182\\,644.269",
+      "182\\,644.280",
+      "$+0.011$",
+      "$+5.93\\times10^{-8}$"
+     ],
+     "printed": [
+      "182\\,644.269",
+      "182\\,644.280",
+      "$+0.011$",
+      "$+5.93\\times10^{-8}$"
+     ],
+     "row": "Winter 2025",
+     "scenario_count": 1
+    },
+    {
+     "day_year_equal": true,
+     "entries_equal": 4,
+     "expected": [
+      "175\\,188.679",
+      "175\\,188.715",
+      "$+0.037$",
+      "$+2.10\\times10^{-7}$"
+     ],
+     "printed": [
+      "175\\,188.679",
+      "175\\,188.715",
+      "$+0.037$",
+      "$+2.10\\times10^{-7}$"
+     ],
+     "row": "Winter 2025",
+     "scenario_count": 9
+    },
+    {
+     "day_year_equal": true,
+     "entries_equal": 4,
+     "expected": [
+      "153\\,017.214",
+      "153\\,017.522",
+      "$+0.307$",
+      "$+2.01\\times10^{-6}$"
+     ],
+     "printed": [
+      "153\\,017.214",
+      "153\\,017.522",
+      "$+0.307$",
+      "$+2.01\\times10^{-6}$"
+     ],
+     "row": "Summer 2035",
+     "scenario_count": 9
+    }
+   ],
+   "id": "v9d2_table_b1",
+   "ok": true
+  },
+  {
+   "check": "D71 (author exception of 2026-12-19): other_terms.per_day_eur negated at full precision = coordinated - centralized of S5_centralized_cost_check.csv (exact) = the declared values; each printed Table B.1 difference has the sign and rounding of the new value; difference unchanged = the largest absolute value; written_in_paper 0.12 -> the declared text",
+   "detail": {
+    "other_terms": [
+     "{\"per_day_eur\": {\"Autumn\": -0.001042967283865437, \"Spring\": 0.12454068881925195, \"Summer\": -0.01614972235984169, \"Winter\": -0.010822696815012023}}",
+     "{\"per_day_eur\": {\"Autumn\": 0.001042967283865437, \"Spring\": -0.12454068881925195, \"Summer\": 0.01614972235984169, \"Winter\": 0.010822696815012023}}"
+    ],
+    "table_b1": {
+     "Autumn": "$+0.001$",
+     "Spring": "$-0.125$",
+     "Summer": "$+0.016$",
+     "Winter": "$+0.011$"
+    },
+    "written_in_paper": [
+     "0.12",
+     "-0.125; never exceeded 0.13"
+    ]
+   },
+   "id": "v9d2r2_d71_exception",
+   "ok": true
+  },
+  {
+   "check": "the S8 rows noted \"same plan\" are exactly D2, D42, D43, D44, D96, D97 and each v8 note is the declared old text (D2, D42, D43: \">= R + 3 kEUR\"; D44, D96, D97: \">= R\"); each becomes the strict rule: resolved iff |difference| > R + 3 kEUR (i.e. outside the inclusive reporting margin), V <= R/4 and the limits met",
+   "detail": {
+    "D2": "same plan under two aging settings: resolved = |difference| >= R + 3 kEUR with V <= R/4 and the limits met; percentage of the operating savings without aging",
+    "D42": "same plan under two aging settings: resolved = |difference| >= R + 3 kEUR with V <= R/4 and the limits met; percentage of the operating savings without aging",
+    "D43": "same plan under two aging settings: resolved = |difference| >= R + 3 kEUR with V <= R/4 and the limits met; percentage of the operating savings without aging",
+    "D44": "same plan under two aging settings: resolved = |difference| >= R with V <= R/4 and the limits met; percentage relative to the value without aging",
+    "D96": "same plan under two aging settings: resolved = |difference| >= R with V <= R/4 and the limits met; percentage relative to the value without aging",
+    "D97": "same plan under two aging settings: resolved = |difference| >= R with V <= R/4 and the limits met; percentage relative to the value without aging"
+   },
+   "id": "v9d2r2_same_plan_notes",
+   "ok": true
+  },
+  {
+   "check": "the twelve same-plan comparisons (S8 D2, D42, D43, D44, D96, D97; the six Table S16 pairs) classified with v9_step_class (strict: resolved iff |d| > R + 3 kEUR, V <= R/4, limits met) = the class carried from v8 = v8_step_class; no |d| equals R + 3 kEUR or R - 3 kEUR",
+   "detail": {
+    "D2": [
+     -191955.93605065346,
+     "resolved",
+     "resolved",
+     "resolved"
+    ],
+    "D42": [
+     -93098.03093767166,
+     "resolved",
+     "resolved",
+     "resolved"
+    ],
+    "D43": [
+     -98857.9051129818,
+     "resolved",
+     "resolved",
+     "resolved"
+    ],
+    "D44": [
+     89933.55274379253,
+     "resolved",
+     "resolved",
+     "resolved"
+    ],
+    "D96": [
+     43422.95777404308,
+     "resolved",
+     "resolved",
+     "resolved"
+    ],
+    "D97": [
+     46510.59496974945,
+     "resolved",
+     "resolved",
+     "resolved"
+    ],
+    "S16: Cycling aging only - Cycling aging only, re-optimized without the credit": [
+     738.0538890361786,
+     "not significant (indistinguishable)",
+     "not significant (indistinguishable)",
+     "not significant (indistinguishable)"
+    ],
+    "S16: Cycling aging only - Cycling and calendar aging": [
+     98857.9051129818,
+     "resolved",
+     "resolved",
+     "resolved"
+    ],
+    "S16: Cycling aging only, re-optimized without the credit - Cycling and calendar aging, re-optimized without the credit": [
+     97640.36159300804,
+     "resolved",
+     "resolved",
+     "resolved"
+    ],
+    "S16: No aging - Cycling aging only": [
+     93098.03093767166,
+     "resolved",
+     "resolved",
+     "resolved"
+    ],
+    "S16: No aging - Cycling aging only, re-optimized without the credit": [
+     93836.08482670784,
+     "resolved",
+     "resolved",
+     "resolved"
+    ],
+    "S16: No aging - Cycling and calendar aging": [
+     191955.93605065346,
+     "resolved",
+     "resolved",
+     "resolved"
+    ]
+   },
+   "id": "v9d2r2_same_plan_strict_no_class_change",
+   "ok": true
+  },
+  {
+   "check": "S8_pairwise_comparisons.csv against v8: besides where_in_paper exactly the declared cells differ: D71 other_terms and written_in_paper (author exception), the notes of D2, D42, D43, D44, D96, D97 (strict same-plan boundary)",
+   "detail": [
+    [
+     "D2",
+     "note"
+    ],
+    [
+     "D42",
+     "note"
+    ],
+    [
+     "D43",
+     "note"
+    ],
+    [
+     "D44",
+     "note"
+    ],
+    [
+     "D71",
+     "other_terms"
+    ],
+    [
+     "D71",
+     "written_in_paper"
+    ],
+    [
+     "D96",
+     "note"
+    ],
+    [
+     "D97",
+     "note"
+    ]
+   ],
+   "id": "v9d2r2_s8_declared_cells",
+   "ok": true
+  },
+  {
+   "check": "written_in_paper and paper_status of D1-D100 at 43f4a56: every reported and derived item printed at a mapped location of the row (numbering of W-v9c, line ranges); every number of a reported row = the value at its printed precision; every derived value (and relative_pct) recomputed from its printed items within the printed precision; every supplement-only row empty, its value absent from main.tex and printed in the cited supplement table (S13; S9 as a difference of two printed F); D19 stored = 100 (F(E14) - F(E23)) / I(E23) exactly",
+   "detail": {
+    "bad": [],
+    "counts": {
+     "derived": 10,
+     "reported": 81,
+     "supplement_only": 9
+    }
+   },
+   "id": "v9d2r3_written_in_paper",
+   "ok": true
+  },
+  {
+   "check": "written_in_paper changes in exactly the 40 rows of the W-v9e trace (D23-D26 and D53-D57 supplement-only) plus the listed extensions D42, D90, D96; D6 changes status only",
+   "detail": {
+    "changed": [
+     "D1",
+     "D16",
+     "D19",
+     "D20",
+     "D21",
+     "D23",
+     "D24",
+     "D25",
+     "D26",
+     "D27",
+     "D42",
+     "D43",
+     "D45",
+     "D46",
+     "D47",
+     "D49",
+     "D50",
+     "D51",
+     "D52",
+     "D53",
+     "D54",
+     "D55",
+     "D56",
+     "D57",
+     "D58",
+     "D59",
+     "D60",
+     "D65",
+     "D66",
+     "D72",
+     "D73",
+     "D74",
+     "D75",
+     "D76",
+     "D77",
+     "D80",
+     "D83",
+     "D84",
+     "D85",
+     "D86",
+     "D90",
+     "D96",
+     "D97"
+    ]
+   },
+   "id": "v9d2r3_refresh_scope",
+   "ok": true
+  },
+  {
+   "check": "S8_pairwise_comparisons.csv against the committed revision 2 (manuscript_review/supplement_v9_build/parts/results_v8): the header + paper_status (last column); the 100 rows in order; besides the new column exactly the refreshed written_in_paper cells and the D19 operands differ (no number, class or other cell)",
+   "detail": {
+    "cells": [
+     [
+      "D1",
+      "written_in_paper"
+     ],
+     [
+      "D16",
+      "written_in_paper"
+     ],
+     [
+      "D19",
+      "operands"
+     ],
+     [
+      "D19",
+      "written_in_paper"
+     ],
+     [
+      "D20",
+      "written_in_paper"
+     ],
+     [
+      "D21",
+      "written_in_paper"
+     ],
+     [
+      "D23",
+      "written_in_paper"
+     ],
+     [
+      "D24",
+      "written_in_paper"
+     ],
+     [
+      "D25",
+      "written_in_paper"
+     ],
+     [
+      "D26",
+      "written_in_paper"
+     ],
+     [
+      "D27",
+      "written_in_paper"
+     ],
+     [
+      "D42",
+      "written_in_paper"
+     ],
+     [
+      "D43",
+      "written_in_paper"
+     ],
+     [
+      "D45",
+      "written_in_paper"
+     ],
+     [
+      "D46",
+      "written_in_paper"
+     ],
+     [
+      "D47",
+      "written_in_paper"
+     ],
+     [
+      "D49",
+      "written_in_paper"
+     ],
+     [
+      "D50",
+      "written_in_paper"
+     ],
+     [
+      "D51",
+      "written_in_paper"
+     ],
+     [
+      "D52",
+      "written_in_paper"
+     ],
+     [
+      "D53",
+      "written_in_paper"
+     ],
+     [
+      "D54",
+      "written_in_paper"
+     ],
+     [
+      "D55",
+      "written_in_paper"
+     ],
+     [
+      "D56",
+      "written_in_paper"
+     ],
+     [
+      "D57",
+      "written_in_paper"
+     ],
+     [
+      "D58",
+      "written_in_paper"
+     ],
+     [
+      "D59",
+      "written_in_paper"
+     ],
+     [
+      "D60",
+      "written_in_paper"
+     ],
+     [
+      "D65",
+      "written_in_paper"
+     ],
+     [
+      "D66",
+      "written_in_paper"
+     ],
+     [
+      "D72",
+      "written_in_paper"
+     ],
+     [
+      "D73",
+      "written_in_paper"
+     ],
+     [
+      "D74",
+      "written_in_paper"
+     ],
+     [
+      "D75",
+      "written_in_paper"
+     ],
+     [
+      "D76",
+      "written_in_paper"
+     ],
+     [
+      "D77",
+      "written_in_paper"
+     ],
+     [
+      "D80",
+      "written_in_paper"
+     ],
+     [
+      "D83",
+      "written_in_paper"
+     ],
+     [
+      "D84",
+      "written_in_paper"
+     ],
+     [
+      "D85",
+      "written_in_paper"
+     ],
+     [
+      "D86",
+      "written_in_paper"
+     ],
+     [
+      "D90",
+      "written_in_paper"
+     ],
+     [
+      "D96",
+      "written_in_paper"
+     ],
+     [
+      "D97",
+      "written_in_paper"
+     ]
+    ],
+    "n_cells": 44
+   },
+   "id": "v9d2r3_s8_declared_cells_vs_rev2",
+   "ok": true
+  },
+  {
+   "check": "S8 CSV comparison text: (implied by \"the highest among the four fixed plans\") occurs exactly in D58, D59, D60, once each, at the end of the cell; each becomes (comparison of the plans in Table C.1) (the rest of the cell unchanged)",
+   "detail": {
+    "D58": "1.25 MVA/4 MWh at node 5 in 2030 - selected plan, 1.5x (implied by \"the highest among the four fixed plans\")",
+    "D59": "0.25 MVA/1 MWh at node 7 in 2025 - selected plan, 1.5x (implied by \"the highest among the four fixed plans\")",
+    "D60": "1 MVA/4 MWh at node 9 in 2030 - selected plan, 1.5x (implied by \"the highest among the four fixed plans\")"
+   },
+   "id": "v9d2r4_csv_d58_d60_comparison",
+   "ok": true
+  },
+  {
+   "check": "S8_pairwise_comparisons.csv against the committed revision 3 (manuscript_review/supplement_v9_build/parts/results_v9d2r3): header = revision 3's without v7_no (every other column in the same order); the 100 rows in order with the same D-identifiers; every row one cell shorter; besides the removed column exactly the comparison cells of D58, D59, D60 differ, each by the declared text only; the removed v7_no values = revision 3's for all 100 rows (72 D-numbers, 28 new)",
+   "detail": {
+    "cells": [
+     [
+      "D58",
+      "comparison",
+      "1.25 MVA/4 MWh at node 5 in 2030 - selected plan, 1.5x (implied by \"the highest among the four fixed plans\")",
+      "1.25 MVA/4 MWh at node 5 in 2030 - selected plan, 1.5x (comparison of the plans in Table C.1)"
+     ],
+     [
+      "D59",
+      "comparison",
+      "0.25 MVA/1 MWh at node 7 in 2025 - selected plan, 1.5x (implied by \"the highest among the four fixed plans\")",
+      "0.25 MVA/1 MWh at node 7 in 2025 - selected plan, 1.5x (comparison of the plans in Table C.1)"
+     ],
+     [
+      "D60",
+      "comparison",
+      "1 MVA/4 MWh at node 9 in 2030 - selected plan, 1.5x (implied by \"the highest among the four fixed plans\")",
+      "1 MVA/4 MWh at node 9 in 2030 - selected plan, 1.5x (comparison of the plans in Table C.1)"
+     ]
+    ],
+    "v7_counts": {
+     "D-number": 72,
+     "new": 28
+    }
+   },
+   "id": "v9d2r4_s8_vs_rev3",
+   "ok": true
+  },
+  {
+   "check": "provenance strings stating the same-plan rule (strict form) and the order of the D-numbers (as in v8): each declared old string replaced at its path exactly the declared number of times, and nowhere else present",
+   "detail": {
+    "csv/S8_pairwise_comparisons.csv/columns/no": [
+     1,
+     1
+    ],
+    "csv/S8_pairwise_comparisons.csv/rows/*/class/formula": [
+     100,
+     100
+    ],
+    "csv/S8_pairwise_comparisons.csv/rows/*/no/formula": [
+     100,
+     100
+    ],
+    "csv/S9_aging_selected_plan_pairs.csv/columns/class": [
+     1,
+     1
+    ],
+    "csv/S9_aging_selected_plan_pairs.csv/rows/*/class/formula": [
+     6,
+     6
+    ],
+    "formulas/class_step": [
+     1,
+     1
+    ]
+   },
+   "id": "v9d2r2_provenance_strings",
+   "ok": true
+  },
+  {
+   "check": "s9.tex = v8's with the one declared edit (the same-plan rule: \\ge -> >, strict boundary); no other statement of the rule with \\ge",
+   "detail": 1,
+   "id": "v9d2r2_s9_strict_sentence",
+   "ok": true
+  },
+  {
+   "check": "provenance of the S8 CSV: column descriptions of no (the author's numbering sentence), written_in_paper and paper_status replaced (the revision-2 texts recorded); every row's no formula carries the sentence (100), its written_in_paper evidence and paper_status; D19 operands recorded",
+   "detail": {
+    "columns_rev2": {
+     "no": "comparison number, numbered as in Supplement v8 (D1, D2, ...); the order follows v8, not the order of first appearance in the revised article",
+     "paper_status": null,
+     "written_in_paper": "the value(s) or words as printed in the paper"
+    },
+    "n_no": 100
+   },
+   "id": "v9d2r3_provenance_s8",
+   "ok": true
+  },
+  {
+   "check": "provenance of the S8 CSV: the relative_pct column description = the ruling (the README text); v7_no absent from the column descriptions and from all 100 rows (its description and the one per-row source kept in v9_draft2.v7_no_internal); column descriptions = the 20 CSV columns; D58-D60 comparison provenance records the change",
+   "detail": {
+    "relative_pct_rev3": "the difference as a percentage, where the paper states it so (reference named in the comparison)",
+    "v7_no_description_rev3": "number of the same comparison in the previous version of this table (new: added in this version)",
+    "v7_no_row_sources": 1
+   },
+   "id": "v9d2r4_provenance_s8",
+   "ok": true
+  },
+  {
+   "check": "every column of S5_centralized_cost_check.csv is described",
+   "detail": [],
+   "id": "csv_cols_described::S5_centralized_cost_check.csv",
+   "ok": true
+  },
+  {
+   "check": "every non-empty cell of S5_centralized_cost_check.csv has a provenance entry",
+   "detail": [],
+   "id": "csv_cells_provenanced::S5_centralized_cost_check.csv",
+   "ok": true
+  },
+  {
+   "check": "S5 prose values: D10 = the nonnegative-imports increase; D4 = the independent-dispatch increase at its lowest start; the lowest start is the warm start from the coordinated solution; the two warm starts show the same cost (k EUR, one decimal)",
+   "detail": {
+    "shown_k_eur": {
+     "cold start (initial point of the model)": "744\\,770.3",
+     "perturbed warm start (5 %, fixed seed)": "744\\,770.3",
+     "warm start (coordinated solution)": "744\\,770.3"
+    },
+    "values": {
+     "ind_curt": "808.3",
+     "ind_meur": "90.9",
+     "ind_pct": "13.901",
+     "ind_saving_pct": "12.2",
+     "nonneg_keur": "20.5"
+    }
+   },
+   "id": "v9d2_s5_values",
+   "ok": true
+  },
+  {
+   "check": "C5-C7 values from the sources: all three starts of independent dispatch show the same cost (k EUR, one decimal); the increase in % to one decimal; the operating-cost weights w_b of the two nine-scenario days (2025 winter, 2035 summer; = 5 x 91 / 1.02^(y - 2025)) as printed; = the values the task states",
+   "detail": {
+    "ind_n_starts_word": "three",
+    "ind_pct_1": "13.9",
+    "shown_k_eur": {
+     "cold start (initial point of the model)": "744\\,770.3",
+     "perturbed warm start (5 %, fixed seed)": "744\\,770.3",
+     "warm start (coordinated solution)": "744\\,770.3"
+    },
+    "w": [
+     455.0,
+     373.2584764431956
+    ],
+    "w_b_1": "455",
+    "w_b_2": "373.258"
+   },
+   "id": "v9d2r2_s5_values",
+   "ok": true
+  },
+  {
+   "check": "S6: per price level 18 screening rows (0.25 MVA with 0.5 and 1 MWh at nodes 5, 7, 9 in 2025, 2030, 2035) and 4 ladder rows (0.5 and 1 MVA at nodes 5 and 9 in 2030; 1 and 2 MWh at 0.5x, 2 and 4 MWh at 1x) = 22 rows excluding the reference; the two lowest-cost node-year combinations of the screening rows are nodes 5 and 9 in 2030 at both levels",
+   "detail": {
+    "best_node_year": {
+     "base": [
+      [
+       5,
+       2030
+      ],
+      [
+       9,
+       2030
+      ]
+     ],
+     "half": [
+      [
+       5,
+       2030
+      ],
+      [
+       9,
+       2030
+      ]
+     ]
+    }
+   },
+   "id": "v9d2_s6_design",
+   "ok": true
+  },
+  {
+   "check": "S6 class counts: 0.5x 19 worse / 3 unresolved; 1x 16 candidates / 6 unresolved",
+   "detail": {
+    "base": {
+     "candidate": 16,
+     "unresolved": 6,
+     "worse": 0
+    },
+    "half": {
+     "candidate": 0,
+     "unresolved": 3,
+     "worse": 19
+    }
+   },
+   "id": "v9d2_s6_counts",
+   "ok": true
+  },
+  {
+   "check": "the 18 neighbors of the plan without storage (lattice neighbourhood, recomputed) are the 18 screening rows at 0.5x: 15 worse, 3 unresolved, = the final poll of the 0.5x search record",
+   "detail": {
+    "classes": {
+     "unresolved": 3,
+     "worse": 15
+    },
+    "final_poll": {
+     "accepted": 0,
+     "confirm_candidate_unconfirmed": 0,
+     "harness_error": 0,
+     "not_reached": 0,
+     "uncertified": 0,
+     "unresolved": 3,
+     "unresolved_after_confirmation": 0,
+     "worse": 15
+    },
+    "neighbours": [
+     "n5_y2025_p0.25_e0.5",
+     "n5_y2025_p0.25_e1",
+     "n5_y2030_p0.25_e0.5",
+     "n5_y2030_p0.25_e1",
+     "n5_y2035_p0.25_e0.5",
+     "n5_y2035_p0.25_e1",
+     "n7_y2025_p0.25_e0.5",
+     "n7_y2025_p0.25_e1",
+     "n7_y2030_p0.25_e0.5",
+     "n7_y2030_p0.25_e1",
+     "n7_y2035_p0.25_e0.5",
+     "n7_y2035_p0.25_e1",
+     "n9_y2025_p0.25_e0.5",
+     "n9_y2025_p0.25_e1",
+     "n9_y2030_p0.25_e0.5",
+     "n9_y2030_p0.25_e1",
+     "n9_y2035_p0.25_e0.5",
+     "n9_y2035_p0.25_e1"
+    ]
+   },
+   "id": "v9d2_s6_neighbours",
+   "ok": true
+  },
+  {
+   "check": "S6 at 1x: exactly the plan without storage and the reference investment are taken from the pilot evaluations; the corrected row (0.25 MVA/0.5 MWh at node 9 in 2025) is unresolved at its stopping-rule depth; the 0.5x rows are all at the stopping-rule depth",
+   "detail": {
+    "corrected": [
+     {
+      "F_exit_eur": "812020693.3235373",
+      "I_eur": "191018.169784262",
+      "class": "unresolved",
+      "class_with_epsF_only": "unresolved",
+      "dF_exit_eur": "11484.610694646835",
+      "duration_h": "2.0",
+      "energy_MWh": "0.5",
+      "error_allowance_eur": "17494.04935669899",
+      "evaluated_at": "stopping-rule depth",
+      "exit_cycle": "126",
+      "installation_year": "2025",
+      "largest_step_exit_eur": "816.4646825790405",
+      "node": "9",
+      "plan": "0.25 MVA/0.5 MWh at node 9 in 2025",
+      "power_MVA": "0.25",
+      "price_level": "1x",
+      "record_price_multiplier": "2.0",
+      "stage": "screen"
+     }
+    ],
+    "pilot_rows": [
+     "0.25 MVA/1 MWh at node 7 in 2025",
+     "no storage"
+    ]
+   },
+   "id": "v9d2_s6_records",
+   "ok": true
+  },
+  {
+   "check": "accounting block a: 110 evaluations = 44 at the stopping-rule depth + 66 settled; the 44 = the 23 exits of the 0.5x search (its 22 S6 rows and the plan without storage) + the 21 exits of the 1x search (its S6 rows at the stopping-rule depth); block c: 4 evaluations",
+   "detail": {
+    "a": {
+     "n_evaluations_run": 110,
+     "n_exit": 44,
+     "n_settled": 66
+    },
+    "exit_base": 21,
+    "exit_half": 23
+   },
+   "id": "v9d2_s7_campaign",
+   "ok": true
+  },
+  {
+   "check": "E1-E63 = the 63 settled expected-profile evaluations of block a (per family = its n_settled), E64-E66 = the three scenario-set evaluations of block a, E67-E70 = block c, E71-E73 outside the accounting blocks (the selected plan under the alternative aging settings); 73 rows, cycle 300",
+   "detail": {
+    "c": [
+     "E67",
+     "E68",
+     "E69",
+     "E70"
+    ],
+    "ep": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9",
+     "E10",
+     "E11",
+     "E12",
+     "E13",
+     "E14",
+     "E15",
+     "E16",
+     "E17",
+     "E18",
+     "E19",
+     "E20",
+     "E21",
+     "E22",
+     "E23",
+     "E24",
+     "E25",
+     "E26",
+     "E27",
+     "E28",
+     "E29",
+     "E30",
+     "E31",
+     "E32",
+     "E33",
+     "E34",
+     "E35",
+     "E36",
+     "E37",
+     "E38",
+     "E39",
+     "E40",
+     "E41",
+     "E42",
+     "E43",
+     "E44",
+     "E45",
+     "E46",
+     "E47",
+     "E48",
+     "E49",
+     "E50",
+     "E51",
+     "E52",
+     "E53",
+     "E54",
+     "E55",
+     "E56",
+     "E57",
+     "E58",
+     "E59",
+     "E60",
+     "E61",
+     "E62",
+     "E63"
+    ],
+    "none": [
+     "E71",
+     "E72",
+     "E73"
+    ],
+    "per_family": {
+     "degr_ladder_2x": 2,
+     "ev1x_confirm": 5,
+     "ev1x_phase": 3,
+     "ev2x_phase_v2": 20,
+     "ev2x_phase_v3": 11,
+     "ev2x_pilot": 7,
+     "ladder_1p5x": 5,
+     "ladder_3x": 5,
+     "notv_2x": 5,
+     "sp_2x": 3,
+     "t5fill_1x": 3,
+     "t5fill_2x": 1
+    },
+    "sp": [
+     "E64",
+     "E65",
+     "E66"
+    ]
+   },
+   "id": "v9d2_s7_ranges",
+   "ok": true
+  },
+  {
+   "check": "E14 = no storage, expected-profile, 1x, C&C with credit; E23 = 1 MVA/4 MWh at node 5 in 2030, expected-profile, 1x, C&C with credit; D1 = E23 - E14",
+   "detail": [
+    {
+     "A_eur": "33.342079917744186",
+     "C_salvage_eur": "0.0",
+     "C_salvage_reported_not_in_objective_eur": "",
+     "F_eur": "812007610.4495497",
+     "G_eur": "0.0",
+     "I_eur": "0.0",
+     "Pi_eur": "5.4578185077570165",
+     "Q_eur": "812007610.4495497",
+     "aging": "Cycling and calendar aging",
+     "closure_slack_max_MWh": "0.0",
+     "cycles": "300",
+     "gate_closure_slack_le_tau_cl": "pass",
+     "gate_cohort_efficiency_consistency": "pass",
+     "gate_interface_mismatch_le_12p5kW": "pass",
+     "gate_local_solves_and_status": "pass",
+     "gate_shared_ess_slack_le_1e-5": "pass",
+     "gates_passed": "5/5",
+     "in_paper_tables": "aging table (selected plan); discount-rate table; price-level table; scenario-set table",
+     "interface_mismatch_max_dn_node": "",
+     "interface_mismatch_max_kW": "0.07230383548773034",
+     "interface_mismatch_rms_kW": "",
+     "k_star": "120",
+     "model": "Expected-profile",
+     "nu_eur": "13.453319787979126",
+     "nu_without_credit_eur": "",
+     "plan": "no storage",
+     "price_level": "1x",
+     "priced_interface_mismatch_eur": "",
+     "record_price_multiplier": "2.0",
+     "role": "error-allowance pilot, initial penalties multiplied by 1",
+     "row": "E14",
+     "settled": "yes",
+     "shared_ess_slack_max": "0.0",
+     "terminal_credit": "in objective"
+    },
+    {
+     "A_eur": "164.31523669435293",
+     "C_salvage_eur": "51071.49004881379",
+     "C_salvage_reported_not_in_objective_eur": "",
+     "F_eur": "811825206.3398672",
+     "G_eur": "2.3373929189401688",
+     "I_eur": "944672.0860765042",
+     "Pi_eur": "78.60176284504364",
+     "Q_eur": "810931605.7438395",
+     "aging": "Cycling and calendar aging",
+     "closure_slack_max_MWh": "2.5955960391848252e-11",
+     "cycles": "300",
+     "gate_closure_slack_le_tau_cl": "pass",
+     "gate_cohort_efficiency_consistency": "pass",
+     "gate_interface_mismatch_le_12p5kW": "pass",
+     "gate_local_solves_and_status": "pass",
+     "gate_shared_ess_slack_le_1e-5": "pass",
+     "gates_passed": "5/5",
+     "in_paper_tables": "aging table (selected plan); discount-rate table; price-level table; scenario-set table; selected-plan table",
+     "interface_mismatch_max_dn_node": "",
+     "interface_mismatch_max_kW": "0.454529837611517",
+     "interface_mismatch_rms_kW": "",
+     "k_star": "185",
+     "model": "Expected-profile",
+     "nu_eur": "380.4241304397583",
+     "nu_without_credit_eur": "",
+     "plan": "1 MVA/4 MWh at node 5 in 2030",
+     "price_level": "1x",
+     "priced_interface_mismatch_eur": "",
+     "record_price_multiplier": "2.0",
+     "role": "starting candidate, re-evaluated",
+     "row": "E23",
+     "settled": "yes",
+     "shared_ess_slack_max": "5.111296408550315e-16",
+     "terminal_credit": "in objective"
+    }
+   ],
+   "id": "v9d2_s7_identities",
+   "ok": true
+  },
+  {
+   "check": "every expected-profile row 5/5 limits and settled; scenario-set rows: limits not applied, Pi, A and G empty",
+   "detail": {
+    "ep": 70,
+    "sp": 3
+   },
+   "id": "v9d2_s7_checks",
+   "ok": true
+  },
+  {
+   "check": "S8 prose: D82 meets |dF| >= R and nu sum <= R/4 and lies within the reporting margin (class unresolved); D91, D92 are fixed-operation reweightings (not established); D10 threshold = 3 x the larger settling range; D69-D71 are the centralized comparisons",
+   "detail": {
+    "D10": {
+     "resolution_threshold_eur": 12627.514008879662,
+     "settling_range_coordinated_eur": 4209.1713362932205,
+     "settling_range_nrf_eur": 4155.219340801239,
+     "verdict": "determinate"
+    },
+    "D82": [
+     -10027.434425711632,
+     100.10592651367188
+    ]
+   },
+   "id": "v9d2_s8_examples",
+   "ok": true
+  },
+  {
+   "check": "s5.tex of v8 holds 2 table environments, each once",
+   "detail": 2,
+   "id": "v9d2_envs::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "s6.tex of v8 holds 2 table environments, each once",
+   "detail": 2,
+   "id": "v9d2_envs::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "s7.tex of v8 holds 3 table environments, each once",
+   "detail": 3,
+   "id": "v9d2_envs::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "s8.tex of v8 holds 1 table environments, each once",
+   "detail": 1,
+   "id": "v9d2_envs::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "every caption of S5-S8 replaced once (8 labels)",
+   "detail": [
+    "tab:supp-benchmark-networks",
+    "tab:supp-benchmark-starts",
+    "tab:supp-pairs",
+    "tab:supp-record-costs",
+    "tab:supp-record-scenario",
+    "tab:supp-record-terms",
+    "tab:supp-screening-base",
+    "tab:supp-screening-half-base"
+   ],
+   "id": "v9d2_captions",
+   "ok": true
+  },
+  {
+   "check": "Table S12: the header \"Where in the paper\" twice -> \"Related result\"; one row per S8 comparison in order; every v8 location cell = the v8 CSV where_in_paper and is replaced by the map",
+   "detail": {
+    "bad": [],
+    "n_rows": 100
+   },
+   "id": "v9d2_s12_cells",
+   "ok": true
+  },
+  {
+   "check": "Table S12: the bracketed operands of D19 (E23 $-$ E14) / I(E23) -> (E14 $-$ E23) / I(E23), the old text exactly once in the table and on the D19 row",
+   "detail": [
+    "D19 & Net saving of the selected plan, 1$\\times$, \\% of its investment cost \\emph{[(E23 $-$ E14) / I(E23)]} & 19.3\\,\\% & --- & --- & 4.2 \\\\"
+   ],
+   "id": "v9d2r3_s12_d19_operands",
+   "ok": true
+  },
+  {
+   "check": "Table S12: (implied by ``the highest among the four fixed plans'') exactly three times, once on each of the rows D58, D59, D60 (in the comparison cell, before the bracketed operands); each becomes (comparison of the plans in Table~C.1)",
+   "detail": {
+    "D58": "D58 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ selected plan, 1.5$\\times$ (implied by ``the highest among the four fixed plans'') \\emph{[E62 $-$ E61]} & $+$1.19 & $V$ = 1\\,214.6 & not significant (indistinguishable) & 4.4, Table~C.1 \\\\",
+    "D59": "D59 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ selected plan, 1.5$\\times$ (implied by ``the highest among the four fixed plans'') \\emph{[E60 $-$ E61]} & $+$325.1 & $V$ = 635.8 & worse & Table~C.1 \\\\",
+    "D60": "D60 & 1 MVA/4 MWh at node 9 in 2030 $-$ selected plan, 1.5$\\times$ (implied by ``the highest among the four fixed plans'') \\emph{[E63 $-$ E61]} & $+$17.3 & $V$ = 683.1 & worse & Table~C.1 \\\\"
+   },
+   "id": "v9d2r4_s12_d58_d60_comparison",
+   "ok": true
+  },
+  {
+   "check": "the v8 title of s5.tex is \"Coordination benchmark\"",
+   "detail": "Coordination benchmark",
+   "id": "v9d2_title::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "the v8 title of s6.tex is \"Screening results\"",
+   "detail": "Screening results",
+   "id": "v9d2_title::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "the v8 title of s7.tex is \"Evaluation record\"",
+   "detail": "Evaluation record",
+   "id": "v9d2_title::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "the v8 title of s8.tex is \"Pairwise comparisons\"",
+   "detail": "Pairwise comparisons",
+   "id": "v9d2_title::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "v8 s8.tex keeps the draft-2 S12 layout lines (margin 1.24 cm) around the section",
+   "detail": [
+    [
+     "\\newgeometry{left=1.24cm,right=1.24cm,top=1in,bottom=1in}"
+    ],
+    [
+     "\\restoregeometry"
+    ]
+   ],
+   "id": "v9d2_s8_layout",
+   "ok": true
+  },
+  {
+   "check": "C4-C8: each declared revision-1 (proposal) text occurs exactly once in its fragment and is replaced by the declared revision-2 text; no \\texttt left in S5-S8",
+   "detail": {
+    "C4": 1,
+    "C5": 1,
+    "C6": 1,
+    "C7": 1,
+    "C8": 1
+   },
+   "id": "v9d2r2_corrections_applied",
+   "ok": true
+  },
+  {
+   "check": "S8 text: the author's numbering sentence (D1--D100) inserted once, immediately after the first sentence of the section, which introduces Table S12 (\"Table~\\ref{tab:supp-pairs} identifies ... Section~\\ref{sec:supp-benchmark}.\"), in the same paragraph; the sentence absent before; no other change of the text",
+   "detail": {
+    "paragraph": "Table~\\ref{tab:supp-pairs} identifies the evaluations behind each comparison by their row numbers in Table~\\ref{tab:supp-record-costs} or by the benchmark in Section~\\ref{sec:supp-benchmark}. Each comparison is assigned a unique identifier (D1--D100) that is used consistently throughout the supplementary material and accompanying data files. For two plans, $\\Delta F=F(\\boldsymbol{x})-F(\\boldsymbol{x}^{\\prime})$. A negative value favors the first plan. Thus D1 compares E23 with E14, and reversing its sign gives the net saving reported in the article. Price factors refer to the base flexibility prices."
+   },
+   "id": "v9d2r4_s8_numbering_sentence",
+   "ok": true
+  },
+  {
+   "check": "s5.tex: its environments = the edited v8 environments, in order, each once",
+   "detail": 2,
+   "id": "v9d2_envs_kept::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "s5.tex: with the v8 caption (and, in Table S12, the v8 header and location cells) restored, every environment is byte-identical to v8's",
+   "detail": [
+    true,
+    true
+   ],
+   "id": "v9d2_envs_verbatim::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "s5.tex: the labels of v8, in order",
+   "detail": [
+    "sec:supp-benchmark",
+    "tab:supp-benchmark-starts",
+    "tab:supp-benchmark-networks"
+   ],
+   "id": "v9d2_labels::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "s5.tex: every \\ref is a label of the supplement",
+   "detail": [
+    "sec:supp-pairs",
+    "sec:supp-screening",
+    "tab:supp-benchmark-networks",
+    "tab:supp-benchmark-starts"
+   ],
+   "id": "v9d2_refs::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "fragment starts with \\section{ (after the S12 layout line in s8)",
+   "detail": null,
+   "id": "fragment_starts_with_section::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "no hard-coded \"Table S<n>\"",
+   "detail": null,
+   "id": "no_hard_coded_table_number::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "every line balances its LaTeX quotes and parentheses",
+   "detail": [],
+   "id": "quotes_and_parentheses_balanced::s5.tex",
+   "ok": true
+  },
+  {
+   "check": "s6.tex: its environments = the edited v8 environments, in order, each once",
+   "detail": 2,
+   "id": "v9d2_envs_kept::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "s6.tex: with the v8 caption (and, in Table S12, the v8 header and location cells) restored, every environment is byte-identical to v8's",
+   "detail": [
+    true,
+    true
+   ],
+   "id": "v9d2_envs_verbatim::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "s6.tex: the labels of v8, in order",
+   "detail": [
+    "sec:supp-screening",
+    "tab:supp-screening-half-base",
+    "tab:supp-screening-base"
+   ],
+   "id": "v9d2_labels::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "s6.tex: every \\ref is a label of the supplement",
+   "detail": [
+    "sec:supp-record",
+    "tab:supp-screening-base",
+    "tab:supp-screening-half-base"
+   ],
+   "id": "v9d2_refs::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "fragment starts with \\section{ (after the S12 layout line in s8)",
+   "detail": null,
+   "id": "fragment_starts_with_section::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "no hard-coded \"Table S<n>\"",
+   "detail": null,
+   "id": "no_hard_coded_table_number::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "every line balances its LaTeX quotes and parentheses",
+   "detail": [],
+   "id": "quotes_and_parentheses_balanced::s6.tex",
+   "ok": true
+  },
+  {
+   "check": "s7.tex: its environments = the edited v8 environments, in order, each once",
+   "detail": 3,
+   "id": "v9d2_envs_kept::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "s7.tex: with the v8 caption (and, in Table S12, the v8 header and location cells) restored, every environment is byte-identical to v8's",
+   "detail": [
+    true,
+    true,
+    true
+   ],
+   "id": "v9d2_envs_verbatim::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "s7.tex: the labels of v8, in order",
+   "detail": [
+    "sec:supp-record",
+    "tab:supp-record-costs",
+    "tab:supp-record-terms",
+    "tab:supp-record-scenario"
+   ],
+   "id": "v9d2_labels::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "s7.tex: every \\ref is a label of the supplement",
+   "detail": [
+    "sec:supp-screening",
+    "tab:supp-record-costs",
+    "tab:supp-record-scenario",
+    "tab:supp-record-terms"
+   ],
+   "id": "v9d2_refs::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "fragment starts with \\section{ (after the S12 layout line in s8)",
+   "detail": null,
+   "id": "fragment_starts_with_section::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "no hard-coded \"Table S<n>\"",
+   "detail": null,
+   "id": "no_hard_coded_table_number::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "every line balances its LaTeX quotes and parentheses",
+   "detail": [],
+   "id": "quotes_and_parentheses_balanced::s7.tex",
+   "ok": true
+  },
+  {
+   "check": "s8.tex: its environments = the edited v8 environments, in order, each once",
+   "detail": 1,
+   "id": "v9d2_envs_kept::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "s8.tex: with the v8 caption (and, in Table S12, the v8 header and location cells) restored, every environment is byte-identical to v8's",
+   "detail": [
+    true
+   ],
+   "id": "v9d2_envs_verbatim::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "s8.tex: the labels of v8, in order",
+   "detail": [
+    "sec:supp-pairs",
+    "tab:supp-pairs"
+   ],
+   "id": "v9d2_labels::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "s8.tex: every \\ref is a label of the supplement (with the labels the revision-2 map cites in Table S12, each a label of the draft-1 .aux)",
+   "detail": [
+    "sec:supp-benchmark",
+    "sec:supp-record",
+    "tab:supp-pairs",
+    "tab:supp-record-costs",
+    "tab:supp-savings-period-season"
+   ],
+   "id": "v9d2_refs::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "fragment starts with \\section{ (after the S12 layout line in s8)",
+   "detail": null,
+   "id": "fragment_starts_with_section::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "no hard-coded \"Table S<n>\"",
+   "detail": null,
+   "id": "no_hard_coded_table_number::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "every line balances its LaTeX quotes and parentheses",
+   "detail": [],
+   "id": "quotes_and_parentheses_balanced::s8.tex",
+   "ok": true
+  },
+  {
+   "check": "no \"data-based\", \"price-taker\", \"original submission\" or old price label as a level in S5-S8",
+   "detail": {},
+   "id": "v8_terms_absent",
+   "ok": true
+  },
+  {
+   "check": "s5-s8.tex = the proposal's fragments (zip sha256 e34a0fb2) with C4-C8 applied (each once) and the Table S12 location cells of the map in use (the proposal's cells = the proposal map)",
+   "detail": {
+    "bad": [],
+    "equal": {
+     "s5.tex": true,
+     "s6.tex": true,
+     "s7.tex": true,
+     "s8.tex": true
+    }
+   },
+   "id": "v9d2r2_wording_equals_proposal_plus_c4_c8",
+   "ok": true
+  },
+  {
+   "check": "the six rows built from the records = the proposal's S5_centralized_cost_check.csv (its prepare.py output), byte for byte once its CRLF line ends (Python csv default) are read as the LF of every supplement CSV and its column discounted_block_weight is named operating_cost_weight (C7) (information: the file is built, not copied)",
+   "detail": {
+    "built_sha256": "95a7f5900ecb9c4ccc0f8fb012d7c94c4857809ebaabe0c701d2960fa75a95bb",
+    "proposal_crlf_lines": 7,
+    "proposal_sha256": "6f79bf3ba983f52beaff2fd077cafad502d29c5eb9e1cb754ed632639c172691"
+   },
+   "id": "v9d2_central_equals_proposal_values",
+   "ok": true
+  },
+  {
+   "check": "SolveProfileGuard verified at 0 solves; pickle blocked and never called",
+   "detail": {
+    "guard": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "pickle": {
+     "load": 0,
+     "loads": 0
+    }
+   },
+   "id": "zero_solves",
+   "ok": true
+  }
+ ],
+ "n_checks": 192,
+ "n_ok": 192,
+ "schema": "supplement_v9_draft2_results_checks_v1",
+ "summary": {
+  "cells_changed_vs_rev2": [
+   [
+    "D1",
+    "written_in_paper"
+   ],
+   [
+    "D16",
+    "written_in_paper"
+   ],
+   [
+    "D19",
+    "operands"
+   ],
+   [
+    "D19",
+    "written_in_paper"
+   ],
+   [
+    "D20",
+    "written_in_paper"
+   ],
+   [
+    "D21",
+    "written_in_paper"
+   ],
+   [
+    "D23",
+    "written_in_paper"
+   ],
+   [
+    "D24",
+    "written_in_paper"
+   ],
+   [
+    "D25",
+    "written_in_paper"
+   ],
+   [
+    "D26",
+    "written_in_paper"
+   ],
+   [
+    "D27",
+    "written_in_paper"
+   ],
+   [
+    "D42",
+    "written_in_paper"
+   ],
+   [
+    "D43",
+    "written_in_paper"
+   ],
+   [
+    "D45",
+    "written_in_paper"
+   ],
+   [
+    "D46",
+    "written_in_paper"
+   ],
+   [
+    "D47",
+    "written_in_paper"
+   ],
+   [
+    "D49",
+    "written_in_paper"
+   ],
+   [
+    "D50",
+    "written_in_paper"
+   ],
+   [
+    "D51",
+    "written_in_paper"
+   ],
+   [
+    "D52",
+    "written_in_paper"
+   ],
+   [
+    "D53",
+    "written_in_paper"
+   ],
+   [
+    "D54",
+    "written_in_paper"
+   ],
+   [
+    "D55",
+    "written_in_paper"
+   ],
+   [
+    "D56",
+    "written_in_paper"
+   ],
+   [
+    "D57",
+    "written_in_paper"
+   ],
+   [
+    "D58",
+    "written_in_paper"
+   ],
+   [
+    "D59",
+    "written_in_paper"
+   ],
+   [
+    "D60",
+    "written_in_paper"
+   ],
+   [
+    "D65",
+    "written_in_paper"
+   ],
+   [
+    "D66",
+    "written_in_paper"
+   ],
+   [
+    "D72",
+    "written_in_paper"
+   ],
+   [
+    "D73",
+    "written_in_paper"
+   ],
+   [
+    "D74",
+    "written_in_paper"
+   ],
+   [
+    "D75",
+    "written_in_paper"
+   ],
+   [
+    "D76",
+    "written_in_paper"
+   ],
+   [
+    "D77",
+    "written_in_paper"
+   ],
+   [
+    "D80",
+    "written_in_paper"
+   ],
+   [
+    "D83",
+    "written_in_paper"
+   ],
+   [
+    "D84",
+    "written_in_paper"
+   ],
+   [
+    "D85",
+    "written_in_paper"
+   ],
+   [
+    "D86",
+    "written_in_paper"
+   ],
+   [
+    "D90",
+    "written_in_paper"
+   ],
+   [
+    "D96",
+    "written_in_paper"
+   ],
+   [
+    "D97",
+    "written_in_paper"
+   ]
+  ],
+  "cells_changed_vs_rev3": [
+   [
+    "D58",
+    "comparison",
+    "1.25 MVA/4 MWh at node 5 in 2030 - selected plan, 1.5x (implied by \"the highest among the four fixed plans\")",
+    "1.25 MVA/4 MWh at node 5 in 2030 - selected plan, 1.5x (comparison of the plans in Table C.1)"
+   ],
+   [
+    "D59",
+    "comparison",
+    "0.25 MVA/1 MWh at node 7 in 2025 - selected plan, 1.5x (implied by \"the highest among the four fixed plans\")",
+    "0.25 MVA/1 MWh at node 7 in 2025 - selected plan, 1.5x (comparison of the plans in Table C.1)"
+   ],
+   [
+    "D60",
+    "comparison",
+    "1 MVA/4 MWh at node 9 in 2030 - selected plan, 1.5x (implied by \"the highest among the four fixed plans\")",
+    "1 MVA/4 MWh at node 9 in 2030 - selected plan, 1.5x (comparison of the plans in Table C.1)"
+   ]
+  ],
+  "columns_removed_vs_rev3": [
+   "v7_no"
+  ],
+  "d71_cells_changed": [
+   "other_terms",
+   "written_in_paper"
+  ],
+  "fragments_equal_proposal": {
+   "s5.tex": false,
+   "s6.tex": true,
+   "s7.tex": true,
+   "s8.tex": false
+  },
+  "fragments_equal_proposal_plus_c4_c8": {
+   "s5.tex": true,
+   "s6.tex": true,
+   "s7.tex": true,
+   "s8.tex": true
+  },
+  "location_map": "manuscript_review/supplement_v9_build/s12_location_map_draft2_final.csv",
+  "location_map_sha256": "0747faa5222f7bf79ed574e79a53938c90bcf614ef04fd1ac3f2b76919a857fc",
+  "numbering_sentence_s8": "Each comparison is assigned a unique identifier (D1--D100) that is used consistently throughout the supplementary material and accompanying data files.",
+  "paper_status_counts": {
+   "derived": 10,
+   "reported": 81,
+   "supplement_only": 9
+  },
+  "proposal_map": false,
+  "rev": 4,
+  "s8_declared_cells_changed": [
+   [
+    "D2",
+    "note"
+   ],
+   [
+    "D42",
+    "note"
+   ],
+   [
+    "D43",
+    "note"
+   ],
+   [
+    "D44",
+    "note"
+   ],
+   [
+    "D71",
+    "other_terms"
+   ],
+   [
+    "D71",
+    "written_in_paper"
+   ],
+   [
+    "D96",
+    "note"
+   ],
+   [
+    "D97",
+    "note"
+   ]
+  ],
+  "s8_location_cells_changed": 50,
+  "same_plan_strict": {
+   "D2": "resolved",
+   "D42": "resolved",
+   "D43": "resolved",
+   "D44": "resolved",
+   "D96": "resolved",
+   "D97": "resolved",
+   "S16: Cycling aging only - Cycling aging only, re-optimized without the credit": "not significant (indistinguishable)",
+   "S16: Cycling aging only - Cycling and calendar aging": "resolved",
+   "S16: Cycling aging only, re-optimized without the credit - Cycling and calendar aging, re-optimized without the credit": "resolved",
+   "S16: No aging - Cycling aging only": "resolved",
+   "S16: No aging - Cycling aging only, re-optimized without the credit": "resolved",
+   "S16: No aging - Cycling and calendar aging": "resolved"
+  },
+  "table_b1_entries_equal": 24,
+  "v7_no_counts": {
+   "D-number": 72,
+   "new": 28
+  },
+  "written_in_paper_changed": [
+   "D1",
+   "D16",
+   "D19",
+   "D20",
+   "D21",
+   "D23",
+   "D24",
+   "D25",
+   "D26",
+   "D27",
+   "D42",
+   "D43",
+   "D45",
+   "D46",
+   "D47",
+   "D49",
+   "D50",
+   "D51",
+   "D52",
+   "D53",
+   "D54",
+   "D55",
+   "D56",
+   "D57",
+   "D58",
+   "D59",
+   "D60",
+   "D65",
+   "D66",
+   "D72",
+   "D73",
+   "D74",
+   "D75",
+   "D76",
+   "D77",
+   "D80",
+   "D83",
+   "D84",
+   "D85",
+   "D86",
+   "D90",
+   "D96",
+   "D97"
+  ]
+ }
+}
