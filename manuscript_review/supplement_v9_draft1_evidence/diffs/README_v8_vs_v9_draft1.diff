@@ -1,0 +1,207 @@
+--- v8/README.md
++++ v9_draft1/README.md
+@@ -6,24 +6,24 @@
+ 
+ | section | file | rows | columns | shown in |
+ |---|---|---|---|---|
+-| S1 Market prices | `S1_market_base_profiles.csv` | 24 | 27 | none (data only) |
+-| S1 Market prices | `S1_market_growth_rates.csv` | 2 | 2 | none (data only) |
+-| S1 Market prices | `S1_market_scenarios.csv` | 96 | 30 | Figures S1, S2 |
+-| S2 Transmission network | `S2_tn_generators.csv` | 9 | 6 | Table S1 |
+-| S2 Transmission network | `S2_tn_res_base_profiles.csv` | 24 | 27 | none (data only) |
+-| S2 Transmission network | `S2_tn_res_scenarios.csv` | 288 | 32 | Figure S3 |
+-| S3 Distribution networks | `S3_adn_demand_scenarios.csv` | 18432 | 33 | Figures S5, S6, S8, S9, S11, S12 |
+-| S3 Distribution networks | `S3_adn_flexibility_base_profiles.csv` | 108 | 28 | none (data only) |
+-| S3 Distribution networks | `S3_adn_growth_rates.csv` | 6 | 3 | none (data only) |
+-| S3 Distribution networks | `S3_adn_load_base_profiles.csv` | 2304 | 29 | none (data only) |
+-| S3 Distribution networks | `S3_adn_loads.csv` | 32 | 9 | Table S3 |
+-| S3 Distribution networks | `S3_adn_res_base_profiles.csv` | 72 | 28 | none (data only) |
+-| S3 Distribution networks | `S3_adn_res_generators.csv` | 12 | 7 | Table S2 |
+-| S3 Distribution networks | `S3_adn_res_scenarios.csv` | 576 | 33 | Figures S4, S7, S10 |
+-| S3 Distribution networks | `S3_ieee33_branches.csv` | 82 | 10 | none (data only) |
+-| S3 Distribution networks | `S3_ieee33_buses.csv` | 33 | 8 | none (data only) |
+-| S3 Distribution networks | `S3_ieee33_tn_connection.csv` | 3 | 8 | none (data only) |
+-| S4 Numerical settings | `S4_numerical_settings.csv` | 34 | 6 | Table S4 |
++| S1 Market Prices and Scenario Generation | `S1_market_base_profiles.csv` | 24 | 27 | none (data only) |
++| S1 Market Prices and Scenario Generation | `S1_market_growth_rates.csv` | 2 | 2 | none (data only) |
++| S1 Market Prices and Scenario Generation | `S1_market_scenarios.csv` | 96 | 30 | Figures S1, S2 |
++| S2 Transmission Network Data | `S2_tn_generators.csv` | 9 | 6 | Table S1 |
++| S2 Transmission Network Data | `S2_tn_res_base_profiles.csv` | 24 | 27 | none (data only) |
++| S2 Transmission Network Data | `S2_tn_res_scenarios.csv` | 288 | 32 | Figure S3 |
++| S3 Distribution Network Data and Demand Flexibility | `S3_adn_demand_scenarios.csv` | 18432 | 33 | Figures S5, S6, S8, S9, S11, S12 |
++| S3 Distribution Network Data and Demand Flexibility | `S3_adn_flexibility_base_profiles.csv` | 108 | 28 | none (data only) |
++| S3 Distribution Network Data and Demand Flexibility | `S3_adn_growth_rates.csv` | 6 | 3 | none (data only) |
++| S3 Distribution Network Data and Demand Flexibility | `S3_adn_load_base_profiles.csv` | 2304 | 29 | none (data only) |
++| S3 Distribution Network Data and Demand Flexibility | `S3_adn_loads.csv` | 32 | 9 | Table S3 |
++| S3 Distribution Network Data and Demand Flexibility | `S3_adn_res_base_profiles.csv` | 72 | 28 | none (data only) |
++| S3 Distribution Network Data and Demand Flexibility | `S3_adn_res_generators.csv` | 12 | 7 | Table S2 |
++| S3 Distribution Network Data and Demand Flexibility | `S3_adn_res_scenarios.csv` | 576 | 33 | Figures S4, S7, S10 |
++| S3 Distribution Network Data and Demand Flexibility | `S3_ieee33_branches.csv` | 82 | 10 | none (data only) |
++| S3 Distribution Network Data and Demand Flexibility | `S3_ieee33_buses.csv` | 33 | 8 | none (data only) |
++| S3 Distribution Network Data and Demand Flexibility | `S3_ieee33_tn_connection.csv` | 3 | 8 | none (data only) |
++| S4 Numerical and Coordination Settings | `S4_numerical_settings.csv` | 34 | 6 | Table S4 |
+ | S5 Coordination benchmark | `S5_coordination_benchmark_networks.csv` | 3 | 8 | Table S6 |
+ | S5 Coordination benchmark | `S5_coordination_benchmark_starts.csv` | 8 | 9 | Table S5 |
+ | S6 Screening results | `S6_screening_base_prices.csv` | 23 | 18 | Table S8 |
+@@ -64,7 +64,7 @@
+ 
+ ### `S1_market_base_profiles.csv`
+ 
+-Section S1 (Market prices); shown in: none (data only). Base profiles: three hourly price profiles per price (wholesale energy; flexibility procurement at the base level, 1x) and season, 2025, from which the market scenarios are generated. 24 rows, 27 columns.
++Section S1 (Market Prices and Scenario Generation); shown in: none (data only). Base profiles: three hourly price profiles per price (wholesale energy; flexibility procurement at the base level, 1x) and season, 2025, from which the market scenarios are generated. 24 rows, 27 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -75,7 +75,7 @@
+ 
+ ### `S1_market_growth_rates.csv`
+ 
+-Section S1 (Market prices); shown in: none (data only). Annual growth rates of the wholesale energy and flexibility prices, applied from 2025. 2 rows, 2 columns.
++Section S1 (Market Prices and Scenario Generation); shown in: none (data only). Annual growth rates of the wholesale energy and flexibility prices, applied from 2025. 2 rows, 2 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -84,7 +84,7 @@
+ 
+ ### `S1_market_scenarios.csv`
+ 
+-Section S1 (Market prices); shown in: Figures S1, S2. The three market scenarios (with their probabilities) and the expected profiles of the wholesale energy prices and of the flexibility prices at the base level (1x), for every representative year and day. 96 rows, 30 columns.
++Section S1 (Market Prices and Scenario Generation); shown in: Figures S1, S2. The three market scenarios (with their probabilities) and the expected profiles of the wholesale energy prices and of the flexibility prices at the base level (1x), for every representative year and day. 96 rows, 30 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -98,7 +98,7 @@
+ 
+ ### `S2_tn_generators.csv`
+ 
+-Section S2 (Transmission network); shown in: Table S1. Generators of the TN: node, type and installed capacity in each representative year. 9 rows, 6 columns.
++Section S2 (Transmission Network Data); shown in: Table S1. Generators of the TN: node, type and installed capacity in each representative year. 9 rows, 6 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -111,7 +111,7 @@
+ 
+ ### `S2_tn_res_base_profiles.csv`
+ 
+-Section S2 (Transmission network); shown in: none (data only). Base profiles of the data: three profiles of available generation per unit of installed capacity per technology and season. 24 rows, 27 columns.
++Section S2 (Transmission Network Data); shown in: none (data only). Base profiles of the data: three profiles of available generation per unit of installed capacity per technology and season. 24 rows, 27 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -122,7 +122,7 @@
+ 
+ ### `S2_tn_res_scenarios.csv`
+ 
+-Section S2 (Transmission network); shown in: Figure S3. Available generation of every TN RES generator in the three operation scenarios and the expected profile, for every representative year and day. 288 rows, 32 columns.
++Section S2 (Transmission Network Data); shown in: Figure S3. Available generation of every TN RES generator in the three operation scenarios and the expected profile, for every representative year and day. 288 rows, 32 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -138,7 +138,7 @@
+ 
+ ### `S3_adn_demand_scenarios.csv`
+ 
+-Section S3 (Distribution networks); shown in: Figures S5, S6, S8, S9, S11, S12. Active and reactive demand and upward and downward flexibility limits of every ADN load in the three operation scenarios and the expected profile, for every representative year and day. 18432 rows, 33 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: Figures S5, S6, S8, S9, S11, S12. Active and reactive demand and upward and downward flexibility limits of every ADN load in the three operation scenarios and the expected profile, for every representative year and day. 18432 rows, 33 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -155,7 +155,7 @@
+ 
+ ### `S3_adn_flexibility_base_profiles.csv`
+ 
+-Section S3 (Distribution networks); shown in: none (data only). Base profiles of the data: three profiles of the ADN-level flexible-load profile and of the upward and downward flexibility limits per ADN and season. 108 rows, 28 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: none (data only). Base profiles of the data: three profiles of the ADN-level flexible-load profile and of the upward and downward flexibility limits per ADN and season. 108 rows, 28 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -167,7 +167,7 @@
+ 
+ ### `S3_adn_growth_rates.csv`
+ 
+-Section S3 (Distribution networks); shown in: none (data only). Annual growth rates of the static demand and of the flexible demand of each ADN, applied from 2025. 6 rows, 3 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: none (data only). Annual growth rates of the static demand and of the flexible demand of each ADN, applied from 2025. 6 rows, 3 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -177,7 +177,7 @@
+ 
+ ### `S3_adn_load_base_profiles.csv`
+ 
+-Section S3 (Distribution networks); shown in: none (data only). Base profiles of the data: three hourly active and reactive load multipliers per ADN, load and season. 2304 rows, 29 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: none (data only). Base profiles of the data: three hourly active and reactive load multipliers per ADN, load and season. 2304 rows, 29 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -190,7 +190,7 @@
+ 
+ ### `S3_adn_loads.csv`
+ 
+-Section S3 (Distribution networks); shown in: Table S3. Loads of the ADNs: bus, flexible-load ratio (identical in the three ADNs) and the base active and reactive load in each ADN. 32 rows, 9 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: Table S3. Loads of the ADNs: load identifier, bus and flexible-load ratio, which are identical in the three ADNs, and the base active and reactive loads, given separately for each ADN because they are not identical in the three ADNs. 32 rows, 9 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -206,7 +206,7 @@
+ 
+ ### `S3_adn_res_base_profiles.csv`
+ 
+-Section S3 (Distribution networks); shown in: none (data only). Base profiles of the data: three profiles of available RES generation per unit of installed capacity per ADN, technology and season. 72 rows, 28 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: none (data only). Base profiles of the data: three profiles of available RES generation per unit of installed capacity per ADN, technology and season. 72 rows, 28 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -218,7 +218,7 @@
+ 
+ ### `S3_adn_res_generators.csv`
+ 
+-Section S3 (Distribution networks); shown in: Table S2. RES generators of the three ADNs: bus, type and installed capacity in each representative year. 12 rows, 7 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: Table S2. RES generators of the three ADNs: bus, type and installed capacity in each representative year. 12 rows, 7 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -232,7 +232,7 @@
+ 
+ ### `S3_adn_res_scenarios.csv`
+ 
+-Section S3 (Distribution networks); shown in: Figures S4, S7, S10. Available generation of every ADN RES generator in the three operation scenarios and the expected profile, for every representative year and day. 576 rows, 33 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: Figures S4, S7, S10. Available generation of every ADN RES generator in the three operation scenarios and the expected profile, for every representative year and day. 576 rows, 33 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -249,7 +249,7 @@
+ 
+ ### `S3_ieee33_branches.csv`
+ 
+-Section S3 (Distribution networks); shown in: none (data only). Branch data of the IEEE 33-bus system, with the thermal rating of each branch in each ADN. 82 rows, 10 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: none (data only). Branch data of the IEEE 33-bus system, with the thermal rating of each branch in each ADN. 82 rows, 10 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -266,7 +266,7 @@
+ 
+ ### `S3_ieee33_buses.csv`
+ 
+-Section S3 (Distribution networks); shown in: none (data only). Bus data of the IEEE 33-bus system on which the three ADNs are based. 33 rows, 8 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: none (data only). Bus data of the IEEE 33-bus system on which the three ADNs are based. 33 rows, 8 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -281,7 +281,7 @@
+ 
+ ### `S3_ieee33_tn_connection.csv`
+ 
+-Section S3 (Distribution networks); shown in: none (data only). Interface of each ADN with the TN: bus, power limits and voltage set point of the interface (reference) generator. 3 rows, 8 columns.
++Section S3 (Distribution Network Data and Demand Flexibility); shown in: none (data only). Interface of each ADN with the TN: bus, power limits and voltage set point of the interface (reference) generator. These limits bound the interface generator; they are not the rating of the interface transformer, which is the thermal rating of branch 1 in `S3_ieee33_branches.csv`. 3 rows, 8 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -296,7 +296,7 @@
+ 
+ ### `S4_numerical_settings.csv`
+ 
+-Section S4 (Numerical settings); shown in: Table S4. The numerical settings of the evaluations in plain text, with the values of the expected-profile evaluations and of the evaluations under the scenario set. 34 rows, 6 columns.
++Section S4 (Numerical and Coordination Settings); shown in: Table S4. The numerical settings of the evaluations in plain text, with the values of the expected-profile evaluations and of the evaluations under the scenario set. 34 rows, 6 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
