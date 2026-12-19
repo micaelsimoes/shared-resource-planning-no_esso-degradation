@@ -68,6 +68,10 @@ Launch (attached, both streams captured):
   interaction CSV copied byte for byte from data/SRP1/Results/P515S56/ms_figures_v5/ and the TN conventional-generation
   CSV built from the ms_figures_v5 attribution budget and the two archived evaluation workbooks (openpyxl, read only).
   Refused if the output exists; every other mode unchanged.
+  results_v9d3r2 (task W-v9j): --v9-draft3 --v9-draft3-rev 2 [--out DIR] -- draft 3 revision 2 (author rulings of
+  2026-12-19 on draft 3): the committed draft-3 part results_v9d3 byte for byte except s9.tex, which carries exactly the
+  S3-C4 sentence and the two S3-C5 replacements ("available capacity" -> "available energy"); checked against
+  results_v9d3 (never overwritten). The default revision stays 1 (--v9-draft3 alone reproduces results_v9d3).
 Exit: 0 every check holds; 3 a check failed (outputs written); 2 refused (nothing written).
 """
 import os
@@ -7145,6 +7149,170 @@ def main_v9_draft3(a):
 
 
 # ======================================================================================================================
+#  results_v9d3r2: supplement v9 DRAFT 3 REVISION 2 (--v9-draft3 --v9-draft3-rev 2, task W-v9j; author rulings of
+#  2026-12-19 on draft 3, TASKS.md "Supplement v9 -- stage 3"). Built on the committed draft-3 part results_v9d3 (never
+#  overwritten): every file byte for byte except s9.tex, which is draft 3's with exactly the S3-C4 sentence (author's
+#  wording, LaTeX conventions of the draft kept: "Section~4.2", "1~MW", "--" for the en dashes) and the two S3-C5
+#  replacements "available capacity" -> "available energy" (s9.tex line 9). Every number, class, dataset, figure,
+#  table and label unchanged. Off by default (--v9-draft3 alone is revision 1). ZERO SOLVES.
+# ======================================================================================================================
+V9D3R2_OUT = os.path.join('manuscript_review', 'supplement_v9_build', 'parts', 'results_v9d3r2')
+V9D3R2_SRC = V9D3_OUT
+V9D3R2_TASK = 'W-v9j'
+V9D3R2_SRC_COMMIT = '4c6946b7'   # the draft-3 (revision 1) draft and evidence commit; the part itself: c0831cbc
+V9D3R2_RULINGS = {   # author rulings of 2026-12-19 on draft 3 (the author's message; verbatim)
+    'S3-L1': 'Accept the removal of the page break. Preserve the consecutive 2\u00d72 seasonal grids at their current '
+             'dimensions. The whitespace on the surrounding pages is acceptable.',
+    'S3-C4': 'Adopt the following wording. \u201cOn the representative summer day of 2030 discussed in Section 4.2 of '
+             'the article, the unit discharges at approximately 1 MW during both 07:00\u201308:00 and '
+             '20:00\u201321:00.\u201d',
+    'S3-C5': 'Replace both occurrences of \u201cavailable capacity\u201d with \u201cavailable energy\u201d, '
+             'consistent with the figure legends.'}
+V9D3R2_C4 = ('On the summer day of 2030, the unit discharges at approximately 1~MW during both 07:00--08:00 and '
+             '20:00--21:00 (Section~4.2 of the article).',
+             'On the representative summer day of 2030 discussed in Section~4.2 of the article, the unit discharges at '
+             'approximately 1~MW during both 07:00--08:00 and 20:00--21:00.')
+V9D3R2_C5 = (('50\\,\\% of the available capacity, which falls', '50\\,\\% of the available energy, which falls'),
+             ('Dashed lines mark 10\\,\\% and 90\\,\\% of available capacity.',
+              'Dashed lines mark 10\\,\\% and 90\\,\\% of available energy.'))
+V9D3R2_EDITS = (('S3-C4', ) + V9D3R2_C4, ('S3-C5a', ) + V9D3R2_C5[0], ('S3-C5b', ) + V9D3R2_C5[1])
+V9D3R2_NUM_RX = re.compile(r'(?<![\w.])-?\d+(?:\.\d+)?')
+
+
+def main_v9_draft3r2(a):
+    import shutil
+    from collections import Counter
+    from copy import deepcopy
+    out = a.out or V9D3R2_OUT
+    if os.path.exists(out):
+        print(f'REFUSED: {out} exists; a results part is never overwritten; nothing written', flush=True)
+        return 2
+    print(f'git HEAD {subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}; '
+          f'v9 draft 3 revision 2; out {out}; source part {V9D3R2_SRC}', flush=True)
+    # ---- the draft-3 (revision 1) part: committed, clean, its own checks all held --------------------------------------
+    src_files = sorted(os.path.relpath(os.path.join(rr, f), V9D3R2_SRC) for rr, _d, fs in os.walk(V9D3R2_SRC) for f in fs)
+    dirty = [f for f in src_files if not _v9d2_committed_clean(os.path.join(V9D3R2_SRC, f))]
+    check('v9d3r2_source_committed_clean', f'every file of {V9D3R2_SRC} ({len(src_files)}) is committed and clean',
+          not dirty and len(src_files) == 33, {'dirty': dirty, 'n': len(src_files)})
+    prov0 = J(os.path.join(V9D3R2_SRC, 'provenance.json'))
+    chk0 = J(os.path.join(V9D3R2_SRC, 'checks.json'))
+    check('v9d3r2_source_checks_all_ok', f'{V9D3R2_SRC}/checks.json all_ok; provenance v9_draft3 of task {V9D3_TASK}; '
+          'no revision-2 entry', chk0.get('all_ok') is True and (prov0.get('v9_draft3') or {}).get('task') == V9D3_TASK
+          and 'v9_draft3r2' not in prov0, {k: chk0.get(k) for k in ('n_checks', 'n_ok', 'all_ok')})
+    s9_old = open(os.path.join(V9D3R2_SRC, 's9.tex'), encoding='utf-8').read()
+    # ---- s9.tex: the three declared edits, each anchor exactly once ----------------------------------------------------
+    s9_new = s9_old
+    for cid, a_, b_ in V9D3R2_EDITS:
+        n_ = s9_new.count(a_)
+        s9_new = s9_new.replace(a_, b_, 1)
+        check(f'v9d3r2_edit::{cid}', f'{cid}: the declared edit applied exactly once (anchor once in draft 3)', n_ == 1, n_)
+    undo = s9_new
+    for cid, a_, b_ in V9D3R2_EDITS[::-1]:
+        undo = undo.replace(b_, a_, 1)
+    check('v9d3r2_s9_equals_draft3_plus_edits', 's9.tex = draft 3\'s s9.tex with exactly S3-C4, S3-C5a and S3-C5b '
+          '(undoing them gives draft 3 byte for byte)', undo == s9_old and s9_new != s9_old)
+    lines_old, lines_new = s9_old.split('\n'), s9_new.split('\n')
+    changed = [i + 1 for i, (x, y) in enumerate(zip(lines_old, lines_new)) if x != y]
+    l9 = [i + 1 for i, x in enumerate(lines_old) if 'available capacity' in x]
+    check('v9d3r2_lines_changed', 'only two source lines change: line 9 (both "available capacity") and the line of the '
+          'S3-C4 sentence; same line count', len(lines_old) == len(lines_new) and l9 == [9] and len(changed) == 2 and
+          9 in changed, {'changed_lines': changed, 'available_capacity_lines_draft3': l9})
+    check('v9d3r2_c4_wording', 'S3-C4: the new sentence once; the draft-3 sentence and the parenthetical "(Section~4.2 of '
+          'the article)" nowhere; "Section~4.2 of the article" twice in s9.tex (as in draft 3)',
+          s9_new.count(V9D3R2_C4[1]) == 1 and V9D3R2_C4[0] not in s9_new and
+          '(Section~4.2 of the article)' not in s9_new and s9_new.count('Section~4.2 of the article') == 2 ==
+          s9_old.count('Section~4.2 of the article'))
+    reader = V9D3R2_C4[1].replace('~', ' ').replace('--', '\u2013')
+    check('v9d3r2_c4_verbatim', 'S3-C4: the LaTeX sentence, read with "~" as a space and "--" as an en dash, is the '
+          'author\'s wording verbatim', '\u201c' + reader + '\u201d' in V9D3R2_RULINGS['S3-C4'], reader)
+    # every "available capacity" of the TeX fragments (s5-s9) and the CSV column descriptions of the provenance
+    frag_new = {n: open(os.path.join(V9D3R2_SRC, n), encoding='utf-8').read() for n in V9D2_FRAGS}
+    frag_new['s9.tex'] = s9_new
+    col_desc = {f: ' '.join(str(v) for v in (d.get('columns') or {}).values()) for f, d in (prov0.get('csv') or {}).items()}
+    ac = {n: t.count('available capacity') for n, t in list(frag_new.items()) + list(col_desc.items())
+          if 'available capacity' in t}
+    check('v9d3r2_c5_wording', 'S3-C5: "available capacity" in no fragment s5-s9.tex and no CSV column description of '
+          'the provenance; "available energy" twice in s9.tex (none in draft 3)', not ac and
+          s9_new.count('available energy') == 2 and s9_old.count('available energy') == 0, ac)
+    tok_old, tok_new = Counter(V9D3R2_NUM_RX.findall(s9_old)), Counter(V9D3R2_NUM_RX.findall(s9_new))
+    check('v9d3r2_numbers_unchanged', 'every number token of s9.tex unchanged (same multiset as draft 3)',
+          tok_old == tok_new, {'only_draft3': sorted((tok_old - tok_new).elements()),
+                               'only_rev2': sorted((tok_new - tok_old).elements())})
+    lab_rx = re.compile(r'\\(?:label|ref)\{([^}]+)\}')
+    check('v9d3r2_labels_refs_unchanged', 'the \\label and \\ref sequence of s9.tex unchanged',
+          lab_rx.findall(s9_old) == lab_rx.findall(s9_new))
+    # S3-C3 dropped-facts table: the quoted wording follows S3-C5 (one row); every quote found in the new s9.tex
+    dropped = [dict(x) for x in prov0['v9_draft3']['s9_tex']['dropped_caption_facts']]
+    upd = []
+    for d in dropped:
+        q = d.get('quoted')
+        if q and 'available capacity' in q:
+            d['quoted'] = q.replace('available capacity', 'available energy')
+            upd.append(d['fact'])
+    drop_bad = [d['fact'] for d in dropped if d.get('quoted') is not None and d['quoted'] not in s9_new]
+    check('v9d3r2_c3_dropped_facts', 'S3-C3: the quoted wording of every dropped caption fact is found in the new '
+          's9.tex (one quote follows S3-C5)', not drop_bad and len(upd) == 1, {'bad': drop_bad, 'updated': upd})
+    # the article at 43f4a56 (read only): Section 4.2 discusses the representative summer day of 2030
+    ms = git_show(f'{V9D2_REV}:main.tex').decode('utf-8')
+    s42 = [x for x in _v9d3_ms_sections(ms) if x[0] == '4.2']
+    msl = ms.splitlines()
+    rep = [i for i in range(s42[0][2], s42[0][3] + 1) if 'representative summer day of 2030' in msl[i - 1]] if s42 else []
+    check('v9d3r2_ms_4_2_summer_day', f'main.tex at {V9D2_REV}: Section 4.2 "{V9D3_42_TITLE}" mentions "the '
+          'representative summer day of 2030"', bool(s42) and s42[0][1] == V9D3_42_TITLE and bool(rep),
+          {'section': list(s42[0]) if s42 else None, 'lines': rep})
+    # ---- write: every other file byte for byte ------------------------------------------------------------------------
+    os.makedirs(out)
+    for f in src_files:
+        if f in ('s9.tex', 'provenance.json', 'checks.json'):
+            continue
+        os.makedirs(os.path.dirname(os.path.join(out, f)) or out, exist_ok=True)
+        shutil.copyfile(os.path.join(V9D3R2_SRC, f), os.path.join(out, f))
+    with open(os.path.join(out, 's9.tex'), 'x', encoding='utf-8') as h:
+        h.write(s9_new)
+    same = [f for f in src_files if f not in ('s9.tex', 'provenance.json', 'checks.json') and
+            sha256_file(os.path.join(out, f)) == sha256_file(os.path.join(V9D3R2_SRC, f))]
+    check('v9d3r2_copied_byte_for_byte', 'every file of draft 3\'s part except s9.tex, provenance.json and checks.json '
+          '(the 17 CSVs, the nine figures, s5-s8.tex) written byte for byte', len(same) == len(src_files) - 3 == 30)
+    PROV.clear()
+    PROV.update(deepcopy(prov0))
+    PROV['schema'] = 'supplement_v9_draft3r2_results_provenance_v1'
+    PROV['v9_draft3r2'] = {
+        'task': V9D3R2_TASK, 'rev': 2, 'author_rulings': V9D3R2_RULINGS,
+        'source_part': {'dir': V9D3R2_SRC, 'rev': 1, 'task': V9D3_TASK, 'commit': 'c0831cbc',
+                        'draft_commit': V9D3R2_SRC_COMMIT,
+                        'files_sha256': {f: sha256_file(os.path.join(V9D3R2_SRC, f)) for f in src_files}},
+        's9_tex': {'base': 'draft 3\'s s9.tex (results_v9d3)', 'edits': [{'id': c, 'old': a_, 'new': b_}
+                                                                          for c, a_, b_ in V9D3R2_EDITS],
+                   'latex_conventions': 'the author\'s wording with the draft\'s conventions: Section~4.2, 1~MW, '
+                                        '07:00--08:00 and 20:00--21:00 (en dashes)',
+                   'lines_changed': changed, 'dropped_caption_facts': dropped,
+                   'dropped_caption_facts_quote_updated': upd,
+                   'sha256': {'draft3': hashlib.sha256(s9_old.encode('utf-8')).hexdigest(),
+                              'rev2': hashlib.sha256(s9_new.encode('utf-8')).hexdigest()}},
+        's3_l1': 'kept: the consecutive 2 x 2 grids at their current dimensions (layout of s9.tex unchanged)',
+        'unchanged_from_draft3': 'every number, class, D-identifier, dataset, CSV, figure, table, label and s5-s8.tex'}
+    PROV['summary'] = dict(PROV.get('summary', {}), v9_draft3r2={'s9_edits': [c for c, _a, _b in V9D3R2_EDITS],
+                                                                 'csv_changed': [], 'csv_added': []})
+    fails = GUARD.verify(0)
+    check('v9d3r2_guards', 'guards: 0 solves, 0 solver launches, pickle 0 / 0', not fails and
+          not any(PICKLE_COUNTS.values()), {'verify_0': fails, 'pickle': dict(PICKLE_COUNTS)})
+    with open(os.path.join(out, 'provenance.json'), 'x', encoding='utf-8') as fh:
+        json.dump(PROV, fh, indent=1, sort_keys=True, default=str)
+        fh.write('\n')
+    n_ok = sum(1 for c in CHECKS if c['ok'])
+    summary = {'source_part': V9D3R2_SRC, 's9_edits': [c for c, _a, _b in V9D3R2_EDITS], 'lines_changed': changed,
+               'files_copied': len(same), 's9_sha256': PROV['v9_draft3r2']['s9_tex']['sha256']}
+    with open(os.path.join(out, 'checks.json'), 'x', encoding='utf-8') as fh:
+        json.dump({'schema': 'supplement_v9_draft3r2_results_checks_v1', 'n_checks': len(CHECKS), 'n_ok': n_ok,
+                   'all_ok': n_ok == len(CHECKS), 'summary': summary, 'checks': CHECKS}, fh, indent=1, sort_keys=True,
+                  default=str)
+        fh.write('\n')
+    print(f'checks {n_ok}/{len(CHECKS)}', flush=True)
+    print(json.dumps(summary, indent=1, default=str), flush=True)
+    return 0 if n_ok == len(CHECKS) else 3
+
+
+# ======================================================================================================================
 #  main
 # ======================================================================================================================
 def main():
@@ -7188,14 +7356,23 @@ def main():
                          f'from the proposal JES_S9 (Planner corrections S3-C1, S3-C2) and the two hourly datasets '
                          f'{V9D3_ADN7} and {V9D3_TN}; into --out or {V9D3_OUT} (refused if it exists); excludes every '
                          f'other mode')
+    ap.add_argument('--v9-draft3-rev', type=int, choices=[1, 2], default=1,
+                    help=f'with --v9-draft3: 1 (default) = results_v9d3 as committed (task W-v9d); 2 = revision 2 '
+                         f'(task W-v9j: the S3-C4 sentence and the two S3-C5 replacements in s9.tex) on the committed '
+                         f'{V9D3_OUT} into {V9D3R2_OUT} or --out (refused if it exists)')
     a = ap.parse_args()
     global NUM_HEAD, V8, V8D2, V8D3, V8D4, V8_FINAL, V8_FINAL_FULL, V8_LOCATION_STATUS, V8_DESC_PRICE
+    if '--v9-draft3-rev' in sys.argv and not a.v9_draft3:
+        print('REFUSED: --v9-draft3-rev needs --v9-draft3; nothing written', flush=True)
+        return 2
     if a.v9_draft3:
         if a.v9_draft2 or a.locmap or '--v9-draft2-rev' in sys.argv or a.v8_final_at or a.v8_at or \
                 a.v8_rev is not None or a.numbered_locations_at or a.compile_test:
             print('REFUSED: --v9-draft3 excludes every other mode, --locmap and --compile-test; nothing written',
                   flush=True)
             return 2
+        if a.v9_draft3_rev == 2:
+            return main_v9_draft3r2(a)
         return main_v9_draft3(a)
     if (a.locmap or '--v9-draft2-rev' in sys.argv) and not a.v9_draft2:
         print('REFUSED: --locmap and --v9-draft2-rev need --v9-draft2; nothing written', flush=True)

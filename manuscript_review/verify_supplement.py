@@ -100,6 +100,13 @@ It reads the zip (never the generator's code) and checks:
      S3-L1, s1-s8.tex = revision 4, the opening = opening-paragraph.tex, Section 4.2 of main.tex at 43f4a56, no former
      4.2 title or version mention; Y9 README = revision 4 + the declared edits; Y10 compile; seven negative controls;
      writes verify_supplement_v9_draft3_result.json.
+  --v9-draft3 --v9-draft3-rev 2 (P5.15 S56 W-v9j): draft 3 revision 2 -- Y0-Y10 as for draft 3 (Y0: the predecessor
+     revision is the committed draft 3, draft 2 revision 4 named in v9.draft_2_rev4; Y8: s9.tex with the two revision-2
+     edits undone is checked as draft 3's) plus Z1-Z5 against the committed draft 3: Z1 every archive entry (and the
+     zip) byte-identical; Z2 every .tex but s9.tex and every figure byte-identical, s9.tex = draft 3's + S3-C4 + the two
+     S3-C5 replacements; Z3 every .aux label at the same number and page, 34 pages; Z4 no "available capacity" in any
+     .tex, the README or a CSV, the S3-C4 sentence = the author's wording; Z5 compile as draft 3; the seven controls
+     plus three new ones; writes verify_supplement_v9_draft3r2_result.json.
   Negative controls, in memory only: an altered cell of each kind must be caught where it was altered.
 Guards: SolveProfileGuard(permitted=()) before any project import, pickle.load / loads blocked; both verified at 0.
 Outputs (opened 'x', never overwritten): verify_supplement_v<N>_result.json (gate_result_io) and a summary on stdout.
@@ -4923,6 +4930,21 @@ def v9d3_ms_structure(ms):
     return secs, figs
 
 
+# --v9-draft3 --v9-draft3-rev 2 (P5.15 S56 W-v9j): written here from the author's rulings of 2026-12-19 on draft 3
+V9D3R2V_DIR = os.path.join(MR, 'supplement_v9_draft3r2_43f4a56')
+V9D3R2V_RECORD = 'supplement_v9_draft3r2_43f4a56_record.json'
+V9D3R2V_RESULT = 'verify_supplement_v9_draft3r2_result.json'
+V9D3R2V_D3_PREFIX = {'commit': '4c6946b7', 'zip': '072b4cae', 'pdf': '03bccbee', 'record': '7d809644'}
+V9D3R2V_C4 = ('On the summer day of 2030, the unit discharges at approximately 1~MW during both 07:00--08:00 and '
+              '20:00--21:00 (Section~4.2 of the article).',
+              'On the representative summer day of 2030 discussed in Section~4.2 of the article, the unit discharges at '
+              'approximately 1~MW during both 07:00--08:00 and 20:00--21:00.')
+V9D3R2V_C4_AUTHOR = ('On the representative summer day of 2030 discussed in Section 4.2 of the article, the unit '
+                     'discharges at approximately 1 MW during both 07:00\u201308:00 and 20:00\u201321:00.')
+V9D3R2V_C5 = (('of the available capacity, which falls', 'of the available energy, which falls'),
+              ('90\\,\\% of available capacity.', '90\\,\\% of available energy.'))
+
+
 def v9d3_s9_fail(t9, prop9):
     """s9.tex = the proposal's s9.tex with exactly the three declared edits (S3-C1, S3-C2, S3-L1), each anchor once."""
     bad, w = [], prop9
@@ -4944,6 +4966,28 @@ def v9d3_s9_fail(t9, prop9):
     if t9.count(V9D3V_C1[1].strip()) != 1:
         bad.append('the same-plan sentence not exactly once')
     return bad
+
+
+def v9d3r2_s9_fail(t9, t9d3, prop9):
+    """Revision 2: s9.tex = draft 3's s9.tex (committed) with exactly S3-C4 and the two S3-C5 replacements; the S3-C4
+    sentence once, neither the draft-3 sentence nor its parenthetical, no "available capacity", "available energy"
+    twice; and the draft-3 view (the edits undone) passes the draft-3 check against the proposal."""
+    bad = []
+    if t9.count(V9D3R2V_C4[1]) != 1:
+        bad.append('S3-C4: the new sentence not exactly once')
+    if V9D3R2V_C4[0] in t9 or '(Section~4.2 of the article)' in t9:
+        bad.append('S3-C4: the draft-3 sentence or its parenthetical "(Section~4.2 of the article)" present')
+    if 'available capacity' in t9 or t9.count('available energy') != 2:
+        bad.append(f'S3-C5: "available capacity" {t9.count("available capacity")}, "available energy" '
+                   f'{t9.count("available energy")} (want 0 / 2)')
+    view = t9
+    for o, n in (V9D3R2V_C4,) + V9D3R2V_C5:
+        if view.count(n) != 1:
+            bad.append(f'revision-2 edit not once: {n[:40]}')
+        view = view.replace(n, o, 1)
+    if view != t9d3:
+        bad.append('s9.tex != draft 3\'s s9.tex + S3-C4 + S3-C5 (two)')
+    return bad + v9d3_s9_fail(view, prop9)
 
 
 def v9d3_grid_fail(a9):
@@ -5026,16 +5070,20 @@ def v9d3_adn7_fail(b, ref_b, prop_b, budget, unit_rows):
 
 def main_v9_draft3(args):
     import difflib
+    rev = args.v9_draft3_rev
     sdir = os.path.join(REPO, args.supplement_dir) if not os.path.isabs(args.supplement_dir) else args.supplement_dir
     odir = args.out_dir or sdir
-    out_json = os.path.join(odir, V9D3V_RESULT)
+    out_json = os.path.join(odir, V9D3R2V_RESULT if rev == 2 else V9D3V_RESULT)
     if os.path.exists(out_json):
         _log(f'refused: {out_json} exists (never overwritten)')
         return 1
     res = {'stage': 'P5.15 S56 W-v9d: supplement v9 draft 3 (stage 3) verifier (zero solves)',
            'supplement_dir': os.path.relpath(sdir, REPO) if sdir.startswith(REPO + os.sep) else sdir}
+    if rev == 2:
+        res['stage'] = ('P5.15 S56 W-v9j: supplement v9 draft 3 revision 2 (stage 3) verifier: Y0-Y10 and Z1-Z5 against '
+                        'the committed draft 3 (zero solves)')
     # ---- Y0 identity and the predecessor revision ---------------------------------------------------------------------
-    rec_b = open(os.path.join(sdir, V9D3V_RECORD), 'rb').read()
+    rec_b = open(os.path.join(sdir, V9D3R2V_RECORD if rev == 2 else V9D3V_RECORD), 'rb').read()
     rec = json.loads(rec_b)
     zb = open(os.path.join(sdir, rec['zip']['name']), 'rb').read()
     with zipfile.ZipFile(io.BytesIO(zb)) as z:
@@ -5048,7 +5096,7 @@ def main_v9_draft3(args):
     files_bad = [f['name'] for f in rec['files'] if not os.path.isfile(os.path.join(sdir, f['name'])) or
                  _sha(open(os.path.join(sdir, f['name']), 'rb').read()) != f['sha256']]
     _ok(_sha(zb) == rec['zip']['sha256'] and meta_ok and
-        rec['zip']['name'] == f'SRP1_supplement_v9_draft3_{_sha(zb)[:8]}.zip' and
+        rec['zip']['name'] == f'SRP1_supplement_v9_draft3{"r2" if rev == 2 else ""}_{_sha(zb)[:8]}.zip' and
         sums == {n: _sha(b) for n, b in mem.items() if n != 'SHA256SUMS.txt'} and
         {m['name']: m['sha256'] for m in rec['members']} == {n: _sha(b) for n, b in mem.items()} and not files_bad,
         f'Y0 zip {rec["zip"]["name"]} sha256 = record = name; {len(mem)} entries sorted, dated, 0644, stored; '
@@ -5056,6 +5104,27 @@ def main_v9_draft3(args):
         f'({len(rec["files"])} files) {files_bad}')
     v9i = rec.get('v9') or {}
     pr = v9i.get('predecessor_revision') or {}
+    if rev == 2:    # draft 3 (committed) is the predecessor revision; draft 2 revision 4 is named in v9.draft_2_rev4
+        d3dir = os.path.join(REPO, V9D3V_DIR)
+        d3rec_b = open(os.path.join(d3dir, V9D3V_RECORD), 'rb').read()
+        d3rec = json.loads(d3rec_b)
+        d3zb = open(os.path.join(d3dir, d3rec['zip']['name']), 'rb').read()
+        d3pdf = open(os.path.join(d3dir, d3rec['pdf']['name']), 'rb').read()
+        d3dirty = subprocess.run(['git', 'status', '--porcelain', '--', V9D3V_DIR], capture_output=True, text=True,
+                                 cwd=REPO).stdout.strip()
+        d3commit = subprocess.run(['git', 'log', '-1', '--format=%H', '--', V9D3V_DIR], capture_output=True, text=True,
+                                  cwd=REPO).stdout.strip()
+        _ok(_sha(d3zb) == d3rec['zip']['sha256'] == pr.get('zip_sha256') and
+            _sha(d3pdf) == d3rec['pdf']['sha256'] == pr.get('pdf_sha256') and _sha(d3rec_b) == pr.get('record_sha256')
+            and d3commit == pr.get('commit') and not d3dirty and (pr.get('draft'), pr.get('rev')) == (3, 1) and
+            (d3rec.get('v9') or {}).get('task') == 'W-v9d' and d3commit.startswith(V9D3R2V_D3_PREFIX['commit']) and
+            _sha(d3zb).startswith(V9D3R2V_D3_PREFIX['zip']) and _sha(d3pdf).startswith(V9D3R2V_D3_PREFIX['pdf']) and
+            _sha(d3rec_b).startswith(V9D3R2V_D3_PREFIX['record']),
+            f'Y0 (rev 2) predecessor revision = the committed draft 3 ({V9D3V_DIR}, clean {not d3dirty}, commit '
+            f'{d3commit[:8]}): zip {_sha(d3zb)[:8]}, PDF {_sha(d3pdf)[:8]}, record {_sha(d3rec_b)[:8]} = '
+            f'v9.predecessor_revision of this record')
+        res['Y0_rev2_predecessor_revision'] = pr
+        pr = v9i.get('draft_2_rev4') or {}
     r4dir = os.path.join(REPO, V9D2R4_DIR)
     r4rec_b = open(os.path.join(r4dir, V9D2R4_RECORD), 'rb').read()
     r4rec = json.loads(r4rec_b)
@@ -5074,14 +5143,15 @@ def main_v9_draft3(args):
         f'{r4commit[:8]}): zip {_sha(r4zb)[:8]}, PDF {_sha(r4pdf)[:8]}, record {_sha(r4rec_b)[:8]} = '
         f'v9.predecessor_revision of this record')
     _ok(rec.get('draft') is True and rec.get('n_failed') == 0 and all(c['ok'] for c in rec['checks']) and
-        v9i.get('draft') == 3 and v9i.get('stage') == 3 and v9i.get('task') == 'W-v9d' and
+        v9i.get('draft') == 3 and v9i.get('stage') == 3 and
+        (v9i.get('task'), v9i.get('rev', 1)) == (('W-v9j', 2) if rev == 2 else ('W-v9d', 1)) and
         v9i.get('manuscript_rev') == V9D1_REV and rec['manuscript']['overleaf_head_at_assembly'] == V9D1_REV and
         (rec.get('predecessor') or {}).get('zip_sha256') == V9D1_V8_ZIP_SHA and
         v9i.get('results_part_scratch') is False and
         rec['guards']['solve_profile_guard'] == {'blocked_exec': 0, 'blocked_solve': 0, 'permitted_exec': 0,
                                                  'permitted_solve': 0},
         f'Y0 record: draft, {rec.get("n_checks")} checks, {rec.get("n_failed")} failed; v9 draft {v9i.get("draft")} '
-        f'stage {v9i.get("stage")} task {v9i.get("task")} at {v9i.get("manuscript_rev")}; v8 predecessor zip '
+        f'rev {v9i.get("rev", 1)} stage {v9i.get("stage")} task {v9i.get("task")} at {v9i.get("manuscript_rev")}; v8 predecessor zip '
         f'{(rec.get("predecessor") or {}).get("zip_sha256", "")[:8]}; results part in the repository '
         f'({(v9i.get("parts") or {}).get("results")}); generator guards 0 / 0')
     res['Y0'] = {'zip': rec['zip']['name'], 'zip_sha256': _sha(zb), 'pdf_sha256': rec['pdf']['sha256'],
@@ -5245,7 +5315,13 @@ def main_v9_draft3(args):
         f'Y7 "all four fixed plans cost more" and "a change in sign": D46 / D75 / D76 / D77 {rows075}; D1 '
         f'{s8["D1"]["class"]} {float(s8["D1"]["difference"]):.1f}')
     # ---- Y8 the text ---------------------------------------------------------------------------------------------------
-    s9f = v9d3_s9_fail(s9t, pmem['s9.tex'].decode('utf-8'))
+    prop9 = pmem['s9.tex'].decode('utf-8')
+    if rev == 2:
+        t9d3 = open(os.path.join(REPO, V9D3V_DIR, 's9.tex'), encoding='utf-8').read()
+        s9fail = lambda t: v9d3r2_s9_fail(t, t9d3, prop9)  # noqa: E731
+    else:
+        s9fail = lambda t: v9d3_s9_fail(t, prop9)  # noqa: E731
+    s9f = s9fail(s9t)
     tex_eq = {f: t3[f] == t4[f] for f in t4 if f not in ('s9.tex', 'supplement.tex')}
     op = pmem['opening-paragraph.tex'].decode('utf-8').strip()
     sup_ok = (t3['supplement.tex'].count(V9D3V_FRONT_SENTENCE) == 1 and op.endswith(V9D3V_FRONT_SENTENCE) and
@@ -5253,7 +5329,7 @@ def main_v9_draft3(args):
               and t4['supplement.tex'] != t3['supplement.tex'])
     _ok(not s9f and all(tex_eq.values()) and set(t3) == set(t4) and sup_ok,
         f'Y8 text: s9.tex = the proposal\'s + S3-C1 (the same-plan sentence) + S3-C2 (the SoH caption) + S3-L1 (one '
-        f'\\clearpage) {s9f}; {tex_eq}; supplement.tex = revision 4\'s with the opening paragraph = '
+        f'\\clearpage){" + the revision-2 edits S3-C4 and S3-C5 (draft 3 committed)" if rev == 2 else ""} {s9f}; {tex_eq}; supplement.tex = revision 4\'s with the opening paragraph = '
         f'opening-paragraph.tex of the proposal (the added 0.75x sentence) {sup_ok}')
     ms = subprocess.run(['git', '-C', os.path.join(REPO, V8D3_MS_CLONE), 'show', f'{V9D1_REV}:main.tex'],
                         capture_output=True).stdout.decode('utf-8')
@@ -5325,14 +5401,57 @@ def main_v9_draft3(args):
         f'{c9["undefined_references"]}, multiply defined {c9["multiply_defined"]}, warning lines '
         f'{len(c9["warning_lines"])}, overfull {c9["overfull_pt"]}, underfull {c9["underfull"]} (revision 4 '
         f'{c4["underfull"]}); canonical cache, --only-cached; {rec["pdf"]["pages"]} pages')
+    if rev == 2:    # ---- Z1-Z5: revision 2 against the committed draft 3 ---------------------------------------------
+        with zipfile.ZipFile(io.BytesIO(d3zb)) as z:
+            d3mem = {n: z.read(n) for n in z.namelist()}
+        zd = sorted(n for n in set(d3mem) | set(mem) if d3mem.get(n) != mem.get(n))
+        _ok(not zd and sorted(mem) == sorted(d3mem) and _sha(zb) == _sha(d3zb),
+            f'Z1 (T1) the archive against draft 3: {len(mem)} entries, differing {zd}; every CSV, the README and '
+            f'SHA256SUMS.txt byte-identical; zip sha256 {_sha(zb)[:8]} = draft 3\'s {_sha(d3zb)[:8]} (the name differs '
+            f'only by its tag: {rec["zip"]["name"]} / {d3rec["zip"]["name"]})')
+        td3 = {f: open(os.path.join(d3dir, f), encoding='utf-8').read() for f in sorted(os.listdir(d3dir))
+               if f.endswith('.tex')}
+        tex_d3 = {f: t3[f] == td3[f] for f in td3 if f != 's9.tex'}
+        figd3 = {f: _sha(b) for f, b in v9_files(os.path.join(d3dir, 'figures')).items()}
+        s9d = list(difflib.unified_diff(td3['s9.tex'].splitlines(), s9t.splitlines(), 'draft3/s9.tex',
+                                        'draft3r2/s9.tex', lineterm='', n=0))
+        _ok(set(t3) == set(td3) and all(tex_d3.values()) and fig3 == figd3 and not s9f and
+            sum(1 for x in s9d if x.startswith('@@')) == 2,
+            f'Z2 the .tex files against draft 3: every one but s9.tex byte-identical {tex_d3}; the {len(fig3)} figures '
+            f'byte-identical; s9.tex = draft 3\'s + S3-C4 + S3-C5 (two hunks: lines 9 and 41) {s9f}')
+        ad3 = v9_aux(open(os.path.join(d3dir, 'logs', 'supplement.aux'), 'rb').read())
+        aux_b_eq = open(os.path.join(sdir, 'logs', 'supplement.aux'), 'rb').read() == \
+            open(os.path.join(d3dir, 'logs', 'supplement.aux'), 'rb').read()
+        ax = {x: [ad3.get(x), a9.get(x)] for x in sorted(set(a9) | set(ad3)) if a9.get(x) != ad3.get(x)}
+        _ok(not ax and len(a9) == len(ad3) == 47 and rec['pdf']['pages'] == d3rec['pdf']['pages'] == 34 and
+            [(m['kind'], m['number'], m['label']) for m in rec['map']] ==
+            [(m['kind'], m['number'], m['label']) for m in d3rec['map']],
+            f'Z3 (T3) the .aux against draft 3: {len(a9)} labels, every number and page equal {ax}; .aux byte-identical '
+            f'{aux_b_eq}; record map equal; {rec["pdf"]["pages"]} pages (draft 3 {d3rec["pdf"]["pages"]})')
+        ac = {n: txt.count('available capacity') for n, txt in list(t3.items()) + [('README.md', readme)] +
+              [(n, b.decode('utf-8')) for n, b in mem.items() if n.endswith('.csv')] if 'available capacity' in txt}
+        c4_reader = V9D3R2V_C4[1].replace('~', ' ').replace('--', '\u2013')
+        _ok(not ac and c4_reader == V9D3R2V_C4_AUTHOR and s9t.count(V9D3R2V_C4[1]) == 1,
+            f'Z4 wording: "available capacity" in no .tex, the README or any CSV {ac}; the S3-C4 sentence ("~" read as a '
+            f'space, "--" as an en dash) = the author\'s wording {c4_reader == V9D3R2V_C4_AUTHOR}, once in s9.tex')
+        cd3 = d3rec['compile']
+        _ok(all(c9[k] == cd3[k] for k in ('tectonic', 'command', 'SOURCE_DATE_EPOCH', 'exit_code')) and
+            'TECTONIC_CACHE_DIR' not in cd3 and not c9['warning_lines'] and not c9['overfull_pt'] and
+            not c9['undefined_references'],
+            f'Z5 compile as draft 3: {c9["tectonic"]}, {c9["command"]}, SOURCE_DATE_EPOCH {c9["SOURCE_DATE_EPOCH"]}; '
+            f'warnings {len(c9["warning_lines"])}, overfull {c9["overfull_pt"]}, undefined {c9["undefined_references"]}')
+        res['Z'] = {'zip_entries_differing_vs_draft3': zd, 'zip_sha256_equal_draft3': _sha(zb) == _sha(d3zb),
+                    'tex_equal_draft3': tex_d3, 's9_diff_vs_draft3': s9d, 'aux_changes_vs_draft3': ax,
+                    'aux_bytes_equal_draft3': aux_b_eq, 'available_capacity_hits': ac,
+                    'c4_reader_form': c4_reader, 'pages': [d3rec['pdf']['pages'], rec['pdf']['pages']]}
     # ---- negative controls, in memory only ---------------------------------------------------------------------------
     ctl = []
     t_c = s9t.replace(' ' + V9D3V_C1[1].strip(), '', 1)
     ctl.append({'control': 'Y8: the same-plan sentence (S3-C1) removed from s9.tex',
-                'caught_exactly': t_c != s9t and bool(v9d3_s9_fail(t_c, pmem['s9.tex'].decode('utf-8')))})
+                'caught_exactly': t_c != s9t and bool(s9fail(t_c))})
     t_c = s9t.replace('0.893 and 1.000 for', '1.000 for', 1)
     ctl.append({'control': 'Y8: one SoH caption number (0.893) removed',
-                'caught_exactly': t_c != s9t and any('S3-C2' in x for x in v9d3_s9_fail(t_c, pmem['s9.tex'].decode('utf-8')))})
+                'caught_exactly': t_c != s9t and any('S3-C2' in x for x in s9fail(t_c))})
     b_c = bytearray(mem[V9D3V_ADN7])
     b_c[-3] = ord('1') if b_c[-3] != ord('1') else ord('2')
     ctl.append({'control': 'Y2: the interaction CSV altered by one byte',
@@ -5351,6 +5470,16 @@ def main_v9_draft3(args):
                         op[:-len(V9D3V_FRONT_SENTENCE) - 1] + '\n', op + '\n', 1))})
     rd_c = readme.replace('as a positive magnitude', 'as a magnitude')
     ctl.append({'control': 'Y9: a data-note fact dropped from the README', 'caught_exactly': bool(readme_fail(rd_c))})
+    if rev == 2:    # three new controls (W-v9j)
+        t_c = s9t.replace(V9D3R2V_C4[1], V9D3R2V_C4[0], 1)
+        ctl.append({'control': 'Z: the old "(Section 4.2 of the article)" placement reinstated (the draft-3 sentence)',
+                    'caught_exactly': t_c != s9t and any('S3-C4' in x for x in s9fail(t_c))})
+        t_c = s9t.replace('of the available energy, which falls', 'of the available capacity, which falls', 1)
+        ctl.append({'control': 'Z: one "available capacity" reinstated',
+                    'caught_exactly': t_c != s9t and any('S3-C5' in x for x in s9fail(t_c))})
+        t_c = s9t.replace('On the representative summer day of 2030', 'On the typical summer day of 2030', 1)
+        ctl.append({'control': 'Z: the S3-C4 sentence altered by one word ("representative" -> "typical")',
+                    'caught_exactly': t_c != s9t and any('S3-C4' in x for x in s9fail(t_c))})
     _ok(all(c['caught_exactly'] for c in ctl), f'negative controls: {[(c["control"], c["caught_exactly"]) for c in ctl]}')
     res['controls'] = ctl
     # ---- guards -------------------------------------------------------------------------------------------------------
@@ -5408,14 +5537,21 @@ def main():
                     help=f'verify the supplement v9 DRAFT 3 (stage 3, task W-v9d) at Overleaf {V9D1_REV} against the '
                          f'committed draft 2 revision 4 (Y0-Y10 and seven negative controls); --supplement-dir defaults '
                          f'to {V9D3V_DIR}')
+    ap.add_argument('--v9-draft3-rev', type=int, choices=[1, 2], default=1,
+                    help=f'with --v9-draft3: 1 (default, task W-v9d) = draft 3; 2 = revision 2 (task W-v9j: Y0-Y10 '
+                         f'plus Z1-Z5 against the committed draft 3 and ten negative controls); --supplement-dir '
+                         f'defaults to {V9D3R2V_DIR}')
     args = ap.parse_args()
+    if '--v9-draft3-rev' in sys.argv and not args.v9_draft3:
+        _log('refused: --v9-draft3-rev needs --v9-draft3')
+        return 1
     if args.v9_draft3:
         if args.v8_draft or args.v8_draft2 or args.v8_draft3 or args.v8_draft4 or args.v8_final or args.v9_draft1 or \
                 args.v9_draft2 or '--v9-draft2-rev' in sys.argv:
             _log('refused: --v9-draft3 excludes every other mode')
             return 1
         if args.supplement_dir == os.path.join(MR, 'supplement'):
-            args.supplement_dir = V9D3V_DIR
+            args.supplement_dir = V9D3R2V_DIR if args.v9_draft3_rev == 2 else V9D3V_DIR
         return main_v9_draft3(args)
     global V8D_DRAFT, V8D_RECORD, V8D_STATUS, V8D_TERMS, V8D_RESULT
     if '--v9-draft2-rev' in sys.argv and not args.v9_draft2:

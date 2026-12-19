@@ -150,6 +150,12 @@ beside another copy of itself. Run it attached with both streams captured:
     supplement_v9_draft3_43f4a56_record.json (draft) naming draft 2 revision 4 as v9.predecessor_revision. Launch:
     /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u manuscript_review/gen_supplement.py \\
         --v9-draft3-at 43f4a56 > <evidence>/logs/gen_v9_draft3.stdout.log 2> <evidence>/logs/gen_v9_draft3.stderr.log
+    Revision 2 (P5.15 S56 W-v9j; author rulings of 2026-12-19 on draft 3): --v9-draft3-at 43f4a56 --v9-draft3-rev 2
+    on the results part results_v9d3r2 (supp6_results.py --v9-draft3 --v9-draft3-rev 2: s9.tex with the S3-C4 sentence
+    and the two S3-C5 replacements, every other file of results_v9d3 byte for byte), V_ASSEMBLY['9-draft3r2'], into
+    manuscript_review/supplement_v9_draft3r2_43f4a56/ (refused if it exists; or --out-dir, scratch); record
+    supplement_v9_draft3r2_43f4a56_record.json naming draft 3 (revision 1) as v9.predecessor_revision; s1-s8.tex and
+    supplement.tex checked equal to draft 3's, every CSV equal to draft 3's (none added). The default revision stays 1.
   ``--out-dir DIR --regenerate-version N`` (scratch only) writes version N (2 <= N < the latest committed version)
     again, with the committed record of N - 1 as its predecessor, exactly as its canonical run did: the byte-for-byte
     reproduction check of an earlier version (Sup-C2; the zip is compared with the committed one by the caller).
@@ -1990,18 +1996,49 @@ V_ASSEMBLY['9-draft3'] = dict(
         (V9D2R4_RECORD, r's[5-8]\.tex', 'v9 draft 3: s5-s8.tex byte-identical to draft 2 revision 4\'s')),
     csv_against_record=(V9D2R4_RECORD, (V9D3_ADN7, V9D3_TN)),
     tex_against_record=(V9D2R4_DIR, V9D2R4_RECORD, V9D3_FRONT_OLD, V9D3_FRONT_NEW))
+# revision 2 of draft 3 (P5.15 S56 W-v9j, --v9-draft3-rev 2; author rulings of 2026-12-19 on draft 3, TASKS.md
+# "Supplement v9 -- stage 3"): the same assembly on the results part results_v9d3r2 (supp6_results.py --v9-draft3
+# --v9-draft3-rev 2: the S3-C4 sentence and the two S3-C5 replacements in s9.tex; every other file of results_v9d3 byte
+# for byte), into manuscript_review/supplement_v9_draft3r2_43f4a56/ (refused if it exists). s1-s8.tex and supplement.tex
+# are checked equal to draft 3's (and, as in draft 3, s1-s4 to draft 1's, s5-s8 to revision 4's, supplement.tex to
+# revision 4's with the one opening edit); every CSV equal to draft 3's, none added (s9.tex is checked against draft 3 by
+# the results part and the verifier). The record names draft 3 (zip, PDF, record sha256, commit) as
+# v9.predecessor_revision. The default revision stays 1.
+V9D3R2_DIR = os.path.join(MR, 'supplement_v9_draft3r2_43f4a56')
+V9D3R2_RESULTS = os.path.join(MR, 'supplement_v9_build', 'parts', 'results_v9d3r2')
+V9D3_RECORD = os.path.join(V9D3_DIR, 'supplement_v9_draft3_43f4a56_record.json')
+V_ASSEMBLY['9-draft3r2'] = dict(
+    V_ASSEMBLY['9-draft3'],
+    part_dirs={'inputs': V9D1_INPUTS, 'results': V9D3R2_RESULTS},
+    parts={'inputs': 'inputs_v7', 'results': 'supplement_v9_build/parts/results_v9d3r2'},
+    stage='P5.15 S56 W-v9j: supplement v9 DRAFT 3 revision 2, stage 3, at Overleaf 43f4a56 (draft 3 with the author '
+          'rulings of 2026-12-19 on draft 3: the S3-C4 sentence on the representative summer day of 2030 and both '
+          '"available capacity" -> "available energy" (S3-C5) in s9.tex; S3-L1 kept; every number, class, D-identifier, '
+          'dataset, CSV, figure, table, label and every other text as in draft 3)',
+    name_tag='v9_draft3r2', record_name='supplement_v9_draft3r2_43f4a56_record.json',
+    csv_label='v9 draft 3 revision 2: CSVs against the v8 data package: S8_pairwise_comparisons.csv changed (as in '
+              'draft 2 revision 4), S5_centralized_cost_check.csv, S9_adn7_interaction_2030_summer.csv and '
+              'S9_tn_generation_2030_summer.csv added, none removed; every other CSV byte-identical',
+    same_files_as_record=V_ASSEMBLY['9-draft3']['same_files_as_record'] + (
+        (V9D3_RECORD, r's[1-8]\.tex|supplement\.tex',
+         'v9 draft 3 revision 2: s1-s8.tex and supplement.tex byte-identical to draft 3\'s'),),
+    csv_against_record=(V9D3_RECORD, ()))
 
 
 def main_v9_draft3(args):
     """The supplement v9 DRAFT 3 at Overleaf 43f4a56: main_v6 on inputs_v7 and the results part results_v9d3
     (supp6_results.py --v9-draft3); predecessor = supplement v8 (record, zip, PDF); draft 1 and draft 2 revision 4 named
     (their records, zips and PDFs committed and clean). --results-part DIR (scratch, with --out-dir only) assembles on a
-    results part built outside the repository. The output directory must not exist."""
+    results part built outside the repository. The output directory must not exist. --v9-draft3-rev 2 (task W-v9j):
+    revision 2 on results_v9d3r2 into supplement_v9_draft3r2_43f4a56/, draft 3 (revision 1) as the predecessor
+    revision."""
     if args.v8_draft or args.v8_draft_at or args.v8_rev is not None or args.v8_final_at or args.force_new_version or \
             args.regenerate_version is not None or args.v9_draft1_at or args.v9_draft2_at:
         raise SystemExit('refused: --v9-draft3-at excludes every --v8-* mode, --v9-draft1-at, --v9-draft2-at, '
                          '--force-new-version and --regenerate-version')
-    results = V9D3_RESULTS
+    rev = args.v9_draft3_rev
+    rev_results, rev_dir = (V9D3R2_RESULTS, V9D3R2_DIR) if rev == 2 else (V9D3_RESULTS, V9D3_DIR)
+    results = rev_results
     if args.out_dir:
         out_dir = os.path.abspath(args.out_dir)
         if out_dir == REPO or out_dir.startswith(REPO + os.sep):
@@ -2011,11 +2048,11 @@ def main_v9_draft3(args):
             results = os.path.abspath(args.results_part)
             if results == REPO or results.startswith(REPO + os.sep):
                 raise SystemExit('refused: --results-part must be outside the repository (a scratch part); the '
-                                 f'repository part is {V9D3_RESULTS}')
+                                 f'repository part is {rev_results}')
     else:
         if args.results_part:
             raise SystemExit('refused: --results-part needs --out-dir (scratch only)')
-        out_dir, canonical = os.path.join(REPO, V9D3_DIR), True
+        out_dir, canonical = os.path.join(REPO, rev_dir), True
         if os.environ.get('TECTONIC_CACHE_DIR'):
             raise SystemExit('refused: the canonical draft 3 compiles with the canonical Tectonic cache; unset '
                              'TECTONIC_CACHE_DIR')
@@ -2023,7 +2060,7 @@ def main_v9_draft3(args):
         _log(f'refused: {out_dir} exists; an existing draft is never overwritten')
         return 1
     if not os.path.isfile(os.path.join(REPO, results, 'provenance.json')):
-        _log(f'refused: no results part at {results} (supp6_results.py --v9-draft3 writes it)')
+        _log(f'refused: no results part at {results} (supp6_results.py --v9-draft3 [--v9-draft3-rev 2] writes it)')
         return 1
     recs = dict(_version_records())
     if max(recs) != 8:
@@ -2062,16 +2099,37 @@ def main_v9_draft3(args):
     if r.returncode or not r.stdout.strip().startswith(V9D3_REV):
         _log(f'refused: {V9D3_REV} is not a commit of the clone {MS_CLONE}')
         return 1
-    rprov = _json(os.path.join(results, 'provenance.json')).get('v9_draft3') or {}
+    prov_all = _json(os.path.join(results, 'provenance.json'))
+    rprov = prov_all.get('v9_draft3') or {}
     if rprov.get('task') != 'W-v9d':
         _log(f'refused: the results part {results} is not a draft-3 part (provenance v9_draft3 missing)')
         return 1
-    key = f'9-draft3@{V9D3_REV}'
-    V_ASSEMBLY[key] = dict(V_ASSEMBLY['9-draft3'], part_dirs={'inputs': V9D1_INPUTS, 'results': results}, v9_info={
+    r2prov = prov_all.get('v9_draft3r2') or {}
+    if (rev == 2) != bool(r2prov) or (rev == 2 and (r2prov.get('task'), r2prov.get('rev')) != ('W-v9j', 2)):
+        _log(f'refused: the results part {results} is not a revision-{rev} part of draft 3 (provenance v9_draft3r2 '
+             f'{"missing" if rev == 2 else "present"})')
+        return 1
+    if rev == 2:    # the predecessor revision: draft 3 (revision 1) as committed (its record, zip and PDF)
+        d3 = _json(V9D3_RECORD)
+        d3z, d3p = os.path.join(V9D3_DIR, d3['zip']['name']), os.path.join(V9D3_DIR, d3['pdf']['name'])
+        if not (_sha(d3z) == d3['zip']['sha256'] and _sha(d3p) == d3['pdf']['sha256'] and
+                all(_committed_clean(x) for x in (V9D3_RECORD, d3z, d3p, os.path.join(V9D3_DIR, V6_TEX))) and
+                (d3.get('v9') or {}).get('task') == 'W-v9d'):
+            _log('refused: the draft-3 zip / PDF / supplement.tex on disk differ from its record, or are not committed '
+                 'and clean')
+            return 1
+        pred_rev_r4 = pred_rev
+        pred_rev = {'draft': 3, 'rev': 1, 'dir': V9D3_DIR, 'record': V9D3_RECORD, 'record_sha256': _sha(V9D3_RECORD),
+                    'zip': d3['zip']['name'], 'zip_sha256': d3['zip']['sha256'], 'pdf': d3p,
+                    'pdf_sha256': d3['pdf']['sha256'], 'pdf_pages': d3['pdf']['pages'], 'results_part': V9D3_RESULTS,
+                    'commit': _git('log', '-1', '--format=%H', '--', V9D3_DIR)}
+    key = f'9-draft3@{V9D3_REV}' + ('' if rev == 1 else f'r{rev}')
+    V_ASSEMBLY[key] = dict(V_ASSEMBLY['9-draft3' if rev == 1 else '9-draft3r2'],
+                           part_dirs={'inputs': V9D1_INPUTS, 'results': results}, v9_info={
         'draft': 3, 'stage': 3, 'task': 'W-v9d', 'status': 'draft (nothing final)', 'manuscript_rev': V9D3_REV,
         'manuscript_commit_full': r.stdout.strip(), 'clone': MS_CLONE, 'predecessor': predecessor,
         'predecessor_revision': pred_rev,
-        'parts': {'inputs': V9D1_INPUTS, 'results': results}, 'results_part_scratch': results != V9D3_RESULTS,
+        'parts': {'inputs': V9D1_INPUTS, 'results': results}, 'results_part_scratch': results != rev_results,
         'draft_1': {'dir': V9D1_DIR, 'record': V9D1_RECORD, 'record_sha256': _sha(V9D1_RECORD),
                     'zip': d1['zip']['name'], 'zip_sha256': d1['zip']['sha256'], 'pdf_sha256': d1['pdf']['sha256']},
         'stage_3_order': rprov.get('order'),
@@ -2088,8 +2146,32 @@ def main_v9_draft3(args):
                   'package (loaded in the preamble since v6) \\captionsetup{font=small,skip=3pt} inside each grid',
         'unchanged_from_rev4': 'every number, class, D-identifier, table body (Tables S13-S17), figure asset, s1-s8.tex '
                                'and every CSV of revision 4'})
-    _log(f'v9 draft 3 at {V9D3_REV}: out_dir {out_dir} (canonical {canonical}); results part {results}; predecessor v8 '
-         f'{predecessor["zip"]}; predecessor revision draft 2 rev 4 {pred_rev["zip"]} (commit {pred_rev["commit"][:8]})')
+    if rev == 2:
+        V_ASSEMBLY[key]['v9_info'].update({
+            'rev': 2, 'task': 'W-v9j', 'draft_3_task': 'W-v9d', 'draft_2_rev4': pred_rev_r4,
+            'author_rulings_rev2': r2prov.get('author_rulings'),
+            'author_rulings_rev2_items': [
+                'S3-L1 accepted: the consecutive 2 x 2 grids kept at their current dimensions (layout unchanged)',
+                'S3-C4: the S9 sentence on the representative summer day of 2030 in the author\'s wording',
+                'S3-C5: both "available capacity" in s9.tex replaced with "available energy" (the figure legends)',
+                'stage 3 provisionally accepted pending the author\'s visual and editorial review of revision 2; '
+                'stage 3.5 held (not incorporated)'],
+            'text_source': f'draft 3 ({V9D3_DIR}) with the author rulings S3-C4 and S3-C5 on s9.tex; draft 3: '
+                           f'{V9D3_PROPOSAL} (sha256 {_sha(V9D3_PROPOSAL)}): s9.tex with the Planner corrections S3-C1 '
+                           'and S3-C2; the added sentence of opening-paragraph.tex; the S1-S8 text as in draft 2 '
+                           'revision 4',
+            's9_edits_rev2': (r2prov.get('s9_tex') or {}).get('edits'),
+            'dropped_caption_facts': (r2prov.get('s9_tex') or {}).get('dropped_caption_facts'),
+            'dropped_caption_facts_quote_updated': (r2prov.get('s9_tex') or {}).get('dropped_caption_facts_quote_updated'),
+            'unchanged_from_draft3': r2prov.get('unchanged_from_draft3')})
+    if rev == 1:
+        _log(f'v9 draft 3 at {V9D3_REV}: out_dir {out_dir} (canonical {canonical}); results part {results}; predecessor '
+             f'v8 {predecessor["zip"]}; predecessor revision draft 2 rev 4 {pred_rev["zip"]} (commit '
+             f'{pred_rev["commit"][:8]})')
+    else:
+        _log(f'v9 draft 3 rev {rev} at {V9D3_REV}: out_dir {out_dir} (canonical {canonical}); results part {results}; '
+             f'predecessor v8 {predecessor["zip"]}; predecessor revision draft 3 {pred_rev["zip"]} (commit '
+             f'{pred_rev["commit"][:8]})')
     return main_v6(out_dir, 9, predecessor, canonical, assembly=key)
 
 
@@ -3119,6 +3201,10 @@ def main():
                          f'{V9D3_DIR}/ (refused if it exists) or --out-dir (scratch); parts {V9D1_INPUTS} and '
                          f'{V9D3_RESULTS}; predecessor = the committed v8 record; predecessor revision = draft 2 '
                          f'revision 4')
+    ap.add_argument('--v9-draft3-rev', type=int, choices=[1, 2], default=1,
+                    help=f'with --v9-draft3-at: 1 (default, task W-v9d) = draft 3 as committed; 2 = revision 2 (task '
+                         f'W-v9j: the author rulings S3-C4 and S3-C5 on s9.tex) on {V9D3R2_RESULTS} into {V9D3R2_DIR}/ '
+                         f'(refused if it exists) or --out-dir; predecessor revision = draft 3')
     ap.add_argument('--results-part', metavar='DIR',
                     help='with --v9-draft2-at or --v9-draft3-at, and --out-dir only: a results part outside the '
                          'repository (scratch output of supp6_results.py --v9-draft2 / --v9-draft3 --out DIR) in place '
@@ -3128,6 +3214,8 @@ def main():
     if copies:
         _log(f'refused: another copy is running: {copies}')
         return 1
+    if '--v9-draft3-rev' in sys.argv and not args.v9_draft3_at:
+        raise SystemExit('refused: --v9-draft3-rev needs --v9-draft3-at')
     if args.v9_draft3_at:     # W-v9d: draft 3 (stage 3); --results-part with --out-dir only (checked there)
         if '--v9-draft2-rev' in sys.argv:
             raise SystemExit('refused: --v9-draft2-rev needs --v9-draft2-at')
