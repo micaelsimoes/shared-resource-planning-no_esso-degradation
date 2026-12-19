@@ -1,0 +1,28 @@
+--- proposal/s9.tex
++++ v9_draft3/s9.tex
+@@ -35,7 +35,6 @@
+ \label{fig:supp-unit-operation-winter}
+ \end{minipage}\end{figure}
+ 
+-\clearpage
+ \begingroup\setlength{\intextsep}{6pt}
+ \subsection*{Impact on Flexibility Procurement}
+ 
+@@ -125,7 +124,7 @@
+ 
+ With the investment held fixed, cycling and calendar aging reduce operating savings by 192.0~k\euro{} and the terminal credit by 155.2~k\euro{} relative to the case without aging (Table~\ref{tab:supp-aging-selected}). Since the investment cost is unchanged, these reductions together lower net savings by 65.6\,\%. Figure~\ref{fig:supp-soh-selected} shows the corresponding changes in state of health (SoH).
+ 
+-For both models with aging, operation was re-optimized when the terminal credit was excluded. Without aging, the credit is constant and can be subtracted from the net saving without changing the schedule. Table~\ref{tab:supp-aging-selected-pairs} reports the pairwise differences using the criteria of Section~\ref{sec:supp-pairs}.
++For both models with aging, operation was re-optimized when the terminal credit was excluded. Without aging, the credit is constant and can be subtracted from the net saving without changing the schedule. Table~\ref{tab:supp-aging-selected-pairs} reports the pairwise differences using the criteria of Section~\ref{sec:supp-pairs}. A comparison of the same plan under two settings is resolved when $|\Delta| > R + 3$~k\euro{}, $V \le R/4$ and the evaluation limits are met.
+ 
+ \begin{table}[htbp]
+ \centering
+@@ -179,7 +178,7 @@
+ \begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=0.8\textwidth]{fig_soh_selected_unit_n5.pdf}
+-\caption{SoH at installation and at the end of each subsequent planning period. The dash-dotted line marks the minimum admissible SoH of 0.70.}
++\caption{SoH at installation and at the end of each subsequent planning period, with the terminal credit included (E23, E72 and E71). The dash-dotted line marks the minimum admissible SoH of 0.70. At the end of the second planning period, the SoH is 0.774, 0.893 and 1.000 for cycling and calendar aging, cycling aging only and no aging, respectively. The net savings without terminal credit, 131.8, 229.5 and 323.3~k\euro{}, come from different evaluations (E54 and E73, re-optimized without the credit, and E71 with the constant credit subtracted). Table~\ref{tab:supp-aging-selected} compares the settings in detail.}
+ \label{fig:supp-soh-selected}
+ \end{figure}
+ 

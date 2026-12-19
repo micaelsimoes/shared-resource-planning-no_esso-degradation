@@ -1,0 +1,241 @@
+--- v9_draft2r4/s9.tex
++++ v9_draft3/s9.tex
+@@ -1,80 +1,85 @@
+-\section{Selected plan: operation, savings and aging}
++\section{Operation and Economic Performance of the Selected Plan}
+ \providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+ \label{sec:supp-selected-plan}
+ 
+-This section gives the material behind the results of the paper on the operation of the selected plan, where its savings arise and its aging (Shared ESS Investment Plan and Effect of Battery Degradation), and the price level 0.75$\times$ of the sensitivity analysis. Savings are reported as in the paper: the net saving of a plan is $F(\boldsymbol{0}) - F(\boldsymbol{x})$, the negative of $\Delta F$ against no storage in Sections~\ref{sec:supp-screening}--\ref{sec:supp-pairs}. All results are expected-profile evaluations at the base flexibility prices (1$\times$) after 300 coordination cycles; the selected plan is 1~MVA/4~MWh at node~5, installed in 2030.
+-
+-\subsection*{Operation of the selected unit}
+-
+-Figures~\ref{fig:supp-unit-operation-spring}--\ref{fig:supp-unit-operation-winter} show the stored energy and the net active power of the selected unit on the four representative days of 2030 and 2035 (the paper shows the summer and winter days). Each day starts and ends at 50\,\% of the available energy of its planning period.
+-
+-\begin{figure}[htbp]
+-\centering
+-\includegraphics[width=0.8\textwidth]{fig_b1_unit_operation_Spring.pdf}
+-\caption{Stored energy (top) and net active power (bottom, positive when charging) of the selected unit on the spring representative day of 2030 and 2035. Dashed lines mark 10\,\% and 90\,\% of the available energy of each planning period (3.51~MWh in 2030--2034 and 3.10~MWh in 2035--2039).}
++The selected plan installs a 1~MVA/4~MWh shared ESS at node~5 in 2030. The results below use expected profiles and 300 coordination cycles. Flexibility prices are at their base level except in the final comparison of four fixed plans at $0.75\times$ the base prices. Net saving is $F(\boldsymbol{0})-F(\boldsymbol{x})$, so a positive saving corresponds to a negative cost difference in Section~\ref{sec:supp-pairs}.
++
++\subsection*{Operation of the Shared ESS}
++
++Figures~\ref{fig:supp-unit-operation-spring}--\ref{fig:supp-unit-operation-winter} extend the summer and winter results in Section~4.2 of the article to all four seasons. Each representative day starts and ends at 50\,\% of the available capacity, which falls from 3.51~MWh in 2030--2034 to 3.10~MWh in 2035--2039. Dashed lines mark 10\,\% and 90\,\% of available capacity. Positive power denotes charging.
++
++\begin{figure}[!htbp]\captionsetup{font=small,skip=3pt}\centering\begin{minipage}[t]{0.45\textwidth}
++\centering
++\includegraphics[width=\linewidth]{fig_b1_unit_operation_Spring.pdf}
++\caption{Stored energy and net power in spring (2030 and 2035).}
+ \label{fig:supp-unit-operation-spring}
+-\end{figure}
+-
+-\begin{figure}[htbp]
+-\centering
+-\includegraphics[width=0.8\textwidth]{fig_b1_unit_operation_Summer.pdf}
+-\caption{Stored energy (top) and net active power (bottom, positive when charging) of the selected unit on the summer representative day of 2030 and 2035. Dashed lines mark 10\,\% and 90\,\% of the available energy of each planning period (3.51~MWh in 2030--2034 and 3.10~MWh in 2035--2039).}
++\end{minipage}\hspace{0.025\textwidth}%
++%
++\begin{minipage}[t]{0.45\textwidth}
++\centering
++\includegraphics[width=\linewidth]{fig_b1_unit_operation_Summer.pdf}
++\caption{Stored energy and net power in summer (2030 and 2035).}
+ \label{fig:supp-unit-operation-summer}
+-\end{figure}
+-
+-\begin{figure}[htbp]
+-\centering
+-\includegraphics[width=0.8\textwidth]{fig_b1_unit_operation_Autumn.pdf}
+-\caption{Stored energy (top) and net active power (bottom, positive when charging) of the selected unit on the autumn representative day of 2030 and 2035. Dashed lines mark 10\,\% and 90\,\% of the available energy of each planning period (3.51~MWh in 2030--2034 and 3.10~MWh in 2035--2039).}
++\end{minipage}\par\smallskip
++\begin{minipage}[t]{0.45\textwidth}
++\centering
++\includegraphics[width=\linewidth]{fig_b1_unit_operation_Autumn.pdf}
++\caption{Stored energy and net power in autumn (2030 and 2035).}
+ \label{fig:supp-unit-operation-autumn}
+-\end{figure}
+-
+-\begin{figure}[htbp]
+-\centering
+-\includegraphics[width=0.8\textwidth]{fig_b1_unit_operation_Winter.pdf}
+-\caption{Stored energy (top) and net active power (bottom, positive when charging) of the selected unit on the winter representative day of 2030 and 2035. Dashed lines mark 10\,\% and 90\,\% of the available energy of each planning period (3.51~MWh in 2030--2034 and 3.10~MWh in 2035--2039).}
++\end{minipage}\hspace{0.025\textwidth}%
++%
++\begin{minipage}[t]{0.45\textwidth}
++\centering
++\includegraphics[width=\linewidth]{fig_b1_unit_operation_Winter.pdf}
++\caption{Stored energy and net power in winter (2030 and 2035).}
+ \label{fig:supp-unit-operation-winter}
+-\end{figure}
+-
+-\subsection*{Displaced flexibility}
+-
+-Figures~\ref{fig:supp-displaced-spring}--\ref{fig:supp-displaced-winter} show the downward active-power flexibility procured in the three ADNs on the representative days of 2035 without storage and with the selected unit. Each figure compares two separately coordinated solutions, so the hourly differences are not individually resolved. The daily totals displaced by the unit are more than ten times the largest daily difference between the two solutions in 2025, before the unit is installed (0.06~MWh); this is an empirical scale, not a resolution: only the plan-level comparison carries the resolution $R$, and the daily totals are a decomposition of it.
+-
+-\begin{figure}[htbp]
+-\centering
+-\includegraphics[width=0.8\textwidth]{fig_b2_displaced_flexibility_total_Spring.pdf}
+-\caption{Downward active-power flexibility procured hourly in the three ADNs (nodes~5, 7 and~9, summed) on the spring representative day of 2035, without storage and with the selected unit (top), and the flexibility displaced by the unit (bottom). The figure compares two separately coordinated solutions, so the hourly differences are not individually resolved. The unit displaces 1.87~MWh of downward flexibility on this day.}
++\end{minipage}\end{figure}
++
++\begingroup\setlength{\intextsep}{6pt}
++\subsection*{Impact on Flexibility Procurement}
++
++On the summer day of 2030, the unit discharges at approximately 1~MW during both 07:00--08:00 and 20:00--21:00 (Section~4.2 of the article). In the morning, conventional TN generation falls by 0.65~MW compared with operation without storage. In the evening, all three conventional generators are at their lower limits in both evaluations. Imports into the ADN at node~7 rise by 1.01~MW and downward flexibility activation falls by 1.00~MW. The accompanying data archive provides the hourly series for the ADN at node~7 and the corresponding changes in conventional generation.
++
++Figures~\ref{fig:supp-displaced-spring}--\ref{fig:supp-displaced-winter} compare aggregate downward flexibility across the three ADNs in 2035. The lower panels show activation without storage minus activation with storage. Positive values indicate a reduction. The daily reduction ranges from 0.97~MWh in autumn to 5.45~MWh in winter. For context, the largest absolute daily difference in 2025, before installation, was 0.06~MWh. The numerical resolution criterion applies to the plan comparison as a whole. Individual hourly changes describe the two coordinated solutions.
++
++\begin{figure}[!htbp]\captionsetup{font=small,skip=3pt}\centering\begin{minipage}[t]{0.45\textwidth}
++\centering
++\includegraphics[width=\linewidth]{fig_b2_displaced_flexibility_total_Spring.pdf}
++\caption{Downward flexibility in spring 2035. Daily reduction of 1.87~MWh.}
+ \label{fig:supp-displaced-spring}
+-\end{figure}
+-
+-\begin{figure}[htbp]
+-\centering
+-\includegraphics[width=0.8\textwidth]{fig_b2_displaced_flexibility_total_Summer.pdf}
+-\caption{Downward active-power flexibility procured hourly in the three ADNs (nodes~5, 7 and~9, summed) on the summer representative day of 2035, without storage and with the selected unit (top), and the flexibility displaced by the unit (bottom). The figure compares two separately coordinated solutions, so the hourly differences are not individually resolved. The unit displaces 2.51~MWh of downward flexibility on this day.}
++\end{minipage}\hspace{0.025\textwidth}%
++%
++\begin{minipage}[t]{0.45\textwidth}
++\centering
++\includegraphics[width=\linewidth]{fig_b2_displaced_flexibility_total_Summer.pdf}
++\caption{Downward flexibility in summer 2035. Daily reduction of 2.51~MWh.}
+ \label{fig:supp-displaced-summer}
+-\end{figure}
+-
+-\begin{figure}[htbp]
+-\centering
+-\includegraphics[width=0.8\textwidth]{fig_b2_displaced_flexibility_total_Autumn.pdf}
+-\caption{Downward active-power flexibility procured hourly in the three ADNs (nodes~5, 7 and~9, summed) on the autumn representative day of 2035, without storage and with the selected unit (top), and the flexibility displaced by the unit (bottom). The figure compares two separately coordinated solutions, so the hourly differences are not individually resolved. The unit displaces 0.97~MWh of downward flexibility on this day.}
++\end{minipage}\par\smallskip
++\begin{minipage}[t]{0.45\textwidth}
++\centering
++\includegraphics[width=\linewidth]{fig_b2_displaced_flexibility_total_Autumn.pdf}
++\caption{Downward flexibility in autumn 2035. Daily reduction of 0.97~MWh.}
+ \label{fig:supp-displaced-autumn}
+-\end{figure}
+-
+-\begin{figure}[htbp]
+-\centering
+-\includegraphics[width=0.8\textwidth]{fig_b2_displaced_flexibility_total_Winter.pdf}
+-\caption{Downward active-power flexibility procured hourly in the three ADNs (nodes~5, 7 and~9, summed) on the winter representative day of 2035, without storage and with the selected unit (top), and the flexibility displaced by the unit (bottom). The figure compares two separately coordinated solutions, so the hourly differences are not individually resolved. The unit displaces 5.45~MWh of downward flexibility on this day.}
++\end{minipage}\hspace{0.025\textwidth}%
++%
++\begin{minipage}[t]{0.45\textwidth}
++\centering
++\includegraphics[width=\linewidth]{fig_b2_displaced_flexibility_total_Winter.pdf}
++\caption{Downward flexibility in winter 2035. Daily reduction of 5.45~MWh.}
+ \label{fig:supp-displaced-winter}
+-\end{figure}
+-
+-\subsection*{Where the savings arise}
+-
+-Table~\ref{tab:supp-savings-period-season} divides the avoided DN flexibility cost and the avoided TN generation cost of the selected plan against no storage by planning period and season, and Table~\ref{tab:supp-savings-network} the avoided DN flexibility cost by network. Their totals are the components of the comparison of the selected plan with no storage in Table~\ref{tab:supp-pairs}.
+-
+-\begin{table}[htbp]
+-\centering
+-\caption{Avoided DN flexibility cost and avoided TN generation cost of the selected plan against no storage, by planning period and season (k\euro{} of total discounted planning cost, 2\,\%). Cells sum to the totals before rounding; individual cells are not separately resolved ($R = 10$~k\euro{}).}
++\end{minipage}\end{figure}
++
++\clearpage
++\endgroup
++\subsection*{Distribution of Operating Savings}
++
++Of the 1\,076.0~k\euro{} in discounted operating savings, 845.4~k\euro{} comes from lower DN flexibility costs and 230.6~k\euro{} from lower TN generation costs (Table~\ref{tab:supp-savings-period-season}). The ADNs at nodes~7 and~9 together account for 61.8\,\% of the flexibility savings (Table~\ref{tab:supp-savings-network}). The small differences in 2025--2029 precede installation and reflect differences between the two numerical solutions.
++
++Both tables use costs without storage minus costs with storage, discounted at 2\,\%. Negative entries indicate higher costs with storage. Totals are calculated before rounding. Individual entries are outside the scope of the plan-level resolution test.
++
++\begin{table}[htbp]
++\centering
++\caption{Avoided DN flexibility and TN generation costs by planning period and season (k\euro{}).}
+ \label{tab:supp-savings-period-season}
+ \scriptsize
+ \setlength{\tabcolsep}{4pt}
+@@ -98,7 +103,7 @@
+ 
+ \begin{table}[htbp]
+ \centering
+-\caption{Avoided DN flexibility cost of the selected plan against no storage by network and planning period (k\euro{}). The unit is connected at node~5. Cells sum to the totals before rounding; individual cells are not separately resolved ($R = 10$~k\euro{}).}
++\caption{Avoided flexibility costs by ADN and planning period (k\euro{}). The shared ESS is connected at node~5.}
+ \label{tab:supp-savings-network}
+ \scriptsize
+ \setlength{\tabcolsep}{4pt}
+@@ -114,13 +119,16 @@
+ \end{tabular}
+ \end{table}
+ 
+-\subsection*{Selected plan under the three aging settings}
+-
+-Table~\ref{tab:supp-aging-selected} gives the evaluations of the selected plan under the three aging settings of the paper and Table~\ref{tab:supp-aging-selected-pairs} the differences between them, with the numerical variation $V$ of each pair; Figure~\ref{fig:supp-soh-selected} shows the state of health of the unit. The net saving without terminal credit is that of the evaluations re-optimized without the credit for cycling aging only and for cycling and calendar aging; without aging the credit is constant, so the value follows from the same evaluation. A comparison of the same plan under two settings is resolved when $|\Delta| > R + 3$~k\euro{}, $V \le R/4$ and the evaluation limits are met.
+-
+-\begin{table}[htbp]
+-\centering
+-\caption{Selected plan under the three aging settings: savings against no storage (k\euro{} of total discounted planning cost, 2\,\%), utilization and state of health. E-numbers: rows of Table~\ref{tab:supp-record-costs}. Per-period values: 2030--2034 / 2035--2039.}
++\clearpage
++\subsection*{Impact of Battery Degradation}
++
++With the investment held fixed, cycling and calendar aging reduce operating savings by 192.0~k\euro{} and the terminal credit by 155.2~k\euro{} relative to the case without aging (Table~\ref{tab:supp-aging-selected}). Since the investment cost is unchanged, these reductions together lower net savings by 65.6\,\%. Figure~\ref{fig:supp-soh-selected} shows the corresponding changes in state of health (SoH).
++
++For both models with aging, operation was re-optimized when the terminal credit was excluded. Without aging, the credit is constant and can be subtracted from the net saving without changing the schedule. Table~\ref{tab:supp-aging-selected-pairs} reports the pairwise differences using the criteria of Section~\ref{sec:supp-pairs}. A comparison of the same plan under two settings is resolved when $|\Delta| > R + 3$~k\euro{}, $V \le R/4$ and the evaluation limits are met.
++
++\begin{table}[htbp]
++\centering
++\caption{Savings relative to no storage (k\euro{}, discounted at 2\,\%), utilization and SoH. Evaluation identifiers refer to Table~\ref{tab:supp-record-costs}. Paired values refer to 2030--2034 and 2035--2039, respectively.}
+ \label{tab:supp-aging-selected}
+ \scriptsize
+ \setlength{\tabcolsep}{4pt}
+@@ -148,7 +156,7 @@
+ 
+ \begin{table}[htbp]
+ \centering
+-\caption{Selected plan: differences between the aging settings (first minus second, k\euro{}), as a share of the operating savings without aging where the paper states it so, with $V$ of each pair and its class. Rows: Table~\ref{tab:supp-record-costs}. For evaluations re-optimized without the terminal credit, $\nu$ and $V$ are those of $F = I + Q - C^{\text{Salvage}}$, the convention of the classifier of record.}
++\caption{Differences in savings (first evaluation minus second). Percentages use operating savings without aging as the denominator. The calculation of $V$ retains the terminal credit even for runs optimized without it.}
+ \label{tab:supp-aging-selected-pairs}
+ \scriptsize
+ \setlength{\tabcolsep}{3pt}
+@@ -165,21 +173,23 @@
+ \bottomrule
+ \end{tabular}
+ \end{table}
+-
+-\begin{figure}[htbp]
++\clearpage
++
++\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=0.8\textwidth]{fig_soh_selected_unit_n5.pdf}
+-\caption{SoH of the selected unit at installation and at the end of each planning period under the three aging settings of the paper. The dash-dotted line marks the minimum SoH of 0.70. At the end of the second planning period the SoH is 0.774, 0.893, 1.000 (cycling and calendar aging, cycling aging only, no aging), and the net saving without terminal credit is 131.8, 229.5, 323.3~k\euro{}.}
++\caption{SoH at installation and at the end of each subsequent planning period, with the terminal credit included (E23, E72 and E71). The dash-dotted line marks the minimum admissible SoH of 0.70. At the end of the second planning period, the SoH is 0.774, 0.893 and 1.000 for cycling and calendar aging, cycling aging only and no aging, respectively. The net savings without terminal credit, 131.8, 229.5 and 323.3~k\euro{}, come from different evaluations (E54 and E73, re-optimized without the credit, and E71 with the constant credit subtracted). Table~\ref{tab:supp-aging-selected} compares the settings in detail.}
+ \label{fig:supp-soh-selected}
+ \end{figure}
+ 
+-\subsection*{Price level 0.75$\times$}
+-
+-The paper reports the four fixed plans at 0.75$\times$ the base flexibility prices (sensitivity summary and the price-level table of its appendix). Table~\ref{tab:supp-075} gives their net savings with the rows of Table~\ref{tab:supp-pairs} that hold the comparisons, operands and numerical terms.
+-
+-\begin{table}[htbp]
+-\centering
+-\caption{Net saving of the four fixed plans at 0.75$\times$ the base flexibility prices (k\euro{}; negative: a cost increase), with the row of Table~\ref{tab:supp-pairs}.}
++
++\subsection*{Investment Performance at Reduced Flexibility Prices}
++
++At $0.75\times$ the base flexibility prices, all four fixed plans cost more than operation without storage (Table~\ref{tab:supp-075}). For the plan selected at base prices, the net saving changes from $-49.6$~k\euro{} at $0.75\times$ to $182.4$~k\euro{} at $1\times$. These evaluations establish a change in sign between the two tested price levels. The investment search was not repeated at $0.75\times$.
++
++\begin{table}[htbp]
++\centering
++\caption{Net savings at $0.75\times$ the base flexibility prices (k\euro{}). The last column identifies the comparison in Table~\ref{tab:supp-pairs}.}
+ \label{tab:supp-075}
+ \scriptsize
+ \setlength{\tabcolsep}{4pt}
+--- v9_draft2r4/supplement.tex
++++ v9_draft3/supplement.tex
+@@ -19,7 +19,7 @@
+ \begin{document}
+ \maketitle
+ 
+-Sections~\ref{sec:supp-s1}--\ref{sec:supp-s3} describe the market and network data used to evaluate shared battery storage in the 108-bus test system. Section~\ref{sec:supp-s4} gives the numerical settings. Sections~\ref{sec:supp-benchmark}--\ref{sec:supp-pairs} document the coordination benchmark, investment screening, operational evaluations and comparisons between plans. Section~\ref{sec:supp-selected-plan} examines how the selected battery operates, where the savings arise and how aging affects its economic value.
++Sections~\ref{sec:supp-s1}--\ref{sec:supp-s3} describe the market and network data used to evaluate shared battery storage in the 108-bus test system. Section~\ref{sec:supp-s4} gives the numerical settings. Sections~\ref{sec:supp-benchmark}--\ref{sec:supp-pairs} document the coordination benchmark, investment screening, operational evaluations and comparisons between plans. Section~\ref{sec:supp-selected-plan} examines how the selected battery operates, where the savings arise and how aging affects its economic value. It also compares four fixed investment plans at $0.75\times$ the base flexibility prices.
+ 
+ The accompanying archive contains the input profiles and numerical results in CSV format, a data dictionary and a SHA-256 inventory. The prefix~S identifies sections, tables and figures in this supplement. References without this prefix refer to the main article.
+ 
