@@ -1037,5 +1037,10 @@ Planner pre-review (facts checked against records): morning −0.65 MW TN genera
 **Predictions (draft 3 rev 2, recorded before the run):** T1 every archive member except the PDF-independent build files is byte-identical to draft 3 (all CSVs, figures, README); T2 the PDF text differs from draft 3 only in the two S9 sentences; T3 all 47 `.aux` label numbers and pages equal draft 3; 34 pages; T4 v2–v8, v8 drafts 1–4, v9 draft 1, draft 2 revs 1–4 and draft 3 reproduce byte for byte.
 - [x] W-v9j — draft 3 rev 2: `ca2e10b0` writers, `6f686b23` part `results_v9d3r2/`, `8bb86797` draft `supplement_v9_draft3r2_43f4a56/` (zip 072b4cae = draft 3, PDF 2fb131cd, 34 pp); T1–T4 held; 10/10 controls
 - [x] Planner review (hashes, s9 diff, aux cmp, preview p. 29) → `P5_15_S56_SUPPLEMENT_V9_STAGE3_REV2_REPORT.md` → push
-- [ ] **← ACTIVE: STOP — author's visual and editorial review of draft 3 rev 2**; stage 3.5 held until then
+- [x] Author (2026-12-19): **draft 3 rev 2 accepted** after independent visual and editorial review — approved baseline (`supplement_v9_draft3r2_43f4a56/`, PDF 2fb131cd, zip 072b4cae, commit 8bb86797)
+
+## Supplement v9 — stage 3.5: reproducibility of the 17 comparisons (author order 2026-12-19) — zero solves
+Order: use the agreed S8 reproducibility proposal; **confirm it is in Git before implementation, else report back**. Preserve all numbers, classes, identifiers, manuscript references and numbering. Report the added files and fields, the independent reconstruction of all 100 comparisons, and remaining limitations.
+- [x] Proposal availability check (Planner, after `git fetch origin`): **not in Git.** origin/feature/derivative-free-planning = local HEAD (no new commits); no other remote ref updated since 2026-09-08; `manuscript_review/supplement_v9_proposals/` holds only the S1–S4, S5–S8 and S9 ZIPs; no untracked proposal file in the working tree
+- [ ] **← ACTIVE: STOP — awaiting the author's commit of the stage-3.5 proposal**
 - [ ] Stage 3.5 (after stage 3): author's Git proposal for the 17 comparisons
