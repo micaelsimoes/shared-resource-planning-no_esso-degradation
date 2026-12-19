@@ -2,7 +2,7 @@
 
 The author's order of 2026-12-19 accepted Stage 2 conditionally on revision 4: the three wording corrections, the D58–D60 text "(comparison of the plans in Table C.1)", the numbering sentence in the S8 introduction and the README, `v7_no` removed from the reader-facing CSV, and the S16 caption deferred to Stage 3. On success: commit, push and report, then proceed to Stage 3.
 
-Predictions H1–H5 were recorded in `d5ff73b7` before the run. **All held, and no unexpected discrepancy arose, so the conditions are met and revision 4 is pushed.**
+Predictions H1–H5 were recorded in `d5ff73b7` before the run. **All held, and no unexpected discrepancy arose, so the conditions are met.** The Planner's push failed: no GitHub credentials are available in this session (`could not read Username for 'https://github.com'`). The push is with the author.
 
 **Final Stage 2 draft:** `manuscript_review/supplement_v9_draft2r4_43f4a56/`
 
@@ -22,7 +22,7 @@ None for Stage 2. Two internal-only leftovers are recorded for the final reprodu
 
 ## Blocked on the author
 
-Nothing. Stage 3 starts now under the agreed instructions.
+- **Push.** The branch is 6 commits ahead of origin (`d5ff73b7` … this report's correction commit). Origin has nothing new, so a plain push suffices: `git push origin feature/derivative-free-planning`. Stage 3 work proceeds locally meanwhile.
 
 ## Changed
 
@@ -30,7 +30,7 @@ Nothing. Stage 3 starts now under the agreed instructions.
 - `c7e78f24`: writers, with `--v9-draft2-rev 4` explicit and the default unchanged at 2.
 - `37322e78`: results part `supplement_v9_build/parts/results_v9d2r4/`.
 - `e6512a5c`: draft and evidence.
-- The commit carrying this report also carries the saved Worker report, TASKS.md and REVISION_CONTEXT.md. **Pushed** to origin/feature/derivative-free-planning.
+- The commit carrying this report also carries the saved Worker report, TASKS.md and REVISION_CONTEXT.md. Not pushed: the push needs the author's credentials.
 
 **Against revision 3** (Planner check, archives unzipped):
 - Only `README.md`, `S8_pairwise_comparisons.csv` and `SHA256SUMS.txt` differ.
