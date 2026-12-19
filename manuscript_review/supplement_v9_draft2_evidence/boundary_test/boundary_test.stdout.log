@@ -1,0 +1,20 @@
+supp6_results /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/manuscript_review/supp6_results.py sha256 78bafe746cf43000f73e5169e2e95724ff1756ce83be71090cc7b484be38e9d5; R 10000.0, BAND 3000.0; D44 path source lines present verbatim: True
+exactly R + 3 kEUR                                         d   +13000.00 V   100.00 lim True  | v9_step_class unresolved | band_class unresolved | d44_path unresolved | v8_step_class (historical) resolved
+exactly R + 3 kEUR                                         d   -13000.00 V   100.00 lim True  | v9_step_class unresolved | band_class unresolved | d44_path unresolved | v8_step_class (historical) resolved
+just above R + 3 kEUR                                      d   +13000.01 V   100.00 lim True  | v9_step_class resolved | band_class worse | d44_path resolved | v8_step_class (historical) resolved
+just above R + 3 kEUR                                      d   -13000.01 V   100.00 lim True  | v9_step_class resolved | band_class improvement | d44_path resolved | v8_step_class (historical) resolved
+just below R + 3 kEUR                                      d   +12999.99 V   100.00 lim True  | v9_step_class unresolved | band_class unresolved | d44_path unresolved | v8_step_class (historical) unresolved
+just below R + 3 kEUR                                      d   -12999.99 V   100.00 lim True  | v9_step_class unresolved | band_class unresolved | d44_path unresolved | v8_step_class (historical) unresolved
+exactly R - 3 kEUR                                         d    +7000.00 V   100.00 lim True  | v9_step_class unresolved | band_class unresolved | d44_path unresolved | v8_step_class (historical) unresolved
+exactly R - 3 kEUR                                         d    -7000.00 V   100.00 lim True  | v9_step_class unresolved | band_class unresolved | d44_path unresolved | v8_step_class (historical) unresolved
+just below R - 3 kEUR                                      d    +6999.99 V   100.00 lim True  | v9_step_class indistinguishable | band_class indistinguishable | d44_path indistinguishable | v8_step_class (historical) indistinguishable
+just below R - 3 kEUR                                      d    -6999.99 V   100.00 lim True  | v9_step_class indistinguishable | band_class indistinguishable | d44_path indistinguishable | v8_step_class (historical) indistinguishable
+V > R/4 at 14 kEUR (frozen classifier withholds)           d   +14000.00 V  2500.01 lim True  | v9_step_class unresolved | band_class worse | d44_path unresolved | v8_step_class (historical) unresolved
+V > R/4 at 14 kEUR (frozen classifier withholds)           d   -14000.00 V  2500.01 lim True  | v9_step_class unresolved | band_class improvement | d44_path unresolved | v8_step_class (historical) unresolved
+limits not met at 14 kEUR (frozen classifier withholds)    d   +14000.00 V   100.00 lim False | v9_step_class unresolved | band_class worse | d44_path unresolved | v8_step_class (historical) unresolved
+limits not met at 14 kEUR (frozen classifier withholds)    d   -14000.00 V   100.00 lim False | v9_step_class unresolved | band_class improvement | d44_path unresolved | v8_step_class (historical) unresolved
+V = R/4 exactly at 14 kEUR                                 d   +14000.00 V  2500.00 lim True  | v9_step_class resolved | band_class worse | d44_path resolved | v8_step_class (historical) resolved
+V = R/4 exactly at 14 kEUR                                 d   -14000.00 V  2500.00 lim True  | v9_step_class resolved | band_class improvement | d44_path resolved | v8_step_class (historical) resolved
+historical v8_step_class at |d| = 13 000: +13000 -> resolved, -13000 -> resolved (the recorded v8 behaviour, >=; v9 reporting uses v9_step_class, strict)
+guard {'permitted_solve': 0, 'permitted_exec': 0, 'blocked_solve': 0, 'blocked_exec': 0}; pickle {'load': 0, 'loads': 0}; failures []; wrote manuscript_review/supplement_v9_draft2_evidence/boundary_test/boundary_test.json
+VERDICT: PASS

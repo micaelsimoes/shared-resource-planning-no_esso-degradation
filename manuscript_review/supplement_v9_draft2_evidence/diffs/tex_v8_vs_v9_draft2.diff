@@ -1,0 +1,444 @@
+--- v8/s1.tex
++++ v9_draft2/s1.tex
+@@ -1,11 +1,11 @@
+-\section{Market prices}
++\section{Market Prices and Scenario Generation}
+ \label{sec:supp-s1}
+ 
+-Wholesale energy prices were obtained from the Portuguese TSO platform. Flexibility procurement prices are based on profiles from the ATTEST project repository, scaled to the base level of the case study (1$\times$). For each price and each of the four seasonal representative days, three base profiles of 24 hourly prices for 2025 are used.
++Wholesale energy prices were obtained from the Portuguese transmission system operator's platform. Prices for downward demand flexibility were derived from the ATTEST project profiles, scaled to the base level of the case study (1$\times$). Figures~\ref{fig:supp-energy-prices} and~\ref{fig:supp-flexibility-prices} show the three market scenarios and their expected hourly prices for each representative day in 2025.
+ 
+-Market scenarios are generated from these base profiles separately for each price and season. A Gaussian copula with Gaussian kernel-density marginals (bandwidth factor 0.10) is fitted to the standardized base profiles, and 100 synthetic daily profiles are sampled with a fixed random seed. For each representative year and day, three of these profiles are drawn as the market scenarios, each with probability 1/3, and multiplied by the annual growth factors from 2025, 2.50\% for wholesale prices and 2.00\% for flexibility prices. TN conventional generation is priced at the wholesale energy price of each scenario.
++For each price series and season, a Gaussian copula with Gaussian kernel density marginals (bandwidth factor 0.10) was fitted to three standardized 24-hour profiles. Each fitted model generated 100 synthetic daily profiles using a fixed random seed. For each representative year and day, three profiles were drawn separately for each price series and paired by index to form three equally probable market scenarios. The annual growth rates relative to 2025 were 2.50\% for wholesale prices and 2.00\% for flexibility prices. Conventional generation in the transmission network (TN) was valued at the corresponding hourly wholesale price.
+ 
+-The expected profiles used in the planning search are the probability-weighted means of the three market scenarios for each representative year, day and hour. Figures~\ref{fig:supp-energy-prices} and~\ref{fig:supp-flexibility-prices} show the 2025 scenarios and expected profiles. The flexibility prices shown are the base prices of the case study (1$\times$). The other price levels (0.5$\times$, 0.75$\times$ and 1.5$\times$) scale the base prices uniformly over all hours, days and years; wholesale energy prices are not scaled. The base profiles, the growth rates and the scenario and expected profiles of all representative years are provided as CSV files accompanying this supplement.
++The investment search used the probability-weighted mean price in each hour. The flexibility prices in Figure~\ref{fig:supp-flexibility-prices} define the base case ($1\times$). The alternative price levels ($0.5\times$, $0.75\times$ and $1.5\times$) scale the base flexibility prices uniformly across all hours, days and years, leaving wholesale prices unchanged. The archive provides the base profiles, annual growth rates, scenario prices and expected prices for all representative years.
+ 
+ \begin{figure}[htbp]
+ \centering
+--- v8/s2.tex
++++ v9_draft2/s2.tex
+@@ -1,7 +1,7 @@
+-\section{Transmission network}
++\section{Transmission Network Data}
+ \label{sec:supp-s2}
+ 
+-The TN is the IEEE 9-bus system. Table~\ref{tab:supp-tn-generators} lists its generators: three conventional generators, priced at the wholesale energy price of each scenario, and six RES generators whose installed capacity changes between representative years.
++Table~\ref{tab:supp-tn-generators} lists the three conventional generators and six renewable generators in the IEEE 9-bus TN. The installed capacities of the wind and solar photovoltaic (PV) generators vary across planning periods.
+ 
+ \begin{table}[htbp]
+ \centering
+@@ -26,9 +26,9 @@
+ \end{tabular}
+ \end{table}
+ 
+-For each technology and season, the data provide three base profiles of available generation per unit of installed capacity. Operation scenarios are generated as for the market prices, with a Gaussian copula with kernel-density marginals (bandwidth factor 0.10) fitted to the min--max normalized base profiles of each technology and season and 100 sampled profiles. For each representative year and day, each generator draws three of these profiles, which are multiplied by its installed capacity in that year. The three operation scenarios have probability 1/3 each. The operation scenarios of the TN and of each ADN are drawn independently and are paired by index. The expected profiles are the probability-weighted means for each representative year, day and hour.
++For each technology and season, three profiles of available power per unit of installed capacity were normalized using min--max scaling. A Gaussian copula with kernel density marginals (bandwidth factor 0.10) was fitted to these profiles to generate 100 synthetic daily profiles. For each representative year and day, three profiles were drawn for each generator and scaled by its installed capacity in that year.
+ 
+-Figure~\ref{fig:supp-tn-res} shows the available TN wind and solar PV generation in 2025, summed over the generators of each technology. The base profiles and the profiles of every generator in all representative years are provided as CSV files.
++Figure~\ref{fig:supp-tn-res} shows the available wind and solar PV generation in 2025, aggregated by technology. The archive provides the base profiles and the scenario and expected profiles for each generator in all representative years.
+ 
+ \begin{figure}[htbp]
+ \centering
+--- v8/s3.tex
++++ v9_draft2/s3.tex
+@@ -1,11 +1,11 @@
+-\section{Distribution networks}
++\section{Distribution Network Data and Demand Flexibility}
+ \label{sec:supp-s3}
+ 
+-The three ADNs, connected to TN nodes 5, 7 and 9, are based on the IEEE 33-bus system and share its topology, line data and loads. They differ in their RES generators (Table~\ref{tab:supp-adn-res-generators}) and in the rating of the interface transformer, 200, 100, 150~MVA, respectively. Bus, branch and interface data are provided as CSV files.
++The active distribution networks (ADNs) connected to TN nodes~5, 7 and~9 share the IEEE 33-bus topology, line parameters and load locations. Their base demands and renewable generation portfolios differ. Table~\ref{tab:supp-adn-res-generators} lists the renewable generators in each ADN. The interface transformers at nodes~5, 7 and~9 are rated at 200, 100 and 150~MVA, respectively. The archive provides the bus, branch and interface data.
+ 
+ \begin{table}[htbp]
+ \centering
+-\caption{RES generators of the ADNs and installed capacity in each representative year.}
++\caption{Renewable generators in each ADN and their installed capacities by representative year.}
+ \label{tab:supp-adn-res-generators}
+ \begin{tabular}{lcclrrr}
+ \toprule
+@@ -31,13 +31,15 @@
+ \end{tabular}
+ \end{table}
+ 
+-Every ADN bus except bus~1 supplies a flexible load. The active demand of a load consists of a static part and a flexible part. The static part is the base active load of the bus multiplied by an hourly profile; the reactive demand is obtained in the same way from the base reactive load. The flexible part, and the upward and downward flexibility limits of the load, are the ADN-level flexible-load profile and flexibility limits multiplied by the flexible-load ratio of the load (Table~\ref{tab:supp-adn-loads}). The static and reactive parts grow by 1.25\% per year and the flexible part and the flexibility limits by 3.00\% per year from 2025. Reactive-power flexibility is not offered: its limits are set to $10^{-5}$~p.u.
++Each ADN supplies 32 flexible loads (FLs), one at each bus from 2 to 33. Hourly multipliers applied to the base active and reactive demands determine the static component of active demand and the reactive demand, respectively. Table~\ref{tab:supp-adn-loads} gives the share of the ADN-level flexible demand and of the upward and downward flexibility limits allocated to each load. These shares are common to all three ADNs and sum to one within each network.
++
++From 2025 onwards, static active demand and reactive demand grow by 1.25\% per year. Flexible demand and both activation limits grow by 3.00\% per year. Each FL can shift demand between hours while preserving its daily energy consumption. Only downward activation is remunerated. The model sets the reactive flexibility limits to $10^{-5}$~p.u. to represent the absence of this service.
+ 
+ \begin{table}[htbp]
+ \centering
+ \small
+ \setlength{\tabcolsep}{4pt}
+-\caption{Flexible loads of the ADNs (identical in the three ADNs): bus and flexible-load ratio.}
++\caption{Load locations and flexible-load allocation ratios common to the three ADNs.}
+ \label{tab:supp-adn-loads}
+ \begin{tabular}{ccr c ccr c ccr}
+ \toprule
+@@ -59,9 +61,11 @@
+ \end{tabular}
+ \end{table}
+ 
+-The data provide three base profiles per season for the hourly load multipliers of every load, for the ADN-level flexible-load profile and flexibility limits, and for the available RES generation per unit of installed capacity. Operation scenarios are generated with a Gaussian copula with kernel-density marginals (bandwidth factor 0.10, 100 sampled profiles, min--max normalization): jointly for the active and reactive multipliers of each load and season, jointly for the flexible-load profile and the two flexibility limits, and for each RES technology and season as in the TN. The copula of the flexible-load profile and limits is fitted to the base profiles of all four seasons together. For each representative year and day, every load and generator draws its own three profiles. The three operation scenarios have probability 1/3 each and are drawn independently of those of the TN and the other ADNs. The expected profiles are the probability-weighted means for each representative year, day and hour.
++The input data include three daily profiles per season for each demand multiplier, the flexible component of demand, both activation limits and renewable generation per unit of capacity. For each load and season, a joint model was fitted to the active and reactive demand multipliers. For flexible demand and its two activation limits, the joint model used observations pooled across all four seasons. Each fit used min--max normalization and a Gaussian copula with kernel density marginals (bandwidth factor 0.10) to generate 100 synthetic profiles. For each representative year and day, three profiles per load were then sampled separately for each quantity. Renewable generation profiles were obtained as described in Section~\ref{sec:supp-s2}.
+ 
+-Figures~\ref{fig:supp-adn5-res}--\ref{fig:supp-adn9-flexibility} show the 2025 profiles of the three ADNs, summed over generators or loads. The base profiles, base loads, and the scenario and expected profiles of every generator and load in all representative years are provided as CSV files.
++The TN and the three ADNs were sampled independently. Pairing their profiles by index yielded three equally probable operating scenarios. Market and operating scenarios were assumed independent. Their nine combinations therefore have probability $1/9$ each. The expected operating profiles are the hourly probability-weighted means of the three operating scenarios.
++
++Figures~\ref{fig:supp-adn5-res}--\ref{fig:supp-adn9-flexibility} show the 2025 profiles of renewable generation, demand and flexibility limits aggregated within each ADN. The archive provides the underlying base data and the scenario and expected profiles for each load and generator in all representative years.
+ 
+ \begin{figure}[htbp]
+ \centering
+--- v8/s4.tex
++++ v9_draft2/s4.tex
+@@ -1,12 +1,14 @@
+-\section{Numerical settings}
++\section{Numerical and Coordination Settings}
+ \providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+ \label{sec:supp-s4}
+ 
+-Table~\ref{tab:supp-numerical-settings} lists the solver tolerances, normalization factors, initial penalties and adaptation parameters, residual tolerances, storage-model numerical settings and the settings of the scenario-wise coupling used in the evaluations. Symbols follow the nomenclature of the main text. The same parameter files are used for the expected-profile evaluations and for the evaluations under the scenario set; the second and third columns differ only where the configuration of the evaluations differs.
++Table~\ref{tab:supp-numerical-settings} gives the solver and coordination settings for the investment evaluations described in Appendix~A of the main article. Symbols follow the nomenclature of the main article. The two rightmost columns distinguish evaluations using expected profiles from those using all nine joint scenarios. A single entry spanning both columns applies to both formulations.
++
++During screening, a plan can be classified once the residual test is satisfied for ten consecutive coordination cycles. Evaluations used to confirm investment decisions and report storage savings run for 300 cycles. The nine-scenario evaluations use a common storage schedule and day-ahead interface commitments across scenarios. The physical acceptance checks used for the expected-profile comparisons do not apply to these evaluations (Appendix~A.5).
+ 
+ {\small
+ \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+-\caption{Numerical settings of the evaluations. Where the expected-profile evaluations and the evaluations under the scenario set differ, both values are given.}\label{tab:supp-numerical-settings} \\
++\caption{Numerical settings of the evaluations with expected profiles and with nine joint scenarios.}\label{tab:supp-numerical-settings} \\
+ \toprule
+ Symbol & Setting & Expected profiles & Scenario set \\
+ \midrule
+--- v8/s5.tex
++++ v9_draft2/s5.tex
+@@ -1,12 +1,16 @@
+-\section{Coordination benchmark}
++\section{Coordination and Centralized AC-OPF Benchmark}
+ \providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+ \label{sec:supp-benchmark}
+ 
+-This section gives the costs behind the comparison of coordinated operation with the two static arrangements in the results (Coordinated Operation Without Storage). As in the paper, the benchmark was evaluated without shared storage, for a single realization of the market and operation scenarios, at 0.5$\times$ (half the base flexibility prices); its costs are therefore not comparable with those of Sections~\ref{sec:supp-screening}--\ref{sec:supp-pairs}. In both static arrangements, passive DN operation and independent DSO dispatch, DN active-power imports are nonnegative; each was solved from three solver starts, and the lowest cost is the one reported in the paper. The coordinated cost is a single settled coordinated evaluation. Coordinated operation under the same nonnegative import condition is shown for the statement on its cost.
++Table~\ref{tab:supp-benchmark-starts} compares coordinated operation with passive DN operation and independent DSO dispatch for a single realization of market and operating conditions, without storage and at half the base flexibility prices. Both static arrangements require nonnegative DN active-power imports. Imposing the same restriction on coordinated operation increases its cost by only 20.5~k\euro{}. Table~\ref{tab:supp-benchmark-networks} separates the TN and DN contributions to the cost differences.
++
++Operating cost $Q$ excludes interface settlements and is discounted at 2\,\% over 15 years. Curtailed renewable energy is the positive part of available power less dispatched power, aggregated with day and year weights without discounting. The investment evaluations in Sections~\ref{sec:supp-screening}--\ref{sec:supp-pairs} use different profiles or scenario sets.
++
++Independent dispatch costs 90.9~million~\euro{} more than coordinated operation. This difference is 13.9\,\% of the coordinated cost, or a saving of 12.2\,\% relative to independent dispatch. The three starts for independent dispatch have the same displayed cost. The unrounded minimum corresponds to the coordinated warm start, with 808.3~GWh of curtailment.
+ 
+ \begin{table}[htbp]
+ \centering
+-\caption{Coordination benchmark: operating cost per solver start. Single scenario realization, 0.5$\times$ (half the base flexibility prices), no shared storage. $Q$: discounted operating cost over the 15-year horizon at 2\,\%, interface settlement excluded; no investment and no terminal credit. Curtailment: nonnegative difference of available and dispatched renewable power, weighted by days and years, undiscounted. Nonneg.\ imports: DN active-power imports nonnegative. $^{\ast}$Lowest of the three starts (reported in the paper).}
++\caption{Operating cost and renewable curtailment by solver start. The asterisk marks the lowest unrounded cost among the three starts for each static arrangement. Percentage increases use coordinated operation as the reference.}
+ \label{tab:supp-benchmark-starts}
+ \scriptsize
+ \setlength{\tabcolsep}{2.5pt}
+@@ -28,7 +32,7 @@
+ 
+ \begin{table}[htbp]
+ \centering
+-\caption{Coordination benchmark by network: operating cost of the TN model (TSO) and of the three DN models (DSOs), coordinated and static arrangements at their lowest-cost start, and the part of each cost increase over coordinated operation that arises in the TN and in the DNs. Same instance and objective convention as Table~\ref{tab:supp-benchmark-starts}.}
++\caption{Operating costs by network and contributions to the increase over coordinated operation. Each static arrangement uses its lowest-cost start.}
+ \label{tab:supp-benchmark-networks}
+ \scriptsize
+ \setlength{\tabcolsep}{2.5pt}
+@@ -43,3 +47,7 @@
+ \end{tabular}
+ \end{table}
+ 
++\paragraph{Centralized AC-OPF.}
++Table~B.1 of the article compares daily costs without storage at half the base flexibility prices. The file S5\_centralized\_cost\_check.csv gives the six comparisons before rounding. Differences equal coordinated minus centralized cost, with centralized cost as the denominator for relative differences.
++
++For the four days of 2025 evaluated under a single realization, costs include generation and demand flexibility and exclude numerical penalties. The largest absolute difference was 0.125~\euro{} per day (D71). For the nine joint scenarios, the comparison uses expected daily operating costs excluding interface settlements. The coordinated evaluations ran for 140 cycles in winter 2025 and 320 in summer 2035. Multiplying the daily differences by the operating-cost weights $w_{y,d}=Y_yD_d(1+r)^{-(y-y_0)}$ of the two days (455 for winter 2025 and 373.258 for summer 2035) gives 16.709~\euro{} and 114.740~\euro{} (D69 and D70).
+--- v8/s6.tex
++++ v9_draft2/s6.tex
+@@ -1,16 +1,20 @@
+-\section{Screening results}
++\section{Investment Screening and Initialization}
+ \providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+ \label{sec:supp-screening}
+ 
+-Cost differences in this section are $\Delta F = F(\boldsymbol{x}) - F(\boldsymbol{0})$; the net saving of the paper, $F(\boldsymbol{0}) - F(\boldsymbol{x})$, is its negative.
++At each price level, the search first screened 18 configurations combining a 0.25~MVA converter and either 0.5 or 1~MWh with three nodes (5, 7 and 9) and three installation years (2025, 2030 and 2035). The two lowest-cost node--year combinations were nodes~5 and~9 in 2030. At each of these nodes, the search screened two additional units rated at 0.5 and 1~MVA, paired respectively with 1 and 2~MWh at half prices or 2 and 4~MWh at base prices (Appendix~B.1).
+ 
+-The screening stage of the planning search (Planning-Search Settings, in the appendix of the paper) evaluates 18 plans at each price level: a 0.25~MVA unit with 0.5 and 1~MWh at every candidate node (5, 7, 9) and installation year (2025, 2030, 2035). It then evaluates four larger units (the ladder): 0.5 and 1~MVA at nodes~5 and~9 in 2030, the two node--year combinations with the lowest screened costs, with 2 and 4~MWh at the base flexibility prices (1$\times$) and 1 and 2~MWh at half these prices (0.5$\times$). Each table therefore has 22 rows, plus the plan without storage as reference. All values are at the stopping-rule (exit) depth; they are used only to classify plans and to select the starting candidates, never as reported costs. At the base prices the plan without storage and the reference investment were taken from the stopping-rule view of their settled pilot evaluations. One screened plan at the base prices, 0.25~MVA/0.5~MWh at node~9 in 2025, was recorded while the search ran as not having met the stopping rule, because recovered local solves were then not fully accounted for; with that accounting corrected it meets the rule and is unresolved, and the table gives the corrected class. The correction changes no other row and no selection of the search.
++Tables~\ref{tab:supp-screening-half-base} and~\ref{tab:supp-screening-base} give expected-profile costs in euros at the cycle when the residual stopping rule was met. Total discounted cost at 2\,\% is $F=I+Q-C^{\text{Salvage}}$. A negative $\Delta F=F(\boldsymbol{x})-F(\boldsymbol{0})$ favors investment. Screening guides initialization and identifies candidates for confirmation. Final comparisons use the evaluations in Section~\ref{sec:supp-record}.
+ 
+-The class is the one recorded by the search: worse if $\Delta F \ge R + \bar{\varepsilon}$, candidate if $\Delta F \le -R + \bar{\varepsilon}$, unresolved otherwise, with $R = 10$~k\euro{} and the allowance $\bar{\varepsilon}$ the larger of $\varepsilon^{\text{F}} = 17.49$~k\euro{} and the sum of the two evaluations' largest absolute one-cycle changes $\delta$ of $F$ over the ten cycles ending at the stopping-rule cycle. The CSV files also give the class with $\bar{\varepsilon} = \varepsilon^{\text{F}}$ alone.
++For each evaluation, $\delta$ is the largest absolute one-cycle change in $F$ over the ten cycles ending at the stopping cycle. The allowance $\bar{\varepsilon}$ is the larger of 17.49~k\euro{} and the sum of $\delta$ for the candidate and the no-storage reference. With $R=10$~k\euro{}, the search classifies a plan as worse if $\Delta F\ge R+\bar{\varepsilon}$, as a candidate if $\Delta F\le -R+\bar{\varepsilon}$, and as unresolved otherwise. The CSV files also give the classification using the fixed allowance of 17.49~k\euro{} alone.
++
++At half prices, 19 of the 22 configurations were worse and three were unresolved. The 18 neighbors of the no-storage plan in Appendix~B.1 form a subset of these configurations, with 15 worse and three unresolved. At base prices, 16 configurations were candidates for confirmation and six were unresolved.
++
++\emph{Screening records.} At base prices, the no-storage and reference investment rows use the stopping cycles of the pilot evaluations. Accounting for recovered local solves showed that the 0.25~MVA/0.5~MWh unit at node~9 in 2025 met the stopping rule. Table~\ref{tab:supp-screening-base} gives its corrected class (unresolved). This correction left all other rows and the search decisions unchanged.
+ 
+ \begin{table}[htbp]
+ \centering
+-\caption{Screening results at half the base flexibility prices (0.5$\times$), expected-profile evaluations at the stopping-rule depth. $F = I + Q - C^{\text{Salvage}}$, \euro{} of total discounted planning cost (2\,\%); $\Delta F = F(\boldsymbol{x}) - F(\boldsymbol{0})$; $\delta$: largest absolute one-cycle change of $F$ over the ten cycles ending at the stopping-rule cycle; $R = 10\,000$~\euro{}. Cycle: cycle at which the residual-based stopping rule was met.}
++\caption{Screening at half the base flexibility prices ($0.5\times$). Costs in euros at the stopping cycle.}
+ \label{tab:supp-screening-half-base}
+ \scriptsize
+ \setlength{\tabcolsep}{3pt}
+@@ -49,7 +53,7 @@
+ 
+ \begin{table}[htbp]
+ \centering
+-\caption{Screening results at the base flexibility prices (1$\times$), expected-profile evaluations at the stopping-rule depth. $F = I + Q - C^{\text{Salvage}}$, \euro{} of total discounted planning cost (2\,\%); $\Delta F = F(\boldsymbol{x}) - F(\boldsymbol{0})$; $\delta$: largest absolute one-cycle change of $F$ over the ten cycles ending at the stopping-rule cycle; $R = 10\,000$~\euro{}. Cycle: cycle at which the residual-based stopping rule was met.}
++\caption{Screening at the base flexibility prices ($1\times$). Costs in euros at the stopping cycle.}
+ \label{tab:supp-screening-base}
+ \scriptsize
+ \setlength{\tabcolsep}{3pt}
+--- v8/s7.tex
++++ v9_draft2/s7.tex
+@@ -1,16 +1,16 @@
+-\section{Evaluation record}
++\section{Investment Evaluation Results}
+ \providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+ \label{sec:supp-record}
+ 
+-Cost differences derived from this record in Sections~\ref{sec:supp-pairs} and~\ref{sec:supp-selected-plan} are $\Delta F = F(\boldsymbol{x}) - F(\boldsymbol{x}^{\prime})$; against no storage, the net saving of the paper, $F(\boldsymbol{0}) - F(\boldsymbol{x})$, is the negative of $\Delta F$.
+-
+-This section lists every evaluation continued to 300 coordination cycles with the stopping rule disabled that underlies the results of the paper. The main campaign comprises 63 expected-profile evaluations and the 3 scenario-set evaluations listed here and the 44 stopping-rule (exit) evaluations of the screening stage (Section~\ref{sec:supp-screening}): 110 evaluations, as stated in the paper (Computational Performance). Rows E67--E70 are the four further evaluations that complete the price-level table of the paper, and rows E71--E73 the three evaluations of the selected plan under the alternative aging settings (Section~\ref{sec:supp-selected-plan}). Table~\ref{tab:supp-record-costs} gives the costs and Table~\ref{tab:supp-record-terms} the numerical acceptance terms of each evaluation; Table~\ref{tab:supp-record-scenario} gives the interface terms of the scenario-set evaluations. Rows are numbered E1, E2, \dots; the pairwise comparisons of Section~\ref{sec:supp-pairs} refer to these numbers.
+-
+-A plan is written as cohorts node--year--MVA/MWh joined by +; for example, 5--2030--1/4 is the selected plan (1~MVA/4~MWh at node~5, installed in 2030) and 7--2025--0.25/1 the reference investment. Price levels are multiples of the base flexibility prices (1$\times$). Setting: aging setting and terminal credit; C\&C = Cycling and calendar aging, Cyc = Cycling aging only, None = No aging; ``no credit'' = re-optimized without the terminal credit (then $F = I + Q$ and $C^{\text{Salvage}}$ is not in the objective).
++The 110 evaluations in the main campaign comprised 44 screening evaluations (Section~\ref{sec:supp-screening}), 63 expected-profile evaluations (E1--E63) and three evaluations with nine joint scenarios (E64--E66). Four further evaluations completed the price sensitivity analysis (E67--E70) and three examined alternative aging assumptions (E71--E73). Table~\ref{tab:supp-record-costs} therefore lists 73 evaluations continued to cycle 300 with the stopping rule disabled. The same plan can appear under several settings.
++
++Each entry gives the node, installation year and converter rating and energy capacity in MVA and MWh, respectively. A plus sign joins investment cohorts. E23 denotes the selected 1~MVA/4~MWh unit installed at node~5 in 2030, and E14 denotes operation without storage at the same prices. Price factors are relative to the base flexibility prices.
++
++Total discounted cost at 2\,\% is $F=I+Q-C^{\text{Salvage}}$, where $I$ is investment cost and $Q$ is expected operating cost excluding interface settlements. C\&C includes cycling and calendar aging, Cyc includes cycling alone, and None omits both. For rows marked \emph{no credit}, operation was re-optimized with $F=I+Q$. The terminal credit is then marked n.o.\ (excluded from the objective).
+ 
+ {\scriptsize\setlength{\tabcolsep}{3pt}
+ \begin{longtable}{@{}r>{\raggedright\arraybackslash}p{3.3cm}lrrrr@{}}
+-\caption{Evaluation record: costs at cycle 300. $F = I + Q - C^{\text{Salvage}}$, \euro{} of total discounted planning cost (2\,\%); $Q$: evaluated expected discounted operating cost, interface settlement excluded; $C^{\text{Salvage}}$: terminal credit (convention of record); n.o.: not in the objective. $^{\dagger}$Evaluation entering a table of the paper. $R = 10\,000$~\euro{}; differences within about 3~k\euro{} of $R$ are reported as not significant.}\label{tab:supp-record-costs}\\
++\caption{Investment evaluations at cycle 300. A dagger identifies an evaluation used in a table of the article.}\label{tab:supp-record-costs}\\
+ \toprule
+ No. & Plan & Setting & $F$ (k\euro{}) & $I$ (k\euro{}) & $Q$ (k\euro{}) & $C^{\text{Salvage}}$ (k\euro{}) \\
+ \midrule
+@@ -111,9 +111,13 @@
+ E73$^{\dagger}$ & 5--2030--1/4 (selected plan) & Cyc, no credit & 811\,778.2 & 944.7 & 810\,833.5 & n.o. \\
+ \end{longtable}}
+ 
++Table~\ref{tab:supp-record-terms} gives the cycle $k^\ast$ at which the residual stopping rule would have been met and the range $\nu$ of the cost over the last ten cycles. The diagnostics $\Pi$, $A$ and $G$ denote the priced consensus residual, absolute priced consensus residual and priced physical slacks, respectively. For runs without terminal credit in the objective, the numerical checks still use the credit-inclusive cost to compute $\nu$ and the pairwise variation $V$.
++
++All expected-profile evaluations met the five checks on interface mismatch ($\le 12.5$~kW), shared ESS slacks ($\le 10^{-5}$), closure slacks ($\le\tau^{\text{Cl}}$), successful local solves and consistent cohort efficiencies. For E64--E66, only $\nu$ enters the stability check. The five limits were not applied and $\Pi$, $A$ and $G$ were not computed (n.c.).
++
+ {\scriptsize\setlength{\tabcolsep}{3pt}
+ \begin{longtable}{@{}r>{\raggedright\arraybackslash}p{3.3cm}rrrrrl@{}}
+-\caption{Evaluation record: numerical acceptance terms at cycle 300 (definitions in the appendix of the paper). $k^{\ast}$: cycle at which the residual-based stopping rule would have stopped the evaluation; $\nu$: range of the evaluated cost over the last ten cycles; $\Pi$: priced consensus residual; $A$: absolute priced consensus residual; $G$: priced residual physical slacks; Limits: number of evaluation limits met (interface mismatch $\le 12.5$~kW, shared ESS slacks $\le 10^{-5}$, closure slacks $\le \tau^{\text{Cl}}$, local solves successful, consistent cohort efficiencies). Every expected-profile evaluation is settled. Scenario-set comparisons use only $\nu$; $\Pi$, $A$ and $G$ were not computed (n.c.) and the limits are not applied. For evaluations re-optimized without the terminal credit, $\nu$ and $V$ are those of $F = I + Q - C^{\text{Salvage}}$, the convention of the classifier of record.}\label{tab:supp-record-terms}\\
++\caption{Stopping cycles and numerical checks for the evaluations in Table~\ref{tab:supp-record-costs}.}\label{tab:supp-record-terms}\\
+ \toprule
+ No. & Plan & $k^{\ast}$ & $\nu$ (\euro{}) & $\Pi$ (\euro{}) & $A$ (\euro{}) & $G$ (\euro{}) & Limits \\
+ \midrule
+@@ -214,9 +218,11 @@
+ E73 & 5--2030--1/4 (selected plan) & 167 & 260.6 & $-$44.4 & 129.4 & 106.0 & 5/5 \\
+ \end{longtable}}
+ 
++For E64--E66, the maximum active-power mismatch across blocks, scenarios and hours ranged from 110.1 to 124.4~kW (Table~\ref{tab:supp-record-scenario}). The priced mismatch uses the scenario energy price plus the TSO-side dual variable for the active-power deviation. It covers only interface active power and is reported separately from $\Pi$. It plays no role in the comparison criteria.
++
+ \begin{table}[htbp]
+ \centering
+-\caption{Scenario-set evaluations at the base flexibility prices (1$\times$): interface terms at cycle 300. Largest and root-mean-square TN--DN interface active-power mismatch over all blocks, scenarios and hours; DN holding the largest mismatch; priced interface mismatch: the mismatch valued at the scenario energy price plus the TSO-side dual variable of the active-power deviation channel, a reporting diagnostic that covers only interface active power, differs from $\Pi$ and is not used in acceptance checks. The physical limits of the expected-profile evaluations are not applied to these evaluations.}
++\caption{TN--DN active-power mismatch at cycle 300 for the nine joint scenarios at base prices. The DN column identifies the largest mismatch.}
+ \label{tab:supp-record-scenario}
+ \scriptsize
+ \setlength{\tabcolsep}{3pt}
+--- v8/s8.tex
++++ v9_draft2/s8.tex
+@@ -1,97 +1,111 @@
+ \newgeometry{left=1.24cm,right=1.24cm,top=1in,bottom=1in}
+-\section{Pairwise comparisons}
++\section{Investment Comparisons and Numerical Assessment}
+ \providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+ \label{sec:supp-pairs}
+ 
+-Differences between plans in this section are $\Delta F$ of the first minus the second; against no storage, the net saving of the paper, $F(\boldsymbol{0}) - F(\boldsymbol{x})$, is the negative of $\Delta F$.
++Table~\ref{tab:supp-pairs} identifies the evaluations behind each comparison by their row numbers in Table~\ref{tab:supp-record-costs} or by the benchmark in Section~\ref{sec:supp-benchmark}. For two plans, $\Delta F=F(\boldsymbol{x})-F(\boldsymbol{x}^{\prime})$. A negative value favors the first plan. Thus D1 compares E23 with E14, and reversing its sign gives the net saving reported in the article. Price factors refer to the base flexibility prices.
+ 
+-This section lists every difference reported in the paper, in order of first appearance, with its operands (rows of Table~\ref{tab:supp-record-costs}, E-numbers, or the benchmark of Section~\ref{sec:supp-benchmark}), its value from the records, the numerical variation $V(\boldsymbol{x},\boldsymbol{x}^{\prime})$ of the pair or the terms available, and its class. Classes follow the paper: improvement ($\Delta F \le -R$), worse ($\Delta F \ge R$) and not significant, which covers indistinguishable differences ($|\Delta F| < R$) and unresolved ones (within 3~k\euro{} of $R$, or a comparison criterion not met); the table names which of the two applies. For a comparison of the same plan under two settings, resolved means $|\Delta| \ge R + 3$~k\euro{} with the right sign, $V \le R/4$ and the evaluation limits met. ``Not established (fixed operation)'' marks a positive fixed-operation value that re-optimization can only reduce. Under the scenario set the class uses $|\Delta F| \ge R$ and the stability term ($\nu$ sum $\le R/4$) only. Components, shares, utilization and comparisons with the centralized solution are listed for completeness and are not classified (---). For the coordination benchmark the terms are the range of the static arrangement across its three solver starts (starts), the reproducibility band of the coordinated cost (repr.) and, for coordinated operation under the nonnegative import condition, the settling ranges of the two coordinated evaluations and the resulting resolution threshold (three times the larger range). Price levels are multiples of the base flexibility prices (1$\times$).
++For expected-profile comparisons, the numerical variation is
++\[
++ V=\nu(\boldsymbol{x})+\nu(\boldsymbol{x}^{\prime})
++ +|\Pi(\boldsymbol{x})-\Pi(\boldsymbol{x}^{\prime})|
++ +G(\boldsymbol{x})+G(\boldsymbol{x}^{\prime}).
++\]
++In addition to the five checks in Section~\ref{sec:supp-record}, the comparison requires $V\le R/4$ and $A(\boldsymbol{x})+A(\boldsymbol{x}^{\prime})\le R/2$, with $R=10$~k\euro{}. For the nine joint scenarios, the only numerical stability check is $\nu(\boldsymbol{x})+\nu(\boldsymbol{x}^{\prime})\le R/4$.
++
++\paragraph{Interpreting the classes.}
++The nominal thresholds for improvement and higher cost are $\Delta F\le -R$ and $\Delta F\ge R$, respectively. For reporting, the margin $\bigl||\Delta F|-R\bigr|\le 3$~k\euro{} takes precedence. Differences with magnitudes from 7 to 13~k\euro{}, inclusive, remain unresolved, as do larger differences that fail an applicable check. Smaller magnitudes passing the checks are numerically indistinguishable. Both outcomes are termed \emph{not significant} in the article. This designation concerns numerical resolution and carries no statistical interpretation. For example, D82 meets the nominal magnitude and stability criteria but falls within the reporting margin.
++
++For comparisons of the same plan under different settings, \emph{resolved} indicates that the direction of the change can be distinguished under the applicable numerical checks. For D91 and D92, the schedules obtained at a discount rate of 2\,\% were reweighted. The cost differences after re-optimizing both plans at each alternative rate have yet to be established.
++
++\paragraph{Benchmark and component rows.}
++For the coordination benchmark, \emph{starts} gives the range across the three static starts and \emph{repr.} the reproducibility band of the coordinated cost. For the restriction on DN imports, the resolution threshold is three times the larger of the two settling ranges. A dash in the class column identifies descriptive quantities, including cost components, shares, utilization and differences from the centralized AC-OPF.
+ 
+ {\scriptsize\setlength{\tabcolsep}{2pt}
+ \begin{longtable}{@{}l>{\raggedright\arraybackslash}p{7.48cm}r>{\raggedright\arraybackslash}p{1.91cm}>{\raggedright\arraybackslash}p{2.29cm}>{\raggedright\arraybackslash}p{3.23cm}@{}}
+-\caption{Pairwise comparisons reported in the paper. $\Delta F$ in k\euro{} of total discounted planning cost (2\,\%), $F = I + Q - C^{\text{Salvage}}$, unless the comparison states another quantity (\% or GWh). $V = \nu(\boldsymbol{x}) + \nu(\boldsymbol{x}^{\prime}) + |\Pi(\boldsymbol{x}) - \Pi(\boldsymbol{x}^{\prime})| + G(\boldsymbol{x}) + G(\boldsymbol{x}^{\prime})$; acceptance requires $V \le R/4$ and $A(\boldsymbol{x}) + A(\boldsymbol{x}^{\prime}) \le R/2$. $R = 10\,000$~\euro{}; differences within about 3~k\euro{} of $R$ are reported as not significant. For evaluations re-optimized without the terminal credit, $\nu$ and $V$ are those of $F = I + Q - C^{\text{Salvage}}$, the convention of the classifier of record.}\label{tab:supp-pairs}\\
++\caption{Comparisons and numerical checks. Cost differences are in k\euro{} and numerical checks in euros unless otherwise indicated. The final column points to related results, which may be rounded or aggregated.}\label{tab:supp-pairs}\\
+ \toprule
+-No. & Comparison & $\Delta$ (k\euro{}) & $V$ or terms (\euro{}) & Class & Where in the paper \\
++No. & Comparison & $\Delta$ (k\euro{}) & $V$ or terms (\euro{}) & Class & Related result \\
+ \midrule
+ \endfirsthead
+ \multicolumn{6}{@{}l}{\emph{(continued)}}\\
+ \toprule
+-No. & Comparison & $\Delta$ (k\euro{}) & $V$ or terms (\euro{}) & Class & Where in the paper \\
++No. & Comparison & $\Delta$ (k\euro{}) & $V$ or terms (\euro{}) & Class & Related result \\
+ \midrule
+ \endhead
+ \bottomrule
+ \endfoot
+-D1 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E23 $-$ E14]} & $-$182.4 & $V$ = 469.4 & improvement & Abstract; Highlights; 4.2, Table~5; 4.3, Table~6; 4.4, Table~7; 5; Tables~C.1--C.4 \\
+-D2 & Operating cost Q of the selected plan: No aging $-$ Cycling and calendar aging, 1$\times$ \emph{[Q(E71) $-$ Q(E23)]} & $-$192.0 (15.1\,\%) & $V$ = 947.8 & resolved & Abstract; Highlights; 4.3; 4.6; 5 \\
+-D3 & Avoided DN flexibility cost of the selected plan, 1$\times$: part arising in the DNs at nodes 7 and 9 (\%) \emph{[E23 $-$ E14 (components by network)]} & 61.8\,\% & --- & --- & Highlights; 4.2; 4.6 \\
++D1 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E23 $-$ E14]} & $-$182.4 & $V$ = 469.4 & improvement & Tables~5--7, C.1--C.4 \\
++D2 & Operating cost Q of the selected plan: No aging $-$ Cycling and calendar aging, 1$\times$ \emph{[Q(E71) $-$ Q(E23)]} & $-$192.0 (15.1\,\%) & $V$ = 947.8 & resolved & 4.3, Table~6 \\
++D3 & Avoided DN flexibility cost of the selected plan, 1$\times$: part arising in the DNs at nodes 7 and 9 (\%) \emph{[E23 $-$ E14 (components by network)]} & 61.8\,\% & --- & --- & 4.2, 4.6 \\
+ D4 & Independent DSO dispatch (lowest start) $-$ coordinated \emph{[coordination benchmark, cost per start]} & $+$90\,896.6 & starts 0.004; repr. 71\,926 & --- & 4.1, Table~4 \\
+-D5 & Independent DSO dispatch $-$ coordinated, \% of the cost of independent DSO dispatch \emph{[difference / cost of independent DSO dispatch]} & 12.2\,\% & --- & --- & 4.1; 5 \\
++D5 & Independent DSO dispatch $-$ coordinated, \% of the cost of independent DSO dispatch \emph{[difference / cost of independent DSO dispatch]} & 12.2\,\% & --- & --- & 4.1, Table~4 \\
+ D6 & Curtailed renewable energy, independent DSO dispatch (lowest start) $-$ coordinated (GWh) \emph{[coordination benchmark, curtailment]} & 807.6~GWh & --- & --- & 4.1, Table~4 \\
+-D7 & TN part of the independent DSO dispatch $-$ coordinated difference (TSO model) \emph{[coordination benchmark by network]} & $+$70\,166.6 (77.2\,\%) & --- & --- & 4.1 \\
+-D8 & DN part of the independent DSO dispatch $-$ coordinated difference (DSO models) \emph{[coordination benchmark by network]} & $+$20\,730.0 (22.8\,\%) & --- & --- & 4.1 \\
++D7 & TN part of the independent DSO dispatch $-$ coordinated difference (TSO model) \emph{[coordination benchmark by network]} & $+$70\,166.6 (77.2\,\%) & --- & --- & 4.1, Table~4 \\
++D8 & DN part of the independent DSO dispatch $-$ coordinated difference (DSO models) \emph{[coordination benchmark by network]} & $+$20\,730.0 (22.8\,\%) & --- & --- & 4.1, Table~4 \\
+ D9 & Passive DN operation (lowest start) $-$ coordinated \emph{[coordination benchmark, cost per start]} & $+$241\,176.2 & starts 25\,805; repr. 71\,926 & --- & 4.1, Table~4 \\
+ D10 & Coordinated with nonnegative DN imports $-$ coordinated \emph{[coordination benchmark, cost per start]} & $+$20.5 & ranges 4\,155, 4\,209; threshold 12\,628 & --- & 4.1 \\
+ D11 & Operating cost Q: 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E24 $-$ E14]} & $-$1\,122.6 & --- & --- & 4.2, Table~5 \\
+-D12 & Operating cost Q: 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E23 $-$ E14]} & $-$1\,076.0 & --- & --- & 4.2, Table~5; 4.3, Table~6 \\
+-D13 & Terminal credit: selected plan $-$ no storage, 1$\times$ \emph{[E23 $-$ E14 (components)]} & $+$51.1 & --- & --- & 4.2, Table~5; 4.3, Table~6; 4.4; Table~C.2 \\
++D12 & Operating cost Q: 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E23 $-$ E14]} & $-$1\,076.0 & --- & --- & 4.2, Table~5, 4.3, Table~6 \\
++D13 & Terminal credit: selected plan $-$ no storage, 1$\times$ \emph{[E23 $-$ E14 (components)]} & $+$51.1 & --- & --- & 4.2, Table~5, 4.3, Tables~6, C.2 \\
+ D14 & Terminal credit: 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E24 $-$ E14 (components)]} & $+$49.4 & --- & --- & 4.2, Table~5 \\
+-D15 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E24 $-$ E14]} & $-$179.7 & $V$ = 943.7 & improvement & 4.2, Table~5; Table~C.1 \\
+-D16 & 1 MVA/4 MWh at node 5 in 2030, re-optimized without the terminal credit $-$ no storage, 1$\times$ \emph{[E54 $-$ E14]} & $-$131.8 & $V$ = 430.1 & improvement & 4.2, Table~5; 4.3, Table~6; 4.4, Table~7; 4.6; 5; Table~C.3 \\
++D15 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1$\times$ \emph{[E24 $-$ E14]} & $-$179.7 & $V$ = 943.7 & improvement & 4.2, Table~5, Table~C.1 \\
++D16 & 1 MVA/4 MWh at node 5 in 2030, re-optimized without the terminal credit $-$ no storage, 1$\times$ \emph{[E54 $-$ E14]} & $-$131.8 & $V$ = 430.1 & improvement & Tables~5--7, C.3 \\
+ D17 & 1.25 MVA/4 MWh at node 5 in 2030, re-optimized without the terminal credit $-$ no storage, 1$\times$ \emph{[E55 $-$ E14]} & $-$128.3 & $V$ = 1\,177.2 & improvement & 4.2, Table~5 \\
+-D18 & DN flexibility share of the operating savings of the selected plan, 1$\times$ (\%) \emph{[E23 $-$ E14 (components)]} & 78.6\,\% & --- & --- & 4.2 \\
++D18 & DN flexibility share of the operating savings of the selected plan, 1$\times$ (\%) \emph{[E23 $-$ E14 (components)]} & 78.6\,\% & --- & --- & 4.2, 4.4 \\
+ D19 & Net saving of the selected plan, 1$\times$, \% of its investment cost \emph{[(E23 $-$ E14) / I(E23)]} & 19.3\,\% & --- & --- & 4.2 \\
+-D20 & 1.25 MVA/4 MWh $-$ 1 MVA/4 MWh at node 5 in 2030, 1$\times$ \emph{[E24 $-$ E23]} & $+$2.67 & $V$ = 1\,386.2 & not significant (indistinguishable) & 4.2; 4.6; 5; Table~C.3 \\
+-D21 & 1 MVA/4 MWh at node 9 in 2030 $-$ selected plan, 1$\times$ \emph{[E70 $-$ E23]} & $+$12.8 & $V$ = 512.7 & not significant (unresolved) & 4.2; 4.6; 5 \\
+-D22 & 1 MVA/4 MWh at node 9 in 2030 $-$ no storage, 1$\times$ \emph{[E70 $-$ E14]} & $-$169.6 & $V$ = 203.9 & improvement & 4.2; Table~C.1 \\
+-D23 & DN flexibility cost: selected plan $-$ no storage, 1$\times$, planning period 2030-2034 \emph{[E23 $-$ E14 (components by planning period)]} & $-$403.1 & --- & --- & 4.2 \\
+-D24 & DN flexibility cost: selected plan $-$ no storage, 1$\times$, planning period 2035-2039 \emph{[E23 $-$ E14 (components by planning period)]} & $-$439.6 & --- & --- & 4.2 \\
+-D25 & TN generation cost: selected plan $-$ no storage, 1$\times$, planning period 2030-2034 \emph{[E23 $-$ E14 (components by planning period)]} & $-$150.4 & --- & --- & 4.2 \\
+-D26 & TN generation cost: selected plan $-$ no storage, 1$\times$, planning period 2035-2039 \emph{[E23 $-$ E14 (components by planning period)]} & $-$82.9 & --- & --- & 4.2 \\
++D20 & 1.25 MVA/4 MWh $-$ 1 MVA/4 MWh at node 5 in 2030, 1$\times$ \emph{[E24 $-$ E23]} & $+$2.67 & $V$ = 1\,386.2 & not significant (indistinguishable) & 4.2, 4.6, Table~C.3 \\
++D21 & 1 MVA/4 MWh at node 9 in 2030 $-$ selected plan, 1$\times$ \emph{[E70 $-$ E23]} & $+$12.8 & $V$ = 512.7 & not significant (unresolved) & 4.2, 4.6 \\
++D22 & 1 MVA/4 MWh at node 9 in 2030 $-$ no storage, 1$\times$ \emph{[E70 $-$ E14]} & $-$169.6 & $V$ = 203.9 & improvement & 4.2, Table~C.1 \\
++D23 & DN flexibility cost: selected plan $-$ no storage, 1$\times$, planning period 2030-2034 \emph{[E23 $-$ E14 (components by planning period)]} & $-$403.1 & --- & --- & Table~{\let\bfseries\relax\ref{tab:supp-savings-period-season}}; Tables~6, C.2 \\
++D24 & DN flexibility cost: selected plan $-$ no storage, 1$\times$, planning period 2035-2039 \emph{[E23 $-$ E14 (components by planning period)]} & $-$439.6 & --- & --- & Table~{\let\bfseries\relax\ref{tab:supp-savings-period-season}}; Tables~6, C.2 \\
++D25 & TN generation cost: selected plan $-$ no storage, 1$\times$, planning period 2030-2034 \emph{[E23 $-$ E14 (components by planning period)]} & $-$150.4 & --- & --- & Table~{\let\bfseries\relax\ref{tab:supp-savings-period-season}}; Tables~6, C.2 \\
++D26 & TN generation cost: selected plan $-$ no storage, 1$\times$, planning period 2035-2039 \emph{[E23 $-$ E14 (components by planning period)]} & $-$82.9 & --- & --- & Table~{\let\bfseries\relax\ref{tab:supp-savings-period-season}}; Tables~6, C.2 \\
+ D27 & Avoided DN flexibility cost of the selected plan, 1$\times$: part arising in the DN at node 5 (\%) \emph{[E23 $-$ E14 (components by network)]} & 38.2\,\% & --- & --- & 4.2 \\
+ D28 & Operating cost Q: selected plan (Cycling aging only) $-$ no storage, 1$\times$ \emph{[E72 $-$ E14 (components)]} & $-$1\,174.9 & --- & --- & 4.3, Table~6 \\
+ D29 & Operating cost Q: selected plan (No aging) $-$ no storage, 1$\times$ \emph{[E71 $-$ E14 (components)]} & $-$1\,268.0 & --- & --- & 4.3, Table~6 \\
+-D30 & DN flexibility cost: selected plan $-$ no storage, 1$\times$ \emph{[E23 $-$ E14 (components)]} & $-$845.4 & --- & --- & 4.3, Table~6; 4.4; Table~C.2 \\
++D30 & DN flexibility cost: selected plan $-$ no storage, 1$\times$ \emph{[E23 $-$ E14 (components)]} & $-$845.4 & --- & --- & Tables~6, C.2 \\
+ D31 & DN flexibility cost: selected plan (Cycling aging only) $-$ no storage, 1$\times$ \emph{[E72 $-$ E14 (components)]} & $-$902.4 & --- & --- & 4.3, Table~6 \\
+ D32 & DN flexibility cost: selected plan (No aging) $-$ no storage, 1$\times$ \emph{[E71 $-$ E14 (components)]} & $-$975.3 & --- & --- & 4.3, Table~6 \\
+-D33 & TN generation cost: selected plan $-$ no storage, 1$\times$ \emph{[E23 $-$ E14 (components)]} & $-$230.6 & --- & --- & 4.3, Table~6; 4.4; Table~C.2 \\
++D33 & TN generation cost: selected plan $-$ no storage, 1$\times$ \emph{[E23 $-$ E14 (components)]} & $-$230.6 & --- & --- & Tables~6, C.2 \\
+ D34 & TN generation cost: selected plan (Cycling aging only) $-$ no storage, 1$\times$ \emph{[E72 $-$ E14 (components)]} & $-$272.5 & --- & --- & 4.3, Table~6 \\
+ D35 & TN generation cost: selected plan (No aging) $-$ no storage, 1$\times$ \emph{[E71 $-$ E14 (components)]} & $-$292.6 & --- & --- & 4.3, Table~6 \\
+ D36 & Selected plan (Cycling aging only), re-optimized without the terminal credit $-$ no storage, 1$\times$ \emph{[E73 $-$ E14]} & $-$229.5 & $V$ = 429.9 & improvement & 4.3, Table~6 \\
+-D37 & Selected plan (No aging), credit omitted from F (constant credit, same evaluation) $-$ no storage, 1$\times$ \emph{[I + Q of E71 $-$ F(E14)]} & $-$323.3 & $V$ = 505.4 & improvement & 4.3, Table~6; 4.6; 5 \\
++D37 & Selected plan (No aging), credit omitted from F (constant credit, same evaluation) $-$ no storage, 1$\times$ \emph{[I + Q of E71 $-$ F(E14)]} & $-$323.3 & $V$ = 505.4 & improvement & 4.3, Table~6 \\
+ D38 & Terminal credit: selected plan (Cycling aging only) $-$ no storage, 1$\times$ \emph{[E72 $-$ E14 (components)]} & $+$132.6 & --- & --- & 4.3, Table~6 \\
+ D39 & Terminal credit: selected plan (No aging) $-$ no storage, 1$\times$ \emph{[E71 $-$ E14 (components)]} & $+$206.3 & --- & --- & 4.3, Table~6 \\
+ D40 & Selected plan (Cycling aging only) $-$ no storage, 1$\times$ \emph{[E72 $-$ E14]} & $-$362.8 & $V$ = 455.8 & improvement & 4.3, Table~6 \\
+ D41 & Selected plan (No aging) $-$ no storage, 1$\times$ \emph{[E71 $-$ E14]} & $-$529.5 & $V$ = 505.4 & improvement & 4.3, Table~6 \\
+-D42 & Operating cost Q of the selected plan: No aging $-$ Cycling aging only, 1$\times$ \emph{[Q(E71) $-$ Q(E72)]} & $-$93.1 (7.3\,\%) & $V$ = 934.3 & resolved & 4.3 \\
+-D43 & Operating cost Q of the selected plan: Cycling aging only $-$ Cycling and calendar aging, 1$\times$ \emph{[Q(E72) $-$ Q(E23)]} & $-$98.9 (7.8\,\%) & $V$ = 796.9 & resolved & 4.3 \\
+-D44 & Value: No aging $-$ Cycling and calendar aging, reference investment, 1$\times$ \emph{[value(E22) $-$ value(E17) = F(E17) $-$ F(E22)]} & $+$89.9 (20.9\,\%) & $V$ = 94.4 & resolved & 4.3; 5; App.~C \\
+-D45 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ \emph{[E67 $-$ E1]} & $+$238.5 & $V$ = 297.4 & worse & 4.4, Table~7; App.~C, Table~C.1 \\
+-D46 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 0.75$\times$ \emph{[E11 $-$ E9]} & $+$49.6 & $V$ = 399.7 & worse & 4.4, Table~7; App.~C, Table~C.1 \\
+-D47 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1.5$\times$ \emph{[E61 $-$ E59]} & $-$408.4 & $V$ = 597.4 & improvement & 4.4, Table~7; 4.6; 5; Table~C.1 \\
+-D48 & Selected plan $-$ no storage, scenario set, 1$\times$ \emph{[E66 $-$ E64]} & $-$163.0 & $\Sigma\nu$ 1\,905.8 & improvement & 4.4, Table~7; 5; Table~C.2 \\
+-D49 & Selected plan $-$ no storage, 1$\times$, convention (iv), exact \emph{[E23 $-$ E14, credit repriced]} & $-$234.5 & $V$ = 469.4 & improvement & 4.4, Table~7; 5; Table~C.3 \\
+-D50 & Selected plan $-$ no storage, 1$\times$, convention (v), re-optimized \emph{[E54 $-$ E14, credit repriced]} & $-$390.1 & $V$ = 430.1 & improvement & 4.4, Table~7; 5; Table~C.3 \\
+-D51 & Selected plan $-$ no storage, 1$\times$, discount rate 5 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$85.7 & bar 58.5 & improvement & 4.4, Table~7; 4.6; 5; Table~C.4 \\
+-D52 & Selected plan $-$ no storage, 1$\times$, discount rate 8 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$22.7 & bar 58.5 & improvement & 4.4, Table~7; 4.6; 5; Table~C.4 \\
+-D53 & 0.25 MVA/0.5 MWh at node 9 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E7 $-$ E1]} & $+$44.2 & $V$ = 105.2 & worse & 4.4 \\
+-D54 & 0.25 MVA/0.5 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E4 $-$ E1]} & $+$38.6 & $V$ = 112.7 & worse & 4.4 \\
+-D55 & 0.25 MVA/0.5 MWh at node 7 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E6 $-$ E1]} & $+$47.9 & $V$ = 24.2 & worse & 4.4 \\
+-D56 & 0.25 MVA/1 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E5 $-$ E1]} & $+$56.5 & $V$ = 142.8 & worse & 4.4 \\
+-D57 & 0.25 MVA/1 MWh at node 9 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E8 $-$ E1]} & $+$60.8 & $V$ = 63.0 & worse & 4.4 \\
+-D58 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ selected plan, 1.5$\times$ (implied by ``the highest among the four fixed plans'') \emph{[E62 $-$ E61]} & $+$1.19 & $V$ = 1\,214.6 & not significant (indistinguishable) & 4.4; App.~C \\
+-D59 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ selected plan, 1.5$\times$ (implied by ``the highest among the four fixed plans'') \emph{[E60 $-$ E61]} & $+$325.1 & $V$ = 635.8 & worse & 4.4 \\
+-D60 & 1 MVA/4 MWh at node 9 in 2030 $-$ selected plan, 1.5$\times$ (implied by ``the highest among the four fixed plans'') \emph{[E63 $-$ E61]} & $+$17.3 & $V$ = 683.1 & worse & 4.4 \\
+-D61 & Reduction of the selected plan: scenario set vs expected profiles (\% smaller) \emph{[(E66 $-$ E64) vs (E23 $-$ E14), within each model]} & 10.6\,\% & --- & --- & 4.4; 5 \\
+-D62 & DN flexibility cost: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $-$782.6 & --- & --- & 4.4; Table~C.2 \\
+-D63 & TN generation cost: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $-$280.6 & --- & --- & 4.4; Table~C.2 \\
+-D64 & Terminal credit: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $+$44.4 & --- & --- & 4.4; Table~C.2 \\
+-D65 & Selected plan $-$ no storage, 1$\times$, convention (ii), fixed dispatch \emph{[E23 $-$ E14, credit repriced]} & $-$284.5 & range $-$388.7 to $-$284.5 k\euro{} & improvement & 4.4; 5; Table~C.3 \\
+-D66 & Selected plan $-$ no storage, 1$\times$, convention (iii), re-optimized \emph{[E54 $-$ E14, credit repriced]} & $-$338.1 & $V$ = 430.1 & improvement & 4.4; 5; Table~C.3 \\
++D42 & Operating cost Q of the selected plan: No aging $-$ Cycling aging only, 1$\times$ \emph{[Q(E71) $-$ Q(E72)]} & $-$93.1 (7.3\,\%) & $V$ = 934.3 & resolved & 4.3, Table~6 \\
++D43 & Operating cost Q of the selected plan: Cycling aging only $-$ Cycling and calendar aging, 1$\times$ \emph{[Q(E72) $-$ Q(E23)]} & $-$98.9 (7.8\,\%) & $V$ = 796.9 & resolved & 4.3, Table~6 \\
++D44 & Value: No aging $-$ Cycling and calendar aging, reference investment, 1$\times$ \emph{[value(E22) $-$ value(E17) = F(E17) $-$ F(E22)]} & $+$89.9 (20.9\,\%) & $V$ = 94.4 & resolved & 4.3, Table~C.5 \\
++D45 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ \emph{[E67 $-$ E1]} & $+$238.5 & $V$ = 297.4 & worse & 4.4, Tables~7, C.1 \\
++D46 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 0.75$\times$ \emph{[E11 $-$ E9]} & $+$49.6 & $V$ = 399.7 & worse & 4.4, Tables~7, C.1 \\
++D47 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1.5$\times$ \emph{[E61 $-$ E59]} & $-$408.4 & $V$ = 597.4 & improvement & 4.4, Tables~7, C.1 \\
++D48 & Selected plan $-$ no storage, scenario set, 1$\times$ \emph{[E66 $-$ E64]} & $-$163.0 & $\Sigma\nu$ 1\,905.8 & improvement & 4.4, Tables~7, C.2 \\
++D49 & Selected plan $-$ no storage, 1$\times$, convention (iv), exact \emph{[E23 $-$ E14, credit repriced]} & $-$234.5 & $V$ = 469.4 & improvement & 4.4, Tables~7, C.3 \\
++D50 & Selected plan $-$ no storage, 1$\times$, convention (v), re-optimized \emph{[E54 $-$ E14, credit repriced]} & $-$390.1 & $V$ = 430.1 & improvement & 4.4, Tables~7, C.3 \\
++D51 & Selected plan $-$ no storage, 1$\times$, discount rate 5 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$85.7 & bar 58.5 & improvement & 4.4, Tables~7, C.4 \\
++D52 & Selected plan $-$ no storage, 1$\times$, discount rate 8 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$22.7 & bar 58.5 & improvement & 4.4, Tables~7, C.4 \\
++D53 & 0.25 MVA/0.5 MWh at node 9 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E7 $-$ E1]} & $+$44.2 & $V$ = 105.2 & worse & Supporting data (Table~{\let\bfseries\relax\ref{tab:supp-record-costs}}) \\
++D54 & 0.25 MVA/0.5 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E4 $-$ E1]} & $+$38.6 & $V$ = 112.7 & worse & Supporting data (Table~{\let\bfseries\relax\ref{tab:supp-record-costs}}) \\
++D55 & 0.25 MVA/0.5 MWh at node 7 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E6 $-$ E1]} & $+$47.9 & $V$ = 24.2 & worse & Supporting data (Table~{\let\bfseries\relax\ref{tab:supp-record-costs}}) \\
++D56 & 0.25 MVA/1 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E5 $-$ E1]} & $+$56.5 & $V$ = 142.8 & worse & Supporting data (Table~{\let\bfseries\relax\ref{tab:supp-record-costs}}) \\
++D57 & 0.25 MVA/1 MWh at node 9 in 2030 $-$ no storage, 0.5$\times$ (closest neighbor) \emph{[E8 $-$ E1]} & $+$60.8 & $V$ = 63.0 & worse & Supporting data (Table~{\let\bfseries\relax\ref{tab:supp-record-costs}}) \\
++D58 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ selected plan, 1.5$\times$ (implied by ``the highest among the four fixed plans'') \emph{[E62 $-$ E61]} & $+$1.19 & $V$ = 1\,214.6 & not significant (indistinguishable) & 4.4, Table~C.1 \\
++D59 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ selected plan, 1.5$\times$ (implied by ``the highest among the four fixed plans'') \emph{[E60 $-$ E61]} & $+$325.1 & $V$ = 635.8 & worse & Table~C.1 \\
++D60 & 1 MVA/4 MWh at node 9 in 2030 $-$ selected plan, 1.5$\times$ (implied by ``the highest among the four fixed plans'') \emph{[E63 $-$ E61]} & $+$17.3 & $V$ = 683.1 & worse & Table~C.1 \\
++D61 & Reduction of the selected plan: scenario set vs expected profiles (\% smaller) \emph{[(E66 $-$ E64) vs (E23 $-$ E14), within each model]} & 10.6\,\% & --- & --- & 4.4, Table~C.2 \\
++D62 & DN flexibility cost: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $-$782.6 & --- & --- & Table~C.2 \\
++D63 & TN generation cost: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $-$280.6 & --- & --- & Table~C.2 \\
++D64 & Terminal credit: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $+$44.4 & --- & --- & Table~C.2 \\
++D65 & Selected plan $-$ no storage, 1$\times$, convention (ii), fixed dispatch \emph{[E23 $-$ E14, credit repriced]} & $-$284.5 & range $-$388.7 to $-$284.5 k\euro{} & improvement & Table~C.3 \\
++D66 & Selected plan $-$ no storage, 1$\times$, convention (iii), re-optimized \emph{[E54 $-$ E14, credit repriced]} & $-$338.1 & $V$ = 430.1 & improvement & Table~C.3 \\
+ D67 & Priced interface active-power mismatch (reporting diagnostic) at cycle 300: largest difference between the compared scenario-set evaluations \emph{[E64, E66, E65]} & 2.17 & --- & --- & App.~A.5 \\
+ D68 & Pilot: error allowance, twice the largest difference between a pair cost difference at the stopping-rule depth and after 175 cycles \emph{[E14, E15, E16, E17, E18, E19, E20]} & 17.5 & --- & --- & App.~A.5 \\
+-D69 & Coordinated $-$ centralized cost, no storage, scenario set at 0.5$\times$, winter 2025 (\euro{} of discounted cost) \emph{[centralized multi-period AC OPF]} & 16.709~\euro{} & relative $2.1\times10^{-7}$ & --- & App.~B.2 \\
+-D70 & Coordinated $-$ centralized cost, no storage, scenario set at 0.5$\times$, summer 2035 (\euro{} of discounted cost) \emph{[centralized multi-period AC OPF]} & 114.740~\euro{} & relative $2.0\times10^{-6}$ & --- & App.~B.2 \\
+-D71 & Coordinated $-$ centralized cost per representative day of 2025, benchmark realization: largest absolute difference (\euro{} per day) \emph{[centralized multi-period AC OPF]} & 0.125~\euro{} & --- & --- & App.~B.2 \\
++D69 & Coordinated $-$ centralized cost, no storage, scenario set at 0.5$\times$, winter 2025 (\euro{} of discounted cost) \emph{[centralized multi-period AC OPF]} & 16.709~\euro{} & relative $2.1\times10^{-7}$ & --- & 4.5, App.~B.2, Table~B.1 \\
++D70 & Coordinated $-$ centralized cost, no storage, scenario set at 0.5$\times$, summer 2035 (\euro{} of discounted cost) \emph{[centralized multi-period AC OPF]} & 114.740~\euro{} & relative $2.0\times10^{-6}$ & --- & 4.5, App.~B.2, Table~B.1 \\
++D71 & Coordinated $-$ centralized cost per representative day of 2025, benchmark realization: largest absolute difference (\euro{} per day) \emph{[centralized multi-period AC OPF]} & 0.125~\euro{} & --- & --- & 4.5, App.~B.2, Table~B.1 \\
+ D72 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 0.5$\times$ \emph{[E68 $-$ E1]} & $+$254.3 & $V$ = 641.8 & worse & App.~C, Table~C.1 \\
+ D73 & 1 MVA/4 MWh at node 9 in 2030 $-$ no storage, 0.5$\times$ \emph{[E69 $-$ E1]} & $+$248.0 & $V$ = 177.8 & worse & App.~C, Table~C.1 \\
+ D74 & Reference investment $-$ no storage, 0.5$\times$ \emph{[E2 $-$ E1]} & $+$78.7 & $V$ = 54.9 & worse & App.~C, Table~C.1 \\
+@@ -113,7 +127,7 @@
+ D90 & Reference investment $-$ no storage, 1$\times$, discount rate 0 \% (operation fixed at 2 \%) \emph{[E17 $-$ E14, reweighted]} & $-$60.0 & bar 31.9 & improvement & App.~C, Table~C.4 \\
+ D91 & Reference investment $-$ no storage, 1$\times$, discount rate 5 \% (operation fixed at 2 \%) \emph{[E17 $-$ E14, reweighted]} & $+$23.8 & bar 26.2 & not established (fixed operation) & App.~C, Table~C.4 \\
+ D92 & Reference investment $-$ no storage, 1$\times$, discount rate 8 \% (operation fixed at 2 \%) \emph{[E17 $-$ E14, reweighted]} & $+$59.0 & bar 26.2 & not established (fixed operation) & App.~C, Table~C.4 \\
+-D93 & Selected plan $-$ no storage, 1$\times$, discount rate 0 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$273.8 & bar 71.4 & improvement & Table~C.4 \\
++D93 & Selected plan $-$ no storage, 1$\times$, discount rate 0 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$273.8 & bar 71.4 & improvement & 4.4, Tables~7, C.4 \\
+ D94 & Value of the reference investment (Cycling and calendar aging), 1$\times$: operating cost avoided relative to no storage plus terminal credit \emph{[Q(E14) $-$ Q(E17) + terminal credit(E17)]} & 339.8 & --- & --- & App.~C, Table~C.5 \\
+ D95 & Value of the reference investment (No aging), 1$\times$: operating cost avoided relative to no storage plus terminal credit \emph{[Q(E14) $-$ Q(E22) + terminal credit(E22)]} & 429.7 & --- & --- & App.~C, Table~C.5 \\
+ D96 & Value: No aging $-$ Cycling aging only, reference investment, 1$\times$ \emph{[value(E22) $-$ value(E21) = F(E21) $-$ F(E22)]} & $+$43.4 (10.1\,\%) & $V$ = 105.1 & resolved & App.~C \\
+--- v8/s9.tex
++++ v9_draft2/s9.tex
+@@ -116,7 +116,7 @@
+ 
+ \subsection*{Selected plan under the three aging settings}
+ 
+-Table~\ref{tab:supp-aging-selected} gives the evaluations of the selected plan under the three aging settings of the paper and Table~\ref{tab:supp-aging-selected-pairs} the differences between them, with the numerical variation $V$ of each pair; Figure~\ref{fig:supp-soh-selected} shows the state of health of the unit. The net saving without terminal credit is that of the evaluations re-optimized without the credit for cycling aging only and for cycling and calendar aging; without aging the credit is constant, so the value follows from the same evaluation. A comparison of the same plan under two settings is resolved when $|\Delta| \ge R + 3$~k\euro{}, $V \le R/4$ and the evaluation limits are met.
++Table~\ref{tab:supp-aging-selected} gives the evaluations of the selected plan under the three aging settings of the paper and Table~\ref{tab:supp-aging-selected-pairs} the differences between them, with the numerical variation $V$ of each pair; Figure~\ref{fig:supp-soh-selected} shows the state of health of the unit. The net saving without terminal credit is that of the evaluations re-optimized without the credit for cycling aging only and for cycling and calendar aging; without aging the credit is constant, so the value follows from the same evaluation. A comparison of the same plan under two settings is resolved when $|\Delta| > R + 3$~k\euro{}, $V \le R/4$ and the evaluation limits are met.
+ 
+ \begin{table}[htbp]
+ \centering
+--- v8/supplement.tex
++++ v9_draft2/supplement.tex
+@@ -19,9 +19,9 @@
+ \begin{document}
+ \maketitle
+ 
+-This document is the supplementary material of the paper. Sections~\ref{sec:supp-s1}--\ref{sec:supp-s3} give the data of the case study: the market prices, the transmission network and the active distribution networks, each with the three scenarios and the expected profiles used in the planning search. Section~\ref{sec:supp-s4} lists the numerical settings of the evaluations. Section~\ref{sec:supp-benchmark} gives the coordination benchmark per solver start, Section~\ref{sec:supp-screening} the screening results at half the base flexibility prices (0.5$\times$) and at the base flexibility prices (1$\times$), Section~\ref{sec:supp-record} the record of every evaluation continued to 300 coordination cycles, Section~\ref{sec:supp-pairs} every difference reported in the paper with its operands, numerical resolution terms and class, and Section~\ref{sec:supp-selected-plan} the operation, the savings and the aging results of the selected plan. Price levels are multiples of the base flexibility prices (1$\times$). Sections, tables and figures of this supplement are numbered with the prefix~S; all other references are to the paper.
++Sections~\ref{sec:supp-s1}--\ref{sec:supp-s3} describe the market and network data used to evaluate shared battery storage in the 108-bus test system. Section~\ref{sec:supp-s4} gives the numerical settings. Sections~\ref{sec:supp-benchmark}--\ref{sec:supp-pairs} document the coordination benchmark, investment screening, operational evaluations and comparisons between plans. Section~\ref{sec:supp-selected-plan} examines how the selected battery operates, where the savings arise and how aging affects its economic value.
+ 
+-The machine-readable data behind every table and figure are provided as CSV files, at full precision, in the accompanying data archive: the base profiles, growth rates, and scenario and expected profiles of all representative years, the network data, the numerical settings, the benchmark, screening, evaluation-record and comparison tables, and the data of the selected-plan figures and tables. The archive also contains a README that describes every file and column with its unit, and a SHA-256 inventory of every file.
++The accompanying archive contains the input profiles and numerical results in CSV format, a data dictionary and a SHA-256 inventory. The prefix~S identifies sections, tables and figures in this supplement. References without this prefix refer to the main article.
+ 
+ \tableofcontents
+ 
