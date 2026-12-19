@@ -1,0 +1,86 @@
+\section{Screening results}
+\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+\label{sec:supp-screening}
+
+The screening stage of the planning search (Planning-Search Settings, in the appendix of the paper) evaluates 18 plans at each price level: a 0.25~MVA unit with 0.5 and 1~MWh at every candidate node (5, 7, 9) and installation year (2025, 2030, 2035). It then evaluates four larger units (the ladder): 0.5 and 1~MVA at nodes~5 and~9 in 2030, the two node--year combinations with the lowest screened costs, with 2 and 4~MWh at twice the data-based prices and 1 and 2~MWh at the data-based prices. Each table therefore has 22 rows, plus the plan without storage as reference. All values are at the stopping-rule (exit) depth; they are used only to classify plans and to select the starting candidates, never as reported costs. At twice the data-based prices the plan without storage and the reference investment were taken from the stopping-rule view of their settled pilot evaluations. One screened plan at twice the data-based prices, 0.25~MVA/0.5~MWh at node~9 in 2025, was recorded while the search ran as not having met the stopping rule, because recovered local solves were then not fully accounted for; with that accounting corrected it meets the rule and is unresolved, and the table gives the corrected class. The correction changes no other row and no selection of the search.
+
+The class is the one recorded by the search: worse if $\Delta F \ge R + e$, candidate if $\Delta F \le -R + e$, unresolved otherwise, with $R = 10$~k\euro{} and $e$ the larger of $\varepsilon^{\text{F}} = 17.49$~k\euro{} and the sum of the two ranges $\nu$ at the exit depth. The CSV files also give the class with $e = \varepsilon^{\text{F}}$ alone.
+
+\begin{table}[htbp]
+\centering
+\caption{Screening results at data-based prices, expected-profile model, at the stopping-rule depth. $F = I + Q - C^{\text{Salvage}}$, \euro{} of total discounted planning cost (2\,\%); $\Delta F = F(\boldsymbol{x}) - F(\boldsymbol{0})$; $\nu$: range of $F$ over the ten cycles before the stopping-rule cycle; $e$: error allowance; $R = 10\,000$~\euro{}. Exit cycle: cycle at which the residual-based stopping rule was met.}
+\label{tab:supp-screening-1x}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrrrlr@{}}
+\toprule
+Node & Year & MVA/MWh & $I$ (k\euro{}) & $F$ (k\euro{}) & $\Delta F$ (k\euro{}) & $\nu$ (k\euro{}) & Class & Cycle \\
+\midrule
+\multicolumn{3}{@{}l}{No storage (reference)} & 0.0 & 665\,232.2 & --- & 13.2 & --- & 85 \\
+\multicolumn{9}{@{}l}{\emph{Screening: 0.25~MVA units}}\\
+5 & 2025 & 0.25/1 & 318.0 & 665\,284.0 & $+$51.8 & 14.1 & worse & 83 \\
+5 & 2025 & 0.25/0.5 & 191.0 & 665\,289.2 & $+$57.0 & 5.6 & worse & 86 \\
+5 & 2030 & 0.25/1 & 236.2 & 665\,268.2 & $+$35.9 & 12.2 & worse & 84 \\
+5 & 2030 & 0.25/0.5 & 141.9 & 665\,261.9 & $+$29.7 & 10.3 & unresolved & 84 \\
+5 & 2035 & 0.25/1 & 198.0 & 665\,288.9 & $+$56.6 & 11.7 & worse & 82 \\
+5 & 2035 & 0.25/0.5 & 118.9 & 665\,282.8 & $+$50.6 & 6.4 & worse & 81 \\
+7 & 2025 & 0.25/1 & 318.0 & 665\,290.6 & $+$58.3 & 13.2 & worse & 83 \\
+7 & 2025 & 0.25/0.5 & 191.0 & 665\,287.3 & $+$55.1 & 9.5 & worse & 84 \\
+7 & 2030 & 0.25/1 & 236.2 & 665\,281.0 & $+$48.8 & 9.9 & worse & 83 \\
+7 & 2030 & 0.25/0.5 & 141.9 & 665\,264.4 & $+$32.1 & 10.2 & unresolved & 84 \\
+7 & 2035 & 0.25/1 & 198.0 & 665\,301.1 & $+$68.8 & 5.5 & worse & 88 \\
+7 & 2035 & 0.25/0.5 & 118.9 & 665\,279.2 & $+$46.9 & 8.2 & worse & 85 \\
+9 & 2025 & 0.25/1 & 318.0 & 665\,284.4 & $+$52.2 & 14.4 & worse & 83 \\
+9 & 2025 & 0.25/0.5 & 191.0 & 665\,288.4 & $+$56.2 & 9.1 & worse & 85 \\
+9 & 2030 & 0.25/1 & 236.2 & 665\,275.4 & $+$43.1 & 12.9 & worse & 84 \\
+9 & 2030 & 0.25/0.5 & 141.9 & 665\,259.6 & $+$27.4 & 12.0 & unresolved & 83 \\
+9 & 2035 & 0.25/1 & 198.0 & 665\,295.5 & $+$63.2 & 4.3 & worse & 87 \\
+9 & 2035 & 0.25/0.5 & 118.9 & 665\,287.9 & $+$55.7 & 13.8 & worse & 84 \\
+\multicolumn{9}{@{}l}{\emph{Ladder: larger units}}\\
+9 & 2030 & 0.5/1 & 283.8 & 665\,298.3 & $+$66.0 & 20.5 & worse & 85 \\
+9 & 2030 & 1/2 & 567.5 & 665\,425.4 & $+$193.2 & 8.2 & worse & 81 \\
+5 & 2030 & 0.5/1 & 283.8 & 665\,295.7 & $+$63.4 & 27.5 & worse & 83 \\
+5 & 2030 & 1/2 & 567.5 & 665\,437.4 & $+$205.1 & 7.9 & worse & 79 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Screening results at twice the data-based prices, expected-profile model, at the stopping-rule depth. $F = I + Q - C^{\text{Salvage}}$, \euro{} of total discounted planning cost (2\,\%); $\Delta F = F(\boldsymbol{x}) - F(\boldsymbol{0})$; $\nu$: range of $F$ over the ten cycles before the stopping-rule cycle; $e$: error allowance; $R = 10\,000$~\euro{}. Exit cycle: cycle at which the residual-based stopping rule was met.}
+\label{tab:supp-screening-2x}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrrrlr@{}}
+\toprule
+Node & Year & MVA/MWh & $I$ (k\euro{}) & $F$ (k\euro{}) & $\Delta F$ (k\euro{}) & $\nu$ (k\euro{}) & Class & Cycle \\
+\midrule
+\multicolumn{3}{@{}l}{No storage (reference)} & 0.0 & 812\,009.2 & --- & 4.3 & --- & 120 \\
+\multicolumn{9}{@{}l}{\emph{Screening: 0.25~MVA units}}\\
+5 & 2025 & 0.25/1 & 318.0 & 811\,983.2 & $-$26.0 & 4.2 & candidate & 124 \\
+5 & 2025 & 0.25/0.5 & 191.0 & 812\,020.5 & $+$11.3 & 1.5 & unresolved & 128 \\
+5 & 2030 & 0.25/1 & 236.2 & 811\,963.8 & $-$45.4 & 1.3 & candidate & 125 \\
+5 & 2030 & 0.25/0.5 & 141.9 & 811\,996.6 & $-$12.6 & 1.4 & candidate & 127 \\
+5 & 2035 & 0.25/1 & 198.0 & 812\,005.0 & $-$4.2 & 1.1 & candidate & 125 \\
+5 & 2035 & 0.25/0.5 & 118.9 & 812\,019.3 & $+$10.0 & 4.9 & unresolved & 127 \\
+7 & 2025 & 0.25/1 & 318.0 & 811\,988.3 & $-$20.9 & 1.4 & candidate & 126 \\
+7 & 2025 & 0.25/0.5 & 191.0 & 812\,023.3 & $+$14.1 & 1.7 & unresolved & 124 \\
+7 & 2030 & 0.25/1 & 236.2 & 811\,969.9 & $-$39.3 & 7.8 & candidate & 124 \\
+7 & 2030 & 0.25/0.5 & 141.9 & 812\,000.9 & $-$8.3 & 2.1 & candidate & 125 \\
+7 & 2035 & 0.25/1 & 198.0 & 812\,008.0 & $-$1.2 & 1.7 & candidate & 124 \\
+7 & 2035 & 0.25/0.5 & 118.9 & 812\,023.9 & $+$14.7 & 9.1 & unresolved & 126 \\
+9 & 2025 & 0.25/1 & 318.0 & 811\,989.0 & $-$20.2 & 2.8 & candidate & 119 \\
+9 & 2025 & 0.25/0.5 & 191.0 & 812\,020.7 & $+$11.5 & 0.8 & unresolved & 126 \\
+9 & 2030 & 0.25/1 & 236.2 & 811\,965.1 & $-$44.1 & 1.5 & candidate & 127 \\
+9 & 2030 & 0.25/0.5 & 141.9 & 812\,001.2 & $-$8.0 & 2.0 & candidate & 127 \\
+9 & 2035 & 0.25/1 & 198.0 & 812\,006.7 & $-$2.5 & 0.9 & candidate & 131 \\
+9 & 2035 & 0.25/0.5 & 118.9 & 812\,020.2 & $+$11.0 & 1.0 & unresolved & 133 \\
+\multicolumn{9}{@{}l}{\emph{Ladder: larger units}}\\
+5 & 2030 & 0.5/2 & 472.3 & 811\,917.8 & $-$91.4 & 3.2 & candidate & 126 \\
+5 & 2030 & 1/4 & 944.7 & 811\,830.4 & $-$178.8 & 0.8 & candidate & 185 \\
+9 & 2030 & 0.5/2 & 472.3 & 811\,924.6 & $-$84.6 & 1.7 & candidate & 121 \\
+9 & 2030 & 1/4 & 944.7 & 811\,840.3 & $-$168.9 & 1.6 & candidate & 155 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

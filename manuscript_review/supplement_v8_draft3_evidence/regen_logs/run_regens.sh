@@ -1,0 +1,22 @@
+#!/bin/bash
+# sequential, attached regenerations for W-v8e evidence; each job's stdout and stderr captured separately
+set -u
+cd /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation
+P=/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python
+S=/private/tmp/claude-501/s/455958068561/scratchpad/w8e/rg
+L=$S/logs; mkdir -p $L
+run() { name=$1; shift; echo "== $name: $*"; "$@" > $L/$name.stdout.log 2> $L/$name.stderr.log; echo "   rc=$?"; }
+for N in 2 3 4 5 6 7; do run gen_v$N $P -u manuscript_review/gen_supplement.py --out-dir $S/v$N --regenerate-version $N; done
+run gen_draft1 $P -u manuscript_review/gen_supplement.py --v8-draft --out-dir $S/draft1
+run gen_draft2 $P -u manuscript_review/gen_supplement.py --v8-draft-at 31667b4 --out-dir $S/draft2
+run gen_draft3_det $P -u manuscript_review/gen_supplement.py --v8-draft-at 31667b4 --v8-rev 3 --out-dir $S/draft3_det
+run inputs_v2 $P -u manuscript_review/supp6_inputs.py --out-dir $S/parts/inputs_v2
+run inputs_v3 $P -u manuscript_review/supp6_inputs.py --v8-base-level --out-dir $S/parts/inputs_v3
+run inputs_v4 $P -u manuscript_review/supp6_inputs.py --v8-draft2 --out-dir $S/parts/inputs_v4
+run inputs_v5 $P -u manuscript_review/supp6_inputs.py --v8-draft3 --out-dir $S/parts/inputs_v5
+run results_v2 $P -u manuscript_review/supp6_results.py --out $S/parts/results_v2 --compile-test $S/parts/ct_v2
+run results_v3 $P -u manuscript_review/supp6_results.py --numbered-locations-at 6ecb61b --out $S/parts/results_v3 --compile-test $S/parts/ct_v3
+run results_v4 $P -u manuscript_review/supp6_results.py --v8-at 0094530 --out $S/parts/results_v4 --compile-test $S/parts/ct_v4
+run results_v5 $P -u manuscript_review/supp6_results.py --v8-at 31667b4 --out $S/parts/results_v5 --compile-test $S/parts/ct_v5
+run results_v6 $P -u manuscript_review/supp6_results.py --v8-at 31667b4 --v8-rev 3 --out $S/parts/results_v6 --compile-test $S/parts/ct_v6
+echo done

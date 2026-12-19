@@ -1,0 +1,280 @@
+{
+ "schema": "p515_s56_step4_calib_launcher_v1",
+ "mode": "sigterm_test (TEST ONLY; zero solves; sleeper child)",
+ "phase": "calib",
+ "instance": "A",
+ "arm": "V1",
+ "cap": 140,
+ "prefix_cycles": 46,
+ "utc_start": "2026-11-29T22:37:24.125310+00:00",
+ "pid": 39357,
+ "spec": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/frozen_step4_calib_spec_v5_3f7246f9.json",
+  "sha256": "3f7246f96cf2b97d3fe7ac481a08f728cee86f6aea043bb4d9a3ebaa064449cf"
+ },
+ "script": "p515_s56_step4_calib.py",
+ "script_sha256": "5920a19d58f0998cf06ce595a932d71570aae7041fd8e5a7b49635d42498c086",
+ "git_head": "ee9978ba5d171d6ed1bb8dc9607885ebda6fb422",
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "lock_path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/v4_suite_on_v5/sigterm_6/test_campaign.lock",
+ "refusals": [],
+ "error": {
+  "error": "Terminated: SIGTERM received before the launch, at 2026-11-29T22:37:26.103030+00:00",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 463, in execute_campaign\n    handler.arm()\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 431, in arm\n    raise Terminated(f'SIGTERM received before the launch, at {self.received[0][\"utc\"]}')\nTerminated: SIGTERM received before the launch, at 2026-11-29T22:37:26.103030+00:00\n"
+ },
+ "campaign": {
+  "root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/v4_suite_on_v5/sigterm_6/campaign_sigterm_test_A",
+  "spec": {
+   "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/build_v5/v4_suite_on_v5/sigterm_6/campaign_sigterm_test_A/campaign_spec_sigterm_test_a_ffb3df4a.json",
+   "sha256": "ffb3df4aa3a09e735731c02b5ba8c9a95cb7dc0778885f508f4d2ff87d505cf3"
+  },
+  "entry": {
+   "label": "x0_V1_calib",
+   "eval_key": "a918ba210411acece96b1c22bb4f948e603d3a77c789c454ca306d895e9913eb",
+   "eval_dir": "a918ba210411acec_x0_v1_calib"
+  }
+ },
+ "eval_key_equals_step4_main_v1": true,
+ "test_child_command": [
+  "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+  "-c",
+  "import time; time.sleep(600)"
+ ],
+ "lock_released": false,
+ "lock_file_present_after_release": false,
+ "monitor": {
+  "prefix": 46,
+  "compared_live": {},
+  "reference_counts": {},
+  "mismatches": [],
+  "n_mismatches": 0,
+  "stop_fired": null,
+  "projection": null,
+  "t_launch_epoch": null,
+  "t_obs_capture_line_epoch": {},
+  "vmstat_files": [],
+  "errors": []
+ },
+ "monitor_started": false,
+ "sigterm": {
+  "installed": true,
+  "received": [
+   {
+    "utc": "2026-11-29T22:37:26.103030+00:00",
+    "armed": false
+   }
+  ],
+  "n_received": 1,
+  "raised_utc": "2026-11-29T22:37:55.064637+00:00"
+ },
+ "results": [
+  {
+   "arm": "V1",
+   "status": null,
+   "cycles_run": null,
+   "exit_code": null,
+   "wall_s_parent_view": null,
+   "solve_profile": null,
+   "peak_rss": null,
+   "eval_dir": null
+  }
+ ],
+ "result_summary": {
+  "all_exit_0": false,
+  "reached_cap": false
+ },
+ "prefix_gate_post_run": {
+  "prefix": 46,
+  "excluded_keys": [
+   "capture_s",
+   "cycle_wall_s",
+   "log_bytes",
+   "log_path",
+   "pid",
+   "response_capture_s",
+   "rss_bytes",
+   "ru_maxrss_bytes",
+   "timestamp_utc",
+   "utc",
+   "wall_s"
+  ],
+  "files": {
+   "per_cycle_record.jsonl": {
+    "n_reference": 46,
+    "n_run": 0,
+    "n_differ": 0,
+    "first_differences": [],
+    "keys_in_one_file_only": [
+     "E_abs_d_p_mwh_unweighted",
+     "E_abs_d_p_mwh_weighted",
+     "boyd_all_pass",
+     "boyd_ess_channel_pass",
+     "boyd_ess_dual_ratio",
+     "boyd_ess_primal_ratio",
+     "boyd_pf_channel_pass",
+     "boyd_pf_dual_ratio",
+     "boyd_pf_primal_ratio",
+     "boyd_pf_r_deviation_part",
+     "boyd_pf_r_expectation_part",
+     "boyd_pf_s_deviation_part",
+     "boyd_pf_s_expectation_part",
+     "boyd_stop",
+     "boyd_v_channel_pass",
+     "boyd_v_dual_ratio",
+     "boyd_v_primal_ratio",
+     "boyd_v_r_deviation_part",
+     "boyd_v_r_expectation_part",
+     "boyd_v_s_deviation_part",
+     "boyd_v_s_expectation_part",
+     "consecutive_converged_cycles",
+     "covariance_dso_weighted",
+     "curtailed_res_dso_mwh_weighted",
+     "curtailed_res_tso_mwh_weighted",
+     "cycle",
+     "cycle_convergence",
+     "cycle_wall_s",
+     "efc_per_day_max",
+     "gross_operational_cost",
+     "gross_operational_cost_contracted_excluded",
+     "gross_operational_cost_settlement_excluded_in_full",
+     "interface_coupling_aa_forced_off",
+     "interface_coupling_active",
+     "interface_coupling_capture_error",
+     "interface_coupling_row18_charge_reactive",
+     "interface_coupling_voltage_mode",
+     "local_solves_ok",
+     "market_part_mw2h_unweighted",
+     "market_part_mw2h_weighted",
+     "max_abs_d_p_mw",
+     "n_non_optimal_block_terminations",
+     "net_operational_recourse_contracted_excluded",
+     "net_operational_recourse_settlement_excluded_in_full",
+     "non_optimal_blocks",
+     "objective_change_abs",
+     "objective_change_ratio",
+     "objective_tolerance",
+     "operation_part_mw2h_unweighted",
+     "operation_part_mw2h_weighted",
+     "priced_residual_dual_part",
+     "priced_residual_pr",
+     "priced_residual_pr_abs",
+     "priced_residual_price_part",
+     "recourse",
+     "response_capture_error",
+     "response_capture_s",
+     "response_captured",
+     "response_cycle",
+     "rho_ess_action",
+     "rho_ess_after",
+     "rho_freeze_active",
+     "rho_pf_action",
+     "rho_pf_after",
+     "rho_v_action",
+     "rho_v_after",
+     "row18_charge_weighted",
+     "rss_bytes",
+     "ru_maxrss_bytes",
+     "scenario_mismatch_by_dn",
+     "scenario_mismatch_p_max_mw",
+     "scenario_mismatch_p_rms_mw",
+     "scenario_mismatch_q_max_mvar",
+     "scenario_mismatch_q_rms_mvar",
+     "scenario_mismatch_v_max_pu",
+     "scenario_mismatch_v_rms_pu",
+     "sum_omega_d2_p_mw2h_unweighted",
+     "sum_omega_d2_p_mw2h_weighted",
+     "terminal_salvage_value"
+    ],
+    "equal": false
+   },
+   "s56_cycle_capture.jsonl": {
+    "n_reference": 46,
+    "n_run": 0,
+    "n_differ": 0,
+    "first_differences": [],
+    "keys_in_one_file_only": [
+     "capture_s",
+     "captured",
+     "cycle",
+     "dual_expectation_v",
+     "error",
+     "primal_deviation",
+     "primal_expectation",
+     "q_blocks",
+     "rho",
+     "tail_compl_inf_tol",
+     "voltage_pin"
+    ],
+    "equal": false
+   },
+   "interface_duals_per_cycle.jsonl": {
+    "n_reference": 46,
+    "n_run": 0,
+    "n_differ": 0,
+    "first_differences": [],
+    "keys_in_one_file_only": [
+     "capture_s",
+     "captured",
+     "cycle",
+     "error",
+     "lambda_dev_p_dso",
+     "lambda_dev_p_tso",
+     "lambda_dev_q_dso",
+     "lambda_dev_q_tso",
+     "lambda_dev_v_dso",
+     "lambda_dev_v_tso",
+     "lambda_pf_p_dso",
+     "lambda_pf_p_tso",
+     "lambda_pf_q_dso",
+     "lambda_pf_q_tso"
+    ],
+    "equal": false
+   },
+   "network_ipopt_solve_records_append.jsonl": {
+    "n_reference": 188,
+    "n_run": 0,
+    "n_differ": 0,
+    "first_differences": [],
+    "keys_in_one_file_only": [
+     "agent",
+     "attempt",
+     "compl_inf_tol_in_force",
+     "compl_inf_tol_logged",
+     "compl_inf_tol_passed",
+     "day",
+     "exit",
+     "floor_status",
+     "iterations",
+     "log_bytes",
+     "log_path",
+     "mu_final",
+     "mu_floor",
+     "mu_over_floor",
+     "mu_strategy_passed",
+     "network",
+     "obj_scaling_factor",
+     "options_list_agrees",
+     "parse_reason",
+     "round",
+     "tol_in_force",
+     "warm_start",
+     "year"
+    ],
+    "equal": false
+   }
+  },
+  "held": false
+ },
+ "guard": {
+  "label": "P5.15 S56 step 4 calibration launcher (this process never solves)",
+  "counts": {
+   "permitted_solve": 0,
+   "permitted_exec": 0,
+   "blocked_solve": 0,
+   "blocked_exec": 0
+  },
+  "verify_failures": []
+ },
+ "wall_s": 31.07597279548645,
+ "utc_end": "2026-11-29T22:37:55.200885+00:00"
+}

@@ -1,0 +1,45 @@
+\documentclass[a4paper]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{eurosym}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\title{Supplementary material for:\\ Degradation-Aware Planning of Shared Battery Energy Storage Systems for Coordinated Transmission and Distribution System Operation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+This document is the supplementary material of the paper. Sections~\ref{sec:supp-s1}--\ref{sec:supp-s3} give the data of the case study: the market prices, the transmission network and the active distribution networks, each with the three scenarios and the expected profiles used in the planning search. Section~\ref{sec:supp-s4} lists the numerical settings of the evaluations. Section~\ref{sec:supp-benchmark} gives the coordination benchmark per solver start, Section~\ref{sec:supp-screening} the screening results at the data-based prices and at twice these prices, Section~\ref{sec:supp-record} the record of every evaluation continued to 300 coordination cycles, and Section~\ref{sec:supp-pairs} every difference reported in the paper with its operands, numerical resolution terms and class. Sections, tables and figures of this supplement are numbered with the prefix~S; all other references are to the paper.
+
+The machine-readable data behind every table and figure are provided as CSV files, at full precision, in the accompanying data archive: the base profiles, growth rates, and scenario and expected profiles of all representative years, the network data, the numerical settings, and the benchmark, screening, evaluation-record and comparison tables. The archive also contains a README that describes every file and column with its unit, and a SHA-256 inventory of every file.
+
+\tableofcontents
+
+\clearpage
+\input{s1}
+\clearpage
+\input{s2}
+\clearpage
+\input{s3}
+\clearpage
+\input{s4}
+\clearpage
+\input{s5}
+\clearpage
+\input{s6}
+\clearpage
+\input{s7}
+\clearpage
+\input{s8}
+
+\end{document}

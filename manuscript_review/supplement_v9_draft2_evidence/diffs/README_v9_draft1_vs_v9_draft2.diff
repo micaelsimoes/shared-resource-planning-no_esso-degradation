@@ -1,0 +1,131 @@
+--- v9_draft1/SRP1_supplement_v9_draft1_b9de1544.zip/README.md
++++ v9_draft2/SRP1_supplement_v9_draft2_9017fb56.zip/README.md
+@@ -24,12 +24,13 @@
+ | S3 Distribution Network Data and Demand Flexibility | `S3_ieee33_buses.csv` | 33 | 8 | none (data only) |
+ | S3 Distribution Network Data and Demand Flexibility | `S3_ieee33_tn_connection.csv` | 3 | 8 | none (data only) |
+ | S4 Numerical and Coordination Settings | `S4_numerical_settings.csv` | 34 | 6 | Table S4 |
+-| S5 Coordination benchmark | `S5_coordination_benchmark_networks.csv` | 3 | 8 | Table S6 |
+-| S5 Coordination benchmark | `S5_coordination_benchmark_starts.csv` | 8 | 9 | Table S5 |
+-| S6 Screening results | `S6_screening_base_prices.csv` | 23 | 18 | Table S8 |
+-| S6 Screening results | `S6_screening_half_base_prices.csv` | 23 | 18 | Table S7 |
+-| S7 Evaluation record | `S7_evaluation_record.csv` | 73 | 34 | Tables S9, S10, S11 |
+-| S8 Pairwise comparisons | `S8_pairwise_comparisons.csv` | 100 | 20 | Tables S12, S17 |
++| S5 Coordination and Centralized AC-OPF Benchmark | `S5_centralized_cost_check.csv` | 6 | 11 | none (data only) |
++| S5 Coordination and Centralized AC-OPF Benchmark | `S5_coordination_benchmark_networks.csv` | 3 | 8 | Table S6 |
++| S5 Coordination and Centralized AC-OPF Benchmark | `S5_coordination_benchmark_starts.csv` | 8 | 9 | Table S5 |
++| S6 Investment Screening and Initialization | `S6_screening_base_prices.csv` | 23 | 18 | Table S8 |
++| S6 Investment Screening and Initialization | `S6_screening_half_base_prices.csv` | 23 | 18 | Table S7 |
++| S7 Investment Evaluation Results | `S7_evaluation_record.csv` | 73 | 34 | Tables S9, S10, S11 |
++| S8 Investment Comparisons and Numerical Assessment | `S8_pairwise_comparisons.csv` | 100 | 20 | Tables S12, S17 |
+ | S9 Selected plan: operation, savings and aging | `S9_aging_selected_plan.csv` | 5 | 21 | Table S15 |
+ | S9 Selected plan: operation, savings and aging | `S9_aging_selected_plan_pairs.csv` | 6 | 8 | Table S16 |
+ | S9 Selected plan: operation, savings and aging | `S9_displaced_flexibility.csv` | 96 | 12 | Figures S17, S18, S19, S20 |
+@@ -45,7 +46,7 @@
+ - Numbers are given at full precision (the shortest decimal form of the stored double-precision value); the tables of the supplementary material round them.
+ - Costs follow the convention of the paper: F = I + Q - C_Salvage, in EUR of total discounted planning cost over the 15-year horizon at a discount rate of 2 %, unless a file or column states otherwise (the printed tables give k EUR). I is the expected discounted investment cost, Q the evaluated expected discounted operating cost with the interface settlement excluded, and C_Salvage the terminal credit. For the evaluations re-optimized without the terminal credit, F = I + Q.
+ - Differences of F are the first minus the second; against no storage, the net saving of the paper, F(0) - F(x), is the negative of the difference.
+-- Section S5 (coordination benchmark) was evaluated, as in the paper, for a single realization of the market and operation scenarios (draw 0), at half the base flexibility prices (0.5x) and without shared storage. Its Q is the operating cost only (no investment, no terminal credit); its costs are not comparable with those of Sections S6 to S9.
++- Section S5 (coordination benchmark) was evaluated, as in the paper, for a single realization of the market and operation scenarios (draw 0), at half the base flexibility prices (0.5x) and without shared storage. Its Q is the operating cost only (no investment, no terminal credit); its costs are not comparable with those of Sections S6 to S9. The centralized AC-OPF check (`S5_centralized_cost_check.csv`) is also at half the base flexibility prices and without shared storage: four days of that single realization and two days of the nine joint scenarios (column scenario_count); its costs are EUR per representative day, except discounted_difference_EUR.
+ - Price level: the flexibility prices as a multiple of the base flexibility prices of the paper (1x), given in the column price_level. The column record_price_multiplier is the identifier of the price level recorded with each evaluation, kept so that every row can be matched to its evaluation record; it denotes the price levels as follows:
+ 
+   | record_price_multiplier (record identifier) | price_level |
+@@ -307,9 +308,27 @@
+ | `expected_profile` |  | value in the expected-profile evaluations |
+ | `scenario_set` |  | value in the evaluations under the scenario set |
+ 
++### `S5_centralized_cost_check.csv`
++
++Section S5 (Coordination and Centralized AC-OPF Benchmark); shown in: none (data only). Centralized AC-OPF check (Table B.1 of the paper): daily operating cost of the centralized multi-period AC OPF and of coordinated operation for six representative days without storage at half the base flexibility prices, before rounding, with the difference coordinated minus centralized, the relative difference and, for the nine-scenario days, the difference weighted and discounted. 6 rows, 11 columns.
++
++| column | unit | definition |
++|---|---|---|
++| `year` |  | representative year |
++| `season` |  | representative day (season) |
++| `scenario_count` |  | number of joint scenarios of the comparison: 1 = the single realization of the coordination benchmark (as Tables S5 and S6), 9 = the nine joint scenarios (expected daily cost) |
++| `flexibility_price_factor` |  | flexibility-price level as a multiple of the base flexibility prices (0.5 = half the base prices, 0.5x) |
++| `centralized_EUR_day` | EUR/day | daily operating cost of the centralized multi-period AC OPF (one model of the TN and the three DNs), EUR per representative day before weighting and discounting; single realization: generation and demand-flexibility cost, numerical penalties excluded; nine scenarios: expected operating cost excluding interface settlements |
++| `coordinated_EUR_day` | EUR/day | daily operating cost of coordinated (TSO-DSO) operation, same convention as centralized_EUR_day; nine scenarios: the coordinated cost of the block at coordination_cycles divided by operating_cost_weight |
++| `coordinated_minus_centralized_EUR_day` | EUR/day | coordinated_EUR_day - centralized_EUR_day, before rounding (EUR per representative day); positive = coordinated operation costs more |
++| `relative_difference` |  | coordinated_minus_centralized_EUR_day / centralized_EUR_day (a fraction, not a percentage) |
++| `coordination_cycles` |  | coordination cycle of the coordinated evaluation at which its cost was taken (nine-scenario rows); empty for the single-realization rows, whose coordinated costs are those of the settled coordinated evaluation of Table S5 |
++| `operating_cost_weight` |  | operating-cost weight w_{y,d} = Y_y D_d (1 + r)^-(y - y_0) of the representative day d in year y, as in the objective of the paper: calendar years represented by y times days represented by d times the discount factor of the representative year (r = 2 %, y_0 = 2025); nine-scenario rows only |
++| `discounted_difference_EUR` | EUR | coordinated_minus_centralized_EUR_day x operating_cost_weight: the difference in EUR of total discounted cost (nine-scenario rows only; D69 and D70 of Table S12) |
++
+ ### `S5_coordination_benchmark_networks.csv`
+ 
+-Section S5 (Coordination benchmark); shown in: Table S6. Coordination benchmark by network: operating cost of the TN model and of the three DN models, and the TN and DN parts of each cost increase. 3 rows, 8 columns.
++Section S5 (Coordination and Centralized AC-OPF Benchmark); shown in: Table S6. Coordination benchmark by network: operating cost of the TN model and of the three DN models, and the TN and DN parts of each cost increase. 3 rows, 8 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -324,7 +343,7 @@
+ 
+ ### `S5_coordination_benchmark_starts.csv`
+ 
+-Section S5 (Coordination benchmark); shown in: Table S5. Coordination benchmark: operating cost per arrangement and solver start, increase over coordinated operation and curtailed renewable energy. 8 rows, 9 columns.
++Section S5 (Coordination and Centralized AC-OPF Benchmark); shown in: Table S5. Coordination benchmark: operating cost per arrangement and solver start, increase over coordinated operation and curtailed renewable energy. 8 rows, 9 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -340,7 +359,7 @@
+ 
+ ### `S6_screening_base_prices.csv`
+ 
+-Section S6 (Screening results); shown in: Table S8. Screening results at the base flexibility prices (1x) (same columns). 23 rows, 18 columns.
++Section S6 (Investment Screening and Initialization); shown in: Table S8. Screening results at the base flexibility prices (1x) (same columns). 23 rows, 18 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -365,7 +384,7 @@
+ 
+ ### `S6_screening_half_base_prices.csv`
+ 
+-Section S6 (Screening results); shown in: Table S7. Screening results at half the base flexibility prices (0.5x), at the stopping-rule depth: plan, investment cost, evaluated cost, difference from the plan without storage, range, largest one-cycle step, error allowance and class. 23 rows, 18 columns.
++Section S6 (Investment Screening and Initialization); shown in: Table S7. Screening results at half the base flexibility prices (0.5x), at the stopping-rule depth: plan, investment cost, evaluated cost, difference from the plan without storage, range, largest one-cycle step, error allowance and class. 23 rows, 18 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -390,7 +409,7 @@
+ 
+ ### `S7_evaluation_record.csv`
+ 
+-Section S7 (Evaluation record); shown in: Tables S9, S10, S11. Evaluation record: every evaluation continued to 300 coordination cycles (expected-profile model and full scenario set), with its costs, numerical acceptance terms and evaluation limits. 73 rows, 34 columns.
++Section S7 (Investment Evaluation Results); shown in: Tables S9, S10, S11. Evaluation record: every evaluation continued to 300 coordination cycles (expected-profile model and full scenario set), with its costs, numerical acceptance terms and evaluation limits. 73 rows, 34 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -431,11 +450,11 @@
+ 
+ ### `S8_pairwise_comparisons.csv`
+ 
+-Section S8 (Pairwise comparisons); shown in: Tables S12, S17. Every difference reported in the paper, in order of first appearance: operands, value from the records, resolution terms and class. 100 rows, 20 columns.
+-
+-| column | unit | definition |
+-|---|---|---|
+-| `no` |  | comparison number (D1, D2, ...), in order of first appearance in the paper |
++Section S8 (Investment Comparisons and Numerical Assessment); shown in: Tables S12, S17. Every difference reported in the paper: operands, value from the records, resolution terms and class; numbered as in Supplement v8 (D1, D2, ...); the order follows v8, not the order of first appearance in the revised article. 100 rows, 20 columns.
++
++| column | unit | definition |
++|---|---|---|
++| `no` |  | comparison number, numbered as in Supplement v8 (D1, D2, ...); the order follows v8, not the order of first appearance in the revised article |
+ | `v7_no` |  | number of the same comparison in the previous version of this table (new: added in this version) |
+ | `comparison` |  | what is compared (first minus second) |
+ | `model` |  | model of the evaluations |
+@@ -446,7 +465,7 @@
+ | `difference_unit` |  | unit of the difference |
+ | `relative_pct` | % | the difference as a percentage, where the paper states it so (reference named in the comparison) |
+ | `written_in_paper` |  | the value(s) or words as printed in the paper |
+-| `where_in_paper` |  | sections and tables of the paper where the comparison is reported |
++| `where_in_paper` |  | related result in the paper, as in the last column of Table S12 ("Related result"): sections, tables or appendices of the paper, or the supporting data of this supplement, where a related result is reported, possibly rounded or aggregated; it points to related results and is not an exhaustive index of every place where the paper uses the comparison |
+ | `V_pair_eur` | EUR | numerical variation V of the pair (EUR), expected-profile settled pairs |
+ | `nu_sum_eur` | EUR | nu(x) + nu(y) (EUR) |
+ | `abs_dPi_eur` | EUR | \|Pi(x) - Pi(y)\| (EUR) |
+@@ -497,7 +516,7 @@
+ | `difference_eur` | EUR | first less second, EUR |
+ | `relative_to_no_aging_operating_savings_pct` | % | difference as % of the operating savings without aging (the reference of the paper) |
+ | `V_pair_eur` | EUR | numerical variation V of the pair, EUR (nu of F = I + Q - C_Salvage for every evaluation, including those re-optimized without the credit: the convention of the classifier of record) |
+-| `class` |  | resolved: \|difference\| >= R + 3 kEUR with V <= R/4 and the evaluation limits met; else not significant |
++| `class` |  | resolved: \|difference\| > R + 3 kEUR (i.e. outside the inclusive reporting margin) with V <= R/4 and the evaluation limits met; else not significant |
+ 
+ ### `S9_displaced_flexibility.csv`
+ 

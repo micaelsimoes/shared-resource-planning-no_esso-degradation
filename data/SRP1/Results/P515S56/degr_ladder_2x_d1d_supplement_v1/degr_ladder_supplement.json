@@ -1,0 +1,1120 @@
+{
+ "checks": [
+  {
+   "check": "evaluator output: every check held",
+   "detail": [
+    30,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "predictions file sha256 = predictions_at_launch.json",
+   "detail": [
+    "c83a3a97feeec4485db67a2e0907d7352c46bcbd51504f6cc792ab29003258dd",
+    "c83a3a97feeec4485db67a2e0907d7352c46bcbd51504f6cc792ab29003258dd"
+   ],
+   "ok": true
+  },
+  {
+   "check": "x0: terminal ratio = record rule_ten ratio (exact)",
+   "detail": [
+    0.0001519067170161088,
+    0.0001519067170161088
+   ],
+   "ok": true
+  },
+  {
+   "check": "x0: F(K) (D.f_series) = evaluator F_set",
+   "detail": [
+    812007610.4495497,
+    812007610.4495497
+   ],
+   "ok": true
+  },
+  {
+   "check": "x0: f_series recourse == gross - TV every cycle",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "x0: failure records joined to their solve records (primary + recovery each)",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "baseline: terminal ratio = record rule_ten ratio (exact)",
+   "detail": [
+    9.201473201256768e-05,
+    9.201473201256768e-05
+   ],
+   "ok": true
+  },
+  {
+   "check": "baseline: F(K) (D.f_series) = evaluator F_set",
+   "detail": [
+    811985758.8407468,
+    811985758.8407468
+   ],
+   "ok": true
+  },
+  {
+   "check": "baseline: f_series recourse == gross - TV every cycle",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "baseline: failure records joined to their solve records (primary + recovery each)",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "no_ageing: terminal ratio = record rule_ten ratio (exact)",
+   "detail": [
+    0.0001132021280714391,
+    0.0001132021280714391
+   ],
+   "ok": true
+  },
+  {
+   "check": "no_ageing: F(K) (D.f_series) = evaluator F_set",
+   "detail": [
+    811895825.288003,
+    811895825.288003
+   ],
+   "ok": true
+  },
+  {
+   "check": "no_ageing: f_series recourse == gross - TV every cycle",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "no_ageing: failure records joined to their solve records (primary + recovery each)",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "cycling_only: terminal ratio = record rule_ten ratio (exact)",
+   "detail": [
+    8.233779306567483e-05,
+    8.233779306567483e-05
+   ],
+   "ok": true
+  },
+  {
+   "check": "cycling_only: F(K) (D.f_series) = evaluator F_set",
+   "detail": [
+    811939248.245777,
+    811939248.245777
+   ],
+   "ok": true
+  },
+  {
+   "check": "cycling_only: f_series recourse == gross - TV every cycle",
+   "detail": [],
+   "ok": true
+  },
+  {
+   "check": "cycling_only: failure records joined to their solve records (primary + recovery each)",
+   "detail": [
+    2,
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "ladder cycling_only - baseline: margin difference = F_set(B) - F_set(A) (1e-6 EUR)",
+   "detail": [
+    46510.59496974945,
+    46510.59496974945
+   ],
+   "ok": true
+  },
+  {
+   "check": "ladder no_ageing - cycling_only: margin difference = F_set(B) - F_set(A) (1e-6 EUR)",
+   "detail": [
+    43422.95777404308,
+    43422.95777404308
+   ],
+   "ok": true
+  },
+  {
+   "check": "ladder no_ageing - baseline: margin difference = F_set(B) - F_set(A) (1e-6 EUR)",
+   "detail": [
+    89933.55274379253,
+    89933.55274379253
+   ],
+   "ok": true
+  },
+  {
+   "check": "manifest data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001_manifest_sha256.json: every entry re-hashed on disk",
+   "detail": {
+    "manifest": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001_manifest_sha256.json",
+    "mismatch_first": [],
+    "n_entries": 1997,
+    "n_mismatch_or_absent": 0
+   },
+   "ok": true
+  },
+  {
+   "check": "manifest data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing/child_manifest_sha256.json: every entry re-hashed on disk",
+   "detail": {
+    "manifest": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing/child_manifest_sha256.json",
+    "mismatch_first": [],
+    "n_entries": 991,
+    "n_mismatch_or_absent": 0
+   },
+   "ok": true
+  },
+  {
+   "check": "manifest data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only/child_manifest_sha256.json: every entry re-hashed on disk",
+   "detail": {
+    "manifest": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only/child_manifest_sha256.json",
+    "mismatch_first": [],
+    "n_entries": 991,
+    "n_mismatch_or_absent": 0
+   },
+   "ok": true
+  },
+  {
+   "check": "zero solves: guard verified at 0; pickle load / loads 0",
+   "detail": {
+    "guard": [],
+    "pickle": {
+     "load": 0,
+     "loads": 0
+    }
+   },
+   "ok": true
+  }
+ ],
+ "convergence": {
+  "baseline": {
+   "F_K": 811985758.8407468,
+   "F_k_star_minus_F_K": 2517.0760828256607,
+   "K": 300,
+   "S_last_W_eur": 17.324256658554077,
+   "bar_K_eur": 12.859622120857239,
+   "certification_record": {
+    "cap": 300,
+    "certification_cycle": 300,
+    "certified": true,
+    "cycles_run": 300,
+    "local_solve_failures_total": 0,
+    "required_consecutive_cycles": 10,
+    "terminal_consecutive_converged_cycles": 184,
+    "terminal_cycle_convergence": true
+   },
+   "child_ru_maxrss_gib": 2.8045654296875,
+   "child_wall_s": 9100.500777959824,
+   "cycles_run": 300,
+   "dF_terminal_abs": 7.468539595603943,
+   "esso_recovery_events_lines": 0,
+   "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+   "exit_code": 0,
+   "exit_view_at_k_star": {
+    "F": 811988275.9168296,
+    "bar": 1406.105488538742,
+    "read_at": "would-be certification cycle (stop disabled)",
+    "read_cycle": 126,
+    "status": "certified"
+   },
+   "gates_pass_settled": true,
+   "guards_exact": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "ipopt_exits_all_rounds": {
+    "Optimal Solution Found.": 14389,
+    "Solved To Acceptable Level.": 59
+   },
+   "k_star": 126,
+   "label": "baseline",
+   "local_solve_failures": 0,
+   "n_esso_recovery_events_record": 0,
+   "n_network_failure_blocks": 0,
+   "n_network_solve_records": 14448,
+   "network_failure_classes": {
+    "indeterminate": 0,
+    "not_attempted": 0,
+    "recovered": 0,
+    "recovered_tier1": 0,
+    "recovered_tier2": 0,
+    "unrecovered": 0
+   },
+   "network_failures": [],
+   "peak_rss_record": {
+    "child_python_process_ru_maxrss": 3011379200,
+    "production_state_peak_rss_ru_maxrss": 2712715264,
+    "semantics": "child_python_process = RUSAGE_SELF of the evaluation process at record time (the evaluation's own peak); production_state = the same measure taken by production at the end of run_operational_planning; solver_subprocesses = RUSAGE_CHILDREN max over the IPOPT executables this evaluation launched; when a post-certification step ran, child_python_process includes it (the ADMM run alone is production_state)",
+    "solver_subprocesses_max_ru_maxrss": 56033280,
+    "units": "bytes on macOS/BSD, kilobytes on Linux (ru_maxrss)"
+   },
+   "recourse_identity_bad_cycles": [],
+   "required_consecutive_cycles": 10,
+   "rule_ten": {
+    "boyd_terminal_ratio_max_per_channel": {
+     "ess": 0.08584322065690647,
+     "pf": 0.01968372742860791,
+     "v": 0.012537036431433175
+    },
+    "reported_not_gated": true,
+    "terminal_objective_change_abs": 7.468539595603943,
+    "terminal_objective_tolerance": 81166.78093007828,
+    "terminal_step_over_threshold": 9.201473201256768e-05
+   },
+   "settled_stop_disabled": true,
+   "solve_profile": {
+    "base_solves": 15351,
+    "expected_solves": 15351,
+    "identity_holds": true,
+    "observed": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 15351,
+     "permitted_solve": 15351
+    },
+    "retry_solves_credited": 0
+   },
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "terminal_step_eur": 7.468539595603943,
+   "terminal_step_over_threshold": 9.201473201256768e-05,
+   "threshold_eur": 81166.78093007828,
+   "triangle_K_eur": 12.859622120857239,
+   "unrecovered": 0,
+   "wait4_rusage": {
+    "exit_code": 0,
+    "ru_maxrss_units": "bytes on macOS/BSD, kilobytes on Linux",
+    "rusage": {
+     "ru_majflt": 94176,
+     "ru_maxrss": 3011379200,
+     "ru_minflt": 166537698,
+     "ru_nivcsw": 579690,
+     "ru_nvcsw": 1138612,
+     "ru_stime": 847.488756,
+     "ru_utime": 8217.787436
+    },
+    "semantics": "os.wait4 rusage of the child process as reaped by the parent",
+    "wall_s_parent_view": 9100.500777959824
+   }
+  },
+  "cycling_only": {
+   "F_K": 811939248.245777,
+   "F_k_star_minus_F_K": 1877.8951859474182,
+   "K": 300,
+   "S_last_W_eur": 19.864416241645813,
+   "bar_K_eur": 11.971961736679077,
+   "certification_record": {
+    "cap": 300,
+    "certification_cycle": 300,
+    "certified": true,
+    "cycles_run": 300,
+    "local_solve_failures_total": 0,
+    "required_consecutive_cycles": 10,
+    "terminal_consecutive_converged_cycles": 187,
+    "terminal_cycle_convergence": true
+   },
+   "child_ru_maxrss_gib": 2.85333251953125,
+   "child_wall_s": 8476.470587015152,
+   "cycles_run": 300,
+   "dF_terminal_abs": 6.682710647583008,
+   "esso_recovery_events_lines": 0,
+   "eval_dir": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only",
+   "exit_code": 0,
+   "exit_view_at_k_star": {
+    "F": 811941126.140963,
+    "bar": 1738.2175605297089,
+    "read_at": "would-be certification cycle (stop disabled)",
+    "read_cycle": 123,
+    "status": "certified"
+   },
+   "gates_pass_settled": true,
+   "guards_exact": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "ipopt_exits_all_rounds": {
+    "Maximum Number of Iterations Exceeded.": 3,
+    "Optimal Solution Found.": 14386,
+    "Solved To Acceptable Level.": 62
+   },
+   "k_star": 123,
+   "label": "cycling_only",
+   "local_solve_failures": 0,
+   "n_esso_recovery_events_record": 0,
+   "n_network_failure_blocks": 3,
+   "n_network_solve_records": 14451,
+   "network_failure_classes": {
+    "indeterminate": 0,
+    "not_attempted": 0,
+    "recovered": 3,
+    "recovered_tier1": 3,
+    "recovered_tier2": 0,
+    "unrecovered": 0
+   },
+   "network_failures": [
+    {
+     "agent": "DSO",
+     "class": "recovered_tier1",
+     "cycle": 20,
+     "day": "Winter",
+     "network": "case33_2",
+     "node_id": 7,
+     "primary_termination": "maxIterations",
+     "recovery_attempted": true,
+     "recovery_log_exit_line": "EXIT: Optimal Solution Found.",
+     "recovery_termination_field": null,
+     "solve_records": [
+      {
+       "attempt": "primary",
+       "exit": "Maximum Number of Iterations Exceeded.",
+       "floor_status": "above",
+       "iterations": 500,
+       "log_bytes": [
+        4810235,
+        6547482
+       ],
+       "log_path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P56A/evals/p515s44_s56degr_ladder_2x_v1_l001_3e0720b9bf8e1e2e_run/logs/optim_log_case33_2_2035_Winter.log",
+       "mu_final": 1.8449144625279508e-06,
+       "warm_start": true
+      },
+      {
+       "attempt": "recovery",
+       "exit": "Optimal Solution Found.",
+       "floor_status": "at",
+       "iterations": 56,
+       "log_bytes": [
+        0,
+        186549
+       ],
+       "log_path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P56A/evals/p515s44_s56degr_ladder_2x_v1_l001_3e0720b9bf8e1e2e_run/logs/optim_log_case33_2_2035_Winter_recovery.log",
+       "mu_final": 9.090909090909092e-09,
+       "warm_start": false
+      }
+     ],
+     "termination": "recovered",
+     "tier2_attempted": false,
+     "year": "2035"
+    },
+    {
+     "agent": "TSO",
+     "class": "recovered_tier1",
+     "cycle": 25,
+     "day": "Winter",
+     "network": "case9",
+     "node_id": null,
+     "primary_termination": "maxIterations",
+     "recovery_attempted": true,
+     "recovery_log_exit_line": "EXIT: Solved To Acceptable Level.",
+     "recovery_termination_field": null,
+     "solve_records": [
+      {
+       "attempt": "primary",
+       "exit": "Maximum Number of Iterations Exceeded.",
+       "floor_status": "above",
+       "iterations": 500,
+       "log_bytes": [
+        4294093,
+        6032028
+       ],
+       "log_path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P56A/evals/p515s44_s56degr_ladder_2x_v1_l001_3e0720b9bf8e1e2e_run/logs/optim_log_case9_2035_Winter.log",
+       "mu_final": 0.020000000000000004,
+       "warm_start": true
+      },
+      {
+       "attempt": "recovery",
+       "exit": "Solved To Acceptable Level.",
+       "floor_status": "above",
+       "iterations": 32,
+       "log_bytes": [
+        0,
+        108666
+       ],
+       "log_path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P56A/evals/p515s44_s56degr_ladder_2x_v1_l001_3e0720b9bf8e1e2e_run/logs/optim_log_case9_2035_Winter_recovery.log",
+       "mu_final": 1.8449144625279508e-06,
+       "warm_start": false
+      }
+     ],
+     "termination": "recovered",
+     "tier2_attempted": false,
+     "year": "2035"
+    },
+    {
+     "agent": "DSO",
+     "class": "recovered_tier1",
+     "cycle": 42,
+     "day": "Autumn",
+     "network": "case33_2",
+     "node_id": 7,
+     "primary_termination": "maxIterations",
+     "recovery_attempted": true,
+     "recovery_log_exit_line": "EXIT: Optimal Solution Found.",
+     "recovery_termination_field": null,
+     "solve_records": [
+      {
+       "attempt": "primary",
+       "exit": "Maximum Number of Iterations Exceeded.",
+       "floor_status": "above",
+       "iterations": 500,
+       "log_bytes": [
+        10693675,
+        12435401
+       ],
+       "log_path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P56A/evals/p515s44_s56degr_ladder_2x_v1_l001_3e0720b9bf8e1e2e_run/logs/optim_log_case33_2_2030_Autumn.log",
+       "mu_final": 0.020000000000000004,
+       "warm_start": true
+      },
+      {
+       "attempt": "recovery",
+       "exit": "Optimal Solution Found.",
+       "floor_status": "at",
+       "iterations": 62,
+       "log_bytes": [
+        0,
+        212138
+       ],
+       "log_path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P56A/evals/p515s44_s56degr_ladder_2x_v1_l001_3e0720b9bf8e1e2e_run/logs/optim_log_case33_2_2030_Autumn_recovery.log",
+       "mu_final": 9.090909090909089e-09,
+       "warm_start": false
+      }
+     ],
+     "termination": "recovered",
+     "tier2_attempted": false,
+     "year": "2030"
+    }
+   ],
+   "peak_rss_record": {
+    "child_python_process_ru_maxrss": 3063742464,
+    "production_state_peak_rss_ru_maxrss": 2778316800,
+    "semantics": "child_python_process = RUSAGE_SELF of the evaluation process at record time (the evaluation's own peak); production_state = the same measure taken by production at the end of run_operational_planning; solver_subprocesses = RUSAGE_CHILDREN max over the IPOPT executables this evaluation launched; when a post-certification step ran, child_python_process includes it (the ADMM run alone is production_state)",
+    "solver_subprocesses_max_ru_maxrss": 53362688,
+    "units": "bytes on macOS/BSD, kilobytes on Linux (ru_maxrss)"
+   },
+   "recourse_identity_bad_cycles": [],
+   "required_consecutive_cycles": 10,
+   "rule_ten": {
+    "boyd_terminal_ratio_max_per_channel": {
+     "ess": 0.06792376367073476,
+     "pf": 0.02013967167538841,
+     "v": 0.01264263762287028
+    },
+    "reported_not_gated": true,
+    "terminal_objective_change_abs": 6.682710647583008,
+    "terminal_objective_tolerance": 81162.12979199842,
+    "terminal_step_over_threshold": 8.233779306567483e-05
+   },
+   "settled_stop_disabled": true,
+   "solve_profile": {
+    "base_solves": 15351,
+    "expected_solves": 15354,
+    "identity_holds": true,
+    "observed": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 15354,
+     "permitted_solve": 15354
+    },
+    "retry_solves_credited": 3
+   },
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "terminal_step_eur": 6.682710647583008,
+   "terminal_step_over_threshold": 8.233779306567483e-05,
+   "threshold_eur": 81162.12979199842,
+   "triangle_K_eur": 11.971961736679077,
+   "unrecovered": 0,
+   "wait4_rusage": {
+    "exit_code": 0,
+    "ru_maxrss_units": "bytes on macOS/BSD, kilobytes on Linux",
+    "rusage": {
+     "ru_majflt": 92486,
+     "ru_maxrss": 3063742464,
+     "ru_minflt": 164073006,
+     "ru_nivcsw": 250249,
+     "ru_nvcsw": 1155311,
+     "ru_stime": 702.208437,
+     "ru_utime": 7754.473631
+    },
+    "semantics": "os.wait4 rusage of the child process as reaped by the parent",
+    "wall_s_parent_view": 8476.470587015152
+   }
+  },
+  "no_ageing": {
+   "F_K": 811895825.288003,
+   "F_k_star_minus_F_K": -498.5786734819412,
+   "K": 300,
+   "S_last_W_eur": 29.048697352409363,
+   "bar_K_eur": 15.646892547607422,
+   "certification_record": {
+    "cap": 300,
+    "certification_cycle": 300,
+    "certified": true,
+    "cycles_run": 300,
+    "local_solve_failures_total": 0,
+    "required_consecutive_cycles": 10,
+    "terminal_consecutive_converged_cycles": 186,
+    "terminal_cycle_convergence": true
+   },
+   "child_ru_maxrss_gib": 2.7884063720703125,
+   "child_wall_s": 8396.39318394661,
+   "cycles_run": 300,
+   "dF_terminal_abs": 9.187234282493591,
+   "esso_recovery_events_lines": 0,
+   "eval_dir": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing",
+   "exit_code": 0,
+   "exit_view_at_k_star": {
+    "F": 811895326.7093295,
+    "bar": 1091.0215610265732,
+    "read_at": "would-be certification cycle (stop disabled)",
+    "read_cycle": 124,
+    "status": "certified"
+   },
+   "gates_pass_settled": true,
+   "guards_exact": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "ipopt_exits_all_rounds": {
+    "Optimal Solution Found.": 14383,
+    "Solved To Acceptable Level.": 65
+   },
+   "k_star": 124,
+   "label": "no_ageing",
+   "local_solve_failures": 0,
+   "n_esso_recovery_events_record": 0,
+   "n_network_failure_blocks": 0,
+   "n_network_solve_records": 14448,
+   "network_failure_classes": {
+    "indeterminate": 0,
+    "not_attempted": 0,
+    "recovered": 0,
+    "recovered_tier1": 0,
+    "recovered_tier2": 0,
+    "unrecovered": 0
+   },
+   "network_failures": [],
+   "peak_rss_record": {
+    "child_python_process_ru_maxrss": 2994028544,
+    "production_state_peak_rss_ru_maxrss": 2701656064,
+    "semantics": "child_python_process = RUSAGE_SELF of the evaluation process at record time (the evaluation's own peak); production_state = the same measure taken by production at the end of run_operational_planning; solver_subprocesses = RUSAGE_CHILDREN max over the IPOPT executables this evaluation launched; when a post-certification step ran, child_python_process includes it (the ADMM run alone is production_state)",
+    "solver_subprocesses_max_ru_maxrss": 55492608,
+    "units": "bytes on macOS/BSD, kilobytes on Linux (ru_maxrss)"
+   },
+   "recourse_identity_bad_cycles": [],
+   "required_consecutive_cycles": 10,
+   "rule_ten": {
+    "boyd_terminal_ratio_max_per_channel": {
+     "ess": 0.06892065566230826,
+     "pf": 0.019542700095452687,
+     "v": 0.012426701960152008
+    },
+    "reported_not_gated": true,
+    "terminal_objective_change_abs": 9.187234282493591,
+    "terminal_objective_tolerance": 81157.78774667338,
+    "terminal_step_over_threshold": 0.0001132021280714391
+   },
+   "settled_stop_disabled": true,
+   "solve_profile": {
+    "base_solves": 15351,
+    "expected_solves": 15351,
+    "identity_holds": true,
+    "observed": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 15351,
+     "permitted_solve": 15351
+    },
+    "retry_solves_credited": 0
+   },
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "terminal_step_eur": 9.187234282493591,
+   "terminal_step_over_threshold": 0.0001132021280714391,
+   "threshold_eur": 81157.78774667338,
+   "triangle_K_eur": 15.646892547607422,
+   "unrecovered": 0,
+   "wait4_rusage": {
+    "exit_code": 0,
+    "ru_maxrss_units": "bytes on macOS/BSD, kilobytes on Linux",
+    "rusage": {
+     "ru_majflt": 92666,
+     "ru_maxrss": 2994028544,
+     "ru_minflt": 164811079,
+     "ru_nivcsw": 244788,
+     "ru_nvcsw": 1142210,
+     "ru_stime": 692.478561,
+     "ru_utime": 7684.561325
+    },
+    "semantics": "os.wait4 rusage of the child process as reaped by the parent",
+    "wall_s_parent_view": 8396.39318394661
+   }
+  },
+  "x0": {
+   "F_K": 812007610.4495497,
+   "F_k_star_minus_F_K": 1598.2632930278778,
+   "K": 300,
+   "S_last_W_eur": 13.453319787979126,
+   "bar_K_eur": 13.306300640106201,
+   "certification_record": {
+    "cap": 300,
+    "certification_cycle": 300,
+    "certified": true,
+    "cycles_run": 300,
+    "local_solve_failures_total": 0,
+    "required_consecutive_cycles": 10,
+    "terminal_consecutive_converged_cycles": 190,
+    "terminal_cycle_convergence": true
+   },
+   "child_ru_maxrss_gib": 2.7937469482421875,
+   "child_wall_s": 8519.500252008438,
+   "cycles_run": 300,
+   "dF_terminal_abs": 12.334941029548645,
+   "esso_recovery_events_lines": 0,
+   "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+   "exit_code": 0,
+   "exit_view_at_k_star": {
+    "F": 812009208.7128427,
+    "bar": 4271.357581973076,
+    "read_at": "would-be certification cycle (stop disabled)",
+    "read_cycle": 120,
+    "status": "certified"
+   },
+   "gates_pass_settled": true,
+   "guards_exact": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "ipopt_exits_all_rounds": {
+    "Optimal Solution Found.": 14399,
+    "Solved To Acceptable Level.": 49
+   },
+   "k_star": 120,
+   "label": "x0",
+   "local_solve_failures": 0,
+   "n_esso_recovery_events_record": 0,
+   "n_network_failure_blocks": 0,
+   "n_network_solve_records": 14448,
+   "network_failure_classes": {
+    "indeterminate": 0,
+    "not_attempted": 0,
+    "recovered": 0,
+    "recovered_tier1": 0,
+    "recovered_tier2": 0,
+    "unrecovered": 0
+   },
+   "network_failures": [],
+   "peak_rss_record": {
+    "child_python_process_ru_maxrss": 2999762944,
+    "production_state_peak_rss_ru_maxrss": 2701983744,
+    "semantics": "child_python_process = RUSAGE_SELF of the evaluation process at record time (the evaluation's own peak); production_state = the same measure taken by production at the end of run_operational_planning; solver_subprocesses = RUSAGE_CHILDREN max over the IPOPT executables this evaluation launched; when a post-certification step ran, child_python_process includes it (the ADMM run alone is production_state)",
+    "solver_subprocesses_max_ru_maxrss": 55508992,
+    "units": "bytes on macOS/BSD, kilobytes on Linux (ru_maxrss)"
+   },
+   "recourse_identity_bad_cycles": [],
+   "required_consecutive_cycles": 10,
+   "rule_ten": {
+    "boyd_terminal_ratio_max_per_channel": {
+     "ess": 3.549836147213136e-21,
+     "pf": 0.01849341081323922,
+     "v": 0.012164469172053497
+    },
+    "reported_not_gated": true,
+    "terminal_objective_change_abs": 12.334941029548645,
+    "terminal_objective_tolerance": 81200.76104495497,
+    "terminal_step_over_threshold": 0.0001519067170161088
+   },
+   "settled_stop_disabled": true,
+   "solve_profile": {
+    "base_solves": 15351,
+    "expected_solves": 15351,
+    "identity_holds": true,
+    "observed": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 15351,
+     "permitted_solve": 15351
+    },
+    "retry_solves_credited": 0
+   },
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "terminal_step_eur": 12.334941029548645,
+   "terminal_step_over_threshold": 0.0001519067170161088,
+   "threshold_eur": 81200.76104495497,
+   "triangle_K_eur": 13.306300640106201,
+   "unrecovered": 0,
+   "wait4_rusage": {
+    "exit_code": 0,
+    "ru_maxrss_units": "bytes on macOS/BSD, kilobytes on Linux",
+    "rusage": {
+     "ru_majflt": 93789,
+     "ru_maxrss": 2999762944,
+     "ru_minflt": 165203426,
+     "ru_nivcsw": 577582,
+     "ru_nvcsw": 1000408,
+     "ru_stime": 852.157085,
+     "ru_utime": 7628.160407
+    },
+    "semantics": "os.wait4 rusage of the child process as reaped by the parent",
+    "wall_s_parent_view": 8519.500252008438
+   }
+  }
+ },
+ "finished_utc": "2026-12-03T14:16:30.129489+00:00",
+ "formulas": "P5.15 S56 D1d -- ZERO-SOLVE SUPPLEMENT to the degradation-ladder evaluation (p515_s56_degr_ladder_eval.py): the\nconvergence, failure, resource and prediction columns the evaluator does not compute, from the preserved artefacts of\nthe same records. Read-only on every input; writes only --out (a NEW directory).\n\nINPUTS: --eval <the evaluator's degr_ladder_eval.json> (its rows name every eval dir: x0, baseline, no_ageing,\ncycling_only; its table gives the margins); --root (the ladder campaign root); --predictions (the Planner's file);\n--p56a (the P56A working dirs of the two ladder arms, for disk and IPOPT logs).\n\nREUSED BY IMPORT (never reimplemented): p515_s56_search_driver (D): read_eval_files, f_series, would_be_certification_\ncycle, bar_at, triangle_bound, guards_exact, solve_profile_reconciliation, map_record (exit view at k*), MAPPING_\nPARAMETERS; p515_s56_search_policy (P): v_pair, R_EUR; gate_result_io (GRIO): the shared writer.\n\nFORMULAS (K = record cap = 300; W = D.MAPPING_PARAMETERS['W'] = 10; required = record required_consecutive_cycles):\n  k*               = D.would_be_certification_cycle(rows, required) (first cycle with consecutive_converged_cycles >=\n                     required; the certification stop is disabled in these runs, so k* is the would-be cycle)\n  terminal step    = row K objective_change_abs; threshold = row K objective_tolerance; ratio = step / threshold\n                     (checked equal to record.rule_ten.terminal_step_over_threshold); |F(K) - F(K-1)| from D.f_series\n  bar_K            = D.bar_at(F, K, W) (max |F(k) - F(k-1)| over the last W cycles); S = max - min F over the last W\n  exit view at k*  = D.map_record(files, 'exit', read_cycle=k*): F(k*), its bar\n  gates            = map_record settled gates_pass (from the evaluator row) AND every D.guards_exact flag\n  solve identity   = record.solve_profile.identity_holds (and D.solve_profile_reconciliation)\n  unrecovered      = record.network_failures_summary.classes: unrecovered + not_attempted + indeterminate (the SP\n                     evaluator's definition); each network_failures_s39_D.jsonl record joined to its\n                     network_ipopt_solve_records.jsonl attempts (same network / year / day / round = cycle) with exit\n                     and iterations; the recovery attempt's IPOPT log EXIT line read beside (P56A logs)\n  ESSO events      = lines of esso_recovery_events_s39_D.jsonl (and record n_esso_recovery_events)\n  ladder diff      = margin(A) - margin(B) = F_set(B) - F_set(A); resolution bars: V_pair(A, B) = P.v_pair(V_A, V_B)\n                     (S_A + S_B + |PR_A - PR_B| + G_A + G_B), the sum of terminal steps, the sum of bar_K; |diff| / bar\n  resources        = launch record wall_s (launches/launch_001.json); per child wait4 ru_maxrss (bytes, macOS) and\n                     record peak_rss; disk = du -sk and apparent bytes of --root and each --p56a dir\n  manifests        = every entry of launches/launch_001_manifest_sha256.json and of each child_manifest_sha256.json\n                     re-hashed on disk (0 mismatches required)\nPREDICTIONS: each scored HELD / FAILED against its `evaluated_as`, with the measured numbers.\nGuards: SolveProfileGuard(permitted=()) before any repository import, verified at 0; pickle.load / loads blocked.\nExit: 0 every check holds; 3 a check failed; 2 refused.\n",
+ "git_head": "51a23c507f25af788992f12f7e873ade71bc8abf",
+ "guard_verify_0": [],
+ "inputs": {
+  "eval": {
+   "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+   "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1"
+  },
+  "predictions": {
+   "path": "data/SRP1/Results/P515S56/degr_ladder_2x_v1_predictions.json",
+   "sha256": "c83a3a97feeec4485db67a2e0907d7352c46bcbd51504f6cc792ab29003258dd"
+  }
+ },
+ "ladder_differences": {
+  "cycling_only - baseline": {
+   "F_set_B_minus_F_set_A": 46510.59496974945,
+   "V_pair": 65.04983974231807,
+   "abs_over_V_pair": 714.9993782304748,
+   "abs_over_bar_K_sum": 1873.0418178957045,
+   "abs_over_terminal_step_sum": 3286.6774433687756,
+   "bar_K_sum": 24.831583857536316,
+   "gross_difference_B_minus_A": 46510.59496974945,
+   "margin_difference": 46510.59496974945,
+   "terminal_step_sum": 14.15125024318695
+  },
+  "no_ageing - baseline": {
+   "F_set_B_minus_F_set_A": 89933.55274379253,
+   "V_pair": 94.43130545513873,
+   "abs_over_V_pair": 952.3701097886131,
+   "abs_over_bar_K_sum": 3154.8421050322772,
+   "abs_over_terminal_step_sum": 5399.542128874349,
+   "bar_K_sum": 28.50651466846466,
+   "gross_difference_B_minus_A": 89933.55274379253,
+   "margin_difference": 89933.55274379253,
+   "terminal_step_sum": 16.655773878097534
+  },
+  "no_ageing - cycling_only": {
+   "F_set_B_minus_F_set_A": 43422.95777404308,
+   "V_pair": 105.14011617243322,
+   "abs_over_V_pair": 413.0008540491625,
+   "abs_over_bar_K_sum": 1572.2215457267605,
+   "abs_over_terminal_step_sum": 2736.1757060510163,
+   "bar_K_sum": 27.6188542842865,
+   "gross_difference_B_minus_A": 43422.95777404308,
+   "margin_difference": 43422.95777404308,
+   "terminal_step_sum": 15.8699449300766
+  }
+ },
+ "launcher": {
+  "launch_record_both_exit_0": true,
+  "launch_record_exit_code_types": [
+   "str",
+   "str"
+  ],
+  "launch_stderr_bytes": 0,
+  "launch_stdout_last_line": "13:59:37 [S56-SEARCH] pilot block 1/1 done: ['unit_no_ageing', 'unit_cycling_only']",
+  "launcher_exit_code_artefact": null,
+  "launcher_exit_code_reported": "0 (the author's Terminal echo \"launch 001 exit 0\", TASKS.md D1c; the echo is not written to a file)"
+ },
+ "manifest_verification": [
+  {
+   "manifest": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001_manifest_sha256.json",
+   "mismatch_first": [],
+   "n_entries": 1997,
+   "n_mismatch_or_absent": 0
+  },
+  {
+   "manifest": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing/child_manifest_sha256.json",
+   "mismatch_first": [],
+   "n_entries": 991,
+   "n_mismatch_or_absent": 0
+  },
+  {
+   "manifest": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only/child_manifest_sha256.json",
+   "mismatch_first": [],
+   "n_entries": 991,
+   "n_mismatch_or_absent": 0
+  }
+ ],
+ "n_checks": 25,
+ "n_failed": 0,
+ "objective_convention": "EUR of total discounted cost at K = 300; F = I + gross - TV, gross = gross_operational_cost (settlement excluded), TV in the objective (convention (i)); margin = value_i - I = -(F_set(x) - F_set(x0))",
+ "pickle_counts": {
+  "load": 0,
+  "loads": 0
+ },
+ "predictions_at_launch": {
+  "path": "data/SRP1/Results/P515S56/degr_ladder_2x_v1_predictions.json",
+  "sha256": "c83a3a97feeec4485db67a2e0907d7352c46bcbd51504f6cc792ab29003258dd",
+  "spec_sha256": "5303388aeb57f90ee3dfcad27c511c443cd11470b8d513042889177e23f39915"
+ },
+ "predictions_scored": {
+  "M": {
+   "evaluated_as": "launcher exit code; per-arm record: cycles_run == 300, gate flags all true, solve-count identity, unrecovered failure count == 0, ESSO recovery events == 0",
+   "measured": {
+    "launcher_exit_code": {
+     "launch_record_both_exit_0": true,
+     "launch_record_exit_code_types": [
+      "str",
+      "str"
+     ],
+     "launch_stderr_bytes": 0,
+     "launch_stdout_last_line": "13:59:37 [S56-SEARCH] pilot block 1/1 done: ['unit_no_ageing', 'unit_cycling_only']",
+     "launcher_exit_code_artefact": null,
+     "launcher_exit_code_reported": "0 (the author's Terminal echo \"launch 001 exit 0\", TASKS.md D1c; the echo is not written to a file)"
+    },
+    "per_arm": {
+     "cycling_only": {
+      "cycles_run": 300,
+      "cycles_run_eq_300": true,
+      "esso_recovery_events": 0,
+      "gates_pass_settled": true,
+      "guards_exact_all": true,
+      "n_esso_recovery_events_record": 0,
+      "recovered_network_failures": 3,
+      "solve_identity_holds": true,
+      "unrecovered": 0
+     },
+     "no_ageing": {
+      "cycles_run": 300,
+      "cycles_run_eq_300": true,
+      "esso_recovery_events": 0,
+      "gates_pass_settled": true,
+      "guards_exact_all": true,
+      "n_esso_recovery_events_record": 0,
+      "recovered_network_failures": 0,
+      "solve_identity_holds": true,
+      "unrecovered": 0
+     }
+    }
+   },
+   "on_failure": "STOP: report to the Planner with the failing arm and cycle; no re-run without the author's named order (author, 2026-12-03: no further runs without a named order).",
+   "outcome": "HELD",
+   "statement": "Both arms (unit_no_ageing, unit_cycling_only) complete: launch exit 0, each evaluation settled at K = 300 (cycles_run 300), all gates pass, solve identity holds, 0 unrecovered local-solve failures, 0 ESSO recovery events."
+  },
+  "Q1": {
+   "evaluated_as": "D1d evaluator margin of unit_cycling_only",
+   "measured": {
+    "margin_cycling_only": 68362.20377266174,
+    "range": [
+     30000.0,
+     80000.0
+    ]
+   },
+   "on_failure": "RECORDED, NON-STOPPING (magnitude, low confidence: the scaling from the pre-S56 1x ladder is an assumption).",
+   "outcome": "HELD",
+   "statement": "margin(cycling_only) lies in [+30,000, +80,000] EUR (point estimate ~ +48 kEUR)."
+  },
+  "Q2": {
+   "evaluated_as": "D1d evaluator margin of unit_no_ageing",
+   "measured": {
+    "margin_no_ageing": 111785.16154670483,
+    "range": [
+     50000.0,
+     115000.0
+    ]
+   },
+   "on_failure": "RECORDED, NON-STOPPING (magnitude, low confidence).",
+   "outcome": "HELD",
+   "statement": "margin(no_ageing) lies in [+50,000, +115,000] EUR (point estimate ~ +77 kEUR)."
+  },
+  "Q3": {
+   "evaluated_as": "margin of each arm > R + 3,000 EUR",
+   "measured": {
+    "cycling_only": 68362.20377266174,
+    "no_ageing": 111785.16154670483,
+    "threshold": 13000.0
+   },
+   "on_failure": "RECORDED, NON-STOPPING (follows from S1/S2 and the baseline's +21,851.61; a failure would be reported with S1/S2).",
+   "outcome": "HELD",
+   "statement": "Both arms are improvers against x0 at R with the 3 kEUR band (margin > +13,000 EUR)."
+  },
+  "Q4": {
+   "evaluated_as": "D1d evaluator: min over blocks of end-of-block SoH of the live cohort; floor-binds column",
+   "measured": {
+    "cycling_only_floor_binds": "never",
+    "cycling_only_in_[0.84,0.91]": false,
+    "cycling_only_min_soh": 0.8290474159286187,
+    "cycling_only_soh_end_2035": 0.8290474159286187,
+    "floor_not_binding": true,
+    "no_ageing_all_1_within_1e-9": true,
+    "no_ageing_soh_end_per_block": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "on_failure": "RECORDED, NON-STOPPING; a no-ageing SoH != 1 would contradict D1a check 1 and is reported to the Planner before the row is used.",
+   "outcome": "FAILED",
+   "statement": "State of health: no ageing min SoH = 1.0 (within 1e-9) in every block; cycling only min SoH in [0.84, 0.91] at the 2035 block end, floor (0.70) not binding in any block."
+  },
+  "Q5": {
+   "evaluated_as": "D1d evaluator EFC/day (pv) and AE (pv), definitions of the old table (W157/W135; ready report)",
+   "measured": {
+    "AE_cycling_only_range": [
+     0.88,
+     0.96
+    ],
+    "AE_pv_cycling_only": 0.8862857599018501,
+    "AE_pv_no_ageing": 1.0,
+    "EFC_per_day_pv": {
+     "cycling_only": 1.2297079169774126,
+     "no_ageing": 1.349722054964904
+    },
+    "EFC_threshold": 0.8228
+   },
+   "on_failure": "RECORDED, NON-STOPPING (low confidence on the EFC direction: ageing couples throughput to future capacity, removing it may raise or leave cycling unchanged).",
+   "outcome": "HELD",
+   "statement": "Utilisation: EFC/day (pv) of each arm >= 0.8528 - 0.03 = 0.8228; AE (pv) no ageing = 1.0, cycling only in [0.88, 0.96]."
+  },
+  "Q6": {
+   "evaluated_as": "D1d evaluator TV_K per arm",
+   "measured": {
+    "TV_K": {
+     "cycling_only": -2.4720477702839827e-35,
+     "no_ageing": 7.287619239701646e-39
+    },
+    "value_i_eq_value_noTV": {
+     "baseline": true,
+     "cycling_only": true,
+     "no_ageing": true
+    }
+   },
+   "on_failure": "RECORDED, NON-STOPPING; reported with the convention-(i) factors that produced it.",
+   "outcome": "HELD",
+   "statement": "TV(x) = 0 (|TV| < 1 EUR) in both arms, so value_i = value_noTV."
+  },
+  "Q7": {
+   "evaluated_as": "launch record wall; child peak RSS; du of the root and the P56A eval dirs",
+   "measured": {
+    "child_ru_maxrss_gib": {
+     "cycling_only": 2.85333251953125,
+     "no_ageing": 2.7884063720703125
+    },
+    "disk_ok": true,
+    "disk_range_gib": [
+     4.4,
+     5.5
+    ],
+    "disk_written_gib_apparent": 5.20731891784817,
+    "disk_written_gib_du": 5.210899353027344,
+    "launch_wall_h": 2.354580685628785,
+    "rss_limit_gib": 3.5,
+    "rss_ok": true,
+    "wall_ok": true,
+    "wall_range_h": [
+     2.3,
+     3.1
+    ]
+   },
+   "on_failure": "RECORDED, NON-STOPPING (resource projection).",
+   "outcome": "HELD",
+   "statement": "Resources: launch wall 2.3-3.1 h; peak RSS per child <= 3.5 GiB; disk written 4.4-5.5 GiB."
+  },
+  "S1": {
+   "evaluated_as": "margin = gross(x0) - gross(x) + TV(x) - I(x) from the D1d evaluator, both against the same x0 settled 2x record; difference of the two margins",
+   "measured": {
+    "difference": 46510.59496974945,
+    "margin_baseline": 21851.60880291229,
+    "margin_cycling_only": 68362.20377266174,
+    "threshold": -3000.0
+   },
+   "on_failure": "Named fallback, no configuration change: recorded as a path-divergence observation; the cycling-only row is reported 'unresolved against the baseline' with its value and the difference stated; no re-run.",
+   "outcome": "HELD",
+   "statement": "Cycling only is not worse than the baseline: margin(cycling_only) - margin(baseline) > -3,000 EUR."
+  },
+  "S2": {
+   "evaluated_as": "as S1, for the two arms",
+   "measured": {
+    "difference": 43422.95777404308,
+    "margin_cycling_only": 68362.20377266174,
+    "margin_no_ageing": 111785.16154670483,
+    "threshold": -3000.0
+   },
+   "on_failure": "Named fallback, no configuration change: recorded as a path-divergence observation; the two rows are reported 'unresolved against each other'; no re-run.",
+   "outcome": "HELD",
+   "statement": "No ageing is not worse than cycling only: margin(no_ageing) - margin(cycling_only) > -3,000 EUR."
+  }
+ },
+ "relaxation_order_gross": {
+  "gross_cycling_only <= gross_baseline": true,
+  "gross_no_ageing <= gross_cycling_only": true
+ },
+ "resources": {
+  "disk": {
+   "p515s44_s56degr_ladder_2x_v1_l001_2885372a6cee37ef_precheck": {
+    "apparent_bytes": 0,
+    "du_k": 0,
+    "path": "data/SRP1/Results/P56A/evals/p515s44_s56degr_ladder_2x_v1_l001_2885372a6cee37ef_precheck"
+   },
+   "p515s44_s56degr_ladder_2x_v1_l001_2885372a6cee37ef_run": {
+    "apparent_bytes": 2360444604,
+    "du_k": 2306344,
+    "path": "data/SRP1/Results/P56A/evals/p515s44_s56degr_ladder_2x_v1_l001_2885372a6cee37ef_run"
+   },
+   "p515s44_s56degr_ladder_2x_v1_l001_3e0720b9bf8e1e2e_precheck": {
+    "apparent_bytes": 0,
+    "du_k": 0,
+    "path": "data/SRP1/Results/P56A/evals/p515s44_s56degr_ladder_2x_v1_l001_3e0720b9bf8e1e2e_precheck"
+   },
+   "p515s44_s56degr_ladder_2x_v1_l001_3e0720b9bf8e1e2e_run": {
+    "apparent_bytes": 2410653199,
+    "du_k": 2355352,
+    "path": "data/SRP1/Results/P56A/evals/p515s44_s56degr_ladder_2x_v1_l001_3e0720b9bf8e1e2e_run"
+   },
+   "root": {
+    "apparent_bytes": 820218310,
+    "du_k": 802328,
+    "path": "data/SRP1/Results/P515S56/degr_ladder_2x_v1"
+   }
+  },
+  "disk_note": "root includes the pre-launch frozen spec and predictions_at_launch.json (< 20 KiB)",
+  "disk_written_apparent_gib": 5.20731891784817,
+  "disk_written_du_gib": 5.210899353027344,
+  "launch_records_exit_codes": [
+   "0",
+   "0"
+  ],
+  "launch_started_utc": "2026-12-03T11:38:18.174518+00:00",
+  "launch_wall_s": 8476.490468263626
+ },
+ "schema": "p515_s56_degr_ladder_supplement_v1",
+ "script": "p515_s56_degr_ladder_supplement.py",
+ "script_sha256": "0c1229210a4e77df8189cdeae618bad27b77d95160c8326ed9a3afe79d261c7f",
+ "started_utc": "2026-12-03T14:16:28.845081+00:00"
+}

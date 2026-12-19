@@ -1,0 +1,34 @@
+10:11:31 PASS [L1] two entries, labels unit_no_ageing / unit_cycling_only, one block of 2, k_pilot 300
+10:11:31 PASS [L1] no_ageing: options = the 2x settled options + exactly the model_variant
+10:11:31 PASS [L1] no_ageing: eval key = the D1a keys.json key
+10:11:31 PASS [L1] cycling_only: options = the 2x settled options + exactly the model_variant
+10:11:31 PASS [L1] cycling_only: eval key = the D1a keys.json key
+10:11:31 PASS [L1] references located by exact key: unit_i1 fe407368..., x0_i1 142a0289...
+10:11:31 PASS [L1] variant values: no_ageing = case file with ageing off; cycling_only = case file with phi 1.0
+10:11:31 PASS [L1] ceiling: frozen projection <= 4 h
+10:11:31 PASS [L1] disk need measured (> 0) for 2 evaluations
+10:11:31 PASS [L1] capture checklist all true
+10:11:31 PASS [L1] predictions slot declared with its schema and validator
+10:11:31 PASS [L1] configuration = the 2x settled configuration; the D1a checks recorded
+10:11:31 PASS [L2] refused: real spec without a predictions slot
+10:11:31 PASS [L2] refused: stub spec not test-only
+10:11:31 PASS [L2] refused: harness spec test-only
+10:11:35 PASS [L3] freeze scans: 0 collisions (new root excluded), 0 disk hits
+10:11:39 PASS [L4] stub freeze exit 0
+10:11:45 PASS [L4] stub --run exit 0
+10:11:45 PASS [L4] exactly one complete launch
+10:11:45 PASS [L4] the launch record holds both labels with the frozen keys; both children exit 0
+10:11:45 PASS [L4] concurrency 2: both children started before either finished
+10:11:45 PASS [L4] the launch harness spec carries each entry's model_variant and the variant label (spec and entry)
+10:11:45 PASS [L4] the manifest holds (every file hash)
+10:11:45 PASS [L4] re-run: exit 0, no second launch
+10:11:49 PASS [L5] stub freeze exit 0
+10:11:50 PASS [L5] killed while both children ran (process group SIGKILL)
+10:11:50 PASS [L5] after the kill: launch 1 incomplete
+10:11:57 PASS [L5] resume: exit 0; launch 1 complete; the killed launch moved aside (interrupted/)
+10:11:57 PASS [L5] resume: both records present with exit 0
+10:11:58 PASS [L6] code drift -> exit 2, nothing launched
+10:11:58 PASS [L6] projection above the ceiling -> exit 6, nothing launched
+10:11:59 PASS [L6] a pilot-schema spec without the ladder field -> exit 2
+10:11:59 PASS [L7] command: attached, both streams captured, NLP_SOLVER_PATH, refuse-if-logs-exist, --take-over-stale-lock
+10:11:59 33/33 checks; error None; zero solves True: PASS

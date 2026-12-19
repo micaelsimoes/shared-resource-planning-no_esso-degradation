@@ -1,0 +1,30 @@
+10:01:59 OK   launcher record_ok (L.record_ok)
+10:01:59 OK   cycles 1..K present in per_cycle_record
+10:01:59 OK   live per-cycle record has cycles 1..K
+10:01:59 OK   capture has cycles 1..K, all captured
+10:01:59 OK   solve records: rounds 0..K
+10:01:59 OK   D.guards_exact all True
+10:01:59 OK   D.f_series: recourse == gross - TV on every cycle
+10:01:59 OK   terminal ratio == row objective_change_ratio == rule_ten
+10:01:59 OK   total == I + gross - TV exactly
+10:01:59 OK   identity: F_series_K_equals_total
+10:01:59 OK   identity: gross_equals_row_K_gross
+10:01:59 OK   identity: gross_equals_row_K_settlement_excluded_in_full
+10:01:59 OK   identity: gross_equals_record_terminal_gross
+10:01:59 OK   identity: gross_equals_launcher_terminal_gross
+10:01:59 OK   identity: I_equals_record_investment
+10:01:59 OK   capture q_sum == gross on every cycle (within D.identity_tolerance)
+10:01:59 OK   IPOPT per-cycle (n, sum) records == live record
+10:02:01 OK   EV x0 reference: settled and F_set rounds to the predictions text (812,007,610.45)
+10:02:01 OK   SolveProfileGuard(permitted=()) verify(0) == [] (this module and the launcher module)
+10:02:01 OK   pickle load/loads 0
+10:02:01 k* 209; would certify last W True; F(K) 808187368.2342727 (I 0.0 gross 808187368.2342727 TV 0.0); S 12.421619892120361; step/threshold 2.1594850997756987e-05; wall 17.99705486615499 h
+10:02:01 P1 FAILED: child wall (parent view) in [24.0, 30.0] h -- measured 17.99705486615499 [MARGIN/SIGN FAILURE -- CLAUDE.md stop condition (campaigns stop on a failed margin or sign prediction)]
+10:02:01 P2 FAILED: peak tree RSS in [17.0, 20.5] GiB and plateau by cycle 50 -- measured {'peak_tree_rss_gib': 15.881942749023438, 'peak_reached_cycle': 8} [MARGIN/SIGN FAILURE -- CLAUDE.md stop condition (campaigns stop on a failed margin or sign prediction)]
+10:02:01 P3 HELD: k* in [150, 260] (certifies by 300) -- measured 209
+10:02:01 P4 FAILED: gross_SP(x0) >= 812007610.4495497 -- measured {'gross_SP_x0': 808187368.2342727, 'EV_x0_F_set': 812007610.4495497, 'difference_SP_minus_EV': -3820242.2152769566} [MARGIN/SIGN FAILURE -- CLAUDE.md stop condition (campaigns stop on a failed margin or sign prediction)]
+10:02:01 P5 FAILED: gross in [950000000.0, 1150000000.0] EUR (low confidence) -- measured 808187368.2342727 [range (low confidence) failure]
+10:02:01 P6 HELD: TV = 0, I = 0, leak 0 -- measured {'TV': 0.0, 'I': 0.0, 'leak_priced_loss_eur': 0.0}
+10:02:01 P7 HELD: 0 unrecovered local-solve failures -- measured {'unrecovered': 0, 'local_solve_failures': 0, 'esso_recovery_events': 0, 'network_failure_classes': {'recovered_tier1': 0, 'recovered_tier2': 0, 'unrecovered': 0, 'not_attempted': 0, 'indeterminate': 0, 'recovered': 0}}
+10:02:01 P8 FAILED: disk (eval dir + IPOPT log dir) in [4.0, 7.0] GiB -- measured 2.9285707157105207 [MARGIN/SIGN FAILURE -- CLAUDE.md stop condition (campaigns stop on a failed margin or sign prediction)]
+10:02:01 checks 20/20 ok; sp_eval.json sha256 dd0d5bd9011845dbab9a0b8f8ca371e96c45290f0422e81e7b2f4c5f07bd0d52

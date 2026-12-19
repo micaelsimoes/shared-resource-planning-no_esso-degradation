@@ -1,0 +1,1907 @@
+{
+ "all_checks_ok": true,
+ "checks": [
+  {
+   "check": "routing installed and idempotent; code_hashes = the driver's files + this module",
+   "detail": [
+    "gate_result_io.py",
+    "p515_s44_campaign_harness.py",
+    "p515_s56_fixed_plan.py",
+    "p515_s56_neighbourhood.py",
+    "p515_s56_search_driver.py",
+    "p515_s56_search_policy.py",
+    "p516_lattice.py"
+   ],
+   "ok": true,
+   "test": "F1"
+  },
+  {
+   "check": "routing delegates: a phase spec -> P.phase_step; a confirmation spec -> confirm_step; a fixed-plan spec -> fixed_step",
+   "detail": null,
+   "ok": true,
+   "test": "F1"
+  },
+  {
+   "check": "price levels {1.0, 1.5, 2.0, 3.0} accepted; 2.5, a bool and a string refused",
+   "detail": [
+    [
+     "fixed-plan price level 2.5 not in (1.0, 1.5, 2.0, 3.0)"
+    ],
+    [
+     "fixed-plan price level True not in (1.0, 1.5, 2.0, 3.0)"
+    ],
+    [
+     "fixed-plan price level '3' not in (1.0, 1.5, 2.0, 3.0)"
+    ]
+   ],
+   "ok": true,
+   "test": "F1"
+  },
+  {
+   "check": "fixed_step: ONE settled block of exactly the plans in order (x0 among them, reference in the block); a plan settled record present -> refused; a cached reference absent -> refused",
+   "detail": {
+    "a1": {
+     "action_index": 0,
+     "depth": "settled",
+     "kind": "evaluate",
+     "purpose": "fixed_plan_settled",
+     "stage": "fixed_plan",
+     "sub_action": null,
+     "zs": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ]
+     ]
+    },
+    "cache": [
+     "fixed plan: the reference settled record is not among the cached records"
+    ],
+    "pre": [
+     "fixed plan: settled record(s) already present for ['n7_y2030_p0.25_e0.5']: nothing is re-run"
+    ]
+   },
+   "ok": true,
+   "test": "F1"
+  },
+  {
+   "check": "after the block: confirmation_complete -> exit 0; a plan not settled -> confirmation_not_all_settled -> exit 5; an undelivered block refused",
+   "detail": {
+    "a2": "confirmation_complete",
+    "a3": "confirmation_not_all_settled"
+   },
+   "ok": true,
+   "test": "F1"
+  },
+  {
+   "check": "report: the reference row (class reference, dF 0); dF_set -R / +R / +R/2 -> improver / worse / unresolved (P.classify_settled) with the dF band; V_pair == P.v_pair; no exit record -> no exit-view check, no offset",
+   "detail": [
+    [
+     "x0",
+     "reference",
+     0.0
+    ],
+    [
+     "n5_y2030_p0.25_e0.5",
+     "improver",
+     -10000.0
+    ],
+    [
+     "n7_y2030_p0.25_e0.5",
+     "worse",
+     10000.0
+    ],
+    [
+     "n9_y2030_p0.25_e0.5",
+     "unresolved",
+     5000.0
+    ]
+   ],
+   "ok": true,
+   "test": "F1"
+  },
+  {
+   "check": "every pair (6 of 4 plans): dF_set = F(x) - F(ref), V_pair = P.v_pair, the class of x against ref",
+   "detail": [
+    {
+     "V_pair": 113.0,
+     "class_settled_x_vs_ref": "worse",
+     "dF_set": 10000.0,
+     "ref": "n5_y2030_p0.25_e0.5",
+     "x": "x0"
+    },
+    {
+     "V_pair": 124.0,
+     "class_settled_x_vs_ref": "improver",
+     "dF_set": -10000.0,
+     "ref": "n7_y2030_p0.25_e0.5",
+     "x": "x0"
+    },
+    {
+     "V_pair": 135.0,
+     "class_settled_x_vs_ref": "unresolved",
+     "dF_set": -5000.0,
+     "ref": "n9_y2030_p0.25_e0.5",
+     "x": "x0"
+    }
+   ],
+   "ok": true,
+   "test": "F1"
+  },
+  {
+   "check": "harness accepts 1.5_True (multiplier / TV) on S56 EV entries: parent validators; frozen at both depths for x0 and the unit; keys recompute; entries carry 1.5; scratch dir outside the repository, removed",
+   "detail": {
+    "accepted": true,
+    "by_depth": {
+     "exit": {
+      "campaign_spec_sha256": "299bbd178906af469f6bc4dac4f3da89f544ac5b1c5be759528b69e390000067",
+      "eval_keys16": [
+       "b3ce98b2df7f23e2",
+       "a3a2db66f2ab4c3a"
+      ],
+      "flex_in_entries": [
+       1.5,
+       1.5
+      ],
+      "flex_label_in_entries": [
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+      ],
+      "frozen": true,
+      "keys_recompute": true
+     },
+     "settled": {
+      "campaign_spec_sha256": "186a2aef2c8830ab452ae732f7691f8775592944d54462b3d41c10568a00db63",
+      "eval_keys16": [
+       "c2129c3a1c88c764",
+       "e4a039e020416892"
+      ],
+      "flex_in_entries": [
+       1.5,
+       1.5
+      ],
+      "flex_label_in_entries": [
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+      ],
+      "frozen": true,
+      "keys_recompute": true
+     }
+    },
+    "flex_price_multiplier": 1.5,
+    "flex_price_multiplier_in_key": 1.5,
+    "s56_ev_plan_in_key": {
+     "s56_cohort_formulation": "independent_units_all_node_years",
+     "s56_esso_slack_penalty": 10000.0,
+     "s56_ev_profiles": {
+      "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+      "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+      "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+     },
+     "s56_terminal_value_in_objective": true
+    },
+    "tv_in_objective": true,
+    "validate_flex_price_multiplier": 1.5,
+    "validate_s56_ev_plan": {
+     "s56_cohort_formulation": "independent_units_all_node_years",
+     "s56_esso_slack_penalty": 10000.0,
+     "s56_ev_profiles": {
+      "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+      "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+      "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+     },
+     "s56_terminal_value_in_objective": true
+    }
+   },
+   "ok": true,
+   "test": "F2"
+  },
+  {
+   "check": "harness accepts 3.0_True (multiplier / TV) on S56 EV entries: parent validators; frozen at both depths for x0 and the unit; keys recompute; entries carry 3; scratch dir outside the repository, removed",
+   "detail": {
+    "accepted": true,
+    "by_depth": {
+     "exit": {
+      "campaign_spec_sha256": "1a8f0016ce66d7a65017e241df00cf4ae2a40adfdef7c11a651211aeb347e106",
+      "eval_keys16": [
+       "e9e2a29e1b26c7cb",
+       "4e495d60039bba63"
+      ],
+      "flex_in_entries": [
+       3.0,
+       3.0
+      ],
+      "flex_label_in_entries": [
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+      ],
+      "frozen": true,
+      "keys_recompute": true
+     },
+     "settled": {
+      "campaign_spec_sha256": "7d2cbc52cc6e3368d33e5dd5f6ce12f408283a3daf7f2f8d5b32d260e9088e7e",
+      "eval_keys16": [
+       "d0d1e73d329ddbb7",
+       "76531242d0d9a939"
+      ],
+      "flex_in_entries": [
+       3.0,
+       3.0
+      ],
+      "flex_label_in_entries": [
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+      ],
+      "frozen": true,
+      "keys_recompute": true
+     }
+    },
+    "flex_price_multiplier": 3.0,
+    "flex_price_multiplier_in_key": 3.0,
+    "s56_ev_plan_in_key": {
+     "s56_cohort_formulation": "independent_units_all_node_years",
+     "s56_esso_slack_penalty": 10000.0,
+     "s56_ev_profiles": {
+      "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+      "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+      "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+     },
+     "s56_terminal_value_in_objective": true
+    },
+    "tv_in_objective": true,
+    "validate_flex_price_multiplier": 3.0,
+    "validate_s56_ev_plan": {
+     "s56_cohort_formulation": "independent_units_all_node_years",
+     "s56_esso_slack_penalty": 10000.0,
+     "s56_ev_profiles": {
+      "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+      "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+      "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+     },
+     "s56_terminal_value_in_objective": true
+    }
+   },
+   "ok": true,
+   "test": "F2"
+  },
+  {
+   "check": "harness accepts 2.0_False (multiplier / TV) on S56 EV entries: parent validators; frozen at both depths for x0 and the unit; keys recompute; entries carry 2; scratch dir outside the repository, removed",
+   "detail": {
+    "accepted": true,
+    "by_depth": {
+     "exit": {
+      "campaign_spec_sha256": "66155325c77a2fbca410a5f06dd529751b3083640a5dfc2e61a619eb7e96d646",
+      "eval_keys16": [
+       "7fbfbda4c0d87c83",
+       "15c0bbbe36886df5"
+      ],
+      "flex_in_entries": [
+       2.0,
+       2.0
+      ],
+      "flex_label_in_entries": [
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+      ],
+      "frozen": true,
+      "keys_recompute": true
+     },
+     "settled": {
+      "campaign_spec_sha256": "dced91c0560a53327840e24a5bbda1e00cbcdca37d1c441ae0a6bcb0ba770f6c",
+      "eval_keys16": [
+       "a91e47849961b041",
+       "2b60b91c86848450"
+      ],
+      "flex_in_entries": [
+       2.0,
+       2.0
+      ],
+      "flex_label_in_entries": [
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+       "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+      ],
+      "frozen": true,
+      "keys_recompute": true
+     }
+    },
+    "flex_price_multiplier": 2.0,
+    "flex_price_multiplier_in_key": 2.0,
+    "s56_ev_plan_in_key": {
+     "s56_cohort_formulation": "independent_units_all_node_years",
+     "s56_esso_slack_penalty": 10000.0,
+     "s56_ev_profiles": {
+      "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+      "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+      "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+     }
+    },
+    "tv_in_objective": false,
+    "validate_flex_price_multiplier": 2.0,
+    "validate_s56_ev_plan": {
+     "s56_cohort_formulation": "independent_units_all_node_years",
+     "s56_esso_slack_penalty": 10000.0,
+     "s56_ev_profiles": {
+      "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+      "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+      "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+     },
+     "s56_terminal_value_in_objective": false
+    }
+   },
+   "ok": true,
+   "test": "F2"
+  },
+  {
+   "check": "the eval keys of the domain (37,042 plans x 2 depths) at 1x, 2x (i), 1.5x, 3x and 2x no-TV: 74,084 distinct each; no key shared between any two configurations",
+   "detail": {
+    "shared": {
+     "1p5x&1x": 0,
+     "1p5x&2x_i": 0,
+     "1p5x&2x_notv": 0,
+     "1p5x&3x": 0,
+     "1x&2x_i": 0,
+     "1x&2x_notv": 0,
+     "1x&3x": 0,
+     "2x_i&2x_notv": 0,
+     "2x_i&3x": 0,
+     "2x_notv&3x": 0
+    },
+    "sizes": {
+     "1p5x": 74084,
+     "1x": 74084,
+     "2x_i": 74084,
+     "2x_notv": 74084,
+     "3x": 74084
+    },
+    "wall_s": 33.771135091781616
+   },
+   "ok": true,
+   "test": "F2"
+  },
+  {
+   "check": "ladder_3x_v1: levels (3.0, TV True) at both depths; the plans in order, each I(x) <= B; reference x0 (plan); no cache source; ceiling 4 h; K 300; capture checklist all true; must-hold M embedded; disk scan 0 hits; collision scan 0",
+   "detail": {
+    "arm": "ev_3x",
+    "collision_scan": {
+     "collisions": [],
+     "n_excluded_cache_roots": 0,
+     "n_excluded_own_root": 0,
+     "n_files_scanned": 399,
+     "n_keys": 74084,
+     "scope": "git ls-files data/SRP1/Results: campaign_spec_* / search_spec_* / phase_spec_* / launches/launch_*.json"
+    },
+    "disk_scan_n": 27166,
+    "investment_cost_eur": {
+     "n5_y2030_p1.25_e4": 992268.1082843702,
+     "n5_y2030_p1_e4": 944672.0860765042,
+     "n7_y2025_p0.25_e1": 317957.0085035586,
+     "n9_y2030_p1_e4": 944672.0860765042,
+     "x0": 0.0
+    },
+    "settled_keys16": {
+     "n5_y2030_p1.25_e4": "f282d65ce7b9b3a1",
+     "n5_y2030_p1_e4": "ca7e4b1e5a7c30df",
+     "n7_y2025_p0.25_e1": "76531242d0d9a939",
+     "n9_y2030_p1_e4": "d8ff1711a2ec0911",
+     "x0": "d0d1e73d329ddbb7"
+    },
+    "wall_s": 10.485905170440674
+   },
+   "ok": true,
+   "test": "F3"
+  },
+  {
+   "check": "ladder_1p5x_v1: levels (1.5, TV True) at both depths; the plans in order, each I(x) <= B; reference x0 (plan); no cache source; ceiling 4 h; K 300; capture checklist all true; must-hold M embedded; disk scan 0 hits; collision scan 0",
+   "detail": {
+    "arm": "ev_1p5x",
+    "collision_scan": {
+     "collisions": [],
+     "n_excluded_cache_roots": 0,
+     "n_excluded_own_root": 0,
+     "n_files_scanned": 399,
+     "n_keys": 74084,
+     "scope": "git ls-files data/SRP1/Results: campaign_spec_* / search_spec_* / phase_spec_* / launches/launch_*.json"
+    },
+    "disk_scan_n": 27166,
+    "investment_cost_eur": {
+     "n5_y2030_p1.25_e4": 992268.1082843702,
+     "n5_y2030_p1_e4": 944672.0860765042,
+     "n7_y2025_p0.25_e1": 317957.0085035586,
+     "n9_y2030_p1_e4": 944672.0860765042,
+     "x0": 0.0
+    },
+    "settled_keys16": {
+     "n5_y2030_p1.25_e4": "9da620c69a76cb21",
+     "n5_y2030_p1_e4": "97c566bdd82ce67d",
+     "n7_y2025_p0.25_e1": "e4a039e020416892",
+     "n9_y2030_p1_e4": "d5cbc10e508a5d63",
+     "x0": "c2129c3a1c88c764"
+    },
+    "wall_s": 10.456400871276855
+   },
+   "ok": true,
+   "test": "F3"
+  },
+  {
+   "check": "phase2x_notv_v1: levels (2.0, TV False) at both depths; the plans in order, each I(x) <= B; reference n5_y2030_p1_e4 (plan); no cache source; ceiling 4 h; K 300; capture checklist all true; must-hold M embedded; disk scan 0 hits; collision scan 0",
+   "detail": {
+    "arm": "ev_2x_notv",
+    "collision_scan": {
+     "collisions": [],
+     "n_excluded_cache_roots": 0,
+     "n_excluded_own_root": 0,
+     "n_files_scanned": 399,
+     "n_keys": 74084,
+     "scope": "git ls-files data/SRP1/Results: campaign_spec_* / search_spec_* / phase_spec_* / launches/launch_*.json"
+    },
+    "disk_scan_n": 27166,
+    "investment_cost_eur": {
+     "n5_y2030_p0.75_e3": 708504.0645573782,
+     "n5_y2030_p1.25_e4": 992268.1082843702,
+     "n5_y2030_p1_e3.5": 850386.0864208741,
+     "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": 992268.1082843702,
+     "n5_y2030_p1_e4": 944672.0860765042
+    },
+    "settled_keys16": {
+     "n5_y2030_p0.75_e3": "3881adc74377406e",
+     "n5_y2030_p1.25_e4": "03696562328a5f8a",
+     "n5_y2030_p1_e3.5": "01ff78a75277603c",
+     "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": "57cc770e8a2ac0ef",
+     "n5_y2030_p1_e4": "fc26835384f0c04b"
+    },
+    "wall_s": 10.45819902420044
+   },
+   "ok": true,
+   "test": "F3"
+  },
+  {
+   "check": "no-TV: one (i) settled record per plan, located in phase2x_ev_v2 (launches 6-8), status settled, the (i) key = the record's; isolation on every plan and depth: no-TV key != (i) key, == the TV-absent key; no comparison record carries a no-TV key; never served (no cache source)",
+   "detail": {
+    "n5_y2030_p0.75_e3": [
+     7,
+     "f355ea4cf85b4f21",
+     811871051.8274286
+    ],
+    "n5_y2030_p1.25_e4": [
+     7,
+     "bda68ee7f6267b4d",
+     811827874.4168487
+    ],
+    "n5_y2030_p1_e3.5": [
+     7,
+     "54477e41b8d2c201",
+     811849253.2499268
+    ],
+    "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": [
+     8,
+     "17144f60235804ff",
+     811838178.6012188
+    ],
+    "n5_y2030_p1_e4": [
+     6,
+     "241b04a8d9d43881",
+     811825206.3398672
+    ]
+   },
+   "ok": true,
+   "test": "F3"
+  },
+  {
+   "check": "the ladder limitation: every 2025 1 MVA / 4 MWh single-node plan exceeds B (I = 1,271,828.03 EUR)",
+   "detail": {
+    "n5_y2025_p1_e4": 1271828.0340142343,
+    "n7_y2025_p1_e4": 1271828.0340142343,
+    "n9_y2025_p1_e4": 1271828.0340142343
+   },
+   "ok": true,
+   "test": "F3"
+  },
+  {
+   "check": "fixed_spec refuses: a no-TV spec with a cache root; comparison roots on a TV-True spec; 4 plans; level 2.5; a reference neither a plan nor cached; a plan over B; a no-TV plan without an (i) settled record (the Planner's stop); predictions without M",
+   "detail": {
+    "comparison_on_tv_true": [
+     "comparison roots are for a no-TV spec (the (i) records of the same plans)"
+    ],
+    "four_plans": [
+     "a real fixed-plan launch holds exactly 5 plans, got 4"
+    ],
+    "level_2p5": [
+     "fixed-plan price level 2.5 not in (1.0, 1.5, 2.0, 3.0)"
+    ],
+    "no_must_hold": [
+     "the predictions carry no must-hold prediction 'M'"
+    ],
+    "notv_plan_without_i_record": [
+     "n9_y2030_p1_e4: 0 (i) settled record(s) at 2 in ['data/SRP1/Results/P515S56/phase2x_ev_v2', 'data/SRP1/Results/P515S56/phase2x_ev_v3'] (needs one)"
+    ],
+    "notv_with_cache_root": [
+     "a no-TV spec declares no cache root (no record may be served for a no-TV key)"
+    ],
+    "plan_over_budget": [
+     "labels not in the domain (I(x) <= B and the C5 rules): ['n5_y2025_p1_e4']"
+    ],
+    "reference_not_plan_no_cache": [
+     "the reference 'x0' is neither a plan of the block nor x0 served from a cache root"
+    ]
+   },
+   "ok": true,
+   "test": "F3"
+  },
+  {
+   "check": "the driver file is unedited: its sha256 equals its blob at 6a249e3d and at 3639bb96 (the 6a specs' code_sha256 entry)",
+   "detail": {
+    "3639bb96": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+    "6a249e3d": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+    "now": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468"
+   },
+   "ok": true,
+   "test": "F4"
+  },
+  {
+   "check": "c01db7c8 froze this driver file and no fixed-plan module (its launch reads the driver alone)",
+   "detail": null,
+   "ok": true,
+   "test": "F4"
+  },
+  {
+   "check": "feb487b7: rebuilt by the driver with the routing installed == the committed spec in every field except ['frozen_utc', 'code_sha256', 'git_head'] and collision_scan",
+   "detail": {
+    "differing_paths": [],
+    "refused": null,
+    "wall_s": 15.713827133178711
+   },
+   "ok": true,
+   "test": "F4"
+  },
+  {
+   "check": "600bbceb: rebuilt by the driver with the routing installed == the committed spec in every field except ['frozen_utc', 'code_sha256', 'git_head'] and collision_scan",
+   "detail": {
+    "differing_paths": [],
+    "refused": null,
+    "wall_s": 26.546263217926025
+   },
+   "ok": true,
+   "test": "F4"
+  },
+  {
+   "check": "18a224d1: rebuilt by the driver with the routing installed == the committed spec in every field except ['frozen_utc', 'code_sha256', 'git_head'] and collision_scan",
+   "detail": {
+    "differing_paths": [],
+    "refused": null,
+    "wall_s": 16.14005708694458
+   },
+   "ok": true,
+   "test": "F4"
+  },
+  {
+   "check": "c01db7c8: rebuilt by the driver with the routing installed == the committed spec in every field except ['frozen_utc', 'code_sha256', 'git_head'] and collision_scan (and ['/phase/confirmation_only/disk_key_scan/n_evaluation_records_scanned'])",
+   "detail": {
+    "differing_paths": [],
+    "refused": null,
+    "wall_s": 14.88095211982727
+   },
+   "ok": true,
+   "test": "F4"
+  },
+  {
+   "check": "fixed_harness_config(1.0, TV True) == the harness of feb487b7 and c01db7c8; (2.0, TV True) == that of 600bbceb and 18a224d1",
+   "detail": {
+    "1x_c01db7c8": true,
+    "1x_feb487b7": true,
+    "2x_18a224d1": true,
+    "2x_600bbceb": true
+   },
+   "ok": true,
+   "test": "F4"
+  },
+  {
+   "check": "the fixed-plan mode with 6a's declaration (1.0, TV True, the 5 labels, x0 cached from phase1x_ev_v1) gives c01db7c8's harness, plan settled / exit keys, exit dirs, reference keys and cache index",
+   "detail": null,
+   "ok": true,
+   "test": "F4"
+  },
+  {
+   "check": "the 6a resume check (unchanged script, the driver alone, no routing) on the frozen 6a root: exit 0, every check (incl. no code drift) holds -- the queued 6a launch is unaffected",
+   "detail": {
+    "failed": [],
+    "rc": 0
+   },
+   "ok": true,
+   "test": "F4"
+  },
+  {
+   "check": "CLI freeze of a stub 3x fixed-plan spec: exit 0; the 5 plans in order; reference x0 (a plan); no cache source; the module hash in code_sha256; collision scan clean; disk scan 0 hits",
+   "detail": {
+    "rcf": 0
+   },
+   "ok": true,
+   "test": "F5"
+  },
+  {
+   "check": "the dry first action: ONE settled block of exactly the 5 (x0 among them)",
+   "detail": {
+    "action_index": 0,
+    "depth": "settled",
+    "kind": "evaluate",
+    "purpose": "fixed_plan_settled",
+    "stage": "fixed_plan",
+    "sub_action": null,
+    "zs": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      4,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      8,
+      0,
+      0
+     ]
+    ]
+   },
+   "ok": true,
+   "test": "F5"
+  },
+  {
+   "check": "the author's single-launch command: \"launch 001 exit 0\"; ONE launch of the 5; stderr empty; state == results state == in process; re-issued: \"not re-run\"",
+   "detail": {
+    "stderr": "",
+    "stdout": "2026-11-27T00:18:53Z launch 001 exit 0\n"
+   },
+   "ok": true,
+   "test": "F5"
+  },
+  {
+   "check": "a bare --phase-run on the finished root: exit 0, no new launch; results: 5 rows, 10 pairs, confirmation_complete",
+   "detail": 0,
+   "ok": true,
+   "test": "F5"
+  },
+  {
+   "check": "the evaluation script on the stub root: exit 0; every check ok; M, L3-a, L3-b, L3-T, projection evaluated; values SYNTHETIC",
+   "detail": {
+    "erc": 0,
+    "failed": []
+   },
+   "ok": true,
+   "test": "F5"
+  },
+  {
+   "check": "the evaluation refuses an existing --out (exit 2)",
+   "detail": 2,
+   "ok": true,
+   "test": "F5"
+  },
+  {
+   "check": "the stub TV-True comparison root (2x, the 5 no-TV plans): freeze 0, run to exit 0",
+   "detail": [
+    0,
+    0
+   ],
+   "ok": true,
+   "test": "F6"
+  },
+  {
+   "check": "the stub no-TV spec freezes with the comparison root: 5 records located (launch 1); isolation holds on every plan; no cache source",
+   "detail": {
+    "rcf": 0
+   },
+   "ok": true,
+   "test": "F6"
+  },
+  {
+   "check": "the no-TV stub root runs to exit 0 (one launch, the 5 plans) and evaluates (exit 0; M, P1, P2, R-pairs, R-conv, R-soh, projection present)",
+   "detail": {
+    "erc": 0,
+    "failed": [],
+    "rc": 0
+   },
+   "ok": true,
+   "test": "F6"
+  },
+  {
+   "check": "refused (exit 2, nothing written): a no-TV spec with a cache root; a plan without a TV-True settled record in the comparison roots",
+   "detail": [
+    "00:19:22 [S56-SEARCH] REFUSED: a no-TV spec declares no cache root (no record may be served for a no-TV key)\n",
+    "00:19:23 [S56-SEARCH] REFUSED: n9_y2030_p1_e4: 0 (i) settled record(s) at 2 in ['/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f6/cmp_tv_true'] (needs one)\n"
+   ],
+   "ok": true,
+   "test": "F6"
+  },
+  {
+   "check": "kill at after_lock + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "killed_evaluations": 0,
+    "same": true,
+    "stale": true,
+    "transition": "after_lock"
+   },
+   "ok": true,
+   "test": "F7"
+  },
+  {
+   "check": "kill at after_launch_dir + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "killed_evaluations": 0,
+    "same": true,
+    "stale": true,
+    "transition": "after_launch_dir"
+   },
+   "ok": true,
+   "test": "F7"
+  },
+  {
+   "check": "kill at during_evaluate + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "killed_evaluations": 5,
+    "same": true,
+    "stale": true,
+    "transition": "during_evaluate"
+   },
+   "ok": true,
+   "test": "F7"
+  },
+  {
+   "check": "kill at after_evaluate + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "killed_evaluations": 5,
+    "same": true,
+    "stale": true,
+    "transition": "after_evaluate"
+   },
+   "ok": true,
+   "test": "F7"
+  },
+  {
+   "check": "kill at after_launch_record + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "killed_evaluations": 5,
+    "same": true,
+    "stale": true,
+    "transition": "after_launch_record"
+   },
+   "ok": true,
+   "test": "F7"
+  },
+  {
+   "check": "kill at after_manifest + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "killed_evaluations": 0,
+    "same": true,
+    "stale": true,
+    "transition": "after_manifest"
+   },
+   "ok": true,
+   "test": "F7"
+  },
+  {
+   "check": "kill at after_state_view + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "killed_evaluations": 0,
+    "same": true,
+    "stale": true,
+    "transition": "after_state_view"
+   },
+   "ok": true,
+   "test": "F7"
+  },
+  {
+   "check": "kill at after_results + resume: state and results byte-equal to F5's; killed evaluations uncounted; stale lock taken over",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "killed_evaluations": 0,
+    "same": true,
+    "stale": true,
+    "transition": "after_results"
+   },
+   "ok": true,
+   "test": "F7"
+  },
+  {
+   "check": "a plan not settled: exit 5 (confirmation_not_all_settled, the plan named); the evaluation exits 5 (M not held, every check ok)",
+   "detail": {
+    "erc": 5,
+    "rc": 5,
+    "term": {
+     "detail": {
+      "rule": "confirmation_complete iff every plan's settled summary has status 'settled'; else confirmation_not_all_settled (exit 5, review)",
+      "settled_status": {
+       "n5_y2030_p1.25_e4": "settled",
+       "n5_y2030_p1_e4": "not_settled",
+       "n7_y2025_p0.25_e1": "settled",
+       "n9_y2030_p1_e4": "settled",
+       "x0": "settled"
+      }
+     },
+     "reason": "confirmation_not_all_settled",
+     "stage": "fixed_plan"
+    }
+   },
+   "ok": true,
+   "test": "F8"
+  },
+  {
+   "check": "a test ceiling of 1 h against the 3.09 h settled projection: exit 6, a ceiling-stop record, nothing launched",
+   "detail": [
+    0,
+    6,
+    [
+     "ceiling_stop_001.json"
+    ]
+   ],
+   "ok": true,
+   "test": "F8"
+  },
+  {
+   "check": "no command line, nor the queue's name or contents, carries the harness hazard string",
+   "detail": null,
+   "ok": true,
+   "test": "F9"
+  },
+  {
+   "check": "the module refuses driver modes other than --phase-run / --fixed-freeze (exit 2)",
+   "detail": [
+    2,
+    2,
+    2
+   ],
+   "ok": true,
+   "test": "F9"
+  },
+  {
+   "check": "the stub 1x predecessor (cache root of the queue's step-1 stub confirmation): exit 0; 5 plans picked",
+   "detail": [
+    0,
+    0,
+    [
+     "n5_y2025_p0.25_e1",
+     "n5_y2025_p0.25_e0.5",
+     "n5_y2030_p0.25_e0.5",
+     "n5_y2035_p0.25_e1",
+     "n5_y2035_p0.25_e0.5"
+    ]
+   ],
+   "ok": true,
+   "test": "F10"
+  },
+  {
+   "check": "Q0 the read-only form before the run (--check): exit 0; per step \"would run\" (4 phase steps with their spec, 2 calibration steps); nothing written",
+   "detail": "7Z disk: free 79721 MiB; estimated need of the steps not done 11364 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:26:07Z check step 1 phase1x_ev_confirm_v1: would run p515_s56_search_driver.py launch 001 (spec phase_spec_f28e1b58.json )\n2026-11-27T00:26:07Z check step 2 ladder_3x_v1: would run p515_s56_fixed_plan.py launch 001 (spec phase_spec_b5015833.json )\n2026-11-27T00:26:07Z check step 3 ladder_1p5x_v1: would run p515_s56_fixed_plan.py launch 001 (spec phase_spec_af8f1e3b.json )\n2026-11-27T00:26:07Z check step 4 phase2x_notv_v1: would run p515_s56_fixed_plan.py launch 001 (spec phase_spec_d450a2d1.json )\n2026-11-27T00:26:07Z check step 5 calibration A: would run /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q1_all/stub_calib.py --run --spec /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q1_all/calib/frozen_step4_calib_spec_v4_test.json --instance A\n2026-11-27T00:26:07Z check step 6 calibration B: would run /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q1_all/stub_calib.py --run --spec /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q1_all/calib/frozen_step4_calib_spec_v4_test.json --instance B\n2026-11-27T00:26:07Z check complete: nothing run\n",
+   "ok": true,
+   "test": "F10"
+  },
+  {
+   "check": "Q1 the whole queue on stub roots: freezes 0; exit 0; one UTC \"exit 0\" line per step (6); each phase root launch_001 logs only; both calibration records written; \"queue complete\"",
+   "detail": {
+    "qrc": 0,
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stderr": "",
+    "stdout": "2026-11-27T00:26:07Z disk: free 79721 MiB; estimated need of the steps not done 11364 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:26:07Z queue start (pid 15700; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head 223c92c2)\n2026-11-27T00:26:07Z step 1 phase1x_ev_confirm_v1: launch 001 start\n2026-11-27T00:26:13Z step 1 phase1x_ev_confirm_v1: launch 001 exit 0\n2026-11-27T00:26:13Z step 2 ladder_3x_v1: launch 001 start\n2026-11-27T00:26:19Z step 2 ladder_3x_v1: launch 001 exit 0\n2026-11-27T00:26:19Z step 3 ladder_1p5x_v1: launch 001 start\n2026-11-27T00:26:26Z step 3 ladder_1p5x_v1: launch 001 exit 0\n2026-11-27T00:26:26Z step 4 phase2x_notv_v1: launch 001 start\n2026-11-27T00:26:32Z step 4 phase2x_notv_v1: launch 001 exit 0\n2026-11-27T00:26:32Z step 5 calibration A: start\n2026-11-27T00:26:32Z step 5 calibration A: exit 0\n2026-11-27T00:26:32Z step 6 calibration B: start\n2026-11-27T00:26:32Z step 6 calibration B: exit 0\n2026-11-27T00:26:32Z queue complete: 6/6 steps done\n"
+   },
+   "ok": true,
+   "test": "F10"
+  },
+  {
+   "check": "Q1 re-run: exit 0; every step skipped with a message; no new log",
+   "detail": "2026-11-27T00:26:32Z disk: free 79720 MiB; estimated need of the steps not done 0 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:26:32Z queue start (pid 15814; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head 223c92c2)\n2026-11-27T00:26:32Z step 1 phase1x_ev_confirm_v1: results exist (confirmation_complete): skipped\n2026-11-27T00:26:32Z step 2 ladder_3x_v1: results exist (confirmation_complete): skipped\n2026-11-27T00:26:32Z step 3 ladder_1p5x_v1: results exist (confirmation_complete): skipped\n2026-11-27T00:26:32Z step 4 phase2x_notv_v1: results exist (confirmation_complete): skipped\n2026-11-27T00:26:32Z step 5 calibration A: launcher record exists and is ok: skipped\n2026-11-27T00:26:32Z step 6 calibration B: launcher record exists and is ok: skipped\n2026-11-27T00:26:32Z queue complete: 6/6 steps done\n",
+   "ok": true,
+   "test": "F10"
+  },
+  {
+   "check": "Q1 --check after the run: 4 phase steps \"done (skip)\", both calibration records ok",
+   "detail": "2026-11-27T00:26:32Z disk: free 79720 MiB; estimated need of the steps not done 0 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:26:32Z check step 1 phase1x_ev_confirm_v1: done (skip)\n2026-11-27T00:26:32Z check step 2 ladder_3x_v1: done (skip)\n2026-11-27T00:26:32Z check step 3 ladder_1p5x_v1: done (skip)\n2026-11-27T00:26:32Z check step 4 phase2x_notv_v1: done (skip)\n2026-11-27T00:26:32Z check step 5 calibration A: record exists (ok: 1)\n2026-11-27T00:26:32Z check step 6 calibration B: record exists (ok: 1)\n2026-11-27T00:26:32Z check complete: nothing run\n",
+   "ok": true,
+   "test": "F10"
+  },
+  {
+   "check": "Q2 stop on failure: step 2 exits 5 (a plan not settled) -> the queue exits 5; steps 3-6 not run (no logs, no calibration record)",
+   "detail": {
+    "qrc": 5,
+    "stdout": "2026-11-27T00:27:04Z disk: free 79720 MiB; estimated need of the steps not done 11364 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:27:04Z queue start (pid 15962; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head 223c92c2)\n2026-11-27T00:27:04Z step 1 phase1x_ev_confirm_v1: launch 001 start\n2026-11-27T00:27:11Z step 1 phase1x_ev_confirm_v1: launch 001 exit 0\n2026-11-27T00:27:11Z step 2 ladder_3x_v1: launch 001 start\n2026-11-27T00:27:17Z step 2 ladder_3x_v1: launch 001 exit 5\n2026-11-27T00:27:17Z queue stopped at step 2 (exit 5)\n"
+   },
+   "ok": true,
+   "test": "F10"
+  },
+  {
+   "check": "Q2 re-run: step 1 skipped, step 2 terminated not-settled -> the queue stops again (exit 5), nothing run",
+   "detail": "2026-11-27T00:27:17Z disk: free 79719 MiB; estimated need of the steps not done 8614 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:27:17Z queue start (pid 16020; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head 223c92c2)\n2026-11-27T00:27:17Z step 1 phase1x_ev_confirm_v1: results exist (confirmation_complete): skipped\n2026-11-27T00:27:17Z step 2 ladder_3x_v1: results exist with termination 'confirmation_not_all_settled' (not a success): queue stops\n2026-11-27T00:27:17Z queue stopped at step 2 (exit 5)\n",
+   "ok": true,
+   "test": "F10"
+  },
+  {
+   "check": "Q3 a kill during step 1 (the queue killed with it): on re-run the queue takes the stale lock over, resumes step 1 with invocation 002 (the driver moves the interrupted launch aside), then runs steps 2-6; exit 0",
+   "detail": {
+    "qrc": -9,
+    "qrc2": 0,
+    "stdout2": "2026-11-27T00:27:50Z stale queue lock (pid 16086 dead): taken over\n2026-11-27T00:27:50Z disk: free 79719 MiB; estimated need of the steps not done 11364 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:27:50Z queue start (pid 16118; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head 223c92c2)\n2026-11-27T00:27:50Z step 1 phase1x_ev_confirm_v1: launch logs exist up to 001 without results: resuming with invocation 002 (the launcher's resume rule)\n2026-11-27T00:27:50Z step 1 phase1x_ev_confirm_v1: launch 002 start\n2026-11-27T00:27:56Z step 1 phase1x_ev_confirm_v1: launch 002 exit 0\n2026-11-27T00:27:56Z step 2 ladder_3x_v1: launch 001 start\n2026-11-27T00:28:02Z step 2 ladder_3x_v1: launch 001 exit 0\n2026-11-27T00:28:02Z step 3 ladder_1p5x_v1: launch 001 start\n2026-11-27T00:28:09Z step 3 ladder_1p5x_v1: launch 001 exit 0\n2026-11-27T00:28:09Z step 4 phase2x_notv_v1: launch 001 start\n2026-11-27T00:28:15Z step 4 phase2x_notv_v1: launch 001 exit 0\n2026-11-27T00:28:15Z step 5 calibration A: start\n2026-11-27T00:28:15Z step 5 calibration A: exit 0\n2026-11-27T00:28:15Z step 6 calibration B: start\n2026-11-27T00:28:15Z step 6 calibration B: exit 0\n2026-11-27T00:28:15Z queue complete: 6/6 steps done\n"
+   },
+   "ok": true,
+   "test": "F10"
+  },
+  {
+   "check": "Q4 calibration A not ok (exit 2) -> the queue stops at step 5; B not run",
+   "detail": " 001 start\n2026-11-27T00:28:53Z step 1 phase1x_ev_confirm_v1: launch 001 exit 0\n2026-11-27T00:28:53Z step 2 ladder_3x_v1: launch 001 start\n2026-11-27T00:28:59Z step 2 ladder_3x_v1: launch 001 exit 0\n2026-11-27T00:28:59Z step 3 ladder_1p5x_v1: launch 001 start\n2026-11-27T00:29:05Z step 3 ladder_1p5x_v1: launch 001 exit 0\n2026-11-27T00:29:05Z step 4 phase2x_notv_v1: launch 001 start\n2026-11-27T00:29:11Z step 4 phase2x_notv_v1: launch 001 exit 0\n2026-11-27T00:29:11Z step 5 calibration A: start\n2026-11-27T00:29:11Z step 5 calibration A: exit 2\n2026-11-27T00:29:11Z queue stopped at step 5 (exit 2)\n",
+   "ok": true,
+   "test": "F10"
+  },
+  {
+   "check": "Q5 refusals before step 1 (exit 64, nothing run): disk need above free; a dirty checkout (tracked file modified); a second queue running (live lock pid)",
+   "detail": [
+    "2026-11-27T00:29:42Z disk: free 79717 MiB; estimated need of the steps not done 20000000364 MiB (phase step 5 x 1000000000 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:29:42Z REFUSED: free disk 79717 MiB < estimated need 20000000364 MiB; nothing run\n",
+    "2026-11-27T00:29:43Z REFUSED: the checkout (/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q5_refuse/dirty_repo) is not clean for tracked files; nothing run:\n M f.txt\n",
+    "2026-11-27T00:29:43Z REFUSED: another queue is running (pid 16483, lock /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q5_refuse/held_lock.d); nothing run\n"
+   ],
+   "ok": true,
+   "test": "F10"
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == []",
+   "detail": [],
+   "ok": true,
+   "test": "guards"
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": {
+    "load": 0,
+    "loads": 0
+   },
+   "ok": true,
+   "test": "guards"
+  }
+ ],
+ "code_files": {
+  "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+  "p513_solve_profile_guard.py": "9921682e5b825e0b76551b78c4765bfe039bccc414d727520f2c22b6f192a5ab",
+  "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "p515_s56_fixed_plan.py": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+  "p515_s56_fixed_plan_eval.py": "206dd8650c3caceba4b31239bb8cf21fffddd1d7c9abc2660eb8ae396edce256",
+  "p515_s56_fixed_plan_resume_check.py": "cb5410bb337ad36d26360decb96a61dfae2d4bd073b9d512c24619349ccc0c88",
+  "p515_s56_fixed_plan_tests.py": "c4c1e945e4de10197302ef164119bd99a676ea08efdf2041672b85ab5912c471",
+  "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+  "p515_s56_phase1x_confirm_tests.py": "97b8b27b7357f6eaf732a26a079496aa4977bd9ba16ef35bd6dcd2ef980ff85b",
+  "p515_s56_phase_tests.py": "05d298ccace997ab2fe8155439b0545fed0f4e524beba7baa9567ad3ee222493",
+  "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+  "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88",
+  "s56_overnight_queue.sh": "16992c7338c70b84949c787fdbdeda871f78cd90aca083879a8d2f3d426c0b45"
+ },
+ "code_files_dirty_vs_head": "",
+ "failed_checks": [],
+ "finished_utc": "2026-11-27T00:29:43.092338+00:00",
+ "git_head": "223c92c24a8b064f1eb1d501c329d6a934c94b91",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "instance": {
+  "case": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+  "case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1",
+  "lattice": {
+   "block_widths": {
+    "2025": 5,
+    "2030": 5,
+    "2035": 5
+   },
+   "budget_eur": 1000000.0,
+   "cost_energy": {
+    "0": {
+     "2025": 212132.83090957787,
+     "2030": 167114.2595388713,
+     "2035": 152464.16443904658
+    },
+    "1": {
+     "2025": 264982.3635447595,
+     "2030": 222115.86276729195,
+     "2035": 204988.41411333327
+    },
+    "2": {
+     "2025": 338908.86670623126,
+     "2030": 275450.090999905,
+     "2035": 266020.3907359085
+    }
+   },
+   "cost_power": {
+    "0": {
+     "2025": 214171.32910223768,
+     "2030": 168720.15012439265,
+     "2035": 153929.27440020515
+    },
+    "1": {
+     "2025": 267528.7212530719,
+     "2030": 224250.2932694956,
+     "2035": 206958.25777164166
+    },
+    "2": {
+     "2025": 342165.6238488894,
+     "2030": 278097.0387178216,
+     "2035": 268576.723404457
+    }
+   },
+   "discount_factor": 0.02,
+   "max_capacity_mwh": 5.0,
+   "max_energy_to_power_ratio": 4.0,
+   "min_energy_to_power_ratio": 2.0,
+   "nodes": [
+    5,
+    7,
+    9
+   ],
+   "prob_market": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "sources": {
+    "case": {
+     "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+     "sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+    },
+    "cost_file": {
+     "cells": "Scenarios!B1 = number of market scenarios, Scenarios!C1.. = omega_m; 'Investment Cost, Power'/'Investment Cost, Energy' row 1 (from column B) = years, row 1 + m = scenario m (EUR/MVA, EUR/MWh, undiscounted)",
+     "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS.xlsx",
+     "sha256": "e17bd5887e1d0738005ae17c3144593527081c9a0776e19cfaa50aafefe39cd6",
+     "sheets": {
+      "energy": "Investment Cost, Energy",
+      "power": "Investment Cost, Power",
+      "scenarios": "Scenarios"
+     }
+    },
+    "note": "omega_m is read from the workbook Scenarios sheet, as production does; it is independent of the case file NumMarketScenarios",
+    "num_market_scenarios_case_file": 3,
+    "params_file": {
+     "fields": "budget, max_capacity, min_energy_to_power_factor, max_energy_to_power_factor, ageing.calendar_life_years",
+     "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS_Params.json",
+     "sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706"
+    }
+   },
+   "t_cal_years": 15.0,
+   "years": [
+    2025,
+    2030,
+    2035
+   ]
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "python": "3.11.11",
+ "results": {
+  "F1": {
+   "n_rows": 4
+  },
+  "F10": {
+   "q1": {
+    "rerun_stdout": "2026-11-27T00:26:32Z disk: free 79720 MiB; estimated need of the steps not done 0 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:26:32Z queue start (pid 15814; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head 223c92c2)\n2026-11-27T00:26:32Z step 1 phase1x_ev_confirm_v1: results exist (confirmation_complete): skipped\n2026-11-27T00:26:32Z step 2 ladder_3x_v1: results exist (confirmation_complete): skipped\n2026-11-27T00:26:32Z step 3 ladder_1p5x_v1: results exist (confirmation_complete): skipped\n2026-11-27T00:26:32Z step 4 phase2x_notv_v1: results exist (confirmation_complete): skipped\n2026-11-27T00:26:32Z step 5 calibration A: launcher record exists and is ok: skipped\n2026-11-27T00:26:32Z step 6 calibration B: launcher record exists and is ok: skipped\n2026-11-27T00:26:32Z queue complete: 6/6 steps done\n",
+    "stdout": "2026-11-27T00:26:07Z disk: free 79721 MiB; estimated need of the steps not done 11364 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:26:07Z queue start (pid 15700; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head 223c92c2)\n2026-11-27T00:26:07Z step 1 phase1x_ev_confirm_v1: launch 001 start\n2026-11-27T00:26:13Z step 1 phase1x_ev_confirm_v1: launch 001 exit 0\n2026-11-27T00:26:13Z step 2 ladder_3x_v1: launch 001 start\n2026-11-27T00:26:19Z step 2 ladder_3x_v1: launch 001 exit 0\n2026-11-27T00:26:19Z step 3 ladder_1p5x_v1: launch 001 start\n2026-11-27T00:26:26Z step 3 ladder_1p5x_v1: launch 001 exit 0\n2026-11-27T00:26:26Z step 4 phase2x_notv_v1: launch 001 start\n2026-11-27T00:26:32Z step 4 phase2x_notv_v1: launch 001 exit 0\n2026-11-27T00:26:32Z step 5 calibration A: start\n2026-11-27T00:26:32Z step 5 calibration A: exit 0\n2026-11-27T00:26:32Z step 6 calibration B: start\n2026-11-27T00:26:32Z step 6 calibration B: exit 0\n2026-11-27T00:26:32Z queue complete: 6/6 steps done\n"
+   },
+   "q2": {
+    "stdout": "2026-11-27T00:27:04Z disk: free 79720 MiB; estimated need of the steps not done 11364 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:27:04Z queue start (pid 15962; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head 223c92c2)\n2026-11-27T00:27:04Z step 1 phase1x_ev_confirm_v1: launch 001 start\n2026-11-27T00:27:11Z step 1 phase1x_ev_confirm_v1: launch 001 exit 0\n2026-11-27T00:27:11Z step 2 ladder_3x_v1: launch 001 start\n2026-11-27T00:27:17Z step 2 ladder_3x_v1: launch 001 exit 5\n2026-11-27T00:27:17Z queue stopped at step 2 (exit 5)\n"
+   },
+   "q3": {
+    "stdout_rerun": "2026-11-27T00:27:50Z stale queue lock (pid 16086 dead): taken over\n2026-11-27T00:27:50Z disk: free 79719 MiB; estimated need of the steps not done 11364 MiB (phase step 5 x 550 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:27:50Z queue start (pid 16118; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head 223c92c2)\n2026-11-27T00:27:50Z step 1 phase1x_ev_confirm_v1: launch logs exist up to 001 without results: resuming with invocation 002 (the launcher's resume rule)\n2026-11-27T00:27:50Z step 1 phase1x_ev_confirm_v1: launch 002 start\n2026-11-27T00:27:56Z step 1 phase1x_ev_confirm_v1: launch 002 exit 0\n2026-11-27T00:27:56Z step 2 ladder_3x_v1: launch 001 start\n2026-11-27T00:28:02Z step 2 ladder_3x_v1: launch 001 exit 0\n2026-11-27T00:28:02Z step 3 ladder_1p5x_v1: launch 001 start\n2026-11-27T00:28:09Z step 3 ladder_1p5x_v1: launch 001 exit 0\n2026-11-27T00:28:09Z step 4 phase2x_notv_v1: launch 001 start\n2026-11-27T00:28:15Z step 4 phase2x_notv_v1: launch 001 exit 0\n2026-11-27T00:28:15Z step 5 calibration A: start\n2026-11-27T00:28:15Z step 5 calibration A: exit 0\n2026-11-27T00:28:15Z step 6 calibration B: start\n2026-11-27T00:28:15Z step 6 calibration B: exit 0\n2026-11-27T00:28:15Z queue complete: 6/6 steps done\n"
+   },
+   "q5": [
+    "2026-11-27T00:29:42Z disk: free 79717 MiB; estimated need of the steps not done 20000000364 MiB (phase step 5 x 1000000000 MiB, calibration A 72 MiB, B 292 MiB)\n2026-11-27T00:29:42Z REFUSED: free disk 79717 MiB < estimated need 20000000364 MiB; nothing run\n",
+    "2026-11-27T00:29:43Z REFUSED: the checkout (/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q5_refuse/dirty_repo) is not clean for tracked files; nothing run:\n M f.txt\n",
+    "2026-11-27T00:29:43Z REFUSED: another queue is running (pid 16483, lock /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f10/q5_refuse/held_lock.d); nothing run\n"
+   ]
+  },
+  "F2": {
+   "acceptance": {
+    "1.5_True": {
+     "accepted": true,
+     "by_depth": {
+      "exit": {
+       "campaign_spec_sha256": "299bbd178906af469f6bc4dac4f3da89f544ac5b1c5be759528b69e390000067",
+       "eval_keys16": [
+        "b3ce98b2df7f23e2",
+        "a3a2db66f2ab4c3a"
+       ],
+       "flex_in_entries": [
+        1.5,
+        1.5
+       ],
+       "flex_label_in_entries": [
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+       ],
+       "frozen": true,
+       "keys_recompute": true
+      },
+      "settled": {
+       "campaign_spec_sha256": "186a2aef2c8830ab452ae732f7691f8775592944d54462b3d41c10568a00db63",
+       "eval_keys16": [
+        "c2129c3a1c88c764",
+        "e4a039e020416892"
+       ],
+       "flex_in_entries": [
+        1.5,
+        1.5
+       ],
+       "flex_label_in_entries": [
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+       ],
+       "frozen": true,
+       "keys_recompute": true
+      }
+     },
+     "flex_price_multiplier": 1.5,
+     "flex_price_multiplier_in_key": 1.5,
+     "s56_ev_plan_in_key": {
+      "s56_cohort_formulation": "independent_units_all_node_years",
+      "s56_esso_slack_penalty": 10000.0,
+      "s56_ev_profiles": {
+       "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+       "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+       "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+      },
+      "s56_terminal_value_in_objective": true
+     },
+     "tv_in_objective": true,
+     "validate_flex_price_multiplier": 1.5,
+     "validate_s56_ev_plan": {
+      "s56_cohort_formulation": "independent_units_all_node_years",
+      "s56_esso_slack_penalty": 10000.0,
+      "s56_ev_profiles": {
+       "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+       "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+       "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+      },
+      "s56_terminal_value_in_objective": true
+     }
+    },
+    "2.0_False": {
+     "accepted": true,
+     "by_depth": {
+      "exit": {
+       "campaign_spec_sha256": "66155325c77a2fbca410a5f06dd529751b3083640a5dfc2e61a619eb7e96d646",
+       "eval_keys16": [
+        "7fbfbda4c0d87c83",
+        "15c0bbbe36886df5"
+       ],
+       "flex_in_entries": [
+        2.0,
+        2.0
+       ],
+       "flex_label_in_entries": [
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+       ],
+       "frozen": true,
+       "keys_recompute": true
+      },
+      "settled": {
+       "campaign_spec_sha256": "dced91c0560a53327840e24a5bbda1e00cbcdca37d1c441ae0a6bcb0ba770f6c",
+       "eval_keys16": [
+        "a91e47849961b041",
+        "2b60b91c86848450"
+       ],
+       "flex_in_entries": [
+        2.0,
+        2.0
+       ],
+       "flex_label_in_entries": [
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+       ],
+       "frozen": true,
+       "keys_recompute": true
+      }
+     },
+     "flex_price_multiplier": 2.0,
+     "flex_price_multiplier_in_key": 2.0,
+     "s56_ev_plan_in_key": {
+      "s56_cohort_formulation": "independent_units_all_node_years",
+      "s56_esso_slack_penalty": 10000.0,
+      "s56_ev_profiles": {
+       "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+       "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+       "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+      }
+     },
+     "tv_in_objective": false,
+     "validate_flex_price_multiplier": 2.0,
+     "validate_s56_ev_plan": {
+      "s56_cohort_formulation": "independent_units_all_node_years",
+      "s56_esso_slack_penalty": 10000.0,
+      "s56_ev_profiles": {
+       "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+       "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+       "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+      },
+      "s56_terminal_value_in_objective": false
+     }
+    },
+    "3.0_True": {
+     "accepted": true,
+     "by_depth": {
+      "exit": {
+       "campaign_spec_sha256": "1a8f0016ce66d7a65017e241df00cf4ae2a40adfdef7c11a651211aeb347e106",
+       "eval_keys16": [
+        "e9e2a29e1b26c7cb",
+        "4e495d60039bba63"
+       ],
+       "flex_in_entries": [
+        3.0,
+        3.0
+       ],
+       "flex_label_in_entries": [
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+       ],
+       "frozen": true,
+       "keys_recompute": true
+      },
+      "settled": {
+       "campaign_spec_sha256": "7d2cbc52cc6e3368d33e5dd5f6ce12f408283a3daf7f2f8d5b32d260e9088e7e",
+       "eval_keys16": [
+        "d0d1e73d329ddbb7",
+        "76531242d0d9a939"
+       ],
+       "flex_in_entries": [
+        3.0,
+        3.0
+       ],
+       "flex_label_in_entries": [
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m",
+        "MODEL VARIANT \u2014 flexibility price \u00d7 m"
+       ],
+       "frozen": true,
+       "keys_recompute": true
+      }
+     },
+     "flex_price_multiplier": 3.0,
+     "flex_price_multiplier_in_key": 3.0,
+     "s56_ev_plan_in_key": {
+      "s56_cohort_formulation": "independent_units_all_node_years",
+      "s56_esso_slack_penalty": 10000.0,
+      "s56_ev_profiles": {
+       "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+       "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+       "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+      },
+      "s56_terminal_value_in_objective": true
+     },
+     "tv_in_objective": true,
+     "validate_flex_price_multiplier": 3.0,
+     "validate_s56_ev_plan": {
+      "s56_cohort_formulation": "independent_units_all_node_years",
+      "s56_esso_slack_penalty": 10000.0,
+      "s56_ev_profiles": {
+       "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+       "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+       "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+      },
+      "s56_terminal_value_in_objective": true
+     }
+    }
+   },
+   "key_sets": {
+    "shared": {
+     "1p5x&1x": 0,
+     "1p5x&2x_i": 0,
+     "1p5x&2x_notv": 0,
+     "1p5x&3x": 0,
+     "1x&2x_i": 0,
+     "1x&2x_notv": 0,
+     "1x&3x": 0,
+     "2x_i&2x_notv": 0,
+     "2x_i&3x": 0,
+     "2x_notv&3x": 0
+    },
+    "sizes": {
+     "1p5x": 74084,
+     "1x": 74084,
+     "2x_i": 74084,
+     "2x_notv": 74084,
+     "3x": 74084
+    }
+   }
+  },
+  "F3": {
+   "ladder_1p5x_v1": {
+    "arm": "ev_1p5x",
+    "collision_scan": {
+     "collisions": [],
+     "n_excluded_cache_roots": 0,
+     "n_excluded_own_root": 0,
+     "n_files_scanned": 399,
+     "n_keys": 74084,
+     "scope": "git ls-files data/SRP1/Results: campaign_spec_* / search_spec_* / phase_spec_* / launches/launch_*.json"
+    },
+    "disk_scan_n": 27166,
+    "investment_cost_eur": {
+     "n5_y2030_p1.25_e4": 992268.1082843702,
+     "n5_y2030_p1_e4": 944672.0860765042,
+     "n7_y2025_p0.25_e1": 317957.0085035586,
+     "n9_y2030_p1_e4": 944672.0860765042,
+     "x0": 0.0
+    },
+    "settled_keys16": {
+     "n5_y2030_p1.25_e4": "9da620c69a76cb21",
+     "n5_y2030_p1_e4": "97c566bdd82ce67d",
+     "n7_y2025_p0.25_e1": "e4a039e020416892",
+     "n9_y2030_p1_e4": "d5cbc10e508a5d63",
+     "x0": "c2129c3a1c88c764"
+    },
+    "wall_s": 10.456400871276855
+   },
+   "ladder_3x_v1": {
+    "arm": "ev_3x",
+    "collision_scan": {
+     "collisions": [],
+     "n_excluded_cache_roots": 0,
+     "n_excluded_own_root": 0,
+     "n_files_scanned": 399,
+     "n_keys": 74084,
+     "scope": "git ls-files data/SRP1/Results: campaign_spec_* / search_spec_* / phase_spec_* / launches/launch_*.json"
+    },
+    "disk_scan_n": 27166,
+    "investment_cost_eur": {
+     "n5_y2030_p1.25_e4": 992268.1082843702,
+     "n5_y2030_p1_e4": 944672.0860765042,
+     "n7_y2025_p0.25_e1": 317957.0085035586,
+     "n9_y2030_p1_e4": 944672.0860765042,
+     "x0": 0.0
+    },
+    "settled_keys16": {
+     "n5_y2030_p1.25_e4": "f282d65ce7b9b3a1",
+     "n5_y2030_p1_e4": "ca7e4b1e5a7c30df",
+     "n7_y2025_p0.25_e1": "76531242d0d9a939",
+     "n9_y2030_p1_e4": "d8ff1711a2ec0911",
+     "x0": "d0d1e73d329ddbb7"
+    },
+    "wall_s": 10.485905170440674
+   },
+   "notv_isolation": {
+    "harness_rule": "p515_s44_campaign_harness.s56_ev_plan_in_key keys the TV flag only when True: the no-TV key is the key of the entry without the flag and differs from the (i) key",
+    "no_tv_keys_carried_by_comparison_records": [],
+    "per_plan": [
+     {
+      "keys16": {
+       "exit": {
+        "no_tv": "82541d0dadf0b8cb",
+        "tv_absent": "82541d0dadf0b8cb",
+        "tv_true": "a3ca7f4c7f6ced52"
+       },
+       "settled": {
+        "no_tv": "fc26835384f0c04b",
+        "tv_absent": "fc26835384f0c04b",
+        "tv_true": "241b04a8d9d43881"
+       }
+      },
+      "label": "n5_y2030_p1_e4",
+      "no_tv_differs_from_tv_true": true,
+      "no_tv_equals_tv_absent": true
+     },
+     {
+      "keys16": {
+       "exit": {
+        "no_tv": "608625abb723e26a",
+        "tv_absent": "608625abb723e26a",
+        "tv_true": "42192e8591eefb2d"
+       },
+       "settled": {
+        "no_tv": "03696562328a5f8a",
+        "tv_absent": "03696562328a5f8a",
+        "tv_true": "bda68ee7f6267b4d"
+       }
+      },
+      "label": "n5_y2030_p1.25_e4",
+      "no_tv_differs_from_tv_true": true,
+      "no_tv_equals_tv_absent": true
+     },
+     {
+      "keys16": {
+       "exit": {
+        "no_tv": "84463249f1b378ea",
+        "tv_absent": "84463249f1b378ea",
+        "tv_true": "57c9e83e27e9d2c7"
+       },
+       "settled": {
+        "no_tv": "01ff78a75277603c",
+        "tv_absent": "01ff78a75277603c",
+        "tv_true": "54477e41b8d2c201"
+       }
+      },
+      "label": "n5_y2030_p1_e3.5",
+      "no_tv_differs_from_tv_true": true,
+      "no_tv_equals_tv_absent": true
+     },
+     {
+      "keys16": {
+       "exit": {
+        "no_tv": "d2f831cf3613d582",
+        "tv_absent": "d2f831cf3613d582",
+        "tv_true": "9ffa1ae8360bf3c4"
+       },
+       "settled": {
+        "no_tv": "57cc770e8a2ac0ef",
+        "tv_absent": "57cc770e8a2ac0ef",
+        "tv_true": "17144f60235804ff"
+       }
+      },
+      "label": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+      "no_tv_differs_from_tv_true": true,
+      "no_tv_equals_tv_absent": true
+     },
+     {
+      "keys16": {
+       "exit": {
+        "no_tv": "0f83724de2e2d71a",
+        "tv_absent": "0f83724de2e2d71a",
+        "tv_true": "d7b9078061f08193"
+       },
+       "settled": {
+        "no_tv": "3881adc74377406e",
+        "tv_absent": "3881adc74377406e",
+        "tv_true": "f355ea4cf85b4f21"
+       }
+      },
+      "label": "n5_y2030_p0.75_e3",
+      "no_tv_differs_from_tv_true": true,
+      "no_tv_equals_tv_absent": true
+     }
+    ],
+    "served": "never: the spec declares no cache source; the records are read for the report"
+   },
+   "phase2x_notv_v1": {
+    "arm": "ev_2x_notv",
+    "collision_scan": {
+     "collisions": [],
+     "n_excluded_cache_roots": 0,
+     "n_excluded_own_root": 0,
+     "n_files_scanned": 399,
+     "n_keys": 74084,
+     "scope": "git ls-files data/SRP1/Results: campaign_spec_* / search_spec_* / phase_spec_* / launches/launch_*.json"
+    },
+    "disk_scan_n": 27166,
+    "investment_cost_eur": {
+     "n5_y2030_p0.75_e3": 708504.0645573782,
+     "n5_y2030_p1.25_e4": 992268.1082843702,
+     "n5_y2030_p1_e3.5": 850386.0864208741,
+     "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": 992268.1082843702,
+     "n5_y2030_p1_e4": 944672.0860765042
+    },
+    "settled_keys16": {
+     "n5_y2030_p0.75_e3": "3881adc74377406e",
+     "n5_y2030_p1.25_e4": "03696562328a5f8a",
+     "n5_y2030_p1_e3.5": "01ff78a75277603c",
+     "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": "57cc770e8a2ac0ef",
+     "n5_y2030_p1_e4": "fc26835384f0c04b"
+    },
+    "wall_s": 10.45819902420044
+   },
+   "refusals": {
+    "comparison_on_tv_true": [
+     "comparison roots are for a no-TV spec (the (i) records of the same plans)"
+    ],
+    "four_plans": [
+     "a real fixed-plan launch holds exactly 5 plans, got 4"
+    ],
+    "level_2p5": [
+     "fixed-plan price level 2.5 not in (1.0, 1.5, 2.0, 3.0)"
+    ],
+    "no_must_hold": [
+     "the predictions carry no must-hold prediction 'M'"
+    ],
+    "notv_plan_without_i_record": [
+     "n9_y2030_p1_e4: 0 (i) settled record(s) at 2 in ['data/SRP1/Results/P515S56/phase2x_ev_v2', 'data/SRP1/Results/P515S56/phase2x_ev_v3'] (needs one)"
+    ],
+    "notv_with_cache_root": [
+     "a no-TV spec declares no cache root (no record may be served for a no-TV key)"
+    ],
+    "plan_over_budget": [
+     "labels not in the domain (I(x) <= B and the C5 rules): ['n5_y2025_p1_e4']"
+    ],
+    "reference_not_plan_no_cache": [
+     "the reference 'x0' is neither a plan of the block nor x0 served from a cache root"
+    ]
+   }
+  },
+  "F4": {
+   "18a224d1": {
+    "differing_paths": [],
+    "refused": null,
+    "wall_s": 16.14005708694458
+   },
+   "600bbceb": {
+    "differing_paths": [],
+    "refused": null,
+    "wall_s": 26.546263217926025
+   },
+   "c01db7c8": {
+    "differing_paths": [],
+    "refused": null,
+    "wall_s": 14.88095211982727
+   },
+   "driver_sha256": {
+    "3639bb96": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+    "6a249e3d": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+    "now": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468"
+   },
+   "feb487b7": {
+    "differing_paths": [],
+    "refused": null,
+    "wall_s": 15.713827133178711
+   },
+   "six_a_resume_check": {
+    "failed": [],
+    "n_checks": 16,
+    "rc": 0
+   }
+  },
+  "F5": {
+   "command": "cd /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/fixed_plan_tests_v1/f5/ladder; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_fixed_plan.py --phase-run --root \"$R\" --take-over-stale-lock --lock-path /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f5/lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+   "root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f5/ladder"
+  },
+  "F6": {
+   "comparison_root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f6/cmp_tv_true",
+   "root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/fixed_plan_tests_v1/f6/notv"
+  },
+  "F7": {
+   "targets": [
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "killed_evaluations": 0,
+     "same": true,
+     "stale": true,
+     "transition": "after_lock"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "killed_evaluations": 0,
+     "same": true,
+     "stale": true,
+     "transition": "after_launch_dir"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "killed_evaluations": 5,
+     "same": true,
+     "stale": true,
+     "transition": "during_evaluate"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "killed_evaluations": 5,
+     "same": true,
+     "stale": true,
+     "transition": "after_evaluate"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "killed_evaluations": 5,
+     "same": true,
+     "stale": true,
+     "transition": "after_launch_record"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "killed_evaluations": 0,
+     "same": true,
+     "stale": true,
+     "transition": "after_manifest"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "killed_evaluations": 0,
+     "same": true,
+     "stale": true,
+     "transition": "after_state_view"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "killed_evaluations": 0,
+     "same": true,
+     "stale": true,
+     "transition": "after_results"
+    }
+   ]
+  },
+  "F8": {
+   "ceiling": [
+    0,
+    6
+   ],
+   "not_settled": [
+    5,
+    5
+   ]
+  },
+  "F9": {
+   "commands": [
+    "cd /repo && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/ladder_3x_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_fixed_plan.py --phase-run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+    "cd /repo && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/ladder_1p5x_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_fixed_plan.py --phase-run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+    "cd /repo && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/phase2x_notv_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_fixed_plan.py --phase-run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+    "cd /repo && /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_fixed_plan_eval.py --root x --out y"
+   ]
+  }
+ },
+ "schema": "p515_s56_fixed_plan_tests_v1",
+ "script": "p515_s56_fixed_plan_tests.py",
+ "solve_claim": "ZERO SOLVES, guard-verified (SolveProfileGuard(permitted=()) installed by the phase tests module before any other repository import, verify(0)); pickle blocked (0); every driver / module subprocess arms its own guard and exits non-zero on a failed verify",
+ "started_utc": "2026-11-27T00:15:57.734179+00:00",
+ "tests": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10"
+ ],
+ "values_note": "F1 and F5-F10 objective values are SYNTHETIC (crafted or stub children); F2-F4 build real configurations / specs in process and write no root",
+ "wall_s": 825.357990026474
+}

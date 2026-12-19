@@ -1,0 +1,3049 @@
+{
+ "note": "the three real fixed-plan specs as built in process by F3 (not frozen)",
+ "specs": {
+  "ladder_1p5x_v1": {
+   "arm": "ev_1p5x",
+   "authority": [
+    "TASKS.md \"Order (author, 2026-11-26, on report (ii))\" step 6f: fixed-plan settled launches (extend the 6a fixed-list confirmation mode: declared price level {1.5, 3.0} and TV-in-objective off; one frozen spec per launch; new roots; cache isolation asserted)",
+    "TASKS.md \"Author decisions (2026-11-26, later)\": (1) 2x no-TV settled run (6d) authorized; (2) price-level sensitivity option (c): fixed-plan settled ladder at 1.5x and 3x",
+    "configuration: the settled configuration of phase1x_ev_v1/phase_spec_feb487b7.json and phase2x_ev_v3/phase_spec_600bbceb.json (stop-disabled + pricing capture, rho0 x 1, K_EV 300) at the declared price level and TV flag; mapping v2 with the extended solve-count reconciliation (4030508f) and the identity tolerance (28ce9f08)",
+    "S56_PLAN_v4_1.md section 3 (the settled rule, P.classify_settled)"
+   ],
+   "cache_sources": [],
+   "capture_path_checklist": {
+    "ESSO recovery reconciliation in the guards (Q2; 4030508f)": true,
+    "best start in the phase state (Q3)": true,
+    "efficiency per-class counts and the v1 band measure (Q6, P1)": true,
+    "efficiency record in the phase state (Q6)": true,
+    "exit-view check per candidate in the phase state (Q7, R4)": true,
+    "exit_view in the settled summary (Q7, R4)": true,
+    "fixed: F_set, dF_set vs the reference, P.classify_settled, V_pair, gates per plan": true,
+    "fixed: I, gross and the TV credit at K per plan (F_noTV = I + gross; S over the last W of I + gross)": true,
+    "fixed: P-c inputs per evaluation (exit code, local-solve failures, reconciliation, cycles_run, cap)": true,
+    "fixed: every pair difference among the plans with its V_pair": true,
+    "fixed: realized SoH per cohort and whether the floor binds (SoH-floor sidecar at K)": true,
+    "fixed: the TV flag applied and read back in the child (settings_ok)": true,
+    "fixed: the cohort complementarity diagnostic (within-cohort simultaneity, leak_detector) per plan": true,
+    "fixed: the exit-view check where an exit record exists": true,
+    "harness_error from the mapping (Q2)": true,
+    "launch wall in the phase launch record (Q4, ceiling)": true,
+    "leak per settled evaluation in the phase prediction inputs (Q9)": true,
+    "leak priced as conversion loss in every settled summary (Q9)": true,
+    "local_solve_failures in the record (Q2)": true,
+    "mapping capture paths (F_exit, bar, settled F, V, gates; Q1, Q3)": true,
+    "peak_rss in the record (Q5)": true,
+    "per-cycle trajectory by default (stage template)": true,
+    "price level applied and read back in the child, recorded (Q8)": true,
+    "screen dF_exit per row in the phase results (Q1, Q8)": true,
+    "termination in the phase state (Q4)": true
+   },
+   "code_sha256": {
+    "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+    "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+    "p515_s56_fixed_plan.py": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+    "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+    "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+    "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+    "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88"
+   },
+   "domain_size": 37042,
+   "frozen_utc": "2026-11-27T00:16:44.598397+00:00",
+   "git_head": "223c92c24a8b064f1eb1d501c329d6a934c94b91",
+   "harness": {
+    "by_depth": {
+     "exit": {
+      "cap": 300,
+      "configuration": {
+       "arm_label": "s39_D",
+       "case_file_anderson_acceleration": {
+        "enabled": true,
+        "memory": 5,
+        "regularization": 1e-10,
+        "reject_policy": "keep_memory"
+       },
+       "convergence_depth_tail": {
+        "compl_inf_tol": 1e-06,
+        "enabled": true
+       },
+       "derived_instance": {
+        "case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+        "case_sha256": "45e8e700a547de22b2c9cd2f9373c4307da30764461e647424eca7eb2d1594b3",
+        "changes_vs_source": [
+         {
+          "from": 3,
+          "key": "NumMarketScenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "TransmissionNetwork[case9].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_1].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_2].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_3].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": "production synthesis at one scenario (= the published draw 0)",
+          "key": "scenario arrays (all but A5)",
+          "to": "probability-weighted means of s56_srp1grid_3x3, injected at shared_resources_planning._compute_scenario_metadata from data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json (sha256 f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729)"
+         }
+        ],
+        "instance_label": "s56_srp1grid_3x3_ev",
+        "scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+        "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+       },
+       "ess_ageing_baseline": {
+        "calendar_life_years": 15,
+        "calendar_retention_per_year": 0.985,
+        "calibration": {
+         "cycles_n": 10000,
+         "eol_retention_r": 0.8,
+         "reference_dod_d": 0.8,
+         "status": "ACTIVE"
+        },
+        "cycle_life_nominal": 10000,
+        "depth_of_discharge_nominal": 0.8,
+        "minimum_soh": 0.7
+       },
+       "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+       "overrides": {}
+      },
+      "entry_options": {
+       "flex_price_multiplier": 1.5,
+       "s56_cohort_formulation": "independent_units_all_node_years",
+       "s56_esso_slack_penalty": 10000.0,
+       "s56_ev_profiles": {
+        "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+        "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+       },
+       "s56_terminal_value_in_objective": true
+      }
+     },
+     "settled": {
+      "cap": 300,
+      "configuration": {
+       "arm_label": "s39_D",
+       "case_file_anderson_acceleration": {
+        "enabled": true,
+        "memory": 5,
+        "regularization": 1e-10,
+        "reject_policy": "keep_memory"
+       },
+       "convergence_depth_tail": {
+        "compl_inf_tol": 1e-06,
+        "enabled": true
+       },
+       "derived_instance": {
+        "case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+        "case_sha256": "45e8e700a547de22b2c9cd2f9373c4307da30764461e647424eca7eb2d1594b3",
+        "changes_vs_source": [
+         {
+          "from": 3,
+          "key": "NumMarketScenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "TransmissionNetwork[case9].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_1].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_2].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_3].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": "production synthesis at one scenario (= the published draw 0)",
+          "key": "scenario arrays (all but A5)",
+          "to": "probability-weighted means of s56_srp1grid_3x3, injected at shared_resources_planning._compute_scenario_metadata from data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json (sha256 f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729)"
+         }
+        ],
+        "instance_label": "s56_srp1grid_3x3_ev",
+        "scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+        "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+       },
+       "ess_ageing_baseline": {
+        "calendar_life_years": 15,
+        "calendar_retention_per_year": 0.985,
+        "calibration": {
+         "cycles_n": 10000,
+         "eol_retention_r": 0.8,
+         "reference_dod_d": 0.8,
+         "status": "ACTIVE"
+        },
+        "cycle_life_nominal": 10000,
+        "depth_of_discharge_nominal": 0.8,
+        "minimum_soh": 0.7
+       },
+       "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+       "overrides": {}
+      },
+      "entry_options": {
+       "flex_price_multiplier": 1.5,
+       "s56_cohort_formulation": "independent_units_all_node_years",
+       "s56_esso_slack_penalty": 10000.0,
+       "s56_ev_profiles": {
+        "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+        "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+       },
+       "s56_pricing_capture": true,
+       "s56_settled_stop_disabled": true,
+       "s56_terminal_value_in_objective": true
+      }
+     }
+    },
+    "concurrency": 5,
+    "memory_per_slot_gib": 3.29,
+    "required_consecutive_cycles": 10,
+    "source": {
+     "entry": "x0_i1 options without the staged plan; exit depth also without the stop-disabled and pricing-capture keys",
+     "fixed_plan": "TASKS 6f: flex_price_multiplier set to 1.5 and s56_terminal_value_in_objective set to True at both depths (the pilot ran at 2, TV True); nothing else changed",
+     "pilot_spec": "data/SRP1/Results/P515S56/pilot_ev_v1/pilot_spec_92547279.json",
+     "pilot_spec_sha256": "925472791ffd817746dec8556f3cc84b31d0b10ef21b7914a92bf3b11c6f83d1"
+    }
+   },
+   "instance": {
+    "case": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+    "case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1",
+    "lattice": {
+     "block_widths": {
+      "2025": 5,
+      "2030": 5,
+      "2035": 5
+     },
+     "budget_eur": 1000000.0,
+     "cost_energy": {
+      "0": {
+       "2025": 212132.83090957787,
+       "2030": 167114.2595388713,
+       "2035": 152464.16443904658
+      },
+      "1": {
+       "2025": 264982.3635447595,
+       "2030": 222115.86276729195,
+       "2035": 204988.41411333327
+      },
+      "2": {
+       "2025": 338908.86670623126,
+       "2030": 275450.090999905,
+       "2035": 266020.3907359085
+      }
+     },
+     "cost_power": {
+      "0": {
+       "2025": 214171.32910223768,
+       "2030": 168720.15012439265,
+       "2035": 153929.27440020515
+      },
+      "1": {
+       "2025": 267528.7212530719,
+       "2030": 224250.2932694956,
+       "2035": 206958.25777164166
+      },
+      "2": {
+       "2025": 342165.6238488894,
+       "2030": 278097.0387178216,
+       "2035": 268576.723404457
+      }
+     },
+     "discount_factor": 0.02,
+     "max_capacity_mwh": 5.0,
+     "max_energy_to_power_ratio": 4.0,
+     "min_energy_to_power_ratio": 2.0,
+     "nodes": [
+      5,
+      7,
+      9
+     ],
+     "prob_market": [
+      0.35,
+      0.55,
+      0.1
+     ],
+     "sources": {
+      "case": {
+       "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+       "sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+      },
+      "cost_file": {
+       "cells": "Scenarios!B1 = number of market scenarios, Scenarios!C1.. = omega_m; 'Investment Cost, Power'/'Investment Cost, Energy' row 1 (from column B) = years, row 1 + m = scenario m (EUR/MVA, EUR/MWh, undiscounted)",
+       "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS.xlsx",
+       "sha256": "e17bd5887e1d0738005ae17c3144593527081c9a0776e19cfaa50aafefe39cd6",
+       "sheets": {
+        "energy": "Investment Cost, Energy",
+        "power": "Investment Cost, Power",
+        "scenarios": "Scenarios"
+       }
+      },
+      "note": "omega_m is read from the workbook Scenarios sheet, as production does; it is independent of the case file NumMarketScenarios",
+      "num_market_scenarios_case_file": 3,
+      "params_file": {
+       "fields": "budget, max_capacity, min_energy_to_power_factor, max_energy_to_power_factor, ageing.calendar_life_years",
+       "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS_Params.json",
+       "sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706"
+      }
+     },
+     "t_cal_years": 15.0,
+     "years": [
+      2025,
+      2030,
+      2035
+     ]
+    }
+   },
+   "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+   "mapping": {
+    "W": 10,
+    "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+    "bar_window": 10,
+    "esso_slack_tol": 1e-05,
+    "interface_p_ceiling_mw": 0.0125,
+    "leak_ceiling_eur": 25.0,
+    "provisional": [],
+    "tau_cl_pu": 1e-05
+   },
+   "oracle": {
+    "kind": "harness",
+    "precached": []
+   },
+   "phase": {
+    "ceiling": {
+     "carried_h": 0.0,
+     "ceiling_h": 4.0,
+     "projection_h": {
+      "exit": 1.292401447922688,
+      "settled": 3.0935732228831774
+     },
+     "projection_inputs": {
+      "K_EV_frozen_rule": 175,
+      "child_walls_to_300_h": [
+       2.3641764680544535,
+       2.5265590555800332,
+       2.624462284180853,
+       2.387246166401439,
+       2.55884320696195,
+       2.1352816763851377,
+       2.2915958519114388
+      ],
+      "e_EV": 17494.04935669899,
+      "formula": "exit block = kappa psi t_exit; settled block = kappa psi t_300 (t_300 = mean pilot child wall to K = 300); the design count formula per block, kappa and psi as measured",
+      "kappa": 1.18,
+      "pilot_launch_walls_h": [
+       2.626724124153455,
+       2.293328847951359
+      ],
+      "projection_h": {
+       "exit": 1.292401447922688,
+       "settled": 3.0935732228831774
+      },
+      "psi": 1.0866607399429278,
+      "source": {
+       "pilot_result": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+       "pilot_result_sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561",
+       "pilot_root": "data/SRP1/Results/P515S56/pilot_ev_v1"
+      },
+      "t_300_h": 2.4125949584964723,
+      "t_exit_h": 1.0079092987189218
+     },
+     "raised_by_continuation": null,
+     "rule": "before the block: cumulative measured hours (completed launch walls + interrupted launch walls) + projected wall of the block (max(frozen settled projection, largest measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run",
+     "simulated_walls": false
+    },
+    "exit_codes": {
+     "ceiling": 6,
+     "complete": 0,
+     "crash": 1,
+     "more_work": 4,
+     "refused": 2,
+     "review": 5
+    },
+    "fixed_plan": {
+     "budget_eur": 1000000.0,
+     "depth": "settled",
+     "disk_key_scan": {
+      "hits": [],
+      "keys16": [
+       "97c566bdd82ce67d",
+       "9da620c69a76cb21",
+       "c2129c3a1c88c764",
+       "d5cbc10e508a5d63",
+       "e4a039e020416892"
+      ],
+      "n_evaluation_records_scanned": 27166,
+      "scan_root": "data/SRP1/Results",
+      "scope": "every evaluation_record.json under the scan root, tracked or not (raw text: the full 64-hex key anywhere in the file); not scanned: other directories, worktrees, archives"
+     },
+     "n_plans": 5,
+     "plans": [
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "b3ce98b2df7f23e26fd8bf68c4ddea9791e9eb7908f7b480c5f83013272207ad",
+       "investment_cost_eur": 0.0,
+       "key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+       "label": "x0",
+       "settled_eval_key": "c2129c3a1c88c764283ab48d2a119bfde699d068e0f7b4e2315111998b480135",
+       "z": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "a3a2db66f2ab4c3a3b661f84dd04f84e0976d7b21b3f8ddccd38508bec1e8ad5",
+       "investment_cost_eur": 317957.0085035586,
+       "key": "0998d02182570fc09538c2b58e9a16313dbb0225db0595442fcaba0b3c308000",
+       "label": "n7_y2025_p0.25_e1",
+       "settled_eval_key": "e4a039e020416892e4706fc608242dc72de9ea1075bb00a4516eb486e9c38c9e",
+       "z": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "89c248395f27190a4978d1c1e725a1079bb245dca99fe3fb9ccc35aa17df52e5",
+       "investment_cost_eur": 944672.0860765042,
+       "key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+       "label": "n5_y2030_p1_e4",
+       "settled_eval_key": "97c566bdd82ce67d2944c907e21c73c1d2259f2a8a6dd3d0694316f87ba9b3f5",
+       "z": [
+        0,
+        0,
+        4,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "cfc7415405e0f3f6539c8555df5ae2ad3c02b6c7df265bbb64eb73e1f876b19c",
+       "investment_cost_eur": 992268.1082843702,
+       "key": "20c64b1cf8be3c6a9543f3caae11e7daf98b2d24b50d6b0b688fda3c78ec891f",
+       "label": "n5_y2030_p1.25_e4",
+       "settled_eval_key": "9da620c69a76cb2145fec359542161332362f1a227e3a0edeb5ae7385bce3003",
+       "z": [
+        0,
+        0,
+        5,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "26bf191cd37ae82cb9db46d348ea151d29b58a7e519e02e01e8089fafbfad2ee",
+       "investment_cost_eur": 944672.0860765042,
+       "key": "1068b5b8b83dbc4b9aa0160161896d62bbb2dc3056633d349e93a5cc55c6cd43",
+       "label": "n9_y2030_p1_e4",
+       "settled_eval_key": "d5cbc10e508a5d638a7fe328a9a386740f1055bf17ba5020b78a1ba34102de35",
+       "z": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        8,
+        0,
+        0
+       ]
+      }
+     ],
+     "price_level": 1.5,
+     "reference": {
+      "key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+      "label": "x0",
+      "name": "reference",
+      "settled_eval_key": "c2129c3a1c88c764283ab48d2a119bfde699d068e0f7b4e2315111998b480135",
+      "source": "plan",
+      "z": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "rule": "ONE settled block of exactly these plans (declared order); the reference a plan of the block or x0 served from the cache root; refused if a plan settled record is present (cache) before the block",
+     "tv_in_objective": true
+    },
+    "pilot_exit_views": false,
+    "review_stops": [
+     "confirmation_not_all_settled"
+    ],
+    "x0": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "phase_id": "s56ladder_1p5x_v1",
+   "policy": {
+    "R": 10000.0,
+    "block": 5,
+    "classification": "P.classify_settled(x settled, reference settled) -- plan v4.1 section 3: improver dF_set <= -R, worse dF_set >= R, each with V_pair <= R/4, A_sum <= R/2 and every gate of both passing; otherwise unresolved; not_settled / harness_error listed. Beside it the dF-only band and every pair difference with its V_pair",
+    "e_ev": 17494.04935669899,
+    "exit_view_check": "record, only where the cache root holds an exit record of the plan",
+    "k_ev": 300,
+    "note": "R, e_EV and K_EV as the 1x / 2x phases (the cache root's when one is declared)"
+   },
+   "predecessors": {
+    "continuation": [],
+    "rule": "none (a fixed-plan spec declares at most one cache root and, no-TV, comparison roots)",
+    "unlaunched": []
+   },
+   "predictions_recorded_before_run": {
+    "authority": "TASKS.md \"Order (author, 2026-11-26, on report (ii))\" step 6f; \"Author decisions (2026-11-26, later)\"; predictions stated by the Planner before the run (statements copied verbatim; evaluated_as added by the Worker from phase_results.json fields -- readings for the Planner to confirm; all RECORDED, NON-STOPPING except M, the must-hold type)",
+    "derived_from_existing_data": {
+     "R_eur": 10000.0,
+     "budget_eur": 1000000.0,
+     "dF_set_1x_unit_vs_x0": 78737.78733992577,
+     "dF_set_2x_n5_y2030_p1_e4_vs_x0": -182404.10968244076,
+     "dF_set_2x_unit_vs_x0": -21851.60880291462,
+     "formulas": {
+      "dF_set_1x_unit_vs_x0": "F_set(n7_y2025_p0.25_e1) - F_set(x0), phase1x_ev_v1 pool members (launch records named above)",
+      "dF_set_2x_n5_y2030_p1_e4_vs_x0": "F_set(n5_y2030_p1_e4, phase2x_ev_v2 launch 6) - F_set(x0, pilot x0_i1); both = the phase2x_ev_v3 pool members' F_set",
+      "dF_set_2x_unit_vs_x0": "F_set(pilot unit_i1) - F_set(pilot x0_i1) (phase2x_ev_v3 pool members)",
+      "unit_two_point_interpolation_at_1p5x": "dF_unit(1.5) = dF_unit(1) + (1.5 - 1) / (2 - 1) x (dF_unit(2) - dF_unit(1)) = the mean of the 1x and 2x values"
+     },
+     "investment_cost_eur": {
+      "n5_y2030_p1.25_e4": 992268.1082843702,
+      "n5_y2030_p1_e4": 944672.0860765042,
+      "n7_y2025_p0.25_e1": 317957.0085035586,
+      "n9_y2030_p1_e4": 944672.0860765042,
+      "x0": 0.0
+     },
+     "note": "values read from committed records before the run; they inform the predictions and the evaluation, they are not predictions themselves",
+     "phase1x_results_sha256": "ee346a211993aa4b1c610fb579c63bbae6310a3826e6b4b333d04fe88208457e",
+     "phase2x_v3_results_sha256": "2f8778b5ed573492d5d8bd4e2bf31c1113c61b946a56bc65c20c20d85f2a898c",
+     "settled_1x": {
+      "n7_y2025_p0.25_e1": {
+       "F_set": 665321216.5949967,
+       "eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/353293e6343e38d7_n7_y2025_p0_25_e1__settled__ev_1x",
+       "launch": 7,
+       "record_sha256": "58a1442b6771f592b4a63cc8710ca4690c66484ec58e0f5c2a8324518e23bb5b",
+       "root": "data/SRP1/Results/P515S56/phase1x_ev_v1"
+      },
+      "x0": {
+       "F_set": 665242478.8076568,
+       "eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/cad9c4b0c8e61a8a_x0__settled__ev_1x",
+       "launch": 7,
+       "record_sha256": "478fae831b250e52c64a7c3d375cebaa6da640abe30792557f345c7ff1e85a08",
+       "root": "data/SRP1/Results/P515S56/phase1x_ev_v1"
+      }
+     },
+     "settled_2x": {
+      "n5_y2030_p1_e4": {
+       "F_set": 811825206.3398672,
+       "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+       "launch": 6,
+       "record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+       "root": "data/SRP1/Results/P515S56/phase2x_ev_v2",
+       "source": null
+      },
+      "n7_y2025_p0.25_e1": {
+       "F_set": 811985758.8407468,
+       "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+       "launch": null,
+       "record_sha256": "6627f0e1440898c3f38813be09f295bb912494976632ee8e9e7deb88244f906a",
+       "root": null,
+       "source": "pilot_ev_v1 unit_i1 (cache record in phase2x v2/v3)"
+      },
+      "x0": {
+       "F_set": 812007610.4495497,
+       "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+       "launch": null,
+       "record_sha256": "d135656e548a1a2c7f9dcab972df480421611541e475e014c0d8d5db32dcea6b",
+       "root": null,
+       "source": "pilot_ev_v1 x0_i1, served as cache record in phase2x_ev_v2/v3 (phase_spec_600bbceb.json cache_sources[0])"
+      }
+     },
+     "unit_two_point_interpolation_at_1p5x": 28443.089268505573
+    },
+    "launch": "ladder_1p5x_v1",
+    "objective_convention": "F = I(x) + gross_operational_cost - TV credit, EUR of total discounted planning cost (oracle mapping p515_s56_oracle_mapping_v2, cost-breakdown schema v2); gross settlement-excluded. dF_set = F_set(x) - F_set(reference) at K_EV = 300, the same price level and TV flag",
+    "plans": [
+     "x0",
+     "n7_y2025_p0.25_e1",
+     "n5_y2030_p1_e4",
+     "n5_y2030_p1.25_e4",
+     "n9_y2030_p1_e4"
+    ],
+    "predictions": {
+     "L15-a": {
+      "decision_role": "none (recorded, NON-STOPPING)",
+      "evaluated_as": "|report.rows[n7_y2025_p0.25_e1].dF_set - unit_two_point_interpolation_at_1p5x| <= R; interpolation = 28443.089268505573 EUR from dF_set_1x_unit_vs_x0 = 78737.78733992577 (phase1x_ev_v1 pool, launch records in settled_1x) and dF_set_2x_unit_vs_x0 = -21851.60880291462 (pilot_ev_v1 unit_i1 and x0_i1, settled_2x); the held-out error (measured - interpolation) is reported",
+      "on_failure": "recorded; reported to the Planner with the held-out error",
+      "statement": "held-out check of a two-point fit: the unit's dF_set at 1.5\u00d7 lies within \u00b1R of the linear interpolation between its 1\u00d7 (+78,737.79 \u20ac vs 1\u00d7 x0, `phase1x_ev_v1` pool) and 2\u00d7 (\u221221,852 \u20ac pilot/2\u00d7 value; cite the exact record) settled values",
+      "threshold": {
+       "R_eur": 10000.0,
+       "interpolation_eur": 28443.089268505573
+      }
+     },
+     "L15-b": {
+      "decision_role": "none (reported; no direction predicted)",
+      "evaluated_as": "sign of report.rows[n5_y2030_p1_e4].dF_set; per plan, the settled dF_set vs x0 at every price level measured (1.5x, this launch; 3x, ladder_3x_v1; 2x and 1x from the committed records where they exist): a break-even price m* = the zero of the linear interpolation between the two levels whose dF_set values bracket 0 (none when no sign change), and for every level NOT used by that fit the held-out error = measured dF_set - the fit's value there",
+      "on_failure": "reported",
+      "statement": "n5_y2030_p1_e4's dF_set sign at 1.5\u00d7 recorded, no direction predicted; break-even price estimates per plan reported with the held-out errors (CLAUDE.md: validate a fit only on points it did not use)",
+      "threshold": null
+     },
+     "M": {
+      "decision_role": "MUST HOLD",
+      "evaluated_as": "for each of the 5 settled evaluations: exit_code.txt == 0 (and summary guards.child_exit_0); evaluation_record.local_solve_failures == 0; summary solve_profile_reconciliation.holds is True (the harness identity, or the extended ESSO-recovery reconciliation of 4030508f); summary status == \"settled\" with K == cycles_run == 300 (evaluation_record cycles_run == cap == 300)",
+      "on_failure": "STOP for the Planner (the run itself exits 5, confirmation_not_all_settled, whenever any of the 5 summaries is not \"settled\"; the queue stops at a non-zero exit)",
+      "statement": "all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300",
+      "threshold": {
+       "K_EV": 300,
+       "child_exit_code": 0,
+       "local_solve_failures_total": 0
+      }
+     },
+     "projection": {
+      "decision_role": "none (a projection, recorded, NON-STOPPING)",
+      "evaluated_as": "prediction_inputs.projection.launch_walls_h (the one launch's measured wall) against [2.48, 2.72] h; peak_child_rss_gib = max evaluation_record.peak_rss.child_python_process_ru_maxrss / 2^30 <= 3.29",
+      "on_failure": "recorded",
+      "statement": "Projections: 2.48\u20132.72 h per launch (measured settled walls at 1\u00d7/2\u00d7); RSS \u2264 3.29 GiB.",
+      "threshold": {
+       "peak_child_rss_gib_max": 3.29,
+       "wall_h": [
+        2.48,
+        2.72
+       ]
+      }
+     }
+    },
+    "price_level": 1.5,
+    "reference": "x0",
+    "schema": "p515_s56_fixed_plan_predictions_v1",
+    "source_file_sha256": "0ec2173405ba340d291f5c58903fd65ec6b2b28d5a93875c07429c5df19206b1",
+    "tv_in_objective": true
+   },
+   "schema": "p515_s56_phase_spec_v2",
+   "search_id": "s56ladder_1p5x_v1",
+   "start": {
+    "key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+    "label": "x0",
+    "name": "reference",
+    "note": "the reference of every dF_set (a plan of the block, or x0 served from the cache root)",
+    "z": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "test_only": false
+  },
+  "ladder_3x_v1": {
+   "arm": "ev_3x",
+   "authority": [
+    "TASKS.md \"Order (author, 2026-11-26, on report (ii))\" step 6f: fixed-plan settled launches (extend the 6a fixed-list confirmation mode: declared price level {1.5, 3.0} and TV-in-objective off; one frozen spec per launch; new roots; cache isolation asserted)",
+    "TASKS.md \"Author decisions (2026-11-26, later)\": (1) 2x no-TV settled run (6d) authorized; (2) price-level sensitivity option (c): fixed-plan settled ladder at 1.5x and 3x",
+    "configuration: the settled configuration of phase1x_ev_v1/phase_spec_feb487b7.json and phase2x_ev_v3/phase_spec_600bbceb.json (stop-disabled + pricing capture, rho0 x 1, K_EV 300) at the declared price level and TV flag; mapping v2 with the extended solve-count reconciliation (4030508f) and the identity tolerance (28ce9f08)",
+    "S56_PLAN_v4_1.md section 3 (the settled rule, P.classify_settled)"
+   ],
+   "cache_sources": [],
+   "capture_path_checklist": {
+    "ESSO recovery reconciliation in the guards (Q2; 4030508f)": true,
+    "best start in the phase state (Q3)": true,
+    "efficiency per-class counts and the v1 band measure (Q6, P1)": true,
+    "efficiency record in the phase state (Q6)": true,
+    "exit-view check per candidate in the phase state (Q7, R4)": true,
+    "exit_view in the settled summary (Q7, R4)": true,
+    "fixed: F_set, dF_set vs the reference, P.classify_settled, V_pair, gates per plan": true,
+    "fixed: I, gross and the TV credit at K per plan (F_noTV = I + gross; S over the last W of I + gross)": true,
+    "fixed: P-c inputs per evaluation (exit code, local-solve failures, reconciliation, cycles_run, cap)": true,
+    "fixed: every pair difference among the plans with its V_pair": true,
+    "fixed: realized SoH per cohort and whether the floor binds (SoH-floor sidecar at K)": true,
+    "fixed: the TV flag applied and read back in the child (settings_ok)": true,
+    "fixed: the cohort complementarity diagnostic (within-cohort simultaneity, leak_detector) per plan": true,
+    "fixed: the exit-view check where an exit record exists": true,
+    "harness_error from the mapping (Q2)": true,
+    "launch wall in the phase launch record (Q4, ceiling)": true,
+    "leak per settled evaluation in the phase prediction inputs (Q9)": true,
+    "leak priced as conversion loss in every settled summary (Q9)": true,
+    "local_solve_failures in the record (Q2)": true,
+    "mapping capture paths (F_exit, bar, settled F, V, gates; Q1, Q3)": true,
+    "peak_rss in the record (Q5)": true,
+    "per-cycle trajectory by default (stage template)": true,
+    "price level applied and read back in the child, recorded (Q8)": true,
+    "screen dF_exit per row in the phase results (Q1, Q8)": true,
+    "termination in the phase state (Q4)": true
+   },
+   "code_sha256": {
+    "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+    "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+    "p515_s56_fixed_plan.py": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+    "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+    "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+    "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+    "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88"
+   },
+   "domain_size": 37042,
+   "frozen_utc": "2026-11-27T00:16:34.113720+00:00",
+   "git_head": "223c92c24a8b064f1eb1d501c329d6a934c94b91",
+   "harness": {
+    "by_depth": {
+     "exit": {
+      "cap": 300,
+      "configuration": {
+       "arm_label": "s39_D",
+       "case_file_anderson_acceleration": {
+        "enabled": true,
+        "memory": 5,
+        "regularization": 1e-10,
+        "reject_policy": "keep_memory"
+       },
+       "convergence_depth_tail": {
+        "compl_inf_tol": 1e-06,
+        "enabled": true
+       },
+       "derived_instance": {
+        "case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+        "case_sha256": "45e8e700a547de22b2c9cd2f9373c4307da30764461e647424eca7eb2d1594b3",
+        "changes_vs_source": [
+         {
+          "from": 3,
+          "key": "NumMarketScenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "TransmissionNetwork[case9].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_1].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_2].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_3].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": "production synthesis at one scenario (= the published draw 0)",
+          "key": "scenario arrays (all but A5)",
+          "to": "probability-weighted means of s56_srp1grid_3x3, injected at shared_resources_planning._compute_scenario_metadata from data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json (sha256 f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729)"
+         }
+        ],
+        "instance_label": "s56_srp1grid_3x3_ev",
+        "scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+        "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+       },
+       "ess_ageing_baseline": {
+        "calendar_life_years": 15,
+        "calendar_retention_per_year": 0.985,
+        "calibration": {
+         "cycles_n": 10000,
+         "eol_retention_r": 0.8,
+         "reference_dod_d": 0.8,
+         "status": "ACTIVE"
+        },
+        "cycle_life_nominal": 10000,
+        "depth_of_discharge_nominal": 0.8,
+        "minimum_soh": 0.7
+       },
+       "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+       "overrides": {}
+      },
+      "entry_options": {
+       "flex_price_multiplier": 3.0,
+       "s56_cohort_formulation": "independent_units_all_node_years",
+       "s56_esso_slack_penalty": 10000.0,
+       "s56_ev_profiles": {
+        "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+        "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+       },
+       "s56_terminal_value_in_objective": true
+      }
+     },
+     "settled": {
+      "cap": 300,
+      "configuration": {
+       "arm_label": "s39_D",
+       "case_file_anderson_acceleration": {
+        "enabled": true,
+        "memory": 5,
+        "regularization": 1e-10,
+        "reject_policy": "keep_memory"
+       },
+       "convergence_depth_tail": {
+        "compl_inf_tol": 1e-06,
+        "enabled": true
+       },
+       "derived_instance": {
+        "case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+        "case_sha256": "45e8e700a547de22b2c9cd2f9373c4307da30764461e647424eca7eb2d1594b3",
+        "changes_vs_source": [
+         {
+          "from": 3,
+          "key": "NumMarketScenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "TransmissionNetwork[case9].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_1].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_2].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_3].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": "production synthesis at one scenario (= the published draw 0)",
+          "key": "scenario arrays (all but A5)",
+          "to": "probability-weighted means of s56_srp1grid_3x3, injected at shared_resources_planning._compute_scenario_metadata from data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json (sha256 f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729)"
+         }
+        ],
+        "instance_label": "s56_srp1grid_3x3_ev",
+        "scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+        "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+       },
+       "ess_ageing_baseline": {
+        "calendar_life_years": 15,
+        "calendar_retention_per_year": 0.985,
+        "calibration": {
+         "cycles_n": 10000,
+         "eol_retention_r": 0.8,
+         "reference_dod_d": 0.8,
+         "status": "ACTIVE"
+        },
+        "cycle_life_nominal": 10000,
+        "depth_of_discharge_nominal": 0.8,
+        "minimum_soh": 0.7
+       },
+       "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+       "overrides": {}
+      },
+      "entry_options": {
+       "flex_price_multiplier": 3.0,
+       "s56_cohort_formulation": "independent_units_all_node_years",
+       "s56_esso_slack_penalty": 10000.0,
+       "s56_ev_profiles": {
+        "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+        "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+       },
+       "s56_pricing_capture": true,
+       "s56_settled_stop_disabled": true,
+       "s56_terminal_value_in_objective": true
+      }
+     }
+    },
+    "concurrency": 5,
+    "memory_per_slot_gib": 3.29,
+    "required_consecutive_cycles": 10,
+    "source": {
+     "entry": "x0_i1 options without the staged plan; exit depth also without the stop-disabled and pricing-capture keys",
+     "fixed_plan": "TASKS 6f: flex_price_multiplier set to 3 and s56_terminal_value_in_objective set to True at both depths (the pilot ran at 2, TV True); nothing else changed",
+     "pilot_spec": "data/SRP1/Results/P515S56/pilot_ev_v1/pilot_spec_92547279.json",
+     "pilot_spec_sha256": "925472791ffd817746dec8556f3cc84b31d0b10ef21b7914a92bf3b11c6f83d1"
+    }
+   },
+   "instance": {
+    "case": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+    "case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1",
+    "lattice": {
+     "block_widths": {
+      "2025": 5,
+      "2030": 5,
+      "2035": 5
+     },
+     "budget_eur": 1000000.0,
+     "cost_energy": {
+      "0": {
+       "2025": 212132.83090957787,
+       "2030": 167114.2595388713,
+       "2035": 152464.16443904658
+      },
+      "1": {
+       "2025": 264982.3635447595,
+       "2030": 222115.86276729195,
+       "2035": 204988.41411333327
+      },
+      "2": {
+       "2025": 338908.86670623126,
+       "2030": 275450.090999905,
+       "2035": 266020.3907359085
+      }
+     },
+     "cost_power": {
+      "0": {
+       "2025": 214171.32910223768,
+       "2030": 168720.15012439265,
+       "2035": 153929.27440020515
+      },
+      "1": {
+       "2025": 267528.7212530719,
+       "2030": 224250.2932694956,
+       "2035": 206958.25777164166
+      },
+      "2": {
+       "2025": 342165.6238488894,
+       "2030": 278097.0387178216,
+       "2035": 268576.723404457
+      }
+     },
+     "discount_factor": 0.02,
+     "max_capacity_mwh": 5.0,
+     "max_energy_to_power_ratio": 4.0,
+     "min_energy_to_power_ratio": 2.0,
+     "nodes": [
+      5,
+      7,
+      9
+     ],
+     "prob_market": [
+      0.35,
+      0.55,
+      0.1
+     ],
+     "sources": {
+      "case": {
+       "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+       "sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+      },
+      "cost_file": {
+       "cells": "Scenarios!B1 = number of market scenarios, Scenarios!C1.. = omega_m; 'Investment Cost, Power'/'Investment Cost, Energy' row 1 (from column B) = years, row 1 + m = scenario m (EUR/MVA, EUR/MWh, undiscounted)",
+       "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS.xlsx",
+       "sha256": "e17bd5887e1d0738005ae17c3144593527081c9a0776e19cfaa50aafefe39cd6",
+       "sheets": {
+        "energy": "Investment Cost, Energy",
+        "power": "Investment Cost, Power",
+        "scenarios": "Scenarios"
+       }
+      },
+      "note": "omega_m is read from the workbook Scenarios sheet, as production does; it is independent of the case file NumMarketScenarios",
+      "num_market_scenarios_case_file": 3,
+      "params_file": {
+       "fields": "budget, max_capacity, min_energy_to_power_factor, max_energy_to_power_factor, ageing.calendar_life_years",
+       "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS_Params.json",
+       "sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706"
+      }
+     },
+     "t_cal_years": 15.0,
+     "years": [
+      2025,
+      2030,
+      2035
+     ]
+    }
+   },
+   "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+   "mapping": {
+    "W": 10,
+    "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+    "bar_window": 10,
+    "esso_slack_tol": 1e-05,
+    "interface_p_ceiling_mw": 0.0125,
+    "leak_ceiling_eur": 25.0,
+    "provisional": [],
+    "tau_cl_pu": 1e-05
+   },
+   "oracle": {
+    "kind": "harness",
+    "precached": []
+   },
+   "phase": {
+    "ceiling": {
+     "carried_h": 0.0,
+     "ceiling_h": 4.0,
+     "projection_h": {
+      "exit": 1.292401447922688,
+      "settled": 3.0935732228831774
+     },
+     "projection_inputs": {
+      "K_EV_frozen_rule": 175,
+      "child_walls_to_300_h": [
+       2.3641764680544535,
+       2.5265590555800332,
+       2.624462284180853,
+       2.387246166401439,
+       2.55884320696195,
+       2.1352816763851377,
+       2.2915958519114388
+      ],
+      "e_EV": 17494.04935669899,
+      "formula": "exit block = kappa psi t_exit; settled block = kappa psi t_300 (t_300 = mean pilot child wall to K = 300); the design count formula per block, kappa and psi as measured",
+      "kappa": 1.18,
+      "pilot_launch_walls_h": [
+       2.626724124153455,
+       2.293328847951359
+      ],
+      "projection_h": {
+       "exit": 1.292401447922688,
+       "settled": 3.0935732228831774
+      },
+      "psi": 1.0866607399429278,
+      "source": {
+       "pilot_result": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+       "pilot_result_sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561",
+       "pilot_root": "data/SRP1/Results/P515S56/pilot_ev_v1"
+      },
+      "t_300_h": 2.4125949584964723,
+      "t_exit_h": 1.0079092987189218
+     },
+     "raised_by_continuation": null,
+     "rule": "before the block: cumulative measured hours (completed launch walls + interrupted launch walls) + projected wall of the block (max(frozen settled projection, largest measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run",
+     "simulated_walls": false
+    },
+    "exit_codes": {
+     "ceiling": 6,
+     "complete": 0,
+     "crash": 1,
+     "more_work": 4,
+     "refused": 2,
+     "review": 5
+    },
+    "fixed_plan": {
+     "budget_eur": 1000000.0,
+     "depth": "settled",
+     "disk_key_scan": {
+      "hits": [],
+      "keys16": [
+       "76531242d0d9a939",
+       "ca7e4b1e5a7c30df",
+       "d0d1e73d329ddbb7",
+       "d8ff1711a2ec0911",
+       "f282d65ce7b9b3a1"
+      ],
+      "n_evaluation_records_scanned": 27166,
+      "scan_root": "data/SRP1/Results",
+      "scope": "every evaluation_record.json under the scan root, tracked or not (raw text: the full 64-hex key anywhere in the file); not scanned: other directories, worktrees, archives"
+     },
+     "n_plans": 5,
+     "plans": [
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "e9e2a29e1b26c7cbb2e75961bdab0b391b8bad617073051e8cc0fb2fa2ba3298",
+       "investment_cost_eur": 0.0,
+       "key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+       "label": "x0",
+       "settled_eval_key": "d0d1e73d329ddbb7df76c175aac01e2fe22ed6d04048add5626e7607223f54a3",
+       "z": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "4e495d60039bba63608cbaae8ac2ef3ab8f62126d273d8b74ceaff30671d1421",
+       "investment_cost_eur": 317957.0085035586,
+       "key": "0998d02182570fc09538c2b58e9a16313dbb0225db0595442fcaba0b3c308000",
+       "label": "n7_y2025_p0.25_e1",
+       "settled_eval_key": "76531242d0d9a939f9655c7a5944d6b654dba0c540d6796bd0d71a786e36cc64",
+       "z": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "e72ef4894598da09c373b67aa472dfd30cc7be916e4ae23cc121d625a0d794d6",
+       "investment_cost_eur": 944672.0860765042,
+       "key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+       "label": "n5_y2030_p1_e4",
+       "settled_eval_key": "ca7e4b1e5a7c30df4e7104c35622170d4f89d4e13d51def3a73b5ca33ee62c66",
+       "z": [
+        0,
+        0,
+        4,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "1fd08caf2a947adba114541edbeebcb06d5ec0ebbe163ee6f2c1908e0281493a",
+       "investment_cost_eur": 992268.1082843702,
+       "key": "20c64b1cf8be3c6a9543f3caae11e7daf98b2d24b50d6b0b688fda3c78ec891f",
+       "label": "n5_y2030_p1.25_e4",
+       "settled_eval_key": "f282d65ce7b9b3a1ee8ad934b96304e00f99d859db2f7d569f02729ad46f7b37",
+       "z": [
+        0,
+        0,
+        5,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "1bdbf3d6d32d7688fd5515308dce924498dabbbf3771ae6bcc7a2efd80d2af5f",
+       "investment_cost_eur": 944672.0860765042,
+       "key": "1068b5b8b83dbc4b9aa0160161896d62bbb2dc3056633d349e93a5cc55c6cd43",
+       "label": "n9_y2030_p1_e4",
+       "settled_eval_key": "d8ff1711a2ec0911e27abffdd5f70087280abc2a8c61fa5374feccd292bb714e",
+       "z": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        8,
+        0,
+        0
+       ]
+      }
+     ],
+     "price_level": 3.0,
+     "reference": {
+      "key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+      "label": "x0",
+      "name": "reference",
+      "settled_eval_key": "d0d1e73d329ddbb7df76c175aac01e2fe22ed6d04048add5626e7607223f54a3",
+      "source": "plan",
+      "z": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "rule": "ONE settled block of exactly these plans (declared order); the reference a plan of the block or x0 served from the cache root; refused if a plan settled record is present (cache) before the block",
+     "tv_in_objective": true
+    },
+    "pilot_exit_views": false,
+    "review_stops": [
+     "confirmation_not_all_settled"
+    ],
+    "x0": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "phase_id": "s56ladder_3x_v1",
+   "policy": {
+    "R": 10000.0,
+    "block": 5,
+    "classification": "P.classify_settled(x settled, reference settled) -- plan v4.1 section 3: improver dF_set <= -R, worse dF_set >= R, each with V_pair <= R/4, A_sum <= R/2 and every gate of both passing; otherwise unresolved; not_settled / harness_error listed. Beside it the dF-only band and every pair difference with its V_pair",
+    "e_ev": 17494.04935669899,
+    "exit_view_check": "record, only where the cache root holds an exit record of the plan",
+    "k_ev": 300,
+    "note": "R, e_EV and K_EV as the 1x / 2x phases (the cache root's when one is declared)"
+   },
+   "predecessors": {
+    "continuation": [],
+    "rule": "none (a fixed-plan spec declares at most one cache root and, no-TV, comparison roots)",
+    "unlaunched": []
+   },
+   "predictions_recorded_before_run": {
+    "authority": "TASKS.md \"Order (author, 2026-11-26, on report (ii))\" step 6f; \"Author decisions (2026-11-26, later)\"; predictions stated by the Planner before the run (statements copied verbatim; evaluated_as added by the Worker from phase_results.json fields -- readings for the Planner to confirm; all RECORDED, NON-STOPPING except M, the must-hold type)",
+    "derived_from_existing_data": {
+     "R_eur": 10000.0,
+     "budget_eur": 1000000.0,
+     "dF_set_1x_unit_vs_x0": 78737.78733992577,
+     "dF_set_2x_n5_y2030_p1_e4_vs_x0": -182404.10968244076,
+     "dF_set_2x_unit_vs_x0": -21851.60880291462,
+     "formulas": {
+      "dF_set_1x_unit_vs_x0": "F_set(n7_y2025_p0.25_e1) - F_set(x0), phase1x_ev_v1 pool members (launch records named above)",
+      "dF_set_2x_n5_y2030_p1_e4_vs_x0": "F_set(n5_y2030_p1_e4, phase2x_ev_v2 launch 6) - F_set(x0, pilot x0_i1); both = the phase2x_ev_v3 pool members' F_set",
+      "dF_set_2x_unit_vs_x0": "F_set(pilot unit_i1) - F_set(pilot x0_i1) (phase2x_ev_v3 pool members)"
+     },
+     "investment_cost_eur": {
+      "n5_y2030_p1.25_e4": 992268.1082843702,
+      "n5_y2030_p1_e4": 944672.0860765042,
+      "n7_y2025_p0.25_e1": 317957.0085035586,
+      "n9_y2030_p1_e4": 944672.0860765042,
+      "x0": 0.0
+     },
+     "note": "values read from committed records before the run; they inform the predictions and the evaluation, they are not predictions themselves",
+     "phase1x_results_sha256": "ee346a211993aa4b1c610fb579c63bbae6310a3826e6b4b333d04fe88208457e",
+     "phase2x_v3_results_sha256": "2f8778b5ed573492d5d8bd4e2bf31c1113c61b946a56bc65c20c20d85f2a898c",
+     "settled_1x": {
+      "n7_y2025_p0.25_e1": {
+       "F_set": 665321216.5949967,
+       "eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/353293e6343e38d7_n7_y2025_p0_25_e1__settled__ev_1x",
+       "launch": 7,
+       "record_sha256": "58a1442b6771f592b4a63cc8710ca4690c66484ec58e0f5c2a8324518e23bb5b",
+       "root": "data/SRP1/Results/P515S56/phase1x_ev_v1"
+      },
+      "x0": {
+       "F_set": 665242478.8076568,
+       "eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/cad9c4b0c8e61a8a_x0__settled__ev_1x",
+       "launch": 7,
+       "record_sha256": "478fae831b250e52c64a7c3d375cebaa6da640abe30792557f345c7ff1e85a08",
+       "root": "data/SRP1/Results/P515S56/phase1x_ev_v1"
+      }
+     },
+     "settled_2x": {
+      "n5_y2030_p1_e4": {
+       "F_set": 811825206.3398672,
+       "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+       "launch": 6,
+       "record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+       "root": "data/SRP1/Results/P515S56/phase2x_ev_v2",
+       "source": null
+      },
+      "n7_y2025_p0.25_e1": {
+       "F_set": 811985758.8407468,
+       "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+       "launch": null,
+       "record_sha256": "6627f0e1440898c3f38813be09f295bb912494976632ee8e9e7deb88244f906a",
+       "root": null,
+       "source": "pilot_ev_v1 unit_i1 (cache record in phase2x v2/v3)"
+      },
+      "x0": {
+       "F_set": 812007610.4495497,
+       "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+       "launch": null,
+       "record_sha256": "d135656e548a1a2c7f9dcab972df480421611541e475e014c0d8d5db32dcea6b",
+       "root": null,
+       "source": "pilot_ev_v1 x0_i1, served as cache record in phase2x_ev_v2/v3 (phase_spec_600bbceb.json cache_sources[0])"
+      }
+     }
+    },
+    "launch": "ladder_3x_v1",
+    "limitations": {
+     "reading": "every 2025 1 MVA / 4 MWh single-node plan exceeds B = 1,000,000 EUR (I = 1,271,828.03 EUR); the 2035 1 MVA / 4 MWh plans are within B (I = 791,958.06 EUR) but are not in the ladder (at 2x n5_y2035_p1_e4 was worse than n5_y2030_p1_e4 by +169,397 EUR, P5_15_S56_TV_REPRICING_V2_REPORT.md section 5)",
+     "statement": "State as a limitation that the ladder holds no 2025/2035 1 MVA plan (2025 at 1 MVA/4 MWh exceeds B \u2014 verify I(x) and say so).",
+     "verified_investment_cost_eur": {
+      "n5_y2025_p1_e4": {
+       "exceeds_B": true,
+       "investment_cost_eur": 1271828.0340142343,
+       "reasons": [
+        "budget: I(x) = 1271828.03 > B = 1e+06"
+       ]
+      },
+      "n5_y2035_p1_e4": {
+       "exceeds_B": false,
+       "investment_cost_eur": 791958.0613973888,
+       "reasons": []
+      },
+      "n7_y2025_p1_e4": {
+       "exceeds_B": true,
+       "investment_cost_eur": 1271828.0340142343,
+       "reasons": [
+        "budget: I(x) = 1271828.03 > B = 1e+06"
+       ]
+      },
+      "n7_y2035_p1_e4": {
+       "exceeds_B": false,
+       "investment_cost_eur": 791958.0613973888,
+       "reasons": []
+      },
+      "n9_y2025_p1_e4": {
+       "exceeds_B": true,
+       "investment_cost_eur": 1271828.0340142343,
+       "reasons": [
+        "budget: I(x) = 1271828.03 > B = 1e+06"
+       ]
+      },
+      "n9_y2035_p1_e4": {
+       "exceeds_B": false,
+       "investment_cost_eur": 791958.0613973888,
+       "reasons": []
+      }
+     }
+    },
+    "objective_convention": "F = I(x) + gross_operational_cost - TV credit, EUR of total discounted planning cost (oracle mapping p515_s56_oracle_mapping_v2, cost-breakdown schema v2); gross settlement-excluded. dF_set = F_set(x) - F_set(reference) at K_EV = 300, the same price level and TV flag",
+    "plans": [
+     "x0",
+     "n7_y2025_p0.25_e1",
+     "n5_y2030_p1_e4",
+     "n5_y2030_p1.25_e4",
+     "n9_y2030_p1_e4"
+    ],
+    "predictions": {
+     "L3-T": {
+      "decision_role": "a frozen trigger: when it fires, a full 3x phase is PROPOSED to the author (no run follows automatically; recorded, NON-STOPPING for the queue)",
+      "evaluated_as": "fires iff [F_set(n9_y2030_p1_e4) - F_set(n5_y2030_p1_e4) <= -R] or [F_set(n5_y2030_p1_e4) - F_set(x0) > -R], R = 10,000 EUR, settled at 3x (report.pairs / rows); \"beats by >= R\" read on the dF values (the statement's text); the plan v4.1 section 3 class P.classify_settled of each pair (V_pair <= R/4, A_sum <= R/2, gates) reported beside. Recorded separately: F_set(n5_y2030_p1.25_e4) - F_set(n5_y2030_p1_e4) <= -R -> \"same family, budget-limited\" (no trigger)",
+      "on_failure": "the trigger fires -> a full 3x phase is proposed to the author in the report",
+      "statement": "frozen trigger for a full 3\u00d7 phase: proposed to the author iff, at 3\u00d7 settled, n9_y2030_p1_e4 beats n5_y2030_p1_e4 by \u2265 R, or n5_y2030_p1_e4 does not beat x0 by \u2265 R. (n5_y2030_p1.25_e4 beating p1_e4 by \u2265 R is recorded as \"same family, budget-limited\" and does not trigger.)",
+      "threshold": {
+       "R_eur": 10000.0
+      }
+     },
+     "L3-a": {
+      "decision_role": "none (recorded, NON-STOPPING)",
+      "evaluated_as": "report.rows[n5_y2030_p1_e4].dF_set (= F_set(n5_y2030_p1_e4) - F_set(x0), both settled at 3x in this launch) < dF_set_2x_n5_y2030_p1_e4_vs_x0 = -182404.10968244076 EUR (derived_from_existing_data); a row without a numeric dF_set is not held",
+      "on_failure": "recorded; reported to the Planner",
+      "statement": "dF_set(n5_y2030_p1_e4 vs x0) < \u2212182,404 \u20ac (its 2\u00d7 value)",
+      "threshold": {
+       "dF_set_below_eur": -182404.10968244076
+      }
+     },
+     "L3-b": {
+      "decision_role": "none (recorded, NON-STOPPING)",
+      "evaluated_as": "report.rows[n7_y2025_p0.25_e1].dF_set < dF_set_2x_unit_vs_x0 = -21851.60880291462 EUR (the 2x pilot value, derived_from_existing_data)",
+      "on_failure": "recorded; reported to the Planner",
+      "statement": "dF_set(unit vs x0) < \u221221,852 \u20ac",
+      "threshold": {
+       "dF_set_below_eur": -21851.60880291462
+      }
+     },
+     "M": {
+      "decision_role": "MUST HOLD",
+      "evaluated_as": "for each of the 5 settled evaluations: exit_code.txt == 0 (and summary guards.child_exit_0); evaluation_record.local_solve_failures == 0; summary solve_profile_reconciliation.holds is True (the harness identity, or the extended ESSO-recovery reconciliation of 4030508f); summary status == \"settled\" with K == cycles_run == 300 (evaluation_record cycles_run == cap == 300)",
+      "on_failure": "STOP for the Planner (the run itself exits 5, confirmation_not_all_settled, whenever any of the 5 summaries is not \"settled\"; the queue stops at a non-zero exit)",
+      "statement": "all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300",
+      "threshold": {
+       "K_EV": 300,
+       "child_exit_code": 0,
+       "local_solve_failures_total": 0
+      }
+     },
+     "projection": {
+      "decision_role": "none (a projection, recorded, NON-STOPPING)",
+      "evaluated_as": "prediction_inputs.projection.launch_walls_h (the one launch's measured wall) against [2.48, 2.72] h; peak_child_rss_gib = max evaluation_record.peak_rss.child_python_process_ru_maxrss / 2^30 <= 3.29",
+      "on_failure": "recorded",
+      "statement": "Projections: 2.48\u20132.72 h per launch (measured settled walls at 1\u00d7/2\u00d7); RSS \u2264 3.29 GiB.",
+      "threshold": {
+       "peak_child_rss_gib_max": 3.29,
+       "wall_h": [
+        2.48,
+        2.72
+       ]
+      }
+     }
+    },
+    "price_level": 3.0,
+    "reference": "x0",
+    "schema": "p515_s56_fixed_plan_predictions_v1",
+    "source_file_sha256": "c6ca8aafb0710002990e0c1813dd613d7271ee6d702ff23d3b9d79321180027b",
+    "tv_in_objective": true
+   },
+   "schema": "p515_s56_phase_spec_v2",
+   "search_id": "s56ladder_3x_v1",
+   "start": {
+    "key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+    "label": "x0",
+    "name": "reference",
+    "note": "the reference of every dF_set (a plan of the block, or x0 served from the cache root)",
+    "z": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "test_only": false
+  },
+  "phase2x_notv_v1": {
+   "arm": "ev_2x_notv",
+   "authority": [
+    "TASKS.md \"Order (author, 2026-11-26, on report (ii))\" step 6f: fixed-plan settled launches (extend the 6a fixed-list confirmation mode: declared price level {1.5, 3.0} and TV-in-objective off; one frozen spec per launch; new roots; cache isolation asserted)",
+    "TASKS.md \"Author decisions (2026-11-26, later)\": (1) 2x no-TV settled run (6d) authorized; (2) price-level sensitivity option (c): fixed-plan settled ladder at 1.5x and 3x",
+    "configuration: the settled configuration of phase1x_ev_v1/phase_spec_feb487b7.json and phase2x_ev_v3/phase_spec_600bbceb.json (stop-disabled + pricing capture, rho0 x 1, K_EV 300) at the declared price level and TV flag; mapping v2 with the extended solve-count reconciliation (4030508f) and the identity tolerance (28ce9f08)",
+    "S56_PLAN_v4_1.md section 3 (the settled rule, P.classify_settled)"
+   ],
+   "cache_sources": [],
+   "capture_path_checklist": {
+    "ESSO recovery reconciliation in the guards (Q2; 4030508f)": true,
+    "best start in the phase state (Q3)": true,
+    "efficiency per-class counts and the v1 band measure (Q6, P1)": true,
+    "efficiency record in the phase state (Q6)": true,
+    "exit-view check per candidate in the phase state (Q7, R4)": true,
+    "exit_view in the settled summary (Q7, R4)": true,
+    "fixed: F_set, dF_set vs the reference, P.classify_settled, V_pair, gates per plan": true,
+    "fixed: I, gross and the TV credit at K per plan (F_noTV = I + gross; S over the last W of I + gross)": true,
+    "fixed: P-c inputs per evaluation (exit code, local-solve failures, reconciliation, cycles_run, cap)": true,
+    "fixed: every pair difference among the plans with its V_pair": true,
+    "fixed: realized SoH per cohort and whether the floor binds (SoH-floor sidecar at K)": true,
+    "fixed: the TV flag applied and read back in the child (settings_ok)": true,
+    "fixed: the cohort complementarity diagnostic (within-cohort simultaneity, leak_detector) per plan": true,
+    "fixed: the exit-view check where an exit record exists": true,
+    "harness_error from the mapping (Q2)": true,
+    "launch wall in the phase launch record (Q4, ceiling)": true,
+    "leak per settled evaluation in the phase prediction inputs (Q9)": true,
+    "leak priced as conversion loss in every settled summary (Q9)": true,
+    "local_solve_failures in the record (Q2)": true,
+    "mapping capture paths (F_exit, bar, settled F, V, gates; Q1, Q3)": true,
+    "peak_rss in the record (Q5)": true,
+    "per-cycle trajectory by default (stage template)": true,
+    "price level applied and read back in the child, recorded (Q8)": true,
+    "screen dF_exit per row in the phase results (Q1, Q8)": true,
+    "termination in the phase state (Q4)": true
+   },
+   "code_sha256": {
+    "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+    "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+    "p515_s56_fixed_plan.py": "a75a23fb62697e635f0dbba7caa999d8f0bde505e9104e8f53bd24ac232cceb5",
+    "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+    "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+    "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+    "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88"
+   },
+   "domain_size": 37042,
+   "frozen_utc": "2026-11-27T00:16:55.054675+00:00",
+   "git_head": "223c92c24a8b064f1eb1d501c329d6a934c94b91",
+   "harness": {
+    "by_depth": {
+     "exit": {
+      "cap": 300,
+      "configuration": {
+       "arm_label": "s39_D",
+       "case_file_anderson_acceleration": {
+        "enabled": true,
+        "memory": 5,
+        "regularization": 1e-10,
+        "reject_policy": "keep_memory"
+       },
+       "convergence_depth_tail": {
+        "compl_inf_tol": 1e-06,
+        "enabled": true
+       },
+       "derived_instance": {
+        "case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+        "case_sha256": "45e8e700a547de22b2c9cd2f9373c4307da30764461e647424eca7eb2d1594b3",
+        "changes_vs_source": [
+         {
+          "from": 3,
+          "key": "NumMarketScenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "TransmissionNetwork[case9].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_1].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_2].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_3].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": "production synthesis at one scenario (= the published draw 0)",
+          "key": "scenario arrays (all but A5)",
+          "to": "probability-weighted means of s56_srp1grid_3x3, injected at shared_resources_planning._compute_scenario_metadata from data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json (sha256 f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729)"
+         }
+        ],
+        "instance_label": "s56_srp1grid_3x3_ev",
+        "scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+        "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+       },
+       "ess_ageing_baseline": {
+        "calendar_life_years": 15,
+        "calendar_retention_per_year": 0.985,
+        "calibration": {
+         "cycles_n": 10000,
+         "eol_retention_r": 0.8,
+         "reference_dod_d": 0.8,
+         "status": "ACTIVE"
+        },
+        "cycle_life_nominal": 10000,
+        "depth_of_discharge_nominal": 0.8,
+        "minimum_soh": 0.7
+       },
+       "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+       "overrides": {}
+      },
+      "entry_options": {
+       "flex_price_multiplier": 2.0,
+       "s56_cohort_formulation": "independent_units_all_node_years",
+       "s56_esso_slack_penalty": 10000.0,
+       "s56_ev_profiles": {
+        "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+        "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+       },
+       "s56_terminal_value_in_objective": false
+      }
+     },
+     "settled": {
+      "cap": 300,
+      "configuration": {
+       "arm_label": "s39_D",
+       "case_file_anderson_acceleration": {
+        "enabled": true,
+        "memory": 5,
+        "regularization": 1e-10,
+        "reject_policy": "keep_memory"
+       },
+       "convergence_depth_tail": {
+        "compl_inf_tol": 1e-06,
+        "enabled": true
+       },
+       "derived_instance": {
+        "case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+        "case_sha256": "45e8e700a547de22b2c9cd2f9373c4307da30764461e647424eca7eb2d1594b3",
+        "changes_vs_source": [
+         {
+          "from": 3,
+          "key": "NumMarketScenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "TransmissionNetwork[case9].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_1].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_2].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": 3,
+          "key": "DistributionNetworks[case33_3].num_operation_scenarios",
+          "to": 1
+         },
+         {
+          "from": "production synthesis at one scenario (= the published draw 0)",
+          "key": "scenario arrays (all but A5)",
+          "to": "probability-weighted means of s56_srp1grid_3x3, injected at shared_resources_planning._compute_scenario_metadata from data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json (sha256 f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729)"
+         }
+        ],
+        "instance_label": "s56_srp1grid_3x3_ev",
+        "scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+        "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+       },
+       "ess_ageing_baseline": {
+        "calendar_life_years": 15,
+        "calendar_retention_per_year": 0.985,
+        "calibration": {
+         "cycles_n": 10000,
+         "eol_retention_r": 0.8,
+         "reference_dod_d": 0.8,
+         "status": "ACTIVE"
+        },
+        "cycle_life_nominal": 10000,
+        "depth_of_discharge_nominal": 0.8,
+        "minimum_soh": 0.7
+       },
+       "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+       "overrides": {}
+      },
+      "entry_options": {
+       "flex_price_multiplier": 2.0,
+       "s56_cohort_formulation": "independent_units_all_node_years",
+       "s56_esso_slack_penalty": 10000.0,
+       "s56_ev_profiles": {
+        "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+        "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+        "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+       },
+       "s56_pricing_capture": true,
+       "s56_settled_stop_disabled": true,
+       "s56_terminal_value_in_objective": false
+      }
+     }
+    },
+    "concurrency": 5,
+    "memory_per_slot_gib": 3.29,
+    "required_consecutive_cycles": 10,
+    "source": {
+     "entry": "x0_i1 options without the staged plan; exit depth also without the stop-disabled and pricing-capture keys",
+     "fixed_plan": "TASKS 6f: flex_price_multiplier set to 2 and s56_terminal_value_in_objective set to False at both depths (the pilot ran at 2, TV True); nothing else changed",
+     "pilot_spec": "data/SRP1/Results/P515S56/pilot_ev_v1/pilot_spec_92547279.json",
+     "pilot_spec_sha256": "925472791ffd817746dec8556f3cc84b31d0b10ef21b7914a92bf3b11c6f83d1"
+    }
+   },
+   "instance": {
+    "case": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+    "case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1",
+    "lattice": {
+     "block_widths": {
+      "2025": 5,
+      "2030": 5,
+      "2035": 5
+     },
+     "budget_eur": 1000000.0,
+     "cost_energy": {
+      "0": {
+       "2025": 212132.83090957787,
+       "2030": 167114.2595388713,
+       "2035": 152464.16443904658
+      },
+      "1": {
+       "2025": 264982.3635447595,
+       "2030": 222115.86276729195,
+       "2035": 204988.41411333327
+      },
+      "2": {
+       "2025": 338908.86670623126,
+       "2030": 275450.090999905,
+       "2035": 266020.3907359085
+      }
+     },
+     "cost_power": {
+      "0": {
+       "2025": 214171.32910223768,
+       "2030": 168720.15012439265,
+       "2035": 153929.27440020515
+      },
+      "1": {
+       "2025": 267528.7212530719,
+       "2030": 224250.2932694956,
+       "2035": 206958.25777164166
+      },
+      "2": {
+       "2025": 342165.6238488894,
+       "2030": 278097.0387178216,
+       "2035": 268576.723404457
+      }
+     },
+     "discount_factor": 0.02,
+     "max_capacity_mwh": 5.0,
+     "max_energy_to_power_ratio": 4.0,
+     "min_energy_to_power_ratio": 2.0,
+     "nodes": [
+      5,
+      7,
+      9
+     ],
+     "prob_market": [
+      0.35,
+      0.55,
+      0.1
+     ],
+     "sources": {
+      "case": {
+       "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+       "sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+      },
+      "cost_file": {
+       "cells": "Scenarios!B1 = number of market scenarios, Scenarios!C1.. = omega_m; 'Investment Cost, Power'/'Investment Cost, Energy' row 1 (from column B) = years, row 1 + m = scenario m (EUR/MVA, EUR/MWh, undiscounted)",
+       "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS.xlsx",
+       "sha256": "e17bd5887e1d0738005ae17c3144593527081c9a0776e19cfaa50aafefe39cd6",
+       "sheets": {
+        "energy": "Investment Cost, Energy",
+        "power": "Investment Cost, Power",
+        "scenarios": "Scenarios"
+       }
+      },
+      "note": "omega_m is read from the workbook Scenarios sheet, as production does; it is independent of the case file NumMarketScenarios",
+      "num_market_scenarios_case_file": 3,
+      "params_file": {
+       "fields": "budget, max_capacity, min_energy_to_power_factor, max_energy_to_power_factor, ageing.calendar_life_years",
+       "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS_Params.json",
+       "sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706"
+      }
+     },
+     "t_cal_years": 15.0,
+     "years": [
+      2025,
+      2030,
+      2035
+     ]
+    }
+   },
+   "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+   "mapping": {
+    "W": 10,
+    "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+    "bar_window": 10,
+    "esso_slack_tol": 1e-05,
+    "interface_p_ceiling_mw": 0.0125,
+    "leak_ceiling_eur": 25.0,
+    "provisional": [],
+    "tau_cl_pu": 1e-05
+   },
+   "oracle": {
+    "kind": "harness",
+    "precached": []
+   },
+   "phase": {
+    "ceiling": {
+     "carried_h": 0.0,
+     "ceiling_h": 4.0,
+     "projection_h": {
+      "exit": 1.292401447922688,
+      "settled": 3.0935732228831774
+     },
+     "projection_inputs": {
+      "K_EV_frozen_rule": 175,
+      "child_walls_to_300_h": [
+       2.3641764680544535,
+       2.5265590555800332,
+       2.624462284180853,
+       2.387246166401439,
+       2.55884320696195,
+       2.1352816763851377,
+       2.2915958519114388
+      ],
+      "e_EV": 17494.04935669899,
+      "formula": "exit block = kappa psi t_exit; settled block = kappa psi t_300 (t_300 = mean pilot child wall to K = 300); the design count formula per block, kappa and psi as measured",
+      "kappa": 1.18,
+      "pilot_launch_walls_h": [
+       2.626724124153455,
+       2.293328847951359
+      ],
+      "projection_h": {
+       "exit": 1.292401447922688,
+       "settled": 3.0935732228831774
+      },
+      "psi": 1.0866607399429278,
+      "source": {
+       "pilot_result": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+       "pilot_result_sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561",
+       "pilot_root": "data/SRP1/Results/P515S56/pilot_ev_v1"
+      },
+      "t_300_h": 2.4125949584964723,
+      "t_exit_h": 1.0079092987189218
+     },
+     "raised_by_continuation": null,
+     "rule": "before the block: cumulative measured hours (completed launch walls + interrupted launch walls) + projected wall of the block (max(frozen settled projection, largest measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run",
+     "simulated_walls": false
+    },
+    "exit_codes": {
+     "ceiling": 6,
+     "complete": 0,
+     "crash": 1,
+     "more_work": 4,
+     "refused": 2,
+     "review": 5
+    },
+    "fixed_plan": {
+     "budget_eur": 1000000.0,
+     "depth": "settled",
+     "disk_key_scan": {
+      "hits": [],
+      "keys16": [
+       "01ff78a75277603c",
+       "03696562328a5f8a",
+       "3881adc74377406e",
+       "57cc770e8a2ac0ef",
+       "fc26835384f0c04b"
+      ],
+      "n_evaluation_records_scanned": 27166,
+      "scan_root": "data/SRP1/Results",
+      "scope": "every evaluation_record.json under the scan root, tracked or not (raw text: the full 64-hex key anywhere in the file); not scanned: other directories, worktrees, archives"
+     },
+     "n_plans": 5,
+     "plans": [
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "82541d0dadf0b8cb5beb3533bb16f34b5b5d1ea9079bda464e73d17a50173994",
+       "investment_cost_eur": 944672.0860765042,
+       "key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+       "label": "n5_y2030_p1_e4",
+       "settled_eval_key": "fc26835384f0c04b12dfe433572481a476e4a64f17f7df83d8fce88f7ce68d01",
+       "z": [
+        0,
+        0,
+        4,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "608625abb723e26aa8f22240cc5e44a6636255b9e0ff0dfe483e998bf80bbce9",
+       "investment_cost_eur": 992268.1082843702,
+       "key": "20c64b1cf8be3c6a9543f3caae11e7daf98b2d24b50d6b0b688fda3c78ec891f",
+       "label": "n5_y2030_p1.25_e4",
+       "settled_eval_key": "03696562328a5f8ab041ca3286194a626ef25bb33f880dd1b3ecf62253795b51",
+       "z": [
+        0,
+        0,
+        5,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "84463249f1b378ea66321ca6571b7798e28632ffcfdb82951c094346f1e330be",
+       "investment_cost_eur": 850386.0864208741,
+       "key": "6196a044dd6730e5c8b4813e3aa1de370766a2225c2bbad297e5e078e4f40112",
+       "label": "n5_y2030_p1_e3.5",
+       "settled_eval_key": "01ff78a75277603c62465ba49af1c967da76f07bd73988dd7daa82eeb045ffd8",
+       "z": [
+        0,
+        0,
+        4,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "d2f831cf3613d582b771baaa2343e138397ad8a38976173ff69e930c571b6300",
+       "investment_cost_eur": 992268.1082843702,
+       "key": "228d49c3f36936052905c838e34fa4ef358fffaa4c93d42e4dbcc087799287c9",
+       "label": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+       "settled_eval_key": "57cc770e8a2ac0ef8385d5838b54d01660944368a5ef2dd2467f9ba3d4c0f448",
+       "z": [
+        0,
+        0,
+        4,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+       ]
+      },
+      {
+       "exit_cache_eval_dir": null,
+       "exit_eval_key": "0f83724de2e2d71a2a2bc36e5dae700168777431ba93c9eb2119db64eeed9131",
+       "investment_cost_eur": 708504.0645573782,
+       "key": "9f21992175191c8fa3154476cf582e00a65c15bdea31a7396277bf0b4e1578c0",
+       "label": "n5_y2030_p0.75_e3",
+       "settled_eval_key": "3881adc74377406e4efb76926977041c2ac6cd96675922478232c9a5f4e433ac",
+       "z": [
+        0,
+        0,
+        3,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "price_level": 2.0,
+     "reference": {
+      "key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+      "label": "n5_y2030_p1_e4",
+      "name": "reference",
+      "settled_eval_key": "fc26835384f0c04b12dfe433572481a476e4a64f17f7df83d8fce88f7ce68d01",
+      "source": "plan",
+      "z": [
+       0,
+       0,
+       4,
+       8,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "rule": "ONE settled block of exactly these plans (declared order); the reference a plan of the block or x0 served from the cache root; refused if a plan settled record is present (cache) before the block",
+     "tv_comparison": {
+      "comparison_harness": {
+       "by_depth": {
+        "exit": {
+         "cap": 300,
+         "configuration": {
+          "arm_label": "s39_D",
+          "case_file_anderson_acceleration": {
+           "enabled": true,
+           "memory": 5,
+           "regularization": 1e-10,
+           "reject_policy": "keep_memory"
+          },
+          "convergence_depth_tail": {
+           "compl_inf_tol": 1e-06,
+           "enabled": true
+          },
+          "derived_instance": {
+           "case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+           "case_sha256": "45e8e700a547de22b2c9cd2f9373c4307da30764461e647424eca7eb2d1594b3",
+           "changes_vs_source": [
+            {
+             "from": 3,
+             "key": "NumMarketScenarios",
+             "to": 1
+            },
+            {
+             "from": 3,
+             "key": "TransmissionNetwork[case9].num_operation_scenarios",
+             "to": 1
+            },
+            {
+             "from": 3,
+             "key": "DistributionNetworks[case33_1].num_operation_scenarios",
+             "to": 1
+            },
+            {
+             "from": 3,
+             "key": "DistributionNetworks[case33_2].num_operation_scenarios",
+             "to": 1
+            },
+            {
+             "from": 3,
+             "key": "DistributionNetworks[case33_3].num_operation_scenarios",
+             "to": 1
+            },
+            {
+             "from": "production synthesis at one scenario (= the published draw 0)",
+             "key": "scenario arrays (all but A5)",
+             "to": "probability-weighted means of s56_srp1grid_3x3, injected at shared_resources_planning._compute_scenario_metadata from data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json (sha256 f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729)"
+            }
+           ],
+           "instance_label": "s56_srp1grid_3x3_ev",
+           "scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+           "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+           "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+          },
+          "ess_ageing_baseline": {
+           "calendar_life_years": 15,
+           "calendar_retention_per_year": 0.985,
+           "calibration": {
+            "cycles_n": 10000,
+            "eol_retention_r": 0.8,
+            "reference_dod_d": 0.8,
+            "status": "ACTIVE"
+           },
+           "cycle_life_nominal": 10000,
+           "depth_of_discharge_nominal": 0.8,
+           "minimum_soh": 0.7
+          },
+          "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+          "overrides": {}
+         },
+         "entry_options": {
+          "flex_price_multiplier": 2.0,
+          "s56_cohort_formulation": "independent_units_all_node_years",
+          "s56_esso_slack_penalty": 10000.0,
+          "s56_ev_profiles": {
+           "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+           "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+           "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+          },
+          "s56_terminal_value_in_objective": true
+         }
+        },
+        "settled": {
+         "cap": 300,
+         "configuration": {
+          "arm_label": "s39_D",
+          "case_file_anderson_acceleration": {
+           "enabled": true,
+           "memory": 5,
+           "regularization": 1e-10,
+           "reject_policy": "keep_memory"
+          },
+          "convergence_depth_tail": {
+           "compl_inf_tol": 1e-06,
+           "enabled": true
+          },
+          "derived_instance": {
+           "case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+           "case_sha256": "45e8e700a547de22b2c9cd2f9373c4307da30764461e647424eca7eb2d1594b3",
+           "changes_vs_source": [
+            {
+             "from": 3,
+             "key": "NumMarketScenarios",
+             "to": 1
+            },
+            {
+             "from": 3,
+             "key": "TransmissionNetwork[case9].num_operation_scenarios",
+             "to": 1
+            },
+            {
+             "from": 3,
+             "key": "DistributionNetworks[case33_1].num_operation_scenarios",
+             "to": 1
+            },
+            {
+             "from": 3,
+             "key": "DistributionNetworks[case33_2].num_operation_scenarios",
+             "to": 1
+            },
+            {
+             "from": 3,
+             "key": "DistributionNetworks[case33_3].num_operation_scenarios",
+             "to": 1
+            },
+            {
+             "from": "production synthesis at one scenario (= the published draw 0)",
+             "key": "scenario arrays (all but A5)",
+             "to": "probability-weighted means of s56_srp1grid_3x3, injected at shared_resources_planning._compute_scenario_metadata from data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json (sha256 f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729)"
+            }
+           ],
+           "instance_label": "s56_srp1grid_3x3_ev",
+           "scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+           "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+           "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+          },
+          "ess_ageing_baseline": {
+           "calendar_life_years": 15,
+           "calendar_retention_per_year": 0.985,
+           "calibration": {
+            "cycles_n": 10000,
+            "eol_retention_r": 0.8,
+            "reference_dod_d": 0.8,
+            "status": "ACTIVE"
+           },
+           "cycle_life_nominal": 10000,
+           "depth_of_discharge_nominal": 0.8,
+           "minimum_soh": 0.7
+          },
+          "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+          "overrides": {}
+         },
+         "entry_options": {
+          "flex_price_multiplier": 2.0,
+          "s56_cohort_formulation": "independent_units_all_node_years",
+          "s56_esso_slack_penalty": 10000.0,
+          "s56_ev_profiles": {
+           "ev_scenario_checksum": "0040b1463046cf09c3bb8c4f95d839f7871ac88b8522a720da8484cbcf6690de",
+           "profiles_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev_profiles.json",
+           "profiles_sha256": "f48e9be57aa7e44508e703a32168bc1c99c657f77a11b9210aa51c949e881729"
+          },
+          "s56_pricing_capture": true,
+          "s56_settled_stop_disabled": true,
+          "s56_terminal_value_in_objective": true
+         }
+        }
+       },
+       "concurrency": 5,
+       "memory_per_slot_gib": 3.29,
+       "required_consecutive_cycles": 10,
+       "source": {
+        "entry": "x0_i1 options without the staged plan; exit depth also without the stop-disabled and pricing-capture keys",
+        "pilot_spec": "data/SRP1/Results/P515S56/pilot_ev_v1/pilot_spec_92547279.json",
+        "pilot_spec_sha256": "925472791ffd817746dec8556f3cc84b31d0b10ef21b7914a92bf3b11c6f83d1"
+       }
+      },
+      "differs_from_this_spec_only_in": "s56_terminal_value_in_objective",
+      "isolation": {
+       "harness_rule": "p515_s44_campaign_harness.s56_ev_plan_in_key keys the TV flag only when True: the no-TV key is the key of the entry without the flag and differs from the (i) key",
+       "no_tv_keys_carried_by_comparison_records": [],
+       "per_plan": [
+        {
+         "keys16": {
+          "exit": {
+           "no_tv": "82541d0dadf0b8cb",
+           "tv_absent": "82541d0dadf0b8cb",
+           "tv_true": "a3ca7f4c7f6ced52"
+          },
+          "settled": {
+           "no_tv": "fc26835384f0c04b",
+           "tv_absent": "fc26835384f0c04b",
+           "tv_true": "241b04a8d9d43881"
+          }
+         },
+         "label": "n5_y2030_p1_e4",
+         "no_tv_differs_from_tv_true": true,
+         "no_tv_equals_tv_absent": true
+        },
+        {
+         "keys16": {
+          "exit": {
+           "no_tv": "608625abb723e26a",
+           "tv_absent": "608625abb723e26a",
+           "tv_true": "42192e8591eefb2d"
+          },
+          "settled": {
+           "no_tv": "03696562328a5f8a",
+           "tv_absent": "03696562328a5f8a",
+           "tv_true": "bda68ee7f6267b4d"
+          }
+         },
+         "label": "n5_y2030_p1.25_e4",
+         "no_tv_differs_from_tv_true": true,
+         "no_tv_equals_tv_absent": true
+        },
+        {
+         "keys16": {
+          "exit": {
+           "no_tv": "84463249f1b378ea",
+           "tv_absent": "84463249f1b378ea",
+           "tv_true": "57c9e83e27e9d2c7"
+          },
+          "settled": {
+           "no_tv": "01ff78a75277603c",
+           "tv_absent": "01ff78a75277603c",
+           "tv_true": "54477e41b8d2c201"
+          }
+         },
+         "label": "n5_y2030_p1_e3.5",
+         "no_tv_differs_from_tv_true": true,
+         "no_tv_equals_tv_absent": true
+        },
+        {
+         "keys16": {
+          "exit": {
+           "no_tv": "d2f831cf3613d582",
+           "tv_absent": "d2f831cf3613d582",
+           "tv_true": "9ffa1ae8360bf3c4"
+          },
+          "settled": {
+           "no_tv": "57cc770e8a2ac0ef",
+           "tv_absent": "57cc770e8a2ac0ef",
+           "tv_true": "17144f60235804ff"
+          }
+         },
+         "label": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+         "no_tv_differs_from_tv_true": true,
+         "no_tv_equals_tv_absent": true
+        },
+        {
+         "keys16": {
+          "exit": {
+           "no_tv": "0f83724de2e2d71a",
+           "tv_absent": "0f83724de2e2d71a",
+           "tv_true": "d7b9078061f08193"
+          },
+          "settled": {
+           "no_tv": "3881adc74377406e",
+           "tv_absent": "3881adc74377406e",
+           "tv_true": "f355ea4cf85b4f21"
+          }
+         },
+         "label": "n5_y2030_p0.75_e3",
+         "no_tv_differs_from_tv_true": true,
+         "no_tv_equals_tv_absent": true
+        }
+       ],
+       "served": "never: the spec declares no cache source; the records are read for the report"
+      },
+      "kind": "tv_true_comparison",
+      "price_level": 2.0,
+      "records": [
+       {
+        "F_set": 811825206.3398672,
+        "I": 944672.0860765042,
+        "V": {
+         "A": 164.31523669435293,
+         "G": 2.3373929189401688,
+         "PR": 78.60176284504364,
+         "S": 380.4241304397583
+        },
+        "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+        "gates_pass": true,
+        "label": "n5_y2030_p1_e4",
+        "launch": 6,
+        "record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+        "root": "data/SRP1/Results/P515S56/phase2x_ev_v2",
+        "status": "settled",
+        "tv_true_settled_key": "241b04a8d9d43881c717b9e5446054e2e729bb234916f3367a6e2203dd25b00d",
+        "z": [
+         0,
+         0,
+         4,
+         8,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "F_set": 811827874.4168487,
+        "I": 992268.1082843702,
+        "V": {
+         "A": 1131.406776290699,
+         "G": 2.3769701876579967,
+         "PR": -365.85991593473705,
+         "S": 556.5633883476257
+        },
+        "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/bda68ee7f6267b4d_n5_y2030_p1_25_e4__settled__ev_2x",
+        "gates_pass": true,
+        "label": "n5_y2030_p1.25_e4",
+        "launch": 7,
+        "record_sha256": "d97b846d011c01301d132b14d1b91963194f682ab030a826c5e3280086b1fa6a",
+        "root": "data/SRP1/Results/P515S56/phase2x_ev_v2",
+        "status": "settled",
+        "tv_true_settled_key": "bda68ee7f6267b4d54b47351dced84efc6003d7dae8eaf03ca628960fe0a6990",
+        "z": [
+         0,
+         0,
+         5,
+         8,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "F_set": 811849253.2499268,
+        "I": 850386.0864208741,
+        "V": {
+         "A": 139.42102520914244,
+         "G": 2.4148733865937246,
+         "PR": 84.08786313091369,
+         "S": 370.13954412937164
+        },
+        "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/54477e41b8d2c201_n5_y2030_p1_e3_5__settled__ev_2x",
+        "gates_pass": true,
+        "label": "n5_y2030_p1_e3.5",
+        "launch": 7,
+        "record_sha256": "bc6e6fa6a293b6c4e56111fb6ca63ddc7d3d9f61b545dceafe4d9fd80859eacc",
+        "root": "data/SRP1/Results/P515S56/phase2x_ev_v2",
+        "status": "settled",
+        "tv_true_settled_key": "54477e41b8d2c2017d4c8e7415ddc3756fe7a7b22d0048d9aba8fa5e41c3f5e6",
+        "z": [
+         0,
+         0,
+         4,
+         7,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "F_set": 811838178.6012188,
+        "I": 992268.1082843702,
+        "V": {
+         "A": 146.31977788807905,
+         "G": 5.407246017162527,
+         "PR": 84.1364821077112,
+         "S": 467.9544121026993
+        },
+        "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/17144f60235804ff_n5_y2030_p1_e3_5__n9_y2030_p0_25_e0_5__settled__ev_2x",
+        "gates_pass": true,
+        "label": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+        "launch": 8,
+        "record_sha256": "cd4b8c556c98fbe7ae452fbaf526af998b529d90872cb5cf57d3a9136ffbb70e",
+        "root": "data/SRP1/Results/P515S56/phase2x_ev_v2",
+        "status": "settled",
+        "tv_true_settled_key": "17144f60235804ff9f0315a114c960501cdaf0d382c67e674293aa04c19898e3",
+        "z": [
+         0,
+         0,
+         4,
+         7,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "F_set": 811871051.8274286,
+        "I": 708504.0645573782,
+        "V": {
+         "A": 109.94447633870054,
+         "G": 2.4915195392948157,
+         "PR": 67.74262513447526,
+         "S": 253.25140845775604
+        },
+        "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/f355ea4cf85b4f21_n5_y2030_p0_75_e3__settled__ev_2x",
+        "gates_pass": true,
+        "label": "n5_y2030_p0.75_e3",
+        "launch": 7,
+        "record_sha256": "09ef745209f505509855db946fef8817f807c5929d94c873355e574715d6a673",
+        "root": "data/SRP1/Results/P515S56/phase2x_ev_v2",
+        "status": "settled",
+        "tv_true_settled_key": "f355ea4cf85b4f21f161ceb2611c06abdba60edb90f328fa53ef95bfb708a514",
+        "z": [
+         0,
+         0,
+         3,
+         6,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "roots": [
+       {
+        "n_complete_launches": 10,
+        "n_records": 41,
+        "phase_spec": "phase_spec_18a224d1.json",
+        "root": "data/SRP1/Results/P515S56/phase2x_ev_v2",
+        "spec_sha256": "18a224d13f9bc04e3c3177fb678ced009f5f845b77ab895817228b2ad28c1ce8"
+       },
+       {
+        "n_complete_launches": 3,
+        "n_records": 11,
+        "phase_spec": "phase_spec_600bbceb.json",
+        "root": "data/SRP1/Results/P515S56/phase2x_ev_v3",
+        "spec_sha256": "600bbceb98b8d88a3a487f95ba8201bd037759b7696e1c182bc4c21a423facd7"
+       }
+      ],
+      "rule": "read only, for the report; never served as a record of this spec"
+     },
+     "tv_in_objective": false
+    },
+    "pilot_exit_views": false,
+    "review_stops": [
+     "confirmation_not_all_settled"
+    ],
+    "x0": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "phase_id": "s56phase2x_notv_v1",
+   "policy": {
+    "R": 10000.0,
+    "block": 5,
+    "classification": "P.classify_settled(x settled, reference settled) -- plan v4.1 section 3: improver dF_set <= -R, worse dF_set >= R, each with V_pair <= R/4, A_sum <= R/2 and every gate of both passing; otherwise unresolved; not_settled / harness_error listed. Beside it the dF-only band and every pair difference with its V_pair",
+    "e_ev": 17494.04935669899,
+    "exit_view_check": "record, only where the cache root holds an exit record of the plan",
+    "k_ev": 300,
+    "note": "R, e_EV and K_EV as the 1x / 2x phases (the cache root's when one is declared)"
+   },
+   "predecessors": {
+    "continuation": [],
+    "rule": "none (a fixed-plan spec declares at most one cache root and, no-TV, comparison roots)",
+    "unlaunched": []
+   },
+   "predictions_recorded_before_run": {
+    "authority": "TASKS.md \"Order (author, 2026-11-26, on report (ii))\" step 6f; \"Author decisions (2026-11-26, later)\"; predictions stated by the Planner before the run (statements copied verbatim; evaluated_as added by the Worker from phase_results.json fields -- readings for the Planner to confirm; all RECORDED, NON-STOPPING except M, the must-hold type)",
+    "derived_from_existing_data": {
+     "R_eur": 10000.0,
+     "formulas": {
+      "F_noTV_fixed": "I(x) + gross_K of the (i) settled record (fixed dispatch); equals the v2 repricing's no_tv dF + F_noTV_fixed(n5_y2030_p1_e4) (checked < 1e-6 EUR on the 4 plans)",
+      "plan_constants_iii_v_vs_n5_y2030_p1_e4": "dF_c^fixed - dF_noTV^fixed = -(TV_c(x) - TV_c(n5_y2030_p1_e4)) for c = (iii), (v): SoH-independent plan constants (Advisor: (v) re-opt = no-TV run + plan constants); re-optimised dF_c* = dF_noTV* + this constant"
+     },
+     "i_settled_2x": {
+      "n5_y2030_p0.75_e3": {
+       "F_noTV_fixed": 811909213.1899992,
+       "F_set": 811871051.8274286,
+       "I": 708504.0645573782,
+       "TV_K": 38161.36257069611,
+       "dF_noTV_fixed_vs_n5_y2030_p1_e4": 32935.36008322239,
+       "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/f355ea4cf85b4f21_n5_y2030_p0_75_e3__settled__ev_2x",
+       "gross_K": 811200709.1254418,
+       "label": "n5_y2030_p0.75_e3",
+       "launch": 7,
+       "record_sha256": "09ef745209f505509855db946fef8817f807c5929d94c873355e574715d6a673",
+       "root": "data/SRP1/Results/P515S56/phase2x_ev_v2"
+      },
+      "n5_y2030_p1.25_e4": {
+       "F_noTV_fixed": 811877260.022271,
+       "F_set": 811827874.4168487,
+       "I": 992268.1082843702,
+       "TV_K": 49385.60542236267,
+       "dF_noTV_fixed_vs_n5_y2030_p1_e4": 982.1923550367355,
+       "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/bda68ee7f6267b4d_n5_y2030_p1_25_e4__settled__ev_2x",
+       "gross_K": 810884991.9139867,
+       "label": "n5_y2030_p1.25_e4",
+       "launch": 7,
+       "record_sha256": "d97b846d011c01301d132b14d1b91963194f682ab030a826c5e3280086b1fa6a",
+       "root": "data/SRP1/Results/P515S56/phase2x_ev_v2"
+      },
+      "n5_y2030_p1_e3.5": {
+       "F_noTV_fixed": 811893057.47421,
+       "F_set": 811849253.2499268,
+       "I": 850386.0864208741,
+       "TV_K": 43804.22428319416,
+       "dF_noTV_fixed_vs_n5_y2030_p1_e4": 16779.644294023514,
+       "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_007/evals/54477e41b8d2c201_n5_y2030_p1_e3_5__settled__ev_2x",
+       "gross_K": 811042671.3877891,
+       "label": "n5_y2030_p1_e3.5",
+       "launch": 7,
+       "record_sha256": "bc6e6fa6a293b6c4e56111fb6ca63ddc7d3d9f61b545dceafe4d9fd80859eacc",
+       "root": "data/SRP1/Results/P515S56/phase2x_ev_v2"
+      },
+      "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": {
+       "F_noTV_fixed": 811886916.0027928,
+       "F_set": 811838178.6012188,
+       "I": 992268.1082843702,
+       "TV_K": 48737.40157405293,
+       "dF_noTV_fixed_vs_n5_y2030_p1_e4": 10638.17287683487,
+       "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_008/evals/17144f60235804ff_n5_y2030_p1_e3_5__n9_y2030_p0_25_e0_5__settled__ev_2x",
+       "gross_K": 810894647.8945085,
+       "label": "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+       "launch": 8,
+       "record_sha256": "cd4b8c556c98fbe7ae452fbaf526af998b529d90872cb5cf57d3a9136ffbb70e",
+       "root": "data/SRP1/Results/P515S56/phase2x_ev_v2"
+      },
+      "n5_y2030_p1_e4": {
+       "F_noTV_fixed": 811876277.829916,
+       "F_set": 811825206.3398672,
+       "I": 944672.0860765042,
+       "TV_K": 51071.49004881379,
+       "dF_noTV_fixed_vs_n5_y2030_p1_e4": 0.0,
+       "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+       "gross_K": 810931605.7438395,
+       "label": "n5_y2030_p1_e4",
+       "launch": 6,
+       "record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+       "root": "data/SRP1/Results/P515S56/phase2x_ev_v2"
+      }
+     },
+     "note": "values read from committed records before the run; they inform the predictions and the evaluation, they are not predictions themselves",
+     "plan_constants_iii_v_vs_n5_y2030_p1_e4": {
+      "n5_y2030_p0.75_e3": {
+       "iii_remaining_life": 51564.906346440315,
+       "v_remaining_life_plus_converter": 64580.01164603233
+      },
+      "n5_y2030_p1.25_e4": {
+       "iii_remaining_life": 0.0,
+       "v_remaining_life_plus_converter": -13015.105299711227
+      },
+      "n5_y2030_p1_e3.5": {
+       "iii_remaining_life": 25782.453173160553,
+       "v_remaining_life_plus_converter": 25782.453173160553
+      },
+      "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": {
+       "iii_remaining_life": 0.0,
+       "v_remaining_life_plus_converter": -13015.105299592018
+      }
+     },
+     "tv_repricing_v2": {
+      "file": "data/SRP1/Results/P515S56/tv_repricing_v2/tv_repricing_v2.json",
+      "rows_vs_n5_y2030_p1_e4_search_poll_fixed_dispatch": {
+       "n5_y2030_p0.75_e3": {
+        "i_product": {
+         "V_pair": 649.3635890663177,
+         "dF": 45845.4875613451,
+         "hi": 45845.4875613451,
+         "label": "exact",
+         "lo": 45845.4875613451,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 38161.36257069611
+        },
+        "iii_remaining_life": {
+         "V_pair": 695.1712572753936,
+         "dF": 84500.2664296627,
+         "hi": 135571.75647842884,
+         "label": "indicative",
+         "lo": 46338.90385901928,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 38161.36257069611
+        },
+        "no_tv": {
+         "V_pair": 695.1712573946029,
+         "dF": 32935.36008322239,
+         "hi": 84006.85013198853,
+         "label": "indicative",
+         "lo": -5226.002487421036,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 38161.36257069611
+        },
+        "v_remaining_life_plus_converter": {
+         "V_pair": 695.1712573946029,
+         "dF": 97515.37172925472,
+         "hi": 148586.86177802086,
+         "label": "indicative",
+         "lo": 59354.0091586113,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 38161.36257069611
+        }
+       },
+       "n5_y2030_p1.25_e4": {
+        "i_product": {
+         "V_pair": 1386.1635606737627,
+         "dF": 2668.0769814252853,
+         "hi": 2668.0769814252853,
+         "label": "exact",
+         "lo": 2668.0769814252853,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 49385.60542236267
+        },
+        "iii_remaining_life": {
+         "V_pair": 1440.4970732183947,
+         "dF": 982.1923550367355,
+         "hi": 52053.68240380287,
+         "label": "indicative",
+         "lo": -48403.41306734085,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 49385.60542236267
+        },
+        "no_tv": {
+         "V_pair": 1440.4970732183947,
+         "dF": 982.1923550367355,
+         "hi": 52053.68240380287,
+         "label": "indicative",
+         "lo": -48403.41306734085,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 49385.60542236267
+        },
+        "v_remaining_life_plus_converter": {
+         "V_pair": 1440.4970732183947,
+         "dF": -12032.912944674492,
+         "hi": 39038.577104091644,
+         "label": "indicative",
+         "lo": -61418.51836705208,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 49385.60542236267
+        }
+       },
+       "n5_y2030_p1_e3.5": {
+        "i_product": {
+         "V_pair": 760.8020411605339,
+         "dF": 24046.910059571266,
+         "hi": 24046.910059571266,
+         "label": "exact",
+         "lo": 24046.910059571266,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 43804.22428319416
+        },
+        "iii_remaining_life": {
+         "V_pair": 813.2501513833504,
+         "dF": 42562.09746718407,
+         "hi": 93633.5875159502,
+         "label": "indicative",
+         "lo": -1242.126816034317,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 43804.22428319416
+        },
+        "no_tv": {
+         "V_pair": 813.2501513833504,
+         "dF": 16779.644294023514,
+         "hi": 67851.13434278965,
+         "label": "indicative",
+         "lo": -27024.57998919487,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 43804.22428319416
+        },
+        "v_remaining_life_plus_converter": {
+         "V_pair": 813.2501513833504,
+         "dF": 42562.09746718407,
+         "hi": 93633.5875159502,
+         "label": "indicative",
+         "lo": -1242.126816034317,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 43804.22428319416
+        }
+       },
+       "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5": {
+        "i_product": {
+         "V_pair": 861.6579007412278,
+         "dF": 12972.261351585388,
+         "hi": 12972.261351585388,
+         "label": "exact",
+         "lo": 12972.261351585388,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 48737.40157405293
+        },
+        "iii_remaining_life": {
+         "V_pair": 914.1355075146042,
+         "dF": 10638.17287683487,
+         "hi": 61709.662925601006,
+         "label": "indicative",
+         "lo": -38099.22869718075,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 48737.40157405293
+        },
+        "no_tv": {
+         "V_pair": 914.1355075146042,
+         "dF": 10638.17287683487,
+         "hi": 61709.662925601006,
+         "label": "indicative",
+         "lo": -38099.22869718075,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 48737.40157405293
+        },
+        "v_remaining_life_plus_converter": {
+         "V_pair": 914.1355073953949,
+         "dF": -2376.9324227571487,
+         "hi": 48694.55762600899,
+         "label": "indicative",
+         "lo": -51114.333996772766,
+         "tv_i_ref": 51071.49004881379,
+         "tv_i_x": 48737.40157405293
+        }
+       }
+      },
+      "sha256": "af1c9c2e3d6af8fc0e796d3a9a6f67bf8ebc2860a191a4daec2d96b7ee603dfe"
+     }
+    },
+    "launch": "phase2x_notv_v1",
+    "objective_convention": "F = I(x) + gross_operational_cost - TV credit, EUR of total discounted planning cost (oracle mapping p515_s56_oracle_mapping_v2, cost-breakdown schema v2); gross settlement-excluded. dF_set = F_set(x) - F_set(reference) at K_EV = 300, the same price level and TV flag",
+    "objective_convention_no_tv": "gross = gross_operational_cost at K (per_cycle_record row K); TV_i = the (i) reporting credit at K (terminal_salvage_value row K; production evaluates it with the flag False, not in the objective); F_noTV = I(x) + gross",
+    "plans": [
+     "n5_y2030_p1_e4",
+     "n5_y2030_p1.25_e4",
+     "n5_y2030_p1_e3.5",
+     "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+     "n5_y2030_p0.75_e3"
+    ],
+    "predictions": {
+     "M": {
+      "decision_role": "MUST HOLD",
+      "evaluated_as": "for each of the 5 settled evaluations: exit_code.txt == 0 (and summary guards.child_exit_0); evaluation_record.local_solve_failures == 0; summary solve_profile_reconciliation.holds is True (the harness identity, or the extended ESSO-recovery reconciliation of 4030508f); summary status == \"settled\" with K == cycles_run == 300 (evaluation_record cycles_run == cap == 300)",
+      "on_failure": "STOP for the Planner (the run itself exits 5, confirmation_not_all_settled, whenever any of the 5 summaries is not \"settled\"; the queue stops at a non-zero exit)",
+      "statement": "all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300",
+      "threshold": {
+       "K_EV": 300,
+       "child_exit_code": 0,
+       "local_solve_failures_total": 0
+      }
+     },
+     "P1": {
+      "decision_role": "none (recorded per plan, NON-STOPPING; local-solution caveat: both runs are local ADMM solutions, a failure is reported, not read as a contradiction of optimality)",
+      "evaluated_as": "per plan x: gross_K(no-TV run of x) <= gross_K((i) run of x) + V_pair, with V_pair = S_g(no-TV) + S_g((i)) + |PR_noTV - PR_i| + G_noTV + G_i, S_g = max - min of I + gross over the last W = 10 cycles of each run (the stopping slack of the quantity compared), PR / G from the settled summaries; the standard P.v_pair of the two settled summaries (S on F = I + gross - TV) reported beside",
+      "on_failure": "recorded per plan; reported to the Planner / Advisor",
+      "statement": "P1 gross(u_free) \u2264 gross(u_i) + V_pair",
+      "threshold": null
+     },
+     "P2": {
+      "decision_role": "none (recorded per plan, NON-STOPPING; local-solution caveat as P1)",
+      "evaluated_as": "per plan x: [gross_K - TV_K](no-TV run) >= [gross_K - TV_K]((i) run) - V_pair, V_pair = P.v_pair of the two settled summaries (S over F = I + gross - TV, the (i) convention of both sides); the S_g variant of P1 reported beside",
+      "on_failure": "recorded per plan; reported to the Planner / Advisor",
+      "statement": "P2 gross(u_free) \u2212 TV_i(u_free) \u2265 gross(u_i) \u2212 TV_i(u_i) \u2212 V_pair (TV_i(u_free) = the (i) reporting credit production still evaluates; reprice F_noTV from gross)",
+      "threshold": null
+     },
+     "R-conv": {
+      "decision_role": "reported",
+      "evaluated_as": "dF_c*(x, n5_y2030_p1_e4) = dF_noTV*(x, n5_y2030_p1_e4) + plan_constants_iii_v_vs_n5_y2030_p1_e4[x][c], c = (iii), (v)",
+      "on_failure": "reported",
+      "statement": "Also (iii) and (v) re-optimised F by plan constants (identity verified by the Advisor).",
+      "threshold": null
+     },
+     "R-pairs": {
+      "decision_role": "reported; the 3a.4(c) trigger goes to the author (NON-STOPPING for the queue)",
+      "evaluated_as": "for every pair (x, y) of the 5: dF_noTV*(x, y) = F_noTV(x) - F_noTV(y) of this run (F_noTV = I + gross_K), beside dF_noTV^fixed(x, y) (the (i) records' I + gross_K) and dF_i(x, y) (the (i) records' F_set); trigger iff for some x: |dF_noTV*(x, n5_y2030_p1_e4) - dF_noTV^fixed(x, n5_y2030_p1_e4)| > R",
+      "on_failure": "the trigger fires -> section 3a.4(c), to the author",
+      "statement": "Reported: every pair difference among the 5 under no-TV re-optimised vs no-TV fixed-dispatch (v2 repricing) and vs (i); if any pair difference vs n5_y2030_p1_e4 changes by more than R relative to the fixed-dispatch value, \u00a73a.4(c) is triggered \u2192 to the author",
+      "threshold": {
+       "R_eur": 10000.0
+      }
+     },
+     "R-soh": {
+      "decision_role": "reported",
+      "evaluated_as": "prediction_inputs.terminal_components[x]: per_cohort_soh (soh_cumul per node / cohort, the cost breakdown), soh_floor (the SoH-floor sidecar at K: any_active, min_soh), leak_detector (within-cohort simultaneity L, priced) -- beside the same fields read from the (i) eval dirs",
+      "on_failure": "reported",
+      "statement": "Report realized SoH_T, whether the floor binds, and the cohort complementarity diagnostic beside the (i) runs'.",
+      "threshold": null
+     },
+     "projection": {
+      "decision_role": "none (a projection, recorded, NON-STOPPING)",
+      "evaluated_as": "prediction_inputs.projection.launch_walls_h (the one launch's measured wall) against [2.48, 2.72] h; peak_child_rss_gib = max evaluation_record.peak_rss.child_python_process_ru_maxrss / 2^30 <= 3.29",
+      "on_failure": "recorded",
+      "statement": "Projections: 2.48\u20132.72 h per launch (measured settled walls at 1\u00d7/2\u00d7); RSS \u2264 3.29 GiB.",
+      "threshold": {
+       "peak_child_rss_gib_max": 3.29,
+       "wall_h": [
+        2.48,
+        2.72
+       ]
+      }
+     }
+    },
+    "price_level": 2.0,
+    "reference": "n5_y2030_p1_e4",
+    "schema": "p515_s56_fixed_plan_predictions_v1",
+    "source_file_sha256": "e22dd6bbf2ad49044601f143d711e859c014c58692bf835b8a452506f08c4b53",
+    "tv_in_objective": false
+   },
+   "schema": "p515_s56_phase_spec_v2",
+   "search_id": "s56phase2x_notv_v1",
+   "start": {
+    "key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+    "label": "n5_y2030_p1_e4",
+    "name": "reference",
+    "note": "the reference of every dF_set (a plan of the block, or x0 served from the cache root)",
+    "z": [
+     0,
+     0,
+     4,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "test_only": false
+  }
+ }
+}

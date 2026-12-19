@@ -1,0 +1,159 @@
+{
+ "all_ok": true,
+ "checks": [
+  {
+   "check": "every file of manuscript_review/supplement_v9_build/parts/results_v9d3r2 (33) is committed and clean",
+   "detail": {
+    "dirty": [],
+    "n": 33
+   },
+   "id": "v9d3r3_source_committed_clean",
+   "ok": true
+  },
+  {
+   "check": "manuscript_review/supplement_v9_build/parts/results_v9d3r2/checks.json all_ok; provenance v9_draft3r2 of task W-v9j; no revision-3 entry; no S8_comparison_inputs.csv",
+   "detail": {
+    "all_ok": true,
+    "n_checks": 16,
+    "n_ok": 16
+   },
+   "id": "v9d3r3_source_checks_all_ok",
+   "ok": true
+  },
+  {
+   "check": "manuscript_review/supplement_v9_proposals/JES_S8_reproducibility_proposal.zip sha256 = 77f0f562b67fe327cca1902f25fe07b54af6f8485e3871a1315d5db581676320 (committed 67ccd948); clean",
+   "detail": {
+    "members": [
+     "JES_S8_reproducibility.md",
+     "S8_calculation_guide.md",
+     "S8_comparison_inputs.csv",
+     "archive_only.csv",
+     "extract_inputs.py",
+     "provenance.txt",
+     "reproduce.py",
+     "results.csv",
+     "validate_sources.py"
+    ],
+    "sha256": "77f0f562b67fe327cca1902f25fe07b54af6f8485e3871a1315d5db581676320"
+   },
+   "id": "v9d3r3_proposal_sha256",
+   "ok": true
+  },
+  {
+   "check": "the four source JSONs named in provenance.txt match its sha256 (checked before parsing)",
+   "detail": {
+    "discount_repricing_v1/discount_repricing.json": {
+     "bytes": 93612,
+     "expected_sha256": "2446d5e307960677f54b0b8437e2780c5df244dccc89cad7131b02fc5c72cae0",
+     "matches_provenance_txt": true,
+     "path": "data/SRP1/Results/P515S56/discount_repricing_v1/discount_repricing.json",
+     "sha256": "2446d5e307960677f54b0b8437e2780c5df244dccc89cad7131b02fc5c72cae0"
+    },
+    "pilot_ev_v1_result_r2/pilot_result.json": {
+     "bytes": 11533,
+     "expected_sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561",
+     "matches_provenance_txt": true,
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+     "sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561"
+    },
+    "sp2x_v1/compare_n7_three_run/sp_compare.json": {
+     "bytes": 72004,
+     "expected_sha256": "7f4bdc8707d1f4b36582fc3d6c229f8a23ee6e15863a594b8689aec2655dce14",
+     "matches_provenance_txt": true,
+     "path": "data/SRP1/Results/P515S56/sp2x_v1/compare_n7_three_run/sp_compare.json",
+     "sha256": "7f4bdc8707d1f4b36582fc3d6c229f8a23ee6e15863a594b8689aec2655dce14"
+    },
+    "tv_repricing_v1/tv_repricing.json": {
+     "bytes": 956958,
+     "expected_sha256": "e9309dd2bde2d96befc22e3c00b58e9cbc83b95884137df699d30272ec6836ee",
+     "matches_provenance_txt": true,
+     "path": "data/SRP1/Results/P515S56/tv_repricing_v1/tv_repricing.json",
+     "sha256": "e9309dd2bde2d96befc22e3c00b58e9cbc83b95884137df699d30272ec6836ee"
+    }
+   },
+   "id": "v9d3r3_sources_hashed_before_read",
+   "ok": true
+  },
+  {
+   "check": "every source label maps to its S7 row (pilot: k_star, evaluation directory, per-cycle F at k_star / 175 / 300; scenario set: F, I, credit, Q; repricing: evaluation directory, F, I, credit, Q at 2 %); 15 pilot pairs reproduce dF; the credit table matches the five conventions within 1e-5 EUR; 27 unique rows",
+   "detail": [],
+   "id": "v9d3r3_mapping_and_rows",
+   "ok": true
+  },
+  {
+   "check": "every file of the revision-2 part except provenance.json and checks.json (the 17 CSVs, the nine figures, s5-s9.tex) written byte for byte",
+   "detail": null,
+   "id": "v9d3r3_copied_byte_for_byte",
+   "ok": true
+  },
+  {
+   "check": "every column of S8_comparison_inputs.csv is described",
+   "detail": [],
+   "id": "csv_cols_described::S8_comparison_inputs.csv",
+   "ok": true
+  },
+  {
+   "check": "every non-empty cell of S8_comparison_inputs.csv has a provenance entry",
+   "detail": [],
+   "id": "csv_cells_provenanced::S8_comparison_inputs.csv",
+   "ok": true
+  },
+  {
+   "check": "S8_comparison_inputs.csv = the proposal's, row for row and value for value (bytes: identical False; after CRLF -> LF True)",
+   "detail": {
+    "byte_identical": false,
+    "equal_after_crlf_to_lf": true,
+    "header_and_keys_equal_row_for_row": true,
+    "line_endings": {
+     "proposal": "CRLF",
+     "written": "LF"
+    },
+    "proposal_sha256": "8f7b2adc45614161a4e5d93c9744a8147b6851d792132972d8331aba9461e9df",
+    "values_equal_float_and_text": true,
+    "written_sha256": "1368c1f2dadce271937a67afcb2a9caca0172e5ecc2fc914000697322e11d529"
+   },
+   "id": "v9d3r3_equals_proposal_csv",
+   "ok": true
+  },
+  {
+   "check": "S8_comparison_inputs.csv: UTF-8, LF line endings, one header row, 27 data rows, amounts as the shortest repr of the stored double",
+   "detail": null,
+   "id": "v9d3r3_csv_conventions",
+   "ok": true
+  },
+  {
+   "check": "guards: 0 solves, 0 solver launches, pickle 0 / 0",
+   "detail": {
+    "pickle": {
+     "load": 0,
+     "loads": 0
+    },
+    "verify_0": []
+   },
+   "id": "v9d3r3_guards",
+   "ok": true
+  }
+ ],
+ "n_checks": 11,
+ "n_ok": 11,
+ "schema": "supplement_v9_draft3r3_results_checks_v1",
+ "summary": {
+  "against_proposal": {
+   "byte_identical": false,
+   "equal_after_crlf_to_lf": true,
+   "header_and_keys_equal_row_for_row": true,
+   "line_endings": {
+    "proposal": "CRLF",
+    "written": "LF"
+   },
+   "proposal_sha256": "8f7b2adc45614161a4e5d93c9744a8147b6851d792132972d8331aba9461e9df",
+   "values_equal_float_and_text": true,
+   "written_sha256": "1368c1f2dadce271937a67afcb2a9caca0172e5ecc2fc914000697322e11d529"
+  },
+  "csv_added": "S8_comparison_inputs.csv",
+  "csv_sha256": "1368c1f2dadce271937a67afcb2a9caca0172e5ecc2fc914000697322e11d529",
+  "files_copied": 31,
+  "rows": 27,
+  "source_part": "manuscript_review/supplement_v9_build/parts/results_v9d3r2"
+ }
+}

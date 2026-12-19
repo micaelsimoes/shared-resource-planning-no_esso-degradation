@@ -1,0 +1,24 @@
+22:26:51 OK   [A] the spec name carries its hash; a fixed-plan spec
+22:26:51 OK   [A] no code drift against the spec code_sha256 (start)
+22:26:51 OK   [B] the launch checks hold (cache / comparison roots re-verified equal to the freeze)
+22:26:52 OK   [C] results manifest holds the results sha256
+22:26:52 OK   [C] the replayed chain plus one step: terminated, equal to the results state (byte-equal)
+22:26:52 OK   [C] exactly one launch: a settled block of exactly the declared plans, in the declared order
+22:26:52 OK   [D] the report recomputed equals the results report (byte-equal)
+22:26:52 OK   [D] the prediction inputs recomputed equal the results prediction inputs (byte-equal)
+22:26:52 OK   [D] independent re-read: map_record(files, settled) on each eval dir equals the settled summary
+22:26:52 OK   [E] every prediction id of the predictions file evaluated
+22:26:52 OK   [A] no code drift at the end of the evaluation
+22:26:52 OK   [guards] SolveProfileGuard(permitted=()) verify(0) == []
+22:26:52 OK   [guards] pickle load/loads 0
+22:26:52 x0: settled F_set 875787430.0568277 dF_set 0.0 V_pair None class reference / None; leak 0.0
+22:26:52 n7_y2025_p0.25_e1: settled F_set 875704129.4310597 dF_set -83300.62576794624 V_pair 239.95968638908408 class improver / improver; leak 0.0
+22:26:52 n5_y2030_p1_e4: settled F_set 875379005.0780208 dF_set -408424.9788068533 V_pair 597.4072807184231 class improver / improver; leak 0.0
+22:26:52 n5_y2030_p1.25_e4: settled F_set 875380193.976058 dF_set -407236.0807696581 V_pair 818.8066604645758 class improver / improver; leak 0.0
+22:26:52 n9_y2030_p1_e4: settled F_set 875396309.1580327 dF_set -391120.89879500866 V_pair 291.78007231766554 class improver / improver; leak 0.0
+22:26:52 M: held True -- all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300
+22:26:52 L3-a: held True -- dF_set(n5_y2030_p1_e4 vs x0) < −182,404 € (its 2× value)
+22:26:52 L3-b: held True -- dF_set(unit vs x0) < −21,852 €
+22:26:52 L3-T: held None -- frozen trigger for a full 3× phase: proposed to the author iff, at 3× settled, n9_y2030_p1_e4 beats n5_y2030_p1_e4 by ≥ R, or n5_y2030_p1_e4 does not beat x0 by ≥ R. (n5_y2030_p1.25_e4 beating p1_e4 by ≥ R is recorded as "same family, budget-limited" and does not trigger.)
+22:26:52 projection: held False -- Projections: 2.48–2.72 h per launch (measured settled walls at 1×/2×); RSS ≤ 3.29 GiB.
+22:26:52 checks 13/13 ok; record sha256 fe07a295c39c3ebe836afaa6f1f063575cb90b5294d198d3bbc4ab5fb68acf1a

@@ -1,0 +1,126 @@
+--- v8/supplement.tex
++++ v9_draft1/supplement.tex
+@@ -19,9 +19,9 @@
+ \begin{document}
+ \maketitle
+ 
+-This document is the supplementary material of the paper. Sections~\ref{sec:supp-s1}--\ref{sec:supp-s3} give the data of the case study: the market prices, the transmission network and the active distribution networks, each with the three scenarios and the expected profiles used in the planning search. Section~\ref{sec:supp-s4} lists the numerical settings of the evaluations. Section~\ref{sec:supp-benchmark} gives the coordination benchmark per solver start, Section~\ref{sec:supp-screening} the screening results at half the base flexibility prices (0.5$\times$) and at the base flexibility prices (1$\times$), Section~\ref{sec:supp-record} the record of every evaluation continued to 300 coordination cycles, Section~\ref{sec:supp-pairs} every difference reported in the paper with its operands, numerical resolution terms and class, and Section~\ref{sec:supp-selected-plan} the operation, the savings and the aging results of the selected plan. Price levels are multiples of the base flexibility prices (1$\times$). Sections, tables and figures of this supplement are numbered with the prefix~S; all other references are to the paper.
++Sections~\ref{sec:supp-s1}--\ref{sec:supp-s3} describe the market and network data used to evaluate shared battery storage in the 108-bus test system. Section~\ref{sec:supp-s4} gives the numerical settings. Sections~\ref{sec:supp-benchmark}--\ref{sec:supp-pairs} document the coordination benchmark, investment screening, operational evaluations and comparisons between plans. Section~\ref{sec:supp-selected-plan} examines how the selected battery operates, where the savings arise and how aging affects its economic value.
+ 
+-The machine-readable data behind every table and figure are provided as CSV files, at full precision, in the accompanying data archive: the base profiles, growth rates, and scenario and expected profiles of all representative years, the network data, the numerical settings, the benchmark, screening, evaluation-record and comparison tables, and the data of the selected-plan figures and tables. The archive also contains a README that describes every file and column with its unit, and a SHA-256 inventory of every file.
++The accompanying archive contains the input profiles and numerical results in CSV format, a data dictionary and a SHA-256 inventory. The prefix~S identifies sections, tables and figures in this supplement. References without this prefix refer to the main article.
+ 
+ \tableofcontents
+ 
+--- v8/s1.tex
++++ v9_draft1/s1.tex
+@@ -1,11 +1,11 @@
+-\section{Market prices}
++\section{Market Prices and Scenario Generation}
+ \label{sec:supp-s1}
+ 
+-Wholesale energy prices were obtained from the Portuguese TSO platform. Flexibility procurement prices are based on profiles from the ATTEST project repository, scaled to the base level of the case study (1$\times$). For each price and each of the four seasonal representative days, three base profiles of 24 hourly prices for 2025 are used.
++Wholesale energy prices were obtained from the Portuguese transmission system operator's platform. Prices for downward demand flexibility were derived from the ATTEST project profiles, scaled to the base level of the case study (1$\times$). Figures~\ref{fig:supp-energy-prices} and~\ref{fig:supp-flexibility-prices} show the three market scenarios and their expected hourly prices for each representative day in 2025.
+ 
+-Market scenarios are generated from these base profiles separately for each price and season. A Gaussian copula with Gaussian kernel-density marginals (bandwidth factor 0.10) is fitted to the standardized base profiles, and 100 synthetic daily profiles are sampled with a fixed random seed. For each representative year and day, three of these profiles are drawn as the market scenarios, each with probability 1/3, and multiplied by the annual growth factors from 2025, 2.50\% for wholesale prices and 2.00\% for flexibility prices. TN conventional generation is priced at the wholesale energy price of each scenario.
++For each price series and season, a Gaussian copula with Gaussian kernel density marginals (bandwidth factor 0.10) was fitted to three standardized 24-hour profiles. Each fitted model generated 100 synthetic daily profiles using a fixed random seed. For each representative year and day, three profiles were drawn separately for each price series and paired by index to form three equally probable market scenarios. The annual growth rates relative to 2025 were 2.50\% for wholesale prices and 2.00\% for flexibility prices. Conventional generation in the transmission network (TN) was valued at the corresponding hourly wholesale price.
+ 
+-The expected profiles used in the planning search are the probability-weighted means of the three market scenarios for each representative year, day and hour. Figures~\ref{fig:supp-energy-prices} and~\ref{fig:supp-flexibility-prices} show the 2025 scenarios and expected profiles. The flexibility prices shown are the base prices of the case study (1$\times$). The other price levels (0.5$\times$, 0.75$\times$ and 1.5$\times$) scale the base prices uniformly over all hours, days and years; wholesale energy prices are not scaled. The base profiles, the growth rates and the scenario and expected profiles of all representative years are provided as CSV files accompanying this supplement.
++The investment search used the probability-weighted mean price in each hour. The flexibility prices in Figure~\ref{fig:supp-flexibility-prices} define the base case ($1\times$). The alternative price levels ($0.5\times$, $0.75\times$ and $1.5\times$) scale the base flexibility prices uniformly across all hours, days and years, leaving wholesale prices unchanged. The archive provides the base profiles, annual growth rates, scenario prices and expected prices for all representative years.
+ 
+ \begin{figure}[htbp]
+ \centering
+--- v8/s2.tex
++++ v9_draft1/s2.tex
+@@ -1,7 +1,7 @@
+-\section{Transmission network}
++\section{Transmission Network Data}
+ \label{sec:supp-s2}
+ 
+-The TN is the IEEE 9-bus system. Table~\ref{tab:supp-tn-generators} lists its generators: three conventional generators, priced at the wholesale energy price of each scenario, and six RES generators whose installed capacity changes between representative years.
++Table~\ref{tab:supp-tn-generators} lists the three conventional generators and six renewable generators in the IEEE 9-bus TN. The installed capacities of the wind and solar photovoltaic (PV) generators vary across planning periods.
+ 
+ \begin{table}[htbp]
+ \centering
+@@ -26,9 +26,9 @@
+ \end{tabular}
+ \end{table}
+ 
+-For each technology and season, the data provide three base profiles of available generation per unit of installed capacity. Operation scenarios are generated as for the market prices, with a Gaussian copula with kernel-density marginals (bandwidth factor 0.10) fitted to the min--max normalized base profiles of each technology and season and 100 sampled profiles. For each representative year and day, each generator draws three of these profiles, which are multiplied by its installed capacity in that year. The three operation scenarios have probability 1/3 each. The operation scenarios of the TN and of each ADN are drawn independently and are paired by index. The expected profiles are the probability-weighted means for each representative year, day and hour.
++For each technology and season, three profiles of available power per unit of installed capacity were normalized using min--max scaling. A Gaussian copula with kernel density marginals (bandwidth factor 0.10) was fitted to these profiles to generate 100 synthetic daily profiles. For each representative year and day, three profiles were drawn for each generator and scaled by its installed capacity in that year.
+ 
+-Figure~\ref{fig:supp-tn-res} shows the available TN wind and solar PV generation in 2025, summed over the generators of each technology. The base profiles and the profiles of every generator in all representative years are provided as CSV files.
++Figure~\ref{fig:supp-tn-res} shows the available wind and solar PV generation in 2025, aggregated by technology. The archive provides the base profiles and the scenario and expected profiles for each generator in all representative years.
+ 
+ \begin{figure}[htbp]
+ \centering
+--- v8/s3.tex
++++ v9_draft1/s3.tex
+@@ -1,11 +1,11 @@
+-\section{Distribution networks}
++\section{Distribution Network Data and Demand Flexibility}
+ \label{sec:supp-s3}
+ 
+-The three ADNs, connected to TN nodes 5, 7 and 9, are based on the IEEE 33-bus system and share its topology, line data and loads. They differ in their RES generators (Table~\ref{tab:supp-adn-res-generators}) and in the rating of the interface transformer, 200, 100, 150~MVA, respectively. Bus, branch and interface data are provided as CSV files.
++The active distribution networks (ADNs) connected to TN nodes~5, 7 and~9 share the IEEE 33-bus topology, line parameters and load locations. Their base demands and renewable generation portfolios differ. Table~\ref{tab:supp-adn-res-generators} lists the renewable generators in each ADN. The interface transformers at nodes~5, 7 and~9 are rated at 200, 100 and 150~MVA, respectively. The archive provides the bus, branch and interface data.
+ 
+ \begin{table}[htbp]
+ \centering
+-\caption{RES generators of the ADNs and installed capacity in each representative year.}
++\caption{Renewable generators in each ADN and their installed capacities by representative year.}
+ \label{tab:supp-adn-res-generators}
+ \begin{tabular}{lcclrrr}
+ \toprule
+@@ -31,13 +31,15 @@
+ \end{tabular}
+ \end{table}
+ 
+-Every ADN bus except bus~1 supplies a flexible load. The active demand of a load consists of a static part and a flexible part. The static part is the base active load of the bus multiplied by an hourly profile; the reactive demand is obtained in the same way from the base reactive load. The flexible part, and the upward and downward flexibility limits of the load, are the ADN-level flexible-load profile and flexibility limits multiplied by the flexible-load ratio of the load (Table~\ref{tab:supp-adn-loads}). The static and reactive parts grow by 1.25\% per year and the flexible part and the flexibility limits by 3.00\% per year from 2025. Reactive-power flexibility is not offered: its limits are set to $10^{-5}$~p.u.
++Each ADN supplies 32 flexible loads (FLs), one at each bus from 2 to 33. Hourly multipliers applied to the base active and reactive demands determine the static component of active demand and the reactive demand, respectively. Table~\ref{tab:supp-adn-loads} gives the share of the ADN-level flexible demand and of the upward and downward flexibility limits allocated to each load. These shares are common to all three ADNs and sum to one within each network.
+ 
++From 2025 onwards, static active demand and reactive demand grow by 1.25\% per year. Flexible demand and both activation limits grow by 3.00\% per year. Each FL can shift demand between hours while preserving its daily energy consumption. Only downward activation is remunerated. The model sets the reactive flexibility limits to $10^{-5}$~p.u. to represent the absence of this service.
++
+ \begin{table}[htbp]
+ \centering
+ \small
+ \setlength{\tabcolsep}{4pt}
+-\caption{Flexible loads of the ADNs (identical in the three ADNs): bus and flexible-load ratio.}
++\caption{Load locations and flexible-load allocation ratios common to the three ADNs.}
+ \label{tab:supp-adn-loads}
+ \begin{tabular}{ccr c ccr c ccr}
+ \toprule
+@@ -59,10 +61,12 @@
+ \end{tabular}
+ \end{table}
+ 
+-The data provide three base profiles per season for the hourly load multipliers of every load, for the ADN-level flexible-load profile and flexibility limits, and for the available RES generation per unit of installed capacity. Operation scenarios are generated with a Gaussian copula with kernel-density marginals (bandwidth factor 0.10, 100 sampled profiles, min--max normalization): jointly for the active and reactive multipliers of each load and season, jointly for the flexible-load profile and the two flexibility limits, and for each RES technology and season as in the TN. The copula of the flexible-load profile and limits is fitted to the base profiles of all four seasons together. For each representative year and day, every load and generator draws its own three profiles. The three operation scenarios have probability 1/3 each and are drawn independently of those of the TN and the other ADNs. The expected profiles are the probability-weighted means for each representative year, day and hour.
++The input data include three daily profiles per season for each demand multiplier, the flexible component of demand, both activation limits and renewable generation per unit of capacity. For each load and season, a joint model was fitted to the active and reactive demand multipliers. For flexible demand and its two activation limits, the joint model used observations pooled across all four seasons. Each fit used min--max normalization and a Gaussian copula with kernel density marginals (bandwidth factor 0.10) to generate 100 synthetic profiles. For each representative year and day, three profiles per load were then sampled separately for each quantity. Renewable generation profiles were obtained as described in Section~\ref{sec:supp-s2}.
+ 
+-Figures~\ref{fig:supp-adn5-res}--\ref{fig:supp-adn9-flexibility} show the 2025 profiles of the three ADNs, summed over generators or loads. The base profiles, base loads, and the scenario and expected profiles of every generator and load in all representative years are provided as CSV files.
++The TN and the three ADNs were sampled independently. Pairing their profiles by index yielded three equally probable operating scenarios. Market and operating scenarios were assumed independent. Their nine combinations therefore have probability $1/9$ each. The expected operating profiles are the hourly probability-weighted means of the three operating scenarios.
+ 
++Figures~\ref{fig:supp-adn5-res}--\ref{fig:supp-adn9-flexibility} show the 2025 profiles of renewable generation, demand and flexibility limits aggregated within each ADN. The archive provides the underlying base data and the scenario and expected profiles for each load and generator in all representative years.
++
+ \begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{S3_adn5_res_2025.pdf}
+--- v8/s4.tex
++++ v9_draft1/s4.tex
+@@ -1,12 +1,14 @@
+-\section{Numerical settings}
++\section{Numerical and Coordination Settings}
+ \providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+ \label{sec:supp-s4}
+ 
+-Table~\ref{tab:supp-numerical-settings} lists the solver tolerances, normalization factors, initial penalties and adaptation parameters, residual tolerances, storage-model numerical settings and the settings of the scenario-wise coupling used in the evaluations. Symbols follow the nomenclature of the main text. The same parameter files are used for the expected-profile evaluations and for the evaluations under the scenario set; the second and third columns differ only where the configuration of the evaluations differs.
++Table~\ref{tab:supp-numerical-settings} gives the solver and coordination settings for the investment evaluations described in Appendix~A of the main article. Symbols follow the nomenclature of the main article. The two rightmost columns distinguish evaluations using expected profiles from those using all nine joint scenarios. A single entry spanning both columns applies to both formulations.
+ 
++During screening, a plan can be classified once the residual test is satisfied for ten consecutive coordination cycles. Evaluations used to confirm investment decisions and report storage savings run for 300 cycles. The nine-scenario evaluations use a common storage schedule and day-ahead interface commitments across scenarios. The physical acceptance checks used for the expected-profile comparisons do not apply to these evaluations (Appendix~A.5).
++
+ {\small
+ \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+-\caption{Numerical settings of the evaluations. Where the expected-profile evaluations and the evaluations under the scenario set differ, both values are given.}\label{tab:supp-numerical-settings} \\
++\caption{Numerical settings of the evaluations with expected profiles and with nine joint scenarios.}\label{tab:supp-numerical-settings} \\
+ \toprule
+ Symbol & Setting & Expected profiles & Scenario set \\
+ \midrule

@@ -1,0 +1,26 @@
+22:26:58 OK   [A] the spec name carries its hash; a fixed-plan spec
+22:26:58 OK   [A] no code drift against the spec code_sha256 (start)
+22:26:59 OK   [B] the launch checks hold (cache / comparison roots re-verified equal to the freeze)
+22:27:00 OK   [C] results manifest holds the results sha256
+22:27:00 OK   [C] the replayed chain plus one step: terminated, equal to the results state (byte-equal)
+22:27:00 OK   [C] exactly one launch: a settled block of exactly the declared plans, in the declared order
+22:27:00 OK   [D] the report recomputed equals the results report (byte-equal)
+22:27:00 OK   [D] the prediction inputs recomputed equal the results prediction inputs (byte-equal)
+22:27:00 OK   [D] independent re-read: map_record(files, settled) on each eval dir equals the settled summary
+22:27:01 OK   [E] every prediction id of the predictions file evaluated
+22:27:01 OK   [A] no code drift at the end of the evaluation
+22:27:01 OK   [guards] SolveProfileGuard(permitted=()) verify(0) == []
+22:27:01 OK   [guards] pickle load/loads 0
+22:27:01 n5_y2030_p1_e4: settled F_set 811831376.3532434 dF_set 0.0 V_pair None class reference / None; leak 116.6462964830615
+22:27:01 n5_y2030_p1.25_e4: settled F_set 811838390.8640407 dF_set 7014.510797381401 V_pair 1492.7018908302746 class unresolved / indistinguishable_within_R; leak 172.86233428742045
+22:27:01 n5_y2030_p1_e3.5: settled F_set 811856828.834887 dF_set 25452.481643676758 V_pair 789.946181866425 class worse / worse; leak 115.39901690464468
+22:27:01 n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5: settled F_set 811848977.5627809 dF_set 17601.209537506104 V_pair 1323.6094588621743 class worse / worse; leak 111.65459547146503
+22:27:01 n5_y2030_p0.75_e3: settled F_set 811876245.5934583 dF_set 44869.240214943886 V_pair 696.7239472949077 class worse / worse; leak 96.96234746511641
+22:27:01 M: held True -- all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300
+22:27:01 P1: held False -- P1 gross(u_free) ≤ gross(u_i) + V_pair
+22:27:01 P2: held True -- P2 gross(u_free) − TV_i(u_free) ≥ gross(u_i) − TV_i(u_i) − V_pair (TV_i(u_free) = the (i) reporting credit production still evaluates; reprice F_noTV from gross)
+22:27:01 R-pairs: held None -- Reported: every pair difference among the 5 under no-TV re-optimised vs no-TV fixed-dispatch (v2 repricing) and vs (i); if any pair difference vs n5_y2030_p1_e4 changes by more than R relative to the fixed-dispatch value, §3a.4(c) is triggered → to the author
+22:27:01 R-conv: held None -- Also (iii) and (v) re-optimised F by plan constants (identity verified by the Advisor).
+22:27:01 R-soh: held None -- Report realized SoH_T, whether the floor binds, and the cohort complementarity diagnostic beside the (i) runs'.
+22:27:01 projection: held True -- Projections: 2.48–2.72 h per launch (measured settled walls at 1×/2×); RSS ≤ 3.29 GiB.
+22:27:01 checks 13/13 ok; record sha256 bcda1b3aa05f072928849915810a6802aa81ea34ef4204acb228373dc2422afd

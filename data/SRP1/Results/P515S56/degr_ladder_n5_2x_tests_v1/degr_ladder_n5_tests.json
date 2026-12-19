@@ -1,0 +1,865 @@
+{
+ "author_command": "cd /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation && bash s56_partc_queue.sh",
+ "checks": [
+  {
+   "check": "three entries in order, one block of 3, k_pilot 300, concurrency 3",
+   "detail": {
+    "blocks": [
+     [
+      "n5_no_ageing",
+      "n5_cycling_only",
+      "n5_cycling_only_notv"
+     ]
+    ],
+    "labels": [
+     "n5_no_ageing",
+     "n5_cycling_only",
+     "n5_cycling_only_notv"
+    ]
+   },
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "n5_no_ageing: options = the 2x settled options + ['model_variant']; variant no_ageing; TV True",
+   "detail": [
+    "model_variant"
+   ],
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "n5_no_ageing: eval key = the C2 keys.json key",
+   "detail": [
+    "c52b52b11d972308",
+    "c52b52b11d972308"
+   ],
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "n5_cycling_only: options = the 2x settled options + ['model_variant']; variant cycling_only; TV True",
+   "detail": [
+    "model_variant"
+   ],
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "n5_cycling_only: eval key = the C2 keys.json key",
+   "detail": [
+    "83636293ff524c31",
+    "83636293ff524c31"
+   ],
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "n5_cycling_only_notv: options = the 2x settled options + ['model_variant', 's56_terminal_value_in_objective']; variant cycling_only; TV False",
+   "detail": [
+    "model_variant",
+    "s56_terminal_value_in_objective"
+   ],
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "n5_cycling_only_notv: eval key = the C2 keys.json key",
+   "detail": [
+    "f52fb9e92cf7a4d8",
+    "f52fb9e92cf7a4d8"
+   ],
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "references located by exact key: baseline 241b04a8, no-credit fc26835384, x0 142a0289; each with its record sha256",
+   "detail": {
+    "baseline": "241b04a8d9d43881",
+    "notv": "fc26835384f0c04b",
+    "x0": "142a02890a1d630f"
+   },
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "five keys distinct (A, B, C, baseline, no-credit)",
+   "detail": null,
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "variants: no_ageing = case file with ageing off; cycling_only = case file with phi 1.0",
+   "detail": {
+    "n5_cycling_only": {
+     "eval_key": "83636293ff524c31203fcb883c9befe88d5b8ef308a079d2357cd7525b6a312a",
+     "model_variant": {
+      "ageing_enabled": true,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 1.0,
+      "eol_retention_r": 0.8
+     },
+     "tag": "B",
+     "tv_in_objective": true
+    },
+    "n5_cycling_only_notv": {
+     "eval_key": "f52fb9e92cf7a4d89cd18400e16fd9ee935c337f94f1bd2c2cec83d061497821",
+     "model_variant": {
+      "ageing_enabled": true,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 1.0,
+      "eol_retention_r": 0.8
+     },
+     "tag": "C",
+     "tv_in_objective": false
+    },
+    "n5_no_ageing": {
+     "eval_key": "c52b52b11d9723082cf9494c8e52cfc2ef7f940a01580413e78c562e2a830544",
+     "model_variant": {
+      "ageing_enabled": false,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 0.985,
+      "eol_retention_r": 0.8
+     },
+     "tag": "A",
+     "tv_in_objective": true
+    }
+   },
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "ceiling: frozen projection <= 4 h",
+   "detail": {
+    "ceiling_h": 4.0,
+    "projected_wall_h": 3.0935732228831774,
+    "projection_inputs": {
+     "K_EV_frozen_rule": 175,
+     "child_walls_to_300_h": [
+      2.3641764680544535,
+      2.5265590555800332,
+      2.624462284180853,
+      2.387246166401439,
+      2.55884320696195,
+      2.1352816763851377,
+      2.2915958519114388
+     ],
+     "e_EV": 17494.04935669899,
+     "formula": "exit block = kappa psi t_exit; settled block = kappa psi t_300 (t_300 = mean pilot child wall to K = 300); the design count formula per block, kappa and psi as measured",
+     "kappa": 1.18,
+     "pilot_launch_walls_h": [
+      2.626724124153455,
+      2.293328847951359
+     ],
+     "projection_h": {
+      "exit": 1.292401447922688,
+      "settled": 3.0935732228831774
+     },
+     "psi": 1.0866607399429278,
+     "source": {
+      "pilot_result": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+      "pilot_result_sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561",
+      "pilot_root": "data/SRP1/Results/P515S56/pilot_ev_v1"
+     },
+     "t_300_h": 2.4125949584964723,
+     "t_exit_h": 1.0079092987189218
+    },
+    "rule": "before the launch: the frozen settled-block projection (kappa psi t_300, a block of 5; a block of 3 has no more contention) <= ceiling_h; otherwise exit 6, nothing launched"
+   },
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "disk need measured (> 0) for 3 evaluations",
+   "detail": {
+    "eval_dir_gib": 0.3483661785721779,
+    "measured_on": [
+     "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_precheck"
+    ],
+    "n_evaluations": 3,
+    "need_gib": 7.005651430226862,
+    "per_evaluation_gib": 2.335217143408954,
+    "work_precheck_gib": 0.0,
+    "work_run_gib": 1.9868509648367763
+   },
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "memory: 3.29 GiB per slot (the phase rule) at concurrency 3",
+   "detail": null,
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "capture checklist all true",
+   "detail": {
+    "SoH-floor sidecar at K": true,
+    "TV flag read back per entry: the record carries s56_terminal_value_in_objective (True on 241b04a8, False on fc26835384); the cost breakdown carries salvage_objective_kappa per node (built on 241b04a8, absent = None on fc26835384) and its kappa_built_iff_tv_declared check": true,
+    "component levels for the DN flexibility / TN generation split (component_levels_terminal.json totals_weighted and blocks: flexibility_cost_internal, generation_cost)": true,
+    "gross, I and TV at K: gross_operational_cost and terminal_salvage_value per cycle; I(x) = s56_investment": true,
+    "model-variant read-backs written for variant entries (ageing_trajectory_terminal, model_variant_readback_terminal; real on the ladder record 2885372a)": true,
+    "per-cycle TV series (S1 constancy): terminal_salvage_value in every per_cycle_record row 1..300": true,
+    "per_cohort_throughput for node 5 (cohort 2030, blocks 2030 and 2035: efc_per_day, soh_cumul, e_available_mwh, avg throughput, D_solved)": true,
+    "pilot path checklist (mapping, per-cycle F terms, record fields)": true,
+    "settled-rule terms vs x0 (map_record: F, V = S / PR / A / G, settled checks, 5 gates)": true,
+    "the evaluator computes every reported field (operating saving split DN / TN, TV, net saving with and without credit, EFC/day, AE, SoH per period, V_pair, settled class vs x0, comparisons, predictions scored)": true,
+    "the model variant applied and read back in the child before any solve": true,
+    "wait4_rusage.json (wall, RSS of each child)": true,
+    "xlsx results (operational_workbook written by production; sha256 recorded)": true
+   },
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "predictions slot: the committed file, sha256 5576d107..., committed clean, valid",
+   "detail": {
+    "clean": true,
+    "committed": true,
+    "exists": true,
+    "path": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1_predictions.json",
+    "problems": [],
+    "sha256": "5576d107db4268ae1005685052dd8c966bde4ee88183694e1df23b9759792686",
+    "sha256_frozen": "5576d107db4268ae1005685052dd8c966bde4ee88183694e1df23b9759792686",
+    "valid": true
+   },
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "configuration = the 2x settled configuration; the C2 check outputs recorded (3, all pass)",
+   "detail": null,
+   "ok": true,
+   "test": "N1"
+  },
+  {
+   "check": "refused: real spec without a predictions slot",
+   "detail": "a real Part C spec declares its predictions slot (--predictions-path)",
+   "ok": true,
+   "test": "N2"
+  },
+  {
+   "check": "refused: real spec with another predictions path",
+   "detail": "the predictions slot is data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1_predictions.json, not data/SRP1/Results/P515S56/degr_ladder_2x_v1_predictions.json",
+   "ok": true,
+   "test": "N2"
+  },
+  {
+   "check": "refused: stub spec not test-only",
+   "detail": "a stub-children Part C spec must be test-only",
+   "ok": true,
+   "test": "N2"
+  },
+  {
+   "check": "refused: harness spec test-only",
+   "detail": "a harness Part C spec is a real one (not test-only)",
+   "ok": true,
+   "test": "N2"
+  },
+  {
+   "check": "predictions slot: a tampered frozen sha256 refused; a missing file refused; the real slot passes; --preflight-only form reports without refusing",
+   "detail": [
+    "predictions sha256 5576d107db42 != the frozen 000000000000",
+    "predictions file data/SRP1/Results/P515S56/no_such_predictions.json does not exist",
+    [],
+    [
+     "predictions sha256 5576d107db42 != the frozen 000000000000"
+    ]
+   ],
+   "ok": true,
+   "test": "N2"
+  },
+  {
+   "check": "freeze scans: 0 collisions (new root excluded), 0 disk hits",
+   "detail": {
+    "collisions": [],
+    "n_files_scanned": 442
+   },
+   "ok": true,
+   "test": "N3"
+  },
+  {
+   "check": "stub freeze exit 0",
+   "detail": "11:02:30 [S56-SEARCH] Part C frozen /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/stub_root_1/pilot_spec_10859718.json (10859718676f07655b0e3a9b89a0e4f3ad674ac2df28024827f63721eff82bea): block [['n5_no_ageing', 'n5_cycling_only', 'n5_cycling_only_notv']]; keys ['c52b52b11d972308', '83636293ff524c31', 'f52fb9e92cf7a4d8']\n",
+   "ok": true,
+   "test": "N4"
+  },
+  {
+   "check": "stub --run exit 0",
+   "detail": "11:02:30 [S56-SEARCH] launch checks: spec 10859718676f; no code drift; disk free 14.0 GiB\n11:02:32 [S56-SEARCH] [S44-HARNESS] launched n5_no_ageing (key fc88e7e8fefd624b) pid=646\n11:02:32 [S56-SEARCH] [S44-HARNESS] launched n5_cycling_only (key fc88e7e8fefd624b) pid=666\n11:02:32 [S56-SEARCH] [S44-HARNESS] launched n5_cycling_only_notv (key fc88e7e8fefd624b) pid=674\n11:02:32 [S56-SEARCH] [S44-HARNESS] heartbeat n5_no_ageing: 0s cycle=None; n5_cycling_only: 0s cycle=None; n5_cycling_only_notv: 0s cycle=None\n11:02:37 [S56-SEARCH] [S44-HARNESS] finished n5_no_ageing pid=646 exit=0 status=stub wall=5s\n11:02:37 [S56-SEARCH] [S44-HARNESS] finished n5_cycling_only pid=666 exit=0 status=stub wall=5s\n11:02:37 [S56-SEARCH] [S44-HARNESS] finished n5_cycling_only_notv pid=674 exit=0 status=stub wall=5s\n11:02:37 [S56-SEARCH] pilot block 1/1 done: ['n5_no_ageing', 'n5_cycling_only', 'n5_cycling_only_notv']\n",
+   "ok": true,
+   "test": "N4"
+  },
+  {
+   "check": "exactly one complete launch",
+   "detail": [
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "ok": true,
+   "test": "N4"
+  },
+  {
+   "check": "the launch record holds the three labels with the frozen keys; the three children exit 0",
+   "detail": [
+    {
+     "eval_dir": "launches/launch_001/evals/c52b52b11d972308_n5_no_ageing",
+     "eval_key": "c52b52b11d9723082cf9494c8e52cfc2ef7f940a01580413e78c562e2a830544",
+     "exit_code": "0",
+     "label": "n5_no_ageing",
+     "record_sha256": "8a91496d82f70774e24377c0c27f15640b356b446d7630889e715494ab9a1110"
+    },
+    {
+     "eval_dir": "launches/launch_001/evals/83636293ff524c31_n5_cycling_only",
+     "eval_key": "83636293ff524c31203fcb883c9befe88d5b8ef308a079d2357cd7525b6a312a",
+     "exit_code": "0",
+     "label": "n5_cycling_only",
+     "record_sha256": "6d1ceaee508374536c840663375ae170660bb40121d086b39ffff30f955d8013"
+    },
+    {
+     "eval_dir": "launches/launch_001/evals/f52fb9e92cf7a4d8_n5_cycling_only_notv",
+     "eval_key": "f52fb9e92cf7a4d89cd18400e16fd9ee935c337f94f1bd2c2cec83d061497821",
+     "exit_code": "0",
+     "label": "n5_cycling_only_notv",
+     "record_sha256": "75278d8a859c30c01e350b0e7e34fb6987f6433390a4f1a6302166a3a666c75c"
+    }
+   ],
+   "ok": true,
+   "test": "N4"
+  },
+  {
+   "check": "concurrency 3: the three children started before any finished",
+   "detail": {
+    "ends": [
+     1797073355.3606055,
+     1797073355.994754,
+     1797073355.3650935
+    ],
+    "starts": [
+     "2026-12-12T11:02:32.083581+00:00",
+     "2026-12-12T11:02:32.086713+00:00",
+     "2026-12-12T11:02:32.091243+00:00"
+    ]
+   },
+   "ok": true,
+   "test": "N4"
+  },
+  {
+   "check": "the launch harness spec carries each entry's model_variant + label and TV flag; concurrency 3",
+   "detail": {
+    "n5_cycling_only": [
+     {
+      "ageing_enabled": true,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 1.0,
+      "eol_retention_r": 0.8
+     },
+     "MODEL VARIANT \u2014 not the baseline",
+     true
+    ],
+    "n5_cycling_only_notv": [
+     {
+      "ageing_enabled": true,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 1.0,
+      "eol_retention_r": 0.8
+     },
+     "MODEL VARIANT \u2014 not the baseline",
+     false
+    ],
+    "n5_no_ageing": [
+     {
+      "ageing_enabled": false,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 0.985,
+      "eol_retention_r": 0.8
+     },
+     "MODEL VARIANT \u2014 not the baseline",
+     true
+    ]
+   },
+   "ok": true,
+   "test": "N4"
+  },
+  {
+   "check": "the manifest holds (every file hash)",
+   "detail": 21,
+   "ok": true,
+   "test": "N4"
+  },
+  {
+   "check": "re-run: exit 0, no second launch",
+   "detail": "11:02:37 [S56-SEARCH] launch checks: spec 10859718676f; no code drift; disk free 14.0 GiB\n11:02:37 [S56-SEARCH] pilot: every block done\n",
+   "ok": true,
+   "test": "N4"
+  },
+  {
+   "check": "code drift -> exit 2, nothing launched",
+   "detail": "11:02:38 [S56-SEARCH] REFUSED: code drift against the frozen code_sha256: ['p515_s56_degr_ladder_n5.py']\n",
+   "ok": true,
+   "test": "N5"
+  },
+  {
+   "check": "projection above the ceiling -> exit 6, nothing launched",
+   "detail": "h': {'exit': 1.292401447922688, 'settled': 3.0935732228831774}, 'psi': 1.0866607399429278, 'source': {'pilot_result': 'data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json', 'pilot_result_sha256': 'c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561', 'pilot_root': 'data/SRP1/Results/P515S56/pilot_ev_v1'}, 't_300_h': 2.4125949584964723, 't_exit_h': 1.0079092987189218}, 'rule': 'before the launch: the frozen settled-block projection (kappa psi t_300, a block of 5; a block of 3 has no more contention) <= ceiling_h; otherwise exit 6, nothing launched'}; nothing launched\n",
+   "ok": true,
+   "test": "N5"
+  },
+  {
+   "check": "a pilot-schema spec without the Part C field -> exit 2",
+   "detail": "11:02:40 [S56-SEARCH] REFUSED: /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/stub_root_nofield: not a Part C spec (no 'degradation_ladder_n5' field)\n",
+   "ok": true,
+   "test": "N5"
+  },
+  {
+   "check": "the reference-unit ladder wrapper refuses a Part C spec -> exit 2, nothing launched",
+   "detail": "11:02:40 [S56-SEARCH] REFUSED: /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/stub_root_for_old_wrapper: not a degradation-ladder spec (no 'degradation_ladder' field)\n",
+   "ok": true,
+   "test": "N5"
+  },
+  {
+   "check": "Q0 --check before the run: exit 0; \"would run\" (3 evaluations at concurrency 3, disk need 11 GiB); nothing written",
+   "detail": {
+    "err": "",
+    "out": "2026-12-12T11:02:45Z check stub_partc: would run p515_s56_degr_ladder_n5.py launch 001 (spec pilot_spec_5a162974.json ); 3 evaluation(s) at concurrency 3; disk need 11 GiB, free 13 GiB\n2026-12-12T11:02:45Z check complete: nothing run\n"
+   },
+   "ok": true,
+   "test": "N6"
+  },
+  {
+   "check": "Q1 the whole queue: exit 0; \"launch 001 exit 0\"; disk line; launch_001 stdout + stderr only in the root; one queue log holding the lines; child exit codes 0; \"queue complete\"",
+   "detail": {
+    "qrc": 0,
+    "stderr": "",
+    "stdout": "2026-12-12T11:02:45Z queue start (pid 917; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head d38f9ca4; queue log /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q1_all/results/s56_overnight_queue_logs/partc_queue_20261212T110245Z_917.log)\n2026-12-12T11:02:45Z step 1 stub_partc: disk free 13 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-12T11:02:45Z step 1 stub_partc: launch 001 start\n2026-12-12T11:02:51Z step 1 stub_partc: launch 001 exit 0 (stdout /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q1_all/results/stub_partc/launch_001_stdout.log, stderr /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q1_all/results/stub_partc/launch_001_stderr.log)\n2026-12-12T11:02:51Z step 1 stub_partc: child exit codes: n5_no_ageing=0 n5_cycling_only=0 n5_cycling_only_notv=0\n2026-12-12T11:02:51Z queue complete: 1/1 step done\n"
+   },
+   "ok": true,
+   "test": "N6"
+  },
+  {
+   "check": "the launch record holds the three labels with the frozen keys; the three children exit 0",
+   "detail": [
+    {
+     "eval_dir": "launches/launch_001/evals/c52b52b11d972308_n5_no_ageing",
+     "eval_key": "c52b52b11d9723082cf9494c8e52cfc2ef7f940a01580413e78c562e2a830544",
+     "exit_code": "0",
+     "label": "n5_no_ageing",
+     "record_sha256": "5c00dfd318d3184e2fc1473cfbc5e92053146d5033eeadaa4ac4a4532a7eaa0b"
+    },
+    {
+     "eval_dir": "launches/launch_001/evals/83636293ff524c31_n5_cycling_only",
+     "eval_key": "83636293ff524c31203fcb883c9befe88d5b8ef308a079d2357cd7525b6a312a",
+     "exit_code": "0",
+     "label": "n5_cycling_only",
+     "record_sha256": "2c55f572c352a4582e2992b095b24261677171d1f3fb015dd63e7f1bad85f176"
+    },
+    {
+     "eval_dir": "launches/launch_001/evals/f52fb9e92cf7a4d8_n5_cycling_only_notv",
+     "eval_key": "f52fb9e92cf7a4d89cd18400e16fd9ee935c337f94f1bd2c2cec83d061497821",
+     "exit_code": "0",
+     "label": "n5_cycling_only_notv",
+     "record_sha256": "a0f3d1e04273c9d8ae51db8c5a0993faa83d8a2062fcb54d1864f8b80d14999c"
+    }
+   ],
+   "ok": true,
+   "test": "N6"
+  },
+  {
+   "check": "concurrency 3: the three children started before any finished",
+   "detail": {
+    "ends": [
+     1797073367.178628,
+     1797073367.415507,
+     1797073367.4547312
+    ],
+    "starts": [
+     "2026-12-12T11:02:46.459861+00:00",
+     "2026-12-12T11:02:46.462450+00:00",
+     "2026-12-12T11:02:46.465039+00:00"
+    ]
+   },
+   "ok": true,
+   "test": "N6"
+  },
+  {
+   "check": "the launch harness spec carries each entry's model_variant + label and TV flag; concurrency 3",
+   "detail": {
+    "n5_cycling_only": [
+     {
+      "ageing_enabled": true,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 1.0,
+      "eol_retention_r": 0.8
+     },
+     "MODEL VARIANT \u2014 not the baseline",
+     true
+    ],
+    "n5_cycling_only_notv": [
+     {
+      "ageing_enabled": true,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 1.0,
+      "eol_retention_r": 0.8
+     },
+     "MODEL VARIANT \u2014 not the baseline",
+     false
+    ],
+    "n5_no_ageing": [
+     {
+      "ageing_enabled": false,
+      "available_energy_soh_point": "end",
+      "calendar_retention_per_year": 0.985,
+      "eol_retention_r": 0.8
+     },
+     "MODEL VARIANT \u2014 not the baseline",
+     true
+    ]
+   },
+   "ok": true,
+   "test": "N6"
+  },
+  {
+   "check": "the manifest holds (every file hash)",
+   "detail": 21,
+   "ok": true,
+   "test": "N6"
+  },
+  {
+   "check": "Q1 re-run: exit 0; skipped; no new launch log",
+   "detail": "2026-12-12T11:02:51Z queue start (pid 1042; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head d38f9ca4; queue log /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q1_all/results/s56_overnight_queue_logs/partc_queue_20261212T110251Z_1042.log)\n2026-12-12T11:02:51Z step 1 stub_partc: launch 001 complete: skipped\n2026-12-12T11:02:51Z queue complete: 1/1 step done\n",
+   "ok": true,
+   "test": "N6"
+  },
+  {
+   "check": "Q1 --check after: \"done (skip)\"",
+   "detail": "2026-12-12T11:02:51Z check stub_partc: done (skip)\n2026-12-12T11:02:51Z check complete: nothing run\n",
+   "ok": true,
+   "test": "N6"
+  },
+  {
+   "check": "Q3 free disk short -> exit 66, nothing launched; refusals before the step (exit 64, nothing run): a dirty checkout, a live Part C queue lock, a live overnight-queue lock, a live T5 queue lock, the harness campaign lock held by a live pid, a live process matching the campaign pattern; no root -> exit 2",
+   "detail": {
+    "campaign_lock": "2026-12-12T11:02:56Z REFUSED: another campaign is running: the harness campaign lock is held by live pid 1213 (/private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/campaign.lock); nothing run\n",
+    "campaign_process": "2026-12-12T11:02:56Z REFUSED: another campaign is running: live process(es) matching the campaign pattern:  1255 /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -c import time, sys; time.sleep(120) partc_test_marker_campaign;; nothing run\n",
+    "dirty": "2026-12-12T11:02:56Z REFUSED: the checkout (/private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/dirty_repo) is not clean for tracked files; nothing run:\n M f.txt\n",
+    "disk": "q3_refuse/results/s56_overnight_queue_logs/partc_queue_20261212T110255Z_1129.log)\n2026-12-12T11:02:55Z step 1 stub_partc: disk free 13 GiB, need 3000002 GiB (3 evaluation(s) x 1000000 GiB + 2 GiB)\n2026-12-12T11:02:56Z step 1 stub_partc: free disk 13 GiB < need 3000002 GiB: not launched; queue stops\n",
+    "noroot": "/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_noroot/results/s56_overnight_queue_logs/partc_queue_20261212T110256Z_1283.log)\n2026-12-12T11:02:56Z step 1 stub_partc: REFUSED: no root /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_noroot/results/stub_partc\n",
+    "overnight_lock": "2026-12-12T11:02:56Z REFUSED: another campaign is running: a queue is running (pid 1213, /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/overnight_lock.d); nothing run\n",
+    "partc_queue_lock": "2026-12-12T11:02:56Z REFUSED: another Part C queue is running (pid 1213, lock /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/queue_lock.d); nothing run\n",
+    "t5_lock": "2026-12-12T11:02:56Z REFUSED: another campaign is running: a queue is running (pid 1213, /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/t5_lock.d); nothing run\n"
+   },
+   "ok": true,
+   "test": "N6"
+  },
+  {
+   "check": "the queue's process group killed while the three children ran",
+   "detail": {
+    "rc": -9,
+    "three_started": true
+   },
+   "ok": true,
+   "test": "N7"
+  },
+  {
+   "check": "after the kill: launch 1 incomplete; launch_001 logs exist; the queue lock left behind (stale)",
+   "detail": [
+    [
+     [
+      1
+     ],
+     []
+    ],
+    [
+     "launch_001_stderr.log",
+     "launch_001_stdout.log"
+    ]
+   ],
+   "ok": true,
+   "test": "N7"
+  },
+  {
+   "check": "resume: the stale queue lock taken over; invocation 002; exit 0; launch 1 complete; the killed launch moved aside (interrupted/)",
+   "detail": {
+    "stderr": "",
+    "stdout": "2026-12-12T11:03:02Z stale queue lock (pid 1312 dead): taken over\n2026-12-12T11:03:02Z queue start (pid 1362; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head d38f9ca4; queue log /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q4_kill/results/s56_overnight_queue_logs/partc_queue_20261212T110302Z_1362.log)\n2026-12-12T11:03:02Z step 1 stub_partc: disk free 13 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-12T11:03:02Z step 1 stub_partc: launch logs exist up to 001 without a complete launch: resuming with invocation 002 (the launcher's resume rule)\n2026-12-12T11:03:02Z step 1 stub_partc: launch 002 start\n2026-12-12T11:03:08Z step 1 stub_partc: launch 002 exit 0 (stdout /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q4_kill/results/stub_partc/launch_002_stdout.log, stderr /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q4_kill/results/stub_partc/launch_002_stderr.log)\n2026-12-12T11:03:09Z step 1 stub_partc: child exit codes: n5_no_ageing=0 n5_cycling_only=0 n5_cycling_only_notv=0\n2026-12-12T11:03:09Z queue complete: 1/1 step done\n"
+   },
+   "ok": true,
+   "test": "N7"
+  },
+  {
+   "check": "resume: three records with exit 0",
+   "detail": [
+    {
+     "eval_dir": "launches/launch_001/evals/c52b52b11d972308_n5_no_ageing",
+     "eval_key": "c52b52b11d9723082cf9494c8e52cfc2ef7f940a01580413e78c562e2a830544",
+     "exit_code": "0",
+     "label": "n5_no_ageing",
+     "record_sha256": "7fe7c64176b4a6c282e8ff4274d68dae4949afc4456d766b8c9621f493dda6ea"
+    },
+    {
+     "eval_dir": "launches/launch_001/evals/83636293ff524c31_n5_cycling_only",
+     "eval_key": "83636293ff524c31203fcb883c9befe88d5b8ef308a079d2357cd7525b6a312a",
+     "exit_code": "0",
+     "label": "n5_cycling_only",
+     "record_sha256": "2fdea443bb8918ae333cebec8aee69cc46a05df0e40c98968d58ef9c2e721a79"
+    },
+    {
+     "eval_dir": "launches/launch_001/evals/f52fb9e92cf7a4d8_n5_cycling_only_notv",
+     "eval_key": "f52fb9e92cf7a4d89cd18400e16fd9ee935c337f94f1bd2c2cec83d061497821",
+     "exit_code": "0",
+     "label": "n5_cycling_only_notv",
+     "record_sha256": "7561a4946ac2cdadcf243a588319816b94300ec89a495fa572230b7176033998"
+    }
+   ],
+   "ok": true,
+   "test": "N7"
+  },
+  {
+   "check": "command: attached (no screen / nohup / disown / &); the queue runs the wrapper's --run with --take-over-stale-lock, stdout and stderr captured, NLP_SOLVER_PATH exported, under caffeinate -i",
+   "detail": {
+    "cmd": "cd /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation && bash s56_partc_queue.sh",
+    "run": [
+     "\"$PY\" -u \"$WRAPPER\" --run --root \"$root\" --take-over-stale-lock $RUN_EXTRA > \"$root/launch_${n}_stdout.log\" 2> \"$root/launch_${n}_stderr.log\""
+    ]
+   },
+   "ok": true,
+   "test": "N8"
+  },
+  {
+   "check": "neither the queue's name nor its contents nor the command carry the harness hazard string",
+   "detail": null,
+   "ok": true,
+   "test": "N8"
+  }
+ ],
+ "code_sha256": {
+  "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+  "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "p515_s56_degr_ladder_checks.py": "20bbec9fd0c86cee74de95be51d0c6036aea7d3262398cc0abead54a78ffd417",
+  "p515_s56_degr_ladder_n5.py": "a304757ce972ff714153b473fba51b3c454cdb5b743c95099bc0b4edb276c23e",
+  "p515_s56_degr_ladder_n5_checks.py": "284d07a496e5f8d8916da1a88214808729a79a874c0519b9bdd34574c1341055",
+  "p515_s56_degr_ladder_n5_eval.py": "8ba1bbb6fc8b54563daa32c1c8c583261ac634f7cc2f3742ff32fee28472b8d4",
+  "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+  "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+  "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88",
+  "s56_partc_queue.sh": "3ab566701daec567b0640f6295151c52ec942844b63421e93dbbd20180e84efa"
+ },
+ "error": null,
+ "finished_utc": "2026-12-12T11:03:09.010628+00:00",
+ "git_head": "d38f9ca4d385e9ce0e1f7fd1e3d6bd317eb18757",
+ "guard_verify_0": [],
+ "kill_resume": {
+  "interrupted": [
+   "aside_001",
+   "interrupted_001.json"
+  ],
+  "stdout": "2026-12-12T11:03:02Z stale queue lock (pid 1312 dead): taken over\n2026-12-12T11:03:02Z queue start (pid 1362; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head d38f9ca4; queue log /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q4_kill/results/s56_overnight_queue_logs/partc_queue_20261212T110302Z_1362.log)\n2026-12-12T11:03:02Z step 1 stub_partc: disk free 13 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-12T11:03:02Z step 1 stub_partc: launch logs exist up to 001 without a complete launch: resuming with invocation 002 (the launcher's resume rule)\n2026-12-12T11:03:02Z step 1 stub_partc: launch 002 start\n2026-12-12T11:03:08Z step 1 stub_partc: launch 002 exit 0 (stdout /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q4_kill/results/stub_partc/launch_002_stdout.log, stderr /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q4_kill/results/stub_partc/launch_002_stderr.log)\n2026-12-12T11:03:09Z step 1 stub_partc: child exit codes: n5_no_ageing=0 n5_cycling_only=0 n5_cycling_only_notv=0\n2026-12-12T11:03:09Z queue complete: 1/1 step done\n"
+ },
+ "n_checks": 49,
+ "n_failed": 0,
+ "note": "SYNTHETIC values (stub children); the real spec built in process only",
+ "queue": {
+  "q1": {
+   "check_after": "2026-12-12T11:02:51Z check stub_partc: done (skip)\n2026-12-12T11:02:51Z check complete: nothing run\n",
+   "check_before": "2026-12-12T11:02:45Z check stub_partc: would run p515_s56_degr_ladder_n5.py launch 001 (spec pilot_spec_5a162974.json ); 3 evaluation(s) at concurrency 3; disk need 11 GiB, free 13 GiB\n2026-12-12T11:02:45Z check complete: nothing run\n",
+   "rerun": "2026-12-12T11:02:51Z queue start (pid 1042; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head d38f9ca4; queue log /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q1_all/results/s56_overnight_queue_logs/partc_queue_20261212T110251Z_1042.log)\n2026-12-12T11:02:51Z step 1 stub_partc: launch 001 complete: skipped\n2026-12-12T11:02:51Z queue complete: 1/1 step done\n",
+   "stdout": "2026-12-12T11:02:45Z queue start (pid 917; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head d38f9ca4; queue log /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q1_all/results/s56_overnight_queue_logs/partc_queue_20261212T110245Z_917.log)\n2026-12-12T11:02:45Z step 1 stub_partc: disk free 13 GiB, need 11 GiB (3 evaluation(s) x 3 GiB + 2 GiB)\n2026-12-12T11:02:45Z step 1 stub_partc: launch 001 start\n2026-12-12T11:02:51Z step 1 stub_partc: launch 001 exit 0 (stdout /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q1_all/results/stub_partc/launch_001_stdout.log, stderr /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q1_all/results/stub_partc/launch_001_stderr.log)\n2026-12-12T11:02:51Z step 1 stub_partc: child exit codes: n5_no_ageing=0 n5_cycling_only=0 n5_cycling_only_notv=0\n2026-12-12T11:02:51Z queue complete: 1/1 step done\n"
+  },
+  "q3": {
+   "campaign_lock": "2026-12-12T11:02:56Z REFUSED: another campaign is running: the harness campaign lock is held by live pid 1213 (/private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/campaign.lock); nothing run\n",
+   "campaign_process": "2026-12-12T11:02:56Z REFUSED: another campaign is running: live process(es) matching the campaign pattern:  1255 /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -c import time, sys; time.sleep(120) partc_test_marker_campaign;; nothing run\n",
+   "dirty": "2026-12-12T11:02:56Z REFUSED: the checkout (/private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/dirty_repo) is not clean for tracked files; nothing run:\n M f.txt\n",
+   "disk": "2026-12-12T11:02:55Z queue start (pid 1129; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head d38f9ca4; queue log /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/results/s56_overnight_queue_logs/partc_queue_20261212T110255Z_1129.log)\n2026-12-12T11:02:55Z step 1 stub_partc: disk free 13 GiB, need 3000002 GiB (3 evaluation(s) x 1000000 GiB + 2 GiB)\n2026-12-12T11:02:56Z step 1 stub_partc: free disk 13 GiB < need 3000002 GiB: not launched; queue stops\n",
+   "noroot": "2026-12-12T11:02:56Z queue start (pid 1283; repo /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation; head d38f9ca4; queue log /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_noroot/results/s56_overnight_queue_logs/partc_queue_20261212T110256Z_1283.log)\n2026-12-12T11:02:56Z step 1 stub_partc: REFUSED: no root /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_noroot/results/stub_partc\n",
+   "overnight_lock": "2026-12-12T11:02:56Z REFUSED: another campaign is running: a queue is running (pid 1213, /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/overnight_lock.d); nothing run\n",
+   "partc_queue_lock": "2026-12-12T11:02:56Z REFUSED: another Part C queue is running (pid 1213, lock /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/queue_lock.d); nothing run\n",
+   "t5_lock": "2026-12-12T11:02:56Z REFUSED: another campaign is running: a queue is running (pid 1213, /private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch/queue/q3_refuse/t5_lock.d); nothing run\n"
+  }
+ },
+ "queue_launch_record": {
+  "records": [
+   {
+    "eval_dir": "launches/launch_001/evals/c52b52b11d972308_n5_no_ageing",
+    "eval_key": "c52b52b11d9723082cf9494c8e52cfc2ef7f940a01580413e78c562e2a830544",
+    "exit_code": "0",
+    "label": "n5_no_ageing",
+    "record_sha256": "5c00dfd318d3184e2fc1473cfbc5e92053146d5033eeadaa4ac4a4532a7eaa0b"
+   },
+   {
+    "eval_dir": "launches/launch_001/evals/83636293ff524c31_n5_cycling_only",
+    "eval_key": "83636293ff524c31203fcb883c9befe88d5b8ef308a079d2357cd7525b6a312a",
+    "exit_code": "0",
+    "label": "n5_cycling_only",
+    "record_sha256": "2c55f572c352a4582e2992b095b24261677171d1f3fb015dd63e7f1bad85f176"
+   },
+   {
+    "eval_dir": "launches/launch_001/evals/f52fb9e92cf7a4d8_n5_cycling_only_notv",
+    "eval_key": "f52fb9e92cf7a4d89cd18400e16fd9ee935c337f94f1bd2c2cec83d061497821",
+    "exit_code": "0",
+    "label": "n5_cycling_only_notv",
+    "record_sha256": "a0f3d1e04273c9d8ae51db8c5a0993faa83d8a2062fcb54d1864f8b80d14999c"
+   }
+  ],
+  "wall_s": 5.021295785903931
+ },
+ "real_spec_field": {
+  "ceiling": {
+   "ceiling_h": 4.0,
+   "projected_wall_h": 3.0935732228831774,
+   "projection_inputs": {
+    "K_EV_frozen_rule": 175,
+    "child_walls_to_300_h": [
+     2.3641764680544535,
+     2.5265590555800332,
+     2.624462284180853,
+     2.387246166401439,
+     2.55884320696195,
+     2.1352816763851377,
+     2.2915958519114388
+    ],
+    "e_EV": 17494.04935669899,
+    "formula": "exit block = kappa psi t_exit; settled block = kappa psi t_300 (t_300 = mean pilot child wall to K = 300); the design count formula per block, kappa and psi as measured",
+    "kappa": 1.18,
+    "pilot_launch_walls_h": [
+     2.626724124153455,
+     2.293328847951359
+    ],
+    "projection_h": {
+     "exit": 1.292401447922688,
+     "settled": 3.0935732228831774
+    },
+    "psi": 1.0866607399429278,
+    "source": {
+     "pilot_result": "data/SRP1/Results/P515S56/pilot_ev_v1_result_r2/pilot_result.json",
+     "pilot_result_sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561",
+     "pilot_root": "data/SRP1/Results/P515S56/pilot_ev_v1"
+    },
+    "t_300_h": 2.4125949584964723,
+    "t_exit_h": 1.0079092987189218
+   },
+   "rule": "before the launch: the frozen settled-block projection (kappa psi t_300, a block of 5; a block of 3 has no more contention) <= ceiling_h; otherwise exit 6, nothing launched"
+  },
+  "disk": {
+   "eval_dir_gib": 0.3483661785721779,
+   "measured_on": [
+    "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+    "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_run",
+    "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_precheck"
+   ],
+   "n_evaluations": 3,
+   "need_gib": 7.005651430226862,
+   "per_evaluation_gib": 2.335217143408954,
+   "work_precheck_gib": 0.0,
+   "work_run_gib": 1.9868509648367763
+  },
+  "entries": {
+   "n5_cycling_only": {
+    "eval_key": "83636293ff524c31203fcb883c9befe88d5b8ef308a079d2357cd7525b6a312a",
+    "model_variant": {
+     "ageing_enabled": true,
+     "available_energy_soh_point": "end",
+     "calendar_retention_per_year": 1.0,
+     "eol_retention_r": 0.8
+    },
+    "tag": "B",
+    "tv_in_objective": true
+   },
+   "n5_cycling_only_notv": {
+    "eval_key": "f52fb9e92cf7a4d89cd18400e16fd9ee935c337f94f1bd2c2cec83d061497821",
+    "model_variant": {
+     "ageing_enabled": true,
+     "available_energy_soh_point": "end",
+     "calendar_retention_per_year": 1.0,
+     "eol_retention_r": 0.8
+    },
+    "tag": "C",
+    "tv_in_objective": false
+   },
+   "n5_no_ageing": {
+    "eval_key": "c52b52b11d9723082cf9494c8e52cfc2ef7f940a01580413e78c562e2a830544",
+    "model_variant": {
+     "ageing_enabled": false,
+     "available_energy_soh_point": "end",
+     "calendar_retention_per_year": 0.985,
+     "eol_retention_r": 0.8
+    },
+    "tag": "A",
+    "tv_in_objective": true
+   }
+  },
+  "references_not_rerun": {
+   "baseline": {
+    "cap": 300,
+    "cycles_run": 300,
+    "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+    "eval_key": "241b04a8d9d43881c717b9e5446054e2e729bb234916f3367a6e2203dd25b00d",
+    "git_head_of_its_launch": "d5f77b02f1e247168a55661034b7da2c3924f8a2",
+    "record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+    "role": "baseline plan record (case-file ageing, TV in the objective)",
+    "tv_in_objective": true
+   },
+   "notv": {
+    "cap": 300,
+    "cycles_run": 300,
+    "eval_dir": "data/SRP1/Results/P515S56/phase2x_notv_v1/launches/launch_001/evals/fc26835384f0c04b_n5_y2030_p1_e4__settled__ev_2x_notv",
+    "eval_key": "fc26835384f0c04b12dfe433572481a476e4a64f17f7df83d8fce88f7ce68d01",
+    "git_head_of_its_launch": "bf1b54bed9d448050b00cfab22a24a159aaf63ce",
+    "record_sha256": "975a71d12f78e326402e4b6435eda90c7b4e57cb8045b20524584f912ef5aa83",
+    "role": "no-credit record (case-file ageing, TV NOT in the objective; phase spec a025204c)",
+    "tv_in_objective": false
+   },
+   "x0": {
+    "cap": 300,
+    "cycles_run": 300,
+    "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+    "eval_key": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382",
+    "git_head_of_its_launch": "06fa2cadfe6fe85f695f4e7fbe1e0fe18b81db2b",
+    "record_sha256": "d135656e548a1a2c7f9dcab972df480421611541e475e014c0d8d5db32dcea6b",
+    "role": "x0 (no storage), the reference of every saving",
+    "tv_in_objective": true
+   }
+  }
+ },
+ "real_spec_keys16": {
+  "n5_cycling_only": "83636293ff524c31",
+  "n5_cycling_only_notv": "f52fb9e92cf7a4d8",
+  "n5_no_ageing": "c52b52b11d972308"
+ },
+ "schema": "p515_s56_degr_ladder_n5_tests_v1",
+ "scratch": "/private/tmp/claude-501/s/455958068561/scratchpad/treal_scratch",
+ "started_utc": "2026-12-12T11:02:19.269738+00:00",
+ "stub_launch_record": {
+  "records": [
+   {
+    "eval_dir": "launches/launch_001/evals/c52b52b11d972308_n5_no_ageing",
+    "eval_key": "c52b52b11d9723082cf9494c8e52cfc2ef7f940a01580413e78c562e2a830544",
+    "exit_code": "0",
+    "label": "n5_no_ageing",
+    "record_sha256": "8a91496d82f70774e24377c0c27f15640b356b446d7630889e715494ab9a1110"
+   },
+   {
+    "eval_dir": "launches/launch_001/evals/83636293ff524c31_n5_cycling_only",
+    "eval_key": "83636293ff524c31203fcb883c9befe88d5b8ef308a079d2357cd7525b6a312a",
+    "exit_code": "0",
+    "label": "n5_cycling_only",
+    "record_sha256": "6d1ceaee508374536c840663375ae170660bb40121d086b39ffff30f955d8013"
+   },
+   {
+    "eval_dir": "launches/launch_001/evals/f52fb9e92cf7a4d8_n5_cycling_only_notv",
+    "eval_key": "f52fb9e92cf7a4d89cd18400e16fd9ee935c337f94f1bd2c2cec83d061497821",
+    "exit_code": "0",
+    "label": "n5_cycling_only_notv",
+    "record_sha256": "75278d8a859c30c01e350b0e7e34fb6987f6433390a4f1a6302166a3a666c75c"
+   }
+  ],
+  "wall_s": 5.021514892578125
+ },
+ "stub_run_stdout_tail": "11:02:30 [S56-SEARCH] launch checks: spec 10859718676f; no code drift; disk free 14.0 GiB\n11:02:32 [S56-SEARCH] [S44-HARNESS] launched n5_no_ageing (key fc88e7e8fefd624b) pid=646\n11:02:32 [S56-SEARCH] [S44-HARNESS] launched n5_cycling_only (key fc88e7e8fefd624b) pid=666\n11:02:32 [S56-SEARCH] [S44-HARNESS] launched n5_cycling_only_notv (key fc88e7e8fefd624b) pid=674\n11:02:32 [S56-SEARCH] [S44-HARNESS] heartbeat n5_no_ageing: 0s cycle=None; n5_cycling_only: 0s cycle=None; n5_cycling_only_notv: 0s cycle=None\n11:02:37 [S56-SEARCH] [S44-HARNESS] finished n5_no_ageing pid=646 exit=0 status=stub wall=5s\n11:02:37 [S56-SEARCH] [S44-HARNESS] finished n5_cycling_only pid=666 exit=0 status=stub wall=5s\n11:02:37 [S56-SEARCH] [S44-HARNESS] finished n5_cycling_only_notv pid=674 exit=0 status=stub wall=5s\n11:02:37 [S56-SEARCH] pilot block 1/1 done: ['n5_no_ageing', 'n5_cycling_only', 'n5_cycling_only_notv']\n"
+}

@@ -1,0 +1,19 @@
+# W-v9h determinism of supplement v9 draft 2 revision 4 (zero solves). Three independent builds, canonical Tectonic cache (--only-cached, no TECTONIC_CACHE_DIR):
+#  A = scratch trial before any commit (gen_supplement.py = the committed c7e78f24, sha256 ef00eb3c recorded in records A and B; supp6_results.py not edited after the trial (not hash-recorded by the part); verify_supplement.py differed only in its docstring); results part in scratch, byte-identical to the committed part (31/31)
+#  B = canonical: supp6_results.py --v9-draft2 --v9-draft2-rev 4 at c7e78f24 (part committed as 37322e78); gen_supplement.py --v9-draft2-at 43f4a56 --v9-draft2-rev 4 -> manuscript_review/supplement_v9_draft2r4_43f4a56
+#  C = scratch rebuild after the writer and part commits (regen/job_logs/supp6_rev4_c, gen_rev4_c): supp6_results --out <scratch>/results_rev4_c; gen_supplement --out-dir <scratch>/draft2_rev4_c --results-part <scratch>/results_rev4_c
+A zip 13bf937b89875634e909da9a25665b3d1fa17ecdc48526a20145b824b1c3d12d SRP1_supplement_v9_draft2r4_13bf937b.zip  PDF 33459c21de79161eed51da3f3548c05d354ed75807745cd6adb5873d554db79c (38 pages)  record sha256 c6b811e93ed0310f55f3409dcabe2a26a37ce7d778bc51660f28365a8b54aaf5
+B zip 13bf937b89875634e909da9a25665b3d1fa17ecdc48526a20145b824b1c3d12d SRP1_supplement_v9_draft2r4_13bf937b.zip  PDF 33459c21de79161eed51da3f3548c05d354ed75807745cd6adb5873d554db79c (38 pages)  record sha256 9ff2ff4195d982626309386a076785046ebd48628c06e9684a713cd3909e9c5f
+C zip 13bf937b89875634e909da9a25665b3d1fa17ecdc48526a20145b824b1c3d12d SRP1_supplement_v9_draft2r4_13bf937b.zip  PDF 33459c21de79161eed51da3f3548c05d354ed75807745cd6adb5873d554db79c (38 pages)  record sha256 17a0021594f78d727bffba90c7c08fdf3729c398d8d786515c14698d2a66e62d
+s1.tex A/B/C: True True
+s2.tex A/B/C: True True
+s3.tex A/B/C: True True
+s4.tex A/B/C: True True
+s5.tex A/B/C: True True
+s6.tex A/B/C: True True
+s7.tex A/B/C: True True
+s8.tex A/B/C: True True
+s9.tex A/B/C: True True
+supplement.tex A/B/C: True True
+logs/supplement.aux A/B/C: True True
+results part A/B/C file sets equal: True; identical files A=B 31/31, C=B 31/31

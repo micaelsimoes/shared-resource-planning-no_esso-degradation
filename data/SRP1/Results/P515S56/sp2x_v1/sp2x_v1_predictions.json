@@ -1,0 +1,98 @@
+{
+ "comparability": "levels are not comparable with EV (AA forced off under the coupling in SP vs AA on in EV); the defined comparison is within-SP dF(plan - x0), read beside dF_EV = -182,404.11 EUR (n5_y2030_p1_e4 - x0, 2x settled); the EV thresholds (e_EV 17,494.05 EUR, S share) are reported, not tested",
+ "instance": {
+  "eval_key_expected": "b2e0028cc638bb442954d8b27ea2934d7729c555da312caa3b8f67c208403f8b",
+  "lattice_label": "x0",
+  "plan": {
+   "5": {
+    "2025": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "objective_convention": "EUR of total discounted cost; gross settlement-excluded in full; total = I + gross(K) - TV(K)",
+ "predictions": [
+  {
+   "basis": "memory probe srp1grid (cap 2): cycle walls 452.0 s (cycle 1) and 307.6 s (cycle 2), build 131.7 s; 300 cycles at ~300-310 s/cycle ~ 25-26 h plus build, initialisation round and terminal phase; the 37.7 h upper end of the pricing report is not supported (7a)",
+   "central": 26.5,
+   "id": "P1",
+   "kind": "margin",
+   "quantity": "harness child wall (parent_view wall_s), hours",
+   "range": [
+    24.0,
+    30.0
+   ]
+  },
+  {
+   "basis": "probe: child RSS 12.38 / 12.81 GiB after cycles 1 / 2 (per_cycle_response rss_bytes), peak tree 15.03 GiB; growth x1.18-1.42 to a plateau by ~cycle 50 (7a)",
+   "id": "P2",
+   "kind": "margin",
+   "plateau_by_cycle": 50,
+   "quantity": "peak tree RSS (GiB = 2^30 bytes), and the cycle of its plateau",
+   "range_gib": [
+    17.0,
+    20.5
+   ]
+  },
+  {
+   "basis": "EV 2x certified at 119-185 cycles; SP converges more slowly (AA forced off under the coupling) (7a)",
+   "fallback": "the uncertified reporting form (Addendum 62): recorded, the campaign carries on",
+   "id": "P3",
+   "kind": "certification-status",
+   "p_no_certification_by_300": 0.25,
+   "quantity": "k* = the first cycle with consecutive_converged_cycles >= 10 (would-be certification)",
+   "range": [
+    150,
+    260
+   ]
+  },
+  {
+   "basis": "Jensen: the expected recourse over the scenarios is >= the recourse at the expected profiles when the recourse is convex in the profiles",
+   "caveat": "AC power flow is nonconvex, so Jensen is not guaranteed; and SP runs with AA forced off vs AA on in EV (levels not comparable, see comparability)",
+   "id": "P4",
+   "kind": "sign",
+   "reference": "EV x0 settled F_set = 812,007,610.45 EUR (pilot x0_i1; I = 0, TV = 0; P5_15_S56_PHASE2X_REPORT.md section 2)",
+   "statement": "gross_SP(x0) >= 812,007,610.45 EUR"
+  },
+  {
+   "basis": "7a",
+   "confidence": "low",
+   "id": "P5",
+   "kind": "range (low confidence)",
+   "quantity": "gross_SP(x0) at K = 300, EUR",
+   "range_eur": [
+    950000000.0,
+    1150000000.0
+   ]
+  },
+  {
+   "basis": "x0 builds no cohort: no salvage credit, no investment, no within-cohort leak",
+   "id": "P6",
+   "kind": "identity",
+   "statement": "TV = 0, I = 0, leak 0 EUR for x0"
+  },
+  {
+   "basis": "the EV 2x runs and the probe: 0 unrecovered",
+   "id": "P7",
+   "kind": "margin",
+   "statement": "0 unrecovered local-solve failures"
+  },
+  {
+   "basis": "7a",
+   "id": "P8",
+   "kind": "margin",
+   "quantity": "disk written by the run (eval dir + IPOPT log dir), GiB",
+   "range_gib": [
+    4.0,
+    7.0
+   ]
+  }
+ ],
+ "resolution_caveat": "no SP stopping criterion (Expert ruling); every SP evaluation runs to K = 300; comparisons within ~3 kEUR of R are unresolved",
+ "schema": "p515_s56_sp2x_predictions_v1",
+ "scope": "the real x0 entry (sp2x_v1), run alone (concurrency 1, no other campaign on the machine)",
+ "source": "Advisor design review (TASKS S56 item 7a), Planner-accepted; recorded before any SP run to K = 300",
+ "utc": "2026-11-30T10:50:49.898930+00:00"
+}

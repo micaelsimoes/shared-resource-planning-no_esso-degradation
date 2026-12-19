@@ -1,0 +1,706 @@
+{
+ "schema": "p515_s56_step4_calib_v4_tests_v1",
+ "utc_start": "2026-11-26T22:31:20.252212+00:00",
+ "spec": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/build_v4/draft_a_equal_step4_count/draft_step4_calib_spec_v4_2575d34e.json",
+  "sha256": "2575d34ed5a631bee3df9935b984a4305c88f43293d536d41f2bbbc0de88747c"
+ },
+ "draft": true,
+ "c9_evidence": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/c9_derivation/c9_derivation_20261126T223120.json",
+  "sha256": "0b5cac81fde7aae8d4a7f7bc4ddcb85dc3fbcaf39573c773590c43613ddef766"
+ },
+ "script": "p515_s56_step4_calib_v4_tests.py",
+ "script_sha256": "9a8b347deaaaecc4f8d9af4488933395460ce2e8cd8084f64994117574dcae3f",
+ "launcher_sha256": "a918b8c81cab721093b5814edae6513fbf900b3151e16377a845858a405e1f26",
+ "evaluator_sha256": "71b8cb898263a3bf63c1bcdb5e90b15ff7fc32611ea2646097e1847dc1617b65",
+ "derive_sha256": "f20f5b20c9bbe8c542b37fdf883426721a9ae2262348587b1855291fd23b4b3a",
+ "git_head": "5c7006b912d46e1e55dd268fbcd5e00bb944bd1a",
+ "errors": {},
+ "checks": {
+  "T1.predecessor_is_v3_0b3a0989": true,
+  "T1.version_4": true,
+  "T1.no_undeclared_change_vs_v3": true,
+  "T1.unchanged:cap": true,
+  "T1.unchanged:prefix_gate": true,
+  "T1.unchanged:decision_rule.verbatim": true,
+  "T1.unchanged:decision_rule.K_old": true,
+  "T1.unchanged:stop_key": true,
+  "T1.unchanged:v_multiplier_capture": true,
+  "T1.unchanged:ii_central_and_allowance": true,
+  "T1.unchanged:iii_tail_depth_only": true,
+  "T1.unchanged:objective_convention": true,
+  "T1.unchanged:solves": true,
+  "T1.unchanged:stops.prefix": true,
+  "T1.unchanged:stops.harness_fault": true,
+  "T1.unchanged:stops.projection": true,
+  "T1.unchanged:decision_rule.operational.M1": true,
+  "T1.unchanged:decision_rule.operational.price_o1_o2": true,
+  "T1.unchanged:i_arms_instances_cap.arms": true,
+  "T1.unchanged:i_arms_instances_cap.configuration": true,
+  "T1.prediction_verbatim:C1": true,
+  "T1.prediction_verbatim:C2": true,
+  "T1.prediction_verbatim:C3": true,
+  "T1.prediction_verbatim:C4": true,
+  "T1.prediction_verbatim:C5": true,
+  "T1.prediction_verbatim:C7": true,
+  "T1.prediction_verbatim:C8": true,
+  "T1.prediction_verbatim:C10": true,
+  "T1.caps_140_320": true,
+  "T1.roots_new": true,
+  "T1.no_root_in_v3_dir": true,
+  "T1.c9_tolerance_1e-8": true,
+  "T1.sigterm_stop_declared": true,
+  "T1.harness_sha_current": true,
+  "T2.passes_on_spec": true,
+  "T2.neg_identifier_in_committed_artefact_named": true,
+  "T2.neg_existing_root_named": true,
+  "T2.neg_own_dir_as_predecessor_named": true,
+  "T3.check_exit_0": true,
+  "T3.required_quantities_all_held": true,
+  "T3.neg_missing_capture_path_refused_by_name": true,
+  "T4.exit_143": true,
+  "T4.record_written": true,
+  "T4.error_is_Terminated": true,
+  "T4.all_signals_recorded": true,
+  "T4.monitor_summary_in_record": true,
+  "T4.lock_absent_after": true,
+  "T4.guard_zero": true,
+  "T4.eval_key_equals_step4_main_A": true,
+  "T4.lock_released_by_launcher": true,
+  "T4.child_sigtermed_and_reaped": true,
+  "T4.parent_barrier_record": true,
+  "T4.child_not_alive": true,
+  "T5.exit_143": true,
+  "T5.record_written": true,
+  "T5.error_is_Terminated": true,
+  "T5.all_signals_recorded": true,
+  "T5.monitor_summary_in_record": true,
+  "T5.lock_absent_after": true,
+  "T5.guard_zero": true,
+  "T5.eval_key_equals_step4_main_A": true,
+  "T5.lock_released_by_launcher": true,
+  "T5.child_sigtermed_and_reaped": true,
+  "T5.parent_barrier_record": true,
+  "T5.child_not_alive": true,
+  "T6.exit_143": true,
+  "T6.record_written": true,
+  "T6.error_is_Terminated": true,
+  "T6.all_signals_recorded": true,
+  "T6.monitor_summary_in_record": true,
+  "T6.lock_absent_after": true,
+  "T6.guard_zero": true,
+  "T6.eval_key_equals_step4_main_A": true,
+  "T6.no_child_launched": true,
+  "T6.no_lock_taken": true,
+  "T6.monitor_not_started": true,
+  "T7.dryrun_v4_exit_0": true,
+  "T8.dryrun_v3_exit_0": true,
+  "T7.A.postdiag_D1_rows_bitwise": true,
+  "T7.A.2025|Winter.e_b_K_bitwise": true,
+  "T7.A.2025|Winter.e_b_last_10_bitwise": true,
+  "T7.A.2025|Winter.terminal_dPdQdV_omega_rms_bitwise": true,
+  "T7.A.S_b_matches_step4_to_1e-6_EUR": true,
+  "T7.A.R_eff_equals_step4_P3": true,
+  "T7.A.c9_capture_terminal_equals_derivation": true,
+  "T7.A.M1_adopted_held": true,
+  "T7.B.postdiag_D1_rows_bitwise": true,
+  "T7.B.2025|Summer.e_b_K_bitwise": true,
+  "T7.B.2025|Summer.e_b_last_10_bitwise": true,
+  "T7.B.2025|Summer.terminal_dPdQdV_omega_rms_bitwise": true,
+  "T7.B.2035|Summer.e_b_K_bitwise": true,
+  "T7.B.2035|Summer.e_b_last_10_bitwise": true,
+  "T7.B.2035|Summer.terminal_dPdQdV_omega_rms_bitwise": true,
+  "T7.B.S_b_matches_step4_to_1e-6_EUR": true,
+  "T7.B.c9_capture_terminal_equals_derivation": true,
+  "T7.B.M1_adopted_held": true,
+  "T7.C6_retired_in_v4": true,
+  "T7.guard_zero": true,
+  "T8.v3_and_v4_dry_runs_same_series": true,
+  "T8.v3_semantics_kept": true,
+  "T8.guard_zero": true,
+  "T9.A.eval_key_equals_step4_main_V1": true,
+  "T9.B.eval_key_equals_step4_main_V1": true,
+  "T10.off.nl_hashes_equal_v3": true,
+  "T10.off.interface_duals_per_cycle.jsonl_equal_v3": true,
+  "T10.off.s56_cycle_capture.jsonl_equal_v3": true,
+  "T10.off.diagnostics_hex_equal_v3": true,
+  "T10.on.nl_hashes_equal_v3": true,
+  "T10.on.interface_duals_per_cycle.jsonl_equal_v3": true,
+  "T10.on.s56_cycle_capture.jsonl_equal_v3": true,
+  "T10.on.diagnostics_hex_equal_v3": true,
+  "T10.v4_compare_holds": true,
+  "T11.v3_names": true,
+  "T11.v4_names": true,
+  "T11.draft_refused_without_allow_draft": true,
+  "T12.v3_basis_reproduced": true,
+  "T12.tail_depth_counts_constant": true,
+  "T12.cross_check_no_mismatch": true,
+  "T12.guard_zero": true,
+  "T13.foreign_lock_untouched": true,
+  "T13.own_lock_released": true,
+  "T15.sidecar_terminal_cycle_38": true,
+  "T15.counts_24_and_0": true,
+  "T15.capture_beside_absent_is_tolerated": true,
+  "T15.equal_count_per_side_held": true,
+  "T15.overall_not_held_with_B_absent": true,
+  "T15.C6_retired": true,
+  "T14.step4_calib_v1_unchanged": true
+ },
+ "detail": {
+  "T1.no_undeclared_change_vs_v3": [],
+  "T1.changed_paths_n": 226,
+  "T2.passes_on_spec": [],
+  "T2.neg_identifier_in_committed_artefact_named": [
+   "collision scan check tracked_artefacts failed: ['data/SRP1/Results/P515S56/step4_calib_v1/frozen_step4_calib_spec_v3_0b3a0989.json']",
+   "collision scan check file_names failed: ['data/SRP1/Results/P515S56/step4_calib_v1/campaign_s56s4calib_v3_calib_A']"
+  ],
+  "T2.neg_existing_root_named": [
+   "collision scan check root_absent:A failed: /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v1 exists"
+  ],
+  "T2.neg_own_dir_as_predecessor_named": [
+   "collision scan check main_dir_not_a_predecessor failed: data/SRP1/Results/P515S56/step4_calib_v2"
+  ],
+  "T2.scan": {
+   "own_main_dir_excluded": "data/SRP1/Results/P515S56/step4_calib_v2",
+   "identifiers": [
+    "s56s4calib_v4_calib_A",
+    "s56s4calib_v4_calib_B",
+    "step4_calib_v2",
+    "frozen_step4_calib_spec_v4_"
+   ],
+   "root_absent:A": true,
+   "root_absent:B": true,
+   "tracked_artefacts": true,
+   "file_names_naming_an_identifier_outside_own": [],
+   "file_names": true,
+   "main_dir_not_a_predecessor": true,
+   "searched": "tracked files under data/ (git grep -F, every file type) outside the run's own main dir; file and directory NAMES under data/SRP1/Results/P515S56 on disk (tracked or not) outside it; the campaign roots' existence. Not searched: contents of untracked files, other branches, .claude/worktrees/. The V-1 eval key is NOT an identifier: it equals step 4 main's by design (the prefix gate's premise); eval dirs live under the new roots"
+  },
+  "T3.check_exit_0": 0,
+  "T3.required_quantities_all_held": {
+   "A": {
+    "C9_inputs": true,
+    "e_b": true,
+    "interface_V_upper_multipliers": true,
+    "interface_dP_omega_rms": true,
+    "o1": true,
+    "o2": true,
+    "per_cycle_records": true,
+    "tail_depth_rule": true,
+    "terminal_step_to_threshold": true
+   },
+   "B": {
+    "C9_inputs": true,
+    "e_b": true,
+    "interface_V_upper_multipliers": true,
+    "interface_dP_omega_rms": true,
+    "o1": true,
+    "o2": true,
+    "per_cycle_records": true,
+    "tail_depth_rule": true,
+    "terminal_step_to_threshold": true
+   }
+  },
+  "T3.neg_missing_capture_path_refused_by_name": [
+   "required quantity o2: capture-path check(s) ['post_hoc_capture_paths.no_such_check'] do not hold"
+  ],
+  "T4.record": {
+   "error": {
+    "error": "Terminated: SIGTERM received at 2026-11-26T22:31:41.288725+00:00",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 450, in execute_campaign\n    records = H.evaluate([label_of()], ctx)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s44_campaign_harness.py\", line 4370, in evaluate\n    time.sleep(POLL_S)\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 407, in _handle\n    raise Terminated(f'SIGTERM received at {self.received[-1][\"utc\"]}')\nTerminated: SIGTERM received at 2026-11-26T22:31:41.288725+00:00\n"
+   },
+   "sigterm": {
+    "installed": true,
+    "received": [
+     {
+      "utc": "2026-11-26T22:31:41.288725+00:00",
+      "armed": true
+     }
+    ],
+    "n_received": 1,
+    "raised_utc": "2026-11-26T22:31:41.288803+00:00"
+   },
+   "lock_released": true,
+   "lock_file_present_after_release": false,
+   "monitor_started": true,
+   "eval_key_equals_step4_main_v1": true,
+   "guard": {
+    "label": "P5.15 S56 step 4 calibration launcher (this process never solves)",
+    "counts": {
+     "permitted_solve": 0,
+     "permitted_exec": 0,
+     "blocked_solve": 0,
+     "blocked_exec": 0
+    },
+    "verify_failures": []
+   },
+   "results": [
+    {
+     "arm": "V1",
+     "status": null,
+     "cycles_run": null,
+     "exit_code": null,
+     "wall_s_parent_view": null,
+     "solve_profile": null,
+     "peak_rss": null,
+     "eval_dir": null
+    }
+   ]
+  },
+  "T4.run": {
+   "ready": true,
+   "child_pid": 3872,
+   "waited_s": 1.0206847190856934,
+   "exit_code": 143
+  },
+  "T4.exit_143": 143,
+  "T4.error_is_Terminated": {
+   "error": "Terminated: SIGTERM received at 2026-11-26T22:31:41.288725+00:00",
+   "traceback": "Traceback (most recent call last):\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 450, in execute_campaign\n    records = H.evaluate([label_of()], ctx)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s44_campaign_harness.py\", line 4370, in evaluate\n    time.sleep(POLL_S)\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 407, in _handle\n    raise Terminated(f'SIGTERM received at {self.received[-1][\"utc\"]}')\nTerminated: SIGTERM received at 2026-11-26T22:31:41.288725+00:00\n"
+  },
+  "T4.all_signals_recorded": {
+   "installed": true,
+   "received": [
+    {
+     "utc": "2026-11-26T22:31:41.288725+00:00",
+     "armed": true
+    }
+   ],
+   "n_received": 1,
+   "raised_utc": "2026-11-26T22:31:41.288803+00:00"
+  },
+  "T4.child_sigtermed_and_reaped": "-15",
+  "T5.record": {
+   "error": {
+    "error": "Terminated: SIGTERM received at 2026-11-26T22:31:48.573025+00:00",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 450, in execute_campaign\n    records = H.evaluate([label_of()], ctx)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s44_campaign_harness.py\", line 4370, in evaluate\n    time.sleep(POLL_S)\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 407, in _handle\n    raise Terminated(f'SIGTERM received at {self.received[-1][\"utc\"]}')\nTerminated: SIGTERM received at 2026-11-26T22:31:48.573025+00:00\n"
+   },
+   "sigterm": {
+    "installed": true,
+    "received": [
+     {
+      "utc": "2026-11-26T22:31:48.573025+00:00",
+      "armed": true
+     },
+     {
+      "utc": "2026-11-26T22:31:48.883294+00:00",
+      "armed": false
+     }
+    ],
+    "n_received": 2,
+    "raised_utc": "2026-11-26T22:31:48.573085+00:00"
+   },
+   "lock_released": true,
+   "lock_file_present_after_release": false,
+   "monitor_started": true,
+   "eval_key_equals_step4_main_v1": true,
+   "guard": {
+    "label": "P5.15 S56 step 4 calibration launcher (this process never solves)",
+    "counts": {
+     "permitted_solve": 0,
+     "permitted_exec": 0,
+     "blocked_solve": 0,
+     "blocked_exec": 0
+    },
+    "verify_failures": []
+   },
+   "results": [
+    {
+     "arm": "V1",
+     "status": null,
+     "cycles_run": null,
+     "exit_code": null,
+     "wall_s_parent_view": null,
+     "solve_profile": null,
+     "peak_rss": null,
+     "eval_dir": null
+    }
+   ]
+  },
+  "T5.run": {
+   "ready": true,
+   "child_pid": 3901,
+   "waited_s": 1.0204088687896729,
+   "exit_code": 143
+  },
+  "T5.exit_143": 143,
+  "T5.error_is_Terminated": {
+   "error": "Terminated: SIGTERM received at 2026-11-26T22:31:48.573025+00:00",
+   "traceback": "Traceback (most recent call last):\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 450, in execute_campaign\n    records = H.evaluate([label_of()], ctx)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s44_campaign_harness.py\", line 4370, in evaluate\n    time.sleep(POLL_S)\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 407, in _handle\n    raise Terminated(f'SIGTERM received at {self.received[-1][\"utc\"]}')\nTerminated: SIGTERM received at 2026-11-26T22:31:48.573025+00:00\n"
+  },
+  "T5.all_signals_recorded": {
+   "installed": true,
+   "received": [
+    {
+     "utc": "2026-11-26T22:31:48.573025+00:00",
+     "armed": true
+    },
+    {
+     "utc": "2026-11-26T22:31:48.883294+00:00",
+     "armed": false
+    }
+   ],
+   "n_received": 2,
+   "raised_utc": "2026-11-26T22:31:48.573085+00:00"
+  },
+  "T5.child_sigtermed_and_reaped": "-15",
+  "T6.record": {
+   "error": {
+    "error": "Terminated: SIGTERM received before the launch, at 2026-11-26T22:31:55.866489+00:00",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 444, in execute_campaign\n    handler.arm()\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 412, in arm\n    raise Terminated(f'SIGTERM received before the launch, at {self.received[0][\"utc\"]}')\nTerminated: SIGTERM received before the launch, at 2026-11-26T22:31:55.866489+00:00\n"
+   },
+   "sigterm": {
+    "installed": true,
+    "received": [
+     {
+      "utc": "2026-11-26T22:31:55.866489+00:00",
+      "armed": false
+     }
+    ],
+    "n_received": 1,
+    "raised_utc": "2026-11-26T22:32:24.856451+00:00"
+   },
+   "lock_released": false,
+   "lock_file_present_after_release": false,
+   "monitor_started": false,
+   "eval_key_equals_step4_main_v1": true,
+   "guard": {
+    "label": "P5.15 S56 step 4 calibration launcher (this process never solves)",
+    "counts": {
+     "permitted_solve": 0,
+     "permitted_exec": 0,
+     "blocked_solve": 0,
+     "blocked_exec": 0
+    },
+    "verify_failures": []
+   },
+   "results": [
+    {
+     "arm": "V1",
+     "status": null,
+     "cycles_run": null,
+     "exit_code": null,
+     "wall_s_parent_view": null,
+     "solve_profile": null,
+     "peak_rss": null,
+     "eval_dir": null
+    }
+   ]
+  },
+  "T6.run": {
+   "ready": true,
+   "child_pid": null,
+   "waited_s": 1.0201480388641357,
+   "exit_code": 143
+  },
+  "T6.exit_143": 143,
+  "T6.error_is_Terminated": {
+   "error": "Terminated: SIGTERM received before the launch, at 2026-11-26T22:31:55.866489+00:00",
+   "traceback": "Traceback (most recent call last):\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 444, in execute_campaign\n    handler.arm()\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_step4_calib.py\", line 412, in arm\n    raise Terminated(f'SIGTERM received before the launch, at {self.received[0][\"utc\"]}')\nTerminated: SIGTERM received before the launch, at 2026-11-26T22:31:55.866489+00:00\n"
+  },
+  "T6.all_signals_recorded": {
+   "installed": true,
+   "received": [
+    {
+     "utc": "2026-11-26T22:31:55.866489+00:00",
+     "armed": false
+    }
+   ],
+   "n_received": 1,
+   "raised_utc": "2026-11-26T22:32:24.856451+00:00"
+  },
+  "T6.no_child_launched": [],
+  "T7.dryrun_v4_exit_0": 0,
+  "T8.dryrun_v3_exit_0": 0,
+  "T7.A.postdiag_D1_rows_bitwise": [],
+  "T7.A.2025|Winter.e_b_K_bitwise": [
+   -1129.855402290821,
+   -1129.855402290821
+  ],
+  "T7.A.2025|Winter.terminal_dPdQdV_omega_rms_bitwise": [
+   0.0009376924807470735,
+   0.0009376924807470735
+  ],
+  "T7.A.S_b": {
+   "dry_run_on_e_b": 339.10935618726035,
+   "step4_on_Q_b": 339.1093561947346,
+   "abs_diff": 7.474227459169924e-09
+  },
+  "T7.A.S_b_matches_step4_to_1e-6_EUR": {
+   "dry_run_on_e_b": 339.10935618726035,
+   "step4_on_Q_b": 339.1093561947346,
+   "abs_diff": 7.474227459169924e-09
+  },
+  "T7.A.R_eff_equals_step4_P3": [
+   49416.591268041135,
+   49416.591268041135
+  ],
+  "T7.A.c9_capture_terminal_equals_derivation": [
+   {
+    "cycle": 46,
+    "tail_depth": true,
+    "tso": {
+     "n_at_limit": 24,
+     "n_entries": 648,
+     "fraction": 0.037037037037037035,
+     "min_margin_pu": 3.0106384052430712e-09
+    },
+    "dso": {
+     "n_at_limit": 0,
+     "n_entries": 648,
+     "fraction": 0.0,
+     "min_margin_pu": 1.9832552111687107e-07
+    }
+   },
+   {
+    "tso": 24,
+    "dso": 0
+   }
+  ],
+  "T7.A.M1_adopted_held": {
+   "i_ratio": 0.10416147397736394,
+   "ii_ratio": 0.005628147519520966,
+   "dso_ratio": 7.275957614183426e-06
+  },
+  "T7.A.M1_worst_ratio": {
+   "i_ratio": 0.10416147397736394,
+   "ii_ratio": 0.005628147519520966,
+   "dso_ratio": 7.275957614183426e-06
+  },
+  "T7.B.postdiag_D1_rows_bitwise": [],
+  "T7.B.2025|Summer.e_b_K_bitwise": [
+   340.9603289812803,
+   340.9603289812803
+  ],
+  "T7.B.2025|Summer.terminal_dPdQdV_omega_rms_bitwise": [
+   0.0005430752871179568,
+   0.0005430752871179568
+  ],
+  "T7.B.2035|Summer.e_b_K_bitwise": [
+   110.13055440038443,
+   110.13055440038443
+  ],
+  "T7.B.2035|Summer.terminal_dPdQdV_omega_rms_bitwise": [
+   0.0005431695467224997,
+   0.0005431695467224997
+  ],
+  "T7.B.S_b": {
+   "dry_run_on_e_b": 439.28318375349045,
+   "step4_on_Q_b": 439.28318375349045,
+   "abs_diff": 0.0
+  },
+  "T7.B.S_b_matches_step4_to_1e-6_EUR": {
+   "dry_run_on_e_b": 439.28318375349045,
+   "step4_on_Q_b": 439.28318375349045,
+   "abs_diff": 0.0
+  },
+  "T7.B.R_eff": {
+   "dry_run_min_k_ge_107": 5871.640552759836,
+   "step4_P3_min_tail": 5871.640552759836
+  },
+  "T7.B.c9_capture_terminal_equals_derivation": [
+   {
+    "cycle": 107,
+    "tail_depth": true,
+    "tso": {
+     "n_at_limit": 24,
+     "n_entries": 1296,
+     "fraction": 0.018518518518518517,
+     "min_margin_pu": 8.425124597977174e-09
+    },
+    "dso": {
+     "n_at_limit": 0,
+     "n_entries": 1296,
+     "fraction": 0.0,
+     "min_margin_pu": 2.079647580810473e-07
+    }
+   },
+   {
+    "tso": 24,
+    "dso": 0
+   }
+  ],
+  "T7.B.M1_adopted_held": {
+   "i_ratio": 0.11383632697967853,
+   "ii_ratio": 0.005978047005129585,
+   "dso_ratio": 0.0002920534364752693
+  },
+  "T7.B.M1_worst_ratio": {
+   "i_ratio": 0.11383632697967853,
+   "ii_ratio": 0.005978047005129585,
+   "dso_ratio": 0.0002920534364752693
+  },
+  "T9.A.eval_key_equals_step4_main_V1": {
+   "eval_key": "a918ba210411acece96b1c22bb4f948e603d3a77c789c454ca306d895e9913eb",
+   "step4_main_v1": "a918ba210411acece96b1c22bb4f948e603d3a77c789c454ca306d895e9913eb"
+  },
+  "T9.B.eval_key_equals_step4_main_V1": {
+   "eval_key": "917aa06e2a2e1b5574004b2be26037d1274973541a2bd34bac888e7f7f4f5e13",
+   "step4_main_v1": "917aa06e2a2e1b5574004b2be26037d1274973541a2bd34bac888e7f7f4f5e13"
+  },
+  "T9": {
+   "A": {
+    "eval_key": "a918ba210411acece96b1c22bb4f948e603d3a77c789c454ca306d895e9913eb",
+    "step4_main_v1": "a918ba210411acece96b1c22bb4f948e603d3a77c789c454ca306d895e9913eb"
+   },
+   "B": {
+    "eval_key": "917aa06e2a2e1b5574004b2be26037d1274973541a2bd34bac888e7f7f4f5e13",
+    "step4_main_v1": "917aa06e2a2e1b5574004b2be26037d1274973541a2bd34bac888e7f7f4f5e13"
+   }
+  },
+  "T10": {
+   "off": {
+    "harness_v3": "c5c47707",
+    "harness_v4": "05a9838c",
+    "n_nl": 12
+   },
+   "on": {
+    "harness_v3": "c5c47707",
+    "harness_v4": "05a9838c",
+    "n_nl": 12
+   }
+  },
+  "T12.v3_basis_reproduced": {
+   "A_tso_186_of_648": true,
+   "A_dso_116_of_648": true,
+   "B_tso_253_of_1296": true,
+   "B_dso_179_of_1296": true
+  },
+  "T12": {
+   "reference": {
+    "A": {
+     "tso": 24,
+     "dso": 0
+    },
+    "B": {
+     "tso": 24,
+     "dso": 0
+    }
+   },
+   "tail_min_margin": {
+    "A": {
+     "tso": 3.0106384052430712e-09,
+     "dso": 1.9832552111687107e-07
+    },
+    "B": {
+     "tso": 8.424902775416854e-09,
+     "dso": 2.079647580810473e-07
+    }
+   },
+   "max_abs_v_diff_pu": {
+    "tso": 9.535700895568766e-09,
+    "dso": 2.7549197367804368e-08
+   }
+  },
+  "T15": {
+   "terminal_cycle": 38,
+   "C9": {
+    "A|tso": {
+     "cycle": 38,
+     "n_at_limit": 24,
+     "n_entries": 648,
+     "fraction": 0.037037037037037035,
+     "terminal_cycle_tail_depth": true,
+     "beside_capture": null,
+     "beside_v3_fraction_1e-6": 0.2808641975308642,
+     "beside_m_at_limit_min": 3.9388657381557626,
+     "beside_m_other_max": 2.6536012876682213,
+     "beside_m_times_margin_median": 8.198401389758399e-08,
+     "reference_n_at_limit": 24,
+     "held": true
+    },
+    "A|dso": {
+     "cycle": 38,
+     "n_at_limit": 0,
+     "n_entries": 648,
+     "fraction": 0.0,
+     "terminal_cycle_tail_depth": true,
+     "beside_capture": null,
+     "beside_v3_fraction_1e-6": 0.1867283950617284,
+     "beside_m_at_limit_min": null,
+     "beside_m_other_max": 1.8449241968789494,
+     "beside_m_times_margin_median": 3.9385351329921755e-07,
+     "reference_n_at_limit": 0,
+     "held": true
+    }
+   },
+   "C9_held": false,
+   "kind": "equal_count"
+  },
+  "T15.counts_24_and_0": {
+   "A|tso": {
+    "cycle": 38,
+    "n_at_limit": 24,
+    "n_entries": 648,
+    "fraction": 0.037037037037037035,
+    "terminal_cycle_tail_depth": true,
+    "beside_capture": null,
+    "beside_v3_fraction_1e-6": 0.2808641975308642,
+    "beside_m_at_limit_min": 3.9388657381557626,
+    "beside_m_other_max": 2.6536012876682213,
+    "beside_m_times_margin_median": 8.198401389758399e-08,
+    "reference_n_at_limit": 24,
+    "held": true
+   },
+   "A|dso": {
+    "cycle": 38,
+    "n_at_limit": 0,
+    "n_entries": 648,
+    "fraction": 0.0,
+    "terminal_cycle_tail_depth": true,
+    "beside_capture": null,
+    "beside_v3_fraction_1e-6": 0.1867283950617284,
+    "beside_m_at_limit_min": null,
+    "beside_m_other_max": 1.8449241968789494,
+    "beside_m_times_margin_median": 3.9385351329921755e-07,
+    "reference_n_at_limit": 0,
+    "held": true
+   }
+  },
+  "T15.equal_count_per_side_held": {
+   "A|tso": {
+    "cycle": 38,
+    "n_at_limit": 24,
+    "n_entries": 648,
+    "fraction": 0.037037037037037035,
+    "terminal_cycle_tail_depth": true,
+    "beside_capture": null,
+    "beside_v3_fraction_1e-6": 0.2808641975308642,
+    "beside_m_at_limit_min": 3.9388657381557626,
+    "beside_m_other_max": 2.6536012876682213,
+    "beside_m_times_margin_median": 8.198401389758399e-08,
+    "reference_n_at_limit": 24,
+    "held": true
+   },
+   "A|dso": {
+    "cycle": 38,
+    "n_at_limit": 0,
+    "n_entries": 648,
+    "fraction": 0.0,
+    "terminal_cycle_tail_depth": true,
+    "beside_capture": null,
+    "beside_v3_fraction_1e-6": 0.1867283950617284,
+    "beside_m_at_limit_min": null,
+    "beside_m_other_max": 1.8449241968789494,
+    "beside_m_times_margin_median": 3.9385351329921755e-07,
+    "reference_n_at_limit": 0,
+    "held": true
+   }
+  },
+  "T14.step4_calib_v1_unchanged": []
+ },
+ "n_checks": 128,
+ "n_passed": 128,
+ "failed": [],
+ "guard": {
+  "counts": {
+   "permitted_solve": 0,
+   "permitted_exec": 0,
+   "blocked_solve": 0,
+   "blocked_exec": 0
+  },
+  "verify_failures": []
+ },
+ "utc_end": "2026-11-26T22:32:27.871318+00:00"
+}

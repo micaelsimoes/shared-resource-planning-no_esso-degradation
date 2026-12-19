@@ -1,0 +1,28 @@
+--- W-v9e_candidateB/SRP1_supplement_v9_draft2_057a6c87.zip/README.md
++++ v9_draft2/SRP1_supplement_v9_draft2_9017fb56.zip/README.md
+@@ -450,11 +450,11 @@
+ 
+ ### `S8_pairwise_comparisons.csv`
+ 
+-Section S8 (Investment Comparisons and Numerical Assessment); shown in: Tables S12, S17. Every difference reported in the paper, in order of first appearance: operands, value from the records, resolution terms and class. 100 rows, 20 columns.
+-
+-| column | unit | definition |
+-|---|---|---|
+-| `no` |  | comparison number (D1, D2, ...), in order of first appearance in the paper |
++Section S8 (Investment Comparisons and Numerical Assessment); shown in: Tables S12, S17. Every difference reported in the paper: operands, value from the records, resolution terms and class; numbered as in Supplement v8 (D1, D2, ...); the order follows v8, not the order of first appearance in the revised article. 100 rows, 20 columns.
++
++| column | unit | definition |
++|---|---|---|
++| `no` |  | comparison number, numbered as in Supplement v8 (D1, D2, ...); the order follows v8, not the order of first appearance in the revised article |
+ | `v7_no` |  | number of the same comparison in the previous version of this table (new: added in this version) |
+ | `comparison` |  | what is compared (first minus second) |
+ | `model` |  | model of the evaluations |
+@@ -516,7 +516,7 @@
+ | `difference_eur` | EUR | first less second, EUR |
+ | `relative_to_no_aging_operating_savings_pct` | % | difference as % of the operating savings without aging (the reference of the paper) |
+ | `V_pair_eur` | EUR | numerical variation V of the pair, EUR (nu of F = I + Q - C_Salvage for every evaluation, including those re-optimized without the credit: the convention of the classifier of record) |
+-| `class` |  | resolved: \|difference\| >= R + 3 kEUR with V <= R/4 and the evaluation limits met; else not significant |
++| `class` |  | resolved: \|difference\| > R + 3 kEUR (i.e. outside the inclusive reporting margin) with V <= R/4 and the evaluation limits met; else not significant |
+ 
+ ### `S9_displaced_flexibility.csv`
+ 

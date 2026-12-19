@@ -1,0 +1,130 @@
+\section{Distribution networks}
+\label{sec:supp-s3}
+
+The three ADNs, connected to TN nodes 5, 7 and 9, are based on the IEEE 33-bus system and share its topology, line data and loads. They differ in their RES generators (Table~\ref{tab:supp-adn-res-generators}) and in the rating of the interface transformer, 200, 100, 150~MVA, respectively. Bus, branch and interface data are provided as CSV files.
+
+\begin{table}[htbp]
+\centering
+\caption{RES generators of the ADNs and installed capacity in each representative year.}
+\label{tab:supp-adn-res-generators}
+\begin{tabular}{lcclrrr}
+\toprule
+ADN at TN & Generator & Bus & Type & \multicolumn{3}{c}{Installed capacity, [MW]} \\
+\cmidrule(lr){5-7}
+& & & & 2025 & 2030 & 2035 \\
+\midrule
+Node~5 & 2 & 6 & Wind & 40 & 50 & 50 \\
+ & 3 & 23 & Solar PV & 15 & 25 & 25 \\
+ & 4 & 25 & Solar PV & 20 & 20 & 30 \\
+ & 5 & 18 & Solar PV & 8 & 15 & 35 \\
+\midrule
+Node~7 & 2 & 6 & Wind & 40 & 50 & 50 \\
+ & 3 & 23 & Wind & 40 & 40 & 40 \\
+ & 4 & 25 & Solar PV & 10 & 20 & 20 \\
+ & 5 & 18 & Solar PV & 10 & 10 & 30 \\
+\midrule
+Node~9 & 2 & 6 & Wind & 20 & 50 & 50 \\
+ & 3 & 25 & Solar PV & 30 & 30 & 30 \\
+ & 4 & 23 & Solar PV & 30 & 30 & 50 \\
+ & 5 & 18 & Solar PV & 30 & 30 & 40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every ADN bus except bus~1 supplies a flexible load. The active demand of a load consists of a static part and a flexible part. The static part is the base active load of the bus multiplied by an hourly profile; the reactive demand is obtained in the same way from the base reactive load. The flexible part, and the upward and downward flexibility limits of the load, are the ADN-level flexible-load profile and flexibility limits multiplied by the flexible-load ratio of the load (Table~\ref{tab:supp-adn-loads}). The static and reactive parts grow by 1.25\% per year and the flexible part and the flexibility limits by 3.00\% per year from 2025. Reactive-power flexibility is not offered: its limits are set to $10^{-5}$~p.u.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Flexible loads of the ADNs (identical in the three ADNs): bus and flexible-load ratio.}
+\label{tab:supp-adn-loads}
+\begin{tabular}{ccr c ccr c ccr}
+\toprule
+Load & Bus & FL ratio & & Load & Bus & FL ratio & & Load & Bus & FL ratio \\
+ &  & [\%] & &  &  & [\%] & &  &  & [\%] \\
+\cmidrule(lr){1-3} \cmidrule(lr){5-7} \cmidrule(lr){9-11}
+1 & 2 & 2.69 &  & 12 & 13 & 1.62 &  & 23 & 24 & 11.31 \\
+2 & 3 & 2.42 &  & 13 & 14 & 3.23 &  & 24 & 25 & 11.31 \\
+3 & 4 & 3.23 &  & 14 & 15 & 1.62 &  & 25 & 26 & 1.62 \\
+4 & 5 & 1.62 &  & 15 & 16 & 1.62 &  & 26 & 27 & 1.62 \\
+5 & 6 & 1.62 &  & 16 & 17 & 1.62 &  & 27 & 28 & 1.62 \\
+6 & 7 & 5.38 &  & 17 & 18 & 2.42 &  & 28 & 29 & 3.23 \\
+7 & 8 & 5.38 &  & 18 & 19 & 2.42 &  & 29 & 30 & 5.38 \\
+8 & 9 & 1.62 &  & 19 & 20 & 2.42 &  & 30 & 31 & 4.04 \\
+9 & 10 & 1.62 &  & 20 & 21 & 2.42 &  & 31 & 32 & 5.65 \\
+10 & 11 & 1.21 &  & 21 & 22 & 2.42 &  & 32 & 33 & 1.62 \\
+11 & 12 & 1.62 &  & 22 & 23 & 2.42 &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The data provide three base profiles per season for the hourly load multipliers of every load, for the ADN-level flexible-load profile and flexibility limits, and for the available RES generation per unit of installed capacity. Operation scenarios are generated with a Gaussian copula with kernel-density marginals (bandwidth factor 0.10, 100 sampled profiles, min--max normalization): jointly for the active and reactive multipliers of each load and season, jointly for the flexible-load profile and the two flexibility limits, and for each RES technology and season as in the TN. The copula of the flexible-load profile and limits is fitted to the base profiles of all four seasons together. For each representative year and day, every load and generator draws its own three profiles. The three operation scenarios have probability 1/3 each and are drawn independently of those of the TN and the other ADNs. The expected profiles are the probability-weighted means for each representative year, day and hour.
+
+Figures~\ref{fig:supp-adn5-res}--\ref{fig:supp-adn9-flexibility} show the 2025 profiles of the three ADNs, summed over generators or loads. The base profiles, base loads, and the scenario and expected profiles of every generator and load in all representative years are provided as CSV files.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S3_adn5_res_2025.pdf}
+\caption{ADN at TN node~5: available wind and solar PV generation, 2025, summed over generators. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-adn5-res}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S3_adn5_demand_2025.pdf}
+\caption{ADN at TN node~5: total active and reactive demand of the 32 flexible loads, 2025. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-adn5-demand}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S3_adn5_flexibility_2025.pdf}
+\caption{ADN at TN node~5: total upward and downward flexibility limits of the 32 flexible loads, 2025; downward limits are shown as negative values. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-adn5-flexibility}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S3_adn7_res_2025.pdf}
+\caption{ADN at TN node~7: available wind and solar PV generation, 2025, summed over generators. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-adn7-res}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S3_adn7_demand_2025.pdf}
+\caption{ADN at TN node~7: total active and reactive demand of the 32 flexible loads, 2025. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-adn7-demand}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S3_adn7_flexibility_2025.pdf}
+\caption{ADN at TN node~7: total upward and downward flexibility limits of the 32 flexible loads, 2025; downward limits are shown as negative values. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-adn7-flexibility}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S3_adn9_res_2025.pdf}
+\caption{ADN at TN node~9: available wind and solar PV generation, 2025, summed over generators. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-adn9-res}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S3_adn9_demand_2025.pdf}
+\caption{ADN at TN node~9: total active and reactive demand of the 32 flexible loads, 2025. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-adn9-demand}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S3_adn9_flexibility_2025.pdf}
+\caption{ADN at TN node~9: total upward and downward flexibility limits of the 32 flexible loads, 2025; downward limits are shown as negative values. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-adn9-flexibility}
+\end{figure}
+
+\clearpage
+

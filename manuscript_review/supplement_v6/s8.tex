@@ -1,0 +1,102 @@
+\section{Pairwise comparisons}
+\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+\label{sec:supp-pairs}
+
+This section lists every difference reported in the paper, in order of first appearance, with its operands (rows of Table~\ref{tab:supp-record-costs}, E-numbers, or the benchmark of Section~\ref{sec:supp-benchmark}), its value from the records, the numerical variation $V(\boldsymbol{x},\boldsymbol{x}^{\prime})$ of the pair or the terms available, and its class. Differences between plans are $\Delta F$ of the first minus the second. Classes follow the paper: improvement ($\Delta F \le -R$), worse ($\Delta F \ge R$), indistinguishable ($|\Delta F| < R$), unresolved (within 3~k\euro{} of $R$, or a comparison criterion not met); ``not established (fixed operation)'' marks a positive fixed-operation value that re-optimization can only reduce. Under the scenario set the class uses $|\Delta F| \ge R$ and the stability term ($\nu$ sum $\le R/4$) only. Components, shares, utilization, extrapolation checks and comparisons with the centralized solution are listed for completeness and are not classified (---). For the coordination benchmark the terms are the range of the static arrangement across its three solver starts (starts), the reproducibility band of the coordinated cost (repr.) and, for the coordinated arrangement with the NRF prohibition, the settling ranges of the two coordinated evaluations and the resulting resolution threshold (three times the larger range).
+
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{3.25cm}r>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\caption{Pairwise comparisons reported in the paper. $\Delta F$ in k\euro{} of total discounted planning cost (2\,\%), $F = I + Q - C^{\text{Salvage}}$, unless the comparison states another quantity (\% or GWh). $V = \nu(\boldsymbol{x}) + \nu(\boldsymbol{x}^{\prime}) + |\Pi(\boldsymbol{x}) - \Pi(\boldsymbol{x}^{\prime})| + G(\boldsymbol{x}) + G(\boldsymbol{x}^{\prime})$; acceptance requires $V \le R/4$ and $A(\boldsymbol{x}) + A(\boldsymbol{x}^{\prime}) \le R/2$. $R = 10\,000$~\euro{}; differences within about 3~k\euro{} of $R$ are reported as unresolved.}\label{tab:supp-pairs}\\
+\toprule
+No. & Comparison & $\Delta$ (k\euro{}) & $V$ or terms (\euro{}) & Class & Where in the paper \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\emph{(continued)}}\\
+\toprule
+No. & Comparison & $\Delta$ (k\euro{}) & $V$ or terms (\euro{}) & Class & Where in the paper \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+D1 & Reduction of the selected plan: scenario set vs expected profiles (\% smaller) \emph{[(E66 $-$ E64) vs (E23 $-$ E14), within each model]} & 10.6\,\% & --- & --- & Abstract; Highlights; Evaluation Under Operational Uncertainty; Conclusions \\
+D2 & Value: No aging $-$ Cycling and calendar aging, reference investment, 2$\times$ \emph{[value(E22) $-$ value(E17) = F(E17) $-$ F(E22)]} & $+$89.9 (20.9\,\%) & $V$ = 94.4 & resolved & Effect of Battery Degradation; Abstract; Highlights; Conclusions \\
+D3 & Selected plan $-$ no storage, scenario set, 2$\times$ \emph{[E66 $-$ E64]} & $-$163.0 & $\Sigma\nu$ 1\,905.8 & improvement & Abstract; Evaluation Under Operational Uncertainty; Evaluation Under Operational Uncertainty (table) \\
+D4 & Price-taker NRF (lowest start) $-$ coordinated \emph{[coordination benchmark, cost per start]} & $+$90\,896.6 & starts 0.004; repr. 71\,926 & --- & Value of Coordination; Value of Coordination (table) \\
+D5 & Price-taker NRF $-$ coordinated, \% of the price-taker cost \emph{[difference / price-taker cost]} & 12.2\,\% & --- & --- & Value of Coordination; Conclusions \\
+D6 & TN part of the price-taker NRF $-$ coordinated difference (TSO model) \emph{[coordination benchmark by network]} & $+$70\,166.6 (77.2\,\%) & --- & --- & Value of Coordination \\
+D7 & DN part of the price-taker NRF $-$ coordinated difference (DSO models) \emph{[coordination benchmark by network]} & $+$20\,730.0 (22.8\,\%) & --- & --- & Value of Coordination \\
+D8 & Curtailed renewable energy, price-taker NRF (lowest start) $-$ coordinated (GWh) \emph{[coordination benchmark, curtailment]} & 807.6~GWh & --- & --- & Value of Coordination \\
+D9 & Coordinated with no DN-to-TN flow $-$ coordinated \emph{[coordination benchmark, cost per start]} & $+$20.5 & ranges 4\,155, 4\,209; threshold 12\,628 & --- & Value of Coordination \\
+D10 & Price-taker NRF: highest $-$ lowest cost across the three solver starts \emph{[coordination benchmark, cost per start]} & 0.00 & --- & --- & Value of Coordination (table) \\
+D11 & Price-taker NRF $-$ coordinated, \% of the coordinated cost \emph{[difference / coordinated cost]} & 13.9\,\% & --- & --- & Value of Coordination (table) \\
+D12 & Passive NRF: highest $-$ lowest cost across the three solver starts \emph{[coordination benchmark, cost per start]} & 25.8 & --- & --- & Value of Coordination (table) \\
+D13 & Passive NRF (lowest start) $-$ coordinated \emph{[coordination benchmark, cost per start]} & $+$241\,176.2 & starts 25\,805; repr. 71\,926 & --- & Value of Coordination (table) \\
+D14 & Passive NRF $-$ coordinated, \% of the coordinated cost \emph{[difference / coordinated cost]} & 36.9\,\% & --- & --- & Value of Coordination (table) \\
+D15 & 0.25 MVA/0.5 MWh at node 9 in 2030 $-$ no storage, 1$\times$ (closest neighbor) \emph{[E7 $-$ E1]} & $+$44.2 & $V$ = 105.2 & worse & Flexibility Prices and Selected Plan \\
+D16 & 0.25 MVA/0.5 MWh at node 5 in 2030 $-$ no storage, 1$\times$ (closest neighbor) \emph{[E4 $-$ E1]} & $+$38.6 & $V$ = 112.7 & worse & Flexibility Prices and Selected Plan \\
+D17 & 0.25 MVA/0.5 MWh at node 7 in 2030 $-$ no storage, 1$\times$ (closest neighbor) \emph{[E6 $-$ E1]} & $+$47.9 & $V$ = 24.2 & worse & Flexibility Prices and Selected Plan \\
+D18 & 0.25 MVA/1 MWh at node 5 in 2030 $-$ no storage, 1$\times$ (closest neighbor) \emph{[E5 $-$ E1]} & $+$56.5 & $V$ = 142.8 & worse & Flexibility Prices and Selected Plan \\
+D19 & 0.25 MVA/1 MWh at node 9 in 2030 $-$ no storage, 1$\times$ (closest neighbor) \emph{[E8 $-$ E1]} & $+$60.8 & $V$ = 63.0 & worse & Flexibility Prices and Selected Plan \\
+D20 & Reference investment $-$ no storage, 1$\times$ \emph{[E2 $-$ E1]} & $+$78.7 & $V$ = 54.9 & worse & Flexibility Prices and Selected Plan; Flexibility Prices and Selected Plan (table) \\
+D21 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 2$\times$ \emph{[E23 $-$ E14]} & $-$182.4 & $V$ = 469.4 & improvement & Flexibility Prices and Selected Plan (table); Flexibility Prices and Selected Plan; Terminal Value and Discount Rate (table); Evaluation Under Operational Uncertainty (table) \\
+D22 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 3$\times$ \emph{[E61 $-$ E59]} & $-$408.4 & $V$ = 597.4 & improvement & Flexibility Prices and Selected Plan (table); Flexibility Prices and Selected Plan \\
+D23 & 1 MVA/4 MWh at node 5 in 2030: observed dF at 3$\times$ $-$ straight line through 1.5$\times$ and 2$\times$ \emph{[E61, E23, E11 (each against no storage)]} & 238.0 & --- & --- & Flexibility Prices and Selected Plan \\
+D24 & 1.25 MVA/4 MWh at node 5 in 2030: observed dF at 3$\times$ $-$ straight line through 1.5$\times$ and 2$\times$ \emph{[E62, E24, E12 (each against no storage)]} & 255.0 & --- & --- & Flexibility Prices and Selected Plan \\
+D25 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ no storage, 1.5$\times$ \emph{[E10 $-$ E9]} & $+$36.6 & $V$ = 54.4 & worse & Flexibility Prices and Selected Plan (table) \\
+D26 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ no storage, 2$\times$ \emph{[E17 $-$ E14]} & $-$21.9 & $V$ = 48.6 & improvement & Flexibility Prices and Selected Plan (table); Effect of Battery Degradation; Effect of Battery Degradation (table); Terminal Value and Discount Rate (table); Evaluation Under Operational Uncertainty (table) \\
+D27 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ no storage, 3$\times$ \emph{[E60 $-$ E59]} & $-$83.3 & $V$ = 240.0 & improvement & Flexibility Prices and Selected Plan (table) \\
+D28 & 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1.5$\times$ \emph{[E11 $-$ E9]} & $+$49.6 & $V$ = 399.7 & worse & Flexibility Prices and Selected Plan (table) \\
+D29 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 1.5$\times$ \emph{[E12 $-$ E9]} & $+$61.5 & $V$ = 597.6 & worse & Flexibility Prices and Selected Plan (table) \\
+D30 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 2$\times$ \emph{[E24 $-$ E14]} & $-$179.7 & $V$ = 943.7 & improvement & Flexibility Prices and Selected Plan (table) \\
+D31 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 3$\times$ \emph{[E62 $-$ E59]} & $-$407.2 & $V$ = 818.8 & improvement & Flexibility Prices and Selected Plan (table) \\
+D32 & 1 MVA/4 MWh at node 9 in 2030 $-$ no storage, 1.5$\times$ \emph{[E13 $-$ E9]} & $+$60.9 & $V$ = 151.4 & worse & Flexibility Prices and Selected Plan (table) \\
+D33 & 1 MVA/4 MWh at node 9 in 2030 $-$ no storage, 3$\times$ \emph{[E63 $-$ E59]} & $-$391.1 & $V$ = 291.8 & improvement & Flexibility Prices and Selected Plan (table) \\
+D34 & 1.25 MVA/4 MWh at node 5 in 2030 $-$ selected plan, 3$\times$ (implied by "lowest-cost plan") \emph{[E62 $-$ E61]} & $+$1.19 & $V$ = 1\,214.6 & indistinguishable & Flexibility Prices and Selected Plan (table) \\
+D35 & 0.25 MVA/1 MWh at node 7 in 2025 $-$ selected plan, 3$\times$ (implied by "lowest-cost plan") \emph{[E60 $-$ E61]} & $+$325.1 & $V$ = 635.8 & worse & Flexibility Prices and Selected Plan (table) \\
+D36 & 1 MVA/4 MWh at node 9 in 2030 $-$ selected plan, 3$\times$ (implied by "lowest-cost plan") \emph{[E63 $-$ E61]} & $+$17.3 & $V$ = 683.1 & worse & Flexibility Prices and Selected Plan (table) \\
+D37 & DN flexibility share of the operating savings of the selected plan, 2$\times$ (\%) \emph{[E23 $-$ E14 (components)]} & 78.6\,\% & --- & --- & Flexibility Prices and Selected Plan \\
+D38 & 1.25 MVA/4 MWh $-$ 1 MVA/4 MWh at node 5 in 2030, 2$\times$ \emph{[E24 $-$ E23]} & $+$2.67 & $V$ = 1\,386.2 & indistinguishable & Flexibility Prices and Selected Plan; Terminal Value and Discount Rate (table) \\
+D39 & 1 MVA/4 MWh at node 5 in 2030, re-optimized without the terminal credit $-$ no storage, 2$\times$ \emph{[E54 $-$ E14]} & $-$131.8 & $V$ = 430.1 & improvement & Flexibility Prices and Selected Plan; Flexibility Prices and Selected Plan (table); Terminal Value and Discount Rate (table); Terminal Value and Discount Rate \\
+D40 & Operating cost Q: 1 MVA/4 MWh at node 5 in 2030 $-$ no storage, 2$\times$ \emph{[E23 $-$ E14]} & $-$1\,076.0 & --- & --- & Flexibility Prices and Selected Plan (table) \\
+D41 & Operating cost Q: 1.25 MVA/4 MWh at node 5 in 2030 $-$ no storage, 2$\times$ \emph{[E24 $-$ E14]} & $-$1\,122.6 & --- & --- & Flexibility Prices and Selected Plan (table) \\
+D42 & 1.25 MVA/4 MWh at node 5 in 2030, re-optimized without the terminal credit $-$ no storage, 2$\times$ \emph{[E55 $-$ E14]} & $-$128.3 & $V$ = 1\,177.2 & improvement & Flexibility Prices and Selected Plan (table) \\
+D43 & Value of the reference investment (No aging), 2$\times$: operating cost avoided relative to no storage plus terminal credit \emph{[Q(E14) $-$ Q(E22) + terminal credit(E22)]} & 429.7 & --- & --- & Effect of Battery Degradation; Effect of Battery Degradation (table) \\
+D44 & Value of the reference investment (Cycling and calendar aging), 2$\times$: operating cost avoided relative to no storage plus terminal credit \emph{[Q(E14) $-$ Q(E17) + terminal credit(E17)]} & 339.8 & --- & --- & Effect of Battery Degradation (table); Effect of Battery Degradation \\
+D45 & Value: No aging $-$ Cycling aging only, reference investment, 2$\times$ \emph{[value(E22) $-$ value(E21) = F(E21) $-$ F(E22)]} & $+$43.4 (10.1\,\%) & $V$ = 105.1 & resolved & Effect of Battery Degradation \\
+D46 & Value: Cycling aging only $-$ Cycling and calendar aging, reference investment, 2$\times$ \emph{[value(E21) $-$ value(E17) = F(E17) $-$ F(E21)]} & $+$46.5 (10.8\,\%) & $V$ = 65.0 & resolved & Effect of Battery Degradation \\
+D47 & Reference investment (No aging) $-$ no storage, 2$\times$ (margin = -dF) \emph{[E22 $-$ E14]} & $-$111.8 & $V$ = 101.2 & improvement & Effect of Battery Degradation (table); Effect of Battery Degradation \\
+D48 & Value of the reference investment (Cycling aging only), 2$\times$: operating cost avoided relative to no storage plus terminal credit \emph{[Q(E14) $-$ Q(E21) + terminal credit(E21)]} & 386.3 & --- & --- & Effect of Battery Degradation (table) \\
+D49 & Reference investment (Cycling aging only) $-$ no storage, 2$\times$ (margin = -dF) \emph{[E21 $-$ E14]} & $-$68.4 & $V$ = 71.8 & improvement & Effect of Battery Degradation (table) \\
+D50 & Equivalent full cycles per day: Cycling aging only vs Cycling and calendar aging (\% more) \emph{[E21 vs E17]} & 44.2\,\% & --- & --- & Effect of Battery Degradation \\
+D51 & Equivalent full cycles per day: No aging vs Cycling and calendar aging (\% more) \emph{[E22 vs E17]} & 58.3\,\% & --- & --- & Effect of Battery Degradation \\
+D52 & Reference investment $-$ no storage, scenario set, 2$\times$ \emph{[E65 $-$ E64]} & $-$10.0 & $\Sigma\nu$ 100.1 & unresolved & Evaluation Under Operational Uncertainty; Evaluation Under Operational Uncertainty (table) \\
+D53 & Reference investment $-$ selected plan, 2$\times$ \emph{[E17 $-$ E23]} & $+$160.6 & $V$ = 462.6 & worse & Evaluation Under Operational Uncertainty (table) \\
+D54 & Reference investment $-$ selected plan, scenario set, 2$\times$ \emph{[E65 $-$ E66]} & $+$153.0 & $\Sigma\nu$ 1\,981.1 & worse & Evaluation Under Operational Uncertainty (table) \\
+D55 & DN flexibility cost: selected plan $-$ no storage, 2$\times$ \emph{[E23 $-$ E14 (components)]} & $-$845.4 & --- & --- & Evaluation Under Operational Uncertainty \\
+D56 & TN generation cost: selected plan $-$ no storage, 2$\times$ \emph{[E23 $-$ E14 (components)]} & $-$230.6 & --- & --- & Evaluation Under Operational Uncertainty \\
+D57 & Terminal credit: selected plan $-$ no storage, 2$\times$ \emph{[E23 $-$ E14 (components)]} & $+$51.1 & --- & --- & Evaluation Under Operational Uncertainty \\
+D58 & DN flexibility cost: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $-$782.6 & --- & --- & Evaluation Under Operational Uncertainty \\
+D59 & TN generation cost: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $-$280.6 & --- & --- & Evaluation Under Operational Uncertainty \\
+D60 & Terminal credit: selected plan $-$ no storage, scenario set \emph{[E66 $-$ E64 (components)]} & $+$44.4 & --- & --- & Evaluation Under Operational Uncertainty \\
+D61 & Selected plan $-$ no storage, 2$\times$, convention (v), re-optimized \emph{[E54 $-$ E14, credit repriced]} & $-$390.1 & $V$ = 430.1 & improvement & Terminal Value and Discount Rate (table); Terminal Value and Discount Rate \\
+D62 & 1.25 MVA $-$ 1 MVA plan at node 5 in 2030, 2$\times$, convention (iv), exact \emph{[E24 $-$ E23, credit repriced]} & $-$10.3 & $V$ = 1\,386.2 & unresolved & Terminal Value and Discount Rate (table); Terminal Value and Discount Rate \\
+D63 & 1.25 MVA $-$ 1 MVA plan at node 5 in 2030, 2$\times$, convention (v), re-optimized \emph{[E55 $-$ E54, credit repriced]} & $-$9.52 & $V$ = 1\,492.7 & unresolved & Terminal Value and Discount Rate (table); Terminal Value and Discount Rate \\
+D64 & Selected plan $-$ no storage, 2$\times$, convention (ii), fixed dispatch \emph{[E23 $-$ E14, credit repriced]} & $-$284.5 & range $-$388.7 to $-$284.5 k\euro{} & improvement & Terminal Value and Discount Rate (table) \\
+D65 & Selected plan $-$ no storage, 2$\times$, convention (iii), re-optimized \emph{[E54 $-$ E14, credit repriced]} & $-$338.1 & $V$ = 430.1 & improvement & Terminal Value and Discount Rate (table) \\
+D66 & Selected plan $-$ no storage, 2$\times$, convention (iv), exact \emph{[E23 $-$ E14, credit repriced]} & $-$234.5 & $V$ = 469.4 & improvement & Terminal Value and Discount Rate (table) \\
+D67 & 1.25 MVA $-$ 1 MVA plan, both re-optimized without the terminal credit, 2$\times$ \emph{[E55 $-$ E54]} & $+$3.50 & $V$ = 1\,492.7 & indistinguishable & Terminal Value and Discount Rate (table) \\
+D68 & 1.25 MVA $-$ 1 MVA plan at node 5 in 2030, 2$\times$, convention (iii), re-optimized \emph{[E55 $-$ E54, credit repriced]} & $+$3.50 & $V$ = 1\,492.7 & indistinguishable & Terminal Value and Discount Rate (table) \\
+D69 & Reference investment $-$ no storage, 2$\times$: discount rate at which the fixed-operation difference is zero (\%) \emph{[E17 $-$ E14, reweighted]} & 3.3\,\% & --- & --- & Terminal Value and Discount Rate \\
+D70 & Selected plan $-$ no storage, 2$\times$, discount rate 0 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$273.8 & bar 71.4 & improvement & Terminal Value and Discount Rate (table) \\
+D71 & Reference investment $-$ no storage, 2$\times$, discount rate 0 \% (operation fixed at 2 \%) \emph{[E17 $-$ E14, reweighted]} & $-$60.0 & bar 31.9 & improvement & Terminal Value and Discount Rate (table) \\
+D72 & Selected plan $-$ no storage, 2$\times$, discount rate 5 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$85.7 & bar 58.5 & improvement & Terminal Value and Discount Rate (table) \\
+D73 & Reference investment $-$ no storage, 2$\times$, discount rate 5 \% (operation fixed at 2 \%) \emph{[E17 $-$ E14, reweighted]} & $+$23.8 & bar 26.2 & not established (fixed operation) & Terminal Value and Discount Rate (table) \\
+D74 & Selected plan $-$ no storage, 2$\times$, discount rate 8 \% (operation fixed at 2 \%) \emph{[E23 $-$ E14, reweighted]} & $-$22.7 & bar 58.5 & improvement & Terminal Value and Discount Rate (table) \\
+D75 & Reference investment $-$ no storage, 2$\times$, discount rate 8 \% (operation fixed at 2 \%) \emph{[E17 $-$ E14, reweighted]} & $+$59.0 & bar 26.2 & not established (fixed operation) & Terminal Value and Discount Rate (table) \\
+D76 & Priced consensus residual at cycle 300: largest difference between the compared scenario-set evaluations \emph{[E64, E66, E65]} & 2.17 & --- & --- & Numerical Acceptance and Comparison Criteria \\
+D77 & Pilot: error allowance, twice the largest difference between a pair cost difference at the stopping-rule depth and after 175 cycles \emph{[E14, E15, E16, E17, E18, E19, E20]} & 17.5 & --- & --- & Numerical Acceptance and Comparison Criteria \\
+D78 & Coordinated $-$ centralized cost, no storage, scenario set at the data-based prices, winter 2025 (\euro{} of discounted cost) \emph{[centralized multi-period AC OPF]} & 16.709~\euro{} & relative $2.1\times10^{-7}$ & --- & Numerical Record \\
+D79 & Coordinated $-$ centralized cost, no storage, scenario set at the data-based prices, summer 2035 (\euro{} of discounted cost) \emph{[centralized multi-period AC OPF]} & 114.740~\euro{} & relative $2.0\times10^{-6}$ & --- & Numerical Record \\
+D80 & Coordinated $-$ centralized cost per representative day of 2025, benchmark realization: largest absolute difference (\euro{} per day) \emph{[centralized multi-period AC OPF]} & 0.125~\euro{} & --- & --- & Numerical Record \\
+\end{longtable}}
+

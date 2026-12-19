@@ -1,0 +1,91 @@
+{
+ "authority": "TASKS.md \"Order (author, 2026-11-26, on report (ii))\" step 6a; P5_15_S56_REPORT_ii.md Decision 1 (a), author \"Agree on all\" (2026-11-26); predictions P-a..P-d and the projection stated by the Planner before the run (statements copied verbatim; evaluated_as added from phase_results.json fields; all NON-STOPPING except P-c)",
+ "derived_from_existing_data": {
+  "class_exit_1x": {
+   "n5_y2030_p0.25_e0.5": "unresolved",
+   "n5_y2030_p0.25_e1": "worse",
+   "n7_y2030_p0.25_e0.5": "unresolved",
+   "n9_y2030_p0.25_e0.5": "unresolved",
+   "n9_y2030_p0.25_e1": "worse"
+  },
+  "dF_exit_1x": {
+   "n5_y2030_p0.25_e0.5": 29685.182136416435,
+   "n5_y2030_p0.25_e1": 35935.2009704113,
+   "n7_y2030_p0.25_e0.5": 32127.855333924294,
+   "n9_y2030_p0.25_e0.5": 27355.25330197811,
+   "n9_y2030_p0.25_e1": 43143.57782506943
+  },
+  "note": "values read from committed records before the run; they inform the predictions and the evaluation, they are not predictions themselves",
+  "phase1x_results": "data/SRP1/Results/P515S56/phase1x_ev_v1/phase_results.json",
+  "phase1x_results_sha256": "ee346a211993aa4b1c610fb579c63bbae6310a3826e6b4b333d04fe88208457e",
+  "unit_pair_offset_eur": 20417.9,
+  "x0_F_exit": 665232237.97,
+  "x0_F_set": 665242478.81,
+  "x0_offset_eur": 10240.84
+ },
+ "objective_convention": "F = I(x) + gross_operational_cost - TV credit, EUR of total discounted planning cost (oracle mapping p515_s56_oracle_mapping_v2, cost-breakdown schema v2); gross settlement-excluded. dF_set = F_set(x) - F_set(x0) at K_EV = 300, x0 = the 1x settled record of phase1x_ev_v1 (served from the cache root by exact eval key); dF_exit = F_exit(x) - F_exit(x0), both the phase1x_ev_v1 exit runs; offset = F_set - F_exit; pair offset = dF_set - dF_exit = offset(x) - offset(x0)",
+ "plans": [
+  "n9_y2030_p0.25_e0.5",
+  "n5_y2030_p0.25_e0.5",
+  "n7_y2030_p0.25_e0.5",
+  "n5_y2030_p0.25_e1",
+  "n9_y2030_p0.25_e1"
+ ],
+ "predictions": {
+  "P-a": {
+   "basis": "smallest dF_exit +27.4 k\u20ac; improvement would need a \u221237 k\u20ac offset, opposite in sign to the one measured 1\u00d7 pair offset (+20.4 k\u20ac)",
+   "decision_role": "none (recorded, NON-STOPPING)",
+   "evaluated_as": "phase_results.json prediction_inputs.P-a / report.rows[*].dF_set: held iff no row has dF_set <= -R (R = 10,000 EUR) and every row has a numeric dF_set (a row without one is listed, not counted as holding); the plan v4.1 section 3 class P.classify_settled(x, x0) is reported beside it",
+   "on_failure": "recorded; reported to the Planner",
+   "statement": "none of the 5 is an improver (dF_set \u2264 \u221210,000 \u20ac vs x0 settled)",
+   "threshold": {
+    "dF_set_improver_at_or_below_eur": -10000.0
+   }
+  },
+  "P-b": {
+   "decision_role": "none (recorded, NON-STOPPING)",
+   "evaluated_as": "phase_results.json prediction_inputs.P-b.n_positive >= 3, pair_offset = [F_set(x) - F_set(x0)] - [F_exit(x) - F_exit(x0)] > 0; a row without a numeric pair offset is not positive",
+   "on_failure": "recorded; reported to the Planner",
+   "statement": "the pair offsets (settled \u2212 exit, vs x0) are positive on at least 3 of 5 (1\u00d7 settled F above exit as on the unit)",
+   "threshold": {
+    "n_positive_min": 3,
+    "of": 5
+   }
+  },
+  "P-c": {
+   "decision_role": "MUST HOLD",
+   "evaluated_as": "for each of the 5 settled evaluations: exit_code.txt == 0 (and summary guards.child_exit_0); evaluation_record.local_solve_failures == 0 (sum 0); summary solve_profile_reconciliation.holds is True (the harness identity, or the extended ESSO-recovery reconciliation of 4030508f); summary status == \"settled\" with K == cycles_run == 300 (evaluation_record cycles_run == cap == 300)",
+   "on_failure": "STOP for the Planner (the driver itself exits 5, confirmation_not_all_settled, whenever any of the 5 summaries is not \"settled\")",
+   "statement": "all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300",
+   "threshold": {
+    "K_EV": 300,
+    "child_exit_code": 0,
+    "local_solve_failures_total": 0
+   }
+  },
+  "P-d": {
+   "decision_role": "none (recorded, NON-STOPPING)",
+   "evaluated_as": "phase_results.json prediction_inputs.P-d.max_abs_pair_offset <= 26,403.679130911827 EUR = the e of the reference unit n7_y2025_p0.25_e1 in the 1x marginal-value table (phase1x_ev_v1/phase_results.json report.marginal_value_table, read again by the evaluation)",
+   "on_failure": "recorded; if it fails, report (ii)'s 1\u00d7 classes are re-read at zero solves with the measured offset",
+   "statement": "max |pair offset| over the 5 \u2264 26.4 k\u20ac (the unit row's e)",
+   "threshold": {
+    "max_abs_pair_offset_eur": 26403.679130911827,
+    "source": "phase1x_ev_v1/phase_results.json (sha256 ee346a211993aa4b1c610fb579c63bbae6310a3826e6b4b333d04fe88208457e) report.marginal_value_table.rows[n7_y2025_p0.25_e1].e"
+   }
+  }
+ },
+ "projection": {
+  "decision_role": "none (a projection, recorded, NON-STOPPING)",
+  "evaluated_as": "prediction_inputs.projection.launch_walls_h (the one launch's measured wall) against [2.48, 2.72] h; peak_child_rss_gib = max evaluation_record.peak_rss.child_python_process_ru_maxrss / 2^30 <= 3.29",
+  "on_failure": "recorded",
+  "statement": "Projected wall 2.48\u20132.72 h (report (ii)), peak RSS \u2264 3.29 GiB per child.",
+  "threshold": {
+   "peak_child_rss_gib_max": 3.29,
+   "wall_h": [
+    2.48,
+    2.72
+   ]
+  }
+ },
+ "schema": "p515_s56_confirm_predictions_v1"
+}

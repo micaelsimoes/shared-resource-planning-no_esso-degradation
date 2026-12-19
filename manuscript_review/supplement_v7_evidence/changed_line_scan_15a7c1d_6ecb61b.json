@@ -1,0 +1,740 @@
+{
+ "stage": "P5.15 S56 Sup-v7: changed-line scan of main.tex and highlights.tex, 15a7c1d -> 6ecb61b (Planner ruling 3); zero solves",
+ "command": "git -C manuscript/6a67305f25e8348fb71380c3 diff -U0 15a7c1d 6ecb61b -- main.tex highlights.tex",
+ "revisions": {
+  "15a7c1d": "15a7c1dcf36025b8e8cebddd384ef842cdafbada",
+  "6ecb61b": "6ecb61b2fdebf694bbc90e41d5484dc075b6dc09"
+ },
+ "results_v3_provenance": {
+  "path": "manuscript_review/supplement_v6_build/parts/results_v3/provenance.json",
+  "sha256": "2e007569c0657c2d8a503c61994bd7882a1d645cc8f7e76db827041dd542a58c"
+ },
+ "script_sha256": "54a837a6132b5fc2d710958416280429e495147f42d4f20aa2ac96794ffef482",
+ "n_hunks": 21,
+ "n_changed_lines_new": 36,
+ "n_changed_lines_old": 25,
+ "verdict_counts": {
+  "restates S8 difference": 5,
+  "no S8 difference": 16
+ },
+ "hunks": [
+  {
+   "file": "highlights.tex",
+   "old_lines": [
+    10,
+    1
+   ],
+   "new_lines": [
+    10,
+    1
+   ],
+   "removed": [
+    "    \\item Shared storage planning couples AC TSO--DSO coordination with cohort-level aging"
+   ],
+   "added": [
+    "    \\item Storage planning couples AC TSO--DSO coordination with cohort-level aging"
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "wording: 'Shared storage planning' -> 'Storage planning'; no value, no comparison"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    148,
+    2
+   ],
+   "new_lines": [
+    148,
+    2
+   ],
+   "removed": [
+    "        Plans are selected using expected operating profiles and then evaluated under combined market and operating scenarios.",
+    "        The framework is applied to an integrated 108-bus transmission--distribution system over a 15-year horizon."
+   ],
+   "added": [
+    "        Plans are selected using expected operating profiles and expected costs over low, medium and high investment-cost trajectories, and then evaluated under combined market and operating scenarios.",
+    "        The framework is applied to utility-scale lithium-ion storage in an integrated 108-bus transmission--distribution system over a 15-year horizon."
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "abstract, method and scope: plans selected under expected costs over the investment-cost trajectories; utility-scale lithium-ion storage; no value, no comparison"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    170,
+    1
+   ],
+   "new_lines": [
+    170,
+    1
+   ],
+   "removed": [
+    "    \\item Shared storage planning couples AC TSO--DSO coordination with cohort-level aging"
+   ],
+   "added": [
+    "    \\item Storage planning couples AC TSO--DSO coordination with cohort-level aging"
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "highlights environment of main.tex: 'Shared storage planning' -> 'Storage planning'; no value, no comparison"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    948,
+    0
+   ],
+   "new_lines": [
+    949,
+    1
+   ],
+   "removed": [],
+   "added": [
+    "    Because the storage schedule results from the coordination of the TSO and the DSO, the resulting degradation cannot be attributed uniquely to either operator."
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "new sentence (Section 2): degradation cannot be attributed to either operator; no value, no comparison"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1162,
+    2
+   ],
+   "new_lines": [
+    1163,
+    2
+   ],
+   "removed": [
+    "    Search evaluations are first stopped by the residual-based rule, and their values are subject to a larger error $\\varepsilon^{\\text{F}}$, estimated from plans evaluated at both depths.",
+    "    At this depth, a neighbor is classified as worse if $\\Delta F \\ge R + \\varepsilon^{\\text{F}}$ and as a candidate for confirmation if $\\Delta F \\le -R + \\varepsilon^{\\text{F}}$; otherwise it is unresolved."
+   ],
+   "added": [
+    "    Search evaluations are first stopped by the residual-based rule, and their values are subject to a larger error, $\\bar{\\varepsilon} = \\max\\{\\varepsilon^{\\text{F}}, \\nu(\\boldsymbol{x}) + \\nu(\\boldsymbol{x}')\\}$, where $\\varepsilon^{\\text{F}}$ is estimated from plans evaluated at both depths.",
+    "    At this depth, a neighbor is classified as worse if $\\Delta F \\ge R + \\bar{\\varepsilon}$ and as a candidate for confirmation if $\\Delta F \\le -R + \\bar{\\varepsilon}$; otherwise it is unresolved."
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "classification rule at the search depth: the error allowance becomes max{eps_F, nu(x) + nu(x')} (the allowance S6 already uses); a rule, no difference reported"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1314,
+    1
+   ],
+   "new_lines": [
+    1315,
+    1
+   ],
+   "removed": [
+    "        Cycling only"
+   ],
+   "added": [
+    "        Cycling aging only"
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "Table 3 calibration label 'Cycling only' -> 'Cycling aging only' (the name Section 4.3, Table 7 and S8's comparison text use); no value compared"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1318,
+    1
+   ],
+   "new_lines": [
+    1319,
+    1
+   ],
+   "removed": [
+    "        Cycling aging only"
+   ],
+   "added": [
+    "        No aging"
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "Table 3 calibration label 'Cycling aging only' -> 'No aging' (the name Section 4.3, Table 7 and S8's comparison text use); no value compared"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1374,
+    2
+   ],
+   "new_lines": [
+    1375,
+    2
+   ],
+   "removed": [
+    "    Coordinated operation without shared storage reduces discounted operating costs by 90.9~M\\euro{} (12.2\\%) relative to the price-taker arrangement, the less costly static benchmark (Table~\\ref{tab:res_benchmark}).",
+    "    Lower TN generation costs account for 77.2\\% of this saving and lower DN flexibility costs for 22.8\\%."
+   ],
+   "added": [
+    "    Coordinated operation without shared storage reduces discounted operating costs by 90.9~M\\euro{} (12.2\\%) relative to the price-taker arrangement, the less costly static benchmark (Table~\\ref{tab:res_benchmark}).    ",
+    "    Lower TSO costs account for 77.2\\% of this saving and lower DSO costs for 22.8\\%."
+   ],
+   "verdict": "restates S8 difference",
+   "D_located_on_new_lines": [
+    "D4",
+    "D5",
+    "D6",
+    "D7"
+   ],
+   "D_added_at_6ecb61b": [],
+   "reason": "l. 1375 unchanged but for trailing blanks (90.9 M EUR, 12.2 %); l. 1376 'TN generation' -> 'TSO', 'DN flexibility' -> 'DSO' (77.2 %, 22.8 %, values unchanged; search key NUM_ANCHOR); already located at 15a7c1d"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1437,
+    1
+   ],
+   "new_lines": [
+    1438,
+    1
+   ],
+   "removed": [
+    "    At twice these prices, the search selects a 1~MVA, 4~MWh unit at node~5 installed in 2030, which reduces total cost by 182.4~k\\euro{}; at three times, the same plan remains the lowest-cost option and the reduction reaches 408.4~k\\euro{}."
+   ],
+   "added": [
+    "    At twice these prices, the search selects a 1~MVA, 4~MWh unit at node~5 installed in 2030, which reduces total cost by 182.4~k\\euro{}; at three times, the same plan remains the lowest-cost option, indistinguishable from its 1.25~MVA variant, and the reduction reaches 408.4~k\\euro{}."
+   ],
+   "verdict": "restates S8 difference",
+   "D_located_on_new_lines": [
+    "D21",
+    "D22",
+    "D34"
+   ],
+   "D_added_at_6ecb61b": [
+    "D34"
+   ],
+   "reason": "182.4 (D21) and 408.4 (D22) already located at 15a7c1d; added 'indistinguishable from its 1.25~MVA variant' restates D34 (class, no value) -> added location '4.2' (Planner ruling 3). The unchanged clause 'the same plan remains the lowest-cost option' was not a location of D34-D36 at 15a7c1d and is not added (reported to the Planner)"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1448,
+    1
+   ],
+   "new_lines": [
+    1449,
+    1
+   ],
+   "removed": [
+    "    \\begin{tabular}{l rrrr}"
+   ],
+   "added": [
+    "    \\begin{tabular}{l cccc}"
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "Table 5 column alignment (rrrr -> cccc); formatting"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1450,
+    1
+   ],
+   "new_lines": [
+    1451,
+    1
+   ],
+   "removed": [
+    "        & 1$\\times$ & 1.5$\\times$ & 2$\\times$ & 3$\\times$ \\\\"
+   ],
+   "added": [
+    "        Plan (MVA/MWh, node, year) & 1$\\times$ & 1.5$\\times$ & 2$\\times$ & 3$\\times$ \\\\"
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "Table 5 header cell 'Plan (MVA/MWh, node, year)'; formatting"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1455,
+    4
+   ],
+   "new_lines": [
+    1456,
+    4
+   ],
+   "removed": [
+    "        0.25~MVA/1~MWh, node~7, 2025$^{\\text{a}}$ & $+78.7$ & $+36.6$ & $-21.9$ & $-83.3$ \\\\",
+    "        1~MVA/4~MWh, node~5, 2030$^{\\text{b}}$ & --- & $+49.6$ & $-182.4$ & $-408.4$ \\\\",
+    "        1.25~MVA/4~MWh, node~5, 2030 & --- & $+61.5$ & $-179.7$ & $-407.2$ \\\\",
+    "        1~MVA/4~MWh, node~9, 2030 & --- & $+60.9$ & --- & $-391.1$ \\\\"
+   ],
+   "added": [
+    "        0.25/1, node~7, 2025$^{\\text{a}}$ & $+78.7$ & $+36.6$ & $-21.9$ & $-83.3$ \\\\",
+    "        1/4, node~5, 2030$^{\\text{b}}$ & --- & $+49.6$ & $-182.4$ & $-408.4$ \\\\",
+    "        1.25/4, node~5, 2030 & --- & $+61.5$ & $-179.7$ & $-407.2$ \\\\",
+    "        1/4, node~9, 2030 & --- & $+60.9$ & --- & $-391.1$ \\\\"
+   ],
+   "verdict": "restates S8 difference",
+   "D_located_on_new_lines": [
+    "D20",
+    "D21",
+    "D22",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33"
+   ],
+   "D_added_at_6ecb61b": [],
+   "reason": "Table 5 plan labels shortened ('0.25~MVA/1~MWh' -> '0.25/1'); values unchanged; search keys NUM_ANCHOR; already located at 15a7c1d"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1460,
+    1
+   ],
+   "new_lines": [
+    1461,
+    1
+   ],
+   "removed": [
+    "        Lowest-cost plan & none & none & node~5, 1~MVA & node~5, 1~MVA \\\\"
+   ],
+   "added": [
+    "        Lowest-cost plan & none & none & 1/4, node~5 & 1/4, node~5 \\\\"
+   ],
+   "verdict": "restates S8 difference",
+   "D_located_on_new_lines": [
+    "D34",
+    "D35",
+    "D36"
+   ],
+   "D_added_at_6ecb61b": [],
+   "reason": "Table 5 'Lowest-cost plan' row: 'node~5, 1~MVA' -> '1/4, node~5' (written form, comparison none; NUM_WRITTEN); already located at 15a7c1d"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1492,
+    1
+   ],
+   "new_lines": [
+    1493,
+    1
+   ],
+   "removed": [
+    "    \\setlength{\\tabcolsep}{5pt}"
+   ],
+   "added": [
+    "    \\setlength{\\tabcolsep}{4pt}"
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "Table 6 \\tabcolsep 5pt -> 4pt; formatting"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1660,
+    1
+   ],
+   "new_lines": [
+    1661,
+    1
+   ],
+   "removed": [
+    "    \\setlength{\\tabcolsep}{4pt}"
+   ],
+   "added": [
+    "    \\setlength{\\tabcolsep}{3pt}"
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "Table 9 \\tabcolsep 4pt -> 3pt; formatting"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1665,
+    2
+   ],
+   "new_lines": [
+    1666,
+    2
+   ],
+   "removed": [
+    "        1~MVA plan $-$ no storage   & $-182.4$ & $-388.7$ to $-284.5^{\\text{a}}$ & $-338.1$ & $-234.5$ & $-390.1$ & $-131.8$ \\\\",
+    "        1.25~MVA $-$ 1~MVA plan     & $+2.7$ & --- & $+3.5$ & $-10.3^{\\text{b}}$ & $-9.5^{\\text{b}}$ & $+3.5$ \\\\"
+   ],
+   "added": [
+    "        1~MVA $-$ no storage & $-182.4$ & $-388.7$ to $-284.5^{\\text{a}}$ & $-338.1$ & $-234.5$ & $-390.1$ & $-131.8$ \\\\",
+    "        1.25~MVA $-$ 1~MVA & $+2.7$ & --- & $+3.5$ & $-10.3^{\\text{b}}$ & $-9.5^{\\text{b}}$ & $+3.5$ \\\\"
+   ],
+   "verdict": "restates S8 difference",
+   "D_located_on_new_lines": [
+    "D21",
+    "D38",
+    "D39",
+    "D61",
+    "D62",
+    "D63",
+    "D64",
+    "D65",
+    "D66",
+    "D67",
+    "D68"
+   ],
+   "D_added_at_6ecb61b": [],
+   "reason": "Table 9 row labels ('1~MVA plan' -> '1~MVA'); values unchanged; search keys NUM_ANCHOR; already located at 15a7c1d"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    1721,
+    0
+   ],
+   "new_lines": [
+    1723,
+    1
+   ],
+   "removed": [],
+   "added": [
+    "    Technology maturation is represented through the investment-cost trajectories and fuel costs through the market-price scenarios, while demand growth and renewable capacity follow prescribed trajectories; policy changes and infrastructure retirements are not modelled."
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "new sentence (Section 4.6, scope): what the scenarios represent and what is not modelled; no value, no comparison"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    2102,
+    1
+   ],
+   "new_lines": [
+    2104,
+    1
+   ],
+   "removed": [
+    "    Once the residual test is first satisfied, acceleration is disabled and the network problems are solved with a tighter interior-point complementarity tolerance."
+   ],
+   "added": [
+    "    Once the residual test is first satisfied, acceleration is disabled, and in every cycle that follows a cycle satisfying the test, the network problems are solved with a tighter interior-point complementarity tolerance."
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "Appendix A: when the tighter interior-point tolerance applies; a rule, no difference"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    2196,
+    1
+   ],
+   "new_lines": [
+    2198,
+    1
+   ],
+   "removed": [
+    "    Solver tolerances, normalization factors, coordination parameters and storage-model numerical settings are provided in the supplementary material."
+   ],
+   "added": [
+    "    Solver tolerances, normalization factors, coordination parameters and storage-model numerical settings are provided in Section~S4 of the supplementary material."
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "Appendix: numerical settings cited as Section S4 of the supplementary material (the generator's expected reference map, version 7)"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    2209,
+    1
+   ],
+   "new_lines": [
+    2211,
+    1
+   ],
+   "removed": [
+    "    The supplementary material lists all evaluations and the pairwise comparisons."
+   ],
+   "added": [
+    "    The supplementary material gives the screening results (Section~S6), all evaluations (Section~S7) and every comparison reported in the paper (Section~S8)."
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "Appendix: screening results, evaluations and comparisons cited as Sections S6, S7, S8 (the generator's expected reference map, version 7)"
+  },
+  {
+   "file": "main.tex",
+   "old_lines": [
+    2248,
+    0
+   ],
+   "new_lines": [
+    2251,
+    9
+   ],
+   "removed": [],
+   "added": [
+    "\\section*{CRediT authorship contribution statement}",
+    "\\textbf{Micael Simões:} Conceptualization, Methodology, Software, Investigation, Formal analysis, Writing -- original draft. \\textbf{João Peças Lopes:} Supervision -- review \\& editing. \\textbf{Filipe Joel Soares:} Supervision, Writing -- review \\& editing. [AUTHOR: confirm or adjust roles]",
+    "",
+    "\\section*{Declaration of competing interest}",
+    "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.",
+    "",
+    "\\section*{Data availability}",
+    "The market, network and profile data of the case study, the numerical settings, and the record of every evaluation and pairwise comparison reported in the paper are provided as supplementary material, together with machine-readable data files and a hash inventory of every data file. The source code of the planning and coordination framework is available from the corresponding author on reasonable request.",
+    ""
+   ],
+   "verdict": "no S8 difference",
+   "D_located_on_new_lines": [],
+   "D_added_at_6ecb61b": [],
+   "reason": "end matter added (CRediT statement, competing interests, data availability); no value, no comparison"
+  }
+ ],
+ "new_differences_not_in_S8": [],
+ "checks": [
+  {
+   "check": "highlights.tex:10 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:148 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:170 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:949 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:1163 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:1315 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:1319 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:1375 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [
+    "D4",
+    "D5",
+    "D6",
+    "D7"
+   ],
+   "declared": [
+    "D4",
+    "D5",
+    "D6",
+    "D7"
+   ]
+  },
+  {
+   "check": "main.tex:1438 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [
+    "D21",
+    "D22",
+    "D34"
+   ],
+   "declared": [
+    "D21",
+    "D22",
+    "D34"
+   ]
+  },
+  {
+   "check": "main.tex:1449 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:1451 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:1456 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [
+    "D20",
+    "D21",
+    "D22",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33"
+   ],
+   "declared": [
+    "D20",
+    "D21",
+    "D22",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33"
+   ]
+  },
+  {
+   "check": "main.tex:1461 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [
+    "D34",
+    "D35",
+    "D36"
+   ],
+   "declared": [
+    "D34",
+    "D35",
+    "D36"
+   ]
+  },
+  {
+   "check": "main.tex:1493 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:1661 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:1666 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [
+    "D21",
+    "D38",
+    "D39",
+    "D61",
+    "D62",
+    "D63",
+    "D64",
+    "D65",
+    "D66",
+    "D67",
+    "D68"
+   ],
+   "declared": [
+    "D21",
+    "D38",
+    "D39",
+    "D61",
+    "D62",
+    "D63",
+    "D64",
+    "D65",
+    "D66",
+    "D67",
+    "D68"
+   ]
+  },
+  {
+   "check": "main.tex:1723 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:2104 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:2198 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:2211 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "main.tex:2251 declared verdict consistent with the located S8 rows",
+   "ok": true,
+   "located": [],
+   "declared": []
+  },
+  {
+   "check": "every declared verdict belongs to a hunk",
+   "ok": true,
+   "unused": []
+  },
+  {
+   "check": "locations added at 6ecb61b (results_v3 provenance) = those declared here",
+   "ok": true,
+   "provenance": [
+    "D34"
+   ],
+   "declared": [
+    "D34"
+   ]
+  }
+ ],
+ "all_ok": true
+}

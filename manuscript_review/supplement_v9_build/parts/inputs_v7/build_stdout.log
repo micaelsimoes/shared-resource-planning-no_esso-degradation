@@ -1,0 +1,47 @@
+[supp6_inputs] v9 draft 1 (inputs_v7): out_dir = /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/manuscript_review/supplement_v9_build/parts/inputs_v7 (canonical: True); source manuscript_review/supplement_v6_build/parts/inputs_v6
+[supp6_inputs] PASS  v9 draft 1: inputs_v6 checks.json all_ok
+[supp6_inputs] PASS  v9 draft 1: every file of inputs_v6 is committed and clean
+[supp6_inputs] PASS  v9 draft 1: every CSV and figure of inputs_v6 = its provenance sha256 (copied byte for byte, never regenerated)
+[supp6_inputs] PASS  v9 draft 1: market growth rates for energy and flexibility
+[supp6_inputs] PASS  v9 draft 1: ADN growth rates (static, flexible) are the same in the three ADNs
+[supp6_inputs] PASS  v9 draft 1: branch 1 of the IEEE 33-bus data is the interface transformer, rated per ADN
+[supp6_inputs] PASS  v9 draft 1: one load at each bus from 2 to the last bus; ratios sum to one (|sum - 1| < 1e-12)
+[supp6_inputs] PASS  v9 draft 1: 33 buses in the IEEE 33-bus data (bus 1 + one load bus each)
+[supp6_inputs] PASS  v9 draft 1: TN generators = conventional + wind / solar PV
+[supp6_inputs] PASS  v9 draft 1: three market and three operating scenarios, each with probability 1/3 (as stored)
+[supp6_inputs] PASS  v9 draft 1: S4 settings rows: stopping rule "<n> consecutive cycles"; cycle limit "<n> cycles"; scenario-set probability omega_s = 1/(market x operation)
+[supp6_inputs] PASS  v9 draft 1: three base profiles in every base-profile CSV
+[supp6_inputs] PASS  v9 draft 1: 24 hourly values per profile
+[supp6_inputs] PASS  v9 draft 1: 100 synthetic profiles and bandwidth factor 0.10 = production's defaults; the market and operational call sites pass neither (one call each, one positional argument, random_seed only)
+[supp6_inputs] PASS  v9 draft 1: s1.tex of inputs_v6 holds 2 table / figure environments, each once
+[supp6_inputs] PASS  v9 draft 1: s2.tex of inputs_v6 holds 2 table / figure environments, each once
+[supp6_inputs] PASS  v9 draft 1: s3.tex of inputs_v6 holds 11 table / figure environments, each once
+[supp6_inputs] PASS  v9 draft 1: s4.tex of inputs_v6 holds 1 table / figure environments, each once
+[supp6_inputs] PASS  v9 draft 1: caption of tab:supp-adn-res-generators = inputs_v6 provenance caption, replaced exactly once
+[supp6_inputs] PASS  v9 draft 1: caption of tab:supp-adn-loads = inputs_v6 provenance caption, replaced exactly once
+[supp6_inputs] PASS  v9 draft 1: caption of tab:supp-numerical-settings = inputs_v6 provenance caption, replaced exactly once
+[supp6_inputs] PASS  v9 draft 1: s1.tex: its environments = inputs_v6's, in order, the re-worded captions apart
+[supp6_inputs] PASS  s1.tex starts with \section
+[supp6_inputs] PASS  s1.tex: every line balances its LaTeX quotes and parentheses
+[supp6_inputs] PASS  v9 draft 1: s2.tex: its environments = inputs_v6's, in order, the re-worded captions apart
+[supp6_inputs] PASS  s2.tex starts with \section
+[supp6_inputs] PASS  s2.tex: every line balances its LaTeX quotes and parentheses
+[supp6_inputs] PASS  v9 draft 1: s3.tex: its environments = inputs_v6's, in order, the re-worded captions apart
+[supp6_inputs] PASS  s3.tex starts with \section
+[supp6_inputs] PASS  s3.tex: every line balances its LaTeX quotes and parentheses
+[supp6_inputs] PASS  v9 draft 1: s4.tex: its environments = inputs_v6's, in order, the re-worded captions apart
+[supp6_inputs] PASS  s4.tex starts with \section
+[supp6_inputs] PASS  s4.tex: every line balances its LaTeX quotes and parentheses
+[supp6_inputs] PASS  S1-S4 hold exactly four tables (the manuscript cites Table S5 for the first table of S5)
+[supp6_inputs] PASS  labels = inputs_v6's labels, in order; unique; every \ref resolves to a label of these fragments
+[supp6_inputs] PASS  every table and figure is referenced in the text
+[supp6_inputs] PASS  no hard-coded supplement numbering ("S1".."S8", "Table S") in the fragments
+[supp6_inputs] PASS  no preamble commands, subfigures or resizebox in the fragments
+[supp6_inputs] PASS  quote / parenthesis balance check: every planted defect flagged (negative control)
+[supp6_inputs] PASS  no "EUR" in the LaTeX fragments (the euro sign is \euro, as in S5-S8)
+[supp6_inputs] PASS  every figure of inputs_v6 is included exactly once and nothing else is included
+[supp6_inputs] PASS  terminology scan: no internal code names, plan codes, keys, paths or process terms in the LaTeX
+[supp6_inputs] PASS  v9 draft 1: the Planner's corrections C1-C3 are in the text verbatim
+[supp6_inputs] PASS  every armed guard at exactly 0 solves and 0 process launches
+[supp6_inputs] PASS  pickle.load / pickle.loads never called
+[supp6_inputs] 45 checks, 0 failed; wrote 34 files + provenance.json + checks.json

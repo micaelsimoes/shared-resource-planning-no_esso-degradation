@@ -1,0 +1,1242 @@
+{
+ "schema": "p515_s56_calib_v5_supplement_v1",
+ "utc": "2026-11-30T08:27:13.387735+00:00",
+ "script": "p515_s56_calib_v5_supplement.py",
+ "script_sha256": "65fd1260594be731c75f259e62253e5a7aee472368931b106548aa311a9c4cba",
+ "evaluation": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/calib_evaluation_20261130T082247.json",
+  "sha256": "20d4b06428f50da167bc87fe4ca0a3211967672a5b1aadf486867626dd317a23"
+ },
+ "spec": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/frozen_step4_calib_spec_v5_3f7246f9.json",
+  "sha256": "3f7246f96cf2b97d3fe7ac481a08f728cee86f6aea043bb4d9a3ebaa064449cf"
+ },
+ "objective_convention": "EUR of total discounted cost; Q_b = settlement excluded in full (V-1 primary; pin excluded, salvage separate); e_b = Q_b - w_b C_central; price_b = -sum_agents(b) w settlement_total; o1 = e_b - price_b (the evaluation's convention)",
+ "verdict_outcome": "both calibration blocks enter and stay",
+ "levels_MW": {
+  "2025|Winter": 0.00028242801363673767,
+  "2035|Summer": 0.0005476638466413365
+ },
+ "L_star_MW": 0.0005476638466413365,
+ "t_SP_basis": {
+  "s_per_cycle": [
+   307.6,
+   452.0
+  ],
+  "at_K_300_h": [
+   25.633333333333333,
+   37.666666666666664
+  ],
+  "source": "P5_15_S56_REPORT_ii.md (t_SP extrapolation; PROJECTED)",
+  "ev_exit_read_cycles": {
+   "1x": [
+    79,
+    88
+   ],
+   "2x": [
+    119,
+    185
+   ]
+  }
+ },
+ "definitions": "P5.15 S56 CALIBRATION (a) UNDER SPEC v5 -- ZERO-SOLVE SUPPLEMENT to the committed evaluation\n(`p515_s56_step4_calib_evaluate.py --spec <v5>`): the SP-pricing quantities the evaluator does not write.\nRead-only on both campaign roots; writes ONE new JSON (open mode 'x') at --out.\n\nInputs (sha256 recorded): the evaluation JSON (--evaluation), the frozen spec v5 it names, the two launcher records\n`v5_calib_{A,B}_launcher.json`, and each run's eval-dir `per_cycle_record.jsonl` and `evaluation_record.json`.\n\nDefinitions (every one stated operationally; k = ADMM cycle, 1..cap; b = block; \"calibrated block\" = 2025|Winter on A,\n2035|Summer on B; 2025|Summer on B is merged-only, used only where a rule reads \"every block of the instance\"):\n  dP_b(k)       = the evaluation's per-block series dP_omega_rms_MW (spec decision_rule.operational.interface_mismatch,\n                  computed by the evaluator with p515_s56_step4_main_evaluate.capture_scenario_mismatch), MW\n  e_b(k), price_b(k), o1_b(k) = the evaluation's series (EUR of total discounted cost; Q_b = settlement excluded in full)\n  allowance_b   = the evaluation's decision.allowance_eur (228.64 2025|Winter, 187.56 2035|Summer)\n  L_b           = the evaluation's decision.measured_level_dP_omega_rms_MW; L* = verdict.proposed_level_MW\n                  (asserted == max(L_2025|Winter, L_2035|Summer))\n  stay_b        = decision.first_cycle_of_the_final_within_allowance_stretch (smallest k0 with |e_b(k)| <= allowance_b\n                  for every k in [k0, cap]); k_in_b = decision.k_in\n  ccc(k)        = per_cycle_record row k consecutive_converged_cycles (production's own count; a cycle converges iff\n                  every Boyd channel passes and every local solve succeeded); cert_N(k) iff ccc(k) >= N.\n                  Production's certificate is cert_10 (spec required_consecutive_cycles 10); asserted: the first k with\n                  cert_10(k) == K_old (46 A, 107 B)\n  step(k)       = per_cycle_record row k objective_change_abs / objective_tolerance (rule ten: the step-to-threshold\n                  ratio, here at every cycle; at k = cap it equals evaluation_record rule_ten.terminal_step_over_threshold,\n                  asserted)\n  stopping rules, each = the FIRST cycle k in [1, cap] satisfying (None if no such k):\n    S0  production certification (old rule)          cert_10(k)\n    S1  proposal added to S0, calibrated block       cert_10(k) and dP_calib(k) <= L*\n    S1a proposal added to S0, every block            cert_10(k) and max_b dP_b(k) <= L*\n    S2  S1a with persistence                         cert_10(k) and max_b dP_b(j) <= L* for every j in [k-9, k]\n    S3  own-block level added to S0                  cert_10(k) and dP_calib(k) <= L_calib (the block's own level)\n    S4  proposal alone (no certificate), calibrated  dP_calib(k) <= L*\n    S5  production's instance-level mismatch         cert_10(k) and per_cycle_record scenario_mismatch_p_rms_mw(k) <= L*\n        (beside: production's own field, aggregated over the instance's blocks; not the spec's per-block quantity)\n    S6  raised certification length (handback 3 option): N_min = the smallest N >= 10 with\n        first{k: cert_N(k)} >= stay_calib; the rule's stop cycle = first{k: cert_N_min(k)}\n    S7  (r2) the SMALLER level added to S0, every block: cert_10(k) and max_b dP_b(k) <= L_min,\n        L_min = min(L_2025|Winter, L_2035|Summer) (the alternative to the frozen proposal's larger level)\n    oracle  k_in_calib (the decision rule's own entry cycle; needs the whole run to the cap, so not a stopping rule)\n  at each stop cycle s, per block: e_b(s), |e_b(s)| / allowance_b (calibrated blocks), inside = |e_b(s)| <= allowance_b,\n    stays = s >= stay_b, price_b(s), o1_b(s); step(s); s / K_old; s / 300; measured wall to s = sum_{j<=s} cycle_wall_s(j)\n  max_excursion_b = max over k in [k_in_b, cap] of |e_b(k)| (and its cycle, its ratio to allowance_b): how close the\n    calibrated block came back to its allowance after entering\n  walls (MEASURED): per-cycle cycle_wall_s mean / median / min / max over all cycles, over production-depth cycles and\n    over tail-depth cycles (the evaluation's tail_depth_cycles); launcher wall_s; child wall = batch_info end - start\n  SP t_SP (PROJECTED, not measured): t_SP(n) = n x [307.6, 452.0] s (report (ii): memory probe cycle-2 / cycle-1 walls of\n    the SRP1-grid 3 x 3 SP instance), evaluated at n = 300 and at n = each rule's stop cycle (the latter assumes the SP\n    would stop at the calibration instance's cycle: unmeasured), and, as a second reading, the EV exit-read cycle\n    ranges (1x 79-88, 2x 119-185; report (ii)) scaled by the rule's s / K_old ratio (unmeasured transfer)\n\nGuards: SolveProfileGuard(permitted=()) installed before any repository import, verify(0); pickle load/loads blocked.\n\nLaunch (attached, both streams captured):\n  python -u p515_s56_calib_v5_supplement.py --evaluation <calib_evaluation_*.json> --out <new json>\n      > <stdout log> 2> <stderr log>\nExit: 0 every check holds; 3 a check failed; 2 refused (--out exists).\n",
+ "instances": {
+  "A": {
+   "cap": 140,
+   "K_old": 46,
+   "calibrated_block": "2025|Winter",
+   "L_star_MW": 0.0005476638466413365,
+   "L_own_MW": 0.00028242801363673767,
+   "L_min_MW": 0.00028242801363673767,
+   "stay_from_cycle": 66,
+   "k_in": 66,
+   "S6_N_min": 30,
+   "rules": {
+    "S0_production_certification": {
+     "cycle": 46,
+     "cycles_over_K_old": 1.0,
+     "cycles_over_300": 0.15333333333333332,
+     "step_to_threshold": 0.00876414537775772,
+     "measured_wall_to_cycle_s": 793.1492033004761,
+     "t_SP_projected_h_at_this_cycle_count": [
+      3.9304444444444444,
+      5.775555555555556
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       79.0,
+       88.0
+      ],
+      "2x": [
+       119.0,
+       185.0
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Winter": {
+       "e_b": -1129.855402290821,
+       "price_b": -1327.3048987314105,
+       "o1": 197.44949644058943,
+       "dP_omega_rms_MW": 0.0009376924807470735,
+       "tail_depth": true,
+       "allowance_eur": 228.64,
+       "abs_e_over_allowance": 4.941634894553976,
+       "inside": false,
+       "stays_to_cap": false
+      }
+     }
+    },
+    "S1_proposal_plus_cert_calibrated_block": {
+     "cycle": 52,
+     "cycles_over_K_old": 1.1304347826086956,
+     "cycles_over_300": 0.17333333333333334,
+     "step_to_threshold": 0.01221672219722102,
+     "measured_wall_to_cycle_s": 900.0093984603882,
+     "t_SP_projected_h_at_this_cycle_count": [
+      4.4431111111111115,
+      6.528888888888889
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       89.3,
+       99.5
+      ],
+      "2x": [
+       134.5,
+       209.1
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Winter": {
+       "e_b": -579.3377087414265,
+       "price_b": -723.0886186882854,
+       "o1": 143.75090994685888,
+       "dP_omega_rms_MW": 0.0005454636103478795,
+       "tail_depth": true,
+       "allowance_eur": 228.64,
+       "abs_e_over_allowance": 2.533842323046827,
+       "inside": false,
+       "stays_to_cap": false
+      }
+     }
+    },
+    "S1a_proposal_plus_cert_every_block": {
+     "cycle": 52,
+     "cycles_over_K_old": 1.1304347826086956,
+     "cycles_over_300": 0.17333333333333334,
+     "step_to_threshold": 0.01221672219722102,
+     "measured_wall_to_cycle_s": 900.0093984603882,
+     "t_SP_projected_h_at_this_cycle_count": [
+      4.4431111111111115,
+      6.528888888888889
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       89.3,
+       99.5
+      ],
+      "2x": [
+       134.5,
+       209.1
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Winter": {
+       "e_b": -579.3377087414265,
+       "price_b": -723.0886186882854,
+       "o1": 143.75090994685888,
+       "dP_omega_rms_MW": 0.0005454636103478795,
+       "tail_depth": true,
+       "allowance_eur": 228.64,
+       "abs_e_over_allowance": 2.533842323046827,
+       "inside": false,
+       "stays_to_cap": false
+      }
+     }
+    },
+    "S2_proposal_plus_cert_every_block_10_consecutive": {
+     "cycle": 61,
+     "cycles_over_K_old": 1.326086956521739,
+     "cycles_over_300": 0.20333333333333334,
+     "step_to_threshold": 0.00260416849915155,
+     "measured_wall_to_cycle_s": 1057.8895404338837,
+     "t_SP_projected_h_at_this_cycle_count": [
+      5.212111111111112,
+      7.658888888888889
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       104.8,
+       116.7
+      ],
+      "2x": [
+       157.8,
+       245.3
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Winter": {
+       "e_b": -292.2047790288925,
+       "price_b": -404.0162822306156,
+       "o1": 111.8115032017231,
+       "dP_omega_rms_MW": 0.0003294782465431197,
+       "tail_depth": true,
+       "allowance_eur": 228.64,
+       "abs_e_over_allowance": 1.2780125045000548,
+       "inside": false,
+       "stays_to_cap": false
+      }
+     }
+    },
+    "S3_own_level_plus_cert_calibrated_block": {
+     "cycle": 66,
+     "cycles_over_K_old": 1.434782608695652,
+     "cycles_over_300": 0.22,
+     "step_to_threshold": 0.0017323061153354114,
+     "measured_wall_to_cycle_s": 1145.9867095947266,
+     "t_SP_projected_h_at_this_cycle_count": [
+      5.639333333333334,
+      8.286666666666667
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       113.3,
+       126.3
+      ],
+      "2x": [
+       170.7,
+       265.4
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Winter": {
+       "e_b": -227.10441726446152,
+       "price_b": -329.08683636784554,
+       "o1": 101.98241910338402,
+       "dP_omega_rms_MW": 0.00028242801363673767,
+       "tail_depth": true,
+       "allowance_eur": 228.64,
+       "abs_e_over_allowance": 0.9932838403799052,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "S4_proposal_alone_calibrated_block": {
+     "cycle": 52,
+     "cycles_over_K_old": 1.1304347826086956,
+     "cycles_over_300": 0.17333333333333334,
+     "step_to_threshold": 0.01221672219722102,
+     "measured_wall_to_cycle_s": 900.0093984603882,
+     "t_SP_projected_h_at_this_cycle_count": [
+      4.4431111111111115,
+      6.528888888888889
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       89.3,
+       99.5
+      ],
+      "2x": [
+       134.5,
+       209.1
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Winter": {
+       "e_b": -579.3377087414265,
+       "price_b": -723.0886186882854,
+       "o1": 143.75090994685888,
+       "dP_omega_rms_MW": 0.0005454636103478795,
+       "tail_depth": true,
+       "allowance_eur": 228.64,
+       "abs_e_over_allowance": 2.533842323046827,
+       "inside": false,
+       "stays_to_cap": false
+      }
+     }
+    },
+    "S5_production_instance_mismatch_plus_cert": {
+     "cycle": 52,
+     "cycles_over_K_old": 1.1304347826086956,
+     "cycles_over_300": 0.17333333333333334,
+     "step_to_threshold": 0.01221672219722102,
+     "measured_wall_to_cycle_s": 900.0093984603882,
+     "t_SP_projected_h_at_this_cycle_count": [
+      4.4431111111111115,
+      6.528888888888889
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       89.3,
+       99.5
+      ],
+      "2x": [
+       134.5,
+       209.1
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Winter": {
+       "e_b": -579.3377087414265,
+       "price_b": -723.0886186882854,
+       "o1": 143.75090994685888,
+       "dP_omega_rms_MW": 0.0005454636103478795,
+       "tail_depth": true,
+       "allowance_eur": 228.64,
+       "abs_e_over_allowance": 2.533842323046827,
+       "inside": false,
+       "stays_to_cap": false
+      }
+     }
+    },
+    "S6_raised_certification_length": {
+     "cycle": 66,
+     "cycles_over_K_old": 1.434782608695652,
+     "cycles_over_300": 0.22,
+     "step_to_threshold": 0.0017323061153354114,
+     "measured_wall_to_cycle_s": 1145.9867095947266,
+     "t_SP_projected_h_at_this_cycle_count": [
+      5.639333333333334,
+      8.286666666666667
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       113.3,
+       126.3
+      ],
+      "2x": [
+       170.7,
+       265.4
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Winter": {
+       "e_b": -227.10441726446152,
+       "price_b": -329.08683636784554,
+       "o1": 101.98241910338402,
+       "dP_omega_rms_MW": 0.00028242801363673767,
+       "tail_depth": true,
+       "allowance_eur": 228.64,
+       "abs_e_over_allowance": 0.9932838403799052,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "S7_min_level_plus_cert_every_block": {
+     "cycle": 66,
+     "cycles_over_K_old": 1.434782608695652,
+     "cycles_over_300": 0.22,
+     "step_to_threshold": 0.0017323061153354114,
+     "measured_wall_to_cycle_s": 1145.9867095947266,
+     "t_SP_projected_h_at_this_cycle_count": [
+      5.639333333333334,
+      8.286666666666667
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       113.3,
+       126.3
+      ],
+      "2x": [
+       170.7,
+       265.4
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Winter": {
+       "e_b": -227.10441726446152,
+       "price_b": -329.08683636784554,
+       "o1": 101.98241910338402,
+       "dP_omega_rms_MW": 0.00028242801363673767,
+       "tail_depth": true,
+       "allowance_eur": 228.64,
+       "abs_e_over_allowance": 0.9932838403799052,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "oracle_k_in": {
+     "cycle": 66,
+     "cycles_over_K_old": 1.434782608695652,
+     "cycles_over_300": 0.22,
+     "step_to_threshold": 0.0017323061153354114,
+     "measured_wall_to_cycle_s": 1145.9867095947266,
+     "t_SP_projected_h_at_this_cycle_count": [
+      5.639333333333334,
+      8.286666666666667
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       113.3,
+       126.3
+      ],
+      "2x": [
+       170.7,
+       265.4
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Winter": {
+       "e_b": -227.10441726446152,
+       "price_b": -329.08683636784554,
+       "o1": 101.98241910338402,
+       "dP_omega_rms_MW": 0.00028242801363673767,
+       "tail_depth": true,
+       "allowance_eur": 228.64,
+       "abs_e_over_allowance": 0.9932838403799052,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    }
+   },
+   "max_excursion_after_k_in": {
+    "2025|Winter": {
+     "cycle": 66,
+     "abs_e_b": 227.10441726446152,
+     "over_allowance": 0.9932838403799052
+    }
+   },
+   "production_scenario_mismatch_p_rms_vs_evaluator_single_block": {
+    "max_rel_diff": 3.689846298682238e-12,
+    "n": 140
+   },
+   "dP_series_at": {
+    "46": {
+     "production_scenario_mismatch_p_rms_mw": 0.0009376924807472321,
+     "dP_2025|Winter": 0.0009376924807470735
+    },
+    "52": {
+     "production_scenario_mismatch_p_rms_mw": 0.0005454636103480663,
+     "dP_2025|Winter": 0.0005454636103478795
+    },
+    "61": {
+     "production_scenario_mismatch_p_rms_mw": 0.0003294782465431436,
+     "dP_2025|Winter": 0.0003294782465431197
+    },
+    "66": {
+     "production_scenario_mismatch_p_rms_mw": 0.00028242801363686745,
+     "dP_2025|Winter": 0.00028242801363673767
+    },
+    "140": {
+     "production_scenario_mismatch_p_rms_mw": 7.609721206471799e-05,
+     "dP_2025|Winter": 7.609721206453218e-05
+    }
+   },
+   "walls_measured": {
+    "all_cycles": {
+     "n": 140,
+     "mean_s": 17.6980265549251,
+     "median_s": 17.642866849899292,
+     "min_s": 15.337996006011963,
+     "max_s": 26.17934513092041
+    },
+    "production_depth_cycles": {
+     "n": 37,
+     "mean_s": 17.16596503515501,
+     "median_s": 16.849271059036255,
+     "min_s": 15.337996006011963,
+     "max_s": 26.17934513092041
+    },
+    "tail_depth_cycles": {
+     "n": 103,
+     "mean_s": 17.889155450376492,
+     "median_s": 17.91256332397461,
+     "min_s": 16.337143659591675,
+     "max_s": 19.849345922470093
+    },
+    "sum_cycle_wall_s": 2477.723717689514,
+    "launcher_wall_s": 2570.477956056595,
+    "child_wall_s_batch_timeline": 2560.0986943244934,
+    "monitor_projection": null
+   },
+   "terminal": {
+    "cycle": 140,
+    "step_to_threshold": 4.393641830216191e-05,
+    "boyd_terminal_ratio_max_per_channel": {
+     "v": 0.06669023571106793,
+     "pf": 0.011540345738097679,
+     "ess": 3.2159471611787002e-21
+    },
+    "blocks": {
+     "2025|Winter": {
+      "e_b": 16.709244713187218,
+      "price_b": -40.872340731322765,
+      "o1": 57.58158544450998
+     }
+    }
+   },
+   "at_K_old": {
+    "cycle": 46,
+    "cycles_over_K_old": 1.0,
+    "cycles_over_300": 0.15333333333333332,
+    "step_to_threshold": 0.00876414537775772,
+    "measured_wall_to_cycle_s": 793.1492033004761,
+    "t_SP_projected_h_at_this_cycle_count": [
+     3.9304444444444444,
+     5.775555555555556
+    ],
+    "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+    "ev_exit_cycles_scaled_by_ratio": {
+     "1x": [
+      79.0,
+      88.0
+     ],
+     "2x": [
+      119.0,
+      185.0
+     ]
+    },
+    "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+    "blocks": {
+     "2025|Winter": {
+      "e_b": -1129.855402290821,
+      "price_b": -1327.3048987314105,
+      "o1": 197.44949644058943,
+      "dP_omega_rms_MW": 0.0009376924807470735,
+      "tail_depth": true,
+      "allowance_eur": 228.64,
+      "abs_e_over_allowance": 4.941634894553976,
+      "inside": false,
+      "stays_to_cap": false
+     }
+    }
+   },
+   "inputs": {
+    "per_cycle_record": {
+     "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_A/evals/a918ba210411acec_x0_v1_calib/per_cycle_record.jsonl",
+     "sha256": "6828b7a90dbb17010735cb193306a1292b9a8019c7b1fba5554524f87f100ca7"
+    },
+    "evaluation_record": {
+     "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_A/evals/a918ba210411acec_x0_v1_calib/evaluation_record.json",
+     "sha256": "37a3528e255689d151dc909440603e1ba59868617abc2c5f4ecef071ba4657c9"
+    },
+    "launcher_record": {
+     "path": "data/SRP1/Results/P515S56/step4_calib_v2/v5_calib_A_launcher.json",
+     "sha256": "79bf7f768a37fa95a2530614977a2e4eb1f03651aa056937a8701c90c98b4c34"
+    }
+   }
+  },
+  "B": {
+   "cap": 320,
+   "K_old": 107,
+   "calibrated_block": "2035|Summer",
+   "L_star_MW": 0.0005476638466413365,
+   "L_own_MW": 0.0005476638466413365,
+   "L_min_MW": 0.00028242801363673767,
+   "stay_from_cycle": 106,
+   "k_in": 106,
+   "S6_N_min": 10,
+   "rules": {
+    "S0_production_certification": {
+     "cycle": 107,
+     "cycles_over_K_old": 1.0,
+     "cycles_over_300": 0.3566666666666667,
+     "step_to_threshold": 0.004468073043502219,
+     "measured_wall_to_cycle_s": 3910.432956933975,
+     "t_SP_projected_h_at_this_cycle_count": [
+      9.142555555555557,
+      13.434444444444445
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       79.0,
+       88.0
+      ],
+      "2x": [
+       119.0,
+       185.0
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Summer": {
+       "e_b": 340.9603289812803,
+       "price_b": -58.800081975758076,
+       "o1": 399.7604109570384,
+       "dP_omega_rms_MW": 0.0005430752871179568,
+       "tail_depth": true
+      },
+      "2035|Summer": {
+       "e_b": 110.13055440038443,
+       "price_b": -657.6213191747665,
+       "o1": 767.751873575151,
+       "dP_omega_rms_MW": 0.0005431695467224997,
+       "tail_depth": true,
+       "allowance_eur": 187.56,
+       "abs_e_over_allowance": 0.5871750607825998,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "S1_proposal_plus_cert_calibrated_block": {
+     "cycle": 107,
+     "cycles_over_K_old": 1.0,
+     "cycles_over_300": 0.3566666666666667,
+     "step_to_threshold": 0.004468073043502219,
+     "measured_wall_to_cycle_s": 3910.432956933975,
+     "t_SP_projected_h_at_this_cycle_count": [
+      9.142555555555557,
+      13.434444444444445
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       79.0,
+       88.0
+      ],
+      "2x": [
+       119.0,
+       185.0
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Summer": {
+       "e_b": 340.9603289812803,
+       "price_b": -58.800081975758076,
+       "o1": 399.7604109570384,
+       "dP_omega_rms_MW": 0.0005430752871179568,
+       "tail_depth": true
+      },
+      "2035|Summer": {
+       "e_b": 110.13055440038443,
+       "price_b": -657.6213191747665,
+       "o1": 767.751873575151,
+       "dP_omega_rms_MW": 0.0005431695467224997,
+       "tail_depth": true,
+       "allowance_eur": 187.56,
+       "abs_e_over_allowance": 0.5871750607825998,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "S1a_proposal_plus_cert_every_block": {
+     "cycle": 107,
+     "cycles_over_K_old": 1.0,
+     "cycles_over_300": 0.3566666666666667,
+     "step_to_threshold": 0.004468073043502219,
+     "measured_wall_to_cycle_s": 3910.432956933975,
+     "t_SP_projected_h_at_this_cycle_count": [
+      9.142555555555557,
+      13.434444444444445
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       79.0,
+       88.0
+      ],
+      "2x": [
+       119.0,
+       185.0
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Summer": {
+       "e_b": 340.9603289812803,
+       "price_b": -58.800081975758076,
+       "o1": 399.7604109570384,
+       "dP_omega_rms_MW": 0.0005430752871179568,
+       "tail_depth": true
+      },
+      "2035|Summer": {
+       "e_b": 110.13055440038443,
+       "price_b": -657.6213191747665,
+       "o1": 767.751873575151,
+       "dP_omega_rms_MW": 0.0005431695467224997,
+       "tail_depth": true,
+       "allowance_eur": 187.56,
+       "abs_e_over_allowance": 0.5871750607825998,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "S2_proposal_plus_cert_every_block_10_consecutive": {
+     "cycle": 126,
+     "cycles_over_K_old": 1.1775700934579438,
+     "cycles_over_300": 0.42,
+     "step_to_threshold": 0.0020376941797468125,
+     "measured_wall_to_cycle_s": 4593.9707152843475,
+     "t_SP_projected_h_at_this_cycle_count": [
+      10.766000000000002,
+      15.82
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       93.0,
+       103.6
+      ],
+      "2x": [
+       140.1,
+       217.9
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Summer": {
+       "e_b": 188.16140513122082,
+       "price_b": -60.043714348226786,
+       "o1": 248.2051194794476,
+       "dP_omega_rms_MW": 0.00018323808442838966,
+       "tail_depth": true
+      },
+      "2035|Summer": {
+       "e_b": -12.788840882480145,
+       "price_b": -401.9574934914708,
+       "o1": 389.16865260899067,
+       "dP_omega_rms_MW": 0.00036100713514312607,
+       "tail_depth": true,
+       "allowance_eur": 187.56,
+       "abs_e_over_allowance": 0.068185332066966,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "S3_own_level_plus_cert_calibrated_block": {
+     "cycle": 107,
+     "cycles_over_K_old": 1.0,
+     "cycles_over_300": 0.3566666666666667,
+     "step_to_threshold": 0.004468073043502219,
+     "measured_wall_to_cycle_s": 3910.432956933975,
+     "t_SP_projected_h_at_this_cycle_count": [
+      9.142555555555557,
+      13.434444444444445
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       79.0,
+       88.0
+      ],
+      "2x": [
+       119.0,
+       185.0
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Summer": {
+       "e_b": 340.9603289812803,
+       "price_b": -58.800081975758076,
+       "o1": 399.7604109570384,
+       "dP_omega_rms_MW": 0.0005430752871179568,
+       "tail_depth": true
+      },
+      "2035|Summer": {
+       "e_b": 110.13055440038443,
+       "price_b": -657.6213191747665,
+       "o1": 767.751873575151,
+       "dP_omega_rms_MW": 0.0005431695467224997,
+       "tail_depth": true,
+       "allowance_eur": 187.56,
+       "abs_e_over_allowance": 0.5871750607825998,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "S4_proposal_alone_calibrated_block": {
+     "cycle": 101,
+     "cycles_over_K_old": 0.9439252336448598,
+     "cycles_over_300": 0.33666666666666667,
+     "step_to_threshold": 0.001820815019697732,
+     "measured_wall_to_cycle_s": 3698.0837075710297,
+     "t_SP_projected_h_at_this_cycle_count": [
+      8.629888888888889,
+      12.681111111111111
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       74.6,
+       83.1
+      ],
+      "2x": [
+       112.3,
+       174.6
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Summer": {
+       "e_b": 612.2580919861794,
+       "price_b": 133.08040108904243,
+       "o1": 479.1776908971369,
+       "dP_omega_rms_MW": 0.0005269996267597921,
+       "tail_depth": true
+      },
+      "2035|Summer": {
+       "e_b": 549.4137381538749,
+       "price_b": -374.31645188108087,
+       "o1": 923.7301900349557,
+       "dP_omega_rms_MW": 0.0005431757418471501,
+       "tail_depth": true,
+       "allowance_eur": 187.56,
+       "abs_e_over_allowance": 2.9292692373313867,
+       "inside": false,
+       "stays_to_cap": false
+      }
+     }
+    },
+    "S5_production_instance_mismatch_plus_cert": {
+     "cycle": 107,
+     "cycles_over_K_old": 1.0,
+     "cycles_over_300": 0.3566666666666667,
+     "step_to_threshold": 0.004468073043502219,
+     "measured_wall_to_cycle_s": 3910.432956933975,
+     "t_SP_projected_h_at_this_cycle_count": [
+      9.142555555555557,
+      13.434444444444445
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       79.0,
+       88.0
+      ],
+      "2x": [
+       119.0,
+       185.0
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Summer": {
+       "e_b": 340.9603289812803,
+       "price_b": -58.800081975758076,
+       "o1": 399.7604109570384,
+       "dP_omega_rms_MW": 0.0005430752871179568,
+       "tail_depth": true
+      },
+      "2035|Summer": {
+       "e_b": 110.13055440038443,
+       "price_b": -657.6213191747665,
+       "o1": 767.751873575151,
+       "dP_omega_rms_MW": 0.0005431695467224997,
+       "tail_depth": true,
+       "allowance_eur": 187.56,
+       "abs_e_over_allowance": 0.5871750607825998,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "S6_raised_certification_length": {
+     "cycle": 107,
+     "cycles_over_K_old": 1.0,
+     "cycles_over_300": 0.3566666666666667,
+     "step_to_threshold": 0.004468073043502219,
+     "measured_wall_to_cycle_s": 3910.432956933975,
+     "t_SP_projected_h_at_this_cycle_count": [
+      9.142555555555557,
+      13.434444444444445
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       79.0,
+       88.0
+      ],
+      "2x": [
+       119.0,
+       185.0
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Summer": {
+       "e_b": 340.9603289812803,
+       "price_b": -58.800081975758076,
+       "o1": 399.7604109570384,
+       "dP_omega_rms_MW": 0.0005430752871179568,
+       "tail_depth": true
+      },
+      "2035|Summer": {
+       "e_b": 110.13055440038443,
+       "price_b": -657.6213191747665,
+       "o1": 767.751873575151,
+       "dP_omega_rms_MW": 0.0005431695467224997,
+       "tail_depth": true,
+       "allowance_eur": 187.56,
+       "abs_e_over_allowance": 0.5871750607825998,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "S7_min_level_plus_cert_every_block": {
+     "cycle": 141,
+     "cycles_over_K_old": 1.3177570093457944,
+     "cycles_over_300": 0.47,
+     "step_to_threshold": 6.3720630661605475e-06,
+     "measured_wall_to_cycle_s": 5137.45552277565,
+     "t_SP_projected_h_at_this_cycle_count": [
+      12.047666666666668,
+      17.703333333333333
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       104.1,
+       116.0
+      ],
+      "2x": [
+       156.8,
+       243.8
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Summer": {
+       "e_b": 81.9984198063612,
+       "price_b": -107.70230768993497,
+       "o1": 189.70072749629617,
+       "dP_omega_rms_MW": 0.00013782308164820832,
+       "tail_depth": true
+      },
+      "2035|Summer": {
+       "e_b": 17.46491602808237,
+       "price_b": -236.73020350560546,
+       "o1": 254.19511953368783,
+       "dP_omega_rms_MW": 0.000280360622296376,
+       "tail_depth": true,
+       "allowance_eur": 187.56,
+       "abs_e_over_allowance": 0.09311642156153961,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    },
+    "oracle_k_in": {
+     "cycle": 106,
+     "cycles_over_K_old": 0.9906542056074766,
+     "cycles_over_300": 0.35333333333333333,
+     "step_to_threshold": 0.007634538093724425,
+     "measured_wall_to_cycle_s": 3875.557320833206,
+     "t_SP_projected_h_at_this_cycle_count": [
+      9.057111111111112,
+      13.30888888888889
+     ],
+     "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+     "ev_exit_cycles_scaled_by_ratio": {
+      "1x": [
+       78.3,
+       87.2
+      ],
+      "2x": [
+       117.9,
+       183.3
+      ]
+     },
+     "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+     "blocks": {
+      "2025|Summer": {
+       "e_b": 369.1661265939474,
+       "price_b": -42.03645410388708,
+       "o1": 411.2025806978345,
+       "dP_omega_rms_MW": 0.000572211402875829,
+       "tail_depth": true
+      },
+      "2035|Summer": {
+       "e_b": 145.19143226742744,
+       "price_b": -649.4272430501878,
+       "o1": 794.6186753176153,
+       "dP_omega_rms_MW": 0.0005476638466413365,
+       "tail_depth": true,
+       "allowance_eur": 187.56,
+       "abs_e_over_allowance": 0.7741065913170583,
+       "inside": true,
+       "stays_to_cap": true
+      }
+     }
+    }
+   },
+   "max_excursion_after_k_in": {
+    "2035|Summer": {
+     "cycle": 114,
+     "abs_e_b": 176.43473817408085,
+     "over_allowance": 0.940684251301348
+    }
+   },
+   "production_scenario_mismatch_p_rms_vs_evaluator_single_block": {
+    "not_applicable": "instance has two blocks; production aggregates over both"
+   },
+   "dP_series_at": {
+    "101": {
+     "production_scenario_mismatch_p_rms_mw": 0.0005351488078732289,
+     "dP_2025|Summer": 0.0005269996267597921,
+     "dP_2035|Summer": 0.0005431757418471501
+    },
+    "106": {
+     "production_scenario_mismatch_p_rms_mw": 0.0005600721286134668,
+     "dP_2025|Summer": 0.000572211402875829,
+     "dP_2035|Summer": 0.0005476638466413365
+    },
+    "107": {
+     "production_scenario_mismatch_p_rms_mw": 0.0005431224189650746,
+     "dP_2025|Summer": 0.0005430752871179568,
+     "dP_2035|Summer": 0.0005431695467224997
+    },
+    "126": {
+     "production_scenario_mismatch_p_rms_mw": 0.000286271153986263,
+     "dP_2025|Summer": 0.00018323808442838966,
+     "dP_2035|Summer": 0.00036100713514312607
+    },
+    "141": {
+     "production_scenario_mismatch_p_rms_mw": 0.00022090414252492723,
+     "dP_2025|Summer": 0.00013782308164820832,
+     "dP_2035|Summer": 0.000280360622296376
+    },
+    "320": {
+     "production_scenario_mismatch_p_rms_mw": 0.00013288878057981412,
+     "dP_2025|Summer": 1.9005390703752752e-05,
+     "dP_2035|Summer": 0.00018696965297120802
+    }
+   },
+   "walls_measured": {
+    "all_cycles": {
+     "n": 320,
+     "mean_s": 36.062810809910296,
+     "median_s": 35.46448349952698,
+     "min_s": 33.37918710708618,
+     "max_s": 63.8544762134552
+    },
+    "production_depth_cycles": {
+     "n": 98,
+     "mean_s": 36.63239572729383,
+     "median_s": 36.100177526474,
+     "min_s": 33.37918710708618,
+     "max_s": 63.8544762134552
+    },
+    "tail_depth_cycles": {
+     "n": 222,
+     "mean_s": 35.811372422957206,
+     "median_s": 35.316068053245544,
+     "min_s": 34.69550919532776,
+     "max_s": 38.390588998794556
+    },
+    "sum_cycle_wall_s": 11540.099459171295,
+    "launcher_wall_s": 11717.141090869904,
+    "child_wall_s_batch_timeline": 11703.365023136139,
+    "monitor_projection": {
+     "at_cycle": 20,
+     "limit_s": 16200.0,
+     "evaluated": "2026-11-29T23:51:24.942115+00:00",
+     "mean_s_per_cycle_2_to_20": 37.19329609368977,
+     "t1_minus_launch_s": 110.2137942314148,
+     "projected_s": 11974.875248118451,
+     "projected_h": 3.3263542355884588,
+     "fires": false
+    }
+   },
+   "terminal": {
+    "cycle": 320,
+    "step_to_threshold": 2.501009317783382e-06,
+    "boyd_terminal_ratio_max_per_channel": {
+     "v": 0.04377251691214642,
+     "pf": 0.030342910327048542,
+     "ess": 4.895472861457376e-21
+    },
+    "blocks": {
+     "2025|Summer": {
+      "e_b": 20.264187783002853,
+      "price_b": -15.009251307696104,
+      "o1": 35.27343909069896
+     },
+     "2035|Summer": {
+      "e_b": 114.74030991643667,
+      "price_b": 79.71927538514137,
+      "o1": 35.0210345312953
+     }
+    }
+   },
+   "at_K_old": {
+    "cycle": 107,
+    "cycles_over_K_old": 1.0,
+    "cycles_over_300": 0.3566666666666667,
+    "step_to_threshold": 0.004468073043502219,
+    "measured_wall_to_cycle_s": 3910.432956933975,
+    "t_SP_projected_h_at_this_cycle_count": [
+     9.142555555555557,
+     13.434444444444445
+    ],
+    "t_SP_projected_note": "PROJECTED: assumes the SP would stop at this cycle (unmeasured); t_SP(n) = n x [307.6, 452.0] s (report (ii))",
+    "ev_exit_cycles_scaled_by_ratio": {
+     "1x": [
+      79.0,
+      88.0
+     ],
+     "2x": [
+      119.0,
+      185.0
+     ]
+    },
+    "ev_exit_scaled_note": "PROJECTED: EV exit read cycles x (s / K_old) (unmeasured transfer)",
+    "blocks": {
+     "2025|Summer": {
+      "e_b": 340.9603289812803,
+      "price_b": -58.800081975758076,
+      "o1": 399.7604109570384,
+      "dP_omega_rms_MW": 0.0005430752871179568,
+      "tail_depth": true
+     },
+     "2035|Summer": {
+      "e_b": 110.13055440038443,
+      "price_b": -657.6213191747665,
+      "o1": 767.751873575151,
+      "dP_omega_rms_MW": 0.0005431695467224997,
+      "tail_depth": true,
+      "allowance_eur": 187.56,
+      "abs_e_over_allowance": 0.5871750607825998,
+      "inside": true,
+      "stays_to_cap": true
+     }
+    }
+   },
+   "inputs": {
+    "per_cycle_record": {
+     "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/per_cycle_record.jsonl",
+     "sha256": "e777d243950c7a8a312b70de3ec45f0c799d453abca09f4e6364f4ea4c861a88"
+    },
+    "evaluation_record": {
+     "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/evaluation_record.json",
+     "sha256": "895f6558b0baedc96a86e32bdb5ec3c12997aa98916de9086f46401a897ff5d9"
+    },
+    "launcher_record": {
+     "path": "data/SRP1/Results/P515S56/step4_calib_v2/v5_calib_B_launcher.json",
+     "sha256": "dd859408e6c648bfec7cc337b0421279f19f00b4b92ac67b46e460923c7482d1"
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "spec sha256 == evaluation",
+   "held": true,
+   "detail": null
+  },
+  {
+   "check": "evaluation has no errors",
+   "held": true,
+   "detail": {}
+  },
+  {
+   "check": "L* == max of the two measured levels",
+   "held": true,
+   "detail": {
+    "L_star": 0.0005476638466413365,
+    "levels": {
+     "2025|Winter": 0.00028242801363673767,
+     "2035|Summer": 0.0005476638466413365
+    }
+   }
+  },
+  {
+   "check": "A: per_cycle_record has cycles 1..cap",
+   "held": true,
+   "detail": 140
+  },
+  {
+   "check": "A: every block series has cycles 1..cap",
+   "held": true,
+   "detail": null
+  },
+  {
+   "check": "A: first cert_10 cycle == K_old",
+   "held": true,
+   "detail": {
+    "first_cert_10": 46,
+    "K_old": 46
+   }
+  },
+  {
+   "check": "A: step(cap) == record rule_ten.terminal_step_over_threshold",
+   "held": true,
+   "detail": {
+    "step_cap": 4.393641830216191e-05,
+    "record": 4.393641830216191e-05
+   }
+  },
+  {
+   "check": "A: launcher record sha == evaluation",
+   "held": true,
+   "detail": null
+  },
+  {
+   "check": "B: per_cycle_record has cycles 1..cap",
+   "held": true,
+   "detail": 320
+  },
+  {
+   "check": "B: every block series has cycles 1..cap",
+   "held": true,
+   "detail": null
+  },
+  {
+   "check": "B: first cert_10 cycle == K_old",
+   "held": true,
+   "detail": {
+    "first_cert_10": 107,
+    "K_old": 107
+   }
+  },
+  {
+   "check": "B: step(cap) == record rule_ten.terminal_step_over_threshold",
+   "held": true,
+   "detail": {
+    "step_cap": 2.501009317783382e-06,
+    "record": 2.501009317783382e-06
+   }
+  },
+  {
+   "check": "B: launcher record sha == evaluation",
+   "held": true,
+   "detail": null
+  }
+ ],
+ "guard": {
+  "counts": {
+   "permitted_solve": 0,
+   "permitted_exec": 0,
+   "blocked_solve": 0,
+   "blocked_exec": 0
+  },
+  "verify_failures": [],
+  "pickle_counts": {
+   "load": 0,
+   "loads": 0
+  }
+ },
+ "all_checks_held": true
+}

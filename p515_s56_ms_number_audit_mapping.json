@@ -1,0 +1,6047 @@
+{
+ "schema": "p515_s56_ms_number_audit_mapping_v1",
+ "note": "Hand-built: one entry per extracted token id (file:line:col, col 0-based after comment stripping). Either \"exclude\" with a category, or \"map\" to a record id of p515_s56_ms_number_audit_records.json with the written unit, the scale applied to the record value to express it in that unit, the comparison (num | in | str | str_ci | lt | gt | le | ge) and a note.",
+ "exclusion_categories": {
+  "E1_markup": "LaTeX layout parameters (lengths, column counts, counters, document options); auto by extractor rule or by hand",
+  "E2_xref": "auto (extractor rule): cross-references, citation keys/years, figure file names and widths, supplementary section labels",
+  "E3_math": "constants and indices inside formulas and notation: (1+r), 1/e, 2S^ref, k+1, t-1, 365 in a definition, squares, x = 0 meaning the plan without storage",
+  "E4_identifier_or_index": "auto (extractor rule): digits glued to a letter, backslash or underscore (y_0, 0.71\\textwidth)",
+  "E5_noquant": "number words that state structure or definition, not a setting or measured value, in sections whose policy is \"settings\", plus the same in Results (\"the two plans reported as one set\", \"one test system\", \"the two models\")",
+  "E3_math_index": "auto (extractor rule): digits after ^ or inside _{ } / ^{ } (exponents, superscript and subscript indices: ^2, SoC^0, u^{0})"
+ },
+ "entries": [
+  {
+   "id": "highlights.tex:1:15",
+   "text": "12",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "highlights.tex:3:19",
+   "text": "1",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "highlights.tex:11:42",
+   "text": "1.5",
+   "map": "MULT_1P5X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "bracket of the entry price: T1 dF > 0 for every plan at 1.5x (smallest +36.6 kEUR), selected plan dF = -182.4 kEUR at 2x"
+  },
+  {
+   "id": "highlights.tex:11:50",
+   "text": "2",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "highlights.tex:12:13",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "highlights.tex:12:50",
+   "text": "4",
+   "map": "SEL_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "highlights.tex:12:77",
+   "text": "2030",
+   "map": "SEL_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "highlights.tex:13:52",
+   "text": "11",
+   "map": "SP_LESS_PCT",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "highlights.tex:14:32",
+   "text": "[X]",
+   "map": "PLACEHOLDER",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:142:22",
+   "text": "2",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:149:50",
+   "text": "108",
+   "map": "ALL_BUSES",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:149:99",
+   "text": "15",
+   "map": "HORIZON",
+   "unit": "years",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:150:136",
+   "text": "1.5",
+   "map": "MULT_1P5X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "bracket of the entry price: T1 dF > 0 for every plan at 1.5x (smallest +36.6 kEUR), selected plan dF = -182.4 kEUR at 2x"
+  },
+  {
+   "id": "main.tex:150:144",
+   "text": "2",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:151:11",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:151:60",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:151:63",
+   "text": "1.25",
+   "map": "P125_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:151:73",
+   "text": "4",
+   "map": "SEL_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:151:87",
+   "text": "2030",
+   "map": "SEL_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:152:70",
+   "text": "163",
+   "map": "SP_DF_SEL",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:152:84",
+   "text": "11",
+   "map": "SP_LESS_PCT",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:153:64",
+   "text": "[X]",
+   "map": "PLACEHOLDER",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:171:42",
+   "text": "1.5",
+   "map": "MULT_1P5X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "bracket of the entry price: T1 dF > 0 for every plan at 1.5x (smallest +36.6 kEUR), selected plan dF = -182.4 kEUR at 2x"
+  },
+  {
+   "id": "main.tex:171:50",
+   "text": "2",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:172:13",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:172:50",
+   "text": "4",
+   "map": "SEL_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:172:77",
+   "text": "2030",
+   "map": "SEL_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:173:52",
+   "text": "11",
+   "map": "SP_LESS_PCT",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:174:32",
+   "text": "[X]",
+   "map": "PLACEHOLDER",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:200:11",
+   "text": "6",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:205:23",
+   "text": "0",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:206:24",
+   "text": "0",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:207:57",
+   "text": "0.29",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:207:113",
+   "text": "0.71",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:207:128",
+   "text": "2",
+   "exclude": "E1_markup",
+   "note": "2\\tabcolsep in a column spec"
+  },
+  {
+   "id": "main.tex:232:25",
+   "text": "-1",
+   "exclude": "E1_markup",
+   "note": "\\addtocounter{table}{-1}"
+  },
+  {
+   "id": "main.tex:235:11",
+   "text": "6",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:240:23",
+   "text": "0",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:241:24",
+   "text": "0",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:242:57",
+   "text": "0.29",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:242:113",
+   "text": "0.71",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:242:128",
+   "text": "2",
+   "exclude": "E1_markup",
+   "note": "2\\tabcolsep in a column spec"
+  },
+  {
+   "id": "main.tex:251:21",
+   "text": "2",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:259:28",
+   "text": "0",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:268:21",
+   "text": "2",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:271:31",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:275:100",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "1/e in a definition"
+  },
+  {
+   "id": "main.tex:280:21",
+   "text": "2",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:285:112",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "(1+r) in the block weight"
+  },
+  {
+   "id": "main.tex:285:124",
+   "text": "0",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:291:25",
+   "text": "-1",
+   "exclude": "E1_markup",
+   "note": "\\addtocounter{table}{-1}"
+  },
+  {
+   "id": "main.tex:294:11",
+   "text": "6",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:299:23",
+   "text": "0",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:300:24",
+   "text": "0",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:301:57",
+   "text": "0.29",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:301:113",
+   "text": "0.71",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:301:128",
+   "text": "2",
+   "exclude": "E1_markup",
+   "note": "2\\tabcolsep in a column spec"
+  },
+  {
+   "id": "main.tex:310:21",
+   "text": "2",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:331:42",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:333:21",
+   "text": "2",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:342:21",
+   "text": "2",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:346:109",
+   "text": "ten",
+   "map": "SP_WINDOW",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:350:25",
+   "text": "-1",
+   "exclude": "E1_markup",
+   "note": "\\addtocounter{table}{-1}"
+  },
+  {
+   "id": "main.tex:360:266",
+   "text": "2025",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:363:354",
+   "text": "2016",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:363:365",
+   "text": "2023",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:368:36",
+   "text": "2022",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:369:85",
+   "text": "2023",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:369:156",
+   "text": "2024",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:369:252",
+   "text": "2025",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:371:36",
+   "text": "2018",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:372:35",
+   "text": "2021",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:373:27",
+   "text": "2025",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:378:33",
+   "text": "2015",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:378:49",
+   "text": "three",
+   "exclude": "E5_noquant",
+   "note": "cited work: three-stage procedure of pandzic_2015"
+  },
+  {
+   "id": "main.tex:379:47",
+   "text": "2015",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:380:25",
+   "text": "2017",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:382:70",
+   "text": "2016",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:382:197",
+   "text": "2018",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:387:25",
+   "text": "2017",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:387:118",
+   "text": "2017",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:388:41",
+   "text": "2020",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:400:169",
+   "text": "2023",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:412:27",
+   "text": "108",
+   "map": "ALL_BUSES",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:432:20",
+   "text": "two",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:437:27",
+   "text": "1.00",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:437:54",
+   "text": "4",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:440:15",
+   "text": "two",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:485:25",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "(1+r)"
+  },
+  {
+   "id": "main.tex:485:48",
+   "text": "0",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:500:53",
+   "text": "0",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:513:30",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:517:49",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:519:67",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:524:28",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:535:35",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:538:142",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:547:56",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:549:88",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "(1+r)"
+  },
+  {
+   "id": "main.tex:549:111",
+   "text": "0",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:551:72",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "1 - SoH^Min"
+  },
+  {
+   "id": "main.tex:558:51",
+   "text": "0",
+   "exclude": "E3_math",
+   "note": "max{0, ...}"
+  },
+  {
+   "id": "main.tex:579:35",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "(1+r)"
+  },
+  {
+   "id": "main.tex:579:45",
+   "text": "0",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:705:74",
+   "text": "0",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:722:31",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "structural: one network model per representative year and day"
+  },
+  {
+   "id": "main.tex:850:34",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "t-1"
+  },
+  {
+   "id": "main.tex:878:74",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:883:32",
+   "text": "0",
+   "exclude": "E3_math",
+   "note": "t = 0"
+  },
+  {
+   "id": "main.tex:887:12",
+   "text": "0",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:907:74",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:908:48",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:909:52",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:925:48",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:939:8",
+   "text": "two",
+   "exclude": "E5_noquant",
+   "note": "structural: the two storage representations"
+  },
+  {
+   "id": "main.tex:956:32",
+   "text": "365",
+   "exclude": "E3_math",
+   "note": "365 days in the EFC definition"
+  },
+  {
+   "id": "main.tex:977:14",
+   "text": "365",
+   "exclude": "E3_math",
+   "note": "365 days in the throughput formula"
+  },
+  {
+   "id": "main.tex:978:14",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "2 k_e E in the throughput formula"
+  },
+  {
+   "id": "main.tex:986:56",
+   "text": "twice",
+   "exclude": "E3_math",
+   "note": "twice the rated energy: EFC definition"
+  },
+  {
+   "id": "main.tex:1012:24",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "initial SoH = 1"
+  },
+  {
+   "id": "main.tex:1041:195",
+   "text": "2006",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1041:215",
+   "text": "2019",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1042:103",
+   "text": "2023",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1048:102",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "definition: one of the moves"
+  },
+  {
+   "id": "main.tex:1048:274",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "definition: by one increment"
+  },
+  {
+   "id": "main.tex:1048:397",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "definition: one cohort"
+  },
+  {
+   "id": "main.tex:1053:27",
+   "text": "three",
+   "exclude": "E5_noquant",
+   "note": "structural: three stages of Algorithm 1"
+  },
+  {
+   "id": "main.tex:1054:202",
+   "text": "two",
+   "map": "LADDER_NODEYEARS_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1056:16",
+   "text": "two",
+   "map": "N_CANDIDATES",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1111:55",
+   "text": "18",
+   "map": "SP_WALL_MIN",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1111:61",
+   "text": "20",
+   "map": "SP_WALL_MAX",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1113:70",
+   "text": "two",
+   "map": "EV_WALL_MIN",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1113:77",
+   "text": "three",
+   "map": "EV_WALL_MAX",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1124:8",
+   "text": "two",
+   "exclude": "E5_noquant",
+   "note": "structural: the two evaluations (EV, SP)"
+  },
+  {
+   "id": "main.tex:1127:16",
+   "text": "two",
+   "exclude": "E5_noquant",
+   "note": "structural: the two models"
+  },
+  {
+   "id": "main.tex:1131:30",
+   "text": "three",
+   "map": "N_MARKET",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1131:58",
+   "text": "three",
+   "map": "N_OPER",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1142:8",
+   "text": "two",
+   "exclude": "E5_noquant",
+   "note": "definition: two plans x, x'"
+  },
+  {
+   "id": "main.tex:1156:21",
+   "text": "4",
+   "map": "VPAIR_DEN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1163:65",
+   "text": "ten",
+   "map": "SP_WINDOW",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1188:80",
+   "text": "9",
+   "map": "TN_BUSES",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1188:93",
+   "text": "three",
+   "map": "N_ADN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1188:163",
+   "text": "33",
+   "map": "DN_BUSES",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1188:206",
+   "text": "2011",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1188:220",
+   "text": "33",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1189:40",
+   "text": "three",
+   "map": "N_ADN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1189:117",
+   "text": "1",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1194:27",
+   "text": "1.00",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1194:56",
+   "text": "2",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1195:90",
+   "text": "9",
+   "map": "TN_BUSES",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1195:107",
+   "text": "three",
+   "map": "N_ADN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1195:137",
+   "text": "5",
+   "map": "CONN_NODES",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1195:140",
+   "text": "7",
+   "map": "CONN_NODES",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1195:146",
+   "text": "9",
+   "map": "CONN_NODES",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1195:172",
+   "text": "33",
+   "map": "DN_BUSES",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1195:191",
+   "text": "1",
+   "map": "ADN_REF_BUS",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1195:297",
+   "text": "1",
+   "map": "ADN_REF_BUS",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "every ADN bus except bus 1 carries a flexible load (ADN_FL = 32 of 33)"
+  },
+  {
+   "id": "main.tex:1196:38",
+   "text": "1",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1203:23",
+   "text": "15",
+   "map": "HORIZON",
+   "unit": "years",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1203:49",
+   "text": "2040",
+   "map": "HORIZON_END",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1203:81",
+   "text": "2025",
+   "map": "YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1203:87",
+   "text": "2030",
+   "map": "YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1203:96",
+   "text": "2035",
+   "map": "YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1203:120",
+   "text": "five",
+   "map": "YEAR_W",
+   "unit": "years",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1204:38",
+   "text": "four",
+   "map": "DAYS_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1204:85",
+   "text": "92",
+   "map": "DAYS_SPRING",
+   "unit": "days",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1204:89",
+   "text": "91",
+   "map": "DAYS_SUMMER",
+   "unit": "days",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1204:93",
+   "text": "91",
+   "map": "DAYS_AUTUMN",
+   "unit": "days",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1204:100",
+   "text": "91",
+   "map": "DAYS_WINTER",
+   "unit": "days",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1205:46",
+   "text": "three",
+   "map": "N_MARKET",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1205:73",
+   "text": "three",
+   "map": "N_OPER",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1206:133",
+   "text": "nine",
+   "map": "N_JOINT",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1211:108",
+   "text": "three",
+   "map": "N_ADN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1220:44",
+   "text": "3",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1221:22",
+   "text": "3",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1221:24",
+   "text": "5",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1222:12",
+   "text": "2025",
+   "map": "YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1222:19",
+   "text": "2030",
+   "map": "YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1222:26",
+   "text": "2035",
+   "map": "YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1224:24",
+   "text": "85",
+   "map": "RES_case9_2025_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1224:29",
+   "text": "130",
+   "map": "RES_case9_2030_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1224:35",
+   "text": "150",
+   "map": "RES_case9_2035_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1225:24",
+   "text": "47",
+   "map": "RES_case9_2025_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1225:29",
+   "text": "75",
+   "map": "RES_case9_2030_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1225:35",
+   "text": "95",
+   "map": "RES_case9_2035_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1227:23",
+   "text": "5",
+   "map": "CONN_NODES",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "in",
+   "note": "case33_1 is connected at node 5 (instance file)"
+  },
+  {
+   "id": "main.tex:1227:38",
+   "text": "40",
+   "map": "RES_case33_1_2025_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1227:43",
+   "text": "50",
+   "map": "RES_case33_1_2030_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1227:48",
+   "text": "50",
+   "map": "RES_case33_1_2035_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1228:38",
+   "text": "43",
+   "map": "RES_case33_1_2025_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1228:43",
+   "text": "60",
+   "map": "RES_case33_1_2030_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1228:48",
+   "text": "90",
+   "map": "RES_case33_1_2035_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1230:23",
+   "text": "7",
+   "map": "CONN_NODES",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "in",
+   "note": "case33_2 is connected at node 7"
+  },
+  {
+   "id": "main.tex:1230:38",
+   "text": "80",
+   "map": "RES_case33_2_2025_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1230:43",
+   "text": "90",
+   "map": "RES_case33_2_2030_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1230:48",
+   "text": "90",
+   "map": "RES_case33_2_2035_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1231:38",
+   "text": "20",
+   "map": "RES_case33_2_2025_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1231:43",
+   "text": "30",
+   "map": "RES_case33_2_2030_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1231:48",
+   "text": "50",
+   "map": "RES_case33_2_2035_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1233:23",
+   "text": "9",
+   "map": "CONN_NODES",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "in",
+   "note": "case33_3 is connected at node 9"
+  },
+  {
+   "id": "main.tex:1233:38",
+   "text": "20",
+   "map": "RES_case33_3_2025_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1233:43",
+   "text": "50",
+   "map": "RES_case33_3_2030_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1233:48",
+   "text": "50",
+   "map": "RES_case33_3_2035_WIND",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1234:38",
+   "text": "90",
+   "map": "RES_case33_3_2025_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1234:43",
+   "text": "90",
+   "map": "RES_case33_3_2030_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1234:48",
+   "text": "120",
+   "map": "RES_case33_3_2035_PV",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1240:22",
+   "text": "32",
+   "map": "ADN_FL",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1241:60",
+   "text": "1.25",
+   "map": "GROWTH_LOAD_ADN",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1241:71",
+   "text": "3.00",
+   "map": "GROWTH_FLEX_ADN",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1241:177",
+   "text": "three",
+   "map": "N_ADN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1242:55",
+   "text": "2025",
+   "map": "YEAR_FIRST",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "year of the TN profiles given in the supplementary material = first representative year"
+  },
+  {
+   "id": "main.tex:1242:118",
+   "text": "2",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1243:137",
+   "text": "3",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1248:73",
+   "text": "2.50",
+   "map": "GROWTH_ENERGY_PRICE",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1248:84",
+   "text": "2.00",
+   "map": "GROWTH_FLEX_PRICE",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1250:53",
+   "text": "1",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1254:154",
+   "text": "0.97",
+   "map": "ETA_CH",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1254:183",
+   "text": "0.96",
+   "map": "ETA_DCH",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1255:35",
+   "text": "10",
+   "map": "SOC_MIN",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1255:39",
+   "text": "90",
+   "map": "SOC_MAX",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1255:101",
+   "text": "50",
+   "map": "SOC_INIT",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1255:121",
+   "text": "50",
+   "map": "SOC_INIT",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": "closing state = initial state (daily cyclic constraint)"
+  },
+  {
+   "id": "main.tex:1256:45",
+   "text": "15",
+   "map": "T_CAL",
+   "unit": "years",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1265:49",
+   "text": "1",
+   "map": "BUDGET",
+   "unit": "MEUR",
+   "scale": 1e-06,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1265:101",
+   "text": "5",
+   "map": "MAXCAP",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1265:157",
+   "text": "2",
+   "map": "DISC",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1266:51",
+   "text": "0.25",
+   "map": "GRANULE_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1266:75",
+   "text": "0.5",
+   "map": "GRANULE_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1266:132",
+   "text": "2",
+   "map": "RATIO_MIN",
+   "unit": "MWh/MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1266:138",
+   "text": "4",
+   "map": "RATIO_MAX",
+   "unit": "MWh/MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1267:53",
+   "text": "three",
+   "map": "LATTICE_YEARS_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1267:95",
+   "text": "three",
+   "map": "LATTICE_YEARS_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1268:57",
+   "text": "37{,}041",
+   "map": "DOMAIN_EXCL_X0",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1268:179",
+   "text": "3",
+   "map": "NB_MIN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1268:185",
+   "text": "75",
+   "map": "NB_MAX",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1268:212",
+   "text": "39",
+   "map": "NB_MEDIAN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1272:4",
+   "text": "Three",
+   "map": "N_TRAJ",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1272:143",
+   "text": "2024",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1273:132",
+   "text": "2025",
+   "map": "YEAR_FIRST",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1273:141",
+   "text": "256.32",
+   "map": "CS_WEIGHTED_2025",
+   "unit": "kEUR/MVA",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1273:186",
+   "text": "253.88",
+   "map": "CE_WEIGHTED_2025",
+   "unit": "kEUR/MWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1281:52",
+   "text": "2025",
+   "map": "YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1281:59",
+   "text": "2030",
+   "map": "YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1281:66",
+   "text": "2035",
+   "map": "YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1283:58",
+   "text": "35.00",
+   "map": "PROB_LOW",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1283:68",
+   "text": "214.17",
+   "map": "CS_0_2025",
+   "unit": "kEUR/MVA",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1283:77",
+   "text": "168.72",
+   "map": "CS_0_2030",
+   "unit": "kEUR/MVA",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1283:86",
+   "text": "153.93",
+   "map": "CS_0_2035",
+   "unit": "kEUR/MVA",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1284:58",
+   "text": "55.00",
+   "map": "PROB_MED",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1284:68",
+   "text": "267.53",
+   "map": "CS_1_2025",
+   "unit": "kEUR/MVA",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1284:77",
+   "text": "224.25",
+   "map": "CS_1_2030",
+   "unit": "kEUR/MVA",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1284:86",
+   "text": "206.96",
+   "map": "CS_1_2035",
+   "unit": "kEUR/MVA",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1285:58",
+   "text": "10.00",
+   "map": "PROB_HIGH",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1285:68",
+   "text": "342.17",
+   "map": "CS_2_2025",
+   "unit": "kEUR/MVA",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1285:77",
+   "text": "278.10",
+   "map": "CS_2_2030",
+   "unit": "kEUR/MVA",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1285:86",
+   "text": "268.58",
+   "map": "CS_2_2035",
+   "unit": "kEUR/MVA",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1287:58",
+   "text": "35.00",
+   "map": "PROB_LOW",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1287:68",
+   "text": "212.13",
+   "map": "CE_0_2025",
+   "unit": "kEUR/MWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1287:77",
+   "text": "167.11",
+   "map": "CE_0_2030",
+   "unit": "kEUR/MWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1287:86",
+   "text": "152.46",
+   "map": "CE_0_2035",
+   "unit": "kEUR/MWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1288:58",
+   "text": "55.00",
+   "map": "PROB_MED",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1288:68",
+   "text": "264.98",
+   "map": "CE_1_2025",
+   "unit": "kEUR/MWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1288:77",
+   "text": "222.12",
+   "map": "CE_1_2030",
+   "unit": "kEUR/MWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1288:86",
+   "text": "204.99",
+   "map": "CE_1_2035",
+   "unit": "kEUR/MWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1289:58",
+   "text": "10.00",
+   "map": "PROB_HIGH",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1289:68",
+   "text": "338.91",
+   "map": "CE_2_2025",
+   "unit": "kEUR/MWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1289:77",
+   "text": "275.45",
+   "map": "CE_2_2030",
+   "unit": "kEUR/MWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1289:86",
+   "text": "266.02",
+   "map": "CE_2_2035",
+   "unit": "kEUR/MWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1297:110",
+   "text": "0.985",
+   "map": "AG_PHI",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1297:131",
+   "text": "2018",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1297:158",
+   "text": "0.70",
+   "map": "AG_SOHMIN",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1298:4",
+   "text": "Two",
+   "map": "N_AGE_ALTS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1298:137",
+   "text": "one",
+   "map": "AG_SOH_NONE",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1309:27",
+   "text": "4",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1319:11",
+   "text": "10\\,000",
+   "map": "AG_N",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1319:20",
+   "text": "0.80",
+   "map": "AG_D",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1319:26",
+   "text": "0.80",
+   "map": "AG_R",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1320:10",
+   "text": "35\\,851",
+   "map": "AG_K",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1320:20",
+   "text": "0.985",
+   "map": "AG_PHI",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1320:28",
+   "text": "0.70",
+   "map": "AG_FLOOR_BASE",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1323:11",
+   "text": "10\\,000",
+   "map": "AG_N",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "cycling-only arm uses the same declared calibration (T3.set.k.cycling_only = T3.k)"
+  },
+  {
+   "id": "main.tex:1323:20",
+   "text": "0.80",
+   "map": "AG_D",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1323:26",
+   "text": "0.80",
+   "map": "AG_R",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1324:10",
+   "text": "35\\,851",
+   "map": "AG_K_CYC",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1324:20",
+   "text": "1.000",
+   "map": "AG_PHI_CYC",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1324:28",
+   "text": "0.70",
+   "map": "AG_SOHMIN_CYC",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1328:21",
+   "text": "1.000",
+   "map": "AG_PHI_NONE",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1338:60",
+   "text": "two",
+   "map": "N_STATIC_ARR",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1340:116",
+   "text": "three",
+   "map": "N_STARTS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1340:156",
+   "text": "5",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1341:25",
+   "text": "one",
+   "map": "BM_N_SCEN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1346:121",
+   "text": "0",
+   "exclude": "E3_math",
+   "note": "x = 0 (the plan without storage)"
+  },
+  {
+   "id": "main.tex:1348:94",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1349:103",
+   "text": "1.5",
+   "map": "MULT_1P5X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1349:111",
+   "text": "3",
+   "map": "MULT_3X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1354:30",
+   "text": "0.25",
+   "map": "REF_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1354:43",
+   "text": "1",
+   "map": "REF_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1354:57",
+   "text": "7",
+   "map": "REF_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1354:73",
+   "text": "2025",
+   "map": "REF_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1355:7",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1356:87",
+   "text": "four",
+   "map": "N_TV_ALT",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1357:80",
+   "text": "2",
+   "map": "DISC",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1362:82",
+   "text": "300",
+   "map": "K",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1370:23",
+   "text": "15",
+   "map": "HORIZON",
+   "unit": "years",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1370:54",
+   "text": "2",
+   "map": "DISC",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1371:87",
+   "text": "0",
+   "exclude": "E3_math",
+   "note": "F(0): plan without storage"
+  },
+  {
+   "id": "main.tex:1372:99",
+   "text": "0",
+   "exclude": "E3_math",
+   "note": "Q(0): plan without storage"
+  },
+  {
+   "id": "main.tex:1373:54",
+   "text": "10",
+   "map": "R",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1373:101",
+   "text": "3",
+   "map": "BAND",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1382:87",
+   "text": "90.9",
+   "map": "BM_BENEFIT",
+   "unit": "MEUR",
+   "scale": 1e-06,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1382:102",
+   "text": "12.2",
+   "map": "BM_PCT_OF_PT",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1383:42",
+   "text": "77.2",
+   "map": "BM_SHARE_TSO",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "split by agent (TSO / DSOs), W130; the text names it TN generation / DN flexibility"
+  },
+  {
+   "id": "main.tex:1383:99",
+   "text": "22.8",
+   "map": "BM_SHARE_DSO",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "split by agent (DSOs), W130"
+  },
+  {
+   "id": "main.tex:1384:42",
+   "text": "808.3",
+   "map": "BM_CURT_PT",
+   "unit": "GWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": "non-negative part of curtailment (manuscript definition); net 808.2"
+  },
+  {
+   "id": "main.tex:1384:51",
+   "text": "0.7",
+   "map": "BM_CURT_COORD",
+   "unit": "GWh",
+   "scale": 0.001,
+   "compare": "num",
+   "note": "non-negative part; net 0.66"
+  },
+  {
+   "id": "main.tex:1385:25",
+   "text": "one",
+   "map": "BM_N_SCEN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1393:116",
+   "text": "20.5",
+   "map": "BM_NRF_COST",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1399:73",
+   "text": "one",
+   "map": "BM_N_SCEN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1402:27",
+   "text": "6",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1411:10",
+   "text": "653\\,873.7",
+   "map": "BM_Q_COORD",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1415:10",
+   "text": "744\\,770.3",
+   "map": "BM_Q_PT",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1416:10",
+   "text": "0.0",
+   "map": "BM_BAND_PT",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1417:10",
+   "text": "90\\,896.6",
+   "map": "BM_BENEFIT",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1417:21",
+   "text": "13.9",
+   "map": "BM_PCT_OF_COORD",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1419:10",
+   "text": "895\\,049.9",
+   "map": "BM_Q_PASSIVE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1420:10",
+   "text": "25.8",
+   "map": "BM_BAND_PASSIVE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1421:10",
+   "text": "241\\,176.2",
+   "map": "BM_PASSIVE_GAP",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1421:22",
+   "text": "36.9",
+   "map": "BM_PASSIVE_PCT",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1430:55",
+   "text": "three",
+   "map": "N_STARTS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1442:55",
+   "text": "five",
+   "map": "CONF_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1442:109",
+   "text": "38.6",
+   "map": "CONF_MIN",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1442:117",
+   "text": "60.8",
+   "map": "CONF_MAX",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1442:149",
+   "text": "300",
+   "map": "K",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1443:47",
+   "text": "78.7",
+   "map": "DF_REF_1X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1444:7",
+   "text": "1.5",
+   "map": "MULT_1P5X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1445:7",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1445:48",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1445:55",
+   "text": "4",
+   "map": "SEL_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1445:74",
+   "text": "5",
+   "map": "SEL_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1445:89",
+   "text": "2030",
+   "map": "SEL_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1445:123",
+   "text": "182.4",
+   "map": "DF_SEL_2X",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1445:142",
+   "text": "three",
+   "map": "MULT_3X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1445:226",
+   "text": "408.4",
+   "map": "DF_SEL_3X",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1446:46",
+   "text": "1.5",
+   "map": "MULT_1P5X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "bracket of the entry price: T1 dF > 0 for every plan at 1.5x (smallest +36.6 kEUR), selected plan dF = -182.4 kEUR at 2x"
+  },
+  {
+   "id": "main.tex:1446:54",
+   "text": "2",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1447:137",
+   "text": "1.5",
+   "map": "MULT_1P5X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1447:145",
+   "text": "2",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1447:194",
+   "text": "three",
+   "map": "MULT_3X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1447:219",
+   "text": "200",
+   "map": "LINE_MISS_SEL",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "lt",
+   "note": "bound \"more than 200\": holds for the selected plan (238.0, LINE_MISS_SEL) and the 1.25 MVA plan (255.0, LINE_MISS_P125); the reference unit, also a reduction at 3x, misses by 55.5 (LINE_MISS_REF)"
+  },
+  {
+   "id": "main.tex:1452:95",
+   "text": "four",
+   "map": "N_T1_PLANS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1452:117",
+   "text": "four",
+   "map": "N_T1_LEVELS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1455:27",
+   "text": "5",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1458:10",
+   "text": "1",
+   "map": "MULT_1X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1458:22",
+   "text": "1.5",
+   "map": "MULT_1P5X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1458:36",
+   "text": "2",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1458:48",
+   "text": "3",
+   "map": "MULT_3X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1460:23",
+   "text": "0",
+   "exclude": "E3_math",
+   "note": "F(0)"
+  },
+  {
+   "id": "main.tex:1460:30",
+   "text": "665\\,242.5",
+   "map": "F0_1X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1460:43",
+   "text": "749\\,409.6",
+   "map": "F0_1P5X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1460:56",
+   "text": "812\\,007.6",
+   "map": "F0_2X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1460:69",
+   "text": "875\\,787.4",
+   "map": "F0_3X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1462:21",
+   "text": "5",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1463:8",
+   "text": "0.25",
+   "map": "REF_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1463:17",
+   "text": "1",
+   "map": "REF_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1463:29",
+   "text": "7",
+   "map": "REF_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1463:32",
+   "text": "2025",
+   "map": "REF_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1463:53",
+   "text": "+78.7",
+   "map": "DF_REF_1X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1463:63",
+   "text": "+36.6",
+   "map": "DF_REF_1P5X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1463:73",
+   "text": "-21.9",
+   "map": "DF_REF_2X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1463:83",
+   "text": "-83.3",
+   "map": "DF_REF_3X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1464:8",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1464:14",
+   "text": "4",
+   "map": "SEL_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1464:26",
+   "text": "5",
+   "map": "SEL_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1464:29",
+   "text": "2030",
+   "map": "SEL_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1464:56",
+   "text": "+49.6",
+   "map": "DF_SEL_1P5X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1464:66",
+   "text": "-182.4",
+   "map": "DF_SEL_2X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1464:77",
+   "text": "-408.4",
+   "map": "DF_SEL_3X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1465:8",
+   "text": "1.25",
+   "map": "P125_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1465:17",
+   "text": "4",
+   "map": "P125_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1465:29",
+   "text": "5",
+   "map": "P125_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1465:32",
+   "text": "2030",
+   "map": "P125_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1465:46",
+   "text": "+61.5",
+   "map": "DF_P125_1P5X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1465:56",
+   "text": "-179.7",
+   "map": "DF_P125_2X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1465:67",
+   "text": "-407.2",
+   "map": "DF_P125_3X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1466:8",
+   "text": "1",
+   "map": "N9_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1466:14",
+   "text": "4",
+   "map": "N9_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1466:26",
+   "text": "9",
+   "map": "N9_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1466:29",
+   "text": "2030",
+   "map": "N9_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1466:43",
+   "text": "+60.9",
+   "map": "DF_N9_1P5X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1466:59",
+   "text": "-391.1",
+   "map": "DF_N9_3X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1468:46",
+   "text": "5",
+   "map": "SEL_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1468:49",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1468:62",
+   "text": "5",
+   "map": "SEL3_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1468:65",
+   "text": "1",
+   "map": "SEL3_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1475:77",
+   "text": "2",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1477:15",
+   "text": "1",
+   "map": "MULT_1X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1477:29",
+   "text": "2",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1477:101",
+   "text": "1.5",
+   "map": "MULT_1P5X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1477:117",
+   "text": "3",
+   "map": "MULT_3X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1478:56",
+   "text": "300",
+   "map": "K",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1485:7",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1485:75",
+   "text": "79",
+   "map": "FLEX_SHARE_EV",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1491:18",
+   "text": "1.25",
+   "map": "P125_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1491:72",
+   "text": "2.7",
+   "map": "PAIR_I",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1491:130",
+   "text": "two",
+   "exclude": "E5_noquant",
+   "note": "structural: the two plans reported as one set"
+  },
+  {
+   "id": "main.tex:1491:156",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "structural: one set"
+  },
+  {
+   "id": "main.tex:1491:196",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1491:199",
+   "text": "1.25",
+   "map": "P125_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1492:141",
+   "text": "131.8",
+   "map": "TV_REOPT_NONE",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1497:71",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1500:27",
+   "text": "5",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1510:8",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1510:14",
+   "text": "4",
+   "map": "SEL_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1510:26",
+   "text": "5",
+   "map": "SEL_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1510:29",
+   "text": "2030",
+   "map": "SEL_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1510:39",
+   "text": "944.7",
+   "map": "T2_I_SEL",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1510:48",
+   "text": "-1\\,076.0",
+   "map": "DQ_SEL",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1510:61",
+   "text": "51.1",
+   "map": "T2_TV_SEL",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1510:69",
+   "text": "-182.4",
+   "map": "DF_SEL_2X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1510:80",
+   "text": "-131.8",
+   "map": "DF_SEL_NOTV",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1511:8",
+   "text": "1.25",
+   "map": "P125_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1511:17",
+   "text": "4",
+   "map": "P125_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1511:29",
+   "text": "5",
+   "map": "P125_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1511:32",
+   "text": "2030",
+   "map": "P125_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1511:39",
+   "text": "992.3",
+   "map": "T2_I_P125",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1511:48",
+   "text": "-1\\,122.6",
+   "map": "DQ_P125",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1511:61",
+   "text": "49.4",
+   "map": "T2_TV_P125",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1511:69",
+   "text": "-179.7",
+   "map": "DF_P125_2X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1511:80",
+   "text": "-128.3",
+   "map": "DF_P125_NOTV",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1518:58",
+   "text": "0",
+   "exclude": "E3_math",
+   "note": "Q(0)"
+  },
+  {
+   "id": "main.tex:1526:13",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1526:20",
+   "text": "4",
+   "map": "SEL_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1526:44",
+   "text": "2025",
+   "map": "YEAR_FIRST",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "installation year of the over-budget variant n5_y2025_p1_e4 (T2.I.n5_y2025_p1_e4)"
+  },
+  {
+   "id": "main.tex:1526:60",
+   "text": "1.27",
+   "map": "I_2025_EQUIV",
+   "unit": "MEUR",
+   "scale": 1e-06,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1526:85",
+   "text": "1",
+   "map": "BUDGET",
+   "unit": "MEUR",
+   "scale": 1e-06,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1526:155",
+   "text": "0.94",
+   "map": "T2_I_SEL",
+   "unit": "MEUR",
+   "scale": 1e-06,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1526:172",
+   "text": "2030",
+   "map": "SEL_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1528:8",
+   "text": "2030",
+   "map": "SEL_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1538:62",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1538:100",
+   "text": "three",
+   "map": "N_AGE_SETTINGS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1539:38",
+   "text": "2025",
+   "map": "REF_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1540:32",
+   "text": "429.7",
+   "map": "T3_VAL_NONE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1541:40",
+   "text": "10",
+   "map": "PCT_CYC",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1541:78",
+   "text": "11",
+   "map": "PCT_CAL_FURTHER",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "base = no-aging value (10.82 %); relative to the cycling-only value the step is 12.0 % (PCT_CAL_FURTHER_REL_CYC)"
+  },
+  {
+   "id": "main.tex:1541:141",
+   "text": "21",
+   "map": "PCT_BOTH",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1541:150",
+   "text": "339.8",
+   "map": "T3_VAL_BASE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1542:45",
+   "text": "318.0",
+   "map": "T3_I",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1542:70",
+   "text": "three",
+   "map": "N_AGE_SETTINGS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1542:112",
+   "text": "111.8",
+   "map": "T3_VMI_NONE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1542:121",
+   "text": "21.9",
+   "map": "T3_VMI_BASE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1548:84",
+   "text": "three",
+   "map": "N_AGE_SETTINGS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1548:108",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1552:27",
+   "text": "4",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1562:37",
+   "text": "339.8",
+   "map": "T3_VAL_BASE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1562:45",
+   "text": "21.9",
+   "map": "T3_VMI_BASE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1562:52",
+   "text": "0.85",
+   "map": "T3_EFC_BASE",
+   "unit": "EFC/day",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1562:59",
+   "text": "0.80",
+   "map": "T3_AE_BASE",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1562:66",
+   "text": "0.70",
+   "map": "T3_MINSOH_BASE",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1562:72",
+   "text": "2035",
+   "map": "T3_FLOOR_BASE",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1563:37",
+   "text": "386.3",
+   "map": "T3_VAL_CYC",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1563:45",
+   "text": "68.4",
+   "map": "T3_VMI_CYC",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1563:52",
+   "text": "1.23",
+   "map": "T3_EFC_CYC",
+   "unit": "EFC/day",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1563:59",
+   "text": "0.89",
+   "map": "T3_AE_CYC",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1563:66",
+   "text": "0.83",
+   "map": "T3_MINSOH_CYC",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1564:37",
+   "text": "429.7",
+   "map": "T3_VAL_NONE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1564:45",
+   "text": "111.8",
+   "map": "T3_VMI_NONE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1564:53",
+   "text": "1.35",
+   "map": "T3_EFC_NONE",
+   "unit": "EFC/day",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1564:60",
+   "text": "1.00",
+   "map": "T3_AE_NONE",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1564:67",
+   "text": "1.00",
+   "map": "T3_MINSOH_NONE",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1571:54",
+   "text": "318.0",
+   "map": "T3_I",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1573:87",
+   "text": "0.70",
+   "map": "AG_SOHMIN",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1580:67",
+   "text": "80",
+   "map": "T3_AE_BASE",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1580:135",
+   "text": "0.70",
+   "map": "T3_MINSOH_BASE",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1580:158",
+   "text": "2035",
+   "map": "T3_FLOOR_BASE",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1581:37",
+   "text": "0.09",
+   "map": "SOC_LO_2025",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1581:43",
+   "text": "0.80",
+   "map": "SOC_HI_2025",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1581:55",
+   "text": "2025",
+   "map": "SOC_FIG_YEAR0",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1581:63",
+   "text": "0.07",
+   "map": "SOC_LO_2035",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1581:69",
+   "text": "0.63",
+   "map": "SOC_HI_2035",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1581:81",
+   "text": "2035",
+   "map": "SOC_FIG_YEAR1",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1582:24",
+   "text": "0.85",
+   "map": "T3_EFC_BASE",
+   "unit": "EFC/day",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1582:75",
+   "text": "1.23",
+   "map": "T3_EFC_CYC",
+   "unit": "EFC/day",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1582:108",
+   "text": "1.35",
+   "map": "T3_EFC_NONE",
+   "unit": "EFC/day",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1582:141",
+   "text": "two",
+   "map": "N_AGE_ALTS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1582:160",
+   "text": "44",
+   "map": "PCT_EFC_CYC_MORE",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1582:164",
+   "text": "58",
+   "map": "PCT_EFC_NONE_MORE",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1588:46",
+   "text": "0.48",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1590:46",
+   "text": "0.48",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1592:46",
+   "text": "0.48",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1594:46",
+   "text": "0.48",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1595:75",
+   "text": "four",
+   "map": "FIG_SOC_DAYS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1595:103",
+   "text": "2025",
+   "map": "SOC_FIG_YEAR0",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1595:112",
+   "text": "2035",
+   "map": "SOC_FIG_YEAR1",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1595:153",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1595:212",
+   "text": "10",
+   "map": "FIG_SOC_LOWER_FRAC",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1595:221",
+   "text": "90",
+   "map": "FIG_SOC_UPPER_FRAC",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1601:27",
+   "text": "1.00",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1601:67",
+   "text": "3",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1602:79",
+   "text": "three",
+   "map": "FIG_SOH_ARMS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1602:143",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1602:240",
+   "text": "2025",
+   "map": "YEAR_FIRST",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1602:246",
+   "text": "2029",
+   "map": "BLOCK_END_2025",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1602:252",
+   "text": "2030",
+   "map": "YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1602:258",
+   "text": "2034",
+   "map": "BLOCK_END_2030",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1602:267",
+   "text": "2035",
+   "map": "YEAR_LAST",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1602:273",
+   "text": "2039",
+   "map": "BLOCK_END_2035",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1602:332",
+   "text": "0.70",
+   "map": "FIG_SOH_FLOOR",
+   "unit": "fraction",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1616:119",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1617:78",
+   "text": "163.0",
+   "map": "SP_DF_SEL",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1617:94",
+   "text": "11",
+   "map": "SP_LESS_PCT",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1618:39",
+   "text": "10.0",
+   "map": "SP_DF_REF",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1619:23",
+   "text": "three",
+   "map": "N_SP_PLANS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1624:50",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1627:27",
+   "text": "5",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1632:50",
+   "text": "-163.0",
+   "map": "SP_DF_SEL",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1632:61",
+   "text": "-182.4",
+   "map": "DF_SEL_2X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1633:50",
+   "text": "-10.0",
+   "map": "SP_DF_REF",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1633:71",
+   "text": "-21.9",
+   "map": "DF_REF_2X",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1634:50",
+   "text": "+153.0",
+   "map": "SP_DF_REF_SEL",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1634:61",
+   "text": "+160.6",
+   "map": "EV_DF_REF_SEL",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1641:27",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1641:33",
+   "text": "4",
+   "map": "SEL_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1641:47",
+   "text": "5",
+   "map": "SEL_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1641:63",
+   "text": "2030",
+   "map": "SEL_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1641:85",
+   "text": "0.25",
+   "map": "REF_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1641:94",
+   "text": "1",
+   "map": "REF_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1641:108",
+   "text": "7",
+   "map": "REF_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1641:124",
+   "text": "2025",
+   "map": "REF_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1642:75",
+   "text": "two",
+   "exclude": "E5_noquant",
+   "note": "structural: the two models"
+  },
+  {
+   "id": "main.tex:1645:68",
+   "text": "1.9",
+   "map": "SP_S_SEL",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1645:95",
+   "text": "ten",
+   "map": "SP_WINDOW",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1652:66",
+   "text": "845.4",
+   "map": "DFLEX_EV",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1652:107",
+   "text": "782.6",
+   "map": "DFLEX_SP",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1652:187",
+   "text": "230.6",
+   "map": "DGEN_EV",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1652:196",
+   "text": "280.6",
+   "map": "DGEN_SP",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1652:247",
+   "text": "51.1",
+   "map": "DTV_EV",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1652:255",
+   "text": "44.4",
+   "map": "DTV_SP",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1663:98",
+   "text": "131.8",
+   "map": "TV_REOPT_NONE",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1663:136",
+   "text": "390.1",
+   "map": "TV_REOPT_V",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1664:23",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1664:29",
+   "text": "1.25",
+   "map": "P125_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1664:120",
+   "text": "9.5",
+   "map": "TV_PAIR_V",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1664:125",
+   "text": "10.3",
+   "map": "TV_PAIR_IV",
+   "unit": "kEUR",
+   "scale": -0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1664:204",
+   "text": "two",
+   "exclude": "E5_noquant",
+   "note": "structural: the two plans"
+  },
+  {
+   "id": "main.tex:1664:230",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "structural: one set"
+  },
+  {
+   "id": "main.tex:1670:118",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1673:27",
+   "text": "4",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1678:8",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1678:39",
+   "text": "-182.4",
+   "map": "TV_REOPT_I",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1678:50",
+   "text": "-388.7",
+   "map": "TV_FIXED_II_LO",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1678:62",
+   "text": "-284.5",
+   "map": "TV_FIXED_II",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": "(ii) one-sided at fixed dispatch: bracket [lower, fixed-dispatch value]"
+  },
+  {
+   "id": "main.tex:1678:84",
+   "text": "-338.1",
+   "map": "TV_REOPT_III",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1678:95",
+   "text": "-234.5",
+   "map": "TV_REOPT_IV",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1678:106",
+   "text": "-390.1",
+   "map": "TV_REOPT_V",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1678:117",
+   "text": "-131.8",
+   "map": "TV_REOPT_NONE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1679:8",
+   "text": "1.25",
+   "map": "P125_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1679:21",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1679:39",
+   "text": "+2.7",
+   "map": "TV_PAIR_I",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1679:54",
+   "text": "+3.5",
+   "map": "TV_PAIR_III",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1679:63",
+   "text": "-10.3",
+   "map": "TV_PAIR_IV",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1679:84",
+   "text": "-9.5",
+   "map": "TV_PAIR_V",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1679:104",
+   "text": "+3.5",
+   "map": "TV_PAIR_NONE",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1686:132",
+   "text": "two",
+   "exclude": "E5_noquant",
+   "note": "definition: the smaller of the two factors"
+  },
+  {
+   "id": "main.tex:1695:80",
+   "text": "2",
+   "map": "DISC",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1696:25",
+   "text": "2",
+   "map": "DISC",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1697:68",
+   "text": "0",
+   "map": "RATES",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1698:39",
+   "text": "0",
+   "map": "RATES",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1698:45",
+   "text": "2",
+   "map": "RATES",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1698:53",
+   "text": "5",
+   "map": "RATES",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1698:59",
+   "text": "8",
+   "map": "RATES",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1698:162",
+   "text": "3.3",
+   "map": "DR_BE_REF",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "\"at least\": the recorded value is the fixed-operation root, a lower bound on the re-optimised break-even"
+  },
+  {
+   "id": "main.tex:1703:59",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1703:128",
+   "text": "2",
+   "map": "DISC",
+   "unit": "pct",
+   "scale": 100.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1706:27",
+   "text": "5",
+   "exclude": "E1_markup",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1711:8",
+   "text": "0",
+   "map": "RATES",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1711:13",
+   "text": "-60.0",
+   "map": "DR_REF_0",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1711:23",
+   "text": "-273.8",
+   "map": "DR_SEL_0",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1712:8",
+   "text": "2",
+   "map": "RATES",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1712:13",
+   "text": "-21.9",
+   "map": "DR_REF_2",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1712:23",
+   "text": "-182.4",
+   "map": "DR_SEL_2",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1713:8",
+   "text": "5",
+   "map": "RATES",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1713:13",
+   "text": "+23.8",
+   "map": "DR_REF_5",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1713:34",
+   "text": "-85.7",
+   "map": "DR_SEL_5",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1714:8",
+   "text": "8",
+   "map": "RATES",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1714:13",
+   "text": "+59.0",
+   "map": "DR_REF_8",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1714:34",
+   "text": "-22.7",
+   "map": "DR_SEL_8",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1721:44",
+   "text": "1.04",
+   "map": "DR_I_SEL_0",
+   "unit": "MEUR",
+   "scale": 1e-06,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1732:27",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "limitation: one test system"
+  },
+  {
+   "id": "main.tex:1732:31",
+   "text": "108",
+   "map": "ALL_BUSES",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1733:91",
+   "text": "nine",
+   "map": "N_JOINT",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1744:17",
+   "text": "four",
+   "map": "DAYS_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1760:11",
+   "text": "108",
+   "map": "ALL_BUSES",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1760:105",
+   "text": "12.2",
+   "map": "BM_PCT_OF_PT",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1766:37",
+   "text": "1.5",
+   "map": "MULT_1P5X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "bracket of the entry price: T1 dF > 0 for every plan at 1.5x (smallest +36.6 kEUR), selected plan dF = -182.4 kEUR at 2x"
+  },
+  {
+   "id": "main.tex:1766:45",
+   "text": "2",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1767:7",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1767:66",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1767:69",
+   "text": "1.25",
+   "map": "P125_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1767:79",
+   "text": "4",
+   "map": "SEL_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1767:98",
+   "text": "5",
+   "map": "SEL_NODE",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1767:103",
+   "text": "2030",
+   "map": "SEL_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1768:86",
+   "text": "11",
+   "map": "SP_LESS_PCT",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1768:234",
+   "text": "1",
+   "map": "SEL_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1768:240",
+   "text": "1.25",
+   "map": "P125_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1772:71",
+   "text": "21",
+   "map": "PCT_BOTH",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:1794:50",
+   "text": "2023",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1794:61",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "structural: one shared ESS agent per interface node"
+  },
+  {
+   "id": "main.tex:1801:42",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "structural: one network model per year and day"
+  },
+  {
+   "id": "main.tex:1802:32",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "structural: one model per interface node"
+  },
+  {
+   "id": "main.tex:1803:61",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "(1+r)"
+  },
+  {
+   "id": "main.tex:1803:73",
+   "text": "0",
+   "exclude": "E4_identifier_or_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1807:4",
+   "text": "Two",
+   "exclude": "E5_noquant",
+   "note": "structural: two sets of consensus variables"
+  },
+  {
+   "id": "main.tex:1808:181",
+   "text": "two",
+   "exclude": "E5_noquant",
+   "note": "structural: two channels"
+  },
+  {
+   "id": "main.tex:1815:119",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "2 S^ref"
+  },
+  {
+   "id": "main.tex:1818:99",
+   "text": "2023",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1836:34",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "rho/2"
+  },
+  {
+   "id": "main.tex:1836:95",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1840:42",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "rho/2"
+  },
+  {
+   "id": "main.tex:1840:132",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1843:84",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "2 S^ref"
+  },
+  {
+   "id": "main.tex:1844:41",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "rho/2"
+  },
+  {
+   "id": "main.tex:1844:96",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "2 S^ref"
+  },
+  {
+   "id": "main.tex:1844:120",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1864:103",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "2 S^ref"
+  },
+  {
+   "id": "main.tex:1866:41",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "rho/2"
+  },
+  {
+   "id": "main.tex:1866:104",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "2 S^ref"
+  },
+  {
+   "id": "main.tex:1866:128",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:1897:133",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "scaling statement: one euro"
+  },
+  {
+   "id": "main.tex:1897:175",
+   "text": "one",
+   "exclude": "E5_noquant",
+   "note": "scaling statement: one euro"
+  },
+  {
+   "id": "main.tex:2048:106",
+   "text": "three",
+   "exclude": "E5_noquant",
+   "note": "structural: three local copies (TSO, DSO, ESS agent)"
+  },
+  {
+   "id": "main.tex:2048:200",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "beta = 1/(2 S^ref)"
+  },
+  {
+   "id": "main.tex:2048:203",
+   "text": "2",
+   "exclude": "E3_math",
+   "note": "beta = 1/(2 S^ref)"
+  },
+  {
+   "id": "main.tex:2053:17",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2054:51",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:2054:62",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2055:45",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:2062:23",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2063:21",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2063:47",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2073:21",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2073:87",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2073:114",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2080:23",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2081:30",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2081:59",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k+1"
+  },
+  {
+   "id": "main.tex:2093:69",
+   "text": "2011",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:2094:78",
+   "text": "ten",
+   "map": "FREEZE_N",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2094:119",
+   "text": "200",
+   "map": "FREEZE_BACKSTOP",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2102:192",
+   "text": "three",
+   "exclude": "E5_noquant",
+   "note": "structural: three agents"
+  },
+  {
+   "id": "main.tex:2103:134",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:2103:146",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:2103:181",
+   "text": "2",
+   "exclude": "E3_math_index",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:2104:48",
+   "text": "2011",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:2109:77",
+   "text": "ten",
+   "map": "STREAK",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2114:86",
+   "text": "2011",
+   "exclude": "E2_xref",
+   "note": "auto (extractor rule)"
+  },
+  {
+   "id": "main.tex:2130:104",
+   "text": "ten",
+   "map": "SP_WINDOW",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "settled check over the last W cycles (frozen mapping W = bar_window = 10)"
+  },
+  {
+   "id": "main.tex:2135:59",
+   "text": "three",
+   "exclude": "E5_noquant",
+   "note": "definition: the three terms of the pair variation"
+  },
+  {
+   "id": "main.tex:2136:95",
+   "text": "ten",
+   "map": "SP_WINDOW",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2147:60",
+   "text": "2",
+   "map": "AGUARD_DEN",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2153:76",
+   "text": "three",
+   "map": "N_PHYS_LIMITS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2153:188",
+   "text": "12.5",
+   "map": "LIM_INTERFACE",
+   "unit": "kW",
+   "scale": 1000.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2153:197",
+   "text": "5",
+   "map": "LIM_INTERFACE_PCT",
+   "unit": "pct",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2153:277",
+   "text": "10^{-5}",
+   "map": "LIM_ESSO",
+   "unit": "MW",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2153:365",
+   "text": "10^{-5}",
+   "map": "LIM_CLOSURE",
+   "unit": "pu",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2159:68",
+   "text": "110",
+   "map": "SP_PMAX_LO",
+   "unit": "kW",
+   "scale": 1000.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2159:73",
+   "text": "124",
+   "map": "SP_PMAX_HI",
+   "unit": "kW",
+   "scale": 1000.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2159:83",
+   "text": "one",
+   "map": "SP_MAX_POINT_COUNT",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2159:121",
+   "text": "5",
+   "map": "SP_PMAX_DN_SEL",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2159:197",
+   "text": "2.6",
+   "map": "SP_PRMS_LO",
+   "unit": "kW",
+   "scale": 1000.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2159:202",
+   "text": "3.9",
+   "map": "SP_PRMS_HI",
+   "unit": "kW",
+   "scale": 1000.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2160:84",
+   "text": "2.2",
+   "map": "SP_PR_MAXDIFF",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": "\"at most\": also holds as a bound"
+  },
+  {
+   "id": "main.tex:2164:208",
+   "text": "three",
+   "map": "PILOT_INIT_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2164:244",
+   "text": "one",
+   "map": "PILOT_STAGED_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2165:25",
+   "text": "three",
+   "map": "EEV_TERMS_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2165:68",
+   "text": "twice",
+   "map": "EEV_FACTOR",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2165:167",
+   "text": "175",
+   "map": "K_EV",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2166:41",
+   "text": "17.49",
+   "map": "E_EV",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2167:27",
+   "text": "10",
+   "map": "R",
+   "unit": "kEUR",
+   "scale": 0.001,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2188:124",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k <- 1"
+  },
+  {
+   "id": "main.tex:2200:21",
+   "text": "1",
+   "exclude": "E3_math",
+   "note": "k <- k + 1"
+  },
+  {
+   "id": "main.tex:2209:42",
+   "text": "3.14.18",
+   "map": "IPOPT_VERSION",
+   "unit": "string",
+   "scale": null,
+   "compare": "str",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2209:64",
+   "text": "6.9.5",
+   "map": "PYOMO_VERSION",
+   "unit": "string",
+   "scale": null,
+   "compare": "str",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2209:85",
+   "text": "2.2.3",
+   "map": "HSL_VERSION",
+   "unit": "string",
+   "scale": null,
+   "compare": "str",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2209:91",
+   "text": "MA97",
+   "map": "LS_NETWORK",
+   "unit": "string",
+   "scale": null,
+   "compare": "str_ci",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2209:137",
+   "text": "MA57",
+   "map": "LS_ESSO",
+   "unit": "string",
+   "scale": null,
+   "compare": "str_ci",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2214:35",
+   "text": "300",
+   "map": "CAP_EXIT",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2215:85",
+   "text": "300",
+   "map": "CAP_SETTLED",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2230:83",
+   "text": "0.25",
+   "map": "SCREEN_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2230:102",
+   "text": "0.5",
+   "map": "SCREEN_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2230:119",
+   "text": "1",
+   "map": "SCREEN_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2230:152",
+   "text": "18",
+   "map": "SCREEN_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:31",
+   "text": "0.5",
+   "map": "LADDER2X_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:39",
+   "text": "1.0",
+   "map": "LADDER2X_P",
+   "unit": "MVA",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:56",
+   "text": "5",
+   "map": "LADDER2X_NODES",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:62",
+   "text": "9",
+   "map": "LADDER2X_NODES",
+   "unit": "node",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:67",
+   "text": "2030",
+   "map": "LADDER2X_YEARS",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:77",
+   "text": "two",
+   "map": "LADDER_NODEYEARS_N",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:142",
+   "text": "2",
+   "map": "LADDER2X_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:148",
+   "text": "4",
+   "map": "LADDER2X_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:157",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:189",
+   "text": "1",
+   "map": "LADDER1X_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2231:195",
+   "text": "2",
+   "map": "LADDER1X_E",
+   "unit": "MWh",
+   "scale": 1.0,
+   "compare": "in",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2232:8",
+   "text": "two",
+   "map": "N_CANDIDATES",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2232:102",
+   "text": "300",
+   "map": "CAP_SETTLED",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2238:42",
+   "text": "five",
+   "map": "BATCH",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2239:45",
+   "text": "120",
+   "map": "CEIL_2X",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2239:54",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2239:86",
+   "text": "60",
+   "map": "CEIL_1X",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2240:26",
+   "text": "80",
+   "map": "POLL_CAP",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2244:7",
+   "text": "twice",
+   "map": "MULT_2X",
+   "unit": "multiple",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2244:181",
+   "text": "300",
+   "map": "CAP_SETTLED",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2252:24",
+   "text": "110",
+   "map": "ACC_EVALS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2252:43",
+   "text": "30",
+   "map": "ACC_RUNS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2252:58",
+   "text": "106.6",
+   "map": "ACC_HOURS",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2252:114",
+   "text": "M2",
+   "map": "HW_CHIP",
+   "unit": "string",
+   "scale": null,
+   "compare": "str",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2252:132",
+   "text": "12",
+   "map": "HW_CORES",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2252:142",
+   "text": "32",
+   "map": "HW_MEM_GB",
+   "unit": "GB",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "GiB from hw.memsize (system_profiler: \"Memory: 32 GB\"); read 2026-12-03, not at run time"
+  },
+  {
+   "id": "main.tex:2253:10",
+   "text": "five",
+   "map": "EV_CONC_MAX",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2253:76",
+   "text": "2.0",
+   "map": "EV_WALL_MIN",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2253:81",
+   "text": "2.7",
+   "map": "EV_WALL_MAX",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2253:90",
+   "text": "300",
+   "map": "K",
+   "unit": "cycles",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2253:165",
+   "text": "18",
+   "map": "SP_WALL_MIN",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2253:169",
+   "text": "20",
+   "map": "SP_WALL_MAX",
+   "unit": "h",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2253:184",
+   "text": "16",
+   "map": "SP_RSS_MEAN_GB",
+   "unit": "GB",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "\"about\": mean of the three SP peak child RSS, 16.41/16.45/16.51 GB (1e9 B) = 15.28-15.37 GiB"
+  },
+  {
+   "id": "main.tex:2257:21",
+   "text": "two",
+   "map": "CENTRAL_N_BLOCKS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2257:98",
+   "text": "2025",
+   "map": "CENTRAL_YEAR_A",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2257:114",
+   "text": "2035",
+   "map": "CENTRAL_YEAR_B",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2257:183",
+   "text": "108",
+   "map": "ALL_BUSES",
+   "unit": "bus",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2258:58",
+   "text": "16.7",
+   "map": "CENTRAL_EB_A",
+   "unit": "EUR",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2258:67",
+   "text": "114.7",
+   "map": "CENTRAL_EB_B",
+   "unit": "EUR",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2258:126",
+   "text": "2\\times10^{-7}",
+   "map": "CENTRAL_REL_A",
+   "unit": "rel",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2258:147",
+   "text": "2\\times10^{-6}",
+   "map": "CENTRAL_REL_B",
+   "unit": "rel",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2259:71",
+   "text": "four",
+   "map": "OLD_CHECK_NDAYS",
+   "unit": "count",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2259:99",
+   "text": "2025",
+   "map": "OLD_CHECK_YEAR",
+   "unit": "year",
+   "scale": 1.0,
+   "compare": "num",
+   "note": ""
+  },
+  {
+   "id": "main.tex:2259:117",
+   "text": "0.13",
+   "map": "OLD_CHECK_MAXABS",
+   "unit": "EUR",
+   "scale": 1.0,
+   "compare": "num",
+   "note": "\"within\": true as an upper bound (0.1245 <= 0.13); the record rounds to 0.12"
+  }
+ ]
+}

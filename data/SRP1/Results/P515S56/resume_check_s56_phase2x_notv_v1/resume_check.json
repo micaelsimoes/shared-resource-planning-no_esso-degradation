@@ -1,0 +1,508 @@
+{
+ "all_checks_ok": true,
+ "ceiling_check": {
+  "carried_h": 0.0,
+  "ceiling_h": 4.0,
+  "cumulative_h": 0.0,
+  "cumulative_plus_projected_h": 3.0935732228831774,
+  "frozen_projection_h": 3.0935732228831774,
+  "max_measured_same_depth_h": null,
+  "next_block_depth": "settled",
+  "projected_next_block_h": 3.0935732228831774,
+  "rule": "before the block: cumulative measured hours (completed launch walls + interrupted launch walls) + projected wall of the block (max(frozen settled projection, largest measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run",
+  "stop": false
+ },
+ "checks": [
+  {
+   "check": "spec name carries its hash; a fixed-plan spec; harness oracle; not test-only",
+   "detail": null,
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "the declared price level and TV flag at both depths; the harness configuration equals fixed_harness_config now (and the driver's phase configuration at 1.0 / 2.0 with TV True)",
+   "detail": {
+    "levels": [
+     2.0,
+     false
+    ]
+   },
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "the plans: each in the domain, I(x) <= B (recorded), labels and keys recompute; the reference recorded",
+   "detail": [
+    [
+     "n5_y2030_p1_e4",
+     944672.0860765042
+    ],
+    [
+     "n5_y2030_p1.25_e4",
+     992268.1082843702
+    ],
+    [
+     "n5_y2030_p1_e3.5",
+     850386.0864208741
+    ],
+    [
+     "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+     992268.1082843702
+    ],
+    [
+     "n5_y2030_p0.75_e3",
+     708504.0645573782
+    ]
+   ],
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "R, e_EV, K_EV; ceiling 4 h, carried 0",
+   "detail": null,
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "predictions embedded (must-hold M present); source sha256 = the predictions file's",
+   "detail": {
+    "embedded": "e22dd6bbf2ad49044601f143d711e859c014c58692bf835b8a452506f08c4b53",
+    "file": "e22dd6bbf2ad49044601f143d711e859c014c58692bf835b8a452506f08c4b53"
+   },
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "capture checklist all true; collision scan 0 collisions; disk scan 0 hits",
+   "detail": {
+    "disk": [],
+    "scan": {
+     "collisions": [],
+     "n_excluded_cache_roots": 0,
+     "n_excluded_own_root": 0,
+     "n_files_scanned": 399,
+     "n_keys": 74084,
+     "scope": "git ls-files data/SRP1/Results: campaign_spec_* / search_spec_* / phase_spec_* / launches/launch_*.json"
+    }
+   },
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "no-TV: no cache source; one (i) settled record per plan in the comparison roots; isolation: no-TV key != (i) key and == the TV-absent key on every plan and depth; no comparison record carries a no-TV key",
+   "detail": {
+    "records": [
+     [
+      "n5_y2030_p1_e4",
+      "data/SRP1/Results/P515S56/phase2x_ev_v2",
+      6
+     ],
+     [
+      "n5_y2030_p1.25_e4",
+      "data/SRP1/Results/P515S56/phase2x_ev_v2",
+      7
+     ],
+     [
+      "n5_y2030_p1_e3.5",
+      "data/SRP1/Results/P515S56/phase2x_ev_v2",
+      7
+     ],
+     [
+      "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+      "data/SRP1/Results/P515S56/phase2x_ev_v2",
+      8
+     ],
+     [
+      "n5_y2030_p0.75_e3",
+      "data/SRP1/Results/P515S56/phase2x_ev_v2",
+      7
+     ]
+    ]
+   },
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "no code drift against the spec code_sha256 (the driver files and the fixed-plan module)",
+   "detail": [],
+   "ok": true,
+   "part": "A"
+  },
+  {
+   "check": "the root holds only the spec and its freeze logs",
+   "detail": [
+    "freeze_stderr.log",
+    "freeze_stdout.log",
+    "phase_spec_a025204c.json"
+   ],
+   "ok": true,
+   "part": "B"
+  },
+  {
+   "check": "the launch checks hold (cache / comparison roots re-verified; this module committed clean)",
+   "detail": null,
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the cache serves no settled record of any plan",
+   "detail": {
+    "n_cache": 0
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "replay of the empty chain = the initial state; first action = ONE settled block of exactly the plans in the declared order",
+   "detail": {
+    "action_index": 0,
+    "depth": "settled",
+    "kind": "evaluate",
+    "purpose": "fixed_plan_settled",
+    "stage": "fixed_plan",
+    "sub_action": null,
+    "zs": [
+     [
+      0,
+      0,
+      4,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      4,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      4,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      3,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "the ceiling check before the block passes (0 h + projected settled block <= 4 h)",
+   "detail": {
+    "carried_h": 0.0,
+    "ceiling_h": 4.0,
+    "cumulative_h": 0.0,
+    "cumulative_plus_projected_h": 3.0935732228831774,
+    "frozen_projection_h": 3.0935732228831774,
+    "max_measured_same_depth_h": null,
+    "next_block_depth": "settled",
+    "projected_next_block_h": 3.0935732228831774,
+    "rule": "before the block: cumulative measured hours (completed launch walls + interrupted launch walls) + projected wall of the block (max(frozen settled projection, largest measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run",
+    "stop": false
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "memory for the block: 5 x 3.29 GiB available now (read with this session open)",
+   "detail": {
+    "available_gib": 21.477676391601562,
+    "concurrency": 5,
+    "hw_memsize_gib": 32.0,
+    "page_size": 16384,
+    "pages": {
+     "Anonymous pages": 478743,
+     "Pages occupied by compressor": 72134,
+     "Pages wired down": 138714
+    },
+    "pass": true,
+    "per_slot_gib": 3.29,
+    "required_gib": 16.45,
+    "rule": "hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)",
+    "utc": "2026-11-27T00:31:04.740554+00:00"
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "disk: free space >= n plans x the largest settled eval dir measured at 1x / 2x",
+   "detail": {
+    "free_gib": 77.85212326049805,
+    "largest": "phase1x_ev_v1/launches/launch_007/evals/dd1233660d884286_n5_y2030_p0_5_e1__n7_y2025_p0_25_e1__n7_y2030_p0_25_e0_5__n9_y2035_p0_25_e0_5__settled__ev_1x",
+    "need_gib": 2.6713944924995303
+   },
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "nothing written under the root by this check",
+   "detail": null,
+   "ok": true,
+   "part": "C"
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == []",
+   "detail": [],
+   "ok": true,
+   "part": "guards"
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": {
+    "load": 0,
+    "loads": 0
+   },
+   "ok": true,
+   "part": "guards"
+  }
+ ],
+ "disk": {
+  "free_bytes": 83593080832,
+  "largest_settled_eval_dir": "phase1x_ev_v1/launches/launch_007/evals/dd1233660d884286_n5_y2030_p0_5_e1__n7_y2025_p0_25_e1__n7_y2030_p0_25_e0_5__n9_y2035_p0_25_e0_5__settled__ev_1x",
+  "largest_settled_eval_dir_bytes": 573677599,
+  "need_bytes": 2868387995
+ },
+ "failed_checks": [],
+ "finished_utc": "2026-11-27T00:31:04.862901+00:00",
+ "first_action": {
+  "action_index": 0,
+  "depth": "settled",
+  "kind": "evaluate",
+  "purpose": "fixed_plan_settled",
+  "stage": "fixed_plan",
+  "sub_action": null,
+  "zs": [
+   [
+    0,
+    0,
+    4,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    5,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    4,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    4,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    3,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "first_action_labels": [
+  "n5_y2030_p1_e4",
+  "n5_y2030_p1.25_e4",
+  "n5_y2030_p1_e3.5",
+  "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+  "n5_y2030_p0.75_e3"
+ ],
+ "git_head": "781ed2a26ecf70459e567b7f5d8c132c07b9eeec",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "memory": {
+  "available_gib": 21.477676391601562,
+  "concurrency": 5,
+  "hw_memsize_gib": 32.0,
+  "page_size": 16384,
+  "pages": {
+   "Anonymous pages": 478743,
+   "Pages occupied by compressor": 72134,
+   "Pages wired down": 138714
+  },
+  "pass": true,
+  "per_slot_gib": 3.29,
+  "required_gib": 16.45,
+  "rule": "hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)",
+  "utc": "2026-11-27T00:31:04.740554+00:00"
+ },
+ "phase_spec": "phase_spec_a025204c.json",
+ "phase_spec_sha256": "a025204c0ac5c329dc5281159f602c5ad0c0b344217b9e738f888155376c13ca",
+ "price_level": 2.0,
+ "python": "3.11.11",
+ "root": "data/SRP1/Results/P515S56/phase2x_notv_v1",
+ "schema": "p515_s56_fixed_plan_resume_check_v1",
+ "script": "p515_s56_fixed_plan_resume_check.py",
+ "script_sha256": "cb5410bb337ad36d26360decb96a61dfae2d4bd073b9d512c24619349ccc0c88",
+ "solve_claim": "ZERO SOLVES, guard-verified; pickle blocked (0); nothing written outside --out",
+ "started_utc": "2026-11-27T00:31:04.506777+00:00",
+ "tv_in_objective": false,
+ "wall_s": 0.3560020923614502
+}

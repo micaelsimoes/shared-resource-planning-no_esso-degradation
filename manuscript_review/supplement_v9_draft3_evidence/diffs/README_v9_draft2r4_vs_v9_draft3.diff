@@ -1,0 +1,138 @@
+--- v9_draft2r4/SRP1_supplement_v9_draft2r4_13bf937b.zip/README.md
++++ v9_draft3/SRP1_supplement_v9_draft3_072b4cae.zip/README.md
+@@ -31,14 +31,16 @@
+ | S6 Investment Screening and Initialization | `S6_screening_half_base_prices.csv` | 23 | 18 | Table S7 |
+ | S7 Investment Evaluation Results | `S7_evaluation_record.csv` | 73 | 34 | Tables S9, S10, S11 |
+ | S8 Investment Comparisons and Numerical Assessment | `S8_pairwise_comparisons.csv` | 100 | 20 | Tables S12, S17 |
+-| S9 Selected plan: operation, savings and aging | `S9_aging_selected_plan.csv` | 5 | 21 | Table S15 |
+-| S9 Selected plan: operation, savings and aging | `S9_aging_selected_plan_pairs.csv` | 6 | 8 | Table S16 |
+-| S9 Selected plan: operation, savings and aging | `S9_displaced_flexibility.csv` | 96 | 12 | Figures S17, S18, S19, S20 |
+-| S9 Selected plan: operation, savings and aging | `S9_displaced_flexibility_daily.csv` | 12 | 8 | none (data only) |
+-| S9 Selected plan: operation, savings and aging | `S9_dn_savings_by_network.csv` | 4 | 5 | Table S14 |
+-| S9 Selected plan: operation, savings and aging | `S9_savings_by_period_and_season.csv` | 8 | 7 | Table S13 |
+-| S9 Selected plan: operation, savings and aging | `S9_soh_selected_unit.csv` | 9 | 4 | Figure S21 |
+-| S9 Selected plan: operation, savings and aging | `S9_unit_operation.csv` | 200 | 9 | Figures S13, S14, S15, S16 |
++| S9 Operation and Economic Performance of the Selected Plan | `S9_adn7_interaction_2030_summer.csv` | 24 | 13 | none (data only) |
++| S9 Operation and Economic Performance of the Selected Plan | `S9_aging_selected_plan.csv` | 5 | 21 | Table S15 |
++| S9 Operation and Economic Performance of the Selected Plan | `S9_aging_selected_plan_pairs.csv` | 6 | 8 | Table S16 |
++| S9 Operation and Economic Performance of the Selected Plan | `S9_displaced_flexibility.csv` | 96 | 12 | Figures S17, S18, S19, S20 |
++| S9 Operation and Economic Performance of the Selected Plan | `S9_displaced_flexibility_daily.csv` | 12 | 8 | none (data only) |
++| S9 Operation and Economic Performance of the Selected Plan | `S9_dn_savings_by_network.csv` | 4 | 5 | Table S14 |
++| S9 Operation and Economic Performance of the Selected Plan | `S9_savings_by_period_and_season.csv` | 8 | 7 | Table S13 |
++| S9 Operation and Economic Performance of the Selected Plan | `S9_soh_selected_unit.csv` | 9 | 4 | Figure S21 |
++| S9 Operation and Economic Performance of the Selected Plan | `S9_tn_generation_2030_summer.csv` | 24 | 8 | none (data only) |
++| S9 Operation and Economic Performance of the Selected Plan | `S9_unit_operation.csv` | 200 | 9 | Figures S13, S14, S15, S16 |
+ 
+ ## Conventions
+ 
+@@ -475,9 +477,29 @@
+ | `note` |  | remarks |
+ | `paper_status` |  | how the revised article (43f4a56) reports the value: reported = the article prints the value at the precision shown, or prints the statement; derived = the article does not print the value, but it follows from quantities or a statement the article prints (listed in written_in_paper); supplement_only = the value is printed only in this supplementary material (written_in_paper empty) |
+ 
++### `S9_adn7_interaction_2030_summer.csv`
++
++Section S9 (Operation and Economic Performance of the Selected Plan); shown in: none (data only). Selected plan against no storage on the representative summer day of 2030, in 24 one-hour periods: the net active power of the shared ESS at node 5 and, for the ADN at node 7, the active-power import from the TN and the upward and downward flexibility activated, without storage (E14 in Table S9) and with the selected unit (E23 in Table S9), with their differences (with the unit minus without storage). Both evaluations use expected profiles at the base flexibility prices after 300 coordination cycles; the selected unit includes cycling and calendar aging and the terminal credit. Figures S17 to S20 instead show the downward flexibility of the three ADNs together in 2035, with the difference taken in the opposite order (without storage minus with the unit). 24 rows, 13 columns.
++
++| column | unit | definition |
++|---|---|---|
++| `year` |  | representative year (2030) |
++| `season` |  | representative day (summer) |
++| `period` |  | operating period t = 1 to 24 of one hour; period t runs from hour t - 1 to hour t |
++| `ess_net_power_n5_MW` | MW | net active power of the shared ESS at node 5 in the evaluation with the selected unit (E23), positive when charging; hourly mean |
++| `adn7_import_no_storage_MW` | MW | active power imported by the ADN at node 7 from the TN, measured on the DSO side of the interface, positive into the ADN; evaluation without storage (E14); hourly mean |
++| `adn7_import_with_unit_MW` | MW | as adn7_import_no_storage_MW, evaluation with the selected unit (E23) |
++| `d_adn7_import_MW` | MW | adn7_import_with_unit_MW - adn7_import_no_storage_MW |
++| `adn7_up_no_storage_MW` | MW | upward flexibility activated in the ADN at node 7 (increase in demand), summed over its 32 flexible loads, as a positive magnitude; evaluation without storage (E14) |
++| `adn7_up_with_unit_MW` | MW | as adn7_up_no_storage_MW, evaluation with the selected unit (E23) |
++| `adn7_down_no_storage_MW` | MW | downward flexibility activated in the ADN at node 7 (decrease in demand), summed over its 32 flexible loads, as a positive magnitude; evaluation without storage (E14) |
++| `adn7_down_with_unit_MW` | MW | as adn7_down_no_storage_MW, evaluation with the selected unit (E23) |
++| `d_up_MW` | MW | adn7_up_with_unit_MW - adn7_up_no_storage_MW |
++| `d_down_MW` | MW | adn7_down_with_unit_MW - adn7_down_no_storage_MW; negative = less downward activation with the unit |
++
+ ### `S9_aging_selected_plan.csv`
+ 
+-Section S9 (Selected plan: operation, savings and aging); shown in: Table S15. Selected plan under the three aging settings and without terminal credit: costs, savings against no storage, utilization and state of health. 5 rows, 21 columns.
++Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Table S15. Selected plan under the three aging settings and without terminal credit: costs, savings against no storage, utilization and state of health. 5 rows, 21 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -505,7 +527,7 @@
+ 
+ ### `S9_aging_selected_plan_pairs.csv`
+ 
+-Section S9 (Selected plan: operation, savings and aging); shown in: Table S16. Selected plan: differences between the aging settings, with their numerical variation and class. 6 rows, 8 columns.
++Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Table S16. Selected plan: differences between the aging settings, with their numerical variation and class. 6 rows, 8 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -520,7 +542,7 @@
+ 
+ ### `S9_displaced_flexibility.csv`
+ 
+-Section S9 (Selected plan: operation, savings and aging); shown in: Figures S17, S18, S19, S20. Selected plan: downward flexibility procured hour by hour in the three ADNs, without storage and with the unit, on the four representative days of 2025 and 2035, per ADN and summed. 96 rows, 12 columns.
++Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Figures S17, S18, S19, S20. Selected plan: downward flexibility procured hour by hour in the three ADNs, without storage and with the unit, on the four representative days of 2025 and 2035, per ADN and summed. 96 rows, 12 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -539,7 +561,7 @@
+ 
+ ### `S9_displaced_flexibility_daily.csv`
+ 
+-Section S9 (Selected plan: operation, savings and aging); shown in: none (data only). Selected plan: downward flexibility displaced by the unit over each representative day of 2025 and 2035, per ADN and in total. 12 rows, 8 columns.
++Section S9 (Operation and Economic Performance of the Selected Plan); shown in: none (data only). Selected plan: downward flexibility displaced by the unit over each representative day of 2025 and 2035, per ADN and in total. 12 rows, 8 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -554,7 +576,7 @@
+ 
+ ### `S9_dn_savings_by_network.csv`
+ 
+-Section S9 (Selected plan: operation, savings and aging); shown in: Table S14. Selected plan against no storage: avoided DN flexibility cost by ADN and planning period. 4 rows, 5 columns.
++Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Table S14. Selected plan against no storage: avoided DN flexibility cost by ADN and planning period. 4 rows, 5 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -566,7 +588,7 @@
+ 
+ ### `S9_savings_by_period_and_season.csv`
+ 
+-Section S9 (Selected plan: operation, savings and aging); shown in: Table S13. Selected plan against no storage: avoided DN flexibility cost and avoided TN generation cost by planning period and season. 8 rows, 7 columns.
++Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Table S13. Selected plan against no storage: avoided DN flexibility cost and avoided TN generation cost by planning period and season. 8 rows, 7 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -580,7 +602,7 @@
+ 
+ ### `S9_soh_selected_unit.csv`
+ 
+-Section S9 (Selected plan: operation, savings and aging); shown in: Figure S21. State of health of the selected unit at installation and at the end of each planning period under the three aging settings. 9 rows, 4 columns.
++Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Figure S21. State of health of the selected unit at installation and at the end of each planning period under the three aging settings. 9 rows, 4 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|
+@@ -589,9 +611,24 @@
+ | `point` |  | installation, or end of the planning period |
+ | `soh` |  | state of health of the selected unit |
+ 
++### `S9_tn_generation_2030_summer.csv`
++
++Section S9 (Operation and Economic Performance of the Selected Plan); shown in: none (data only). Selected plan against no storage on the representative summer day of 2030, in 24 one-hour periods: the change in the total active-power output of the conventional TN generators 1, 2 and 3 (with the unit minus without storage; renewable generators excluded), the generators at their lower output limit in each evaluation, and the total conventional output in each evaluation, without storage (E14 in Table S9) and with the selected unit (E23 in Table S9). The totals are read from the evaluation records; their difference equals the change within 1e-8 MW. 24 rows, 8 columns.
++
++| column | unit | definition |
++|---|---|---|
++| `year` |  | representative year (2030) |
++| `season` |  | representative day (summer) |
++| `period` |  | operating period t = 1 to 24 of one hour; period t runs from hour t - 1 to hour t |
++| `d_conventional_TN_MW` | MW | change in the total active-power output of the conventional TN generators 1, 2 and 3 (renewable generators excluded): evaluation with the selected unit (E23) minus evaluation without storage (E14), the sum of the three per-generator changes; small nonzero values are kept as computed |
++| `at_lower_no_storage` |  | identifiers of the conventional TN generators at their lower output limit in the evaluation without storage (E14), comma-separated; empty when none. A generator is at its limit when its output is within 0.0001 MW of the lower bound of the model: 0 MW relaxed by the bound tolerance of 1e-5 p.u. (100 MVA base), i.e. -0.001 MW |
++| `at_lower_with_unit` |  | as at_lower_no_storage, evaluation with the selected unit (E23) |
++| `conventional_TN_no_storage_MW` | MW | total active-power output of the conventional TN generators 1, 2 and 3 in the evaluation without storage (E14); hourly mean. In periods with all three generators at their lower limit the total is about -0.003 MW: each lower bound (0 MW) is relaxed by -0.001 MW (see at_lower_no_storage) |
++| `conventional_TN_with_unit_MW` | MW | as conventional_TN_no_storage_MW, evaluation with the selected unit (E23); conventional_TN_with_unit_MW - conventional_TN_no_storage_MW = d_conventional_TN_MW within 1e-8 MW in every period |
++
+ ### `S9_unit_operation.csv`
+ 
+-Section S9 (Selected plan: operation, savings and aging); shown in: Figures S13, S14, S15, S16. Selected plan: stored energy and net active power of the unit, hour by hour, on the four representative days of 2030 and 2035, with the 10 % and 90 % limits of the available energy. 200 rows, 9 columns.
++Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Figures S13, S14, S15, S16. Selected plan: stored energy and net active power of the unit, hour by hour, on the four representative days of 2030 and 2035, with the 10 % and 90 % limits of the available energy. 200 rows, 9 columns.
+ 
+ | column | unit | definition |
+ |---|---|---|

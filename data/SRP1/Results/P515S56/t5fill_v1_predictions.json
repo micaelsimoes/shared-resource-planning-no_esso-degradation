@@ -1,0 +1,402 @@
+{
+ "authority": "TASKS.md \"Table 5 completion runs (author order, 2026-12-09)\": Planner predictions recorded 2026-12-09 before freeze/launch (statements copied verbatim from TASKS.md at 92ff0050; evaluated_as added by the Worker -- readings for the Planner to confirm; all RECORDED, NON-STOPPING except M, the must-hold type)",
+ "derived_from_existing_data": {
+  "BAND_eur": 3000.0,
+  "R_BAND_source": {
+   "BAND": {
+    "key_path": "/pairs/n7_minus_x0/class_at_R/expert_ruling_3_band/band_eur",
+    "path": "data/SRP1/Results/P515S56/sp2x_v1/compare_n7_three_run/sp_compare.json",
+    "sha256": "7f4bdc8707d1f4b36582fc3d6c229f8a23ee6e15863a594b8689aec2655dce14"
+   },
+   "R": {
+    "key_path": "/R",
+    "path": "data/SRP1/Results/P515S56/sp2x_v1/compare_n7_three_run/sp_compare.json",
+    "sha256": "7f4bdc8707d1f4b36582fc3d6c229f8a23ee6e15863a594b8689aec2655dce14"
+   }
+  },
+  "R_eur": 10000.0,
+  "basis_discrepancy": {
+   "A5_B3_1.5x": "the statements cite \"1.5x +16.3\" for F(n9) - F(n5 p1_e4) at new 1.5x (old 3.0); the committed cell T1.n.3.0.n9_minus_p1 is +17,304.08 EUR (tables v4). Recorded, statement kept verbatim; the thresholds of A5 and B3 do not use it"
+  },
+  "budget_eur": 1000000.0,
+  "comparators": {
+   "A_old_1.0_x0": {
+    "F_set": 665242478.8076568,
+    "I": 0.0,
+    "V": {
+     "A": 249.4386973161441,
+     "G": 0.0,
+     "PR": 140.8805605001871,
+     "S": 14.964313268661499
+    },
+    "candidate_key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+    "eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/cad9c4b0c8e61a8a_x0__settled__ev_1x",
+    "eval_key": "cad9c4b0c8e61a8af5458b42d60de00e4e494199de5206633d18aa55bbac079a",
+    "evaluation_record_sha256": "478fae831b250e52c64a7c3d375cebaa6da640abe30792557f345c7ff1e85a08",
+    "gates": {
+     "d1_efficiency_equality": true,
+     "esso_slack_gate": true,
+     "interface_p_ceiling_12p5kw": true,
+     "network_closure_slack_le_tau_cl": true,
+     "status_ok_and_guards_exact": true
+    },
+    "gates_pass": true,
+    "k_star_exit_view_read_cycle": 85,
+    "label": "x0",
+    "mapping": "D.map_record(D.read_eval_files(eval_dir), settled, D.MAPPING_PARAMETERS) (oracle mapping v2)",
+    "price_level_old": 1.0,
+    "role": "Launch A reference: x0 at old 1.0 (new 0.5x), served from the cache root phase1x_ev_v1 (phase_spec_feb487b7.json) by exact eval key",
+    "settled_checks": {
+     "K_at_least_W": true,
+     "guards_exact_and_no_local_failure": true,
+     "last_W_at_tail_depth": true,
+     "reached_K": true,
+     "stop_disabled_declared": true,
+     "would_have_certified_each_of_last_W": true
+    },
+    "status_settled": "settled"
+   },
+   "B_old_2.0_x0": {
+    "F_set": 812007610.4495497,
+    "I": 0.0,
+    "V": {
+     "A": 33.342079917744186,
+     "G": 0.0,
+     "PR": 5.4578185077570165,
+     "S": 13.453319787979126
+    },
+    "candidate_key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+    "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+    "eval_key": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382",
+    "evaluation_record_sha256": "d135656e548a1a2c7f9dcab972df480421611541e475e014c0d8d5db32dcea6b",
+    "gates": {
+     "d1_efficiency_equality": true,
+     "esso_slack_gate": true,
+     "interface_p_ceiling_12p5kw": true,
+     "network_closure_slack_le_tau_cl": true,
+     "status_ok_and_guards_exact": true
+    },
+    "gates_pass": true,
+    "k_star_exit_view_read_cycle": 120,
+    "label": "x0",
+    "mapping": "D.map_record(D.read_eval_files(eval_dir), settled, D.MAPPING_PARAMETERS) (oracle mapping v2)",
+    "price_level_old": 2.0,
+    "role": "Launch B comparator: x0 at old 2.0 (new 1x), the pilot x0_i1 settled record (served as cache record in phase2x_ev_v2/v3, phase_spec_600bbceb.json cache_sources[0]); read by exact eval key at the evaluation (T5-c)",
+    "settled_checks": {
+     "K_at_least_W": true,
+     "guards_exact_and_no_local_failure": true,
+     "last_W_at_tail_depth": true,
+     "reached_K": true,
+     "stop_disabled_declared": true,
+     "would_have_certified_each_of_last_W": true
+    },
+    "status_settled": "settled"
+   }
+  },
+  "exit_2x": {
+   "key_path": "/report/marginal_value_table/rows[i]",
+   "n9_minus_n5_F_exit": 9940.159927606583,
+   "note": "stopping-rule depth (not settled); basis of B1 and B3 only, not a comparison of this order",
+   "rows": {
+    "n5_y2030_p1_e4": {
+     "F_exit": 811830358.7184356,
+     "class": "confirm_candidate",
+     "dF_exit_vs_x0": -178849.99440705776,
+     "e": 17494.04935669899,
+     "row_index": 19
+    },
+    "n9_y2030_p1_e4": {
+     "F_exit": 811840298.8783633,
+     "class": "confirm_candidate",
+     "dF_exit_vs_x0": -168909.83447945118,
+     "e": 17494.04935669899,
+     "row_index": 21
+    }
+   },
+   "sha256": "2f8778b5ed573492d5d8bd4e2bf31c1113c61b946a56bc65c20c20d85f2a898c",
+   "source": "data/SRP1/Results/P515S56/phase2x_ev_v3/phase_results.json"
+  },
+  "git_head_when_read": "92ff005020541943b0d06bcf422c57feb627bcf9",
+  "investment_cost_eur": {
+   "n5_y2030_p1.25_e4": 992268.1082843702,
+   "n5_y2030_p1_e4": 944672.0860765042,
+   "n9_y2030_p1_e4": 944672.0860765042,
+   "x0": 0.0
+  },
+  "note": "values read from committed records before any run; they inform the predictions and the evaluation, they are not predictions themselves. Price labels: new 0.5x = old 1.0 (record level), new 0.75x = old 1.5, new 1x = old 2.0, new 1.5x = old 3.0 (P5_15_S56_EXISTING_RECORD_AUDIT_REPORT.md); record identifiers keep the old levels",
+  "report_class_formula": "report_class(dF) = 'unresolved' if | |dF| - R | <= BAND (Expert ruling 3, 2026-11-29); else 'improver' if dF <= -R; 'worse' if dF >= +R; else 'unresolved' (|dF| < R) (p515_s56_manuscript_tables.report_class; the manuscript's reporting class)",
+  "settled_2x_n5_y2030_p1_e4": {
+   "F_set": 811825206.3398672,
+   "I": 944672.0860765042,
+   "V": {
+    "A": 164.31523669435293,
+    "G": 2.3373929189401688,
+    "PR": 78.60176284504364,
+    "S": 380.4241304397583
+   },
+   "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+   "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+   "eval_key": "241b04a8d9d43881c717b9e5446054e2e729bb234916f3367a6e2203dd25b00d",
+   "evaluation_record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "k_star_exit_view_read_cycle": 185,
+   "label": "n5_y2030_p1_e4",
+   "mapping": "D.map_record(D.read_eval_files(eval_dir), settled, D.MAPPING_PARAMETERS) (oracle mapping v2)",
+   "price_level_old": 2.0,
+   "role": "B3 reference: the selected plan at old 2.0 (new 1x), phase2x_ev_v2 launch 6",
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "status_settled": "settled"
+  },
+  "tables_v4": {
+   "cells": {
+    "T1.dF.1.0.n7_y2025_p0.25_e1": {
+     "cell": "T1.dF.1.0.n7_y2025_p0.25_e1",
+     "formula_or_source": "T1.F.1.0.n7_y2025_p0.25_e1 - T1.F.1.0.x0",
+     "value": 78737.78733992577
+    },
+    "T1.dF.1.5.n5_y2030_p1.25_e4": {
+     "cell": "T1.dF.1.5.n5_y2030_p1.25_e4",
+     "formula_or_source": "T1.F.1.5.n5_y2030_p1.25_e4 - T1.F.1.5.x0",
+     "value": 61496.3067176342
+    },
+    "T1.dF.1.5.n5_y2030_p1_e4": {
+     "cell": "T1.dF.1.5.n5_y2030_p1_e4",
+     "formula_or_source": "T1.F.1.5.n5_y2030_p1_e4 - T1.F.1.5.x0",
+     "value": 49617.939645051956
+    },
+    "T1.dF.1.5.n7_y2025_p0.25_e1": {
+     "cell": "T1.dF.1.5.n7_y2025_p0.25_e1",
+     "formula_or_source": "T1.F.1.5.n7_y2025_p0.25_e1 - T1.F.1.5.x0",
+     "value": 36642.2926299572
+    },
+    "T1.dF.1.5.n9_y2030_p1_e4": {
+     "cell": "T1.dF.1.5.n9_y2030_p1_e4",
+     "formula_or_source": "T1.F.1.5.n9_y2030_p1_e4 - T1.F.1.5.x0",
+     "value": 60900.45126390457
+    },
+    "T1.dF.2.0.n5_y2030_p1_e4": {
+     "cell": "T1.dF.2.0.n5_y2030_p1_e4",
+     "formula_or_source": "T1.F.2.0.n5_y2030_p1_e4 - T1.F.2.0.x0",
+     "value": -182404.10968244076
+    },
+    "T1.dF.3.0.n9_y2030_p1_e4": {
+     "cell": "T1.dF.3.0.n9_y2030_p1_e4",
+     "formula_or_source": "T1.F.3.0.n9_y2030_p1_e4 - T1.F.3.0.x0",
+     "value": -391120.89879500866
+    },
+    "T1.n.1.5.n9_minus_p1": {
+     "cell": "T1.n.1.5.n9_minus_p1",
+     "formula_or_source": "T1.F.1.5.n9_y2030_p1_e4 - T1.F.1.5.n5_y2030_p1_e4",
+     "value": 11282.511618852615
+    },
+    "T1.n.1.5.p125_minus_p1": {
+     "cell": "T1.n.1.5.p125_minus_p1",
+     "formula_or_source": "T1.F.1.5.n5_y2030_p1.25_e4 - T1.F.1.5.n5_y2030_p1_e4",
+     "value": 11878.367072582245
+    },
+    "T1.n.2.0.p125_minus_p1": {
+     "cell": "T1.n.2.0.p125_minus_p1",
+     "formula_or_source": "T1.F.2.0.n5_y2030_p1.25_e4 - T1.F.2.0.n5_y2030_p1_e4",
+     "value": 2668.0769814252853
+    },
+    "T1.n.3.0.n9_minus_p1": {
+     "cell": "T1.n.3.0.n9_minus_p1",
+     "formula_or_source": "T1.F.3.0.n9_y2030_p1_e4 - T1.F.3.0.n5_y2030_p1_e4",
+     "value": 17304.080011844635
+    },
+    "T1.n.3.0.p125_minus_p1": {
+     "cell": "T1.n.3.0.p125_minus_p1",
+     "formula_or_source": "T1.F.3.0.n5_y2030_p1.25_e4 - T1.F.3.0.n5_y2030_p1_e4",
+     "value": 1188.8980371952057
+    }
+   },
+   "null_cells_this_order_fills": [
+    "T1.dF.1.0.n5_y2030_p1_e4",
+    "T1.dF.1.0.n5_y2030_p1.25_e4",
+    "T1.dF.1.0.n9_y2030_p1_e4",
+    "T1.dF.2.0.n9_y2030_p1_e4"
+   ],
+   "path": "data/SRP1/Results/P515S56/manuscript_tables_v4/tables.json",
+   "sha256": "026cd6201340e9d9b6f935972b6493819dc8787b706e95e05e27b1f078bc9111"
+  }
+ },
+ "launch": "t5fill_1x_v1 (A) and t5fill_2x_v1 (B)",
+ "objective_convention": "F = I(x) + gross_operational_cost - TV credit (convention (i)), EUR of total discounted planning cost (oracle mapping p515_s56_oracle_mapping_v2, cost-breakdown schema v2); gross settlement-excluded. dF = F_set(x) - F_set(reference) at K_EV = 300, the same price level and TV flag",
+ "plans": {
+  "A": [
+   "n5_y2030_p1_e4",
+   "n5_y2030_p1.25_e4",
+   "n9_y2030_p1_e4"
+  ],
+  "B": [
+   "n9_y2030_p1_e4"
+  ]
+ },
+ "predictions": {
+  "A1": {
+   "decision_role": "recorded, NON-STOPPING (reported)",
+   "evaluated_as": "for each p in {n5_y2030_p1_e4, n5_y2030_p1.25_e4, n9_y2030_p1_e4}: dF(p) = F_set(p) - F_set(x0), both at old 1.0 / K 300 (t5fill_1x_v1 report.rows[p].dF_set; x0 = the cache reference cad9c4b0, F 665,242,478.81); held iff report_class(dF(p), R 10,000, BAND 3,000) == \"worse\" (dF >= R and |dF - R| > 3,000, i.e. dF > 13,000 EUR) for all three. Beside it: P.classify_settled(p, x0) (V_pair <= R/4, A_sum <= R/2, gates) and V_pair",
+   "launch": "A",
+   "on_failure": "recorded; contrary (any of the three not worse) -> storage enters below 0.75x: manuscript claim changes -> report to the Planner for manuscript review",
+   "statement": "at 0.5\u00d7 each of the three plans is worse than x0, resolved (\u0394F \u2265 R, outside the 3 k\u20ac band). Basis: at 0.75\u00d7 all three are worse by +49.6 / +61.5 / +60.9 k\u20ac and the unit's \u0394F rises from +36.6 (0.75\u00d7) to +78.7 k\u20ac (0.5\u00d7). Contrary = storage enters below 0.75\u00d7 \u2192 manuscript claim changes",
+   "threshold": {
+    "BAND_eur": 3000.0,
+    "R_eur": 10000.0
+   },
+   "type": "sign"
+  },
+  "A2": {
+   "decision_role": "recorded, NON-STOPPING (reported)",
+   "evaluated_as": "dF(n5_y2030_p1_e4) = report.rows[n5_y2030_p1_e4].dF_set at old 1.0 (vs x0 cad9c4b0); held iff 80,000 <= dF <= 320,000 EUR (inclusive)",
+   "launch": "A",
+   "on_failure": "recorded (a margin prediction): reported to the Planner",
+   "statement": "\u0394F(n5_y2030_p1_e4 \u2212 x0) at 0.5\u00d7 \u2208 [+80, +320] k\u20ac",
+   "threshold": {
+    "dF_max_eur": 320000.0,
+    "dF_min_eur": 80000.0
+   },
+   "type": "margin"
+  },
+  "A3": {
+   "decision_role": "recorded, NON-STOPPING (reported)",
+   "evaluated_as": "dF(n5_y2030_p1_e4) at old 1.0 > the unit's dF at old 1.0 = +78,737.78733992577 EUR (tables v4 cell T1.dF.1.0.n7_y2025_p0.25_e1; phase1x_ev_v1 pool records); held iff strictly greater",
+   "launch": "A",
+   "on_failure": "recorded; reported to the Planner",
+   "statement": "\u0394F(n5_y2030_p1_e4) at 0.5\u00d7 > the unit's +78.7 k\u20ac (as at 0.75\u00d7: +49.6 vs +36.6)",
+   "threshold": {
+    "dF_above_eur": 78737.78733992577
+   },
+   "type": null
+  },
+  "A4": {
+   "decision_role": "recorded, NON-STOPPING (reported)",
+   "evaluated_as": "F_set(n5_y2030_p1.25_e4) - F_set(n5_y2030_p1_e4), both in t5fill_1x_v1 (report.pairs entry, sign as written); held iff 5,000 <= d <= 40,000 EUR (inclusive); its V_pair and P.classify_settled beside",
+   "launch": "A",
+   "on_failure": "recorded; reported to the Planner",
+   "statement": "F(n5 p1.25_e4) \u2212 F(n5 p1_e4) at 0.5\u00d7 \u2208 [+5, +40] k\u20ac (0.75\u00d7 +11.9; 1\u00d7 +2.7; 1.5\u00d7 +1.2)",
+   "threshold": {
+    "d_max_eur": 40000.0,
+    "d_min_eur": 5000.0
+   },
+   "type": null
+  },
+  "A5": {
+   "decision_role": "recorded, NON-STOPPING (reported)",
+   "evaluated_as": "F_set(n9_y2030_p1_e4) - F_set(n5_y2030_p1_e4), both in t5fill_1x_v1 (report.pairs entry, sign as written); held iff 0 <= d <= 30,000 EUR (inclusive); its V_pair and P.classify_settled beside",
+   "launch": "A",
+   "on_failure": "recorded; reported to the Planner",
+   "statement": "F(n9 p1_e4) \u2212 F(n5 p1_e4) at 0.5\u00d7 \u2208 [0, +30] k\u20ac (0.75\u00d7 +11.3; 1.5\u00d7 +16.3)",
+   "threshold": {
+    "d_max_eur": 30000.0,
+    "d_min_eur": 0.0
+   },
+   "type": null
+  },
+  "B1": {
+   "decision_role": "recorded, NON-STOPPING (reported)",
+   "evaluated_as": "dF = F_set(n9_y2030_p1_e4, t5fill_2x_v1) - F_set(x0 at old 2.0) with x0 = the declared comparator pilot_ev_v1 x0_i1 (142a0289, F 812,007,610.45; map_record of its eval dir, its eval key equal to this spec's x0 settled key -- asserted at the freeze, t5fill.comparator); held iff report_class(dF, R 10,000, BAND 3,000) == \"improver\" (dF <= -R and |dF| - R > 3,000, i.e. dF < -13,000 EUR). Beside it: P.classify_settled(n9, x0) and P.v_pair(V_n9, V_x0)",
+   "launch": "B",
+   "on_failure": "recorded; contrary -> reported to the Planner for manuscript review",
+   "statement": "at 1\u00d7 n9_y2030_p1_e4 improves on x0, resolved (\u0394F \u2264 \u2212R). Basis: exit \u2212168.9 k\u20ac; 1.5\u00d7 \u2212391.1 k\u20ac",
+   "threshold": {
+    "BAND_eur": 3000.0,
+    "R_eur": 10000.0
+   },
+   "type": "sign"
+  },
+  "B2": {
+   "decision_role": "recorded, NON-STOPPING (reported)",
+   "evaluated_as": "dF(n9 - x0) at old 2.0 as in B1; held iff -185,000 <= dF <= -150,000 EUR (inclusive)",
+   "launch": "B",
+   "on_failure": "recorded (a margin prediction): reported to the Planner",
+   "statement": "\u0394F(n9 \u2212 x0) at 1\u00d7 \u2208 [\u2212185, \u2212150] k\u20ac",
+   "threshold": {
+    "dF_max_eur": -150000.0,
+    "dF_min_eur": -185000.0
+   },
+   "type": "margin"
+  },
+  "B3": {
+   "decision_role": "recorded, NON-STOPPING (reported)",
+   "evaluated_as": "d = F_set(n9_y2030_p1_e4, t5fill_2x_v1) - 811,825,206.3398672 (n5_y2030_p1_e4 settled at old 2.0, phase2x_ev_v2 launch 6, eval key 241b04a8, derived_from_existing_data.settled_2x_n5_y2030_p1_e4); held iff 5,000 <= d <= 25,000 EUR (inclusive). Reported beside: stays_lowest = d > 0; contrary = report_class(d, R, BAND) != \"worse\" (d <= 13,000 EUR: inside the 3 k EUR band of R, below R, or better); P.classify_settled(n9, n5) and P.v_pair on the two settled summaries",
+   "launch": "B",
+   "on_failure": "recorded; contrary -> manuscript review (reported to the Planner)",
+   "statement": "F(n9) \u2212 F(n5_y2030_p1_e4, settled 811,825,206.34) at 1\u00d7 \u2208 [+5, +25] k\u20ac \u2014 the selected plan stays lowest (exit +9.94; 0.75\u00d7 +11.3; 1.5\u00d7 +16.3). Contrary = n9 within the \u2248 3 k\u20ac band of R (joins the indistinguishable set) or better \u2192 manuscript review",
+   "threshold": {
+    "BAND_eur": 3000.0,
+    "R_eur": 10000.0,
+    "d_max_eur": 25000.0,
+    "d_min_eur": 5000.0,
+    "n5_settled_2x_F_eur": 811825206.3398672
+   },
+   "type": "ranking"
+  },
+  "M": {
+   "decision_role": "MUST HOLD",
+   "evaluated_as": "every evaluation of this order (A: n5_y2030_p1_e4, n5_y2030_p1.25_e4, n9_y2030_p1_e4 at old 1.0; B: n9_y2030_p1_e4 at old 2.0), from its root's phase_results.json report.rows[label] and prediction_inputs.M.per_evaluation: exit_code 0 and guards.child_exit_0; status_settled == \"settled\" (every settled_checks item true: reached_K, last_W_at_tail_depth, would_have_certified_each_of_last_W, guards_exact_and_no_local_failure, stop_disabled_declared, K_at_least_W) with K == cycles_run == cap == 300; gates_pass True with all 5 gates true (status_ok_and_guards_exact, interface_p_ceiling_12p5kw, esso_slack_gate, network_closure_slack_le_tau_cl, d1_efficiency_equality); \"0 unrecovered local failures\" = evaluation_record.local_solve_failures == 0 and solve_profile_reconciliation.holds True (ESSO recovery events recovered under the extended reconciliation of 4030508f are counted and reported, not failures). The two x0 comparators are checked to the same items (derived_from_existing_data.comparators). A plan not settled is reported as not settled; no substitution (no other record, no exit-depth value) is used for it",
+   "launch": "A and B",
+   "on_failure": "STOP for the Planner (a launch exits 5, confirmation_not_all_settled, when a summary is not settled; the queue stops at a non-zero exit); the cell is reported as not settled",
+   "statement": "every evaluation settles at K = 300 (settled checks all true), 5/5 physical limits, 0 unrecovered local failures. Not settled \u2192 reported as not settled, no substitution",
+   "threshold": {
+    "K_EV": 300,
+    "child_exit_code": 0,
+    "local_solve_failures_total": 0,
+    "n_gates": 5
+   },
+   "type": "must hold"
+  },
+  "T": {
+   "decision_role": "recorded, NON-STOPPING (reported)",
+   "evaluated_as": "A: the one launch wall of t5fill_1x_v1 (prediction_inputs.projection.launch_walls_h) within [2.3, 3.1] h; B: the one launch wall of t5fill_2x_v1 within [2.0, 2.7] h; per evaluation, bytes written = du of its eval dir under the root + du of its harness working dirs data/SRP1/Results/P56A/evals/p515s44_<phase_id>_l001_<eval_key16>_{run,precheck} <= 2.6 GiB (2.6 x 2^30 bytes); the free disk read by the queue before each step (queue log) recorded beside the 25 GiB stated",
+   "launch": "A and B",
+   "on_failure": "recorded (resources; non-stopping)",
+   "statement": "A 2.3\u20133.1 h (3 concurrent), B 2.0\u20132.7 h; \u2264 2.6 GiB written per evaluation; free disk now 25 GiB",
+   "threshold": {
+    "free_disk_gib_stated": 25,
+    "wall_h_A": [
+     2.3,
+     3.1
+    ],
+    "wall_h_B": [
+     2.0,
+     2.7
+    ],
+    "written_gib_per_evaluation_max": 2.6
+   },
+   "type": "resources"
+  }
+ },
+ "price_label_new": {
+  "A": "0.5x",
+  "B": "1x"
+ },
+ "price_level": {
+  "A": 1.0,
+  "B": 2.0
+ },
+ "reference": {
+  "A": "x0 (cache root phase1x_ev_v1)",
+  "B": "x0 (declared comparator pilot_ev_v1 x0_i1)"
+ },
+ "schema": "p515_s56_fixed_plan_predictions_v1",
+ "statements_source": {
+  "file": "TASKS.md",
+  "git_head": "92ff005020541943b0d06bcf422c57feb627bcf9",
+  "lines": "894-903"
+ },
+ "tv_in_objective": true
+}

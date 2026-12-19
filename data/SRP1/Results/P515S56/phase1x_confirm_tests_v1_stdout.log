@@ -1,0 +1,50 @@
+22:37:14 OK   [C1] confirm_step: refuses without the reference settled record; refuses when a plan settled record is present; else ONE settled block of exactly the plans in order (purpose settled_confirmation)
+22:37:14 OK   [C1] after the block: confirmation_complete (exit 0) / confirmation_not_all_settled (exit 5); an undelivered block refused; a terminated state stays terminated
+22:37:14 OK   [C1] report: dF_set, dF_exit, offset = F_set - F_exit, pair offset = dF_set - dF_exit = offset(x) - offset(x0) (x0 offset +10,000); V_pair == P.v_pair
+22:37:14 OK   [C1] report classes: dF_set = -R -> improver (P.classify_settled and band); +R -> worse; +R/2 -> unresolved / indistinguishable_within_R; the summary counts
+22:37:14 OK   [C1] report exit-view check bitwise: equal; one ulp in F -> differs [F]; read_cycle + 1 -> differs [read_cycle]
+22:37:28 OK   [C6] real spec: harness configuration == phase1x_ev_v1 (feb487b7) field for field; R, e_EV, K_EV equal; arm ev_1x; flex 1.0 at both depths; ceiling 4 h; projection the phase's settled block (kappa psi t_300)
+22:37:28 OK   [C6] real spec: the reference x0's settled key = the 1x launch-7 record's (served, never re-run), its exit key = launch 1's
+22:37:28 OK   [C6] real spec: the 5 plans in the declared order, each with its 1x exit record (screen launches 2-5) and no settled record in the index
+22:37:28 OK   [C6] real spec: the cache index = the 26 records of the 7 launches, none ignored; terminated phase_complete; the cache-root audit ok (26 tracked keys, all indexed, no plan settled key); disk scan 0 hits
+22:37:42 OK   [C6] real spec: the freeze collision scan with phase1x_ev_v1 declared: 0 collisions; without it: collisions (report (ii) found 7 launch records alone)
+22:37:42 OK   [C6] real spec: capture checklist all true; predictions P-a..P-d embedded with their source sha256
+22:37:44 OK   [C6] real path refuses 4 plans and price level 2.0
+22:37:44 OK   [C7] non-vacuous: the driver at 0b725f3f differs from the working-tree driver
+22:38:16 OK   [C7] real_1x_feb487b7: built by the working tree == built by 0b725f3f in every field except ['frozen_utc', 'code_sha256', 'git_head']
+22:38:48 OK   [C7] real_2x_as_v2: built by the working tree == built by 0b725f3f in every field except ['frozen_utc', 'code_sha256', 'git_head']
+22:39:37 OK   [C7] real_2x_as_v3: built by the working tree == built by 0b725f3f in every field except ['frozen_utc', 'code_sha256', 'git_head']
+22:39:38 OK   [C7] stub_2x: built by the working tree == built by 0b725f3f in every field except ['frozen_utc', 'code_sha256', 'git_head']
+22:39:38 OK   [C7] synthetic_1x: built by the working tree == built by 0b725f3f in every field except ['frozen_utc', 'code_sha256', 'git_head']
+22:39:38 OK   [C7] the working-tree 1x build == the COMMITTED phase_spec_feb487b7.json in every field except the volatile ones and collision_scan
+22:43:21 OK   [C2] the stub 1x predecessor (the cache root): freeze 0, run to exit 0
+22:43:21 OK   [C2] the predecessor holds x0 at both depths, 5 screen plans with an exit and no settled record, and a screen plan with a settled record (for C5)
+22:43:29 OK   [C2] confirmation freeze through the CLI: exit 0; one cache source (kind confirmation_cache_root, the predecessor, every launch record indexed, none ignored); the 5 plans in order; the reference x0 with its settled and exit cache dirs; disk scan 0 hits; collision scan clean; ceiling 1000 (test)
+22:43:29 OK   [C2] resume/dry check before the run: empty chain; the first action = ONE settled block of exactly the 5 (declared order); x0 settled and exit served from the cache (cache_record); no plan settled in the cache
+22:43:36 OK   [C2] the author's single-launch command: prints "launch 001 exit 0"; ONE launch (settled, exactly the 5, x0 not launched); stderr log empty; final state == results state == the in-process confirmation; re-issued: "logs exist: not re-run"
+22:43:36 OK   [C2] a bare --phase-run on the finished confirmation: exit 0, no new launch; the results report holds 5 rows, the reference served from the cache, termination confirmation_complete
+22:43:36 OK   [C2] the evaluation script on the stub root: exit 0; every check ok; 5 table rows; P-a..P-d and the projection evaluated; values marked SYNTHETIC
+22:43:36 OK   [C2] the evaluation refuses an existing --out (exit 2, write-once)
+22:43:51 OK   [C3] kill at after_lock + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain
+22:44:05 OK   [C3] kill at after_launch_dir + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain
+22:44:21 OK   [C3] kill at during_evaluate + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain
+22:44:42 OK   [C3] kill at after_evaluate + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain
+22:45:03 OK   [C3] kill at after_launch_record + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain
+22:45:18 OK   [C3] kill at after_manifest + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain
+22:45:34 OK   [C3] kill at after_state_view + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain
+22:45:49 OK   [C3] kill at after_results + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain
+22:46:04 OK   [C4] a plan not settled: the confirmation exits 5 (confirmation_not_all_settled, its status named); the evaluation exits 5 (P-c not held, every check ok)
+22:46:19 OK   [C4] an exit-view mismatch (one ulp in F) is recorded per plan (differing [F]); the others equal; the confirmation completes (exit 0)
+22:46:20 OK   [C5] a plan with a settled record in the cache root: freeze refused (exit 2), root not created, named
+22:46:35 OK   [C5] a cache root without x0's settled record (a predecessor stopped at its x0 exit, exit 5): freeze refused (exit 2), nothing written, named
+22:46:36 OK   [C5] a cache root not terminated: freeze refused (exit 2), nothing written
+22:46:37 OK   [C5] another harness configuration than the cache root's: freeze refused (exit 2), nothing written
+22:46:38 OK   [C5] a plan's settled key found by the disk scan: freeze refused (exit 2), nothing written
+22:46:39 OK   [C5] --confirm-label without --confirm-only, and --confirm-only with --continuation-of: exit 2, nothing written
+22:46:42 OK   [C5] confirm_spec refuses: two / no cache roots, a synthetic oracle, a stub spec not test-only, duplicate / unknown labels, x0 as a plan, 6 plans
+22:46:51 OK   [C5] at launch: the cache root gained a launch after the freeze -> --phase-run refused (exit 2), nothing written
+22:47:00 OK   [C5] a ceiling below the settled projection (test 1 h vs 3.09 h): exit 6, a ceiling-stop record, nothing launched
+22:47:00 OK   [C8] no author command line (single launch, the evaluation / check) for the real root contains the harness hazard string
+22:47:00 OK   [guards] SolveProfileGuard(permitted=()) verify(0) == []
+22:47:00 OK   [guards] pickle load/loads 0
+22:47:00 checks 49/49 ok; wall 586 s; failed []

@@ -1,0 +1,31 @@
+07:40:08 OK   SP x0 evaluator output: all_checks_ok
+07:40:08 OK   SP n5 evaluator output: all_checks_ok
+07:40:08 OK   SP n7 evaluator output: all_checks_ok
+07:40:08 OK   all three runs at the same cap K and frozen spec
+07:40:08 OK   n7 instance is n7_y2025_p0.25_e1 (staged plan node 7, 2025, 0.25 MVA / 1 MWh, nothing else)
+07:40:08 OK   SP x0: breakdown F == evaluator F_K
+07:40:08 OK   SP n5: breakdown F == evaluator F_K
+07:40:08 OK   SP n7: breakdown F == evaluator F_K
+07:40:08 OK   SP n5_minus_x0: dF == dI + dgross - dTV (identity tolerance)
+07:40:08 OK   EV n5_minus_x0: dF == dI + dgross - dTV (identity tolerance)
+07:40:08 OK   EV n5_minus_x0 reproduces the reported -182,404.11
+07:40:08 OK   SP n7_minus_x0: dF == dI + dgross - dTV (identity tolerance)
+07:40:08 OK   EV n7_minus_x0: dF == dI + dgross - dTV (identity tolerance)
+07:40:08 OK   EV n7_minus_x0 reproduces the reported -21,851.61
+07:40:08 OK   SP n7_minus_n5: dF == dI + dgross - dTV (identity tolerance)
+07:40:08 OK   EV n7_minus_n5: dF == dI + dgross - dTV (identity tolerance)
+07:40:08 OK   SP n5 - x0 reproduces the run-2 comparison dF_SP exactly
+07:40:08 OK   SP pair closure: (n7 - x0) - (n5 - x0) == (n7 - n5) to identity tolerance
+07:40:08 OK   SolveProfileGuard(permitted=()) verify(0) == []
+07:40:08 OK   pickle load/loads 0
+07:40:08 n5_minus_x0: dF_SP -162979.62 (dI 944672.09 dgross -1063223.00 dTV 44428.71); dF_EV -182404.11; class on computable terms improver; Expert band outside the band
+07:40:08 n7_minus_x0: dF_SP -10027.43 (dI 317957.01 dgross -327984.44 dTV -0.00); dF_EV -21851.61; class on computable terms improver; Expert band unresolved in the text (reporting rule; frozen classifiers unchanged)
+07:40:08 n7_minus_n5: dF_SP 152952.19 (dI -626715.08 dgross 735238.55 dTV -44428.71); dF_EV 160552.50; class on computable terms worse; Expert band outside the band
+07:40:08 M1_identity HELD: gross == generation + flexibility_internal + detector (to D.identity_tolerance); |total - (I + gross - TV)| == 0 -- measured {'n7_gross_minus_components': 3.5762786865234375e-07, 'tolerance': 5.7403705436049565e-06, 'F_identity_abs_diff': 0.0}
+07:40:08 M2_investment FAILED: I == 317957.0085035586 (float equality) AND TV(K) > 0 -- measured {'I': 317957.0085035586, 'TV': -1.0305011871201724e-35, 'parts': {'I_equals_317957.0085035586': True, 'TV_K_gt_0': False}, 'EV_n7_TV_beside': -5.0592361585039394e-36, 'n7_per_cohort_throughput': {'2025|2025': {'D_solved': 0.045566737333531344, 'D_from_own_throughput': 0.04556673733353136, 'abs_diff'
+07:40:08 M3_ranking HELD: dF_SP(n7 - n5) > R = 10,000 EUR -- measured {'dF_SP_n7_minus_n5': 152952.18956625462, 'margin_over_R': 142952.18956625462, 'dF_EV_n7_minus_n5': 160552.50087952614}
+07:40:08 M4_vs_x0 REPORTED: sign not predicted; recorded with its resolution -- measured {'dF_SP_n7_minus_x0': -10027.434425711632, 'sign': 'negative', 'abs_dF_minus_R': 27.434425711631775, 'class_at_R': {'R': 10000.0, 'dF': -10027.434425711632, 'abs_dF_ge_R': True, 'S_pair': 100.10592651367188, 'S_pair_le_R_over_4': True, 'R_over_4': 2500.0, 'margin_R_over_4_minus_S_pair': 2399.8940734
+07:40:08 M5_certification HELD: k* <= 300 (certifies by 300); fallback = uncertified reporting form (Addendum 62) -- measured {'k_star': 220, 'production_certified': True, 'would_certify_each_of_last_W': True, 'streak_resets_after_convergence': []}
+07:40:08 M6_resources HELD: child wall 19.2-20.7 h; peak tree RSS <= 16.5 GiB; disk 3.1-3.6 GiB -- measured {'child_wall_h': 19.733738835520214, 'peak_tree_rss_gib': 15.586502075195312, 'disk_gib': 3.4778287522494793, 'parts': {'wall_19.2_20.7_h': True, 'rss_le_16.5_gib': True, 'disk_3.1_3.6_gib': True}}
+07:40:08 M7_failures HELD: 0 unrecovered failures; recovered failures and ESSO events reported -- measured {'unrecovered': 0, 'network_failure_classes': {'indeterminate': 0, 'not_attempted': 0, 'recovered': 5, 'recovered_tier1': 5, 'recovered_tier2': 0, 'unrecovered': 0}, 'esso_recovery_events': 0, 'local_solve_failures': 0, 'by_agent_node_year_day_class': {'DSO|7|2025|Autumn|recovered_tier1': {'n': 1, '
+07:40:08 checks 20/20 ok; sp_compare.json sha256 7f4bdc8707d1f4b36582fc3d6c229f8a23ee6e15863a594b8689aec2655dce14

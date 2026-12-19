@@ -1,0 +1,1005 @@
+=== page 18 ===
+S5 Coordination and Centralized AC-OPF Benchmark
+Table S5 compares coordinated operation with passive DN operation and independent DSO dispatch for
+a single realization of market and operating conditions, without storage and at half the base flexibility
+prices. Both static arrangements require nonnegative DN active-power imports. Imposing the same
+restriction on coordinated operation increases its cost by only 20.5 ke. Table S6 separates the TN and
+DN contributions to the cost differences.
+Operating cost Q excludes interface settlements and is discounted at 2 % over 15 years. Curtailed
+renewable energy is the positive part of available power less dispatched power, aggregated with day and
+year weights without discounting. The investment evaluations in Sections S6–S8 use different profiles or
+scenario sets.
+Independent dispatch costs 90.9 million e more than coordinated operation. This difference is 13.9 %
+of the coordinated cost, or a saving of 12.2 % relative to independent dispatch. The three starts for inde-
+pendent dispatch have the same displayed cost. The unrounded minimum corresponds to the coordinated
+warm start, with 808.3 GWh of curtailment.
+Table S5: Operating cost and renewable curtailment by solver start. The asterisk marks the lowest
+unrounded cost among the three starts for each static arrangement. Percentage increases use coordinated
+operation as the reference.
+Arrangement Start Q (ke)
+Q less lowest
+start (ke)
+Increase over
+coordinated (ke) (%)
+Curtailment
+(GWh)
+Coordinated settled, cycle
+653 873.7 — — — 0.7
+Coordinated,
+nonneg. imports
+Independent DSO
+dispatch
+Independent DSO
+dispatch
+Independent DSO
+dispatch
+Passive DN
+operation
+Passive DN
+operation
+Passive DN
+operation
+181
+settled, cycle
+206
+653 894.2 — 20.5 0.003 —
+cold 744 770.3 0.000 90 896.6 13.901 807.3
+warm
+(coordinated)∗
+perturbed
+warm
+744 770.3 0.000 90 896.6 13.901 808.3
+744 770.3 0.000 90 896.6 13.901 807.9
+cold 895 075.7 25.805 241 202.0 36.888 983.1
+warm
+(coordinated)
+perturbed
+∗
+warm
+895 049.9 0.000 241 176.2 36.884 983.1
+895 049.9 0.000 241 176.2 36.884 983.0
+Table S6: Operating costs by network and contributions to the increase over coordinated operation.
+Each static arrangement uses its lowest-cost start.
+Arrangement TN (ke) DNs (ke) Q (ke)
+TN part of
+increase (%)
+DN part of
+increase (%)
+Coordinated 445 665.7 208 208.0 653 873.7 — —
+Independent DSO dispatch 515 832.3 228 938.0 744 770.3 77.2 22.8
+Passive DN operation 895 062.3−12.4 895 049.9 186.3−86.3
+Centralized AC-OPF. Table B.1 of the article compares daily costs without storage at half the base
+flexibility prices. The file S5_centralized_cost_check.csv gives the six comparisons before rounding.
+Differences equal coordinated minus centralized cost, with centralized cost as the denominator for relative
+differences.
+For the four days of 2025 evaluated under a single realization, costs include generation and demand
+flexibility and exclude numerical penalties. The largest absolute difference was 0.125 e per day (D71).
+For the nine joint scenarios, the comparison uses expected daily operating costs excluding interface
+settlements. The coordinated evaluations ran for 140 cycles in winter 2025 and 320 in summer 2035.
+Multiplying the daily differences by the operating-cost weights wy,d= YyDd(1 + r)−(y−y0) of the two
+days (455 for winter 2025 and 373.258 for summer 2035) gives 16.709 e and 114.740 e (D69 and D70).
+18
+=== page 19 ===
+S6 Investment Screening and Initialization
+At each price level, the search first screened 18 configurations combining a 0.25 MVA converter and
+either 0.5 or 1 MWh with three nodes (5, 7 and 9) and three installation years (2025, 2030 and 2035).
+The two lowest-cost node–year combinations were nodes 5 and 9 in 2030. At each of these nodes, the
+search screened two additional units rated at 0.5 and 1 MVA, paired respectively with 1 and 2 MWh at
+half prices or 2 and 4 MWh at base prices (Appendix B.1).
+Tables S7 and S8 give expected-profile costs in euros at the cycle when the residual stopping rule
+was met. Total discounted cost at 2 % is F= I + Q− CSalvage. A negative ∆F= F (x)− F (0) favors
+investment. Screening guides initialization and identifies candidates for confirmation. Final comparisons
+use the evaluations in Section S7.
+For each evaluation, δ is the largest absolute one-cycle change in F over the ten cycles ending at the
+stopping cycle. The allowance¯
+ε is the larger of 17.49 ke and the sum of δ for the candidate and the
+no-storage reference. With R = 10 ke, the search classifies a plan as worse if ∆F ≥ R+ ¯ε, as a candidate
+if ∆F ≤ −R + ¯ε, and as unresolved otherwise. The CSV files also give the classification using the fixed
+allowance of 17.49 ke alone.
+At half prices, 19 of the 22 configurations were worse and three were unresolved. The 18 neighbors
+of the no-storage plan in Appendix B.1 form a subset of these configurations, with 15 worse and three
+unresolved. At base prices, 16 configurations were candidates for confirmation and six were unresolved.
+Screening records. At base prices, the no-storage and reference investment rows use the stopping cycles
+of the pilot evaluations. Accounting for recovered local solves showed that the 0.25 MVA/0.5 MWh unit
+at node 9 in 2025 met the stopping rule. Table S8 gives its corrected class (unresolved). This correction
+left all other rows and the search decisions unchanged.
+Table S7: Screening at half the base flexibility prices (0.5×). Costs in euros at the stopping cycle.
+Node Year MVA/MWh I (ke) F (ke) ∆F (ke) δ (ke) Class Cycle
+No storage (reference) 0.0 665 232.2 — 13.2 — 85
+Screening: 0.25 MVA units
+5 2025 0.25/1 318.0 665 284.0 +51.8 14.1 worse 83
+5 2025 0.25/0.5 191.0 665 289.2 +57.0 5.6 worse 86
+5 2030 0.25/1 236.2 665 268.2 +35.9 12.2 worse 84
+5 2030 0.25/0.5 141.9 665 261.9 +29.7 10.3 unresolved 84
+5 2035 0.25/1 198.0 665 288.9 +56.6 11.7 worse 82
+5 2035 0.25/0.5 118.9 665 282.8 +50.6 6.4 worse 81
+7 2025 0.25/1 318.0 665 290.6 +58.3 13.2 worse 83
+7 2025 0.25/0.5 191.0 665 287.3 +55.1 9.5 worse 84
+7 2030 0.25/1 236.2 665 281.0 +48.8 9.9 worse 83
+7 2030 0.25/0.5 141.9 665 264.4 +32.1 10.2 unresolved 84
+7 2035 0.25/1 198.0 665 301.1 +68.8 5.5 worse 88
+7 2035 0.25/0.5 118.9 665 279.2 +46.9 8.2 worse 85
+9 2025 0.25/1 318.0 665 284.4 +52.2 14.4 worse 83
+9 2025 0.25/0.5 191.0 665 288.4 +56.2 9.1 worse 85
+9 2030 0.25/1 236.2 665 275.4 +43.1 12.9 worse 84
+9 2030 0.25/0.5 141.9 665 259.6 +27.4 12.0 unresolved 83
+9 2035 0.25/1 198.0 665 295.5 +63.2 4.3 worse 87
+9 2035 0.25/0.5 118.9 665 287.9 +55.7 13.8 worse 84
+Ladder: larger units
+9 2030 0.5/1 283.8 665 298.3 +66.0 20.5 worse 85
+9 2030 1/2 567.5 665 425.4 +193.2 8.2 worse 81
+5 2030 0.5/1 283.8 665 295.7 +63.4 27.5 worse 83
+5 2030 1/2 567.5 665 437.4 +205.1 7.9 worse 79
+19
+=== page 20 ===
+Table S8: Screening at the base flexibility prices (1×). Costs in euros at the stopping cycle.
+Node Year MVA/MWh I (ke) F (ke) ∆F (ke) δ (ke) Class Cycle
+No storage (reference) 0.0 812 009.2 — 4.3 — 120
+Screening: 0.25 MVA units
+5 2025 0.25/1 318.0 811 983.2−26.0 4.2 candidate 124
+5 2025 0.25/0.5 191.0 812 020.5 +11.3 1.5 unresolved 128
+5 2030 0.25/1 236.2 811 963.8−45.4 1.3 candidate 125
+5 2030 0.25/0.5 141.9 811 996.6−12.6 1.4 candidate 127
+5 2035 0.25/1 198.0 812 005.0−4.2 1.1 candidate 125
+5 2035 0.25/0.5 118.9 812 019.3 +10.0 4.9 unresolved 127
+7 2025 0.25/1 318.0 811 988.3−20.9 1.4 candidate 126
+7 2025 0.25/0.5 191.0 812 023.3 +14.1 1.7 unresolved 124
+7 2030 0.25/1 236.2 811 969.9−39.3 7.8 candidate 124
+7 2030 0.25/0.5 141.9 812 000.9−8.3 2.1 candidate 125
+7 2035 0.25/1 198.0 812 008.0−1.2 1.7 candidate 124
+7 2035 0.25/0.5 118.9 812 023.9 +14.7 9.1 unresolved 126
+9 2025 0.25/1 318.0 811 989.0−20.2 2.8 candidate 119
+9 2025 0.25/0.5 191.0 812 020.7 +11.5 0.8 unresolved 126
+9 2030 0.25/1 236.2 811 965.1−44.1 1.5 candidate 127
+9 2030 0.25/0.5 141.9 812 001.2−8.0 2.0 candidate 127
+9 2035 0.25/1 198.0 812 006.7−2.5 0.9 candidate 131
+9 2035 0.25/0.5 118.9 812 020.2 +11.0 1.0 unresolved 133
+Ladder: larger units
+5 2030 0.5/2 472.3 811 917.8−91.4 3.2 candidate 126
+5 2030 1/4 944.7 811 830.4−178.8 0.8 candidate 185
+9 2030 0.5/2 472.3 811 924.6−84.6 1.7 candidate 121
+9 2030 1/4 944.7 811 840.3−168.9 1.6 candidate 155
+20
+=== page 21 ===
+S7 Investment Evaluation Results
+The 110 evaluations in the main campaign comprised 44 screening evaluations (Section S6), 63 expected-
+profile evaluations (E1–E63) and three evaluations with nine joint scenarios (E64–E66). Four further
+evaluations completed the price sensitivity analysis (E67–E70) and three examined alternative aging
+assumptions (E71–E73). Table S9 therefore lists 73 evaluations continued to cycle 300 with the stopping
+rule disabled. The same plan can appear under several settings.
+Each entry gives the node, installation year and converter rating and energy capacity in MVA and
+MWh, respectively. A plus sign joins investment cohorts. E23 denotes the selected 1 MVA/4 MWh unit
+installed at node 5 in 2030, and E14 denotes operation without storage at the same prices. Price factors
+are relative to the base flexibility prices.
+Total discounted cost at 2 % is F= I + Q− CSalvage, where I is investment cost and Q is expected
+operating cost excluding interface settlements. C&C includes cycling and calendar aging, Cyc includes
+cycling alone, and None omits both. For rows marked no credit, operation was re-optimized with F=
+I + Q. The terminal credit is then marked n.o. (excluded from the objective).
+Table S9: Investment evaluations at cycle 300. A dagger identifies an evaluation used in a table of the
+article.
+No. Plan Setting F (ke) I (ke) Q (ke) CSalvage (ke)
+Expected-profile, 0.5×, planning search: start pool
+E1† no storage (x = 0) C&C 665 242.5 0.0 665 242.5 0.0
+E2† 7–2025–0.25/1 (reference
+C&C 665 321.2 318.0 665 003.3 0.0
+investment)
+E3 5–2030–0.5/1 +
+C&C 665 499.5 862.5 664 684.4 47.5
+7–2025–0.25/1 +
+7–2030–0.25/0.5 +
+9–2035–0.25/0.5
+Expected-profile, 0.5×, the five neighbors closest to an improvement, re-evaluated
+E4 5–2030–0.25/0.5 C&C 665 281.0 141.9 665 145.2 6.0
+E5 5–2030–0.25/1 C&C 665 299.0 236.2 665 076.3 13.5
+E6 7–2030–0.25/0.5 C&C 665 290.4 141.9 665 154.5 6.0
+E7 9–2030–0.25/0.5 C&C 665 286.7 141.9 665 150.7 5.9
+E8 9–2030–0.25/1 C&C 665 303.3 236.2 665 080.5 13.5
+Expected-profile, 0.75×, price-level evaluations
+E9† no storage (x = 0) C&C 749 409.6 0.0 749 409.6 0.0
+E10† 7–2025–0.25/1 (reference
+C&C 749 446.2 318.0 749 128.2 0.0
+investment)
+E11† 5–2030–1/4 (selected plan) C&C 749 459.2 944.7 748 565.9 51.4
+E12† 5–2030–1.25/4 C&C 749 471.1 992.3 748 528.7 49.9
+E13† 9–2030–1/4 C&C 749 470.5 944.7 748 577.2 51.5
+Expected-profile, 1×, error-allowance pilot (initial penalties ×1, ×0.5, ×2)
+E14† no storage (x = 0) C&C, ×1 812 007.6 0.0 812 007.6 0.0
+E15 no storage (x = 0) C&C, ×0.5 812 007.9 0.0 812 007.9 0.0
+E16 no storage (x = 0) C&C, ×2 812 007.7 0.0 812 007.7 0.0
+E17† 7–2025–0.25/1 (reference
+C&C, ×1 811 985.8 318.0 811 667.8 0.0
+investment)
+E18 7–2025–0.25/1 (reference
+C&C, ×0.5 811 985.7 318.0 811 667.7 0.0
+investment)
+E19 7–2025–0.25/1 (reference
+C&C, ×2 811 985.7 318.0 811 667.7 0.0
+investment)
+E20 5–2030–0.5/1 +
+C&C, ×1 811 973.6 862.5 811 154.5 43.5
+7–2025–0.25/1 +
+7–2030–0.25/0.5 +
+9–2035–0.25/0.5
+Expected-profile, 1×, reference investment under the alternative aging settings
+E21† 7–2025–0.25/1 (reference
+Cyc 811 939.2 318.0 811 621.3 0.0
+investment)
+E22† 7–2025–0.25/1 (reference
+None 811 895.8 318.0 811 577.9 0.0
+investment)
+Expected-profile, 1×, planning search: starting candidate, re-evaluated
+E23† 5–2030–1/4 (selected plan) C&C 811 825.2 944.7 810 931.6 51.1
+Expected-profile, 1×, planning search: neighbor of the selected plan
+E24† 5–2030–1.25/4 C&C 811 827.9 992.3 810 885.0 49.4
+E25 5–2030–0.75/3 C&C 811 871.1 708.5 811 200.7 38.2
+E26 5–2030–1/3.5 C&C 811 849.3 850.4 811 042.7 43.8
+E27 5–2035–1/4 C&C 811 994.6 792.0 811 431.4 228.7
+E28 5–2030–1/3.5 +
+C&C 811 876.8 969.3 810 980.2 72.7
+5–2035–0.25/0.5
+E29 5–2030–1/3.5 +
+C&C 811 843.2 992.3 810 899.6 48.7
+7–2030–0.25/0.5
+E30 5–2030–1/3.5 +
+C&C 811 862.2 969.3 810 964.0 71.1
+7–2035–0.25/0.5
+E31 5–2030–1/3.5 +
+C&C 811 838.2 992.3 810 894.6 48.7
+9–2030–0.25/0.5
+21
+=== page 22 ===
+(continued)
+No. Plan Setting F (ke) I (ke) Q (ke) CSalvage (ke)
+E32 5–2030–1/3.5 +
+C&C 811 860.2 969.3 810 962.0 71.2
+9–2035–0.25/0.5
+Expected-profile, 1×, planning search: neighbor of the reference investment
+E33 7–2025–0.25/0.5 C&C 812 022.0 191.0 811 831.0 0.0
+E34 7–2025–0.5/1 C&C 812 037.4 382.0 811 655.4 0.0
+E35 7–2025–0.5/1.5 C&C 811 997.1 509.0 811 488.2 0.0
+E36 7–2025–0.5/2 C&C 811 963.7 635.9 811 327.8 0.0
+E37 7–2030–0.25/1 C&C 811 967.4 236.2 811 743.6 12.3
+E38 5–2025–0.25/0.5 +
+C&C 811 992.3 509.0 811 483.3 0.0
+7–2025–0.25/1
+E39 5–2025–0.25/1 +
+C&C 811 956.3 635.9 811 320.4 0.0
+7–2025–0.25/1
+E40 5–2030–0.25/0.5 +
+C&C 811 975.4 459.8 811 520.9 5.3
+7–2025–0.25/1
+E41 5–2030–0.25/1 +
+C&C 811 940.2 554.1 811 398.7 12.6
+7–2025–0.25/1
+E42 5–2035–0.25/0.5 +
+C&C 811 997.2 436.9 811 587.8 27.4
+7–2025–0.25/1
+E43 5–2035–0.25/1 +
+C&C 811 982.6 515.9 811 523.8 57.1
+7–2025–0.25/1
+E44 7–2025–0.25/1 +
+C&C 811 980.6 459.8 811 526.1 5.4
+7–2030–0.25/0.5
+E45 7–2025–0.25/1 +
+C&C 811 945.9 554.1 811 404.4 12.6
+7–2030–0.25/1
+E46 7–2025–0.25/1 +
+C&C 811 999.7 436.9 811 590.2 27.4
+7–2035–0.25/0.5
+E47 7–2025–0.25/1 +
+C&C 811 985.5 515.9 811 526.5 57.0
+7–2035–0.25/1
+E48 7–2025–0.25/1 +
+C&C 811 996.9 509.0 811 488.0 0.0
+9–2025–0.25/0.5
+E49 7–2025–0.25/1 +
+C&C 811 960.8 635.9 811 324.9 0.0
+9–2025–0.25/1
+E50 7–2025–0.25/1 +
+C&C 811 978.7 459.8 811 524.2 5.3
+9–2030–0.25/0.5
+E51 7–2025–0.25/1 +
+C&C 811 943.5 554.1 811 402.0 12.6
+9–2030–0.25/1
+E52 7–2025–0.25/1 +
+C&C 811 998.8 436.9 811 589.4 27.4
+9–2035–0.25/0.5
+E53 7–2025–0.25/1 +
+C&C 811 984.1 515.9 811 525.3 57.1
+9–2035–0.25/1
+Expected-profile, 1×, re-optimized without the terminal credit
+E54† 5–2030–1/4 (selected plan) C&C, no credit 811 875.8 944.7 810 931.1 n.o.
+E55† 5–2030–1.25/4 C&C, no credit 811 879.3 992.3 810 887.0 n.o.
+E56 5–2030–0.75/3 C&C, no credit 811 909.4 708.5 811 200.9 n.o.
+E57 5–2030–1/3.5 C&C, no credit 811 893.9 850.4 811 043.5 n.o.
+E58 5–2030–1/3.5 +
+C&C, no credit 811 889.7 992.3 810 897.4 n.o.
+9–2030–0.25/0.5
+Expected-profile, 1.5×, price-level evaluations
+E59† no storage (x = 0) C&C 875 787.4 0.0 875 787.4 0.0
+E60† 7–2025–0.25/1 (reference
+C&C 875 704.1 318.0 875 386.2 0.0
+investment)
+E61† 5–2030–1/4 (selected plan) C&C 875 379.0 944.7 874 484.7 50.4
+E62† 5–2030–1.25/4 C&C 875 380.2 992.3 874 436.3 48.3
+E63† 9–2030–1/4 C&C 875 396.3 944.7 874 502.3 50.6
+Scenario-set evaluations, 1×
+E64† no storage (x = 0) C&C 808 187.4 0.0 808 187.4 0.0
+E65† 7–2025–0.25/1 (reference
+C&C 808 177.3 318.0 807 859.4 0.0
+investment)
+E66† 5–2030–1/4 (selected plan) C&C 808 024.4 944.7 807 124.1 44.4
+Expected-profile, 0.5×, completion of the price-level table
+E67† 5–2030–1/4 (selected plan) C&C 665 481.0 944.7 664 591.9 55.6
+E68† 5–2030–1.25/4 C&C 665 496.8 992.3 664 558.3 53.8
+E69† 9–2030–1/4 C&C 665 490.5 944.7 664 601.4 55.6
+Expected-profile, 1×, completion of the price-level table
+E70† 9–2030–1/4 C&C 811 838.0 944.7 810 944.4 51.1
+Expected-profile, 1×, selected plan under the alternative aging settings
+E71† 5–2030–1/4 (selected plan) None 811 478.1 944.7 810 739.6 206.3
+E72† 5–2030–1/4 (selected plan) Cyc 811 644.8 944.7 810 832.7 132.6
+E73† 5–2030–1/4 (selected plan) Cyc, no credit 811 778.2 944.7 810 833.5 n.o.
+Table S10 gives the cycle k∗ at which the residual stopping rule would have been met and the range
+ν of the cost over the last ten cycles. The diagnostics Π, A and G denote the priced consensus residual,
+absolute priced consensus residual and priced physical slacks, respectively. For runs without terminal
+credit in the objective, the numerical checks still use the credit-inclusive cost to compute ν and the
+pairwise variation V.
+All expected-profile evaluations met the five checks on interface mismatch (≤ 12.5 kW), shared ESS
+slacks (≤ 10−5), closure slacks (≤ τCl), successful local solves and consistent cohort eﬀiciencies. For
+22
+=== page 23 ===
+E64–E66, only ν enters the stability check. The five limits were not applied and Π, A and G were not
+computed (n.c.).
+Table S10: Stopping cycles and numerical checks for the evaluations in Table S9.
+No. Plan k∗
+ν (e) Π (e) A (e) G (e) Limits
+Expected-profile, 0.5×, planning search: start pool
+E1 no storage (x = 0) 85 15.0 140.9 249.4 0.0 5/5
+E2 7–2025–0.25/1 (reference
+83 29.2 148.3 245.1 3.3 5/5
+investment)
+E3 5–2030–0.5/1 +
+82 333.4 198.1 363.6 6.8 5/5
+7–2025–0.25/1 +
+7–2030–0.25/0.5 +
+9–2035–0.25/0.5
+Expected-profile, 0.5×, the five neighbors closest to an improvement, re-evaluated
+E4 5–2030–0.25/0.5 84 94.3 139.9 245.3 2.4 5/5
+E5 5–2030–0.25/1 84 123.1 138.5 251.8 2.3 5/5
+E6 7–2030–0.25/0.5 84 4.9 138.8 243.2 2.3 5/5
+E7 9–2030–0.25/0.5 83 76.7 129.7 238.4 2.4 5/5
+E8 9–2030–0.25/1 84 44.8 141.8 243.1 2.3 5/5
+Expected-profile, 0.75×, price-level evaluations
+E9 no storage (x = 0) 95 7.0 86.3 110.3 0.0 5/5
+E10 7–2025–0.25/1 (reference
+93 29.1 101.2 142.3 3.4 5/5
+investment)
+E11 5–2030–1/4 (selected plan) 98 378.6 98.2 169.5 2.1 5/5
+E12 5–2030–1.25/4 96 529.3 27.1 247.2 2.1 5/5
+E13 9–2030–1/4 98 138.4 82.4 145.7 2.1 5/5
+Expected-profile, 1×, error-allowance pilot (initial penalties ×1, ×0.5, ×2)
+E14 no storage (x = 0) 120 13.5 5.5 33.3 0.0 5/5
+E15 no storage (x = 0) 143 30.0−70.2 82.9 0.0 5/5
+E16 no storage (x = 0) 121 17.2−59.8 67.9 0.0 5/5
+E17 7–2025–0.25/1 (reference
+126 17.3 19.7 37.2 3.6 5/5
+investment)
+E18 7–2025–0.25/1 (reference
+109 30.0−36.1 66.3 3.4 5/5
+investment)
+E19 7–2025–0.25/1 (reference
+132 35.3−56.6 78.9 3.7 5/5
+investment)
+E20 5–2030–0.5/1 +
+127 171.7 82.0 106.5 7.8 5/5
+7–2025–0.25/1 +
+7–2030–0.25/0.5 +
+9–2035–0.25/0.5
+Expected-profile, 1×, reference investment under the alternative aging settings
+E21 7–2025–0.25/1 (reference
+123 19.9 25.9 43.8 18.0 5/5
+investment)
+E22 7–2025–0.25/1 (reference
+124 29.0 27.9 44.0 36.2 5/5
+investment)
+Expected-profile, 1×, planning search: starting candidate, re-evaluated
+E23 5–2030–1/4 (selected plan) 185 380.4 78.6 164.3 2.3 5/5
+Expected-profile, 1×, planning search: neighbor of the selected plan
+E24 5–2030–1.25/4 127 556.6−365.9 1 131.4 2.4 5/5
+E25 5–2030–0.75/3 156 253.3 67.7 109.9 2.5 5/5
+E26 5–2030–1/3.5 130 370.1 84.1 139.4 2.4 5/5
+E27 5–2035–1/4 128 183.7 16.3 56.3 1.2 5/5
+E28 5–2030–1/3.5 +
+131 351.1 172.8 334.9 2.2 5/5
+5–2035–0.25/0.5
+E29 5–2030–1/3.5 +
+133 396.8 83.2 143.2 5.4 5/5
+7–2030–0.25/0.5
+E30 5–2030–1/3.5 +
+131 359.1 76.9 136.7 4.0 5/5
+7–2035–0.25/0.5
+E31 5–2030–1/3.5 +
+133 468.0 84.1 146.3 5.4 5/5
+9–2030–0.25/0.5
+E32 5–2030–1/3.5 +
+132 411.5 84.6 140.8 4.0 5/5
+9–2035–0.25/0.5
+Expected-profile, 1×, planning search: neighbor of the reference investment
+E33 7–2025–0.25/0.5 124 44.6 24.7 73.7 3.5 5/5
+E34 7–2025–0.5/1 125 119.0 56.9 101.2 3.7 5/5
+E35 7–2025–0.5/1.5 131 127.6 67.6 147.0 3.7 5/5
+E36 7–2025–0.5/2 126 38.6 41.3 61.5 3.7 5/5
+E37 7–2030–0.25/1 124 17.0 15.7 31.0 2.8 5/5
+E38 5–2025–0.25/0.5 +
+125 132.5 40.4 76.1 7.3 5/5
+7–2025–0.25/1
+E39 5–2025–0.25/1 +
+130 116.2 14.8 65.9 7.3 5/5
+7–2025–0.25/1
+E40 5–2030–0.25/0.5 +
+131 79.1 50.3 67.8 6.6 5/5
+7–2025–0.25/1
+E41 5–2030–0.25/1 +
+119 68.2 34.2 57.3 6.5 5/5
+7–2025–0.25/1
+E42 5–2035–0.25/0.5 +
+130 49.0 21.8 36.5 5.2 5/5
+7–2025–0.25/1
+E43 5–2035–0.25/1 +
+128 46.9 27.7 46.6 5.1 5/5
+7–2025–0.25/1
+E44 7–2025–0.25/1 +
+125 22.4 48.8 66.0 12.7 5/5
+7–2030–0.25/0.5
+23
+=== page 24 ===
+(continued)
+No. Plan k∗
+ν (e) Π (e) A (e) G (e) Limits
+E45 7–2025–0.25/1 +
+124 46.7 38.9 63.3 3.7 5/5
+7–2030–0.25/1
+E46 7–2025–0.25/1 +
+130 36.6 42.4 63.8 3.5 5/5
+7–2035–0.25/0.5
+E47 7–2025–0.25/1 +
+127 42.6 34.1 60.7 3.7 5/5
+7–2035–0.25/1
+E48 7–2025–0.25/1 +
+130 90.4 41.5 105.9 7.3 5/5
+9–2025–0.25/0.5
+E49 7–2025–0.25/1 +
+129 56.2 13.0 60.3 7.3 5/5
+9–2025–0.25/1
+E50 7–2025–0.25/1 +
+124 42.4 30.6 53.7 6.5 5/5
+9–2030–0.25/0.5
+E51 7–2025–0.25/1 +
+123 26.9 32.4 56.2 6.5 5/5
+9–2030–0.25/1
+E52 7–2025–0.25/1 +
+128 45.6 18.7 39.1 5.2 5/5
+9–2035–0.25/0.5
+E53 7–2025–0.25/1 +
+130 34.8 26.6 44.3 5.1 5/5
+9–2035–0.25/1
+Expected-profile, 1×, re-optimized without the terminal credit
+E54 5–2030–1/4 (selected plan) 154 253.8−38.4 127.4 119.0 5/5
+E55 5–2030–1.25/4 130 431.4−551.6 1 109.7 175.3 5/5
+E56 5–2030–0.75/3 142 182.5 3.6 101.7 99.5 5/5
+E57 5–2030–1/3.5 125 284.5−23.5 110.5 117.8 5/5
+E58 5–2030–1/3.5 +
+134 303.7−568.5 1 092.7 117.1 5/5
+9–2030–0.25/0.5
+Expected-profile, 1.5×, price-level evaluations
+E59 no storage (x = 0) 116 100.8−15.7 26.5 0.0 5/5
+E60 7–2025–0.25/1 (reference
+124 133.9−17.4 31.1 3.6 5/5
+investment)
+E61 5–2030–1/4 (selected plan) 122 484.8−6.4 51.6 2.4 5/5
+E62 5–2030–1.25/4 100 400.5−330.7 1 152.2 2.5 5/5
+E63 9–2030–1/4 123 186.3−13.5 48.7 2.4 5/5
+Scenario-set evaluations, 1×
+E64 no storage (x = 0) 209 12.4 n.c. n.c. n.c. not applied
+E65 7–2025–0.25/1 (reference
+220 87.7 n.c. n.c. n.c. not applied
+investment)
+E66 5–2030–1/4 (selected plan) 188 1 893.4 n.c. n.c. n.c. not applied
+Expected-profile, 0.5×, completion of the price-level table
+E67 5–2030–1/4 (selected plan) 81 211.1 71.5 343.4 1.9 5/5
+E68 5–2030–1.25/4 82 512.6 28.5 470.4 1.9 5/5
+E69 9–2030–1/4 82 93.0 72.9 321.8 1.9 5/5
+Expected-profile, 1×, completion of the price-level table
+E70 9–2030–1/4 155 121.3 72.3 132.7 2.3 5/5
+Expected-profile, 1×, selected plan under the alternative aging settings
+E71 5–2030–1/4 (selected plan) 165 353.8−22.6 93.2 110.1 5/5
+E72 5–2030–1/4 (selected plan) 168 389.4 56.2 124.0 2.3 5/5
+E73 5–2030–1/4 (selected plan) 167 260.6−44.4 129.4 106.0 5/5
+For E64–E66, the maximum active-power mismatch across blocks, scenarios and hours ranged from
+110.1 to 124.4 kW (Table S11). The priced mismatch uses the scenario energy price plus the TSO-
+side dual variable for the active-power deviation. It covers only interface active power and is reported
+separately from Π. It plays no role in the comparison criteria.
+Table S11: TN–DN active-power mismatch at cycle 300 for the nine joint scenarios at base prices. The
+DN column identifies the largest mismatch.
+No. Plan Largest (kW) RMS (kW) DN at node
+Priced interface
+mismatch (e)
+E64 no storage (x = 0) 110.1 2.56 5 2 534.1
+E65 7–2025–0.25/1 (reference investment) 110.1 2.56 5 2 729.8
+E66 5–2030–1/4 (selected plan) 124.4 3.85 5 4 706.9
+24
+=== page 25 ===
+S8 Investment Comparisons and Numerical Assessment
+Table S12 identifies the evaluations behind each comparison by their row numbers in Table S9 or by the benchmark in
+Section S5. For two plans, ∆F= F (x)− F (x′). A negative value favors the first plan. Thus D1 compares E23 with E14,
+and reversing its sign gives the net saving reported in the article. Price factors refer to the base flexibility prices.
+For expected-profile comparisons, the numerical variation is
+V= ν(x) + ν(x′) + |Π(x)− Π(x′)| + G(x) + G(x′).
+In addition to the five checks in Section S7, the comparison requires V ≤ R/4 and A(x) + A(x′) ≤ R/2, with R = 10 ke.
+For the nine joint scenarios, the only numerical stability check is ν(x) + ν(x′) ≤ R/4.
+Interpreting the classes. The nominal thresholds for improvement and higher cost are ∆F ≤ −R and ∆F ≥ R,
+respectively. For reporting, the margin |∆F | − R ≤ 3 ke takes precedence. Differences with magnitudes from 7 to
+13 ke, inclusive, remain unresolved, as do larger differences that fail an applicable check. Smaller magnitudes passing
+the checks are numerically indistinguishable. Both outcomes are termed not significant in the article. This designation
+concerns numerical resolution and carries no statistical interpretation. For example, D82 meets the nominal magnitude
+and stability criteria but falls within the reporting margin.
+For comparisons of the same plan under different settings, resolved indicates that the direction of the change can be
+distinguished under the applicable numerical checks. For D91 and D92, the schedules obtained at a discount rate of 2 %
+were reweighted. The cost differences after re-optimizing both plans at each alternative rate have yet to be established.
+Benchmark and component rows. For the coordination benchmark, starts gives the range across the three static
+starts and repr. the reproducibility band of the coordinated cost. For the restriction on DN imports, the resolution
+threshold is three times the larger of the two settling ranges. A dash in the class column identifies descriptive quantities,
+including cost components, shares, utilization and differences from the centralized AC-OPF.
+Table S12: Comparisons and numerical checks. Cost differences are in ke and numerical checks in euros unless otherwise
+indicated. The final column points to related results, which may be rounded or aggregated.
+No. Comparison ∆ (ke) V or terms (e) Class Related result
+D1 D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12 D13 D14 D15 D16 D17 1 MVA/4 MWh at node 5 in 2030− no storage, 1× [E23−
+E14]
+Operating cost Q of the selected plan: No aging− Cycling
+and calendar aging, 1× [Q(E71)− Q(E23)]
+Avoided DN flexibility cost of the selected plan, 1×: part
+arising in the DNs at nodes 7 and 9 (%) [E23− E14
+(components by network)]
+Independent DSO dispatch (lowest start)− coordinated
+[coordination benchmark, cost per start]
+Independent DSO dispatch− coordinated, % of the cost of
+independent DSO dispatch [difference / cost of independent
+DSO dispatch]
+Curtailed renewable energy, independent DSO dispatch
+(lowest start)− coordinated (GWh) [coordination
+benchmark, curtailment]
+TN part of the independent DSO dispatch− coordinated
+difference (TSO model) [coordination benchmark by
+network]
+DN part of the independent DSO dispatch− coordinated
+difference (DSO models) [coordination benchmark by
+network]
+Passive DN operation (lowest start)− coordinated
+[coordination benchmark, cost per start]
+Coordinated with nonnegative DN imports− coordinated
+[coordination benchmark, cost per start]
+Operating cost Q: 1.25 MVA/4 MWh at node 5 in 2030−
+no storage, 1× [E24− E14]
+Operating cost Q: 1 MVA/4 MWh at node 5 in 2030− no
+storage, 1× [E23− E14]
+Terminal credit: selected plan− no storage, 1× [E23− E14
+(components)]
+Terminal credit: 1.25 MVA/4 MWh at node 5 in 2030− no
+storage, 1× [E24− E14 (components)]
+1.25 MVA/4 MWh at node 5 in 2030− no storage, 1× [E24
+− E14]
+1 MVA/4 MWh at node 5 in 2030, re-optimized without the
+terminal credit− no storage, 1× [E54− E14]
+1.25 MVA/4 MWh at node 5 in 2030, re-optimized without
+the terminal credit− no storage, 1× [E55− E14]
+−182.4 V = 469.4 improvement Tables 5–7, C.1–C.4
+−192.0 (15.1 %) V = 947.8 resolved 4.3, Table 6
+61.8 % — — 4.2, 4.6
++90 896.6 starts 0.004;
+— 4.1, Table 4
+repr. 71 926
+12.2 % — — 4.1, Table 4
+807.6 GWh — — 4.1, Table 4
++70 166.6 (77.2 %) — — 4.1, Table 4
++20 730.0 (22.8 %) — — 4.1, Table 4
++241 176.2 starts 25 805;
+— 4.1, Table 4
+repr. 71 926
++20.5 ranges 4 155,
+— 4.1
+4 209; threshold
+12 628
+−1 122.6 — — 4.2, Table 5
+−1 076.0 — — 4.2, Table 5, 4.3, Table 6
++51.1 — — 4.2, Table 5, 4.3,
+Tables 6, C.2
++49.4 — — 4.2, Table 5
+−179.7 V = 943.7 improvement 4.2, Table 5, Table C.1
+−131.8 V = 430.1 improvement Tables 5–7, C.3
+−128.3 V = 1 177.2 improvement 4.2, Table 5
+25
+=== page 26 ===
+(continued)
+No. Comparison ∆ (ke) V or terms (e) Class Related result
+D18 DN flexibility share of the operating savings of the selected
+78.6 % — — 4.2, 4.4
+plan, 1× (%) [E23− E14 (components)]
+D19 Net saving of the selected plan, 1×, % of its investment cost
+19.3 % — — 4.2
+[(E23− E14) / I(E23)]
+D20 1.25 MVA/4 MWh− 1 MVA/4 MWh at node 5 in 2030, 1×
++2.67 V = 1 386.2 [E24− E23]
+D21 1 MVA/4 MWh at node 9 in 2030− selected plan, 1× [E70
+− E23]
+D22 1 MVA/4 MWh at node 9 in 2030− no storage, 1× [E70−
+not significant
+(indistinguishable)
+not significant
+(unresolved)
+−169.6 V = 203.9 improvement 4.2, Table C.1
+4.2, 4.6, Table C.3
++12.8 V = 512.7 4.2, 4.6
+E14]
+D23 DN flexibility cost: selected plan− no storage, 1×, planning
+−403.1 — — Table S13; Tables 6, C.2
+period 2030-2034 [E23− E14 (components by planning
+period)]
+D24 DN flexibility cost: selected plan− no storage, 1×, planning
+−439.6 — — Table S13; Tables 6, C.2
+period 2035-2039 [E23− E14 (components by planning
+period)]
+D25 TN generation cost: selected plan− no storage, 1×,
+−150.4 — — Table S13; Tables 6, C.2
+planning period 2030-2034 [E23− E14 (components by
+planning period)]
+D26 TN generation cost: selected plan− no storage, 1×,
+−82.9 — — Table S13; Tables 6, C.2
+planning period 2035-2039 [E23− E14 (components by
+planning period)]
+D27 Avoided DN flexibility cost of the selected plan, 1×: part
+38.2 % — — 4.2
+arising in the DN at node 5 (%) [E23− E14 (components
+by network)]
+D28 Operating cost Q: selected plan (Cycling aging only)− no
+−1 174.9 — — 4.3, Table 6
+storage, 1× [E72− E14 (components)]
+D29 Operating cost Q: selected plan (No aging)− no storage, 1×
+−1 268.0 — — 4.3, Table 6
+[E71− E14 (components)]
+D30 DN flexibility cost: selected plan− no storage, 1× [E23−
+−845.4 — — Tables 6, C.2
+E14 (components)]
+D31 DN flexibility cost: selected plan (Cycling aging only)− no
+−902.4 — — 4.3, Table 6
+storage, 1× [E72− E14 (components)]
+D32 DN flexibility cost: selected plan (No aging)− no storage,
+−975.3 — — 4.3, Table 6
+1× [E71− E14 (components)]
+D33 TN generation cost: selected plan− no storage, 1× [E23−
+−230.6 — — Tables 6, C.2
+E14 (components)]
+D34 TN generation cost: selected plan (Cycling aging only)− no
+−272.5 — — 4.3, Table 6
+storage, 1× [E72− E14 (components)]
+D35 TN generation cost: selected plan (No aging)− no storage,
+−292.6 — — 4.3, Table 6
+1× [E71− E14 (components)]
+D36 Selected plan (Cycling aging only), re-optimized without the
+−229.5 V = 429.9 improvement 4.3, Table 6
+terminal credit− no storage, 1× [E73− E14]
+D37 Selected plan (No aging), credit omitted from F (constant
+−323.3 V = 505.4 improvement 4.3, Table 6
+credit, same evaluation)− no storage, 1× [I + Q of E71−
+F(E14)]
+D38 Terminal credit: selected plan (Cycling aging only)− no
++132.6 — — 4.3, Table 6
+storage, 1× [E72− E14 (components)]
+D39 Terminal credit: selected plan (No aging)− no storage, 1×
++206.3 — — 4.3, Table 6
+[E71− E14 (components)]
+D40 Selected plan (Cycling aging only)− no storage, 1× [E72−
+−362.8 V = 455.8 improvement 4.3, Table 6
+E14]
+D41 Selected plan (No aging)− no storage, 1× [E71− E14]−529.5 V = 505.4 D42 Operating cost Q of the selected plan: No aging− Cycling
+−93.1 (7.3 %) V = 934.3 improvement resolved 4.3, Table 6
+4.3, Table 6
+aging only, 1× [Q(E71)− Q(E72)]
+D43 Operating cost Q of the selected plan: Cycling aging only−
+−98.9 (7.8 %) V = 796.9 resolved 4.3, Table 6
+Cycling and calendar aging, 1× [Q(E72)− Q(E23)]
+D44 Value: No aging− Cycling and calendar aging, reference
++89.9 (20.9 %) V = 94.4 resolved 4.3, Table C.5
+investment, 1× [value(E22)− value(E17) = F(E17)−
+F(E22)]
+D45 1 MVA/4 MWh at node 5 in 2030− no storage, 0.5× [E67
++238.5 V = 297.4 worse 4.4, Tables 7, C.1
+− E1]
+D46 1 MVA/4 MWh at node 5 in 2030− no storage, 0.75× [E11
++49.6 V = 399.7 worse 4.4, Tables 7, C.1
+− E9]
+D47 1 MVA/4 MWh at node 5 in 2030− no storage, 1.5× [E61
+−408.4 V = 597.4 improvement 4.4, Tables 7, C.1
+− E59]
+D48 D49 Selected plan− no storage, scenario set, 1× [E66− E64]−163.0 Σν 1 905.8 Selected plan− no storage, 1×, convention (iv), exact [E23
+improvement 4.4, Tables 7, C.2
+−234.5 V = 469.4 improvement 4.4, Tables 7, C.3
+− E14, credit repriced]
+D50 Selected plan− no storage, 1×, convention (v), re-optimized
+−390.1 V = 430.1 improvement 4.4, Tables 7, C.3
+[E54− E14, credit repriced]
+D51 Selected plan− no storage, 1×, discount rate 5 %
+−85.7 bar 58.5 improvement 4.4, Tables 7, C.4
+(operation fixed at 2 %) [E23− E14, reweighted]
+D52 Selected plan− no storage, 1×, discount rate 8 %
+−22.7 bar 58.5 improvement 4.4, Tables 7, C.4
+(operation fixed at 2 %) [E23− E14, reweighted]
+D53 0.25 MVA/0.5 MWh at node 9 in 2030− no storage, 0.5×
+(closest neighbor) [E7− E1]
+D54 0.25 MVA/0.5 MWh at node 5 in 2030− no storage, 0.5×
+(closest neighbor) [E4− E1]
+D55 0.25 MVA/0.5 MWh at node 7 in 2030− no storage, 0.5×
+(closest neighbor) [E6− E1]
+D56 0.25 MVA/1 MWh at node 5 in 2030− no storage, 0.5×
+(closest neighbor) [E5− E1]
++44.2 V = 105.2 worse Supporting data
+(Table S9)
++38.6 V = 112.7 worse Supporting data
+(Table S9)
++47.9 V = 24.2 worse Supporting data
+(Table S9)
++56.5 V = 142.8 worse Supporting data
+(Table S9)
+26
+=== page 27 ===
+(continued)
+No. Comparison D57 0.25 MVA/1 MWh at node 9 in 2030− no storage, 0.5×
+(closest neighbor) [E8− E1]
+D58 1.25 MVA/4 MWh at node 5 in 2030− selected plan, 1.5×
+(implied by “the highest among the four fixed plans”) [E62
+− E61]
+D59 0.25 MVA/1 MWh at node 7 in 2025− selected plan, 1.5×
+(implied by “the highest among the four fixed plans”) [E60
+− E61]
+D60 1 MVA/4 MWh at node 9 in 2030− selected plan, 1.5×
+(implied by “the highest among the four fixed plans”) [E63
+− E61]
+D61 Reduction of the selected plan: scenario set vs expected
+profiles (% smaller) [(E66− E64) vs (E23− E14), within
+each model]
+D62 DN flexibility cost: selected plan− no storage, scenario set
+[E66− E64 (components)]
+D63 TN generation cost: selected plan− no storage, scenario set
+[E66− E64 (components)]
+D64 Terminal credit: selected plan− no storage, scenario set
+[E66− E64 (components)]
+D65 Selected plan− no storage, 1×, convention (ii), fixed
+dispatch [E23− E14, credit repriced]
+D66 Selected plan− no storage, 1×, convention (iii),
+re-optimized [E54− E14, credit repriced]
+D67 Priced interface active-power mismatch (reporting
+diagnostic) at cycle 300: largest difference between the
+compared scenario-set evaluations [E64, E66, E65]
+D68 Pilot: error allowance, twice the largest difference between a
+pair cost difference at the stopping-rule depth and after 175
+cycles [E14, E15, E16, E17, E18, E19, E20]
+D69 Coordinated− centralized cost, no storage, scenario set at
+0.5×, winter 2025 (e of discounted cost) [centralized
+multi-period AC OPF]
+D70 Coordinated− centralized cost, no storage, scenario set at
+0.5×, summer 2035 (e of discounted cost) [centralized
+multi-period AC OPF]
+D71 Coordinated− centralized cost per representative day of
+2025, benchmark realization: largest absolute difference (e
+per day) [centralized multi-period AC OPF]
+D72 1.25 MVA/4 MWh at node 5 in 2030− no storage, 0.5×
+[E68− E1]
+D73 1 MVA/4 MWh at node 9 in 2030− no storage, 0.5× [E69
+− E1]
+D74 Reference investment− no storage, 0.5× [E2− E1] D75 0.25 MVA/1 MWh at node 7 in 2025− no storage, 0.75×
+[E10− E9]
+D76 1.25 MVA/4 MWh at node 5 in 2030− no storage, 0.75×
+[E12− E9]
+D77 1 MVA/4 MWh at node 9 in 2030− no storage, 0.75× [E13
+− E9]
+D78 1.25 MVA/4 MWh at node 5 in 2030− no storage, 1.5×
+[E62− E59]
+D79 1 MVA/4 MWh at node 9 in 2030− no storage, 1.5× [E63
+− E59]
+D80 0.25 MVA/1 MWh at node 7 in 2025− no storage, 1× [E17
+− E14]
+D81 0.25 MVA/1 MWh at node 7 in 2025− no storage, 1.5×
+[E60− E59]
+D82 Reference investment− no storage, scenario set, 1× [E65−
+E64]
+D83 Reference investment− selected plan, 1× [E17− E23] D84 Reference investment− selected plan, scenario set, 1× [E65
+− E66]
+D85 1.25 MVA− 1 MVA plan at node 5 in 2030, 1×, convention
+(iv), exact [E24− E23, credit repriced]
+D86 1.25 MVA− 1 MVA plan at node 5 in 2030, 1×, convention
+(v), re-optimized [E55− E54, credit repriced]
+D87 1.25 MVA− 1 MVA plan at node 5 in 2030, 1×, convention
+(iii), re-optimized [E55− E54, credit repriced]
+D88 1.25 MVA− 1 MVA plan, both re-optimized without the
+terminal credit, 1× [E55− E54]
+D89 Reference investment− no storage, 1×: discount rate at
+which the fixed-operation difference is zero (%) [E17− E14,
+reweighted]
+D90 Reference investment− no storage, 1×, discount rate 0 %
+(operation fixed at 2 %) [E17− E14, reweighted]
+D91 Reference investment− no storage, 1×, discount rate 5 %
+(operation fixed at 2 %) [E17− E14, reweighted]
+D92 Reference investment− no storage, 1×, discount rate 8 %
+(operation fixed at 2 %) [E17− E14, reweighted]
+D93 Selected plan− no storage, 1×, discount rate 0 %
+(operation fixed at 2 %) [E23− E14, reweighted]
+∆ (ke) V or terms (e) Class Related result
++60.8 V = 63.0 worse Supporting data
+(Table S9)
++1.19 V = 1 214.6 4.4, Table C.1
+not significant
+(indistinguishable)
++325.1 V = 635.8 worse Table C.1
++17.3 V = 683.1 worse Table C.1
+10.6 % — — 4.4, Table C.2
+−782.6 — — Table C.2
+−280.6 — — Table C.2
++44.4 — — Table C.2
+−284.5 range−388.7
+improvement Table C.3
+to−284.5 ke
+−338.1 V = 430.1 improvement Table C.3
+2.17 — — App. A.5
+17.5 — — App. A.5
+16.709 e relative
+2.1 × 10−7
+114.740 e relative
+2.0 × 10−6
+— 4.5, App. B.2, Table B.1
+— 4.5, App. B.2, Table B.1
+0.125 e— — 4.5, App. B.2, Table B.1
++254.3 V = 641.8 worse App. C, Table C.1
++248.0 V = 177.8 worse App. C, Table C.1
++78.7 V = 54.9 worse App. C, Table C.1
++36.6 V = 54.4 worse App. C, Table C.1
++61.5 V = 597.6 worse App. C, Table C.1
++60.9 V = 151.4 worse App. C, Table C.1
+−407.2 V = 818.8 improvement Table C.1
+−391.1 V = 291.8 improvement Table C.1
+−21.9 V = 48.6 improvement App. C, Tables C.1, C.2,
+C.4, C.5
+−83.3 V = 240.0 improvement Table C.1
+−10.0 Σν 100.1 not significant
+(unresolved)
++160.6 V = 462.6 worse App. C
++153.0 Σν 1 981.1 worse App. C
+App. C, Table C.2
+−10.3 V = 1 386.2 not significant
+App. C, Table C.3
+(unresolved)
+−9.52 V = 1 492.7 not significant
+App. C, Table C.3
+(unresolved)
++3.50 V = 1 492.7 not significant
+Table C.3
+(indistinguishable)
++3.50 V = 1 492.7 not significant
+Table C.3
+(indistinguishable)
+3.3 % — — App. C
+−60.0 bar 31.9 improvement App. C, Table C.4
++23.8 bar 26.2 not established
+App. C, Table C.4
+(fixed operation)
++59.0 bar 26.2 not established
+App. C, Table C.4
+(fixed operation)
+−273.8 bar 71.4 improvement 4.4, Tables 7, C.4
+27
+=== page 28 ===
+(continued)
+No. Comparison ∆ (ke) V or terms (e) Class Related result
+D94 Value of the reference investment (Cycling and calendar
+aging), 1×: operating cost avoided relative to no storage plus
+terminal credit [Q(E14)− Q(E17) + terminal credit(E17)]
+D95 Value of the reference investment (No aging), 1×: operating
+cost avoided relative to no storage plus terminal credit
+[Q(E14)− Q(E22) + terminal credit(E22)]
+D96 Value: No aging− Cycling aging only, reference investment,
+1× [value(E22)− value(E21) = F(E21)− F(E22)]
+D97 Value: Cycling aging only− Cycling and calendar aging,
+reference investment, 1× [value(E21)− value(E17) =
+F(E17)− F(E21)]
+D98 Reference investment (No aging)− no storage, 1× (margin
+= -dF) [E22− E14]
+D99 Value of the reference investment (Cycling aging only), 1×:
+operating cost avoided relative to no storage plus terminal
+credit [Q(E14)− Q(E21) + terminal credit(E21)]
+D100 Reference investment (Cycling aging only)− no storage, 1×
+(margin = -dF) [E21− E14]
+339.8 — — App. C, Table C.5
+429.7 — — App. C, Table C.5
++43.4 (10.1 %) V = 105.1 resolved App. C
++46.5 (10.8 %) V = 65.0 resolved App. C
+−111.8 V = 101.2 improvement App. C, Table C.5
+386.3 — — Table C.5
+−68.4 V = 71.8 improvement Table C.5
+28
+=== page 37 ===
+Selected plan under the three aging settings
+Table S15 gives the evaluations of the selected plan under the three aging settings of the paper and
+Table S16 the differences between them, with the numerical variation V of each pair; Figure S21 shows
+the state of health of the unit. The net saving without terminal credit is that of the evaluations re-
+optimized without the credit for cycling aging only and for cycling and calendar aging; without aging
+the credit is constant, so the value follows from the same evaluation. A comparison of the same plan
+under two settings is resolved when |∆| > R + 3 ke, V ≤ R/4 and the evaluation limits are met.
+Table S15: Selected plan under the three aging settings: savings against no storage (ke of total discounted
+planning cost, 2 %), utilization and state of health. E-numbers: rows of Table S9. Per-period values:
+2030–2034 / 2035–2039.
+No aging Cycling aging only Cycling and calendar aging
+Evaluation (credit in the objective) E71 E72 E23
+Evaluation without the credit — E73 E54
+Operating savings 1 268.0 1 174.9 1 076.0
+Avoided DN flexibility cost 975.3 902.4 845.4
+Avoided TN generation cost 292.6 272.5 230.6
+Net saving without terminal credit 323.3 229.5 131.8
+Terminal credit 206.3 132.6 51.1
+Net saving with terminal credit 529.5 362.8 182.4
+V against no storage (e) 505.4 455.8 469.4
+Equivalent full cycles per day 1.34 / 1.34 SoH at the end of the period 1.000 / 1.000 1.13 / 1.09 0.944 / 0.893 1.07 / 0.99
+0.878 / 0.774
+Available energy (MWh) 4.00 / 4.00 3.78 / 3.57 3.51 / 3.10
+Table S16: Selected plan: differences between the aging settings (first minus second, ke), as a share
+of the operating savings without aging where the paper states it so, with V of each pair and its class.
+Rows: Table S9. For evaluations re-optimized without the terminal credit, ν and V are those of F=
+I + Q− CSalvage, the convention of the classifier of record.
+Pair (rows) Quantity ∆ (ke) (%) V (e) Class
+No aging− Cycling aging only (E71,
+E72)
+Cycling aging only− Cycling and
+calendar aging (E72, E23)
+No aging− Cycling and calendar aging
+(E71, E23)
+No aging− Cycling aging only,
+re-optimized without the credit (E71,
+E73)
+Cycling aging only, re-optimized without
+the credit− Cycling and calendar aging,
+re-optimized without the credit (E73,
+E54)
+Cycling aging only− Cycling aging
+only, re-optimized without the credit
+(E72, E73)
+operating
+savings
+operating
+savings
+operating
+savings
+net saving
+without terminal
+credit
+net saving
+without terminal
+credit
+operating
+savings
+93.1 7.3 934.3 resolved
+98.9 7.8 796.9 resolved
+192.0 15.1 947.8 resolved
+93.8 — 852.4 resolved
+97.6 — 745.4 resolved
+0.7 0.1 858.8 not significant
+(indistinguish-
+able)
+Price level 0.75×
+The paper reports the four fixed plans at 0.75× the base flexibility prices (sensitivity summary and the
+price-level table of its appendix). Table S17 gives their net savings with the rows of Table S12 that hold
+the comparisons, operands and numerical terms.
+Table S17: Net saving of the four fixed plans at 0.75× the base flexibility prices (ke; negative: a cost
+increase), with the row of Table S12.
+Plan Net saving Class Row
+5–2030–1/4 (selected plan)−49.6 worse D46
+5–2030–1.25/4−61.5 worse D76
+9–2030–1/4−60.9 worse D77
+7–2025–0.25/1 (reference investment)−36.6 worse D75
+37

@@ -1,0 +1,64 @@
+{
+ "block": [
+  "n5_no_ageing",
+  "n5_cycling_only",
+  "n5_cycling_only_notv"
+ ],
+ "launch_index": 1,
+ "lock": {
+  "campaign_id": "s56degr_ladder_n5_2x_v1_l001",
+  "campaign_spec_sha256": "f726e9e4e9410ef9f988edd84b73441c0e811562af86670e9ef3735e8da5c0ee",
+  "pid": 2757,
+  "search_root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1",
+  "started_utc": "2026-12-12T11:16:45.196061+00:00"
+ },
+ "pilot_spec_sha256": "e4bf7a60762088a458e6da90309e52a0b498fcc551d76f61b096f23c4f271eb2",
+ "previous_launch_manifest_sha256": null,
+ "real_launch_preflight": {
+  "harness_preconditions": [],
+  "memory": {
+   "available_gib": 20.902587890625,
+   "concurrency": 3,
+   "hw_memsize_gib": 32.0,
+   "page_size": 16384,
+   "pages": {
+    "Anonymous pages": 475674,
+    "Pages occupied by compressor": 85607,
+    "Pages wired down": 165999
+   },
+   "pass": true,
+   "per_slot_gib": 3.29,
+   "required_gib": 9.870000000000001,
+   "rule": "hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)",
+   "utc": "2026-12-12T11:16:45.287913+00:00"
+  },
+  "note": "the campaign lock is held by this driver (O_EXCL) when this runs; the lock-file check of check_campaign_preconditions is pointed at an absent path for that reason",
+  "refusals": [],
+  "utc": "2026-12-12T11:16:45.287957+00:00"
+ },
+ "records": [
+  {
+   "eval_dir": "launches/launch_001/evals/c52b52b11d972308_n5_no_ageing",
+   "eval_key": "c52b52b11d9723082cf9494c8e52cfc2ef7f940a01580413e78c562e2a830544",
+   "exit_code": "0",
+   "label": "n5_no_ageing",
+   "record_sha256": "2b0eda419cbf65cf82c19e9656d4dc0dd209651ccf5b0f1ce28dec67ca9c717d"
+  },
+  {
+   "eval_dir": "launches/launch_001/evals/83636293ff524c31_n5_cycling_only",
+   "eval_key": "83636293ff524c31203fcb883c9befe88d5b8ef308a079d2357cd7525b6a312a",
+   "exit_code": "0",
+   "label": "n5_cycling_only",
+   "record_sha256": "71e8114709597a039fd7fd76c28dc85e249c73c24118a9e4cbbc6d073a3fc0c4"
+  },
+  {
+   "eval_dir": "launches/launch_001/evals/f52fb9e92cf7a4d8_n5_cycling_only_notv",
+   "eval_key": "f52fb9e92cf7a4d89cd18400e16fd9ee935c337f94f1bd2c2cec83d061497821",
+   "exit_code": "0",
+   "label": "n5_cycling_only_notv",
+   "record_sha256": "947edd5a2ce3c9196ec1d39a72439261d9a7958273047efa99f034793949e620"
+  }
+ ],
+ "schema": "p515_s56_pilot_launch_v1",
+ "wall_s": 8709.764197826385
+}

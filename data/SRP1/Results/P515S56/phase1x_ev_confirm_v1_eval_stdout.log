@@ -1,0 +1,27 @@
+22:26:40 OK   [A] the spec name carries its hash; a confirmation spec
+22:26:40 OK   [A] no code drift against the spec code_sha256 (start)
+22:26:45 OK   [B] the cache root re-verified and re-indexed equal to the frozen index
+22:26:46 OK   [C] results manifest holds the results sha256
+22:26:46 OK   [C] the replayed chain plus one step: terminated, and equal to the results state (byte-equal)
+22:26:46 OK   [C] exactly one launch: a settled block of exactly the declared plans, in the declared order
+22:26:46 OK   [C] the reference x0 was not launched; its settled and exit records are served from the cache root
+22:26:46 OK   [D] the report recomputed from the records equals the results report (byte-equal)
+22:26:46 OK   [D] the prediction inputs recomputed equal the results prediction inputs (byte-equal)
+22:26:47 OK   [D] independent re-read: map_record(files, exit) on each settled eval dir equals its settled summary's exit view, bitwise
+22:26:47 OK   [E] P-d threshold = the unit row's e in the 1x marginal-value table, bitwise
+22:26:47 OK   [E] every prediction evaluated (P-a..P-d and the projection)
+22:26:47 OK   [A] no code drift at the end of the evaluation
+22:26:47 OK   [guards] SolveProfileGuard(permitted=()) verify(0) == []
+22:26:47 OK   [guards] pickle load/loads 0
+22:26:47 reference x0: F_set 665242478.8076568 F_exit 665232237.9698584 offset 10240.83779835701
+22:26:47 n9_y2030_p0.25_e0.5: settled F_set 665286650.9027805 dF_set 44172.09512376785 V_pair 105.18986947924768 class worse / worse (exit 1x unresolved); offset 27057.67962014675 pair 16816.84182178974; exit view equal True; leak 0.0
+22:26:47 n5_y2030_p0.25_e0.5: settled F_set 665281045.8895875 dF_set 38567.08193075657 V_pair 112.66281083325997 class worse / worse (exit 1x unresolved); offset 19122.737592697144 pair 8881.899794340134; exit view equal True; leak 0.0
+22:26:47 n7_y2030_p0.25_e0.5: settled F_set 665290353.719186 dF_set 47874.91152918339 V_pair 24.24625387703466 class worse / worse (exit 1x unresolved); offset 25987.893993616104 pair 15747.056195259094; exit view equal True; leak 0.0
+22:26:47 n5_y2030_p0.25_e1: settled F_set 665298961.1733408 dF_set 56482.36568403244 V_pair 142.76356475099303 class worse / worse (exit 1x worse); offset 30788.00251197815 pair 20547.16471362114; exit view equal True; leak 0.0
+22:26:47 n9_y2030_p0.25_e1: settled F_set 665303252.0514479 dF_set 60773.24379110336 V_pair 62.97981029247049 class worse / worse (exit 1x worse); offset 27870.503764390945 pair 17629.665966033936; exit view equal True; leak 0.0
+22:26:47 P-a: HELD -- none of the 5 is an improver (dF_set ≤ −10,000 € vs x0 settled)
+22:26:47 P-b: HELD -- the pair offsets (settled − exit, vs x0) are positive on at least 3 of 5 (1× settled F above exit as on the unit)
+22:26:47 P-c: HELD -- all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300
+22:26:47 P-d: HELD -- max |pair offset| over the 5 ≤ 26.4 k€ (the unit row's e)
+22:26:47 projection: HELD -- Projected wall 2.48–2.72 h (report (ii)), peak RSS ≤ 3.29 GiB per child.
+22:26:47 checks 15/15 ok; record sha256 55538e0e3f8f93f2e2218ed7b96ee8b12e85960e2e2049de8000255a78ab858e

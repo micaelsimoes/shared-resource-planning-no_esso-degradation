@@ -1,0 +1,564 @@
+{
+ "schema": "p515_s56_step4_calib_launcher_v1",
+ "phase": "calib",
+ "instance": "A",
+ "arm": "V1",
+ "cap": 140,
+ "prefix_cycles": 46,
+ "utc_start": "2026-11-29T22:54:47.632455+00:00",
+ "pid": 40329,
+ "spec": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/frozen_step4_calib_spec_v5_3f7246f9.json",
+  "sha256": "3f7246f96cf2b97d3fe7ac481a08f728cee86f6aea043bb4d9a3ebaa064449cf"
+ },
+ "script": "p515_s56_step4_calib.py",
+ "script_sha256": "5920a19d58f0998cf06ce595a932d71570aae7041fd8e5a7b49635d42498c086",
+ "git_head": "ed0ccb274af83ebabd804f3ef7fe5c9dbe4e4cb2",
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "nlp_solver_path": "/usr/local/bin/ipopt",
+ "refusals": [],
+ "error": null,
+ "prelaunch_checks": {
+  "main_launcher_capture_path_checklist": {
+   "per_cycle_fields_priced_residual_and_both_q": true,
+   "per_cycle_trajectory_gross": true,
+   "per_cycle_response_wall_and_dso_deviation": true,
+   "s56_capture_fields": true,
+   "s56_capture_per_agent_settlement_parts": true,
+   "s56_capture_assertion_exists": true,
+   "deviation_duals_recorded": true,
+   "record_fields": true,
+   "init_identity_grouping": true,
+   "multiscenario_block_recourse_and_probabilities": true,
+   "interface_anchor_in_s31c_detail": true,
+   "pc_fixed_once_at_tso_creation": true,
+   "voltage_pin_zero_when_absent": true,
+   "s31c_detail_written_with_reporting_detail": true,
+   "pinned_capture_key": true,
+   "pinned_capture_key_not_in_eval_key": true,
+   "pinned_capture_fields": true,
+   "coupled_capture_fields": true,
+   "q_primary_per_arm": true,
+   "pinned_record_fields": true,
+   "tail_per_round_records": true,
+   "idc_metadata_scale_rating_base": true,
+   "idc_deviation_dual_fields": true,
+   "per_cycle_scenario_mismatch_fields": true,
+   "per_cycle_boyd_ratios": true,
+   "record_rule_ten_and_failures": true,
+   "production_deviation_mismatch_conversion": true
+  },
+  "certification_stop_path": {
+   "production_reads_are_the_three_declared": true,
+   "the_three_reads_are_in_the_admm_loop": true,
+   "only_srp_and_admm_parameters_name_it": true,
+   "admm_parameters_only_loads_and_validates": true,
+   "baseline_hook_signature": true,
+   "baseline_hook_called_once_before_the_loop": true,
+   "loop_exit_is_the_convergence_break": true,
+   "tail_enabled_for_this_run": true,
+   "expected_length_is_int": true,
+   "recorded_lines": {
+    "shared_resources_planning.py": [
+     [
+      3474,
+      "convergence = (consecutive_converged_cycles >= admm_parameters.minimum_consecutive_converged_cycles)"
+     ],
+     [
+      3600,
+      "'required_consecutive_cycles': admm_parameters.minimum_consecutive_converged_cycles,"
+     ],
+     [
+      3774,
+      "f'{admm_parameters.minimum_consecutive_converged_cycles} | '"
+     ],
+     [
+      8774,
+      "REMOVED: with `minimum_consecutive_converged_cycles` >= 1 this is moot"
+     ]
+    ],
+    "admm_parameters.py": [
+     [
+      23,
+      "self.minimum_consecutive_converged_cycles = 2"
+     ],
+     [
+      396,
+      "admm_params.minimum_consecutive_converged_cycles = int(params_data.get('minimum_consecutive_converged_cycles', admm_params.minimum_consecutive_converged_cycles))"
+     ],
+     [
+      515,
+      "if admm_params.minimum_consecutive_converged_cycles < 1:"
+     ],
+     [
+      516,
+      "raise ValueError('ADMM minimum_consecutive_converged_cycles must be at least 1.')"
+     ]
+    ]
+   },
+   "threshold": 1000000000,
+   "expected_length_before": 10
+  },
+  "interface_v_multiplier_path": {
+   "boyd_call_point": true,
+   "suffix_zU_out_import": true,
+   "suffix_dual_import_export": true,
+   "solution_and_suffixes_loaded_after_solve": true,
+   "upper_row_built_per_node_scenario_period": true,
+   "upper_row_form": true,
+   "tso_interface_slack_fixed_0": true,
+   "dso_reference_slack_ub_0": true,
+   "dso_reference_e_ub": true,
+   "network_index_helpers": true,
+   "writer_is_gate_result_io": true,
+   "array_written:row_dual": true,
+   "array_written:zU_vmag_sqr": true,
+   "array_written:zU_vmag": true,
+   "array_written:zU_e": true,
+   "array_written:vmag_sqr": true,
+   "array_written:e": true
+  },
+  "post_hoc_capture_paths": {
+   "e_b_source_q_blocks": true,
+   "o1_price_source_settlement_parts": true,
+   "o2_dual_split_sources": true,
+   "o2_dual_split_function": true,
+   "v_base_function": true,
+   "mismatch_dP_dQ_dV_function": true,
+   "settling_bar_function": true,
+   "tail_depth_rule": true,
+   "interface_dual_deviation_fields": true,
+   "terminal_step_to_threshold": true,
+   "peak_rss_record": true,
+   "cycle_wall_s_per_cycle": true,
+   "probabilities_terminal_file": true
+  },
+  "nl_identity_check_holds": true,
+  "c9_inputs": {
+   "sidecar_array_vmag_sqr": true,
+   "sidecar_array_e": true,
+   "sidecar_header_v_max_pu": true,
+   "evaluator_c9_side": true,
+   "evaluator_c9_from_capture": true,
+   "evaluator_vmult": true,
+   "evaluator_tolerance_is_the_spec_tolerance": true
+  },
+  "per_cycle_records": {
+   "per_cycle_record_fields_cycle": true,
+   "per_cycle_response_file": true,
+   "s56_cycle_capture_file": true,
+   "interface_v_multiplier_file": true
+  },
+  "required_quantities": {
+   "C9_inputs": {
+    "checks": [
+     "interface_v_multiplier_path",
+     "c9_inputs"
+    ],
+    "held": true
+   },
+   "e_b": {
+    "checks": [
+     "post_hoc_capture_paths.e_b_source_q_blocks",
+     "main_launcher_capture_path_checklist"
+    ],
+    "held": true
+   },
+   "interface_V_upper_multipliers": {
+    "checks": [
+     "interface_v_multiplier_path"
+    ],
+    "held": true
+   },
+   "interface_dP_omega_rms": {
+    "checks": [
+     "post_hoc_capture_paths.mismatch_dP_dQ_dV_function",
+     "post_hoc_capture_paths.v_base_function"
+    ],
+    "held": true
+   },
+   "o1": {
+    "checks": [
+     "post_hoc_capture_paths.o1_price_source_settlement_parts"
+    ],
+    "held": true
+   },
+   "o2": {
+    "checks": [
+     "post_hoc_capture_paths.o2_dual_split_sources",
+     "post_hoc_capture_paths.o2_dual_split_function",
+     "post_hoc_capture_paths.interface_dual_deviation_fields"
+    ],
+    "held": true
+   },
+   "per_cycle_records": {
+    "checks": [
+     "post_hoc_capture_paths.cycle_wall_s_per_cycle",
+     "per_cycle_records"
+    ],
+    "held": true
+   },
+   "tail_depth_rule": {
+    "checks": [
+     "post_hoc_capture_paths.tail_depth_rule"
+    ],
+    "held": true
+   },
+   "terminal_step_to_threshold": {
+    "checks": [
+     "post_hoc_capture_paths.terminal_step_to_threshold"
+    ],
+    "held": true
+   }
+  },
+  "collision_scan": {
+   "own_main_dir_excluded": "data/SRP1/Results/P515S56/step4_calib_v2",
+   "identifiers": [
+    "s56s4calib_v5_calib_A",
+    "s56s4calib_v5_calib_B",
+    "step4_calib_v2",
+    "frozen_step4_calib_spec_v5_"
+   ],
+   "root_absent_scope": [
+    "A"
+   ],
+   "root_absent:A": true,
+   "tracked_artefacts_naming_an_identifier_outside_own": [],
+   "tracked_artefacts": true,
+   "file_names_naming_an_identifier_outside_own": [],
+   "file_names": true,
+   "main_dir_not_a_predecessor": true,
+   "searched": "tracked files under data/ (git grep -F, every file type) outside the run's own main dir; file and directory NAMES under data/SRP1/Results/P515S56 on disk (tracked or not) outside it; the campaign roots' existence. Not searched: contents of untracked files, other branches, .claude/worktrees/. The V-1 eval key is NOT an identifier: it equals step 4 main's by design (the prefix gate's premise); eval dirs live under the new roots"
+  }
+ },
+ "campaign": {
+  "root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_A",
+  "spec": {
+   "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_A/campaign_spec_s56s4calib_v5_calib_a_3ab6add2.json",
+   "sha256": "3ab6add2672f4e2fe0430f95704e5652fb83639645db1f13c5f236ffcb42efe5"
+  },
+  "entry": {
+   "label": "x0_V1_calib",
+   "eval_key": "a918ba210411acece96b1c22bb4f948e603d3a77c789c454ca306d895e9913eb",
+   "eval_dir": "a918ba210411acec_x0_v1_calib"
+  }
+ },
+ "eval_key_equals_step4_main_v1": true,
+ "init_identity_seeded": {
+  "from_smoke_arm": "V1",
+  "file": "a918ba210411acec_x0_v1.json",
+  "sha256_src": "730d4317d57d75b9b04cd7b437b27e7b27c82b574f6a938ac2ae0272635c6e83",
+  "sha256_dst": "730d4317d57d75b9b04cd7b437b27e7b27c82b574f6a938ac2ae0272635c6e83"
+ },
+ "reference_prefix_items": {
+  "s56_cycle_capture.jsonl": 46,
+  "interface_duals_per_cycle.jsonl": 46,
+  "network_ipopt_solve_records_append.jsonl": 188
+ },
+ "lock": {
+  "pid": 40329,
+  "campaign_id": "s56s4calib_v5_calib_A",
+  "campaign_spec_sha256": "3ab6add2672f4e2fe0430f95704e5652fb83639645db1f13c5f236ffcb42efe5",
+  "started_utc": "2026-11-29T22:54:52.239370+00:00"
+ },
+ "batch_info": {
+  "max_concurrent_observed": 1,
+  "timeline": [
+   {
+    "event": "start",
+    "label": "x0_V1_calib",
+    "pid": 40365,
+    "t": 1795992892.2431428
+   },
+   {
+    "event": "end",
+    "label": "x0_V1_calib",
+    "pid": 40365,
+    "t": 1795995452.3418372,
+    "exit_code": 0
+   }
+  ]
+ },
+ "lock_released": true,
+ "lock_file_present_after_release": false,
+ "monitor": {
+  "prefix": 46,
+  "compared_live": {
+   "s56_cycle_capture.jsonl": 46,
+   "interface_duals_per_cycle.jsonl": 46,
+   "network_ipopt_solve_records_append.jsonl": 188
+  },
+  "reference_counts": {
+   "s56_cycle_capture.jsonl": 46,
+   "interface_duals_per_cycle.jsonl": 46,
+   "network_ipopt_solve_records_append.jsonl": 188
+  },
+  "mismatches": [],
+  "n_mismatches": 0,
+  "stop_fired": null,
+  "projection": null,
+  "t_launch_epoch": 1795992892.2434535,
+  "t_obs_capture_line_epoch": {
+   "1": 1795992947.3041449,
+   "2": 1795992967.344713,
+   "3": 1795992987.385071,
+   "4": 1795993002.415284,
+   "5": 1795993017.445777,
+   "6": 1795993032.479106,
+   "7": 1795993052.519607,
+   "8": 1795993067.5494962,
+   "9": 1795993087.590424,
+   "10": 1795993102.6203132,
+   "11": 1795993122.660615,
+   "12": 1795993137.690989,
+   "13": 1795993152.72448,
+   "14": 1795993172.76056,
+   "15": 1795993187.790577,
+   "16": 1795993202.821337,
+   "17": 1795993222.8617852,
+   "18": 1795993237.8919501,
+   "19": 1795993252.922059,
+   "20": 1795993272.968728,
+   "21": 1795993287.998734,
+   "22": 1795993303.028756,
+   "23": 1795993323.069639,
+   "24": 1795993338.100003,
+   "25": 1795993353.130197,
+   "26": 1795993373.170461,
+   "27": 1795993388.208313,
+   "28": 1795993408.248699,
+   "29": 1795993423.277021,
+   "30": 1795993438.3073258,
+   "31": 1795993453.340582,
+   "32": 1795993473.381037,
+   "33": 1795993488.411061,
+   "34": 1795993503.4415581,
+   "35": 1795993523.472668,
+   "36": 1795993538.502521,
+   "37": 1795993558.5433972,
+   "38": 1795993573.577179,
+   "39": 1795993593.617609,
+   "40": 1795993608.641647,
+   "41": 1795993628.682605,
+   "42": 1795993643.712498,
+   "43": 1795993663.753044,
+   "44": 1795993678.783455,
+   "45": 1795993698.822002,
+   "46": 1795993713.852383,
+   "47": 1795993733.892629,
+   "48": 1795993753.935543,
+   "49": 1795993768.965581,
+   "50": 1795993789.001172,
+   "51": 1795993804.0319629,
+   "52": 1795993824.072327,
+   "53": 1795993839.102378,
+   "54": 1795993854.128483,
+   "55": 1795993874.171094,
+   "56": 1795993894.211286,
+   "57": 1795993909.241354,
+   "58": 1795993929.2737842,
+   "59": 1795993944.303808,
+   "60": 1795993964.344069,
+   "61": 1795993979.374523,
+   "62": 1795993999.4162052,
+   "63": 1795994014.4460511,
+   "64": 1795994034.486445,
+   "65": 1795994049.518752,
+   "66": 1795994069.559351,
+   "67": 1795994084.589178,
+   "68": 1795994104.630093,
+   "69": 1795994119.6601658,
+   "70": 1795994139.7004101,
+   "71": 1795994159.7366881,
+   "72": 1795994174.7678819,
+   "73": 1795994194.8083909,
+   "74": 1795994209.838478,
+   "75": 1795994229.879651,
+   "76": 1795994244.909398,
+   "77": 1795994264.949729,
+   "78": 1795994284.990756,
+   "79": 1795994300.020702,
+   "80": 1795994320.061183,
+   "81": 1795994340.095861,
+   "82": 1795994355.127103,
+   "83": 1795994375.167778,
+   "84": 1795994390.197525,
+   "85": 1795994410.23841,
+   "86": 1795994430.278656,
+   "87": 1795994445.308568,
+   "88": 1795994465.34935,
+   "89": 1795994480.379564,
+   "90": 1795994500.4200761,
+   "91": 1795994515.4501178,
+   "92": 1795994535.4926238,
+   "93": 1795994550.522646,
+   "94": 1795994570.563089,
+   "95": 1795994585.5933309,
+   "96": 1795994605.633861,
+   "97": 1795994625.664672,
+   "98": 1795994640.6949,
+   "99": 1795994660.73666,
+   "100": 1795994675.766009,
+   "101": 1795994695.806327,
+   "102": 1795994715.849005,
+   "103": 1795994730.879052,
+   "104": 1795994745.909249,
+   "105": 1795994765.949902,
+   "106": 1795994785.990293,
+   "107": 1795994801.020417,
+   "108": 1795994821.061147,
+   "109": 1795994841.102495,
+   "110": 1795994856.132573,
+   "111": 1795994876.173307,
+   "112": 1795994891.2060869,
+   "113": 1795994911.246006,
+   "114": 1795994931.286421,
+   "115": 1795994946.316755,
+   "116": 1795994966.356952,
+   "117": 1795994986.397484,
+   "118": 1795995001.4277492,
+   "119": 1795995021.4692,
+   "120": 1795995036.499208,
+   "121": 1795995056.539756,
+   "122": 1795995071.572483,
+   "123": 1795995091.612501,
+   "124": 1795995111.652802,
+   "125": 1795995126.683106,
+   "126": 1795995146.724596,
+   "127": 1795995161.754571,
+   "128": 1795995181.795308,
+   "129": 1795995196.826777,
+   "130": 1795995216.867268,
+   "131": 1795995236.907348,
+   "132": 1795995251.940285,
+   "133": 1795995271.980729,
+   "134": 1795995287.0108218,
+   "135": 1795995307.051271,
+   "136": 1795995327.0894148,
+   "137": 1795995347.130042,
+   "138": 1795995362.160081,
+   "139": 1795995382.201325,
+   "140": 1795995402.241674
+  },
+  "vmstat_files": [],
+  "errors": []
+ },
+ "monitor_started": true,
+ "sigterm": {
+  "installed": true,
+  "received": [],
+  "n_received": 0,
+  "raised_utc": null
+ },
+ "results": [
+  {
+   "arm": "V1",
+   "status": "certified",
+   "cycles_run": 140,
+   "exit_code": 0,
+   "wall_s_parent_view": 2560.0986943244934,
+   "solve_profile": {
+    "observed": {
+     "permitted_solve": 987,
+     "permitted_exec": 987,
+     "blocked_solve": 0,
+     "blocked_exec": 0
+    },
+    "identity_holds": true,
+    "identity": "observed == base + sum over network-failure events of [recovery_attempted] + [tier2_attempted]; unsupported when an ESSO recovery event or an 'indeterminate' network event exists",
+    "derivation": "(1 + n_dso) * n_years * n_days + n_esso_nodes, per cycle, from the planning object",
+    "n_dso": 3,
+    "n_years": 1,
+    "n_days": 1,
+    "n_esso_nodes": 3,
+    "solves_per_cycle": 7,
+    "rounds": 141,
+    "rounds_note": "one initialization round + cycles_run ADMM cycles",
+    "base_solves": 987,
+    "retry_solves_credited": 0,
+    "reconciliation_supported": true,
+    "expected_solves": 987,
+    "recovered_only_identity": {
+     "expected": 987,
+     "holds": true,
+     "note": "pre-W35 rule, REPORTED not gated: credits retries only to RECOVERED blocks, so an unrecovered block's attempts go uncounted (78a9b230)"
+    }
+   },
+   "peak_rss": {
+    "units": "bytes on macOS/BSD, kilobytes on Linux (ru_maxrss)",
+    "child_python_process_ru_maxrss": 2782576640,
+    "production_state_peak_rss_ru_maxrss": 2757394432,
+    "solver_subprocesses_max_ru_maxrss": 394412032,
+    "semantics": "child_python_process = RUSAGE_SELF of the evaluation process at record time (the evaluation's own peak); production_state = the same measure taken by production at the end of run_operational_planning; solver_subprocesses = RUSAGE_CHILDREN max over the IPOPT executables this evaluation launched; when a post-certification step ran, child_python_process includes it (the ADMM run alone is production_state)"
+   },
+   "eval_dir": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_A/evals/a918ba210411acec_x0_v1_calib"
+  }
+ ],
+ "result_summary": {
+  "all_exit_0": true,
+  "reached_cap": true
+ },
+ "prefix_gate_post_run": {
+  "prefix": 46,
+  "excluded_keys": [
+   "capture_s",
+   "cycle_wall_s",
+   "log_bytes",
+   "log_path",
+   "pid",
+   "response_capture_s",
+   "rss_bytes",
+   "ru_maxrss_bytes",
+   "timestamp_utc",
+   "utc",
+   "wall_s"
+  ],
+  "files": {
+   "per_cycle_record.jsonl": {
+    "n_reference": 46,
+    "n_run": 46,
+    "n_differ": 0,
+    "first_differences": [],
+    "keys_in_one_file_only": [],
+    "equal": true
+   },
+   "s56_cycle_capture.jsonl": {
+    "n_reference": 46,
+    "n_run": 46,
+    "n_differ": 0,
+    "first_differences": [],
+    "keys_in_one_file_only": [],
+    "equal": true
+   },
+   "interface_duals_per_cycle.jsonl": {
+    "n_reference": 46,
+    "n_run": 46,
+    "n_differ": 0,
+    "first_differences": [],
+    "keys_in_one_file_only": [],
+    "equal": true
+   },
+   "network_ipopt_solve_records_append.jsonl": {
+    "n_reference": 188,
+    "n_run": 188,
+    "n_differ": 0,
+    "first_differences": [],
+    "keys_in_one_file_only": [],
+    "equal": true
+   }
+  },
+  "held": true
+ },
+ "guard": {
+  "label": "P5.15 S56 step 4 calibration launcher (this process never solves)",
+  "counts": {
+   "permitted_solve": 0,
+   "permitted_exec": 0,
+   "blocked_solve": 0,
+   "blocked_exec": 0
+  },
+  "verify_failures": []
+ },
+ "wall_s": 2570.477956056595,
+ "utc_end": "2026-11-29T23:37:38.110076+00:00"
+}

@@ -1,0 +1,1208 @@
+{
+ "batch_info": {
+  "max_concurrent_observed": 1,
+  "timeline": [
+   {
+    "event": "start",
+    "label": "x0_sp2x",
+    "pid": 59652,
+    "t": 1796036637.624268
+   },
+   {
+    "event": "end",
+    "exit_code": 0,
+    "label": "x0_sp2x",
+    "pid": 59652,
+    "t": 1796038411.16257
+   }
+  ]
+ },
+ "campaign": {
+  "eval_dir": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x",
+  "eval_key": "9ef7f0648f5ba856c416b57a90954efb950906e4cb6a5de21eac7739de7f9f32",
+  "label": "x0_sp2x",
+  "root": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0",
+  "spec": {
+   "path": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/campaign_spec_s56sp2xsmoke_v2_x0_d465af75.json",
+   "sha256": "d465af75e56eb90c34dd692159cab3ee59ae5e5916a946197424a290856c19ec"
+  },
+  "working_dir_ids": {
+   "precheck": "p515s44_s56sp2xsmoke_v2_x0_9ef7f0648f5ba856_precheck",
+   "run": "p515s44_s56sp2xsmoke_v2_x0_9ef7f0648f5ba856_run"
+  }
+ },
+ "campaign_id": "s56sp2xsmoke_v2_x0",
+ "cap": 3,
+ "disk_free_bytes_before": 29958729728,
+ "entry": "x0",
+ "error": null,
+ "ev_plan_capture_path": true,
+ "git_head": "6b73641ba37a1e8bb903b741391fad0e116dcd27",
+ "guards": {
+  "any_failure": false,
+  "detail": {
+   "own": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 SP launcher (this process never solves)",
+    "verify_0": []
+   },
+   "p515_s56_ev_harness_tests": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 EV harness tests (this process never solves)",
+    "verify_0": []
+   },
+   "p515_s56_memory_probe": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 memory probe launcher (this process never solves)",
+    "verify_0": []
+   },
+   "p515_s56_step4_calib": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 step 4 calibration launcher (this process never solves)",
+    "verify_0": []
+   },
+   "p515_s56_step4_main": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 step 4 main launcher (this process never solves)",
+    "verify_0": []
+   },
+   "p515_s56_step4_smoke": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 step 4 smoke launcher (this process never solves)",
+    "verify_0": []
+   }
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "ipopt_log_dir": "data/SRP1/Results/P56A/evals/p515s44_s56sp2xsmoke_v2_x0_9ef7f0648f5ba856_run/logs",
+ "kind": "smoke",
+ "lock": {
+  "campaign_id": "s56sp2xsmoke_v2_x0",
+  "campaign_spec_sha256": "d465af75e56eb90c34dd692159cab3ee59ae5e5916a946197424a290856c19ec",
+  "pid": 59621,
+  "started_utc": "2026-11-30T11:03:57.590102+00:00"
+ },
+ "lock_file_present_after_release": false,
+ "lock_released": true,
+ "memory": {
+  "base_vm_stat": {
+   "anonymous_gib": 5.6833343505859375,
+   "compressor_occupied_gib": 1.7047882080078125,
+   "free_gib": 2.5361328125,
+   "free_plus_inactive_gib": 22.129119873046875,
+   "inactive_gib": 19.592987060546875,
+   "page_size": 16384,
+   "pageouts_pages": 61297,
+   "speculative_gib": 0.0535430908203125,
+   "swapins_pages": 8,
+   "swapouts_pages": 16,
+   "t": 1796036637.589909,
+   "utc": "2026-11-30T11:03:57.589888+00:00",
+   "wired_gib": 2.3138580322265625
+  },
+  "errors": [],
+  "first_ipopt": {
+   "create_time": 1796036772.689804,
+   "first_seen_t": 1796036773.362475,
+   "pid": 59801
+  },
+  "harness_child": {
+   "cmdline_head": [
+    "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+    "-u",
+    "/Users/micaelsimoes/Projects/s56_sp_clone_6b73641b/p515_s44_campaign_harness.py",
+    "--child"
+   ],
+   "create_time": 1796036637.621444,
+   "first_seen_t": 1796036642.637337,
+   "pid": 59652
+  },
+  "harness_child_lifetime_max_phys_footprint_gib": 12.736675329506397,
+  "max_compressor_occupied_gib": 1.7047882080078125,
+  "max_concurrent_ipopt": 1,
+  "max_swap_used_gib": 0.000244140625,
+  "max_swapout_delta_bytes": 0,
+  "measure": "tree = this launcher + every descendant (harness child, IPOPT processes); RSS = psutil memory_info().rss; footprint = proc_pid_rusage(RUSAGE_INFO_V4).ri_phys_footprint; sampled every 5.0 s; vm_stat each sample",
+  "min_free_plus_inactive_gib": 13.442779541015625,
+  "n_errors": 0,
+  "n_samples": 354,
+  "outside_tree_processes_ge_1gib": {
+   "every_n_samples": 30,
+   "max_rss_gib_seen": 0.0,
+   "reads": [
+    {
+     "processes": [],
+     "t": 1796036637.590355
+    },
+    {
+     "processes": [],
+     "t": 1796036788.4489138
+    },
+    {
+     "processes": [],
+     "t": 1796036939.319443
+    },
+    {
+     "processes": [],
+     "t": 1796037090.217234
+    },
+    {
+     "processes": [],
+     "t": 1796037241.117889
+    },
+    {
+     "processes": [],
+     "t": 1796037392.023883
+    },
+    {
+     "processes": [],
+     "t": 1796037542.9226
+    },
+    {
+     "processes": [],
+     "t": 1796037693.838177
+    },
+    {
+     "processes": [],
+     "t": 1796037844.72018
+    },
+    {
+     "processes": [],
+     "t": 1796037995.565008
+    },
+    {
+     "processes": [],
+     "t": 1796038146.410298
+    },
+    {
+     "processes": [],
+     "t": 1796038297.2585301
+    }
+   ]
+  },
+  "peak_single_process": {
+   "footprint": 13675901000,
+   "kind": "harness_child",
+   "lifetime_max_footprint": 13675901000,
+   "name": "python3.11",
+   "pid": 59652,
+   "rss": 16361537536,
+   "rss_gib": 15.237869262695312,
+   "t": 1796038282.168818,
+   "utc": "2026-11-30T11:31:22.183893+00:00"
+  },
+  "peak_tree_footprint": {
+   "free_plus_inactive_gib": 13.676742553710938,
+   "t": 1796038282.168818,
+   "tree_footprint": 13862859808,
+   "tree_footprint_gib": 12.910794287919998,
+   "tree_rss": 16651583488,
+   "utc": "2026-11-30T11:31:22.183893+00:00"
+  },
+  "peak_tree_rss_by_kind_gib": {
+   "harness_child": 15.237869262695312,
+   "ipopt": 0.0,
+   "launcher": 0.2701263427734375,
+   "other": 0.0
+  },
+  "peak_tree_rss_bytes": 16651583488,
+  "peak_tree_rss_gib": 15.50799560546875,
+  "peak_tree_rss_processes": [
+   {
+    "footprint": 186958808,
+    "kind": "launcher",
+    "lifetime_max_footprint": 189350872,
+    "name": "python3.11",
+    "pid": 59621,
+    "rss": 290045952
+   },
+   {
+    "footprint": 13675901000,
+    "kind": "harness_child",
+    "lifetime_max_footprint": 13675901000,
+    "name": "python3.11",
+    "pid": 59652,
+    "rss": 16361537536
+   }
+  ],
+  "peak_tree_rss_utc": "2026-11-30T11:31:22.183893+00:00",
+  "period_s": 5.0,
+  "sp_flags": [],
+  "sp_stops": {
+   "fallback_s": 120.0,
+   "swap_used_stop_gib": 16.0,
+   "swapout_flag_gib": 1.0,
+   "tree_rss_stop_gib": 28.0
+  },
+  "sp_triggered": null,
+  "swap_reads": 354,
+  "thread_alive_after_stop": false,
+  "vm_stat_at_peak": {
+   "anonymous_gib": 20.409622192382812,
+   "compressor_occupied_gib": 1.67584228515625,
+   "free_gib": 0.0607452392578125,
+   "free_plus_inactive_gib": 13.676742553710938,
+   "inactive_gib": 13.615997314453125,
+   "page_size": 16384,
+   "pageouts_pages": 61300,
+   "speculative_gib": 0.0002288818359375,
+   "swapins_pages": 8,
+   "swapouts_pages": 16,
+   "t": 1796038282.1839209,
+   "utc": "2026-11-30T11:31:22.183893+00:00",
+   "wired_gib": 2.276397705078125
+  },
+  "watchdog": {
+   "stopped": null,
+   "swapout_stop_gib": 1.0,
+   "tree_rss_stop_gib": 28.0
+  }
+ },
+ "mode": "run",
+ "monitor": {
+  "compared_live": {},
+  "cycles_emitted_first_last": [
+   1,
+   3
+  ],
+  "errors": [],
+  "fires": [],
+  "info_line_t_obs_epoch": {
+   "1": 1796037339.010258,
+   "2": 1796037609.6387851,
+   "3": 1796037830.150696
+  },
+  "live_record": "data/SRP1/Results/P515S56/sp2x_smoke_v1/s56sp2xsmoke_v2_x0_live_per_cycle.jsonl",
+  "mismatches": [],
+  "n_cycle_lines": 3,
+  "n_mismatches": 0,
+  "n_projections": 0,
+  "prefix": 0,
+  "projection": null,
+  "projections_last": [],
+  "reference_counts": {},
+  "reports": {},
+  "stop_fired": null,
+  "t_launch_epoch": 1796036637.6268,
+  "t_obs_capture_line_epoch": {},
+  "vmstat_files": []
+ },
+ "monitor_started": true,
+ "nlp_solver_path": "/usr/local/bin/ipopt",
+ "pid": 59621,
+ "prefix_gate_post_run": null,
+ "prelaunch_checks": {
+  "capture_paths": {
+   "_errors": {},
+   "bar_window_is_W": true,
+   "certification_stop_path": true,
+   "cost_breakdown": {
+    "gross_operational_cost_eur": true,
+    "investment_cost_eur": true,
+    "leak_detector": true,
+    "terminal_value_credit_eur": true,
+    "total_planning_cost_eur": true
+   },
+   "coupling_fields": {
+    "gross_operational_cost_settlement_excluded_in_full": true,
+    "interface_coupling_aa_forced_off": true,
+    "interface_coupling_active": true
+   },
+   "cycle_capture_path": true,
+   "evaluator_functions": {
+    "bar_at": true,
+    "f_series": true,
+    "would_be_certification_cycle": true
+   },
+   "gross_settlement_excluded_in_full": true,
+   "live_sources": {
+    "boyd_print": true,
+    "cycle_info_print": true,
+    "parser_matches_probe_log": true,
+    "stable_cycles_print": true
+   },
+   "record_fields": {
+    "certification": true,
+    "cycles_run": true,
+    "per_cycle_record": true,
+    "rule_ten": true,
+    "solve_profile": true
+   },
+   "response_fields": {
+    "cycle_wall_s": true,
+    "file_name": true,
+    "response_cycle": true,
+    "rss_bytes": true
+   },
+   "tail": {
+    "append_file_written_per_round": true,
+    "compl_inf_tol_in_force_recorded": true,
+    "iterations_recorded": true,
+    "tail_state_file_written": true
+   },
+   "trajectory_fields": {
+    "boyd_all_pass": true,
+    "boyd_ess_dual_ratio": true,
+    "boyd_ess_primal_ratio": true,
+    "boyd_pf_dual_ratio": true,
+    "boyd_pf_primal_ratio": true,
+    "boyd_v_dual_ratio": true,
+    "boyd_v_primal_ratio": true,
+    "consecutive_converged_cycles": true,
+    "cycle": true,
+    "cycle_convergence": true,
+    "gross_operational_cost": true,
+    "local_solves_ok": true,
+    "objective_change_abs": true,
+    "objective_change_ratio": true,
+    "objective_tolerance": true,
+    "recourse": true,
+    "terminal_salvage_value": true
+   }
+  },
+  "code_drift": [],
+  "collision_scan": {
+   "file_names": true,
+   "main_dir_not_a_predecessor": true,
+   "root_absent:x0": true,
+   "tracked_artefacts": true
+  },
+  "disk_free_gib": 27.901721954345703,
+  "guards_zero": true,
+  "harness_preconditions": [],
+  "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+  "ipopt": {
+   "path": "/usr/local/bin/ipopt",
+   "realpath": "/usr/local/bin/ipopt",
+   "sha256": "b316abbe38cd851d9a9a87a6a1a1714a4334304c9539df1976d2f7101360ff05",
+   "version": "Ipopt 3.14.18 (aarch64-apple-darwin24.5.0), ASL(20241111)"
+  },
+  "launcher_record_absent": true,
+  "other_copies_of_this_launcher": [],
+  "provenance": {
+   "export": {
+    "clean": true,
+    "export_commit": "6b73641ba37a1e8bb903b741391fad0e116dcd27",
+    "method": "git clone --shared --no-checkout <main checkout> <dest>; git checkout --detach <commit> (the p515_s56_memory_probe --export method; no overlay: the launcher is tracked at the commit)",
+    "utc": "2026-11-30T10:59:14.070825+00:00"
+   },
+   "git_head": "6b73641ba37a1e8bb903b741391fad0e116dcd27",
+   "git_status_tracked": "",
+   "here": "/Users/micaelsimoes/Projects/s56_sp_clone_6b73641b",
+   "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+   "lp_solver_path_env": "/Users/micaelsimoes/coin-or/dist/bin/clp",
+   "nlp_solver_path_env": "/usr/local/bin/ipopt"
+  },
+  "reconstruction": {
+   "cfg_equal": true,
+   "derived_equal": true,
+   "options_diff_vs_probe": [
+    "s56_certification_stop_disabled",
+    "s56_staged_investment"
+   ],
+   "options_equal": true,
+   "required_equal": true
+  },
+  "required_quantities": {
+   "S_over_last_W": {
+    "checks": [
+     "trajectory_fields.recourse",
+     "trajectory_fields.gross_operational_cost",
+     "trajectory_fields.terminal_salvage_value",
+     "evaluator_functions.f_series",
+     "bar_window_is_W"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "k_star": {
+    "checks": [
+     "trajectory_fields.consecutive_converged_cycles",
+     "evaluator_functions.would_be_certification_cycle",
+     "certification_stop_path"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "live_per_cycle_record": {
+    "checks": [
+     "live_sources",
+     "response_fields",
+     "tail.append_file_written_per_round"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "per_cycle_trajectory": {
+    "checks": [
+     "record_fields.per_cycle_record",
+     "response_fields",
+     "cycle_capture_path",
+     "coupling_fields"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "tail_depth": {
+    "checks": [
+     "tail.append_file_written_per_round",
+     "tail.compl_inf_tol_in_force_recorded",
+     "tail.tail_state_file_written"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "terminal_step_to_threshold": {
+    "checks": [
+     "trajectory_fields.objective_change_abs",
+     "trajectory_fields.objective_tolerance",
+     "trajectory_fields.objective_change_ratio",
+     "record_fields.rule_ten"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "total_planning_cost_eur": {
+    "checks": [
+     "cost_breakdown",
+     "gross_settlement_excluded_in_full"
+    ],
+    "held": true,
+    "missing": []
+   },
+   "would_certify_291_300": {
+    "checks": [
+     "trajectory_fields.cycle_convergence",
+     "trajectory_fields.local_solves_ok",
+     "trajectory_fields.consecutive_converged_cycles",
+     "tail.tail_state_file_written"
+    ],
+    "held": true,
+    "missing": []
+   }
+  },
+  "root_absent": true,
+  "sequence": {
+   "requires": null
+  },
+  "wall_ceiling_s": 5400.0
+ },
+ "probe_record_checks": {
+  "checks": {
+   "cost_breakdown_written": {
+    "detail": {
+     "checks": {
+      "flex_split_readback_ok": true,
+      "flex_split_reconciles_with_total_flex_cost": true,
+      "kappa_built_iff_tv_declared": true,
+      "kappa_equals_a_over_sigma_where_built": true,
+      "leak_within_ceiling": true
+     },
+     "status": "written"
+    },
+    "ok": true
+   },
+   "cycles_run_2": {
+    "detail": 3,
+    "ok": true
+   },
+   "exit_0": {
+    "detail": {
+     "exit_code_txt": "0",
+     "parent_view_exit_code": 0,
+     "status": "not_certified"
+    },
+    "ok": true
+   },
+   "hook_order": {
+    "detail": [
+     "esso_settings_and_staged_write",
+     "flex_price_multiplier"
+    ],
+    "ok": true
+   },
+   "no_local_solve_failure": {
+    "detail": {
+     "local_solve_failures": 0,
+     "n_esso_recovery_events": 0,
+     "network_failures_classes": {
+      "indeterminate": 0,
+      "not_attempted": 0,
+      "recovered": 0,
+      "recovered_tier1": 0,
+      "recovered_tier2": 0,
+      "unrecovered": 0
+     }
+    },
+    "ok": true
+   },
+   "per_scenario_coupling_active": {
+    "detail": {
+     "checks": {
+      "in_force_equals_declaration": true
+     },
+     "in_force": {
+      "per_scenario_interface_coupling": true,
+      "per_scenario_voltage_mode": "per_scenario",
+      "row18_charge_reactive": false
+     },
+     "per_cycle": [
+      {
+       "cycle": 1,
+       "interface_coupling_aa_forced_off": true,
+       "interface_coupling_active": true,
+       "interface_coupling_voltage_mode": "per_scenario"
+      },
+      {
+       "cycle": 2,
+       "interface_coupling_aa_forced_off": true,
+       "interface_coupling_active": true,
+       "interface_coupling_voltage_mode": "per_scenario"
+      },
+      {
+       "cycle": 3,
+       "interface_coupling_aa_forced_off": true,
+       "interface_coupling_active": true,
+       "interface_coupling_voltage_mode": "per_scenario"
+      }
+     ]
+    },
+    "ok": true
+   },
+   "readback_cohort_mode": {
+    "detail": {
+     "in_force": "independent_units_all_node_years",
+     "per_node": {
+      "5": [
+       "independent_units_all_node_years",
+       true
+      ],
+      "7": [
+       "independent_units_all_node_years",
+       true
+      ],
+      "9": [
+       "independent_units_all_node_years",
+       true
+      ]
+     }
+    },
+    "ok": true
+   },
+   "readback_flex_x2": {
+    "detail": {
+     "checks": {
+      "dso_energy_prices_unchanged": true,
+      "dso_holder_cost_flex_rebound": true,
+      "every_dso_array_is_a_new_object": true,
+      "every_dso_array_is_m_times_original_bitwise": true,
+      "no_dso_array_shared_with_the_tso": true,
+      "planning_cost_flex_unchanged": true,
+      "readback_every_dso_block_objective": true,
+      "tso_arrays_unchanged": true
+     },
+     "pre_run_n_coefficients": 497664,
+     "terminal_all_match": true,
+     "terminal_n_coefficients": 497664
+    },
+    "ok": true
+   },
+   "readback_kappa_tv": {
+    "detail": {
+     "cost_breakdown_checks": {
+      "flex_split_readback_ok": true,
+      "flex_split_reconciles_with_total_flex_cost": true,
+      "kappa_built_iff_tv_declared": true,
+      "kappa_equals_a_over_sigma_where_built": true,
+      "leak_within_ceiling": true
+     },
+     "in_objective": true,
+     "per_node_tv_ok": {
+      "5": true,
+      "7": true,
+      "9": true
+     }
+    },
+    "ok": true
+   },
+   "readback_slack_penalty_1e4": {
+    "detail": {
+     "in_force": 10000.0,
+     "per_node": {
+      "5": {
+       "slack_es_pnet_down": [
+        10000.0
+       ],
+       "slack_es_pnet_up": [
+        10000.0
+       ],
+       "slack_es_qnet_down": [
+        10000.0
+       ],
+       "slack_es_qnet_up": [
+        10000.0
+       ]
+      },
+      "7": {
+       "slack_es_pnet_down": [
+        10000.0
+       ],
+       "slack_es_pnet_up": [
+        10000.0
+       ],
+       "slack_es_qnet_down": [
+        10000.0
+       ],
+       "slack_es_qnet_up": [
+        10000.0
+       ]
+      },
+      "9": {
+       "slack_es_pnet_down": [
+        10000.0
+       ],
+       "slack_es_pnet_up": [
+        10000.0
+       ],
+       "slack_es_qnet_down": [
+        10000.0
+       ],
+       "slack_es_qnet_up": [
+        10000.0
+       ]
+      }
+     }
+    },
+    "ok": true
+   },
+   "readback_staged_plan": {
+    "detail": {
+     "all_ok": true,
+     "written": {
+      "5": {
+       "2025": {
+        "e": 0.0,
+        "s": 0.0
+       },
+       "2030": {
+        "e": 0.0,
+        "s": 0.0
+       },
+       "2035": {
+        "e": 0.0,
+        "s": 0.0
+       }
+      },
+      "7": {
+       "2025": {
+        "e": 0.0,
+        "s": 0.0
+       },
+       "2030": {
+        "e": 0.0,
+        "s": 0.0
+       },
+       "2035": {
+        "e": 0.0,
+        "s": 0.0
+       }
+      },
+      "9": {
+       "2025": {
+        "e": 0.0,
+        "s": 0.0
+       },
+       "2030": {
+        "e": 0.0,
+        "s": 0.0
+       },
+       "2035": {
+        "e": 0.0,
+        "s": 0.0
+       }
+      }
+     },
+     "written_equals_canonical": true
+    },
+    "ok": true
+   },
+   "solve_count_exact": {
+    "detail": {
+     "base_solves": 204,
+     "declared": 204,
+     "identity_holds": true,
+     "observed": {
+      "blocked_exec": 0,
+      "blocked_solve": 0,
+      "permitted_exec": 204,
+      "permitted_solve": 204
+     },
+     "retry_solves_credited": 0
+    },
+    "ok": true
+   }
+  },
+  "note": "M.read_record with M.CAP = this cap ('cycles_run_2' reads cycles_run == cap); recorded beside, not gating",
+  "readings": {
+   "cost_breakdown_summary": {
+    "esso_slack_totals": {
+     "p": {
+      "max_abs": -9.999909090909091e-09,
+      "n_nodes_with_pair": 3,
+      "priced_in_esso_objective": -0.1727984290909089,
+      "sum": -1.727984290909089e-05
+     },
+     "q": {
+      "max_abs": 0.0,
+      "n_nodes_with_pair": 3,
+      "priced_in_esso_objective": 0.0,
+      "sum": 0.0
+     }
+    },
+    "exit_certificate_e6_summary": {
+     "circle_margin_min_mva": null,
+     "closure_residual_max_abs_mwh": 0.0,
+     "energy_accounting_residual_max_abs_mwh": 0.0,
+     "energy_balance_residual_max_mwh": 0.0,
+     "inter_cohort_gross_transfer_max_mwh": 0.0,
+     "n_block_days": 0,
+     "p_slack_max_abs_mw": -9.999909090909091e-09,
+     "p_slack_sum_mw": -1.727984290909089e-05,
+     "q_slack_max_abs_mvar": 0.0,
+     "q_slack_sum_mvar": 0.0,
+     "soc_sources": [],
+     "window_margin_min_mwh": null,
+     "within_cohort_simultaneity_max_mwh": 0.0
+    },
+    "flexibility_active_down_eur": {
+     "DSO": 191717379.4832025,
+     "TSO": 0.0
+    },
+    "flexibility_cost_reactive_down_eur": -146.71672181301452,
+    "gross_operational_cost_eur": 890819080.8402545,
+    "investment_cost_eur": 0.0,
+    "leak_detector": {
+     "L_weighted_mwh": 0.0,
+     "ceiling_applies_to": "priced_loss_eur",
+     "ceiling_eur": 25.0,
+     "max_simultaneous_mw": 0.0,
+     "priced_eur": 0.0,
+     "priced_loss_eur": 0.0,
+     "within_ceiling": true
+    },
+    "net_operational_recourse_eur": 890819080.8402545,
+    "terminal_value_credit_eur": 0.0,
+    "total_planning_cost_eur": 890819080.8402545
+   },
+   "cycle_wall_s": [
+    391.9613947868347,
+    271.89301800727844,
+    218.5201380252838
+   ],
+   "cycles_run": 3,
+   "interface_coupling_applied_in_child": {
+    "before": {
+     "per_scenario_interface_coupling": false,
+     "per_scenario_voltage_mode": "pin",
+     "row18_charge_reactive": true
+    },
+    "checks": {
+     "in_force_equals_declaration": true
+    },
+    "in_force": {
+     "per_scenario_interface_coupling": true,
+     "per_scenario_voltage_mode": "per_scenario",
+     "row18_charge_reactive": false
+    },
+    "interface_coupling": {
+     "per_scenario_interface_coupling": true,
+     "per_scenario_voltage_mode": "per_scenario",
+     "row18_charge_reactive": false
+    },
+    "label": "EVALUATION OPTION \u2014 per-scenario TN-DN interface coupling (S56 F1; not the published formulation)",
+    "production_support": "admm_parameters.ADMMParameters() carries ['per_scenario_interface_coupling', 'per_scenario_voltage_mode', 'row18_charge_reactive']: True"
+   },
+   "peak_rss_record": {
+    "child_python_process_ru_maxrss": 16361537536,
+    "production_state_peak_rss_ru_maxrss": 15516286976,
+    "semantics": "child_python_process = RUSAGE_SELF of the evaluation process at record time (the evaluation's own peak); production_state = the same measure taken by production at the end of run_operational_planning; solver_subprocesses = RUSAGE_CHILDREN max over the IPOPT executables this evaluation launched; when a post-certification step ran, child_python_process includes it (the ADMM run alone is production_state)",
+    "solver_subprocesses_max_ru_maxrss": 375914496,
+    "units": "bytes on macOS/BSD, kilobytes on Linux (ru_maxrss)"
+   },
+   "rss_bytes_per_cycle_child": [
+    13341016064,
+    13715439616,
+    14086799360
+   ],
+   "s56_ev_plan_in_force": {
+    "cohort_formulation": "independent_units_all_node_years",
+    "esso_slack_penalty": 10000.0,
+    "salvage_value_enabled": true,
+    "salvage_value_in_objective": true
+   },
+   "solve_profile": {
+    "base_solves": 204,
+    "derivation": "(1 + n_dso) * n_years * n_days + n_esso_nodes, per cycle, from the planning object",
+    "expected_solves": 204,
+    "identity": "observed == base + sum over network-failure events of [recovery_attempted] + [tier2_attempted]; unsupported when an ESSO recovery event or an 'indeterminate' network event exists",
+    "identity_holds": true,
+    "n_days": 4,
+    "n_dso": 3,
+    "n_esso_nodes": 3,
+    "n_years": 3,
+    "observed": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 204,
+     "permitted_solve": 204
+    },
+    "reconciliation_supported": true,
+    "recovered_only_identity": {
+     "expected": 204,
+     "holds": true,
+     "note": "pre-W35 rule, REPORTED not gated: credits retries only to RECOVERED blocks, so an unrecovered block's attempts go uncounted (78a9b230)"
+    },
+    "retry_solves_credited": 0,
+    "rounds": 4,
+    "rounds_note": "one initialization round + cycles_run ADMM cycles",
+    "solves_per_cycle": 51
+   },
+   "status": "not_certified",
+   "terminal_gross_operational_cost": 890819080.8402545,
+   "terminal_net_operational_recourse": 890819080.8402545,
+   "wall_time_s": {
+    "child_process_s": 1752.2442059516907,
+    "run_admm_arm_reported_wall_clock_s": 1172.1260759830475,
+    "run_admm_arm_s": 1736.157438993454
+   }
+  }
+ },
+ "record_ok": true,
+ "refusals": [],
+ "result_summary": {
+  "base_solves_declared": 204,
+  "base_solves_equal": true,
+  "base_solves_observed": 204,
+  "exit_0": true,
+  "reached_cap": true,
+  "solve_identity_holds": true
+ },
+ "results": {
+  "certification": {
+   "cap": 3,
+   "certification_cycle": null,
+   "certified": false,
+   "cycles_run": 3,
+   "local_solve_failures_total": 0,
+   "required_consecutive_cycles": 10,
+   "terminal_consecutive_converged_cycles": 0,
+   "terminal_cycle_convergence": false
+  },
+  "cycles_run": 3,
+  "eval_dir": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x",
+  "exit_code": 0,
+  "local_solve_failures": 0,
+  "network_failures_summary": {
+   "classes": {
+    "indeterminate": 0,
+    "not_attempted": 0,
+    "recovered": 0,
+    "recovered_tier1": 0,
+    "recovered_tier2": 0,
+    "unrecovered": 0
+   },
+   "n_blocks": 0,
+   "n_esso_recovery_events": 0,
+   "n_frozen_snapshots": 0,
+   "path": "data/SRP1/Results/P515S56/sp2x_smoke_v1/campaign_s56sp2xsmoke_v2_x0/evals/9ef7f0648f5ba856_x0_sp2x/network_failures_s39_D.jsonl"
+  },
+  "peak_rss": {
+   "child_python_process_ru_maxrss": 16361537536,
+   "production_state_peak_rss_ru_maxrss": 15516286976,
+   "semantics": "child_python_process = RUSAGE_SELF of the evaluation process at record time (the evaluation's own peak); production_state = the same measure taken by production at the end of run_operational_planning; solver_subprocesses = RUSAGE_CHILDREN max over the IPOPT executables this evaluation launched; when a post-certification step ran, child_python_process includes it (the ADMM run alone is production_state)",
+   "solver_subprocesses_max_ru_maxrss": 375914496,
+   "units": "bytes on macOS/BSD, kilobytes on Linux (ru_maxrss)"
+  },
+  "s56_certification_stop_summary": {
+   "calls": 1,
+   "errors": [],
+   "length_before": 10,
+   "length_set": 1000000000,
+   "ok": true,
+   "restored_to": 10,
+   "threshold": 1000000000
+  },
+  "solve_profile": {
+   "base_solves": 204,
+   "derivation": "(1 + n_dso) * n_years * n_days + n_esso_nodes, per cycle, from the planning object",
+   "expected_solves": 204,
+   "identity": "observed == base + sum over network-failure events of [recovery_attempted] + [tier2_attempted]; unsupported when an ESSO recovery event or an 'indeterminate' network event exists",
+   "identity_holds": true,
+   "n_days": 4,
+   "n_dso": 3,
+   "n_esso_nodes": 3,
+   "n_years": 3,
+   "observed": {
+    "blocked_exec": 0,
+    "blocked_solve": 0,
+    "permitted_exec": 204,
+    "permitted_solve": 204
+   },
+   "reconciliation_supported": true,
+   "recovered_only_identity": {
+    "expected": 204,
+    "holds": true,
+    "note": "pre-W35 rule, REPORTED not gated: credits retries only to RECOVERED blocks, so an unrecovered block's attempts go uncounted (78a9b230)"
+   },
+   "retry_solves_credited": 0,
+   "rounds": 4,
+   "rounds_note": "one initialization round + cycles_run ADMM cycles",
+   "solves_per_cycle": 51
+  },
+  "status": "not_certified",
+  "terminal_gross_operational_cost": 890819080.8402545,
+  "terminal_net_operational_recourse": 890819080.8402545,
+  "wall_s_parent_view": 1773.5383019447327
+ },
+ "schema": "p515_s56_sp_launch_v1",
+ "script": "p515_s56_sp_launch.py",
+ "script_sha256": "362a2c9c41181bfa54c60693780aeecbcc5d3448e61b7b2451990c2f58a8eef2",
+ "signals": {
+  "installed": {
+   "SIGHUP": true,
+   "SIGTERM": true
+  },
+  "n_received": 0,
+  "raised_utc": null,
+  "received": []
+ },
+ "spec": {
+  "path": "data/SRP1/Results/P515S56/sp2x_smoke_v1/frozen_sp2x_smoke_spec_v2_69045da1.json",
+  "sha256": "69045da138c965c21c1cb2163ee5a456ffeae25e3f8aa1efdb54522ba220f4ac"
+ },
+ "swapusage_after": "total = 1024.00M  used = 0.25M  free = 1023.75M  (encrypted)",
+ "swapusage_before": "total = 1024.00M  used = 0.25M  free = 1023.75M  (encrypted)",
+ "t_evaluate_returned_epoch": 1796038411.172544,
+ "top_processes_after": [
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer) --type=renderer --user-data-dir=/Users/micaels",
+   "name": "Claude Helper (Renderer)",
+   "pid": 45848,
+   "rss_gib": 0.66534423828125
+  },
+  {
+   "cmd_head": "/Users/micaelsimoes/Library/Application Support/Claude/claude-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude --output-format stream-json",
+   "name": "claude",
+   "pid": 45919,
+   "rss_gib": 0.4604644775390625
+  },
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/MacOS/Claude",
+   "name": "Claude",
+   "pid": 45821,
+   "rss_gib": 0.349578857421875
+  },
+  {
+   "cmd_head": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+   "name": "corespotlightd",
+   "pid": 724,
+   "rss_gib": 0.322723388671875
+  },
+  {
+   "cmd_head": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_sp_launch.py",
+   "name": "python3.11",
+   "pid": 59621,
+   "rss_gib": 0.271148681640625
+  },
+  {
+   "cmd_head": "/Applications/OneDrive.app/Contents/OneDrive Sync Service.app/Contents/MacOS/OneDrive Sync Service /silentConfig",
+   "name": "OneDrive Sync Service",
+   "pid": 84998,
+   "rss_gib": 0.1097259521484375
+  },
+  {
+   "cmd_head": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+   "name": "mediaanalysisd",
+   "pid": 782,
+   "rss_gib": 0.1077728271484375
+  },
+  {
+   "cmd_head": "/Applications/OneDrive.app/Contents/MacOS/OneDrive",
+   "name": "OneDrive",
+   "pid": 84997,
+   "rss_gib": 0.0993804931640625
+  },
+  {
+   "cmd_head": "/System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "name": "ControlCenter",
+   "pid": 680,
+   "rss_gib": 0.097381591796875
+  },
+  {
+   "cmd_head": "/System/Applications/Notes.app/Contents/MacOS/Notes",
+   "name": "Notes",
+   "pid": 57008,
+   "rss_gib": 0.0923004150390625
+  },
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer) --type=renderer --user-data-dir=/Users/micaels",
+   "name": "Claude Helper (Renderer)",
+   "pid": 45838,
+   "rss_gib": 0.0866546630859375
+  },
+  {
+   "cmd_head": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow console",
+   "name": "loginwindow",
+   "pid": 417,
+   "rss_gib": 0.08477783203125
+  }
+ ],
+ "top_processes_before": [
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer) --type=renderer --user-data-dir=/Users/micaels",
+   "name": "Claude Helper (Renderer)",
+   "pid": 45848,
+   "rss_gib": 0.6692962646484375
+  },
+  {
+   "cmd_head": "/Users/micaelsimoes/Library/Application Support/Claude/claude-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude --output-format stream-json",
+   "name": "claude",
+   "pid": 45919,
+   "rss_gib": 0.4303741455078125
+  },
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/MacOS/Claude",
+   "name": "Claude",
+   "pid": 45821,
+   "rss_gib": 0.3506317138671875
+  },
+  {
+   "cmd_head": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+   "name": "corespotlightd",
+   "pid": 724,
+   "rss_gib": 0.27508544921875
+  },
+  {
+   "cmd_head": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_sp_launch.py",
+   "name": "python3.11",
+   "pid": 59621,
+   "rss_gib": 0.2610321044921875
+  },
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper --type=utility --utility-sub-type=node.mojom.NodeService",
+   "name": "Claude Helper",
+   "pid": 48261,
+   "rss_gib": 0.224609375
+  },
+  {
+   "cmd_head": "/opt/homebrew/bin/git -c core.quotepath=false",
+   "name": "git",
+   "pid": 59617,
+   "rss_gib": 0.20526123046875
+  },
+  {
+   "cmd_head": "/Applications/OneDrive.app/Contents/OneDrive Sync Service.app/Contents/MacOS/OneDrive Sync Service /silentConfig",
+   "name": "OneDrive Sync Service",
+   "pid": 84998,
+   "rss_gib": 0.1096343994140625
+  },
+  {
+   "cmd_head": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+   "name": "mediaanalysisd",
+   "pid": 782,
+   "rss_gib": 0.1075439453125
+  },
+  {
+   "cmd_head": "/Applications/OneDrive.app/Contents/MacOS/OneDrive",
+   "name": "OneDrive",
+   "pid": 84997,
+   "rss_gib": 0.0993499755859375
+  },
+  {
+   "cmd_head": "/System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "name": "ControlCenter",
+   "pid": 680,
+   "rss_gib": 0.0969085693359375
+  },
+  {
+   "cmd_head": "/System/Applications/Notes.app/Contents/MacOS/Notes",
+   "name": "Notes",
+   "pid": 57008,
+   "rss_gib": 0.0919036865234375
+  }
+ ],
+ "utc_end": "2026-11-30T11:33:36.243256+00:00",
+ "utc_start": "2026-11-30T11:03:51.469790+00:00",
+ "vm_stat_after": {
+  "anonymous_gib": 5.272705078125,
+  "compressor_occupied_gib": 1.6756744384765625,
+  "free_gib": 15.0904541015625,
+  "free_plus_inactive_gib": 24.538253784179688,
+  "inactive_gib": 9.447799682617188,
+  "page_size": 16384,
+  "pageouts_pages": 61300,
+  "speculative_gib": 0.012908935546875,
+  "swapins_pages": 8,
+  "swapouts_pages": 16,
+  "t": 1796038416.203337,
+  "utc": "2026-11-30T11:33:36.203297+00:00",
+  "wired_gib": 2.270355224609375
+ },
+ "vm_stat_before": {
+  "anonymous_gib": 5.665863037109375,
+  "compressor_occupied_gib": 1.7047882080078125,
+  "free_gib": 2.7196197509765625,
+  "free_plus_inactive_gib": 22.262344360351562,
+  "inactive_gib": 19.542724609375,
+  "page_size": 16384,
+  "pageouts_pages": 61297,
+  "speculative_gib": 0.0535430908203125,
+  "swapins_pages": 8,
+  "swapouts_pages": 16,
+  "t": 1796036637.228529,
+  "utc": "2026-11-30T11:03:57.228510+00:00",
+  "wired_gib": 2.3136444091796875
+ },
+ "wall_ceiling_h": 1.5,
+ "wall_s": 1784.7741339206696,
+ "walls": {
+  "build_definition": "harness child creation -> first IPOPT process (the probe definition)",
+  "build_s": 135.06836009025574,
+  "init_round_definition": "first IPOPT process -> production drained round 0 (convergence_depth_append_events)",
+  "init_round_drained_utc": "2026-11-30T11:08:53.785790+00:00",
+  "init_round_s": 161.09598588943481,
+  "last_cycle_observed": 3,
+  "terminal_phase_definition": "observation of the last cycle INFO line -> the harness child end (harness timeline); includes the post-run hooks, record and models; None if interrupted",
+  "terminal_phase_s": 581.011873960495
+ }
+}

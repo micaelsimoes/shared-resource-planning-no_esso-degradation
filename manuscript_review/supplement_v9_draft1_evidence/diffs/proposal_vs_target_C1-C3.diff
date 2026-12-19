@@ -1,0 +1,29 @@
+--- proposal/s1.tex
++++ target/s1.tex
+@@ -1,7 +1,7 @@
+ \section{Market Prices and Scenario Generation}
+ \label{sec:supp-s1}
+ 
+-Wholesale energy prices were obtained from the Portuguese transmission system operator's platform. Prices for downward demand flexibility were derived from the ATTEST project profiles. Figures~\ref{fig:supp-energy-prices} and~\ref{fig:supp-flexibility-prices} show the three market scenarios and their expected hourly prices for each representative day in 2025.
++Wholesale energy prices were obtained from the Portuguese transmission system operator's platform. Prices for downward demand flexibility were derived from the ATTEST project profiles, scaled to the base level of the case study (1$\times$). Figures~\ref{fig:supp-energy-prices} and~\ref{fig:supp-flexibility-prices} show the three market scenarios and their expected hourly prices for each representative day in 2025.
+ 
+ For each price series and season, a Gaussian copula with Gaussian kernel density marginals (bandwidth factor 0.10) was fitted to three standardized 24-hour profiles. Each fitted model generated 100 synthetic daily profiles using a fixed random seed. For each representative year and day, three profiles were drawn separately for each price series and paired by index to form three equally probable market scenarios. The annual growth rates relative to 2025 were 2.50\% for wholesale prices and 2.00\% for flexibility prices. Conventional generation in the transmission network (TN) was valued at the corresponding hourly wholesale price.
+ 
+--- proposal/s4.tex
++++ target/s4.tex
+@@ -2,13 +2,13 @@
+ \providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+ \label{sec:supp-s4}
+ 
+-Table~\ref{tab:supp-numerical-settings} gives the solver and coordination settings for the investment evaluations described in Appendix~A of the main article. The two rightmost columns distinguish evaluations using expected profiles from those using all nine joint scenarios. A single entry spanning both columns applies to both formulations.
++Table~\ref{tab:supp-numerical-settings} gives the solver and coordination settings for the investment evaluations described in Appendix~A of the main article. Symbols follow the nomenclature of the main article. The two rightmost columns distinguish evaluations using expected profiles from those using all nine joint scenarios. A single entry spanning both columns applies to both formulations.
+ 
+ During screening, a plan can be classified once the residual test is satisfied for ten consecutive coordination cycles. Evaluations used to confirm investment decisions and report storage savings run for 300 cycles. The nine-scenario evaluations use a common storage schedule and day-ahead interface commitments across scenarios. The physical acceptance checks used for the expected-profile comparisons do not apply to these evaluations (Appendix~A.5).
+ 
+ {\small
+ \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+-\caption{Numerical settings for storage planning with expected profiles and with nine joint scenarios.}\label{tab:supp-numerical-settings} \\
++\caption{Numerical settings of the evaluations with expected profiles and with nine joint scenarios.}\label{tab:supp-numerical-settings} \\
+ \toprule
+ Symbol & Setting & Expected profiles & Scenario set \\
+ \midrule

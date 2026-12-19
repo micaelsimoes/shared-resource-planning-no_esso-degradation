@@ -1,0 +1,75 @@
+22:52:02 p515_s56_tv_repricing_v2.py: zero solves; v1 guard armed; pickle blocked
+22:52:03 OK   [0] every imported repository module equals its HEAD blob (this v2 script excepted: committed with its output)
+22:52:04 OK   [A] step 0 record sha256 starts fdb12d38
+22:52:04 OK   [A] EV case sha256 = the step 0 pinned value
+22:52:04 OK   [A] ESS params file sha256 = step 0 params sha256
+22:52:04 OK   [A] ESS cost workbook sha256 = step 0 workbook sha256
+22:52:04 OK   [A] cohort 2025: rlf, disc_T, E_m[c^E], E_m[c^S], TV unit, converter per MVA == step 0 (bitwise)
+22:52:04 OK   [A] cohort 2030: rlf, disc_T, E_m[c^E], E_m[c^S], TV unit, converter per MVA == step 0 (bitwise)
+22:52:04 OK   [A] cohort 2035: rlf, disc_T, E_m[c^E], E_m[c^S], TV unit, converter per MVA == step 0 (bitwise)
+22:52:04 OK   [A] salvage enabled, f = 1, floor = 0, cost basis EXPECTED_INSTALLATION_ENERGY_COST (the frozen convention)
+22:52:04 OK   [A] converter residual per 0.25 MVA == step 0 (13,015 EUR 2030; 24,093 EUR 2035)
+22:52:04 OK   [B] 85 eval dirs with an evaluation record in the four roots (pilot 7, 2x v2 41, v3 11, 1x 26)
+22:52:06 OK   [B] G1: recomputed (i) credit == recorded terminal credit (breakdown, per node) within the identity tolerance, breakdown == last row bitwise, on every evaluation
+22:52:06 OK   [B] G2: sidecar-route (i) credit == recorded per-cycle credit within the identity tolerance at every read cycle used
+22:52:06 OK   [B] the mapped F equals the row F (I + recourse) bitwise at every read cycle
+22:52:06 OK   [B] exit runs stop at their read cycle (cycles_run == read_cycle)
+22:52:06 OK   [B] price levels: 1x root at 1.0, the other roots at 2.0
+22:52:06 OK   [B] x0 (9a4396f604a8a3af): TV 0 under every convention (no cohort)
+22:52:06 OK   [B] x0 (cad9c4b0c8e61a8a): TV 0 under every convention (no cohort)
+22:52:06 OK   [B] x0 (142a02890a1d630f): TV 0 under every convention (no cohort)
+22:52:06 OK   [B] x0 (830a6306e0c27969): TV 0 under every convention (no cohort)
+22:52:06 OK   [B] x0 (0f20f46f0a99c162): TV 0 under every convention (no cohort)
+22:52:06 OK   [B] x0 references found: 2x exit (exit view of pilot x0_i1), 2x settled (x0_i1), 1x exit, 1x settled
+22:52:06 OK   [V1] v1 reproduction gates G1 and G2 pass
+22:52:06 OK   [R] every cited line found exactly once
+22:52:06 OK   [R] disc_T (v1, production helper) == (1 + r)^-H bitwise and soh_min == v1 coefficient
+22:52:06 OK   [R] per-year discount factor from production block weights == (1 + r)^-(y - y0) within 1e-15 relative
+22:52:06 OK   [R] remaining life (production) = t_cal - age: 2030 -> 5 y, 2035 -> 10 y
+22:52:06 OK   [R] GROSS_COMPONENTS read (ast) from p515_s46 and p515_s47; the two tuples are equal
+22:52:07 OK   [B2] the SoH sidecar holds every cycle of every run (1..cycles_run), so (ii) bars are available everywhere
+22:52:07 OK   [B2] v1 gate G2 (sidecar (i) credit == recorded per-cycle credit) holds at EVERY cycle of every run
+22:52:07 OK   [B2] (i) bars and S recomputed from the v1 series == the mapped summaries bitwise (85 evaluations)
+22:52:07 OK   [C] 2x: spec sha256 = 600bbceb
+22:52:07 OK   [C] 2x: no code drift against the spec code_sha256 (start) in policy, neighbourhood, lattice, harness, gate_result_io
+22:52:07 2x: driver drift recorded (the 1x build changed the driver after the 2x spec; the replay below must reproduce phase_results.json): [{'file': 'p515_s56_search_driver.py', 'frozen': '3371b9c238e86b9fff2260dad49b06e0205cf0de2fc41805593d8a5e602e44e0', 'now': '566ab7c9f09b8ab3162158925c08e28d677eb3d73a6704c2d31ee03f1181023e'}]
+22:52:13 OK   [C] 2x: the replay terminates phase_complete and equals phase_results.json state
+22:52:13 OK   [C] 2x: every record (58) has its eval dir
+22:52:13 2x i_product: v2 {'kind': 'terminated', 'reason': 'phase_complete', 'stage': 'search'} | v1 {'kind': 'terminated', 'reason': 'phase_complete', 'stage': 'search'}
+22:52:13 2x ii_min: v2 {'kind': 'departs', 'stage': 'candidate_confirmation', 'purpose': 'candidate_confirmation', 'depth': 'settled', 'would_need': ['n9_y2035_p0.25_e1'], 'n_would_need': 1} | v1 {'kind': 'departs', 'stage': 'candidate_confirmation', 'purpose': 'candidate_confirmation', 'depth': 'settled', 'would_need': ['n9_y2035_p0.25_e1'], 'n_would_need': 1}
+22:52:13 2x iii_remaining_life: v2 {'kind': 'departs', 'stage': 'candidate_confirmation', 'purpose': 'candidate_confirmation', 'depth': 'settled', 'would_need': ['n9_y2035_p0.25_e1'], 'n_would_need': 1} | v1 {'kind': 'departs', 'stage': 'candidate_confirmation', 'purpose': 'candidate_confirmation', 'depth': 'settled', 'would_need': ['n9_y2035_p0.25_e1'], 'n_would_need': 1}
+22:52:13 2x iv_product_plus_converter: v2 {'kind': 'departs', 'stage': 'candidate_confirmation', 'purpose': 'candidate_confirmation', 'depth': 'settled', 'would_need': ['n9_y2035_p0.25_e1'], 'n_would_need': 1} | v1 {'kind': 'departs', 'stage': 'candidate_confirmation', 'purpose': 'candidate_confirmation', 'depth': 'settled', 'would_need': ['n9_y2035_p0.25_e1'], 'n_would_need': 1}
+22:52:13 2x v_remaining_life_plus_converter: v2 {'kind': 'departs', 'stage': 'candidate_confirmation', 'purpose': 'candidate_confirmation', 'depth': 'settled', 'would_need': ['n9_y2035_p0.25_e1'], 'n_would_need': 1} | v1 {'kind': 'departs', 'stage': 'candidate_confirmation', 'purpose': 'candidate_confirmation', 'depth': 'settled', 'would_need': ['n9_y2035_p0.25_e1'], 'n_would_need': 1}
+22:52:13 2x no_tv: v2 {'kind': 'terminated', 'reason': 'phase_complete', 'stage': 'search'} | v1 {'kind': 'terminated', 'reason': 'phase_complete', 'stage': 'search'}
+22:52:13 OK   [C2] 2x: (i) v2 re-run == recorded (phase_complete, no change) and recorded path unchanged
+22:52:13 OK   [C2] 2x: (iv) v2 (recorded bars by ruling) == v1 (iv): same end and recorded-path changes
+22:52:13 OK   [C2] 2x: every recorded comparison under (i) reproduces its recorded class (labels exact)
+22:52:13 OK   [C2] 2x: (iv) comparisons are all exact and robust (point bounds)
+22:52:13 OK   [C] 1x: spec sha256 = feb487b7
+22:52:13 OK   [C] 1x: no code drift against the spec code_sha256 (start) in policy, neighbourhood, lattice, harness, gate_result_io, driver
+22:52:17 OK   [C] 1x: the replay terminates phase_complete and equals phase_results.json state
+22:52:17 OK   [C] 1x: every record (26) has its eval dir
+22:52:17 1x i_product: v2 {'kind': 'terminated', 'reason': 'phase_complete', 'stage': 'search'} | v1 {'kind': 'terminated', 'reason': 'phase_complete', 'stage': 'search'}
+22:52:17 1x ii_min: v2 {'kind': 'departs', 'stage': 'ladder', 'purpose': 'ladder', 'depth': 'exit', 'would_need': ['n5_y2030_p0.5_e2', 'n5_y2030_p1_e4', 'n9_y2030_p0.5_e2', 'n9_y2030_p1_e4'], 'n_would_need': 4} | v1 {'kind': 'departs', 'stage': 'ladder', 'purpose': 'ladder', 'depth': 'exit', 'would_need': ['n5_y2030_p0.5_e2', 'n5_y2030_p1_e4', 'n9_y2030_p0.5_e2', 'n9_y2030_p1_e4'], 'n_would_need': 4}
+22:52:17 1x iii_remaining_life: v2 {'kind': 'departs', 'stage': 'ladder', 'purpose': 'ladder', 'depth': 'exit', 'would_need': ['n5_y2030_p0.5_e2', 'n5_y2030_p1_e4', 'n9_y2030_p0.5_e2', 'n9_y2030_p1_e4'], 'n_would_need': 4} | v1 {'kind': 'departs', 'stage': 'ladder', 'purpose': 'ladder', 'depth': 'exit', 'would_need': ['n5_y2030_p0.5_e2', 'n5_y2030_p1_e4', 'n9_y2030_p0.5_e2', 'n9_y2030_p1_e4'], 'n_would_need': 4}
+22:52:17 1x iv_product_plus_converter: v2 {'kind': 'departs', 'stage': 'candidate_confirmation', 'purpose': 'candidate_confirmation', 'depth': 'settled', 'would_need': ['n9_y2030_p0.25_e0.5'], 'n_would_need': 1} | v1 {'kind': 'departs', 'stage': 'candidate_confirmation', 'purpose': 'candidate_confirmation', 'depth': 'settled', 'would_need': ['n9_y2030_p0.25_e0.5'], 'n_would_need': 1}
+22:52:17 1x v_remaining_life_plus_converter: v2 {'kind': 'departs', 'stage': 'ladder', 'purpose': 'ladder', 'depth': 'exit', 'would_need': ['n5_y2030_p0.5_e2', 'n5_y2030_p1_e4', 'n9_y2030_p0.5_e2', 'n9_y2030_p1_e4'], 'n_would_need': 4} | v1 {'kind': 'departs', 'stage': 'ladder', 'purpose': 'ladder', 'depth': 'exit', 'would_need': ['n5_y2030_p0.5_e2', 'n5_y2030_p1_e4', 'n9_y2030_p0.5_e2', 'n9_y2030_p1_e4'], 'n_would_need': 4}
+22:52:17 1x no_tv: v2 {'kind': 'terminated', 'reason': 'phase_complete', 'stage': 'search'} | v1 {'kind': 'terminated', 'reason': 'phase_complete', 'stage': 'search'}
+22:52:17 OK   [C2] 1x: (i) v2 re-run == recorded (phase_complete, no change) and recorded path unchanged
+22:52:17 OK   [C2] 1x: (iv) v2 (recorded bars by ruling) == v1 (iv): same end and recorded-path changes
+22:52:17 OK   [C2] 1x: every recorded comparison under (i) reproduces its recorded class (labels exact)
+22:52:17 OK   [C2] 1x: (iv) comparisons are all exact and robust (point bounds)
+22:52:17 OK   [V1] committed v1 output sha256 starts e9309dd2
+22:52:17 OK   [V1] v1 script (code root) sha256 starts e485e8d8 and equals the sha recorded in the v1 output
+22:52:17 OK   [V1] per-evaluation F and dF (85 x 6 pricings) == committed v1 output (exact)
+22:52:17 OK   [V1] re-run ends and recorded-path changes under every pricing == committed v1 output
+22:52:17 OK   [F] 2x: I(n5_y2030_p1.25_e4) rounds to 992,268.11 EUR and is <= B
+22:52:17 OK   [F] 2x: (iv) n5_y2030_p1.25_e4 vs n5_y2030_p1_e4 is exact; dF rounds to -10,347; (i) V_pair rounds to 1,386
+22:52:17 OK   [F] R-e: the no-TV lower bound equals dF_i within 1e-6 EUR (x0 has no credit) on every bracket
+22:52:17 OK   [L] duplicate (level, depth, plan) evaluations are only the pilot replicates; the _i1 run is used
+22:52:18 OK   [L] GATE: sum over all blocks of Delta_b == gross(x-) - gross(x) at the read cycle within the identity tolerance, per-run reconstruction, block weights == production, read cycle == terminal (46 pairs)
+22:52:18 OK   [Z] code provenance unchanged during the run
+22:52:18 OK   [Z] no file inside the four phase roots or tv_repricing_v1 was created, removed or modified
+22:52:18 OK   [Z] SolveProfileGuard verify(0): zero solves
+22:52:18 OK   [Z] pickle load / loads: 0 calls
+22:52:18 wrote /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/tv_repricing_v2/tv_repricing_v2.json (af1c9c2e3d6af8fc0e796d3a9a6f67bf8ebc2860a191a4daec2d96b7ee603dfe); inputs /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/tv_repricing_v2/inputs_sha256.json (1be061817e08f987bce4f84c2983e5effc5e01dafd8f3e41a1d656776555dd0d, 712 files); checks 60/60; guard {'permitted_solve': 0, 'permitted_exec': 0, 'blocked_solve': 0, 'blocked_exec': 0} []; pickle {'load': 0, 'loads': 0}; stop None

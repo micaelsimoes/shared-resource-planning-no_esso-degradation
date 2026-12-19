@@ -1,0 +1,2695 @@
+{
+ "schema": "p515_s44_evaluation_record_v2",
+ "campaign_id": "s56s4calib_v5_calib_B",
+ "campaign_spec_path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/campaign_spec_s56s4calib_v5_calib_b_68048c2c.json",
+ "campaign_spec_sha256": "68048c2ce63c8147d41167b19cd809e7ee1d341f2e72217c48d9306e8c474ca1",
+ "candidate_label": "x0_V1_calib",
+ "candidate_canonical": {
+  "investment_year": 2025,
+  "nodes": {
+   "5": [
+    0.0,
+    0.0
+   ],
+   "7": [
+    0.0,
+    0.0
+   ],
+   "9": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "candidate_key": "8435c71859ddde68e7ae5818b4ff91c03b4171791bcfaa70edcc3ddb52bacb57",
+ "instance_note": "candidate_key = sha256 of the canonical candidate; identifies the problem instance",
+ "working_dir_ids": {
+  "precheck": "p515s44_s56s4calib_v5_calib_b_917aa06e2a2e1b55_precheck",
+  "run": "p515s44_s56s4calib_v5_calib_b_917aa06e2a2e1b55_run"
+ },
+ "eval_dir": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib",
+ "configuration": {
+  "apply_rho": false,
+  "arm_label": "s39_D",
+  "case_file": "data/SRP1/SRP1_params.json",
+  "case_file_anderson_acceleration": {
+   "enabled": true,
+   "memory": 5,
+   "regularization": 1e-10,
+   "reject_policy": "keep_memory"
+  },
+  "case_file_last_commit": "b5629311c092863c78cc508eaf34676382ac9f83",
+  "case_file_sha256": "dbfdb2a07d12bfedab5e66bf94b3df98e5ab0305616652b4083266476972006b",
+  "convergence_depth_tail": {
+   "compl_inf_tol": 1e-06,
+   "enabled": true
+  },
+  "derived_instance": {
+   "case_path": "data/SRP1/Results/P515S56/step4_instances_v2/SRP1__s56_step4_2025_2035_Summer.json",
+   "case_sha256": "b1cd5440e70fb8cde8694b12f9e897037dcb072c4551fe97753e3785a1b6a00c",
+   "changes_vs_source": [
+    {
+     "from": {
+      "2025": 5,
+      "2030": 5,
+      "2035": 5
+     },
+     "key": "Years",
+     "to": {
+      "2025": 5,
+      "2035": 5
+     }
+    },
+    {
+     "from": {
+      "Autumn": 91,
+      "Spring": 92,
+      "Summer": 91,
+      "Winter": 91
+     },
+     "key": "Days",
+     "to": {
+      "Summer": 91
+     }
+    }
+   ],
+   "instance_label": "s56_step4_2025_2035_Summer",
+   "scenario_checksum": "ade7456c3d110e4cbc9aec7f701feb431854bd03ec1dc8f37601fc164721ed1a",
+   "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+   "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+  },
+  "ess_ageing_baseline": {
+   "calendar_life_years": 15,
+   "calendar_retention_per_year": 0.985,
+   "calibration": {
+    "cycles_n": 10000,
+    "eol_retention_r": 0.8,
+    "reference_dod_d": 0.8,
+    "status": "ACTIVE"
+   },
+   "cycle_life_nominal": 10000,
+   "depth_of_discharge_nominal": 0.8,
+   "minimum_soh": 0.7
+  },
+  "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+  "ess_params_file": {
+   "last_commit": "2466401d429eeb43a680b36e32947878372c3cbf",
+   "path": "data/SRP1/SharedESS/SRP1_ESS_Params.json",
+   "sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706"
+  },
+  "full_diagnostics_in_rows": true,
+  "name": "S56 step 4 calibration re-run: instance B (2025|Summer, 2035|Summer), arm V-1, certification stop disabled, cap 320; x0, alpha 0",
+  "note": "S56 step 4 smoke: the G-f / step 4 build configuration (p515_s56_coupling_gates.py literals) on the derived instance; no row 18 declaration (production default alpha 0.0), no model variant, no flex variant, no NRF, no rho0 scale, no post-certification",
+  "overrides": {}
+ },
+ "cap": 320,
+ "required_consecutive_cycles": 10,
+ "status": "certified",
+ "barrier": false,
+ "barrier_cause": null,
+ "objective_convention": "gross_operational_cost: per-scenario TN-DN coupling wired -- the COMPLETE internal TN-DN settlement excluded (author decision 6, 2026-11-21; the Addendum 38 (C) deviation-as-economic-cost treatment withdrawn in this mode); net_operational_recourse = gross minus terminal salvage credit; today's form (contracted part excluded) in terminal_gross_operational_cost_contracted_excluded",
+ "certified_cost": 141596848.1006588,
+ "terminal_gross_operational_cost": 141596848.1006588,
+ "terminal_net_operational_recourse": 141596848.1006588,
+ "bar": {
+  "definition": "max over the last 10 cycles of |gross_operational_cost[k] - gross_operational_cost[k-1]| (settlement-excluded gross cost; the predecessor of the first window row is taken from the full trajectory; a step is unavailable when cycle k-1 is absent or either gross value is None)",
+  "value": 0.8662785887718201,
+  "n_cycles_in_window": 10,
+  "n_steps_available": 10,
+  "trajectory_cycles_contiguous_from_1": true,
+  "window": [
+   {
+    "cycle": 311,
+    "gross_operational_cost": 141596844.34168386,
+    "predecessor_cycle": 310,
+    "predecessor_gross_operational_cost": 141596844.45968774,
+    "gross_step_abs": 0.11800387501716614
+   },
+   {
+    "cycle": 312,
+    "gross_operational_cost": 141596844.37112492,
+    "predecessor_cycle": 311,
+    "predecessor_gross_operational_cost": 141596844.34168386,
+    "gross_step_abs": 0.02944105863571167
+   },
+   {
+    "cycle": 313,
+    "gross_operational_cost": 141596844.55988798,
+    "predecessor_cycle": 312,
+    "predecessor_gross_operational_cost": 141596844.37112492,
+    "gross_step_abs": 0.18876305222511292
+   },
+   {
+    "cycle": 314,
+    "gross_operational_cost": 141596844.85484904,
+    "predecessor_cycle": 313,
+    "predecessor_gross_operational_cost": 141596844.55988798,
+    "gross_step_abs": 0.2949610650539398
+   },
+   {
+    "cycle": 315,
+    "gross_operational_cost": 141596845.27400777,
+    "predecessor_cycle": 314,
+    "predecessor_gross_operational_cost": 141596844.85484904,
+    "gross_step_abs": 0.4191587269306183
+   },
+   {
+    "cycle": 316,
+    "gross_operational_cost": 141596846.0001276,
+    "predecessor_cycle": 315,
+    "predecessor_gross_operational_cost": 141596845.27400777,
+    "gross_step_abs": 0.7261198461055756
+   },
+   {
+    "cycle": 317,
+    "gross_operational_cost": 141596846.8664062,
+    "predecessor_cycle": 316,
+    "predecessor_gross_operational_cost": 141596846.0001276,
+    "gross_step_abs": 0.8662785887718201
+   },
+   {
+    "cycle": 318,
+    "gross_operational_cost": 141596847.62420905,
+    "predecessor_cycle": 317,
+    "predecessor_gross_operational_cost": 141596846.8664062,
+    "gross_step_abs": 0.7578028440475464
+   },
+   {
+    "cycle": 319,
+    "gross_operational_cost": 141596848.0652453,
+    "predecessor_cycle": 318,
+    "predecessor_gross_operational_cost": 141596847.62420905,
+    "gross_step_abs": 0.44103625416755676
+   },
+   {
+    "cycle": 320,
+    "gross_operational_cost": 141596848.1006588,
+    "predecessor_cycle": 319,
+    "predecessor_gross_operational_cost": 141596848.0652453,
+    "gross_step_abs": 0.035413503646850586
+   }
+  ]
+ },
+ "bar_net_recourse_step_reported": {
+  "definition": "max objective_change_abs over the last 10 cycles (production: |net_operational_recourse[k] - net_operational_recourse[k-1]|, shared_resources_planning.py:2849/2814; NET of the terminal salvage credit; reported, not the bar)",
+  "value": 0.8662785887718201,
+  "n_cycles_in_window": 10,
+  "n_steps_available": 10,
+  "window": [
+   {
+    "cycle": 311,
+    "objective_change_abs": 0.11800387501716614
+   },
+   {
+    "cycle": 312,
+    "objective_change_abs": 0.02944105863571167
+   },
+   {
+    "cycle": 313,
+    "objective_change_abs": 0.18876305222511292
+   },
+   {
+    "cycle": 314,
+    "objective_change_abs": 0.2949610650539398
+   },
+   {
+    "cycle": 315,
+    "objective_change_abs": 0.4191587269306183
+   },
+   {
+    "cycle": 316,
+    "objective_change_abs": 0.7261198461055756
+   },
+   {
+    "cycle": 317,
+    "objective_change_abs": 0.8662785887718201
+   },
+   {
+    "cycle": 318,
+    "objective_change_abs": 0.7578028440475464
+   },
+   {
+    "cycle": 319,
+    "objective_change_abs": 0.44103625416755676
+   },
+   {
+    "cycle": 320,
+    "objective_change_abs": 0.035413503646850586
+   }
+  ]
+ },
+ "certification": {
+  "certified": true,
+  "certification_cycle": 320,
+  "cycles_run": 320,
+  "cap": 320,
+  "required_consecutive_cycles": 10,
+  "terminal_cycle_convergence": true,
+  "terminal_consecutive_converged_cycles": 223,
+  "local_solve_failures_total": 0
+ },
+ "certification_cycle": 320,
+ "cycles_run": 320,
+ "stopped_by_trajectory": {
+  "stopped_by": "cap",
+  "converged_at_cycle": null,
+  "stop_run_cycles": []
+ },
+ "first_pass_cycle_per_channel": {
+  "v": 83,
+  "pf": 98,
+  "ess": 1
+ },
+ "terminal_ratios_per_channel": {
+  "v": {
+   "primal": 0.003272860103653073,
+   "dual": 0.04377251691214642,
+   "max": 0.04377251691214642
+  },
+  "pf": {
+   "primal": 0.01530030210200533,
+   "dual": 0.030342910327048542,
+   "max": 0.030342910327048542
+  },
+  "ess": {
+   "primal": 4.895472861457376e-21,
+   "dual": 1.3388219869228694e-21,
+   "max": 4.895472861457376e-21
+  }
+ },
+ "rule_ten": {
+  "reported_not_gated": true,
+  "terminal_objective_change_abs": 0.035413503646850586,
+  "terminal_objective_tolerance": 14159.68481006588,
+  "terminal_step_over_threshold": 2.501009317783382e-06,
+  "boyd_terminal_ratio_max_per_channel": {
+   "v": 0.04377251691214642,
+   "pf": 0.030342910327048542,
+   "ess": 4.895472861457376e-21
+  }
+ },
+ "component_decomposition_totals_weighted": {
+  "generation_cost": 84328619.61066364,
+  "flexibility_cost_internal": 57270385.0000883,
+  "load_curtailment_cost": 0.0,
+  "res_curtailment_penalty": 0.0,
+  "ess_usage_cost": 0.0,
+  "flexibility_cost_tso_adn_interface_definitional": 0.0,
+  "voltage_slack": -1997.8852018586333,
+  "node_balance_slack": 0.0,
+  "branch_flow_slack": 0.0,
+  "flexibility_p_day_balance_slack": -158.6248912924123,
+  "local_ess_day_balance_slack": 0.0,
+  "shared_ess_day_balance_slack": 0.0,
+  "detector_penalty_total": -2156.5100931510456,
+  "ess_complementarity_bilinear_definitional": 0.0,
+  "orphan_flex_q_day_balance_slack_raw": 0.0,
+  "orphan_tso_adn_flex_p_day_balance_slack_raw": 0.0,
+  "orphan_flex_q_day_balance_penalty_at_PENALTY_FLEXIBILITY_definitional": 0.0,
+  "orphan_tso_adn_flex_p_day_balance_penalty_at_PENALTY_FLEXIBILITY_definitional": 0.0,
+  "res_curtailment_definitional_at_weight_1": 139.54430653516928
+ },
+ "recourse_components": {
+  "gross_operational_cost": 141596848.1006588,
+  "gross_operational_cost_including_settlement": 141596783.39063472,
+  "interface_settlement_tso": -181846082.57294735,
+  "interface_settlement_dso": {
+   "5": 66678095.30320944,
+   "7": 63596939.837569274,
+   "9": 51570982.72214456
+  },
+  "interface_settlement_total": -64.71002408862114,
+  "interface_settlement_contracted_tso": -182882894.62958091,
+  "interface_settlement_contracted_dso": {
+   "5": 66993474.58104125,
+   "7": 63963779.993288636,
+   "9": 51925575.465934284
+  },
+  "interface_settlement_contracted_total": -64.58931675553322,
+  "interface_settlement_deviation_tso": 1036812.056633553,
+  "interface_settlement_deviation_dso": {
+   "5": -315379.27783180965,
+   "7": -366840.1557193663,
+   "9": -354592.74378971977
+  },
+  "interface_settlement_deviation_total": -0.12070734275039285,
+  "interface_settlement_covariance_total": -0.12070734275039285,
+  "interface_settlement_identity_residual": -64.58931674587075,
+  "voltage_pin_tso": 0.0,
+  "voltage_pin_dso": {
+   "5": 0.0,
+   "7": 0.0,
+   "9": 0.0
+  },
+  "voltage_pin_total": 0.0,
+  "terminal_salvage_value": -8.027091010699896e-35,
+  "net_operational_recourse": 141596848.1006588,
+  "detector_penalty_total": -2156.5100931510456,
+  "detector_components": {
+   "voltage_slack": -1997.8852018586333,
+   "node_balance_slack": 0.0,
+   "branch_flow_slack": 0.0,
+   "flexibility_p_day_balance_slack": -158.6248912924123,
+   "local_ess_day_balance_slack": 0.0,
+   "shared_ess_day_balance_slack": 0.0,
+   "detector_penalty_total": -2156.5100931510456
+  },
+  "economic_recourse_all_D_excluded": 141599004.61075196,
+  "economic_recourse_voltage_excluded": 141598845.98586068,
+  "gross_operational_cost_settlement_excluded_in_full": 141596848.1006588,
+  "net_operational_recourse_settlement_excluded_in_full": 141596848.1006588,
+  "gross_operational_cost_contracted_excluded": 141596847.97995147,
+  "net_operational_recourse_contracted_excluded": 141596847.97995147,
+  "q_convention": "settlement_excluded_in_full",
+  "q_convention_settlement_excluded_in_full": "PRIMARY in this mode (author decision 6, 2026-11-21): gross_operational_cost = gross incl. settlement - interface settlement total (TSO + every DSO) - voltage pin; net_operational_recourse = that - terminal salvage; today's form (contracted part and pin excluded) is gross_operational_cost_contracted_excluded / net_operational_recourse_contracted_excluded"
+ },
+ "settlement_remainder": {
+  "definition": "recourse_components.interface_settlement_total: T_TSO + sum(T_DSO), the non-cancelling interface settlement at the terminal point, excluded from the cost",
+  "value": -64.71002408862114
+ },
+ "storage_per_node": {
+  "5": {
+   "s_mva": 0.0,
+   "e_mwh": 0.0,
+   "has_storage": false,
+   "efc_per_day_max": null,
+   "efc_per_day_per_cohort_year": {},
+   "terminal_soh_per_active_cohort_year": {},
+   "terminal_soh_min_over_active_cohort_years": null,
+   "soh_floor_rows_active_at_terminal": [],
+   "published_available_capacity_terminal": {
+    "2025": {
+     "s_available": 0.0,
+     "e_available": -4.591774807899561e-41
+    },
+    "2035": {
+     "s_available": -9.183549615799121e-41,
+     "e_available": -9.183549615799121e-41
+    }
+   },
+   "note_zero_node": "zero-capacity node: no active cohort; EFC undefined (None), SoH variables fixed at 1.0 by production and not reported as a result"
+  },
+  "7": {
+   "s_mva": 0.0,
+   "e_mwh": 0.0,
+   "has_storage": false,
+   "efc_per_day_max": null,
+   "efc_per_day_per_cohort_year": {},
+   "terminal_soh_per_active_cohort_year": {},
+   "terminal_soh_min_over_active_cohort_years": null,
+   "soh_floor_rows_active_at_terminal": [],
+   "published_available_capacity_terminal": {
+    "2025": {
+     "s_available": 0.0,
+     "e_available": -4.591774807899561e-41
+    },
+    "2035": {
+     "s_available": -9.183549615799121e-41,
+     "e_available": -9.183549615799121e-41
+    }
+   },
+   "note_zero_node": "zero-capacity node: no active cohort; EFC undefined (None), SoH variables fixed at 1.0 by production and not reported as a result"
+  },
+  "9": {
+   "s_mva": 0.0,
+   "e_mwh": 0.0,
+   "has_storage": false,
+   "efc_per_day_max": null,
+   "efc_per_day_per_cohort_year": {},
+   "terminal_soh_per_active_cohort_year": {},
+   "terminal_soh_min_over_active_cohort_years": null,
+   "soh_floor_rows_active_at_terminal": [],
+   "published_available_capacity_terminal": {
+    "2025": {
+     "s_available": 0.0,
+     "e_available": -4.591774807899561e-41
+    },
+    "2035": {
+     "s_available": -9.183549615799121e-41,
+     "e_available": -9.183549615799121e-41
+    }
+   },
+   "note_zero_node": "zero-capacity node: no active cohort; EFC undefined (None), SoH variables fixed at 1.0 by production and not reported as a result"
+  }
+ },
+ "local_solve_failures": 0,
+ "network_failures_summary": {
+  "n_blocks": 0,
+  "classes": {
+   "recovered_tier1": 0,
+   "recovered_tier2": 0,
+   "unrecovered": 0,
+   "not_attempted": 0,
+   "indeterminate": 0,
+   "recovered": 0
+  },
+  "n_frozen_snapshots": 1,
+  "n_esso_recovery_events": 0,
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/network_failures_s39_D.jsonl"
+ },
+ "solve_profile": {
+  "observed": {
+   "permitted_solve": 3531,
+   "permitted_exec": 3531,
+   "blocked_solve": 0,
+   "blocked_exec": 0
+  },
+  "identity_holds": true,
+  "identity": "observed == base + sum over network-failure events of [recovery_attempted] + [tier2_attempted]; unsupported when an ESSO recovery event or an 'indeterminate' network event exists",
+  "derivation": "(1 + n_dso) * n_years * n_days + n_esso_nodes, per cycle, from the planning object",
+  "n_dso": 3,
+  "n_years": 2,
+  "n_days": 1,
+  "n_esso_nodes": 3,
+  "solves_per_cycle": 11,
+  "rounds": 321,
+  "rounds_note": "one initialization round + cycles_run ADMM cycles",
+  "base_solves": 3531,
+  "retry_solves_credited": 0,
+  "reconciliation_supported": true,
+  "expected_solves": 3531,
+  "recovered_only_identity": {
+   "expected": 3531,
+   "holds": true,
+   "note": "pre-W35 rule, REPORTED not gated: credits retries only to RECOVERED blocks, so an unrecovered block's attempts go uncounted (78a9b230)"
+  }
+ },
+ "wall_time_s": {
+  "child_process_s": 11697.273652076721,
+  "run_admm_arm_s": 11686.966241836548,
+  "run_admm_arm_reported_wall_clock_s": 11588.923789024353
+ },
+ "peak_rss": {
+  "units": "bytes on macOS/BSD, kilobytes on Linux (ru_maxrss)",
+  "child_python_process_ru_maxrss": 4439998464,
+  "production_state_peak_rss_ru_maxrss": 4439998464,
+  "solver_subprocesses_max_ru_maxrss": 373080064,
+  "semantics": "child_python_process = RUSAGE_SELF of the evaluation process at record time (the evaluation's own peak); production_state = the same measure taken by production at the end of run_operational_planning; solver_subprocesses = RUSAGE_CHILDREN max over the IPOPT executables this evaluation launched; when a post-certification step ran, child_python_process includes it (the ADMM run alone is production_state)"
+ },
+ "terminal_gross_operational_cost_contracted_excluded": 141596847.97995147,
+ "terminal_net_operational_recourse_contracted_excluded": 141596847.97995147,
+ "record_capture_checklist_asserted_before_run": {
+  "trajectory_field_boyd_all_pass": true,
+  "trajectory_field_boyd_ess_channel_pass": true,
+  "trajectory_field_boyd_ess_dual_ratio": true,
+  "trajectory_field_boyd_ess_primal_ratio": true,
+  "trajectory_field_boyd_pf_channel_pass": true,
+  "trajectory_field_boyd_pf_dual_ratio": true,
+  "trajectory_field_boyd_pf_primal_ratio": true,
+  "trajectory_field_boyd_stop": true,
+  "trajectory_field_boyd_v_channel_pass": true,
+  "trajectory_field_boyd_v_dual_ratio": true,
+  "trajectory_field_boyd_v_primal_ratio": true,
+  "trajectory_field_consecutive_converged_cycles": true,
+  "trajectory_field_cycle": true,
+  "trajectory_field_cycle_convergence": true,
+  "trajectory_field_efc_per_day_max": true,
+  "trajectory_field_gross_operational_cost": true,
+  "trajectory_field_local_solves_ok": true,
+  "trajectory_field_objective_change_abs": true,
+  "trajectory_field_objective_change_ratio": true,
+  "trajectory_field_objective_tolerance": true,
+  "trajectory_field_recourse": true,
+  "trajectory_field_rho_ess_action": true,
+  "trajectory_field_rho_ess_after": true,
+  "trajectory_field_rho_freeze_active": true,
+  "trajectory_field_rho_pf_action": true,
+  "trajectory_field_rho_pf_after": true,
+  "trajectory_field_rho_v_action": true,
+  "trajectory_field_rho_v_after": true,
+  "trajectory_field_terminal_salvage_value": true,
+  "esso_capture_attr_es_avg_ch_dch_per_unit": true,
+  "esso_capture_attr_es_soh_per_unit_cumul": true,
+  "esso_capture_attr_es_e_rated_per_unit": true,
+  "harness_fn_run_admm_arm": true,
+  "harness_fn_write_boyd_terminal_s35ref": true,
+  "harness_fn_s38_pf_capture_hooks": true,
+  "harness_fn_s39_exempt_until_capture_hooks": true,
+  "harness_fn__s35ref_terminal_floor_and_efc": true,
+  "harness_fn__derive_stopped_by_from_trajectory": true,
+  "harness_fn__identify_soh_floor_rows": true,
+  "evaluator_fn__certification_from_trajectory": true,
+  "evaluator_fn__first_pass_cycle": true,
+  "evaluator_fn__terminal_ratios": true,
+  "component_levels_recourse_key_interface_settlement_total": true,
+  "run_admm_arm_accepts_investment_map": true,
+  "run_admm_arm_post_run_hook_gets_state": true,
+  "production_state_has_peak_rss": true
+ },
+ "convergence_depth_tail_checklist_asserted_before_run": {
+  "checks": {
+   "production_default_tail_off": true,
+   "production_tail_helper_present": true,
+   "production_both_returns_carry_the_records": true,
+   "production_both_returns_carry_the_tail_state": true,
+   "production_records_drained_at_initialisation": true,
+   "production_records_drained_every_cycle": true,
+   "network_attempt_appends_a_record_after_the_solve": true,
+   "run_admm_arm_post_run_hook_gets_state": true
+  },
+  "declared": {
+   "enabled": true,
+   "compl_inf_tol": 1e-06
+  },
+  "tail_enabled_for_this_run": true,
+  "compl_inf_tol_tail": 1e-06,
+  "source": "campaign spec configuration.convergence_depth_tail",
+  "production_default": {
+   "enabled": false,
+   "compl_inf_tol": 1e-06
+  },
+  "persisted_files": [
+   "network_ipopt_solve_records.jsonl",
+   "convergence_depth_tail_state.json"
+  ]
+ },
+ "convergence_depth_tail_applied_in_child": {
+  "declared": {
+   "enabled": true,
+   "compl_inf_tol": 1e-06
+  },
+  "source": "campaign spec configuration.convergence_depth_tail",
+  "before": {
+   "enabled": false,
+   "compl_inf_tol": 1e-06
+  },
+  "after": {
+   "enabled": true,
+   "compl_inf_tol": 1e-06
+  },
+  "enabled_in_force": true,
+  "expected_enabled": true,
+  "dict_in_force_equals_declaration": true,
+  "ok": true
+ },
+ "convergence_depth_tail_state_check": {
+  "expected_enabled": true,
+  "enabled_in_state": true,
+  "expected_compl_inf_tol_tail": 1e-06,
+  "compl_inf_tol_tail_in_state": 1e-06,
+  "match": true,
+  "n_cycles_recorded": 320,
+  "cycles_tail_active": [
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146,
+   147,
+   148,
+   149,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   162,
+   163,
+   164,
+   165,
+   166,
+   167,
+   168,
+   169,
+   170,
+   171,
+   172,
+   173,
+   174,
+   175,
+   176,
+   177,
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   191,
+   192,
+   193,
+   194,
+   195,
+   196,
+   197,
+   198,
+   199,
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225,
+   226,
+   227,
+   228,
+   229,
+   230,
+   231,
+   232,
+   233,
+   234,
+   235,
+   236,
+   237,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265,
+   266,
+   267,
+   268,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289,
+   290,
+   291,
+   292,
+   293,
+   294,
+   295,
+   296,
+   297,
+   298,
+   299,
+   300,
+   301,
+   302,
+   303,
+   304,
+   305,
+   306,
+   307,
+   308,
+   309,
+   310,
+   311,
+   312,
+   313,
+   314,
+   315,
+   316,
+   317,
+   318,
+   319,
+   320
+  ],
+  "n_cycles_acted": 1,
+  "restore_at_exit_acted": true
+ },
+ "convergence_depth_capture": {
+  "status": "written",
+  "network_ipopt_solve_records_path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/network_ipopt_solve_records.jsonl",
+  "network_ipopt_solve_records_sha256": "763ac57ced74fe5d209fe55bd9a53e73f4790089c672b1807a663d7e8fadc46e",
+  "state_carried_records": true,
+  "n_records": 2568,
+  "records_per_round": {
+   "0": 8,
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 8,
+   "5": 8,
+   "6": 8,
+   "7": 8,
+   "8": 8,
+   "9": 8,
+   "10": 8,
+   "11": 8,
+   "12": 8,
+   "13": 8,
+   "14": 8,
+   "15": 8,
+   "16": 8,
+   "17": 8,
+   "18": 8,
+   "19": 8,
+   "20": 8,
+   "21": 8,
+   "22": 8,
+   "23": 8,
+   "24": 8,
+   "25": 8,
+   "26": 8,
+   "27": 8,
+   "28": 8,
+   "29": 8,
+   "30": 8,
+   "31": 8,
+   "32": 8,
+   "33": 8,
+   "34": 8,
+   "35": 8,
+   "36": 8,
+   "37": 8,
+   "38": 8,
+   "39": 8,
+   "40": 8,
+   "41": 8,
+   "42": 8,
+   "43": 8,
+   "44": 8,
+   "45": 8,
+   "46": 8,
+   "47": 8,
+   "48": 8,
+   "49": 8,
+   "50": 8,
+   "51": 8,
+   "52": 8,
+   "53": 8,
+   "54": 8,
+   "55": 8,
+   "56": 8,
+   "57": 8,
+   "58": 8,
+   "59": 8,
+   "60": 8,
+   "61": 8,
+   "62": 8,
+   "63": 8,
+   "64": 8,
+   "65": 8,
+   "66": 8,
+   "67": 8,
+   "68": 8,
+   "69": 8,
+   "70": 8,
+   "71": 8,
+   "72": 8,
+   "73": 8,
+   "74": 8,
+   "75": 8,
+   "76": 8,
+   "77": 8,
+   "78": 8,
+   "79": 8,
+   "80": 8,
+   "81": 8,
+   "82": 8,
+   "83": 8,
+   "84": 8,
+   "85": 8,
+   "86": 8,
+   "87": 8,
+   "88": 8,
+   "89": 8,
+   "90": 8,
+   "91": 8,
+   "92": 8,
+   "93": 8,
+   "94": 8,
+   "95": 8,
+   "96": 8,
+   "97": 8,
+   "98": 8,
+   "99": 8,
+   "100": 8,
+   "101": 8,
+   "102": 8,
+   "103": 8,
+   "104": 8,
+   "105": 8,
+   "106": 8,
+   "107": 8,
+   "108": 8,
+   "109": 8,
+   "110": 8,
+   "111": 8,
+   "112": 8,
+   "113": 8,
+   "114": 8,
+   "115": 8,
+   "116": 8,
+   "117": 8,
+   "118": 8,
+   "119": 8,
+   "120": 8,
+   "121": 8,
+   "122": 8,
+   "123": 8,
+   "124": 8,
+   "125": 8,
+   "126": 8,
+   "127": 8,
+   "128": 8,
+   "129": 8,
+   "130": 8,
+   "131": 8,
+   "132": 8,
+   "133": 8,
+   "134": 8,
+   "135": 8,
+   "136": 8,
+   "137": 8,
+   "138": 8,
+   "139": 8,
+   "140": 8,
+   "141": 8,
+   "142": 8,
+   "143": 8,
+   "144": 8,
+   "145": 8,
+   "146": 8,
+   "147": 8,
+   "148": 8,
+   "149": 8,
+   "150": 8,
+   "151": 8,
+   "152": 8,
+   "153": 8,
+   "154": 8,
+   "155": 8,
+   "156": 8,
+   "157": 8,
+   "158": 8,
+   "159": 8,
+   "160": 8,
+   "161": 8,
+   "162": 8,
+   "163": 8,
+   "164": 8,
+   "165": 8,
+   "166": 8,
+   "167": 8,
+   "168": 8,
+   "169": 8,
+   "170": 8,
+   "171": 8,
+   "172": 8,
+   "173": 8,
+   "174": 8,
+   "175": 8,
+   "176": 8,
+   "177": 8,
+   "178": 8,
+   "179": 8,
+   "180": 8,
+   "181": 8,
+   "182": 8,
+   "183": 8,
+   "184": 8,
+   "185": 8,
+   "186": 8,
+   "187": 8,
+   "188": 8,
+   "189": 8,
+   "190": 8,
+   "191": 8,
+   "192": 8,
+   "193": 8,
+   "194": 8,
+   "195": 8,
+   "196": 8,
+   "197": 8,
+   "198": 8,
+   "199": 8,
+   "200": 8,
+   "201": 8,
+   "202": 8,
+   "203": 8,
+   "204": 8,
+   "205": 8,
+   "206": 8,
+   "207": 8,
+   "208": 8,
+   "209": 8,
+   "210": 8,
+   "211": 8,
+   "212": 8,
+   "213": 8,
+   "214": 8,
+   "215": 8,
+   "216": 8,
+   "217": 8,
+   "218": 8,
+   "219": 8,
+   "220": 8,
+   "221": 8,
+   "222": 8,
+   "223": 8,
+   "224": 8,
+   "225": 8,
+   "226": 8,
+   "227": 8,
+   "228": 8,
+   "229": 8,
+   "230": 8,
+   "231": 8,
+   "232": 8,
+   "233": 8,
+   "234": 8,
+   "235": 8,
+   "236": 8,
+   "237": 8,
+   "238": 8,
+   "239": 8,
+   "240": 8,
+   "241": 8,
+   "242": 8,
+   "243": 8,
+   "244": 8,
+   "245": 8,
+   "246": 8,
+   "247": 8,
+   "248": 8,
+   "249": 8,
+   "250": 8,
+   "251": 8,
+   "252": 8,
+   "253": 8,
+   "254": 8,
+   "255": 8,
+   "256": 8,
+   "257": 8,
+   "258": 8,
+   "259": 8,
+   "260": 8,
+   "261": 8,
+   "262": 8,
+   "263": 8,
+   "264": 8,
+   "265": 8,
+   "266": 8,
+   "267": 8,
+   "268": 8,
+   "269": 8,
+   "270": 8,
+   "271": 8,
+   "272": 8,
+   "273": 8,
+   "274": 8,
+   "275": 8,
+   "276": 8,
+   "277": 8,
+   "278": 8,
+   "279": 8,
+   "280": 8,
+   "281": 8,
+   "282": 8,
+   "283": 8,
+   "284": 8,
+   "285": 8,
+   "286": 8,
+   "287": 8,
+   "288": 8,
+   "289": 8,
+   "290": 8,
+   "291": 8,
+   "292": 8,
+   "293": 8,
+   "294": 8,
+   "295": 8,
+   "296": 8,
+   "297": 8,
+   "298": 8,
+   "299": 8,
+   "300": 8,
+   "301": 8,
+   "302": 8,
+   "303": 8,
+   "304": 8,
+   "305": 8,
+   "306": 8,
+   "307": 8,
+   "308": 8,
+   "309": 8,
+   "310": 8,
+   "311": 8,
+   "312": 8,
+   "313": 8,
+   "314": 8,
+   "315": 8,
+   "316": 8,
+   "317": 8,
+   "318": 8,
+   "319": 8,
+   "320": 8
+  },
+  "floor_status_tally": {
+   "DSO|above": 1332,
+   "DSO|at": 594,
+   "TSO|above": 562,
+   "TSO|at": 80
+  },
+  "exit_tally": {
+   "Optimal Solution Found.": 2568
+  },
+  "n_parse_problems": 0,
+  "stale_network_ipopt_solve_records_discarded": 0,
+  "convergence_depth_tail_state_path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/convergence_depth_tail_state.json",
+  "convergence_depth_tail_state_sha256": "f9ca17a901500c1811823f74836b6f52e808d4ad70b74329ee9abba37576c5d5",
+  "state_carried_tail_state": true
+ },
+ "convergence_depth_per_round_append": {
+  "records_append_path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/network_ipopt_solve_records_append.jsonl",
+  "records_append_sha256": "763ac57ced74fe5d209fe55bd9a53e73f4790089c672b1807a663d7e8fadc46e",
+  "end_of_run_records_sha256": "763ac57ced74fe5d209fe55bd9a53e73f4790089c672b1807a663d7e8fadc46e",
+  "n_records_appended": 2568,
+  "rounds_appended": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146,
+   147,
+   148,
+   149,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   162,
+   163,
+   164,
+   165,
+   166,
+   167,
+   168,
+   169,
+   170,
+   171,
+   172,
+   173,
+   174,
+   175,
+   176,
+   177,
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   191,
+   192,
+   193,
+   194,
+   195,
+   196,
+   197,
+   198,
+   199,
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225,
+   226,
+   227,
+   228,
+   229,
+   230,
+   231,
+   232,
+   233,
+   234,
+   235,
+   236,
+   237,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265,
+   266,
+   267,
+   268,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289,
+   290,
+   291,
+   292,
+   293,
+   294,
+   295,
+   296,
+   297,
+   298,
+   299,
+   300,
+   301,
+   302,
+   303,
+   304,
+   305,
+   306,
+   307,
+   308,
+   309,
+   310,
+   311,
+   312,
+   313,
+   314,
+   315,
+   316,
+   317,
+   318,
+   319,
+   320
+  ],
+  "events_path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/convergence_depth_append_events.jsonl",
+  "records_append_byte_identical_to_end_of_run_file": true,
+  "tail_state_rebuilt_from_events_equals_returned_state": true,
+  "write_errors": [],
+  "ok": true
+ },
+ "eval_key": "917aa06e2a2e1b5574004b2be26037d1274973541a2bd34bac888e7f7f4f5e13",
+ "evaluation_overrides_effective": {},
+ "post_certification_capture_checklist_asserted_before_run": null,
+ "post_certification": null,
+ "post_certification_path": null,
+ "aa_per_cycle": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/aa_per_cycle.jsonl",
+  "n_rows": 320,
+  "action_counts": {
+   "null": 320
+  },
+  "n_accepted": 0,
+  "n_rejected": 0,
+  "rejections_with_memory_retained": [],
+  "first_accept_cycle": null,
+  "first_reject_cycle": null
+ },
+ "configuration_checks_in_child": {
+  "rho_v_matches_D": true,
+  "rho_pf_matches_D": true,
+  "rho_ess_matches_D": true,
+  "tau_is_0": true,
+  "gamma_policy_tied_to_rho": true,
+  "balancing_exempt_until_matches_D": true,
+  "balancing_exempt_channels_empty": true,
+  "freeze_after_unchanged_cycles_is_10": true,
+  "freeze_backstop_cycle_is_200": true,
+  "minimum_consecutive_converged_cycles_matches_spec": true,
+  "shared_ess_initialization_is_standalone": true,
+  "num_max_iters_is_spec_cap": true,
+  "anderson_acceleration_case_file_matches_declaration": true,
+  "anderson_acceleration_case_file_memory_regularization_frozen": true,
+  "persistent_workers_off": true,
+  "parallel_execution_off": true
+ },
+ "overrides_applied_in_child": {},
+ "anderson_acceleration_effective_in_child": {
+  "enabled": true,
+  "memory": 5,
+  "regularization": 1e-10,
+  "reject_policy": "keep_memory"
+ },
+ "case_file_sha256_in_child": "dbfdb2a07d12bfedab5e66bf94b3df98e5ab0305616652b4083266476972006b",
+ "thread_caps_seen_by_child": {
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "VECLIB_MAXIMUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1"
+ },
+ "PYTHONHASHSEED_in_child": null,
+ "nlp_solver_path_in_child": "/usr/local/bin/ipopt",
+ "campaign_lock_seen_by_child": {
+  "pid": 41406,
+  "campaign_id": "s56s4calib_v5_calib_B",
+  "campaign_spec_sha256": "68048c2ce63c8147d41167b19cd809e7ee1d341f2e72217c48d9306e8c474ca1",
+  "started_utc": "2026-11-29T23:37:48.041092+00:00"
+ },
+ "child_pid": 41442,
+ "parent_pid": 41406,
+ "report_path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/g_s39_D.json",
+ "per_cycle_record_path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/per_cycle_record.jsonl",
+ "interface_dual_capture_checklist_asserted_before_run": {
+  "boyd_metrics_call_once_in_run_source": true,
+  "boyd_metrics_call_inside_the_cycle_loop": true,
+  "boyd_metrics_call_before_the_aa_step": true,
+  "boyd_metrics_signature": true,
+  "dual_leaf_is_p_q_period_lists": true,
+  "dual_update_scaled_by_rating_and_s_base": true,
+  "wrapped_names_exist": true,
+  "writer_is_gate_result_io": true
+ },
+ "interface_dual_capture": {
+  "schema": "interface_dual_capture_v1",
+  "file": "interface_duals_per_cycle.jsonl",
+  "boyd_calls_captured": 320,
+  "cycle_lines_written": 320,
+  "header_written": true,
+  "n_blocks": 6,
+  "n_periods": 24,
+  "bytes_written": 61725893,
+  "bytes_per_cycle_line_max": 193433,
+  "errors": [],
+  "ok": true
+ },
+ "ess_ageing_baseline": {
+  "calendar_life_years": 15,
+  "calendar_retention_per_year": 0.985,
+  "cycle_life_nominal": 10000,
+  "depth_of_discharge_nominal": 0.8,
+  "minimum_soh": 0.7,
+  "calibration": {
+   "status": "ACTIVE",
+   "cycles_n": 10000,
+   "reference_dod_d": 0.8,
+   "eol_retention_r": 0.8
+  }
+ },
+ "ess_ageing_baseline_label": "BASELINE (C2 + phi_cal 0.985 + soh_min 0.70)",
+ "ess_params_sha256_in_child": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706",
+ "ess_ageing_verified_pre_run": {
+  "declared": {
+   "calendar_life_years": 15,
+   "calendar_retention_per_year": 0.985,
+   "cycle_life_nominal": 10000,
+   "depth_of_discharge_nominal": 0.8,
+   "minimum_soh": 0.7,
+   "calibration": {
+    "status": "ACTIVE",
+    "cycles_n": 10000,
+    "reference_dod_d": 0.8,
+    "eol_retention_r": 0.8
+   }
+  },
+  "loaded": {
+   "calendar_life_years": 15,
+   "cycle_life_nominal": 10000,
+   "depth_of_discharge_nominal": 0.8,
+   "minimum_soh": 0.7,
+   "calendar_retention_per_year": 0.985,
+   "calibration": {
+    "status": "ACTIVE",
+    "cycles_n": 10000,
+    "reference_dod_d": 0.8,
+    "eol_retention_r": 0.8
+   }
+  },
+  "file_used_by_production": "data/SRP1/SharedESS/SRP1_ESS_Params.json",
+  "file_sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706",
+  "pin": {
+   "last_commit": "2466401d429eeb43a680b36e32947878372c3cbf",
+   "path": "data/SRP1/SharedESS/SRP1_ESS_Params.json",
+   "sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706"
+  },
+  "k_production": 35851.3609417964,
+  "per_ess": [
+   {
+    "year": "2025",
+    "bus": 5,
+    "soh_min": 0.7,
+    "phi_cal": 0.985,
+    "cl_eff": 35851.3609417964
+   },
+   {
+    "year": "2025",
+    "bus": 7,
+    "soh_min": 0.7,
+    "phi_cal": 0.985,
+    "cl_eff": 35851.3609417964
+   },
+   {
+    "year": "2025",
+    "bus": 9,
+    "soh_min": 0.7,
+    "phi_cal": 0.985,
+    "cl_eff": 35851.3609417964
+   },
+   {
+    "year": "2035",
+    "bus": 5,
+    "soh_min": 0.7,
+    "phi_cal": 0.985,
+    "cl_eff": 35851.3609417964
+   },
+   {
+    "year": "2035",
+    "bus": 7,
+    "soh_min": 0.7,
+    "phi_cal": 0.985,
+    "cl_eff": 35851.3609417964
+   },
+   {
+    "year": "2035",
+    "bus": 9,
+    "soh_min": 0.7,
+    "phi_cal": 0.985,
+    "cl_eff": 35851.3609417964
+   }
+  ],
+  "checks": {
+   "pin_path_is_ess_params_file": true,
+   "file_used_by_production_is_pinned_file": true,
+   "file_sha256_equals_pin": true,
+   "loaded_equals_declaration_types_included": true,
+   "every_ess_soh_min_is_declared": true,
+   "every_ess_phi_cal_is_declared": true,
+   "every_ess_cl_eff_is_production_k": true
+  },
+  "readback_pre_run": {
+   "expected": {
+    "k": 35851.3609417964,
+    "k_formula": "cycles_n * reference_dod_d / (-ln eol_retention_r) = 10000 * 0.8 / (-ln 0.8)",
+    "phi_cal_in_model": 0.985,
+    "floor_row_lower": 0.7,
+    "available_energy_soh_point": "end",
+    "ageing_enabled": true,
+    "d_row_form": "D * 2kE == 365 n avg"
+   },
+   "per_node": {
+    "5": {
+     "readback": {
+      "y_inv": 0,
+      "y0": 0,
+      "y1_available_row": 1,
+      "n_years_data": 5,
+      "d_row_form": "D * 2kE == 365 n avg",
+      "k": 35851.3609417964,
+      "n_years_from_d_row": 5.0,
+      "phi_cal_in_model": 0.985,
+      "soh_row_exp_form_ok": true,
+      "available_energy_soh_point": "end",
+      "available_row_probe": {
+       "soh_end": 0.9,
+       "soh_prev": 0.95,
+       "D": 0.2,
+       "X": 0.9,
+       "X_end": 0.9,
+       "X_mid_closed_form": 0.8277224476758176
+      },
+      "floor_row_lower": 0.7
+     },
+     "checks": {
+      "k": true,
+      "n_years_from_d_row_equals_data": true,
+      "phi_cal_in_model": true,
+      "d_row_form": true,
+      "available_energy_soh_point": true,
+      "soh_row_exp_form": true,
+      "floor_row_lower": true
+     }
+    },
+    "7": {
+     "readback": {
+      "y_inv": 0,
+      "y0": 0,
+      "y1_available_row": 1,
+      "n_years_data": 5,
+      "d_row_form": "D * 2kE == 365 n avg",
+      "k": 35851.3609417964,
+      "n_years_from_d_row": 5.0,
+      "phi_cal_in_model": 0.985,
+      "soh_row_exp_form_ok": true,
+      "available_energy_soh_point": "end",
+      "available_row_probe": {
+       "soh_end": 0.9,
+       "soh_prev": 0.95,
+       "D": 0.2,
+       "X": 0.9,
+       "X_end": 0.9,
+       "X_mid_closed_form": 0.8277224476758176
+      },
+      "floor_row_lower": 0.7
+     },
+     "checks": {
+      "k": true,
+      "n_years_from_d_row_equals_data": true,
+      "phi_cal_in_model": true,
+      "d_row_form": true,
+      "available_energy_soh_point": true,
+      "soh_row_exp_form": true,
+      "floor_row_lower": true
+     }
+    },
+    "9": {
+     "readback": {
+      "y_inv": 0,
+      "y0": 0,
+      "y1_available_row": 1,
+      "n_years_data": 5,
+      "d_row_form": "D * 2kE == 365 n avg",
+      "k": 35851.3609417964,
+      "n_years_from_d_row": 5.0,
+      "phi_cal_in_model": 0.985,
+      "soh_row_exp_form_ok": true,
+      "available_energy_soh_point": "end",
+      "available_row_probe": {
+       "soh_end": 0.9,
+       "soh_prev": 0.95,
+       "D": 0.2,
+       "X": 0.9,
+       "X_end": 0.9,
+       "X_mid_closed_form": 0.8277224476758176
+      },
+      "floor_row_lower": 0.7
+     },
+     "checks": {
+      "k": true,
+      "n_years_from_d_row_equals_data": true,
+      "phi_cal_in_model": true,
+      "d_row_form": true,
+      "available_energy_soh_point": true,
+      "soh_row_exp_form": true,
+      "floor_row_lower": true
+     }
+    }
+   },
+   "all_match": true,
+   "method": "numerical read-back from the built rows (model_variant_readback) against the declaration's closed forms; on probe models"
+  },
+  "floor_rows_identical_to_precheck": true
+ },
+ "ess_ageing_readback_terminal": {
+  "expected": {
+   "k": 35851.3609417964,
+   "k_formula": "cycles_n * reference_dod_d / (-ln eol_retention_r) = 10000 * 0.8 / (-ln 0.8)",
+   "phi_cal_in_model": 0.985,
+   "floor_row_lower": 0.7,
+   "available_energy_soh_point": "end",
+   "ageing_enabled": true,
+   "d_row_form": "D * 2kE == 365 n avg"
+  },
+  "per_node": {
+   "5": {
+    "readback": {
+     "y_inv": 0,
+     "y0": 0,
+     "y1_available_row": 1,
+     "n_years_data": 5,
+     "d_row_form": "D * 2kE == 365 n avg",
+     "k": 35851.3609417964,
+     "n_years_from_d_row": 5.0,
+     "phi_cal_in_model": 0.985,
+     "soh_row_exp_form_ok": true,
+     "available_energy_soh_point": "end",
+     "available_row_probe": {
+      "soh_end": 0.9,
+      "soh_prev": 0.95,
+      "D": 0.2,
+      "X": 0.9,
+      "X_end": 0.9,
+      "X_mid_closed_form": 0.8277224476758176
+     },
+     "floor_row_lower": 0.7
+    },
+    "checks": {
+     "k": true,
+     "n_years_from_d_row_equals_data": true,
+     "phi_cal_in_model": true,
+     "d_row_form": true,
+     "available_energy_soh_point": true,
+     "soh_row_exp_form": true,
+     "floor_row_lower": true
+    }
+   },
+   "7": {
+    "readback": {
+     "y_inv": 0,
+     "y0": 0,
+     "y1_available_row": 1,
+     "n_years_data": 5,
+     "d_row_form": "D * 2kE == 365 n avg",
+     "k": 35851.3609417964,
+     "n_years_from_d_row": 5.0,
+     "phi_cal_in_model": 0.985,
+     "soh_row_exp_form_ok": true,
+     "available_energy_soh_point": "end",
+     "available_row_probe": {
+      "soh_end": 0.9,
+      "soh_prev": 0.95,
+      "D": 0.2,
+      "X": 0.9,
+      "X_end": 0.9,
+      "X_mid_closed_form": 0.8277224476758176
+     },
+     "floor_row_lower": 0.7
+    },
+    "checks": {
+     "k": true,
+     "n_years_from_d_row_equals_data": true,
+     "phi_cal_in_model": true,
+     "d_row_form": true,
+     "available_energy_soh_point": true,
+     "soh_row_exp_form": true,
+     "floor_row_lower": true
+    }
+   },
+   "9": {
+    "readback": {
+     "y_inv": 0,
+     "y0": 0,
+     "y1_available_row": 1,
+     "n_years_data": 5,
+     "d_row_form": "D * 2kE == 365 n avg",
+     "k": 35851.3609417964,
+     "n_years_from_d_row": 5.0,
+     "phi_cal_in_model": 0.985,
+     "soh_row_exp_form_ok": true,
+     "available_energy_soh_point": "end",
+     "available_row_probe": {
+      "soh_end": 0.9,
+      "soh_prev": 0.95,
+      "D": 0.2,
+      "X": 0.9,
+      "X_end": 0.9,
+      "X_mid_closed_form": 0.8277224476758176
+     },
+     "floor_row_lower": 0.7
+    },
+    "checks": {
+     "k": true,
+     "n_years_from_d_row_equals_data": true,
+     "phi_cal_in_model": true,
+     "d_row_form": true,
+     "available_energy_soh_point": true,
+     "soh_row_exp_form": true,
+     "floor_row_lower": true
+    }
+   }
+  },
+  "all_match": true,
+  "method": "numerical read-back from the built rows (model_variant_readback) against the declaration's closed forms; on clones of the given models"
+ },
+ "ageing_trajectory_terminal": {
+  "available_energy_soh_point": "end",
+  "ageing_enabled": true,
+  "nodes": {
+   "5": {
+    "cells": [],
+    "salvage_value": -2.675697003566632e-35
+   },
+   "7": {
+    "cells": [],
+    "salvage_value": -2.675697003566632e-35
+   },
+   "9": {
+    "cells": [],
+    "salvage_value": -2.675697003566632e-35
+   }
+  }
+ },
+ "derived_instance": {
+  "case_path": "data/SRP1/Results/P515S56/step4_instances_v2/SRP1__s56_step4_2025_2035_Summer.json",
+  "case_sha256": "b1cd5440e70fb8cde8694b12f9e897037dcb072c4551fe97753e3785a1b6a00c",
+  "changes_vs_source": [
+   {
+    "from": {
+     "2025": 5,
+     "2030": 5,
+     "2035": 5
+    },
+    "key": "Years",
+    "to": {
+     "2025": 5,
+     "2035": 5
+    }
+   },
+   {
+    "from": {
+     "Autumn": 91,
+     "Spring": 92,
+     "Summer": 91,
+     "Winter": 91
+    },
+    "key": "Days",
+    "to": {
+     "Summer": 91
+    }
+   }
+  ],
+  "instance_label": "s56_step4_2025_2035_Summer",
+  "scenario_checksum": "ade7456c3d110e4cbc9aec7f701feb431854bd03ec1dc8f37601fc164721ed1a",
+  "source_case_path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+  "source_case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+ },
+ "derived_instance_installed_in_child": {
+  "case_path": "data/SRP1/Results/P515S56/step4_instances_v2/SRP1__s56_step4_2025_2035_Summer.json",
+  "case_sha256_in_child": "b1cd5440e70fb8cde8694b12f9e897037dcb072c4551fe97753e3785a1b6a00c",
+  "scenario_checksum_in_child": "ade7456c3d110e4cbc9aec7f701feb431854bd03ec1dc8f37601fc164721ed1a",
+  "instance_label": "s56_step4_2025_2035_Summer",
+  "checksum_matches_srp1_canonical": false,
+  "planning_dimensions": {
+   "years": {
+    "2025": 5,
+    "2035": 5
+   },
+   "days": {
+    "Summer": 91
+   },
+   "num_instants": 24,
+   "random_seed": 2026,
+   "num_market_scenarios": 3,
+   "num_operation_scenarios": {
+    "case9": 3,
+    "case33_1": 3,
+    "case33_2": 3,
+    "case33_3": 3
+   },
+   "active_distribution_network_nodes": [
+    5,
+    7,
+    9
+   ],
+   "scenario_metadata": {
+    "random_seed": 2026,
+    "deterministic_scenarios": true,
+    "market_scenario_checksum": "364ba1c0b2ebe191424f4e0600b8e00bd5cb957d3395ee367c4a5d3066cc3885",
+    "operational_scenario_checksum": "c7562e5335c6586add7c0d1ab7d98f1140f1fbe046638b5bf9da49a19b0a7bbb",
+    "combined_scenario_checksum": "ade7456c3d110e4cbc9aec7f701feb431854bd03ec1dc8f37601fc164721ed1a"
+   }
+  },
+  "expected_block_counts": {
+   "tso_blocks": 2,
+   "dso_blocks": 6,
+   "network_blocks": 8,
+   "esso_models": 3,
+   "solves_per_cycle": 11
+  },
+  "planning_read_dir": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/planning_read",
+  "read_wall_s": 7.216624021530151,
+  "reader": "p515_s44_scale_measurement.read_planning_from_derived_case (production SharedResourcesPlanning)"
+ },
+ "derived_instance_checks_in_child": {
+  "planning_scenario_checksum_equals_declaration": true,
+  "planning_has_more_than_one_scenario_combination": true
+ },
+ "interface_deviation_premium_applied_in_child": null,
+ "multiscenario_terminal": {
+  "status": "written",
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/multiscenario_terminal.json",
+  "sha256": "2710bfd84e3533dd461e5dfbbe446e2f72fcd93758fe906e1505052919c36270",
+  "runtime_s": 1.8864250183105469,
+  "sigma_calibration": {
+   "sigma_fixed": 93635360.0,
+   "sigma_computed": 52818015.69522395,
+   "ratio_computed_over_fixed": 0.5640819418564093,
+   "assert_factor": 3.0,
+   "band": [
+    0.3333333333333333,
+    3.0
+   ],
+   "ratio_over_lower_edge": 1.6922458255692279,
+   "upper_edge_over_ratio": 5.318376245349953,
+   "within_band": true,
+   "objective_scale_source": "case_file",
+   "definition": "sigma_computed = max over TSO/DSO blocks of |w_b * f_b| at the initialization solve (shared_resources_planning._compute_common_admm_objective_scale); the resolver raises unless 1/F <= sigma_computed/sigma_fixed <= F"
+  },
+  "objective_convention": "per-scenario obj = production base SMOPF objective per scenario (no settlement, no row 18, no voltage pin); per-scenario TN-DN coupling wired: Q per block = sum_s omega_s obj_s + (settlement - settlement) + row 18 charge, i.e. the COMPLETE settlement excluded = the primary gross_operational_cost convention in this mode (_get_operational_recourse_block_components / weight); today's form (contracted part excluded) is recourse_components.gross_operational_cost_contracted_excluded",
+  "dispersion_convention": "d_{s,t} = p_int_{s,t} - pbar_t (the DSO block's own committed schedule); block-local, probability-weighted; *_sum_over_blocks = summed over the DSO's (year, day) blocks UNWEIGHTED (MWh per representative day summed, the W44 convention); *_weighted = weighted by _get_admm_block_weight (the Q weighting)",
+  "alpha_in_force": 0.0,
+  "floor_in_force": null,
+  "n_blocks": 8,
+  "n_dso_blocks_row18_wired": 0,
+  "per_dso": {
+   "5": {
+    "rms_mw_max_over_blocks": 10.165643228148616,
+    "max_abs_mw": 28.100515950077437,
+    "rms_mvar_max_over_blocks": 0.2520946745112828,
+    "rms_share_of_mean_flow_max_over_blocks": 0.24967255117074919,
+    "E_abs_d_p_mwh_sum_over_blocks": 232.21145088388175,
+    "E_abs_d_p_mwh_weighted": 99925.58235567552,
+    "sum_omega_d2_p_mw2h_sum_over_blocks": 2883.184118641608,
+    "sum_omega_d2_p_mw2h_weighted": 1278905.5614313532,
+    "E_abs_d_q_mvarh_sum_over_blocks": 7.555390168781731,
+    "row18_charge_sum_over_blocks": 0.0,
+    "row18_charge_weighted": 0.0,
+    "argmax_rms_block": "2025|Summer",
+    "n_blocks": 2
+   },
+   "7": {
+    "rms_mw_max_over_blocks": 11.666858990257822,
+    "max_abs_mw": 35.38877266226438,
+    "rms_mvar_max_over_blocks": 0.34420386850391815,
+    "rms_share_of_mean_flow_max_over_blocks": 0.2900758234287698,
+    "E_abs_d_p_mwh_sum_over_blocks": 267.1120186667928,
+    "E_abs_d_p_mwh_weighted": 115701.04775161589,
+    "sum_omega_d2_p_mw2h_sum_over_blocks": 3959.1307106318673,
+    "sum_omega_d2_p_mw2h_weighted": 1744810.2111091216,
+    "E_abs_d_q_mvarh_sum_over_blocks": 9.910256581997997,
+    "row18_charge_sum_over_blocks": 0.0,
+    "row18_charge_weighted": 0.0,
+    "argmax_rms_block": "2025|Summer",
+    "n_blocks": 2
+   },
+   "9": {
+    "rms_mw_max_over_blocks": 11.385888140027072,
+    "max_abs_mw": 32.30588701201008,
+    "rms_mvar_max_over_blocks": 0.19652553531728909,
+    "rms_share_of_mean_flow_max_over_blocks": 0.3788293934389748,
+    "E_abs_d_p_mwh_sum_over_blocks": 258.96453862602567,
+    "E_abs_d_p_mwh_weighted": 111660.48515279095,
+    "sum_omega_d2_p_mw2h_sum_over_blocks": 3571.1551180906613,
+    "sum_omega_d2_p_mw2h_weighted": 1587288.1819925245,
+    "E_abs_d_q_mvarh_sum_over_blocks": 6.943538739179401,
+    "row18_charge_sum_over_blocks": 0.0,
+    "row18_charge_weighted": 0.0,
+    "argmax_rms_block": "2025|Summer",
+    "n_blocks": 2
+   }
+  },
+  "all_dso": {
+   "E_abs_d_p_mwh_sum_over_blocks": 758.2880081767003,
+   "E_abs_d_p_mwh_weighted": 327287.11526008236,
+   "sum_omega_d2_p_mw2h_sum_over_blocks": 10413.469947364136,
+   "sum_omega_d2_p_mw2h_weighted": 4611003.954533,
+   "E_abs_d_q_mvarh_sum_over_blocks": 24.40918548995913,
+   "row18_charge_sum_over_blocks": 0.0,
+   "row18_charge_weighted": 0.0,
+   "rms_mw_max_over_all_dso_blocks": 11.666858990257822,
+   "max_abs_mw_over_all_dso_blocks": 35.38877266226438
+  },
+  "settlement_identity": {
+   "definition": "Addendum 38 (C): residual := T_TSO + sum_DSO T_DSO (interface_settlement_total) == the price-deviation covariance (interface_settlement_deviation_total) + the leftover priced interface consensus residual (interface_settlement_identity_residual = the contracted parts, which cancel at consensus); the covariance is also recomputed here from the models",
+   "residual_interface_settlement_total": -64.71002408862114,
+   "covariance_interface_settlement_deviation_total": -0.12070734275039285,
+   "covariance_recomputed_weighted_total": -0.12070732233405579,
+   "covariance_recomputed_vs_production_rel_diff": 3.1550501414492257e-10,
+   "leftover_identity_residual": -64.58931674587075,
+   "contracted_total": -64.58931675553322,
+   "tso_deviation_part": 1036812.056633553,
+   "dso_deviation_part": {
+    "5": -315379.27783180965,
+    "7": -366840.1557193663,
+    "9": -354592.74378971977
+   }
+  },
+  "identity_worst_rel_diffs": {
+   "settlement_split_rel": 0.0,
+   "covariance_vs_deviation_rel": 1.283028878372207e-15,
+   "per_scenario_settlement_rel": 1.2619695931246034e-15,
+   "per_scenario_row18_rel": 0.0,
+   "per_scenario_q_reconciliation_rel": 4.318472999338984e-16,
+   "dispersion_identity_rel": 7.307942385728945e-16
+  },
+  "identity_rel_tol": 1e-09,
+  "checks": {
+   "settlement_split_rel": true,
+   "covariance_vs_deviation_rel": true,
+   "per_scenario_settlement_rel": true,
+   "per_scenario_row18_rel": true,
+   "per_scenario_q_reconciliation_rel": true,
+   "dispersion_identity_rel": true,
+   "covariance_recomputed_vs_production": true,
+   "row18_readback_all_blocks": true
+  },
+  "all_checks_pass": true,
+  "recourse_components": {
+   "gross_operational_cost": 141596848.1006588,
+   "net_operational_recourse": 141596848.1006588,
+   "terminal_salvage_value": -8.027091010699896e-35,
+   "voltage_pin_total": 0.0,
+   "detector_penalty_total": -2156.5100931510456,
+   "q_convention": "settlement_excluded_in_full",
+   "gross_operational_cost_contracted_excluded": 141596847.97995147,
+   "net_operational_recourse_contracted_excluded": 141596847.97995147,
+   "gross_operational_cost_settlement_excluded_in_full": 141596848.1006588,
+   "net_operational_recourse_settlement_excluded_in_full": 141596848.1006588,
+   "interface_settlement_total": -64.71002408862114,
+   "interface_settlement_deviation_total": -0.12070734275039285
+  },
+  "voltage_pin_mismatch_max_rms_pu": 0.07680092596197678
+ },
+ "multiscenario_terminal_error_traceback": null,
+ "operational_workbook": {
+  "status": "written",
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/results/SRP1_distributed_terminal.xlsx",
+  "sha256": "dcd1227a4dd43ef5c799cbb30b915ff573a500ccc0824a24a9c7be6098f5bf4a",
+  "size_bytes": 18839851,
+  "runtime_s": 88.31340718269348,
+  "write_s": 85.96827793121338,
+  "writer": "SharedResourcesPlanning.write_operational_planning_results_to_excel (production)",
+  "point": "terminal models of the run, BEFORE any post-certification step"
+ },
+ "terminal_phase_lock": {
+  "status": "held",
+  "lock_path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/.terminal_phase.lock",
+  "waited_s": 0.00011610984802246094,
+  "stale_locks_taken_over": [],
+  "released": true
+ },
+ "sigma_calibration": {
+  "sigma_fixed": 93635360.0,
+  "sigma_computed": 52818015.69522395,
+  "ratio_computed_over_fixed": 0.5640819418564093,
+  "assert_factor": 3.0,
+  "band": [
+   0.3333333333333333,
+   3.0
+  ],
+  "ratio_over_lower_edge": 1.6922458255692279,
+  "upper_edge_over_ratio": 5.318376245349953,
+  "within_band": true,
+  "objective_scale_source": "case_file",
+  "definition": "sigma_computed = max over TSO/DSO blocks of |w_b * f_b| at the initialization solve (shared_resources_planning._compute_common_admm_objective_scale); the resolver raises unless 1/F <= sigma_computed/sigma_fixed <= F"
+ },
+ "alpha_row_capture_checklist_asserted_before_run": {
+  "production_fn_create_transmission_network_model": true,
+  "production_fn_create_shared_energy_storage_model": true,
+  "production_fn__prepare_distribution_objectives_for_admm": true,
+  "production_fn__prepare_transmission_objectives_for_admm": true,
+  "production_fn_get_admm_boyd_residual_metrics": true,
+  "production_fn__admm_local_solves_succeeded": true,
+  "production_fn__get_operational_interface_dispersion": true,
+  "production_fn__get_operational_recourse_components": true,
+  "production_fn__get_local_interface_settlement": true,
+  "production_fn__get_admm_block_weight": true,
+  "production_fn__activate_row18_with_settlement": true,
+  "init_check_then_prepare_dso_then_prepare_tso": true,
+  "tso_and_esso_built_before_prepare": true,
+  "boyd_once_per_cycle_before_local_check": true,
+  "local_check_called_exactly_twice": true,
+  "row18_activated_in_prepare_dso": true,
+  "prepare_dso_sets_weight_and_penalty": true,
+  "prepare_tso_sets_weight_and_penalty": true,
+  "model_declares_dual_and_bound_suffixes": true,
+  "release_bookkeeping_leaves_suffixes": true,
+  "solved_objective_is_p58_rescaled": true,
+  "coordination_record_by_import": true,
+  "coordination_record_reads_duals_rho_request_pbar_scale": true,
+  "audit_helpers_by_import": true,
+  "audit_constants_by_import": true,
+  "decomposition_by_import": true,
+  "post_run_hook_gets_optimization_results": true,
+  "p_posthoc_inputs_captured": true,
+  "p_posthoc_formula_defined": true,
+  "child_installs_alpha_row_hooks": true,
+  "child_closes_hooks_in_post_run_hook": true,
+  "child_writes_response_before_workbook_and_post_certification": true,
+  "child_merges_per_cycle_response": true,
+  "child_response_capture_error_exits_2": true,
+  "termination_record_carries_ipopt_exit": true,
+  "primal_split_captured_per_dso_block": true,
+  "primal_split_terms": true,
+  "ipopt_options_in_force_captured": true,
+  "compact_writer_with_roundtrip": true,
+  "no_entry_cap_in_encoder": true
+ },
+ "activation_readback": {
+  "alpha": 0.0,
+  "point": "after _prepare_distribution_objectives_for_admm and _prepare_transmission_objectives_for_admm; before any ADMM-cycle solve",
+  "n_blocks": 8,
+  "n_dso_blocks": 6,
+  "expected_n_dso_blocks": 6,
+  "failing_blocks": [],
+  "all_ok": true
+ },
+ "initialisation_identity": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/init_identity/917aa06e2a2e1b55_x0_v1_calib.json",
+  "gross_operational_cost": 12175.717177635375,
+  "gross_operational_cost_hex": "0x1.7c7dbcc7a0caep+13",
+  "n_compared": 1,
+  "compared": [
+   {
+    "file": "917aa06e2a2e1b55_x0_v1.json",
+    "label": "x0_V1",
+    "gross_operational_cost_hex": "0x1.7c7dbcc7a0caep+13",
+    "equal": true,
+    "components_equal": {
+     "gross_operational_cost": true,
+     "gross_operational_cost_including_settlement": true,
+     "interface_settlement_total": true,
+     "voltage_pin_total": true,
+     "terminal_salvage_value": true,
+     "net_operational_recourse": true
+    },
+    "interface_coupling": {
+     "per_scenario_interface_coupling": true,
+     "per_scenario_voltage_mode": "per_scenario",
+     "row18_charge_reactive": false
+    }
+   }
+  ],
+  "other_candidates_not_compared": [],
+  "mismatches": [],
+  "all_equal": true,
+  "initialisation_identity_group": "voltage_pin_not_constructed"
+ },
+ "response_terminal": {
+  "status": "written",
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/response_terminal.json",
+  "sha256": "9f8488daaea09b3b7e03fe87802ea23d1d7fe8e10bb82b7fe2956ce6152f2f3c",
+  "schema": "p515_s44_response_terminal_v2",
+  "capture_cost": {
+   "runtime_s": 2.195075035095215,
+   "rss_before_bytes": 4346855424,
+   "rss_after_bytes": 4347052032,
+   "ru_maxrss_before_bytes": 4439998464,
+   "ru_maxrss_after_bytes": 4439998464,
+   "ru_maxrss_units": "bytes on macOS/BSD, kilobytes on Linux",
+   "file_bytes": 868695,
+   "roundtrip": {
+    "verified": true,
+    "sections_compared": [
+     "capture_cost",
+     "constants",
+     "coordination_by_dso_block",
+     "curtailment_by_block",
+     "curtailment_entries",
+     "flexibility_by_dso_block",
+     "network_hour_rows",
+     "p_posthoc_by_dso_block",
+     "row18_legs_by_dso_block",
+     "schema",
+     "summary"
+    ],
+    "n_entries_written": 805,
+    "n_entries_captured": 805,
+    "write_and_verify_s": 0.12001800537109375
+   },
+   "rss_after_write_verify_bytes": 4348313600,
+   "ru_maxrss_after_write_verify_bytes": 4439998464
+  },
+  "alpha_in_force": 0.0,
+  "units": "volumes MWh (MW x 1 h periods) per representative day per block; *_weighted x admm_block_weight (the Q weighting); money EUR",
+  "n_curtailment_entries_above_tol": 805,
+  "n_entries_dso": 805,
+  "n_entries_tso": 0,
+  "n_entries_with_row18_fields": 0,
+  "n_entries_with_bus_dual": 805,
+  "n_network_hours_with_rows": 471,
+  "curtailment_per_network": {
+   "TSO": {
+    "E_plus_mwh_weighted": 0.0,
+    "E_net_mwh_weighted": -3.888381395632213,
+    "priced_eur_weighted": 0.0,
+    "n_entries_above_tol": 0
+   },
+   "DSO5": {
+    "E_plus_mwh_weighted": 38.13961564024952,
+    "E_net_mwh_weighted": 34.55213331240024,
+    "priced_eur_weighted": 3143.849893102456,
+    "n_entries_above_tol": 186
+   },
+   "DSO7": {
+    "E_plus_mwh_weighted": 55.60728720536469,
+    "E_net_mwh_weighted": 52.91829378299346,
+    "priced_eur_weighted": 3237.831238055626,
+    "n_entries_above_tol": 195
+   },
+   "DSO9": {
+    "E_plus_mwh_weighted": 58.43217932110967,
+    "E_net_mwh_weighted": 55.962260835407804,
+    "priced_eur_weighted": 4365.287602827829,
+    "n_entries_above_tol": 424
+   }
+  },
+  "n_coordination_blocks": 6,
+  "n_coordination_capture_errors": 0,
+  "flexibility_per_dso_weighted": {
+   "DSO5": {
+    "p_up_mwh": 303146.5118651426,
+    "p_down_mwh": 303146.51187508483,
+    "q_up_mvarh": 623.6686912095829,
+    "q_down_mvarh": -0.6041143331089207
+   },
+   "DSO7": {
+    "p_up_mwh": 313663.1480647114,
+    "p_down_mwh": 313663.14807455,
+    "q_up_mvarh": 581.4523747735607,
+    "q_down_mvarh": -0.6038830671933161
+   },
+   "DSO9": {
+    "p_up_mwh": 363235.4916713007,
+    "p_down_mwh": 363235.49168113776,
+    "q_up_mvarh": 1169.3244559830946,
+    "q_down_mvarh": -0.6045437576683474
+   }
+  },
+  "row18_charge_p_weighted": 0.0,
+  "row18_charge_q_weighted": 0.0,
+  "row18_charge_weighted_legs_total": 0.0,
+  "row18_q_leg_share_of_charge": null,
+  "P_charge_over_alpha": null,
+  "P_posthoc_weighted": 35896546.45008055,
+  "P_posthoc_p_leg_weighted": 34871942.88083035,
+  "row18_zl_identity": {
+   "n_checked": 0,
+   "n_missing_suffix_values": 0,
+   "n_le_1e-6": 0,
+   "n_le_1e-4": 0,
+   "n_le_1e-2": 0,
+   "worst_rel_zl_sum_vs_2coef": 0.0,
+   "worst_rel_abs_dual_vs_half_zl_diff": 0.0,
+   "tol": 0.0001,
+   "holds": false
+  },
+  "voltage_pin_total": 0.0,
+  "recourse_components": {
+   "gross_operational_cost": 141596848.1006588,
+   "net_operational_recourse": 141596848.1006588,
+   "terminal_salvage_value": -8.027091010699896e-35,
+   "voltage_pin_total": 0.0,
+   "interface_settlement_total": -64.71002408862114,
+   "interface_settlement_deviation_total": -0.12070734275039285,
+   "detector_penalty_total": -2156.5100931510456,
+   "gross_operational_cost_contracted_excluded": 141596847.97995147,
+   "net_operational_recourse_contracted_excluded": 141596847.97995147,
+   "interface_settlement_contracted_total": -64.58931675553322,
+   "q_convention": "settlement_excluded_in_full"
+  },
+  "n_blocks_last_solve_not_succeeded": 0,
+  "P_gap_decomposition_weighted": null,
+  "dso_last_solve_ipopt_exit_counts": {
+   "optimal": 6
+  },
+  "ipopt_options_in_force_dso": {
+   "DSO5": {
+    "tol": {
+     "value": 1e-05,
+     "source": "case_file"
+    },
+    "acceptable_tol": {
+     "value": 0.0001,
+     "source": "case_file"
+    },
+    "constr_viol_tol": {
+     "value": 0.0001,
+     "source": "ipopt_default"
+    },
+    "acceptable_constr_viol_tol": {
+     "value": 0.01,
+     "source": "ipopt_default"
+    },
+    "bound_relax_factor": {
+     "value": 1e-08,
+     "source": "ipopt_default"
+    },
+    "honor_original_bounds": {
+     "value": "no",
+     "source": "ipopt_default"
+    },
+    "nlp_scaling_method": {
+     "value": "gradient-based",
+     "source": "ipopt_default"
+    },
+    "nlp_scaling_max_gradient": {
+     "value": 100.0,
+     "source": "ipopt_default"
+    }
+   },
+   "DSO7": {
+    "tol": {
+     "value": 1e-05,
+     "source": "case_file"
+    },
+    "acceptable_tol": {
+     "value": 0.0001,
+     "source": "case_file"
+    },
+    "constr_viol_tol": {
+     "value": 0.0001,
+     "source": "ipopt_default"
+    },
+    "acceptable_constr_viol_tol": {
+     "value": 0.01,
+     "source": "ipopt_default"
+    },
+    "bound_relax_factor": {
+     "value": 1e-08,
+     "source": "ipopt_default"
+    },
+    "honor_original_bounds": {
+     "value": "no",
+     "source": "ipopt_default"
+    },
+    "nlp_scaling_method": {
+     "value": "gradient-based",
+     "source": "ipopt_default"
+    },
+    "nlp_scaling_max_gradient": {
+     "value": 100.0,
+     "source": "ipopt_default"
+    }
+   },
+   "DSO9": {
+    "tol": {
+     "value": 1e-05,
+     "source": "case_file"
+    },
+    "acceptable_tol": {
+     "value": 0.0001,
+     "source": "case_file"
+    },
+    "constr_viol_tol": {
+     "value": 0.0001,
+     "source": "ipopt_default"
+    },
+    "acceptable_constr_viol_tol": {
+     "value": 0.01,
+     "source": "ipopt_default"
+    },
+    "bound_relax_factor": {
+     "value": 1e-08,
+     "source": "ipopt_default"
+    },
+    "honor_original_bounds": {
+     "value": "no",
+     "source": "ipopt_default"
+    },
+    "nlp_scaling_method": {
+     "value": "gradient-based",
+     "source": "ipopt_default"
+    },
+    "nlp_scaling_max_gradient": {
+     "value": 100.0,
+     "source": "ipopt_default"
+    }
+   }
+  }
+ },
+ "response_terminal_error_traceback": null,
+ "per_cycle_response": {
+  "path": "data/SRP1/Results/P515S56/step4_calib_v2/campaign_s56s4calib_v5_calib_B/evals/917aa06e2a2e1b55_x0_v1_calib/per_cycle_response.jsonl",
+  "n_lines": 320,
+  "n_trajectory_rows": 320,
+  "n_captured": 320,
+  "cycles_match": true
+ },
+ "interface_coupling": {
+  "per_scenario_interface_coupling": true,
+  "per_scenario_voltage_mode": "per_scenario",
+  "row18_charge_reactive": false
+ },
+ "interface_coupling_label": "EVALUATION OPTION \u2014 per-scenario TN-DN interface coupling (S56 F1; not the published formulation)",
+ "interface_coupling_applied_in_child": {
+  "interface_coupling": {
+   "per_scenario_interface_coupling": true,
+   "per_scenario_voltage_mode": "per_scenario",
+   "row18_charge_reactive": false
+  },
+  "label": "EVALUATION OPTION \u2014 per-scenario TN-DN interface coupling (S56 F1; not the published formulation)",
+  "production_support": "admm_parameters.ADMMParameters() carries ['per_scenario_interface_coupling', 'per_scenario_voltage_mode', 'row18_charge_reactive']: True",
+  "before": {
+   "per_scenario_interface_coupling": false,
+   "per_scenario_voltage_mode": "pin",
+   "row18_charge_reactive": true
+  },
+  "in_force": {
+   "per_scenario_interface_coupling": true,
+   "per_scenario_voltage_mode": "per_scenario",
+   "row18_charge_reactive": false
+  },
+  "checks": {
+   "in_force_equals_declaration": true
+  }
+ },
+ "interface_coupling_capture_checklist_asserted_before_run": {
+  "field:interface_coupling_active": true,
+  "field:interface_coupling_voltage_mode": true,
+  "field:interface_coupling_row18_charge_reactive": true,
+  "field:interface_coupling_aa_forced_off": true,
+  "field:interface_coupling_capture_error": true,
+  "field:boyd_pf_r_expectation_part": true,
+  "field:boyd_pf_r_deviation_part": true,
+  "field:boyd_pf_s_expectation_part": true,
+  "field:boyd_pf_s_deviation_part": true,
+  "field:boyd_v_r_expectation_part": true,
+  "field:boyd_v_r_deviation_part": true,
+  "field:boyd_v_s_expectation_part": true,
+  "field:boyd_v_s_deviation_part": true,
+  "field:scenario_mismatch_p_max_mw": true,
+  "field:scenario_mismatch_p_rms_mw": true,
+  "field:scenario_mismatch_q_max_mvar": true,
+  "field:scenario_mismatch_q_rms_mvar": true,
+  "field:scenario_mismatch_v_max_pu": true,
+  "field:scenario_mismatch_v_rms_pu": true,
+  "field:scenario_mismatch_by_dn": true,
+  "field:priced_residual_pr": true,
+  "field:priced_residual_pr_abs": true,
+  "field:priced_residual_price_part": true,
+  "field:priced_residual_dual_part": true,
+  "field:gross_operational_cost_settlement_excluded_in_full": true,
+  "field:net_operational_recourse_settlement_excluded_in_full": true,
+  "field:gross_operational_cost_contracted_excluded": true,
+  "field:net_operational_recourse_contracted_excluded": true,
+  "record_merged_into_admm_diagnostics": true,
+  "boyd_parts_recorded": true,
+  "production_support": true
+ },
+ "s56_cycle_capture_checklist_asserted_before_run": {
+  "boyd_call_point": true,
+  "idc_deviation_duals_recorded": true,
+  "consensus_pf_leaf_p_q_lists": true,
+  "consensus_vmag_leaf_list": true,
+  "dual_vmag_leaf_list": true,
+  "deviation_store_name": true,
+  "deviation_stores_created_by_the_wiring": true,
+  "block_components_settlement_part_follows_wiring": true,
+  "local_settlement_parts": true,
+  "block_weight": true,
+  "rho_params_tso": true,
+  "rho_params_dso": true,
+  "tail_holders": true,
+  "writer_is_gate_result_io": true,
+  "voltage_pin_local_reads_weight_and_pin": true,
+  "voltage_pin_blocks": true,
+  "voltage_pin_total_is_blocks_aggregate": true,
+  "coupling_wired_marker_reader": true,
+  "line_field_written:primal_expectation": true,
+  "line_field_written:primal_deviation": true,
+  "line_field_written:dual_expectation_v": true,
+  "line_field_written:rho": true,
+  "line_field_written:tail_compl_inf_tol": true,
+  "line_field_written:q_blocks": true,
+  "line_field_written:voltage_pin": true
+ },
+ "s56_cycle_capture_summary": {
+  "schema": "s56_cycle_capture_v1",
+  "file": "s56_cycle_capture.jsonl",
+  "boyd_calls_captured": 320,
+  "cycle_lines_written": 320,
+  "header_written": true,
+  "bytes_written": 61282162,
+  "bytes_per_cycle_line_max": 192150,
+  "errors": [],
+  "ok": true,
+  "capture_arm": "coupled"
+ },
+ "s56_certification_stop_disabled": true,
+ "s56_certification_stop_checklist_asserted_before_run": {
+  "production_reads_are_the_three_declared": true,
+  "the_three_reads_are_in_the_admm_loop": true,
+  "only_srp_and_admm_parameters_name_it": true,
+  "admm_parameters_only_loads_and_validates": true,
+  "baseline_hook_signature": true,
+  "baseline_hook_called_once_before_the_loop": true,
+  "loop_exit_is_the_convergence_break": true,
+  "tail_enabled_for_this_run": true,
+  "expected_length_is_int": true,
+  "recorded_lines": {
+   "shared_resources_planning.py": [
+    [
+     3474,
+     "convergence = (consecutive_converged_cycles >= admm_parameters.minimum_consecutive_converged_cycles)"
+    ],
+    [
+     3600,
+     "'required_consecutive_cycles': admm_parameters.minimum_consecutive_converged_cycles,"
+    ],
+    [
+     3774,
+     "f'{admm_parameters.minimum_consecutive_converged_cycles} | '"
+    ],
+    [
+     8774,
+     "REMOVED: with `minimum_consecutive_converged_cycles` >= 1 this is moot"
+    ]
+   ],
+   "admm_parameters.py": [
+    [
+     23,
+     "self.minimum_consecutive_converged_cycles = 2"
+    ],
+    [
+     396,
+     "admm_params.minimum_consecutive_converged_cycles = int(params_data.get('minimum_consecutive_converged_cycles', admm_params.minimum_consecutive_converged_cycles))"
+    ],
+    [
+     515,
+     "if admm_params.minimum_consecutive_converged_cycles < 1:"
+    ],
+    [
+     516,
+     "raise ValueError('ADMM minimum_consecutive_converged_cycles must be at least 1.')"
+    ]
+   ]
+  },
+  "threshold": 1000000000,
+  "expected_length_before": 10
+ },
+ "s56_certification_stop_summary": {
+  "calls": 1,
+  "length_before": 10,
+  "length_set": 1000000000,
+  "restored_to": 10,
+  "errors": [],
+  "threshold": 1000000000,
+  "ok": true
+ },
+ "s56_interface_v_multiplier_capture": true,
+ "s56_interface_v_multiplier_checklist_asserted_before_run": {
+  "boyd_call_point": true,
+  "suffix_zU_out_import": true,
+  "suffix_dual_import_export": true,
+  "solution_and_suffixes_loaded_after_solve": true,
+  "upper_row_built_per_node_scenario_period": true,
+  "upper_row_form": true,
+  "tso_interface_slack_fixed_0": true,
+  "dso_reference_slack_ub_0": true,
+  "dso_reference_e_ub": true,
+  "network_index_helpers": true,
+  "writer_is_gate_result_io": true,
+  "array_written:row_dual": true,
+  "array_written:zU_vmag_sqr": true,
+  "array_written:zU_vmag": true,
+  "array_written:zU_e": true,
+  "array_written:vmag_sqr": true,
+  "array_written:e": true
+ },
+ "s56_interface_v_multiplier_summary": {
+  "schema": "s56_interface_v_multipliers_v1",
+  "file": "s56_interface_v_multipliers.jsonl",
+  "boyd_calls_captured": 320,
+  "cycle_lines_written": 320,
+  "header_written": true,
+  "bytes_written": 112976268,
+  "errors": [],
+  "ok": true
+ }
+}

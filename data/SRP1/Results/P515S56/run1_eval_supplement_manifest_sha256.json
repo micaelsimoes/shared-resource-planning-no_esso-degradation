@@ -1,0 +1,51 @@
+{
+ "builder_source": "\"\"\"Write-once sha256 manifests for the run-1 evaluations (zero solves; reads files, writes only the manifests).\nPer evaluation <name>_eval: the evaluation dir's files and its stdout/stderr logs (committed with it), and the evidence\nbase = every file of the run root (sha256, bytes, whether git tracks it, whether the S56 selection rule\np515_s56_ev_harness_tests.committed_by_rule would commit it). Supplement: its dir and logs.\"\"\"\nimport hashlib, json, os, subprocess, sys\nfrom datetime import datetime, timezone\nREPO = '/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation'\nsys.path.insert(0, REPO)\nfrom p513_solve_profile_guard import SolveProfileGuard\nG = SolveProfileGuard(permitted=(), label='run1 manifests (never solve)').install()\nimport p515_s56_ev_harness_tests as T  # committed_by_rule (the S56 selection rule)\nREL = 'data/SRP1/Results/P515S56'\nSRC = open(os.path.abspath(__file__)).read()\n\n\ndef sha(p):\n    h = hashlib.sha256()\n    with open(p, 'rb') as f:\n        for b in iter(lambda: f.read(1 << 20), b''):\n            h.update(b)\n    return h.hexdigest()\n\n\ndef walk(rel_dir):\n    out = []\n    for root, dirs, files in os.walk(os.path.join(REPO, rel_dir)):\n        dirs.sort()\n        for n in sorted(files):\n            out.append(os.path.relpath(os.path.join(root, n), REPO))\n    return out\n\n\ntracked = set(subprocess.run(['git', 'ls-files', REL], cwd=REPO, capture_output=True, text=True).stdout.split('\\n'))\nhead = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=REPO, capture_output=True, text=True).stdout.strip()\njobs = [('phase1x_ev_confirm_v1', True), ('ladder_3x_v1', True), ('ladder_1p5x_v1', True), ('phase2x_notv_v1', True),\n        ('run1_eval_supplement', False)]\nfor name, has_root in jobs:\n    ev_dir = f'{REL}/{name}_eval' if has_root else f'{REL}/{name}'\n    logs = [f'{ev_dir}_stdout.log', f'{ev_dir}_stderr.log']\n    target = os.path.join(REPO, f'{ev_dir}_manifest_sha256.json')\n    ev = {}\n    for rel in walk(ev_dir) + logs:\n        p = os.path.join(REPO, rel)\n        ev[rel] = {'sha256': sha(p), 'bytes': os.path.getsize(p), 'committed': True}\n    base, nb, ncr = {}, 0, 0\n    if has_root:\n        for rel in walk(f'{REL}/{name}'):\n            p = os.path.join(REPO, rel)\n            s = os.path.getsize(p)\n            r = T.committed_by_rule(rel, s)\n            base[rel] = {'sha256': sha(p), 'bytes': s, 'tracked': rel in tracked, 'committed_by_s56_rule': r}\n            nb += s\n            ncr += int(r)\n    pf = f'{REL}/{name}_predictions.json' if has_root else None\n    obj = {'schema': 'p515_s56_run1_eval_manifest_v1', 'utc': datetime.now(timezone.utc).isoformat(), 'git_head': head,\n           'evaluation': ev_dir, 'evaluation_files': ev,\n           'evidence_base_root': f'{REL}/{name}' if has_root else None,\n           'evidence_base_files': base,\n           'evidence_base_totals': {'files': len(base), 'bytes': nb, 'would_commit_by_s56_rule': ncr,\n                                    'tracked': sum(1 for v in base.values() if v['tracked'])},\n           'predictions_file': ({'path': pf, 'sha256': sha(os.path.join(REPO, pf)), 'tracked': pf in tracked}\n                                if pf else None),\n           'selection_rule': {'function': 'p515_s56_ev_harness_tests.committed_by_rule',\n                              'excluded_parts': list(T.COMMIT_EXCLUDED_PARTS),\n                              'excluded_suffixes': list(T.COMMIT_EXCLUDED_SUFFIXES),\n                              'max_bytes': T.COMMIT_MAX_BYTES},\n           'note': 'evaluation files are committed with this manifest; evidence-base files are recorded by sha256 '\n                   '(tracked = already in git; committed_by_s56_rule = what the S56 rule would commit, NOT committed '\n                   'by this step)',\n           'builder_source': SRC}\n    with open(target, 'x') as f:\n        json.dump(obj, f, indent=1, sort_keys=True)\n    print(name, len(ev), 'eval files;', len(base), 'root files', nb, 'bytes; rule', ncr, '->', target, sha(target))\nassert G.verify(0) == [], G.verify(0)\nprint('guard verify(0) ok')\n",
+ "evaluation": "data/SRP1/Results/P515S56/run1_eval_supplement",
+ "evaluation_files": {
+  "data/SRP1/Results/P515S56/run1_eval_supplement/run1_eval_supplement.json": {
+   "bytes": 73644,
+   "committed": true,
+   "sha256": "278a776723c3fd44bc607abc089b09dba110a59115968e9e19ad5fd033bf24e6"
+  },
+  "data/SRP1/Results/P515S56/run1_eval_supplement_stderr.log": {
+   "bytes": 0,
+   "committed": true,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "data/SRP1/Results/P515S56/run1_eval_supplement_stdout.log": {
+   "bytes": 16054,
+   "committed": true,
+   "sha256": "7140c813506587d46eaa2faac4f9b5b10ad1b6bca00b4d57e8a62d5bf584e4a8"
+  }
+ },
+ "evidence_base_files": {},
+ "evidence_base_root": null,
+ "evidence_base_totals": {
+  "bytes": 0,
+  "files": 0,
+  "tracked": 0,
+  "would_commit_by_s56_rule": 0
+ },
+ "git_head": "bd7144840d099c98c89100f3cdaccb260d1c98e7",
+ "note": "evaluation files are committed with this manifest; evidence-base files are recorded by sha256 (tracked = already in git; committed_by_s56_rule = what the S56 rule would commit, NOT committed by this step)",
+ "predictions_file": null,
+ "schema": "p515_s56_run1_eval_manifest_v1",
+ "selection_rule": {
+  "excluded_parts": [
+   "/scratch",
+   "/planning_read/",
+   "/results/",
+   "/esso_capture/"
+  ],
+  "excluded_suffixes": [
+   ".pkl",
+   ".xlsx",
+   ".pdf",
+   ".png",
+   ".nl"
+  ],
+  "function": "p515_s56_ev_harness_tests.committed_by_rule",
+  "max_bytes": 1300000
+ },
+ "utc": "2026-11-29T22:31:42.242256+00:00"
+}

@@ -1,0 +1,273 @@
+{
+ "files": {
+  "S1_market_scenarios.csv": {
+   "argmax_arithmetic": {
+    "expected": 107.14408894397309,
+    "hour": "h07",
+    "mean": 107.14408894397313,
+    "price": "flexibility",
+    "price_level": "1x",
+    "scenarios": [
+     104.73970771877943,
+     109.82432032615705,
+     106.86823878698286
+    ],
+    "season": "Spring",
+    "year": "2030"
+   },
+   "argmax_weighted": {
+    "expected": 137.6497174860253,
+    "hour": "h00",
+    "mean": 137.6497174860253,
+    "price": "energy",
+    "price_level": "",
+    "scenarios": [
+     116.6741563028345,
+     169.45146764570546,
+     126.823528509536
+    ],
+    "season": "Spring",
+    "year": "2025"
+   },
+   "expected_row_probability_stored": [
+    ""
+   ],
+   "groups": 24,
+   "groups_expected": 24,
+   "groups_not_expected_plus_3_scenarios": 0,
+   "hourly_values": 576,
+   "key_columns": [
+    "year",
+    "season",
+    "price",
+    "price_level"
+   ],
+   "max_abs_dev_arithmetic": 4.263256414560601e-14,
+   "max_abs_dev_weighted": 0.0,
+   "rows": 96,
+   "scenario_probabilities_stored": [
+    "0.3333333333333333"
+   ],
+   "scenario_probability_sums": [
+    1.0
+   ],
+   "units": "EUR/MWh",
+   "values_exactly_equal_arithmetic": 264,
+   "values_exactly_equal_weighted": 576
+  },
+  "S2_tn_res_scenarios.csv": {
+   "argmax_arithmetic": {
+    "base_MVA": "100.0",
+    "expected": 0.4695516574025023,
+    "generator_id": "8",
+    "hour": "h13",
+    "mean": 0.46955165740250243,
+    "node_id": "6",
+    "scenarios": [
+     0.4650600699649656,
+     0.47445147242539476,
+     0.46914342981714674
+    ],
+    "season": "Summer",
+    "type": "Solar PV",
+    "year": "2035"
+   },
+   "argmax_weighted": {
+    "base_MVA": "100.0",
+    "expected": 0.053822021963418606,
+    "generator_id": "4",
+    "hour": "h00",
+    "mean": 0.053822021963418606,
+    "node_id": "4",
+    "scenarios": [
+     0.052384604898613386,
+     0.06027308563795141,
+     0.048808375353691036
+    ],
+    "season": "Spring",
+    "type": "Wind",
+    "year": "2025"
+   },
+   "expected_row_probability_stored": [
+    ""
+   ],
+   "groups": 72,
+   "groups_expected": 72,
+   "groups_not_expected_plus_3_scenarios": 0,
+   "hourly_values": 1728,
+   "key_columns": [
+    "year",
+    "season",
+    "generator_id",
+    "node_id",
+    "type",
+    "base_MVA"
+   ],
+   "max_abs_dev_arithmetic": 1.1102230246251565e-16,
+   "max_abs_dev_weighted": 0.0,
+   "rows": 288,
+   "scenario_probabilities_stored": [
+    "0.3333333333333333"
+   ],
+   "scenario_probability_sums": [
+    1.0
+   ],
+   "units": "p.u. (MW = value x base_MVA)",
+   "values_exactly_equal_arithmetic": 1001,
+   "values_exactly_equal_weighted": 1728
+  },
+  "S3_adn_demand_scenarios.csv": {
+   "argmax_arithmetic": {
+    "adn_node": "5",
+    "base_MVA": "100.0",
+    "expected": -0.0950433419173939,
+    "hour": "h10",
+    "load_id": "23",
+    "mean": -0.09504334191739393,
+    "node_id": "24",
+    "quantity": "downward_flexibility",
+    "scenarios": [
+     -0.09678655242820415,
+     -0.09712552969186988,
+     -0.09121794363210771
+    ],
+    "season": "Autumn",
+    "year": "2030"
+   },
+   "argmax_weighted": {
+    "adn_node": "5",
+    "base_MVA": "100.0",
+    "expected": 0.03131063060843235,
+    "hour": "h00",
+    "load_id": "1",
+    "mean": 0.03131063060843235,
+    "node_id": "2",
+    "quantity": "active_demand",
+    "scenarios": [
+     0.031390678141779246,
+     0.031238839852266515,
+     0.03130237383125129
+    ],
+    "season": "Spring",
+    "year": "2025"
+   },
+   "expected_row_probability_stored": [
+    ""
+   ],
+   "groups": 4608,
+   "groups_expected": 4608,
+   "groups_not_expected_plus_3_scenarios": 0,
+   "hourly_values": 110592,
+   "key_columns": [
+    "adn_node",
+    "year",
+    "season",
+    "load_id",
+    "node_id",
+    "quantity",
+    "base_MVA"
+   ],
+   "max_abs_dev_arithmetic": 2.7755575615628914e-17,
+   "max_abs_dev_weighted": 0.0,
+   "rows": 18432,
+   "scenario_probabilities_stored": [
+    "0.3333333333333333"
+   ],
+   "scenario_probability_sums": [
+    1.0
+   ],
+   "units": "p.u. (MW = value x base_MVA)",
+   "values_exactly_equal_arithmetic": 53104,
+   "values_exactly_equal_weighted": 110592
+  },
+  "S3_adn_res_scenarios.csv": {
+   "argmax_arithmetic": {
+    "adn_node": "5",
+    "base_MVA": "100.0",
+    "expected": 0.24368363799788453,
+    "generator_id": "2",
+    "hour": "h06",
+    "mean": 0.2436836379978846,
+    "node_id": "6",
+    "scenarios": [
+     0.23504661358928744,
+     0.24467965442383144,
+     0.25132464598053483
+    ],
+    "season": "Winter",
+    "type": "Wind",
+    "year": "2025"
+   },
+   "argmax_weighted": {
+    "adn_node": "5",
+    "base_MVA": "100.0",
+    "expected": 0.10413692744022846,
+    "generator_id": "2",
+    "hour": "h00",
+    "mean": 0.10413692744022846,
+    "node_id": "6",
+    "scenarios": [
+     0.0990723512951824,
+     0.123992836023255,
+     0.08934559500224795
+    ],
+    "season": "Spring",
+    "type": "Wind",
+    "year": "2025"
+   },
+   "expected_row_probability_stored": [
+    ""
+   ],
+   "groups": 144,
+   "groups_expected": 144,
+   "groups_not_expected_plus_3_scenarios": 0,
+   "hourly_values": 3456,
+   "key_columns": [
+    "adn_node",
+    "year",
+    "season",
+    "generator_id",
+    "node_id",
+    "type",
+    "base_MVA"
+   ],
+   "max_abs_dev_arithmetic": 5.551115123125783e-17,
+   "max_abs_dev_weighted": 0.0,
+   "rows": 576,
+   "scenario_probabilities_stored": [
+    "0.3333333333333333"
+   ],
+   "scenario_probability_sums": [
+    1.0
+   ],
+   "units": "p.u. (MW = value x base_MVA)",
+   "values_exactly_equal_arithmetic": 2229,
+   "values_exactly_equal_weighted": 3456
+  }
+ },
+ "formula": {
+  "arithmetic_mean": "(x_1 + x_2 + x_3) / 3 (Python float, left to right)",
+  "deviation": "|expected - mean| in the stored units of the file (p.u. on base_MVA, or EUR/MWh for prices)",
+  "group_key": "every column except profile, probability and h00..h23",
+  "probability_weighted_mean": "p_1 x_1 + p_2 x_2 + p_3 x_3 (p_s parsed from the probability column, left to right; = production np.sum(w[:, None] * A, axis=0) order)"
+ },
+ "source": {
+  "files_sha256": {
+   "S1_market_scenarios.csv": "531f81353c5d19344d93036b53e5eaefe7129f2fd2d9d383d290f3b7a4bd4ea7",
+   "S2_tn_res_scenarios.csv": "339ac85eaffdfb41bf50a500f591ebb32284c17fd31df59f2ea78c521dc12150",
+   "S3_adn_demand_scenarios.csv": "8b4fc783a5c4d64d42903c66a3e25489a3002cd65736206bf193577195856739",
+   "S3_adn_res_scenarios.csv": "114bdb28e08a239d3107fab0e709128692651fb9504bc540b113506b92cf1533"
+  },
+  "zip": "manuscript_review/supplement_v8/SRP1_supplement_v8_9a1a760b.zip",
+  "zip_sha256": "9a1a760b57ec1b5de1cdaf22c1a9607edc923eb27289cea5f268989cd15cb47a"
+ },
+ "totals": {
+  "groups": 4848,
+  "hourly_values": 116352,
+  "max_abs_dev_arithmetic": 4.263256414560601e-14,
+  "max_abs_dev_weighted": 0.0,
+  "scenario_probabilities_stored": [
+   "0.3333333333333333"
+  ]
+ }
+}

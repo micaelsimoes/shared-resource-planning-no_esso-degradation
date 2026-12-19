@@ -1,0 +1,56 @@
+{
+ "code_sha256": {
+  "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+  "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+  "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+  "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88"
+ },
+ "git_head": "f41e24437ce77b292af35276ac044e5315e4c5c0",
+ "launch_dir_created": false,
+ "launch_dir_would_be": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1/launches/launch_001",
+ "launched": false,
+ "lock_acquired": {
+  "campaign_id": "s56degr_ladder_n5_2x_v1_l001",
+  "campaign_spec_sha256": null,
+  "pid": 1637,
+  "search_root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1",
+  "started_utc": "2026-12-12T11:03:41.587882+00:00"
+ },
+ "next_block": [
+  "n5_no_ageing",
+  "n5_cycling_only",
+  "n5_cycling_only_notv"
+ ],
+ "next_launch_index": 1,
+ "pass": true,
+ "pilot_root": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_v1",
+ "pilot_spec_sha256": "e4bf7a60762088a458e6da90309e52a0b498fcc551d76f61b096f23c4f271eb2",
+ "previous_launch_manifest_sha256": null,
+ "real_launch_preflight": {
+  "harness_preconditions": [],
+  "memory": {
+   "available_gib": 16.154525756835938,
+   "concurrency": 3,
+   "hw_memsize_gib": 32.0,
+   "page_size": 16384,
+   "pages": {
+    "Anonymous pages": 796594,
+    "Pages occupied by compressor": 90059,
+    "Pages wired down": 151796
+   },
+   "pass": true,
+   "per_slot_gib": 3.29,
+   "required_gib": 9.870000000000001,
+   "rule": "hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)",
+   "utc": "2026-12-12T11:03:41.701736+00:00"
+  },
+  "note": "the campaign lock is held by this driver (O_EXCL) when this runs; the lock-file check of check_campaign_preconditions is pointed at an absent path for that reason",
+  "refusals": [],
+  "utc": "2026-12-12T11:03:41.701793+00:00"
+ },
+ "schema": "p515_s56_pilot_preflight_only_v1",
+ "solves": 0,
+ "utc": "2026-12-12T11:03:41.587964+00:00"
+}

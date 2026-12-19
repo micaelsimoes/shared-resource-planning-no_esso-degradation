@@ -1,0 +1,35 @@
+15:32:08 [ok] source data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/multiscenario_terminal.json cbe3f6a3cc787cb8
+15:32:08 [ok] source data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/evaluation_record.json 6627f0e1440898c3
+15:32:08 [ok] source data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/s56_cost_breakdown.json 6d0bd24eae95c741
+15:32:08 [ok] source data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/results/SRP1_distributed_terminal.xlsx 8519b6cb9973f2e8
+15:32:08 [ok] source data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/esso_capture/s39_D/node7_cycle300.jsonl 2b2d965ec20fd7e0
+15:32:08 [ok] source data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json 3c1688c822a22647
+15:32:08 [ok] source data/SRP1/Results/P515S56/manuscript_tables_v4/tables.json 026cd6201340e9d9
+15:32:08 [ok] source data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only/s56_cost_breakdown.json 6c2afa980cf289fd
+15:32:08 [ok] source data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing/s56_cost_breakdown.json b4666b206f8abb80
+15:32:08 [ok] (a) A1 identity: eval key fe407368..., plan n7_y2025_p0.25_e1, 2x, K = 300, SoH point end, one degr_ladder_eval row (baseline) for this eval dir
+15:32:08 [ok] (a) A1b case-file year / day order (the ESSO capture indices y, d)
+15:32:08 [ok] (a) A4 E_av(y) equal in evaluation_record, s56_cost_breakdown and degr_ladder_eval (exact)
+15:32:08 [ok] (a) A2 one scenario per network block (EV model: one expected profile per day)
+15:32:08 [ok] (a) A3 DSO-7 copy agrees with the plotted TSO copy within 1e-4 MWh (one shared ESS in the DSO block)
+15:32:08 [ok] (a) A5 xlsx TSO SoC[MVAh] (node 7, Expected) == plotted series (1e-9 MWh)
+15:32:08 [ok] (a) A5b network denominator xlsx SoC[MVAh] / SoC[%] (network.py: soc / (shared_es_e_rated_fixed x baseMVA)) == terminal published E_av(y) within rel 1e-6 (re-declared after trial 1, which used 1e-9)
+15:32:08 [ok] (a) A6 (reported) signed margins to the 10 % / 90 % limits, contacts at 1e-4 MWh, closure
+15:32:08 [ok] (a) A7 (reported) ESSO cohort schedule (capture cycle 300, recursion of row 3) against the TSO copy
+15:32:08 [ok] (b) B0 T3 rows map one-to-one onto the three ladder arms (labels read from tables.json)
+15:32:08 [ok] (b) B1 soh_end == s56_cost_breakdown per_cohort_throughput soh_cumul per arm and block (exact)
+15:32:08 [ok] (b) B2 min end-of-block SoH == tables.json T3.minsoh.<arm> (exact)
+15:32:08 [ok] (b) B3 every arm is plan n7_y2025_p0.25_e1; eval keys 16 = the eval dir names
+15:32:08 [ok] (b) B4 minimum SoH (rows[].ageing.soh_min) is one value in every arm, equal to the drawn line (fig_storage_profiles.SOH_MIN_LINE)
+15:32:09 [ok] (a) fig_soc_seasonal_Spring: deterministic PDF and no clipped text
+15:32:09 wrote fig_soc_seasonal_Spring.pdf cd6a0a3052f0e9fd
+15:32:09 [ok] (a) fig_soc_seasonal_Summer: deterministic PDF and no clipped text
+15:32:09 wrote fig_soc_seasonal_Summer.pdf c0b3df675d84a8da
+15:32:09 [ok] (a) fig_soc_seasonal_Autumn: deterministic PDF and no clipped text
+15:32:09 wrote fig_soc_seasonal_Autumn.pdf fd8d0916898d05f1
+15:32:09 [ok] (a) fig_soc_seasonal_Winter: deterministic PDF and no clipped text
+15:32:09 wrote fig_soc_seasonal_Winter.pdf 3115a87886af7870
+15:32:09 [ok] (b) fig_soh_reference_unit_t3: deterministic PDF and no clipped text
+15:32:09 wrote fig_soh_reference_unit_t3.pdf 9446a9d8a5ef73a5
+15:32:09 guards: solve {'permitted_solve': 0, 'permitted_exec': 0, 'blocked_solve': 0, 'blocked_exec': 0} verify []; pickle {'load': 0, 'loads': 0, 'Unpickler': 0}; builds {'Model.__init__': 0}
+15:32:09 checks: 19/19 ok; written 5/5 PDFs

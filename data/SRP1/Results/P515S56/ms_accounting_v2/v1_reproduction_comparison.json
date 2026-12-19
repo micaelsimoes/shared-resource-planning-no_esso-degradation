@@ -1,0 +1,55 @@
+{
+ "schema": "p515_s56_ms_accounting_v1_reproduction_v1",
+ "v1_committed": "data/SRP1/Results/P515S56/ms_accounting_v1/ms_accounting.json",
+ "v1_committed_sha256": "576152797734455f4174d21a7f3a66fb3b3d555de7b41791a35a8a780701a63c",
+ "v1_manifest": "data/SRP1/Results/P515S56/ms_accounting_v1_manifest_sha256.json",
+ "v1_manifest_sha256": "0e7290c11f95ab625e945bab60f9d8426a98794e17a487a106e50709ae343dc3",
+ "v1_manifest_lists_v1_output_sha256": "576152797734455f4174d21a7f3a66fb3b3d555de7b41791a35a8a780701a63c",
+ "v1_script": "p515_s56_ms_accounting.py",
+ "v1_script_sha256": "6f2b2d1949898e57b7a9fdb081797068713b91e624f5a6824616c257d4fe281c",
+ "v1_script_sha256_in_v1_manifest": "6f2b2d1949898e57b7a9fdb081797068713b91e624f5a6824616c257d4fe281c",
+ "repro_dir": "/private/tmp/claude-501/s/455958068561/scratchpad/acct/ms_accounting_v1_repro",
+ "repro_json_sha256": "c7d0fafa9db94a3ec37a1a3c15b4056c466cb903d8e00084e6c4c42354b0b33d",
+ "repro_json_bytes": 579581,
+ "repro_logs": {
+  "_stdout.log": {
+   "path": "/private/tmp/claude-501/s/455958068561/scratchpad/acct/ms_accounting_v1_repro_stdout.log",
+   "sha256": "f892c5a9473a4dc22f7ccd28555f9f9d7bbcc10671aab9610591e454d1f8e4c2",
+   "bytes": 442
+  },
+  "_stderr.log": {
+   "path": "/private/tmp/claude-501/s/455958068561/scratchpad/acct/ms_accounting_v1_repro_stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  }
+ },
+ "repro_stdout_equals_v1_stdout_log": true,
+ "n_differences": 3,
+ "differences": [
+  {
+   "path": "$/finished_utc",
+   "kind": "value",
+   "v1": "2026-12-03T15:35:51.098863+00:00",
+   "repro": "2026-12-10T10:23:22.544121+00:00"
+  },
+  {
+   "path": "$/git_head",
+   "kind": "value",
+   "v1": "6aed9aa451d5adc8768f05cd4fb269b24aa5ebcc",
+   "repro": "34b439f9a78f3d40621ab1c77ba339e0ae1f6140"
+  },
+  {
+   "path": "$/started_utc",
+   "kind": "value",
+   "v1": "2026-12-03T15:35:50.674038+00:00",
+   "repro": "2026-12-10T10:23:22.001617+00:00"
+  }
+ ],
+ "allowed_differences": [
+  "$/finished_utc",
+  "$/git_head",
+  "$/started_utc"
+ ],
+ "reproduces": true,
+ "command": "python -u p515_s56_ms_accounting.py --out /private/tmp/claude-501/s/455958068561/scratchpad/acct/ms_accounting_v1_repro > /private/tmp/claude-501/s/455958068561/scratchpad/acct/ms_accounting_v1_repro_stdout.log 2> /private/tmp/claude-501/s/455958068561/scratchpad/acct/ms_accounting_v1_repro_stderr.log"
+}

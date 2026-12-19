@@ -1,0 +1,71 @@
+\section{Numerical settings}
+\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+\label{sec:supp-s4}
+
+Table~\ref{tab:supp-numerical-settings} lists the solver tolerances, normalization factors, initial penalties and adaptation parameters, residual tolerances, storage-model numerical settings and the settings of the scenario-wise coupling used in the evaluations. Symbols follow the nomenclature of the main text. The same parameter files are used for the expected-profile evaluations and for the evaluations under the scenario set; the second and third columns differ only where the configuration of the evaluations differs.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\caption{Numerical settings of the evaluations. Where the expected-profile evaluations and the evaluations under the scenario set differ, both values are given.}\label{tab:supp-numerical-settings} \\
+\toprule
+Symbol & Setting & Expected profiles & Scenario set \\
+\midrule
+\endfirsthead
+\caption[]{(continued)} \\
+\toprule
+Symbol & Setting & Expected profiles & Scenario set \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{(continued on the next page)} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{4}{@{}l}{\textit{Interior-point solver}} \\
+ & Solver & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{IPOPT 3.14.18 through Pyomo 6.9.5} \\
+ & Linear solver (CoinHSL 2023.11.17) & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{MA97 (network models); MA57 (shared ESS agents)} \\
+ & Network models: convergence tolerance & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{$10^{-5}$} \\
+ & Network models: acceptable tolerance & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{$10^{-4}$ after 5 iterations} \\
+ & Network models: complementarity tolerance & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{TN $5\times10^{-4}$; DNs $10^{-4}$ (solver default)} \\
+ & Network models: complementarity tolerance in cycles following a cycle that satisfies the residual test & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{$10^{-6}$ (all network models)} \\
+ & Iteration limit per solve & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{500 (network models and shared ESS agents)} \\
+ & Network models: initial-point bound push and fraction (also for slacks) & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{TN $10^{-6}$; DNs $10^{-5}$} \\
+ & Shared ESS agents: convergence and acceptable tolerances & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{$10^{-10}$; $10^{-9}$ after 5 iterations} \\
+ & Retry of a failed local solve & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{Cold start on an iteration-limit, infeasibility or solver-error termination: TN acceptable tolerance $10^{-4}$ after 1 iteration; DNs primary settings; shared ESS agents acceptable tolerance $10^{-9}$ after 1 iteration. If the retry fails in the same way, a second cold start with the adaptive barrier-parameter update} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Normalization}} \\
+$\sigma$ & Common objective scale & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{93{,}635{,}360} \\
+$w_{y,d}$ & Median block weight over the TN and DN models & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{412.1075} \\
+$\kappa^{\text{E}}$ & Scale of the shared ESS agents' consensus terms, $\sigma/\operatorname{median}_{y,d} w_{y,d}$ & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{227{,}211} \\
+$S^{\text{ref}}$ & Reference converter rating (storage powers divided by $2S^{\text{ref}}$) & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{2.5~MVA} \\
+$R^{\text{I}}_i$ & Interface-transformer rating of the DN at TN node $i$ (p.u. on the 100~MVA TN base) & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{node~5: 200~MVA (2~p.u.); node~7: 100~MVA (1~p.u.); node~9: 150~MVA (1.5~p.u.)} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Penalties and adaptation}} \\
+$\rho^{\text{V}}$, $\rho^{\text{PF}}$, $\rho^{\text{E}}$ & Initial penalties (all agents) & 0.0077, 0.198, 0.01; pilot evaluations for $\varepsilon^{\text{F}}$ also with all initial penalties multiplied by 0.5 and by 2 & 0.0077, 0.198, 0.01 \\
+ & Residual balancing: ratio of normalized residuals that triggers a change & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{5 (3 for decreasing $\rho^{\text{PF}}$)} \\
+ & Residual balancing: multiplication or division factor; penalty bounds & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{1.5; $[10^{-4}, 10^{4}]$} \\
+ & End of adaptation & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{per channel after 10 cycles without change; all channels at cycle 200} \\
+ & Storage channel & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{penalty held at its initial value until its dual residual is below its tolerance for 5 consecutive cycles} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Residual test and stopping}} \\
+$\varepsilon_{\text{abs}}$, $\varepsilon_{\text{rel}}$ & Absolute and relative residual tolerances & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{$10^{-5}$, $10^{-4}$} \\
+ & Stopping rule & 10 consecutive cycles satisfying the residual test (evaluations that classify search neighbors) & not used \\
+ & Cycle limit; evaluations for acceptance and reporting & 300 cycles; acceptance and reported evaluations run all 300 cycles with the stopping rule disabled & 300 cycles, all evaluations with the stopping rule disabled \\
+ & Type-II Anderson acceleration & memory 5, regularization $10^{-10}$; history kept when a step is rejected & not used \\
+$R$, $\varepsilon^{\text{F}}$ & Comparison resolution; error allowance at the stopping-rule depth & 10~k\euro{}; 17.49~k\euro{} & 10~k\euro{}; not used \\
+$\tau^{\text{Cl}}$ & Acceptance limits: interface active-power mismatch; shared ESS slacks; network closure slacks & 12.5~kW; $10^{-5}$~MW or MVAr; $\tau^{\text{Cl}}=10^{-5}$~p.u. of the 100~MVA block base & not applied \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Storage-model numerical settings}} \\
+$\varepsilon^{\text{C}}$ & Tolerance of the normalized complementarity condition (network models and cohort rows of the shared ESS agents) & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{$10^{-4}$} \\
+$\varepsilon^{\text{Cl}}$ & Bound of the daily closure slacks in the network models, as a fraction of $E^{\text{Av}}_{e,y}$ & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{0.05 (plus $10^{-5}$~p.u.)} \\
+$c^{\text{Cl}}$ & Price of the daily closure slacks in the network models & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{1{,}000~\euro{}/MWh} \\
+$c^{\sigma}$ & Penalty of the shared ESS agents' slacks, per MW or MVAr and interval & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{10{,}000} \\
+$\varepsilon^{\text{E}}$ & Throughput weight of the shared ESS agents, per MW of charging or discharging and interval & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.42\textwidth}}{$10^{-5}$} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Scenario-wise coupling}} \\
+$\omega_s$ & Scenarios and probabilities & 1 (expected profiles) & 3 market $\times$ 3 operation scenarios; $\omega_s=1/9$ \\
+ & Interface consensus channels & voltage; active and reactive exchange & voltage of each scenario; active and reactive commitment; active and reactive deviation of each scenario; scenario terms weighted by $\omega_s$ \\
+ & Penalties of the interface channels & $\rho^{\text{V}}$, $\rho^{\text{PF}}$ & the same $\rho^{\text{V}}$ and $\rho^{\text{PF}}$ for all scenarios, commitments and deviations; one adaptation per channel, on the combined residual $r^2=\bar r^2+\sum_{s}\omega_s r_s^2$ \\
+\end{longtable}
+}
+

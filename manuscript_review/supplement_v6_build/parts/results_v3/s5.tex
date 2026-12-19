@@ -1,0 +1,45 @@
+\section{Coordination benchmark}
+\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+\label{sec:supp-benchmark}
+
+This section gives the costs behind the comparison of coordinated operation with the two static arrangements in the results (Value of Coordination). The benchmark was evaluated with the formulation of the original submission, for a single realization of the market and operation scenarios (draw 0) at the data-based prices, without shared storage. Each static arrangement prohibits DN-to-TN active power flow (NRF) and was solved from three solver starts; the lowest cost is the one reported in the paper. The coordinated cost is a single settled coordinated evaluation. The coordinated arrangement with the same NRF prohibition is shown for the statement on its cost.
+
+\begin{table}[htbp]
+\centering
+\caption{Coordination benchmark: operating cost per solver start. Original-submission formulation, single realization (draw 0), data-based prices, no shared storage. $Q$: discounted operating cost over the 15-year horizon at 2\,\%, interface settlement excluded; no investment and no terminal credit. Curtailment: non-negative difference of available and dispatched renewable power, weighted by days and years, undiscounted. NRF: no DN-to-TN active power flow. $^{\ast}$Lowest of the three starts (reported in the paper).}
+\label{tab:supp-benchmark-starts}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.95cm}rrrrr@{}}
+\toprule
+Arrangement & Start & $Q$ (k\euro{}) & \shortstack{$Q$ less lowest\\start (k\euro{})} & \shortstack{Increase over\\coordinated (k\euro{})} & (\%) & \shortstack{Curtailment\\(GWh)} \\
+\midrule
+Coordinated & settled, cycle 181 & 653\,873.7 & --- & --- & --- & 0.7 \\
+Coordinated NRF & settled, cycle 206 & 653\,894.2 & --- & 20.5 & 0.003 & --- \\
+Price-taker NRF & cold & 744\,770.3 & 0.000 & 90\,896.6 & 13.901 & 807.3 \\
+Price-taker NRF & warm (coordinated)$^{\ast}$ & 744\,770.3 & 0.000 & 90\,896.6 & 13.901 & 808.3 \\
+Price-taker NRF & perturbed warm & 744\,770.3 & 0.000 & 90\,896.6 & 13.901 & 807.9 \\
+Passive NRF & cold & 895\,075.7 & 25.805 & 241\,202.0 & 36.888 & 983.1 \\
+Passive NRF & warm (coordinated) & 895\,049.9 & 0.000 & 241\,176.2 & 36.884 & 983.1 \\
+Passive NRF & perturbed warm$^{\ast}$ & 895\,049.9 & 0.000 & 241\,176.2 & 36.884 & 983.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Coordination benchmark by network: operating cost of the TN model (TSO) and of the three DN models (DSOs), coordinated and static arrangements at their lowest-cost start, and the part of each cost increase over coordinated operation that arises in the TN and in the DNs. Same instance and objective convention as Table~\ref{tab:supp-benchmark-starts}.}
+\label{tab:supp-benchmark-networks}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arrangement & TN (k\euro{}) & DNs (k\euro{}) & $Q$ (k\euro{}) & \shortstack{TN part of\\increase (\%)} & \shortstack{DN part of\\increase (\%)} \\
+\midrule
+Coordinated & 445\,665.7 & 208\,208.0 & 653\,873.7 & --- & --- \\
+Price-taker NRF & 515\,832.3 & 228\,938.0 & 744\,770.3 & 77.2 & 22.8 \\
+Passive NRF & 895\,062.3 & $-$12.4 & 895\,049.9 & 186.3 & $-$86.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

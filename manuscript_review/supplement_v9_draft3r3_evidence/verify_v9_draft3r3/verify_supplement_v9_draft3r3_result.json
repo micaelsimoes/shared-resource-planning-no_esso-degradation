@@ -1,0 +1,1051 @@
+{
+ "R": {
+  "F_2pct": [
+   {
+    "F_at_2pct": 812007610.4495502,
+    "S7_F": 812007610.4495497,
+    "abs_error": 4.76837158203125e-07,
+    "row": "E14"
+   },
+   {
+    "F_at_2pct": 811985758.8407464,
+    "S7_F": 811985758.8407468,
+    "abs_error": 3.5762786865234375e-07,
+    "row": "E17"
+   },
+   {
+    "F_at_2pct": 811825206.3398672,
+    "S7_F": 811825206.3398672,
+    "abs_error": 0.0,
+    "row": "E23"
+   }
+  ],
+  "archive_differing_vs_rev2": [
+   "README.md",
+   "S8_comparison_inputs.csv",
+   "SHA256SUMS.txt"
+  ],
+  "article_facts": [
+   {
+    "count": 1,
+    "fact": "calendar lifetime 15 years",
+    "line": 1201
+   },
+   {
+    "count": 1,
+    "fact": "horizon 2025-2040, periods 2025 / 2030 / 2035",
+    "line": 1149
+   },
+   {
+    "count": 1,
+    "fact": "discount rate 2 %",
+    "line": 1211
+   },
+   {
+    "count": 1,
+    "fact": "investment discounted from the installation year (eq. investment_cost_generic)",
+    "line": 481
+   },
+   {
+    "count": 1,
+    "fact": "converter cost linear in the rating (eq. investment_cost_generic)",
+    "line": 483
+   },
+   {
+    "count": 1,
+    "fact": "terminal credit discounted from the end of the horizon (eq. salvage_credit)",
+    "line": 548
+   },
+   {
+    "count": 1,
+    "fact": "remaining calendar life y_Inv + T_Cal - y_End (eq. salvage_remaining_life)",
+    "line": 605
+   }
+  ],
+  "aux_equal_rev2": true,
+  "code_facts": [
+   {
+    "count": 2,
+    "file": "shared_energy_storage_data.py",
+    "line_text": "annualization = 1 / ((1 + shared_ess_data.discount_factor) ** (int(year) - int(years[0])))",
+    "lines": [
+     382,
+     400
+    ],
+    "want": 2
+   },
+   {
+    "count": 1,
+    "file": "shared_energy_storage_data.py",
+    "line_text": "terminal_years = sum(float(num_years) for num_years in shared_ess_data.years.values())",
+    "lines": [
+     1075
+    ],
+    "want": 1
+   },
+   {
+    "count": 1,
+    "file": "shared_energy_storage_data.py",
+    "line_text": "return 1.00 / ((1.00 + shared_ess_data.discount_factor) ** terminal_years)",
+    "lines": [
+     1076
+    ],
+    "want": 1
+   },
+   {
+    "count": 1,
+    "file": "shared_energy_storage_data.py",
+    "line_text": "age_at_terminal = sum(float(value) for value in represented_years[investment_year_idx:])",
+    "lines": [
+     1083
+    ],
+    "want": 1
+   },
+   {
+    "count": 1,
+    "file": "shared_energy_storage_data.py",
+    "line_text": "remaining_life = max(float(shared_energy_storage.t_cal) - age_at_terminal, 0.00)",
+    "lines": [
+     1084
+    ],
+    "want": 1
+   },
+   {
+    "count": 1,
+    "file": "shared_resources_planning.py",
+    "line_text": "return float(network_data.years[year]) * float(network_data.days[day]) * annualization",
+    "lines": [
+     3961
+    ],
+    "want": 1
+   }
+  ],
+  "data_facts": {
+   "DiscountFactor": 0.02,
+   "Years": {
+    "2025": 5,
+    "2030": 5,
+    "2035": 5
+   },
+   "calendar_life_years": 15
+  },
+  "existing_83_max_abs_error_by_unit": {
+   "%": 3.737454790098127e-11,
+   "EUR": 0.0,
+   "GWh": 0.0
+  },
+  "inputs_failures": [],
+  "max_abs_error_by_group": {
+   "pilot allowance": 0.0,
+   "reweighted cost": 4.76837158203125e-07,
+   "scenario-set components": 0.0,
+   "terminal credit": 3.023887984454632e-08
+  },
+  "n_rows_ok": 100,
+  "pdf_equal_rev2": true,
+  "pdf_sha256": "2fb131cd1c7bfe0b5e5d32c0a04ea081758ad5fe723d3509484a4c6dbd1c1e3c",
+  "readme_diff_vs_rev2": [
+   "--- v9_draft3r2/README.md",
+   "+++ v9_draft3r3/README.md",
+   "@@ -32,0 +33 @@",
+   "+| S8 Investment Comparisons and Numerical Assessment | `S8_comparison_inputs.csv` | 27 | 4 | none (data only) |",
+   "@@ -452,0 +454,59 @@",
+   "+### `S8_comparison_inputs.csv`",
+   "+",
+   "+Section S8 (Investment Comparisons and Numerical Assessment); shown in: none (data only). Inputs for recalculating the difference of the 17 comparisons D49 to D52, D62, D63, D65, D66, D68, D85 to D87 and D89 to D93 of Table S12 from previously evaluated operating schedules: two cost components of two scenario-set evaluations, the undiscounted operating cost of three expected-profile evaluations by planning period, and the planning cost of the seven error-allowance evaluations at two depths. Each row is identified by evaluation, quantity and index. The quantities and the formulas follow the column table. 27 rows, 4 columns.",
+   "+",
+   "+| column | unit | definition |",
+   "+|---|---|---|",
+   "+| `evaluation` |  | row of the evaluation record (E-number), as in S7_evaluation_record.csv and Table S9 |",
+   "+| `quantity` |  | quantity given in the row: flexibility_cost_internal, generation_cost, operating_cost_undiscounted or pilot_planning_cost (defined below the column table) |",
+   "+| `index` |  | horizon (the whole planning horizon), the first year of a five-year planning period (2025, 2030, 2035) or a coordination cycle (pilot_planning_cost) |",
+   "+| `amount_EUR` | EUR | amount of the quantity, EUR, full precision |",
+   "+",
+   "+Quantities of the column quantity (amounts in EUR, full precision):",
+   "+",
+   "+| quantity | index | evaluations | definition |",
+   "+|---|---|---|---|",
+   "+| `flexibility_cost_internal` | horizon | E64, E66 | expected discounted cost of the flexibility activated in the ADNs over the planning horizon |",
+   "+| `generation_cost` | horizon | E64, E66 | expected discounted cost of conventional generation in the TN over the planning horizon |",
+   "+| `operating_cost_undiscounted` | 2025, 2030, 2035 | E14, E17, E23 | operating cost of the five-year planning period starting in the indicated year, weighted by the calendar years and days that the representative days stand for but not discounted; interface settlement excluded |",
+   "+| `pilot_planning_cost` | k_star of the evaluation, or 175 | E14 to E20 | total planning cost F at the cycle at which the residual-based stopping rule would have stopped the evaluation (column k_star of S7_evaluation_record.csv), or at cycle 175 |",
+   "+",
+   "+#### Recalculating the 17 comparisons",
+   "+",
+   "+The formulas below give the column difference of S8_pairwise_comparisons.csv for D49 to D52, D62, D63, D65, D66, D68, D85 to D87 and D89 to D93 from this file and S7_evaluation_record.csv. They use the evaluated operating schedules and do not rerun the investment selection or the operational optimization. They recalculate the difference only, not its resolution terms or its class.",
+   "+",
+   "+Notation: F, I and C are the columns F_eur, I_eur and C_salvage_eur of S7_evaluation_record.csv (total planning cost, investment cost and terminal credit in the objective; an empty credit counts as 0), with the E-number of the evaluation as subscript: F23 is F_eur of E23. Use the unrounded values. A negative difference against no storage is a positive net saving.",
+   "+",
+   "+**Terminal credit (D49, D50, D65, D66, D85, D86, D87).** These seven differences need only S7_evaluation_record.csv and the following assumptions. The 1 MVA and 1.25 MVA plans (E23 and E24 with the credit in the objective, E54 and E55 without it) have 4 MWh installed at node 5 in 2030; with a calendar lifetime of 15 years, 5 of the 15 years remain at the end of the horizon (2040). Set L = 5/15 and",
+   "+",
+   "+- B = C71, the credit of the selected plan without aging (E71): the full remaining-life credit of the energy capacity, its SoH headroom being complete;",
+   "+- H = C23 / B, the normalized SoH headroom of E23;",
+   "+- M = (B / L) * min(L, H), the credit of E23 under convention (ii);",
+   "+- K = (I24 - I23) / 0.25 * L / 1.02^10, the discounted residual value of the 1 MVA converter. The two plans differ only by 0.25 MVA of converter rating; I is discounted to 2025 from the installation year 2030, and the factor 1.02^10 moves it to the end of the horizon, from which every credit is discounted (15 years at 2 %). The 1.25 MVA converter has the residual value 1.25 * K.",
+   "+",
+   "+E54 and E55 have no terminal credit in their objectives; a credit that is constant for a plan does not change which of its operating schedules is optimal.",
+   "+",
+   "+| comparison | convention | difference (EUR) |",
+   "+|---|---|---|",
+   "+| D49 | (iv) | F23 - K - F14 |",
+   "+| D50 | (v) | F54 - B - K - F14 |",
+   "+| D65 | (ii) | F23 + C23 - M - F14 |",
+   "+| D66 | (iii) | F54 - B - F14 |",
+   "+| D85 | (iv) | F24 - F23 - 0.25 * K |",
+   "+| D86 | (v) | F55 - F54 - 0.25 * K |",
+   "+| D87 | (iii) | F55 - F54 (B cancels) |",
+   "+",
+   "+The conventions are those of Table C.3 of the paper: (i) remaining-life fraction times SoH headroom (the credit in the objective), (ii) the smaller of the two fractions, (iii) remaining-life fraction only, (iv) (i) plus the converter residual value, (v) (iii) plus the converter residual value. D65 keeps the operating schedule obtained under convention (i): the formula gives this fixed-dispatch value only, not the other end of the range of D65 (bracket_eur in the column other_terms).",
+   "+",
+   "+**Fixed operation at other discount rates (D51, D52, D89 to D93).** For plan i (E14, E17 or E23), let Q(i, y) be operating_cost_undiscounted of the planning period starting in year y, and t the installation year minus 2025 (t = 0 for E14 and E17, t = 5 for E23). For a discount rate r (a decimal):",
+   "+",
+   "+    F(i, r) = sum over y = 2025, 2030, 2035 of Q(i, y) / (1 + r)^(y - 2025)",
+   "+              + I(i) * (1.02 / (1 + r))^t",
+   "+              - C(i) * (1.02 / (1 + r))^15",
+   "+",
+   "+At r = 0.02 this is F_eur of S7_evaluation_record.csv. The difference is F(i, r) - F(E14, r): at r = 0, 0.05 and 0.08 it gives D93, D51 and D52 for i = E23, and D90, D91 and D92 for i = E17. D89 is 100 r at the zero of F(E17, r) - F(E14, r), found by bisection on the interval from 0.02 to 0.05. The operating schedules stay those evaluated at 2 %; D89 is a crossing for these fixed schedules and implies nothing about a plan re-optimized at another rate.",
+   "+",
+   "+**Scenario-set components (D62, D63).** D62 is flexibility_cost_internal of E66 minus that of E64; D63 is generation_cost of E66 minus that of E64. They are components: the total planning cost includes other terms.",
+   "+",
+   "+**Error allowance (D68).** For each of E14 to E20, let d(n) = P(n, k_star(n)) - P(n, 175), where P(n, k) is pilot_planning_cost of evaluation n at index k and k_star(n) the column k_star of S7_evaluation_record.csv. For the nine pairs (a, b) with a one of E17 to E19 and b one of E14 to E16, and the six pairs with a = E20 and b one of E14 to E19, the offset is |d(a) - d(b)|. D68 is twice the largest of these 15 offsets (other_terms gives the largest offset). The cycle-300 values of S7_evaluation_record.csv are not used here.",
+   "+"
+  ],
+  "readme_failures": [],
+  "reconstruction_17": [
+   {
+    "abs_error": 0.0,
+    "archived": -234464.53088116646,
+    "group": "terminal credit",
+    "no": "D49",
+    "ok": true,
+    "reconstructed": -234464.53088116646,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 0.0,
+    "archived": -390132.15584874153,
+    "group": "terminal credit",
+    "no": "D50",
+    "ok": true,
+    "reconstructed": -390132.15584874153,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 3.5762786865234375e-07,
+    "archived": -85684.30339097977,
+    "group": "reweighted cost",
+    "no": "D51",
+    "ok": true,
+    "reconstructed": -85684.3033913374,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 4.76837158203125e-07,
+    "archived": -22747.985558390617,
+    "group": "reweighted cost",
+    "no": "D52",
+    "ok": true,
+    "reconstructed": -22747.98555791378,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 0.0,
+    "archived": -782567.7520175278,
+    "group": "scenario-set components",
+    "no": "D62",
+    "ok": true,
+    "reconstructed": -782567.7520175278,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 0.0,
+    "archived": -280633.8728507757,
+    "group": "scenario-set components",
+    "no": "D63",
+    "ok": true,
+    "reconstructed": -280633.8728507757,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 0.0,
+    "archived": -284547.08978009224,
+    "group": "terminal credit",
+    "no": "D65",
+    "ok": true,
+    "reconstructed": -284547.08978009224,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 0.0,
+    "archived": -338071.73465001583,
+    "group": "terminal credit",
+    "no": "D66",
+    "ok": true,
+    "reconstructed": -338071.73465001583,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 0.0,
+    "archived": 17494.04935669899,
+    "group": "pilot allowance",
+    "no": "D68",
+    "ok": true,
+    "reconstructed": 17494.04935669899,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 3.023887984454632e-08,
+    "archived": -10347.028318285942,
+    "group": "terminal credit",
+    "no": "D85",
+    "ok": true,
+    "reconstructed": -10347.028318255703,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 3.023887984454632e-08,
+    "archived": -9519.561120271683,
+    "group": "terminal credit",
+    "no": "D86",
+    "ok": true,
+    "reconstructed": -9519.561120241444,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 0.0,
+    "archived": 3495.5441794395447,
+    "group": "terminal credit",
+    "no": "D87",
+    "ok": true,
+    "reconstructed": 3495.5441794395447,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 5.373479439185758e-12,
+    "archived": 3.335206026955373,
+    "group": "reweighted cost",
+    "no": "D89",
+    "ok": true,
+    "reconstructed": 3.3352060269607464,
+    "tolerance": 1e-08,
+    "unit": "%"
+   },
+   {
+    "abs_error": 3.5762786865234375e-07,
+    "archived": -60019.66355931759,
+    "group": "reweighted cost",
+    "no": "D90",
+    "ok": true,
+    "reconstructed": -60019.66355895996,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 1.1920928955078125e-07,
+    "archived": 23837.35107088089,
+    "group": "reweighted cost",
+    "no": "D91",
+    "ok": true,
+    "reconstructed": 23837.35107076168,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 2.384185791015625e-07,
+    "archived": 59004.60909700394,
+    "group": "reweighted cost",
+    "no": "D92",
+    "ok": true,
+    "reconstructed": 59004.60909676552,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   },
+   {
+    "abs_error": 2.384185791015625e-07,
+    "archived": -273784.8539828062,
+    "group": "reweighted cost",
+    "no": "D93",
+    "ok": true,
+    "reconstructed": -273784.8539825678,
+    "tolerance": 1e-05,
+    "unit": "EUR"
+   }
+  ],
+  "table_C3": {
+   "conventions": {
+    "(i) Remaining-life fraction $\\times$ SoH headroom": [
+     2514
+    ],
+    "(ii) Smaller of the two fractions": [
+     2516
+    ],
+    "(iii) Remaining-life fraction only": [
+     2518
+    ],
+    "(iv) (i) plus converter residual value": [
+     2520
+    ],
+    "(v) (iii) plus converter residual value": [
+     2522
+    ],
+    "No terminal credit": [
+     2524
+    ]
+   },
+   "range": [
+    2502,
+    2537
+   ]
+  }
+ },
+ "R5_sources": {
+  "evidence": {
+   "per_cycle": {
+    "staged_i1": {
+     "cost_breakdown_sha256": "a7d84d0b0512e4e17731914e53c851d637dd936ebdde5843b4797ff14ef52f2f",
+     "dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/dddc5b8382a39c0a_staged_i1",
+     "equal": {
+      "175": true,
+      "300_vs_S7_F": true,
+      "c_star": true
+     },
+     "per_cycle_sha256": "3eed13c2ba6233e18f2e75eeb324b492005cd08d962ea4fec0120fc251b83962",
+     "row": "E20"
+    },
+    "unit_i1": {
+     "cost_breakdown_sha256": "6d0bd24eae95c741500316f48bdd1969acc254ba74eb885fe6d58ea5c74504cd",
+     "dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+     "equal": {
+      "175": true,
+      "300_vs_S7_F": true,
+      "c_star": true
+     },
+     "per_cycle_sha256": "3d8f18a6777459b314ce4400475af760cd8745da6f546d6546503ddab875e93f",
+     "row": "E17"
+    },
+    "unit_i2": {
+     "cost_breakdown_sha256": "1f48149828cbf60ce0c895369813c81051ec72f534758c8eef2d19e6d2112f68",
+     "dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/6b05f4c326441274_unit_i2",
+     "equal": {
+      "175": true,
+      "300_vs_S7_F": true,
+      "c_star": true
+     },
+     "per_cycle_sha256": "0e601b9ab14eda5726c2580a3221f8daec76ca299bb53e0e02883dc0b99ca22a",
+     "row": "E18"
+    },
+    "unit_i3": {
+     "cost_breakdown_sha256": "d7e3d47dd2ebcb4b839e1a281c919b0b0c55785cfa6bb73cd450505f20d6b130",
+     "dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_002/evals/ecac63e76319052f_unit_i3",
+     "equal": {
+      "175": true,
+      "300_vs_S7_F": true,
+      "c_star": true
+     },
+     "per_cycle_sha256": "3d39e88fc5964afcd8c819e0a6956bfe4793d65925a996ef1e5d31d4e77f5288",
+     "row": "E19"
+    },
+    "x0_i1": {
+     "cost_breakdown_sha256": "8e8a92c5b0ca4289ef2e46451fc334e9fc28080727f4e73b08743e74af65d7d6",
+     "dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+     "equal": {
+      "175": true,
+      "300_vs_S7_F": true,
+      "c_star": true
+     },
+     "per_cycle_sha256": "4ed443b129c527d26a3c7b4fe222ba0a86309b8ad7cc4e5733e9128809e836de",
+     "row": "E14"
+    },
+    "x0_i2": {
+     "cost_breakdown_sha256": "33239cd90f95036d488734ed8717bc112766729892ccfd87280f8faa8a9165e6",
+     "dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/830a6306e0c27969_x0_i2",
+     "equal": {
+      "175": true,
+      "300_vs_S7_F": true,
+      "c_star": true
+     },
+     "per_cycle_sha256": "3619c0c5687529cf83d474e89ca609c83d4344f79925047b5a9e6703a4ab59ef",
+     "row": "E15"
+    },
+    "x0_i3": {
+     "cost_breakdown_sha256": "518bafeac4a9028c3eb6d16b06f42b69cab4ec9637a08a55a3c56125dc2276cf",
+     "dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_002/evals/0f20f46f0a99c162_x0_i3",
+     "equal": {
+      "175": true,
+      "300_vs_S7_F": true,
+      "c_star": true
+     },
+     "per_cycle_sha256": "e71bba3f501636179efcfc73c56cbb86f603db09e435dcb2618c7ffdbe0ad108",
+     "row": "E16"
+    }
+   },
+   "sha256": {
+    "discount_repricing_v1/discount_repricing.json": {
+     "equal": true,
+     "provenance_txt": "2446d5e307960677f54b0b8437e2780c5df244dccc89cad7131b02fc5c72cae0",
+     "sha256": "2446d5e307960677f54b0b8437e2780c5df244dccc89cad7131b02fc5c72cae0"
+    },
+    "pilot_ev_v1_result_r2/pilot_result.json": {
+     "equal": true,
+     "provenance_txt": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561",
+     "sha256": "c49ac8a0ab59c1f2a4cb813e8389ce0831c43a14881e9fd61b572ca007330561"
+    },
+    "sp2x_v1/compare_n7_three_run/sp_compare.json": {
+     "equal": true,
+     "provenance_txt": "7f4bdc8707d1f4b36582fc3d6c229f8a23ee6e15863a594b8689aec2655dce14",
+     "sha256": "7f4bdc8707d1f4b36582fc3d6c229f8a23ee6e15863a594b8689aec2655dce14"
+    },
+    "tv_repricing_v1/tv_repricing.json": {
+     "equal": true,
+     "provenance_txt": "e9309dd2bde2d96befc22e3c00b58e9cbc83b95884137df699d30272ec6836ee",
+     "sha256": "e9309dd2bde2d96befc22e3c00b58e9cbc83b95884137df699d30272ec6836ee"
+    }
+   }
+  },
+  "proposal_csv_byte_identical": false,
+  "proposal_csv_equal_after_crlf_to_lf": true,
+  "proposal_csv_rows_values_equal": true,
+  "proposal_csv_sha256": "8f7b2adc45614161a4e5d93c9744a8147b6851d792132972d8331aba9461e9df"
+ },
+ "R9_table": {
+  "file": "verify_supplement_v9_draft3r3_reconstruction.csv",
+  "rows": 100,
+  "sha256": "d4a7faa458361644fbd7ba7db90cc93acf24865ba14f9fde0f87b7fb3bd9d5bb"
+ },
+ "Y0": {
+  "pdf_pages": 34,
+  "pdf_sha256": "2fb131cd1c7bfe0b5e5d32c0a04ea081758ad5fe723d3509484a4c6dbd1c1e3c",
+  "predecessor_revision": {
+   "commit": "e6512a5c067df941abfac1aac8f7b7bf15ed9e20",
+   "dir": "manuscript_review/supplement_v9_draft2r4_43f4a56",
+   "draft": 2,
+   "pdf": "manuscript_review/supplement_v9_draft2r4_43f4a56/supplement.pdf",
+   "pdf_pages": 38,
+   "pdf_sha256": "33459c21de79161eed51da3f3548c05d354ed75807745cd6adb5873d554db79c",
+   "record": "manuscript_review/supplement_v9_draft2r4_43f4a56/supplement_v9_draft2r4_43f4a56_record.json",
+   "record_sha256": "9ff2ff4195d982626309386a076785046ebd48628c06e9684a713cd3909e9c5f",
+   "results_part": "manuscript_review/supplement_v9_build/parts/results_v9d2r4",
+   "rev": 4,
+   "zip": "SRP1_supplement_v9_draft2r4_13bf937b.zip",
+   "zip_sha256": "13bf937b89875634e909da9a25665b3d1fa17ecdc48526a20145b824b1c3d12d"
+  },
+  "record_sha256": "a850601245bddc07c9f4759916a8627bf6d22172f2a06343e324b7cf2b358688",
+  "zip": "SRP1_supplement_v9_draft3r3_47fcea26.zip",
+  "zip_sha256": "47fcea26fbf3db8a4a52c3d158819e1436614ee485d0a3db07a5a435b0988b28"
+ },
+ "Y0_rev3_draft_3_rev1": {
+  "commit": "4c6946b729eeb4641c6251730b0e33be69500a5a",
+  "dir": "manuscript_review/supplement_v9_draft3_43f4a56",
+  "draft": 3,
+  "pdf": "manuscript_review/supplement_v9_draft3_43f4a56/supplement.pdf",
+  "pdf_pages": 34,
+  "pdf_sha256": "03bccbee2e7745c760667cf3181093e8c85322c4696033399d28949484fc9712",
+  "record": "manuscript_review/supplement_v9_draft3_43f4a56/supplement_v9_draft3_43f4a56_record.json",
+  "record_sha256": "7d8096443b15082e1177eb4cdefc79e9b6492a8f48a2de6c3b144ba2bab34979",
+  "results_part": "manuscript_review/supplement_v9_build/parts/results_v9d3",
+  "rev": 1,
+  "zip": "SRP1_supplement_v9_draft3_072b4cae.zip",
+  "zip_sha256": "072b4caeede838fdb467a2ffb63017cec40d550ac259fd69ab798ee2fdc807b8"
+ },
+ "Y0_rev3_predecessor_revision": {
+  "commit": "8bb86797c770856b3e357efa34f5b4b22f80d734",
+  "dir": "manuscript_review/supplement_v9_draft3r2_43f4a56",
+  "draft": 3,
+  "pdf": "manuscript_review/supplement_v9_draft3r2_43f4a56/supplement.pdf",
+  "pdf_pages": 34,
+  "pdf_sha256": "2fb131cd1c7bfe0b5e5d32c0a04ea081758ad5fe723d3509484a4c6dbd1c1e3c",
+  "record": "manuscript_review/supplement_v9_draft3r2_43f4a56/supplement_v9_draft3r2_43f4a56_record.json",
+  "record_sha256": "4c44d073a01c19f894774f449ad8d7180f568bc12876a580fdc6f2a642125cc8",
+  "results_part": "manuscript_review/supplement_v9_build/parts/results_v9d3r2",
+  "rev": 2,
+  "zip": "SRP1_supplement_v9_draft3r2_072b4cae.zip",
+  "zip_sha256": "072b4caeede838fdb467a2ffb63017cec40d550ac259fd69ab798ee2fdc807b8"
+ },
+ "Y1": {
+  "added": [
+   "S8_comparison_inputs.csv",
+   "S9_adn7_interaction_2030_summer.csv",
+   "S9_tn_generation_2030_summer.csv"
+  ],
+  "entries_differing": [
+   "README.md",
+   "S8_comparison_inputs.csv",
+   "S9_adn7_interaction_2030_summer.csv",
+   "S9_tn_generation_2030_summer.csv",
+   "SHA256SUMS.txt"
+  ],
+  "identical": 33,
+  "table_captions_changed": [
+   {
+    "draft3": "Avoided DN flexibility and TN generation costs by planning period and season (k\\euro{}).",
+    "rev4": "Avoided DN flexibility cost and avoided TN generation cost of the selected plan against no storage, by planning period and season (k\\euro{} of total discounted planning cost, 2\\,\\%). Cells sum to the totals before rounding; individual cells are not separately resolved ($R = 10$~k\\euro{})."
+   },
+   {
+    "draft3": "Avoided flexibility costs by ADN and planning period (k\\euro{}). The shared ESS is connected at node~5.",
+    "rev4": "Avoided DN flexibility cost of the selected plan against no storage by network and planning period (k\\euro{}). The unit is connected at node~5. Cells sum to the totals before rounding; individual cells are not separately resolved ($R = 10$~k\\euro{})."
+   },
+   {
+    "draft3": "Savings relative to no storage (k\\euro{}, discounted at 2\\,\\%), utilization and SoH. Evaluation identifiers refer to Table~\\ref{tab:supp-record-costs}. Paired values refer to 2030--2034 and 2035--2039, respectively.",
+    "rev4": "Selected plan under the three aging settings: savings against no storage (k\\euro{} of total discounted planning cost, 2\\,\\%), utilization and state of health. E-numbers: rows of Table~\\ref{tab:supp-record-costs}. Per-period values: 2030--2034 / 2035--2039."
+   },
+   {
+    "draft3": "Differences in savings (first evaluation minus second). Percentages use operating savings without aging as the denominator. The calculation of $V$ retains the terminal credit even for runs optimized without it.",
+    "rev4": "Selected plan: differences between the aging settings (first minus second, k\\euro{}), as a share of the operating savings without aging where the paper states it so, with $V$ of each pair and its class. Rows: Table~\\ref{tab:supp-record-costs}. For evaluations re-optimized without the terminal credit, $\\nu$ and $V$ are those of $F = I + Q - C^{\\text{Salvage}}$, the convention of the classifier of record."
+   },
+   {
+    "draft3": "Net savings at $0.75\\times$ the base flexibility prices (k\\euro{}). The last column identifies the comparison in Table~\\ref{tab:supp-pairs}.",
+    "rev4": "Net saving of the four fixed plans at 0.75$\\times$ the base flexibility prices (k\\euro{}; negative: a cost increase), with the row of Table~\\ref{tab:supp-pairs}."
+   }
+  ]
+ },
+ "Y2_Y3": {
+  "facts": {
+   "abs_total_at_bound": [
+    -0.003003
+   ],
+   "d_down_period21": -0.9986956773274187,
+   "d_import_period21": 1.006747403945651,
+   "ess_period21": -0.9990140734501712,
+   "ess_period8": -0.9985055916278426,
+   "flags_period21": [
+    "1,2,3",
+    "1,2,3"
+   ],
+   "tn_d_period8": -0.6486122080476315
+  },
+  "proposal_tn_sha256": "881f5ee334d8f62c590b5dd0324463cada89463b3acf48ae7380c796e2c2d690",
+  "tn_equals_proposal_values": true,
+  "tn_max_deviation": {
+   "abs_diff_vs_d": 1.2434497875801753e-14,
+   "abs_vs_workbooks": 0.0,
+   "d_vs_budget": 0.0,
+   "d_vs_workbooks": 0.0
+  },
+  "workbook_sha256": {
+   "no_storage": "ac4e3b53e7de8ee1f2d9742c16d1d4bce161cafaf9c74589c8a712ee78647fd0",
+   "with_unit": "1897bdb731b26bdf33c2af0f3e2dc8edede8450f66f5006ffee5837bb19024c5"
+  }
+ },
+ "Y4": {
+  "failures": [],
+  "undeclared_new_tokens": [],
+  "values": {
+   "$-49.6$~k\\euro{}": "-49.6",
+   "$182.4$~k\\euro{}": "182.4",
+   "0.06~MWh": "0.06",
+   "0.65~MW": "0.65",
+   "0.774": "0.774",
+   "0.893": "0.893",
+   "0.97~MWh": "0.97",
+   "1.000": "1.000",
+   "1.00~MW": "1.00",
+   "1.01~MW": "1.01",
+   "1.87~MWh": "1.87",
+   "131.8": "131.8",
+   "155.2~k\\euro{}": "155.2",
+   "192.0~k\\euro{}": "192.0",
+   "1\\,076.0~k\\euro{}": "1076.0",
+   "2.51~MWh": "2.51",
+   "229.5": "229.5",
+   "230.6~k\\euro{}": "230.6",
+   "3.10~MWh": "3.10",
+   "3.51~MWh": "3.51",
+   "323.3": "323.3",
+   "5.45~MWh": "5.45",
+   "61.8\\,\\%": "61.8",
+   "65.6\\,\\%": "65.6",
+   "845.4~k\\euro{}": "845.4"
+  }
+ },
+ "Y5": {
+  "aux_number_changes": [],
+  "aux_page_changes": {
+   "fig:supp-displaced-autumn": [
+    "35",
+    "31"
+   ],
+   "fig:supp-displaced-spring": [
+    "33",
+    "31"
+   ],
+   "fig:supp-displaced-summer": [
+    "34",
+    "31"
+   ],
+   "fig:supp-displaced-winter": [
+    "36",
+    "31"
+   ],
+   "fig:supp-soh-selected": [
+    "38",
+    "34"
+   ],
+   "fig:supp-unit-operation-autumn": [
+    "31",
+    "30"
+   ],
+   "fig:supp-unit-operation-spring": [
+    "29",
+    "30"
+   ],
+   "fig:supp-unit-operation-winter": [
+    "32",
+    "30"
+   ],
+   "tab:supp-075": [
+    "37",
+    "34"
+   ],
+   "tab:supp-aging-selected": [
+    "37",
+    "33"
+   ],
+   "tab:supp-aging-selected-pairs": [
+    "37",
+    "33"
+   ],
+   "tab:supp-savings-network": [
+    "35",
+    "32"
+   ],
+   "tab:supp-savings-period-season": [
+    "34",
+    "32"
+   ]
+  },
+  "pages": [
+   38,
+   34
+  ]
+ },
+ "Y6": {
+  "geometry": [
+   [
+    4,
+    2,
+    4,
+    4,
+    4
+   ],
+   [
+    4,
+    2,
+    4,
+    4,
+    4
+   ]
+  ],
+  "grid_pages": [
+   [
+    "30"
+   ],
+   [
+    "31"
+   ]
+  ]
+ },
+ "Y8": {
+  "adn7_interaction_ordinal_static": [
+   3
+  ],
+  "figures_in_4_2": {
+   "fig:res_adn7_interaction": true,
+   "fig:res_unit_operation": true
+  },
+  "old_titles": {},
+  "s9_diff_vs_proposal": [
+   "--- proposal/s9.tex",
+   "+++ draft3/s9.tex",
+   "@@ -9 +9 @@",
+   "-Figures~\\ref{fig:supp-unit-operation-spring}--\\ref{fig:supp-unit-operation-winter} extend the summer and winter results in Section~4.2 of the article to all four seasons. Each representative day starts and ends at 50\\,\\% of the available capacity, which falls from 3.51~MWh in 2030--2034 to 3.10~MWh in 2035--2039. Dashed lines mark 10\\,\\% and 90\\,\\% of available capacity. Positive power denotes charging.",
+   "+Figures~\\ref{fig:supp-unit-operation-spring}--\\ref{fig:supp-unit-operation-winter} extend the summer and winter results in Section~4.2 of the article to all four seasons. Each representative day starts and ends at 50\\,\\% of the available energy, which falls from 3.51~MWh in 2030--2034 to 3.10~MWh in 2035--2039. Dashed lines mark 10\\,\\% and 90\\,\\% of available energy. Positive power denotes charging.",
+   "@@ -38 +37,0 @@",
+   "-\\clearpage",
+   "@@ -42 +41 @@",
+   "-On the summer day of 2030, the unit discharges at approximately 1~MW during both 07:00--08:00 and 20:00--21:00 (Section~4.2 of the article). In the morning, conventional TN generation falls by 0.65~MW compared with operation without storage. In the evening, all three conventional generators are at their lower limits in both evaluations. Imports into the ADN at node~7 rise by 1.01~MW and downward flexibility activation falls by 1.00~MW. The accompanying data archive provides the hourly series for the ADN at node~7 and the corresponding changes in conventional generation.",
+   "+On the representative summer day of 2030 discussed in Section~4.2 of the article, the unit discharges at approximately 1~MW during both 07:00--08:00 and 20:00--21:00. In the morning, conventional TN generation falls by 0.65~MW compared with operation without storage. In the evening, all three conventional generators are at their lower limits in both evaluations. Imports into the ADN at node~7 rise by 1.01~MW and downward flexibility activation falls by 1.00~MW. The accompanying data archive provides the hourly series for the ADN at node~7 and the corresponding changes in conventional generation.",
+   "@@ -128 +127 @@",
+   "-For both models with aging, operation was re-optimized when the terminal credit was excluded. Without aging, the credit is constant and can be subtracted from the net saving without changing the schedule. Table~\\ref{tab:supp-aging-selected-pairs} reports the pairwise differences using the criteria of Section~\\ref{sec:supp-pairs}.",
+   "+For both models with aging, operation was re-optimized when the terminal credit was excluded. Without aging, the credit is constant and can be subtracted from the net saving without changing the schedule. Table~\\ref{tab:supp-aging-selected-pairs} reports the pairwise differences using the criteria of Section~\\ref{sec:supp-pairs}. A comparison of the same plan under two settings is resolved when $|\\Delta| > R + 3$~k\\euro{}, $V \\le R/4$ and the evaluation limits are met.",
+   "@@ -182 +181 @@",
+   "-\\caption{SoH at installation and at the end of each subsequent planning period. The dash-dotted line marks the minimum admissible SoH of 0.70.}",
+   "+\\caption{SoH at installation and at the end of each subsequent planning period, with the terminal credit included (E23, E72 and E71). The dash-dotted line marks the minimum admissible SoH of 0.70. At the end of the second planning period, the SoH is 0.774, 0.893 and 1.000 for cycling and calendar aging, cycling aging only and no aging, respectively. The net savings without terminal credit, 131.8, 229.5 and 323.3~k\\euro{}, come from different evaluations (E54 and E73, re-optimized without the credit, and E71 with the constant credit subtracted). Table~\\ref{tab:supp-aging-selected} compares the settings in detail.}"
+  ],
+  "s9_failures": [],
+  "section_4_2": [
+   [
+    "4.2",
+    "Shared ESS Investment and Operational Benefits",
+    1358,
+    1434
+   ]
+  ],
+  "tex_equal_rev4": {
+   "s1.tex": true,
+   "s2.tex": true,
+   "s3.tex": true,
+   "s4.tex": true,
+   "s5.tex": true,
+   "s6.tex": true,
+   "s7.tex": true,
+   "s8.tex": true
+  },
+  "version_mentions": []
+ },
+ "Y9": {
+  "diff_vs_rev4": [
+   "--- v9_draft2r4/README.md",
+   "+++ v9_draft3/README.md",
+   "@@ -32,0 +33 @@",
+   "+| S8 Investment Comparisons and Numerical Assessment | `S8_comparison_inputs.csv` | 27 | 4 | none (data only) |",
+   "@@ -34,8 +35,10 @@",
+   "-| S9 Selected plan: operation, savings and aging | `S9_aging_selected_plan.csv` | 5 | 21 | Table S15 |",
+   "-| S9 Selected plan: operation, savings and aging | `S9_aging_selected_plan_pairs.csv` | 6 | 8 | Table S16 |",
+   "-| S9 Selected plan: operation, savings and aging | `S9_displaced_flexibility.csv` | 96 | 12 | Figures S17, S18, S19, S20 |",
+   "-| S9 Selected plan: operation, savings and aging | `S9_displaced_flexibility_daily.csv` | 12 | 8 | none (data only) |",
+   "-| S9 Selected plan: operation, savings and aging | `S9_dn_savings_by_network.csv` | 4 | 5 | Table S14 |",
+   "-| S9 Selected plan: operation, savings and aging | `S9_savings_by_period_and_season.csv` | 8 | 7 | Table S13 |",
+   "-| S9 Selected plan: operation, savings and aging | `S9_soh_selected_unit.csv` | 9 | 4 | Figure S21 |",
+   "-| S9 Selected plan: operation, savings and aging | `S9_unit_operation.csv` | 200 | 9 | Figures S13, S14, S15, S16 |",
+   "+| S9 Operation and Economic Performance of the Selected Plan | `S9_adn7_interaction_2030_summer.csv` | 24 | 13 | none (data only) |",
+   "+| S9 Operation and Economic Performance of the Selected Plan | `S9_aging_selected_plan.csv` | 5 | 21 | Table S15 |",
+   "+| S9 Operation and Economic Performance of the Selected Plan | `S9_aging_selected_plan_pairs.csv` | 6 | 8 | Table S16 |",
+   "+| S9 Operation and Economic Performance of the Selected Plan | `S9_displaced_flexibility.csv` | 96 | 12 | Figures S17, S18, S19, S20 |",
+   "+| S9 Operation and Economic Performance of the Selected Plan | `S9_displaced_flexibility_daily.csv` | 12 | 8 | none (data only) |",
+   "+| S9 Operation and Economic Performance of the Selected Plan | `S9_dn_savings_by_network.csv` | 4 | 5 | Table S14 |",
+   "+| S9 Operation and Economic Performance of the Selected Plan | `S9_savings_by_period_and_season.csv` | 8 | 7 | Table S13 |",
+   "+| S9 Operation and Economic Performance of the Selected Plan | `S9_soh_selected_unit.csv` | 9 | 4 | Figure S21 |",
+   "+| S9 Operation and Economic Performance of the Selected Plan | `S9_tn_generation_2030_summer.csv` | 24 | 8 | none (data only) |",
+   "+| S9 Operation and Economic Performance of the Selected Plan | `S9_unit_operation.csv` | 200 | 9 | Figures S13, S14, S15, S16 |",
+   "@@ -450,0 +454,59 @@",
+   "+### `S8_comparison_inputs.csv`",
+   "+",
+   "+Section S8 (Investment Comparisons and Numerical Assessment); shown in: none (data only). Inputs for recalculating the difference of the 17 comparisons D49 to D52, D62, D63, D65, D66, D68, D85 to D87 and D89 to D93 of Table S12 from previously evaluated operating schedules: two cost components of two scenario-set evaluations, the undiscounted operating cost of three expected-profile evaluations by planning period, and the planning cost of the seven error-allowance evaluations at two depths. Each row is identified by evaluation, quantity and index. The quantities and the formulas follow the column table. 27 rows, 4 columns.",
+   "+",
+   "+| column | unit | definition |",
+   "+|---|---|---|",
+   "+| `evaluation` |  | row of the evaluation record (E-number), as in S7_evaluation_record.csv and Table S9 |",
+   "+| `quantity` |  | quantity given in the row: flexibility_cost_internal, generation_cost, operating_cost_undiscounted or pilot_planning_cost (defined below the column table) |",
+   "+| `index` |  | horizon (the whole planning horizon), the first year of a five-year planning period (2025, 2030, 2035) or a coordination cycle (pilot_planning_cost) |",
+   "+| `amount_EUR` | EUR | amount of the quantity, EUR, full precision |",
+   "+",
+   "+Quantities of the column quantity (amounts in EUR, full precision):",
+   "+",
+   "+| quantity | index | evaluations | definition |",
+   "+|---|---|---|---|",
+   "+| `flexibility_cost_internal` | horizon | E64, E66 | expected discounted cost of the flexibility activated in the ADNs over the planning horizon |",
+   "+| `generation_cost` | horizon | E64, E66 | expected discounted cost of conventional generation in the TN over the planning horizon |",
+   "+| `operating_cost_undiscounted` | 2025, 2030, 2035 | E14, E17, E23 | operating cost of the five-year planning period starting in the indicated year, weighted by the calendar years and days that the representative days stand for but not discounted; interface settlement excluded |",
+   "+| `pilot_planning_cost` | k_star of the evaluation, or 175 | E14 to E20 | total planning cost F at the cycle at which the residual-based stopping rule would have stopped the evaluation (column k_star of S7_evaluation_record.csv), or at cycle 175 |",
+   "+",
+   "+#### Recalculating the 17 comparisons",
+   "+",
+   "+The formulas below give the column difference of S8_pairwise_comparisons.csv for D49 to D52, D62, D63, D65, D66, D68, D85 to D87 and D89 to D93 from this file and S7_evaluation_record.csv. They use the evaluated operating schedules and do not rerun the investment selection or the operational optimization. They recalculate the difference only, not its resolution terms or its class.",
+   "+",
+   "+Notation: F, I and C are the columns F_eur, I_eur and C_salvage_eur of S7_evaluation_record.csv (total planning cost, investment cost and terminal credit in the objective; an empty credit counts as 0), with the E-number of the evaluation as subscript: F23 is F_eur of E23. Use the unrounded values. A negative difference against no storage is a positive net saving.",
+   "+",
+   "+**Terminal credit (D49, D50, D65, D66, D85, D86, D87).** These seven differences need only S7_evaluation_record.csv and the following assumptions. The 1 MVA and 1.25 MVA plans (E23 and E24 with the credit in the objective, E54 and E55 without it) have 4 MWh installed at node 5 in 2030; with a calendar lifetime of 15 years, 5 of the 15 years remain at the end of the horizon (2040). Set L = 5/15 and",
+   "+",
+   "+- B = C71, the credit of the selected plan without aging (E71): the full remaining-life credit of the energy capacity, its SoH headroom being complete;",
+   "+- H = C23 / B, the normalized SoH headroom of E23;",
+   "+- M = (B / L) * min(L, H), the credit of E23 under convention (ii);",
+   "+- K = (I24 - I23) / 0.25 * L / 1.02^10, the discounted residual value of the 1 MVA converter. The two plans differ only by 0.25 MVA of converter rating; I is discounted to 2025 from the installation year 2030, and the factor 1.02^10 moves it to the end of the horizon, from which every credit is discounted (15 years at 2 %). The 1.25 MVA converter has the residual value 1.25 * K.",
+   "+",
+   "+E54 and E55 have no terminal credit in their objectives; a credit that is constant for a plan does not change which of its operating schedules is optimal.",
+   "+",
+   "+| comparison | convention | difference (EUR) |",
+   "+|---|---|---|",
+   "+| D49 | (iv) | F23 - K - F14 |",
+   "+| D50 | (v) | F54 - B - K - F14 |",
+   "+| D65 | (ii) | F23 + C23 - M - F14 |",
+   "+| D66 | (iii) | F54 - B - F14 |",
+   "+| D85 | (iv) | F24 - F23 - 0.25 * K |",
+   "+| D86 | (v) | F55 - F54 - 0.25 * K |",
+   "+| D87 | (iii) | F55 - F54 (B cancels) |",
+   "+",
+   "+The conventions are those of Table C.3 of the paper: (i) remaining-life fraction times SoH headroom (the credit in the objective), (ii) the smaller of the two fractions, (iii) remaining-life fraction only, (iv) (i) plus the converter residual value, (v) (iii) plus the converter residual value. D65 keeps the operating schedule obtained under convention (i): the formula gives this fixed-dispatch value only, not the other end of the range of D65 (bracket_eur in the column other_terms).",
+   "+",
+   "+**Fixed operation at other discount rates (D51, D52, D89 to D93).** For plan i (E14, E17 or E23), let Q(i, y) be operating_cost_undiscounted of the planning period starting in year y, and t the installation year minus 2025 (t = 0 for E14 and E17, t = 5 for E23). For a discount rate r (a decimal):",
+   "+",
+   "+    F(i, r) = sum over y = 2025, 2030, 2035 of Q(i, y) / (1 + r)^(y - 2025)",
+   "+              + I(i) * (1.02 / (1 + r))^t",
+   "+              - C(i) * (1.02 / (1 + r))^15",
+   "+",
+   "+At r = 0.02 this is F_eur of S7_evaluation_record.csv. The difference is F(i, r) - F(E14, r): at r = 0, 0.05 and 0.08 it gives D93, D51 and D52 for i = E23, and D90, D91 and D92 for i = E17. D89 is 100 r at the zero of F(E17, r) - F(E14, r), found by bisection on the interval from 0.02 to 0.05. The operating schedules stay those evaluated at 2 %; D89 is a crossing for these fixed schedules and implies nothing about a plan re-optimized at another rate.",
+   "+",
+   "+**Scenario-set components (D62, D63).** D62 is flexibility_cost_internal of E66 minus that of E64; D63 is generation_cost of E66 minus that of E64. They are components: the total planning cost includes other terms.",
+   "+",
+   "+**Error allowance (D68).** For each of E14 to E20, let d(n) = P(n, k_star(n)) - P(n, 175), where P(n, k) is pilot_planning_cost of evaluation n at index k and k_star(n) the column k_star of S7_evaluation_record.csv. For the nine pairs (a, b) with a one of E17 to E19 and b one of E14 to E16, and the six pairs with a = E20 and b one of E14 to E19, the offset is |d(a) - d(b)|. D68 is twice the largest of these 15 offsets (other_terms gives the largest offset). The cycle-300 values of S7_evaluation_record.csv are not used here.",
+   "+",
+   "@@ -477,0 +540,20 @@",
+   "+### `S9_adn7_interaction_2030_summer.csv`",
+   "+",
+   "+Section S9 (Operation and Economic Performance of the Selected Plan); shown in: none (data only). Selected plan against no storage on the representative summer day of 2030, in 24 one-hour periods: the net active power of the shared ESS at node 5 and, for the ADN at node 7, the active-power import from the TN and the upward and downward flexibility activated, without storage (E14 in Table S9) and with the selected unit (E23 in Table S9), with their differences (with the unit minus without storage). Both evaluations use expected profiles at the base flexibility prices after 300 coordination cycles; the selected unit includes cycling and calendar aging and the terminal credit. Figures S17 to S20 instead show the downward flexibility of the three ADNs together in 2035, with the difference taken in the opposite order (without storage minus with the unit). 24 rows, 13 columns.",
+   "+",
+   "+| column | unit | definition |",
+   "+|---|---|---|",
+   "+| `year` |  | representative year (2030) |",
+   "+| `season` |  | representative day (summer) |",
+   "+| `period` |  | operating period t = 1 to 24 of one hour; period t runs from hour t - 1 to hour t |",
+   "+| `ess_net_power_n5_MW` | MW | net active power of the shared ESS at node 5 in the evaluation with the selected unit (E23), positive when charging; hourly mean |",
+   "+| `adn7_import_no_storage_MW` | MW | active power imported by the ADN at node 7 from the TN, measured on the DSO side of the interface, positive into the ADN; evaluation without storage (E14); hourly mean |",
+   "+| `adn7_import_with_unit_MW` | MW | as adn7_import_no_storage_MW, evaluation with the selected unit (E23) |",
+   "+| `d_adn7_import_MW` | MW | adn7_import_with_unit_MW - adn7_import_no_storage_MW |",
+   "+| `adn7_up_no_storage_MW` | MW | upward flexibility activated in the ADN at node 7 (increase in demand), summed over its 32 flexible loads, as a positive magnitude; evaluation without storage (E14) |",
+   "+| `adn7_up_with_unit_MW` | MW | as adn7_up_no_storage_MW, evaluation with the selected unit (E23) |",
+   "+| `adn7_down_no_storage_MW` | MW | downward flexibility activated in the ADN at node 7 (decrease in demand), summed over its 32 flexible loads, as a positive magnitude; evaluation without storage (E14) |",
+   "+| `adn7_down_with_unit_MW` | MW | as adn7_down_no_storage_MW, evaluation with the selected unit (E23) |",
+   "+| `d_up_MW` | MW | adn7_up_with_unit_MW - adn7_up_no_storage_MW |",
+   "+| `d_down_MW` | MW | adn7_down_with_unit_MW - adn7_down_no_storage_MW; negative = less downward activation with the unit |",
+   "+",
+   "@@ -480 +562 @@",
+   "-Section S9 (Selected plan: operation, savings and aging); shown in: Table S15. Selected plan under the three aging settings and without terminal credit: costs, savings against no storage, utilization and state of health. 5 rows, 21 columns.",
+   "+Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Table S15. Selected plan under the three aging settings and without terminal credit: costs, savings against no storage, utilization and state of health. 5 rows, 21 columns.",
+   "@@ -508 +590 @@",
+   "-Section S9 (Selected plan: operation, savings and aging); shown in: Table S16. Selected plan: differences between the aging settings, with their numerical variation and class. 6 rows, 8 columns.",
+   "+Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Table S16. Selected plan: differences between the aging settings, with their numerical variation and class. 6 rows, 8 columns.",
+   "@@ -523 +605 @@",
+   "-Section S9 (Selected plan: operation, savings and aging); shown in: Figures S17, S18, S19, S20. Selected plan: downward flexibility procured hour by hour in the three ADNs, without storage and with the unit, on the four representative days of 2025 and 2035, per ADN and summed. 96 rows, 12 columns.",
+   "+Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Figures S17, S18, S19, S20. Selected plan: downward flexibility procured hour by hour in the three ADNs, without storage and with the unit, on the four representative days of 2025 and 2035, per ADN and summed. 96 rows, 12 columns.",
+   "@@ -542 +624 @@",
+   "-Section S9 (Selected plan: operation, savings and aging); shown in: none (data only). Selected plan: downward flexibility displaced by the unit over each representative day of 2025 and 2035, per ADN and in total. 12 rows, 8 columns.",
+   "+Section S9 (Operation and Economic Performance of the Selected Plan); shown in: none (data only). Selected plan: downward flexibility displaced by the unit over each representative day of 2025 and 2035, per ADN and in total. 12 rows, 8 columns.",
+   "@@ -557 +639 @@",
+   "-Section S9 (Selected plan: operation, savings and aging); shown in: Table S14. Selected plan against no storage: avoided DN flexibility cost by ADN and planning period. 4 rows, 5 columns.",
+   "+Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Table S14. Selected plan against no storage: avoided DN flexibility cost by ADN and planning period. 4 rows, 5 columns.",
+   "@@ -569 +651 @@",
+   "-Section S9 (Selected plan: operation, savings and aging); shown in: Table S13. Selected plan against no storage: avoided DN flexibility cost and avoided TN generation cost by planning period and season. 8 rows, 7 columns.",
+   "+Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Table S13. Selected plan against no storage: avoided DN flexibility cost and avoided TN generation cost by planning period and season. 8 rows, 7 columns.",
+   "@@ -583 +665 @@",
+   "-Section S9 (Selected plan: operation, savings and aging); shown in: Figure S21. State of health of the selected unit at installation and at the end of each planning period under the three aging settings. 9 rows, 4 columns.",
+   "+Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Figure S21. State of health of the selected unit at installation and at the end of each planning period under the three aging settings. 9 rows, 4 columns.",
+   "@@ -591,0 +674,15 @@",
+   "+### `S9_tn_generation_2030_summer.csv`",
+   "+",
+   "+Section S9 (Operation and Economic Performance of the Selected Plan); shown in: none (data only). Selected plan against no storage on the representative summer day of 2030, in 24 one-hour periods: the change in the total active-power output of the conventional TN generators 1, 2 and 3 (with the unit minus without storage; renewable generators excluded), the generators at their lower output limit in each evaluation, and the total conventional output in each evaluation, without storage (E14 in Table S9) and with the selected unit (E23 in Table S9). The totals are read from the evaluation records; their difference equals the change within 1e-8 MW. 24 rows, 8 columns.",
+   "+",
+   "+| column | unit | definition |",
+   "+|---|---|---|",
+   "+| `year` |  | representative year (2030) |",
+   "+| `season` |  | representative day (summer) |",
+   "+| `period` |  | operating period t = 1 to 24 of one hour; period t runs from hour t - 1 to hour t |",
+   "+| `d_conventional_TN_MW` | MW | change in the total active-power output of the conventional TN generators 1, 2 and 3 (renewable generators excluded): evaluation with the selected unit (E23) minus evaluation without storage (E14), the sum of the three per-generator changes; small nonzero values are kept as computed |",
+   "+| `at_lower_no_storage` |  | identifiers of the conventional TN generators at their lower output limit in the evaluation without storage (E14), comma-separated; empty when none. A generator is at its limit when its output is within 0.0001 MW of the lower bound of the model: 0 MW relaxed by the bound tolerance of 1e-5 p.u. (100 MVA base), i.e. -0.001 MW |",
+   "+| `at_lower_with_unit` |  | as at_lower_no_storage, evaluation with the selected unit (E23) |",
+   "+| `conventional_TN_no_storage_MW` | MW | total active-power output of the conventional TN generators 1, 2 and 3 in the evaluation without storage (E14); hourly mean. In periods with all three generators at their lower limit the total is about -0.003 MW: each lower bound (0 MW) is relaxed by -0.001 MW (see at_lower_no_storage) |",
+   "+| `conventional_TN_with_unit_MW` | MW | as conventional_TN_no_storage_MW, evaluation with the selected unit (E23); conventional_TN_with_unit_MW - conventional_TN_no_storage_MW = d_conventional_TN_MW within 1e-8 MW in every period |",
+   "+",
+   "@@ -594 +691 @@",
+   "-Section S9 (Selected plan: operation, savings and aging); shown in: Figures S13, S14, S15, S16. Selected plan: stored energy and net active power of the unit, hour by hour, on the four representative days of 2030 and 2035, with the 10 % and 90 % limits of the available energy. 200 rows, 9 columns.",
+   "+Section S9 (Operation and Economic Performance of the Selected Plan); shown in: Figures S13, S14, S15, S16. Selected plan: stored energy and net active power of the unit, hour by hour, on the four representative days of 2030 and 2035, with the 10 % and 90 % limits of the available energy. 200 rows, 9 columns."
+  ],
+  "failures": []
+ },
+ "controls": [
+  {
+   "caught_exactly": true,
+   "control": "Y8: the same-plan sentence (S3-C1) removed from s9.tex"
+  },
+  {
+   "caught_exactly": true,
+   "control": "Y8: one SoH caption number (0.893) removed"
+  },
+  {
+   "caught_exactly": true,
+   "control": "Y2: the interaction CSV altered by one byte"
+  },
+  {
+   "caught_exactly": true,
+   "control": "Y3: the TN change of period 8 altered by 1e-6 MW"
+  },
+  {
+   "caught_exactly": true,
+   "control": "Y6: Figure S20 moved to the next page (an .aux edit)"
+  },
+  {
+   "caught_exactly": true,
+   "control": "Y8: \"0.75\" removed from the opening"
+  },
+  {
+   "caught_exactly": true,
+   "control": "Y9: a data-note fact dropped from the README"
+  },
+  {
+   "caught_exactly": true,
+   "control": "Z: the old \"(Section 4.2 of the article)\" placement reinstated (the draft-3 sentence)"
+  },
+  {
+   "caught_exactly": true,
+   "control": "Z: one \"available capacity\" reinstated"
+  },
+  {
+   "caught_exactly": true,
+   "control": "Z: the S3-C4 sentence altered by one word (\"representative\" -> \"typical\")"
+  },
+  {
+   "caught_exactly": true,
+   "control": "R7: one input altered by 1 EUR (E64 flexibility_cost_internal)"
+  },
+  {
+   "caught_exactly": true,
+   "control": "R4: one row removed (E14 operating_cost_undiscounted 2025)"
+  },
+  {
+   "caught_exactly": true,
+   "control": "R4: a duplicate row (E14 operating_cost_undiscounted 2025 twice)"
+  },
+  {
+   "caught_exactly": true,
+   "control": "R4: E17 relabelled as E18 (operating_cost_undiscounted 2030)"
+  },
+  {
+   "caught_exactly": true,
+   "control": "R7: the inputs file present but only the seven credit rows checked"
+  },
+  {
+   "caught_exactly": true,
+   "control": "R5: one source JSON with a sha256 mismatch (tv_repricing.json, one byte changed)"
+  },
+  {
+   "caught_exactly": true,
+   "control": "R3: the README formula for D49 altered (F23 - K - F14 -> F23 + K - F14)"
+  }
+ ],
+ "failures": [],
+ "git_head": "bd1de5b91223cf5fc01f7709f121d03c42d2f7aa",
+ "guards": {
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verifier": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "verify_0": [],
+  "w180a_module": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  }
+ },
+ "stage": "P5.15 S56 W-v9k: supplement v9 draft 3 revision 3 (stage 3.5) verifier: Y0-Y10 and R1-R10 against the committed revision 2; the 17 comparisons recalculated here from the archive, the 83 operand checks re-run: 100 of 100 (zero solves)",
+ "supplement_dir": "manuscript_review/supplement_v9_draft3r3_43f4a56",
+ "verdict_pass": true,
+ "verifier_sha256": "becb9f603a7e802e63b8767e46cb781cec276516e63f34aa98a09f52a1ba9cf6"
+}

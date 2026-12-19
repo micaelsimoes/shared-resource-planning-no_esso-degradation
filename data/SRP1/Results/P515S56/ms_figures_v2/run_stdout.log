@@ -1,0 +1,54 @@
+10:10:27 [ok] source data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/multiscenario_terminal.json 4a7d34e811dc9b4c
+10:10:27 [ok] source data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/evaluation_record.json 907ff744f25d8825
+10:10:27 [ok] source data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/s56_cost_breakdown.json 639364a80c8ffd50
+10:10:27 [ok] source data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/component_levels_terminal.json 9f6c147ce29137de
+10:10:27 [ok] source data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/results/SRP1_distributed_terminal.xlsx 1897bdb731b26bdf
+10:10:27 [ok] source data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/multiscenario_terminal.json e3bffb4489a45e7d
+10:10:27 [ok] source data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/evaluation_record.json d135656e548a1a2c
+10:10:27 [ok] source data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/s56_cost_breakdown.json 8e8a92c5b0ca4289
+10:10:27 [ok] source data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/component_levels_terminal.json a23d470792d40513
+10:10:27 [ok] source data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1/results/SRP1_distributed_terminal.xlsx ac4e3b53e7de8ee1
+10:10:27 [ok] source data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x/esso_capture/s39_D/node5_cycle300.jsonl 15aac7cbeac32528
+10:10:27 [ok] source data/SRP1/Results/P515S56/phase2x_ev_v3/phase_results.json 2f8778b5ed573492
+10:10:27 [ok] source data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json 3c1688c822a22647
+10:10:27 [ok] source data/SRP1/Results/P515S56/manuscript_tables_v4/tables.json 026cd6201340e9d9
+10:10:30 [ok] (id) C1 identity plan: eval key 241b04a8d9d43881..., plan n5_y2030_p1_e4, flex x2.0 (old label; new 1x), K = 300, certified, settled, 0 local failures, one scenario per block, F/I/TV = 811,825,206.34 / 944,672.09 / 51,071.49 to the cent
+10:10:30 [ok] (id) C2 identity x0: eval key 142a02890a1d630f..., plan x0, flex x2.0 (old label; new 1x), K = 300, certified, settled, 0 local failures, one scenario per block, F/I/TV = 812,007,610.45 / 0.00 / 0.00 to the cent
+10:10:30 [ok] (id) C3 same instance: case, lattice instance, EV scenario checksum, case-file sha, xlsx combined scenario sha, cohort formulation equal in both records
+10:10:30 [ok] (id) C4 case-file year / day order (ESSO capture indices y, d)
+10:10:30 [ok] (b1) B1a E_av(y) = published available capacity: evaluation_record == s56_cost_breakdown == e6 certificate (exact) == xlsx Capacity Available (rel 1e-12)
+10:10:30 [ok] (b1) B1b DSO-5 copy agrees with the plotted TSO copy within 1e-3 (SoC MWh, pnet MW; re-declared after scratch trial 1, which used v1's 1e-4); one shared ESS in the DSO block
+10:10:30 [ok] (b1) B1c xlsx SharedESS TSO rows (node 5, Expected): SoC[MVAh] and P[MW] == plotted (1e-9); network denominator SoC[MVAh]/SoC[%] == E_av within rel 1e-5 (re-declared after scratch trial 1, which used the v1 value 1e-6)
+10:10:30 [ok] (b1) B1d (reported) signed margins to the 10 % / 90 % lines, contacts at 1e-4 MWh, closure SoC(24) - 50 % E_av
+10:10:30 [ok] (b1) B1e (reported) ESSO cohort (y_inv 2030) schedule from the cycle-300 capture (recursion of ESSO row 3) and its pnet against the TSO copy
+10:10:30 [ok] (b1) B1f sign convention: ESSO capture pnet == pch - pdch (1e-9 MW) and the plotted TSO SoC increments == eta_ch max(pnet,0) - max(-pnet,0)/eta_dch (1e-4 MWh): positive pnet = charging
+10:10:30 [ok] (b2) B2a xlsx Consumption DSO-5 2035 Pc_flex / Qc_flex: 32 loads, Expected rows == scenario-0 rows (exact), hour columns 0..23
+10:10:30 [ok] (b2) B2b no material simultaneous up/down: sum |Pc_flex| == flexibility.p (up + down) within 0.01 MWh per block-day
+10:10:30 [ok] (b2) B2c hourly reconstruction sum_h m c_flex[h] (p_down + q_down) == per_scenario cost_flexibility within 1.0 EUR per block-day (x admm_block_weight reported against component levels)
+10:10:30 [ok] (b2) B2e (reported) reactive materiality: downward reactive / downward active quantity over the plotted blocks = 0 (material iff >= 0.01); not material -> not drawn
+10:10:30 [ok] (b3) B3a block set (48) and admm_block_weight equal in both records and == Years[y] x Days[d] / 1.02^(y - 2025) (rel 1e-12)
+10:10:30 [ok] (b3) B3b per block: weighted flexibility_cost_internal (DSO) == per_scenario cost_flexibility x w and weighted generation_cost (TSO) == generation_conventional_cost x w (1e-6 EUR); DSO generation 0, TSO flexibility 0
+10:10:30 [ok] (b3) B3c table sums == record totals_weighted differences == tables v4 T4.dec.EV.dflex / dgen (negated) to the cent; 845.4 and 230.6 kEUR; block sums == totals_weighted in each record (1e-6 EUR)
+10:10:30 [ok] (b3) B3d unit per period (T3 per-block formula): one live cohort (5, 2030); E_rated derived == 4 MWh (1e-9); efc and SoH == evaluation_record storage_per_node; SoH == xlsx Capacity Available; AE == SoH (end point)
+10:10:30 [ok] (b1) fig_b1_unit_operation_Spring: deterministic PDF (drawn twice, equal sha256) and no clipped text
+10:10:30 wrote fig_b1_unit_operation_Spring.pdf 6bd733e319bff28e
+10:10:30 [ok] (b1) fig_b1_unit_operation_Summer: deterministic PDF (drawn twice, equal sha256) and no clipped text
+10:10:30 wrote fig_b1_unit_operation_Summer.pdf a3b6109e6143b050
+10:10:30 [ok] (b1) fig_b1_unit_operation_Autumn: deterministic PDF (drawn twice, equal sha256) and no clipped text
+10:10:30 wrote fig_b1_unit_operation_Autumn.pdf 23a3142dfde4216e
+10:10:31 [ok] (b1) fig_b1_unit_operation_Winter: deterministic PDF (drawn twice, equal sha256) and no clipped text
+10:10:31 wrote fig_b1_unit_operation_Winter.pdf 27c5f8b068585f36
+10:10:31 [ok] (b1) fig_b1_unit_operation_summer_winter: deterministic PDF (drawn twice, equal sha256) and no clipped text
+10:10:31 wrote fig_b1_unit_operation_summer_winter.pdf 261fa7d236a1b067
+10:10:31 [ok] (b2) fig_b2_displaced_flexibility_Spring: deterministic PDF (drawn twice, equal sha256) and no clipped text
+10:10:31 wrote fig_b2_displaced_flexibility_Spring.pdf 677cc72277c42552
+10:10:31 [ok] (b2) fig_b2_displaced_flexibility_Summer: deterministic PDF (drawn twice, equal sha256) and no clipped text
+10:10:31 wrote fig_b2_displaced_flexibility_Summer.pdf 6269e1bc4626a650
+10:10:31 [ok] (b2) fig_b2_displaced_flexibility_Autumn: deterministic PDF (drawn twice, equal sha256) and no clipped text
+10:10:31 wrote fig_b2_displaced_flexibility_Autumn.pdf 03552ceb4f6732d8
+10:10:31 [ok] (b2) fig_b2_displaced_flexibility_Winter: deterministic PDF (drawn twice, equal sha256) and no clipped text
+10:10:31 wrote fig_b2_displaced_flexibility_Winter.pdf f70332bdd72f4463
+10:10:31 [ok] (b2) fig_b2_displaced_flexibility_summer_winter: deterministic PDF (drawn twice, equal sha256) and no clipped text
+10:10:31 wrote fig_b2_displaced_flexibility_summer_winter.pdf ff0d0fee777616ce
+10:10:32 guards: solve {'permitted_solve': 0, 'permitted_exec': 0, 'blocked_solve': 0, 'blocked_exec': 0} verify []; pickle {'load': 0, 'loads': 0, 'Unpickler': 0}; builds {'Model.__init__': 0}
+10:10:32 checks: 28/28 ok; written 10/10 PDFs, 4/4 CSVs

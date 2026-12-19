@@ -1,0 +1,26 @@
+W-v9d (P5.15 S56, supplement v9 draft 3, stage 3): the commands behind this evidence directory, in run order. Zero solves.
+P = /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python ; R = repository root ; S = /private/tmp/claude-501/s/455958068561/scratchpad/w_v9d
+E = manuscript_review/supplement_v9_draft3_evidence ; proposal = manuscript_review/supplement_v9_proposals/JES_S9_proposal.zip (sha256 6cc52da0...) unzipped into $S/proposal
+
+1. S9.diff applied to draft 1's s9.tex (= revision 4's): cd $S/patchchk && patch -p1 -o s9_patched.tex < ../proposal/S9.diff   (logs/patch_s9diff.*; result = proposal s9.tex byte for byte)
+2. check_s9.py (untrusted; -I, from empty scratch directories):
+   cd $S/check_rel && $P -I $S/proposal/check_s9.py $R              > check_s9/check_s9_rel.stdout.log 2> check_s9/check_s9_rel.stderr.log   (rc 0)
+   cd $S/check_abs && $P -I $S/proposal/check_s9.py $R --absolute   > check_s9/check_s9_abs.stdout.log 2> check_s9/check_s9_abs.stderr.log   (rc 0)
+   outputs copied to check_s9/relative/ and check_s9/absolute/ (CRLF, as written by check_s9.py)
+3. Figure ordinal of fig:res_adn7_interaction (attempt to compile main.tex at 43f4a56 offline, scratch cache copy, canonical cache untouched):
+   cd $S/article_compile/src && TECTONIC_CACHE_DIR=$S/article_compile/cache_copy SOURCE_DATE_EPOCH=315532800 tectonic --only-cached --keep-logs --keep-intermediates main.tex   (failed: elsarticle.cls not cached)
+   cd $S/article_compile/src && TECTONIC_CACHE_DIR=$S/article_compile/cache_copy tectonic --only-cached --outfmt aux elsarticle.ins   (failed: docstrip.tex not cached)
+   logs in article_ordinal/; the ordinal was taken from the static float order of main.tex instead (verify_supplement.py --v9-draft3, Y8)
+4. Writers committed (ab3d4667). Results part: $P -u manuscript_review/supp6_results.py --v9-draft3   > logs/supp6_results_v9_draft3.{stdout,stderr}.log   (44/44; committed c0831cbc)
+5. Draft: $P -u manuscript_review/gen_supplement.py --v9-draft3-at 43f4a56   > logs/gen_v9_draft3.{stdout,stderr}.log   (238 checks, 0 failed)
+6. Verifier: $P -u manuscript_review/verify_supplement.py --v9-draft3 --out-dir $E/verify_v9_draft3   > verify_v9_draft3/verify.{stdout,stderr}.log   (PASS)
+7. Revision-4 verifier (the 25 stage-2 negative controls) on the committed revision 4:
+   $P -u manuscript_review/verify_supplement.py --v9-draft2 --v9-draft2-rev 4 --out-dir $E/rev4_reverify/out   > rev4_reverify/verify_rev4.{stdout,stderr}.log   (PASS)
+   first attempt with a non-existing --out-dir ($S/rev4_reverify_out): rev4_reverify/verify_rev4_attempt1_no_outdir.* (FileNotFoundError writing the side tables: that mode needs an existing out-dir)
+8. Determinism: supp6 --v9-draft3 --out $S/det/results_v9d3_a ; gen --v9-draft3-at 43f4a56 --out-dir $S/det/draft3_a   (determinism/)
+9. Reproductions: bash tools/run_regens.sh > regen/driver.log 2> regen/driver.stderr.log ; $P -I tools/regen_cmp.py $S/rg > regen/regen_cmp.txt   (job logs in regen/job_logs/)
+10. Boundary test: $P -u manuscript_review/p515_v9_same_plan_boundary_test.py --out $E/boundary_test/boundary_test.json   > boundary_test/boundary_test.{stdout,stderr}.log
+11. Canonical Tectonic cache inventory: cd ~/Library/Caches/TectonicProject.Tectonic && find . -type f | sort | xargs -I{} shasum -a 256 {}   (cache/: before = $S/cache_before.sha256, after, final)
+12. Diffs: cd $S && $P -I $E/tools/make_diffs.py $R $E/diffs $S/proposal $S/check_rel $S/check_abs   (logs/make_diffs.*)
+13. PDF text and previews: swift tools/render.swift <draft PDF> previews 1.5278 1..34 --text > pdf_text/page_text_draft3_all.txt ; swift tools/render.swift <draft PDF> previews 1.5278 1,29,30,31,32,33,34
+    $P -I tools/pdf_text_words.py supplement_v9_draft2r4_evidence/pdf_text/page_text_rev4_all.txt pdf_text/page_text_draft3_all.txt > pdf_text/pdf_text_words_rev4_vs_draft3.txt

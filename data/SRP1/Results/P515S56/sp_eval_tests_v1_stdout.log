@@ -1,0 +1,41 @@
+PASS T1 exit 0
+PASS T1 all checks ok
+PASS T1 gross(3) = 890,819,080.84 and total = I + gross - TV exactly
+PASS T1 IPOPT iterations 3677 / 2881 / 2231
+PASS T1 cycle walls 392.0 / 271.9 / 218.5 s
+PASS T1 terminal phase 581.0 s
+PASS T1 peak tree RSS 15.51 GiB, in the terminal phase
+PASS T1 k* None, not settled, S over all 3 cycles
+PASS T1 S over 3 cycles = max F - min F
+PASS T1 clone-only IPOPT inventory == committed smoke inventory (60 files)
+PASS T1 no clone-only eval file for the smoke (its main copy is complete)
+PASS T2 S == map_record V[S] bitwise: 142a02890a1d630f_x0_i1
+PASS T2 S == map_record V[S] bitwise: d0d1e73d329ddbb7_x0__settled__ev_3x
+PASS T2 S == map_record V[S] bitwise: ca7e4b1e5a7c30df_n5_y2030_p1_e4__settled__ev_3x
+PASS T3 k* = first cycle with consec >= 10
+PASS T3 first converged cycle 6; reset at 8
+PASS T3 last window 21..30 would certify
+PASS T3 a non-converged cycle in the window fails it
+PASS T3 K < W: no window, k* None
+PASS T4 first active 6, 10 active, contiguous, last W at tail depth
+PASS T4 every record at the tail tol from cycle 8 (cycle 7 has one off)
+PASS T4 floor status counted over the last W (cycles 11-15: 3 odd x 4, 2 even x 4)
+PASS T5 sums, medians, non-optimal, non-primary
+PASS T5 live mismatch detected
+PASS T6 means
+PASS T6 other_s = child - (build + init + sum + terminal)
+PASS T7 phases: build 1, init 4, terminal 12 GiB
+PASS T7 in-cycle max 10 GiB; reached (>= 98 %) at cycle 20
+PASS T7 growth after 50 = 0
+PASS T8 all held on in-range quantities
+PASS T8 P1 below range -> FAILED, margin flag
+PASS T8 P4 gross < reference -> FAILED, sign flag
+PASS T8 P3 no k* -> FAILED with the uncertified-form fallback
+PASS T8 P2 plateau after cycle 50 fails the plateau part only
+PASS T8 P8 above range
+PASS T8 closed boundaries held (P1 24.0, P2 20.5, P3 150, P4 equality, P8 7.0)
+PASS T8 post-smoke projection scored
+PASS T9 --out exists -> exit 2, nothing written
+PASS T9 missing input -> exit 2, --out not created
+PASS T10 SolveProfileGuard verify(0) == [] and pickle blocked 0
+40/40 PASS

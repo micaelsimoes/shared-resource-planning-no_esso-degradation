@@ -1,0 +1,36 @@
+09:57:54 P5.15 S56 D2 -- discount-rate repricing at 2x, fixed operation (zero solves); git HEAD c2c1812430ca8e66af9485d09740a6bf502dab1f; tracked changes: none
+09:57:55 GATE x0: {"gross": 2.384185791015625e-07, "gross_weighted_blocks": 3.5762786865234375e-07, "gross_s46": 4.76837158203125e-07, "gross_s46_reweighted": 4.76837158203125e-07, "I": 0.0, "I_master": 0.0, "TV": 0.0, "TV_per_node_max": 0.0, "F": 2.384185791015625e-07, "F_pool": 2.384185791015625e-07}
+09:57:55 GATE unit: {"gross": 3.5762786865234375e-07, "gross_weighted_blocks": 3.5762786865234375e-07, "gross_s46": 3.5762786865234375e-07, "gross_s46_reweighted": 3.5762786865234375e-07, "I": 0.0, "I_master": 0.0, "TV": 5.0592361585039394e-36, "TV_per_node_max": 5.0592361585039394e-36, "F": 3.5762786865234375e-07, "F_pool": 3.5762786865234375e-07}
+09:57:55 GATE n5: {"gross": 3.5762786865234375e-07, "gross_weighted_blocks": 3.5762786865234375e-07, "gross_s46": 2.384185791015625e-07, "gross_s46_reweighted": 0.0, "I": 0.0, "I_master": 0.0, "TV": 0.0, "TV_per_node_max": 0.0, "F": 3.5762786865234375e-07, "F_pool": 3.5762786865234375e-07}
+09:57:55 GATE dF_unit_minus_x0: 5.960464477539062e-07
+09:57:55 GATE dF_n5_minus_x0: 5.960464477539062e-07
+09:57:55 GATE all_pass True
+09:57:55 r 0.00 x0: I 0.00 gross 887,298,112.85 TV 0.00 F 887,298,112.85 budget_ok True
+09:57:55 r 0.00 unit: I 317,957.01 gross 886,920,136.18 TV 0.00 F 887,238,093.19 budget_ok True dF_vs_x0 -60,019.66 value 377,976.67 value/I 1.1888 (gross-only 1.1888)
+09:57:55 r 0.00 n5: I 1,042,994.32 gross 886,050,069.18 TV 68,735.50 F 887,024,328.00 budget_ok False dF_vs_x0 -273,784.85 value 1,316,779.17 value/I 1.2625 (gross-only 1.1966)
+09:57:55 r 0.00 unit_minus_x0: dF -60,019.66 = dI 317,957.01 + dgross -377,976.67 - dTV 0.00; bar 31.90; beyond R+3k True
+09:57:55 r 0.00 n5_minus_x0: dF -273,784.85 = dI 1,042,994.32 + dgross -1,248,043.67 - dTV 68,735.50; bar 71.36; beyond R+3k True
+09:57:55 r 0.00 n5_minus_unit: dF -213,765.19 = dI 725,037.31 + dgross -870,067.00 - dTV 68,735.50; bar 70.81; beyond R+3k True
+09:57:55 r 0.02 x0: I 0.00 gross 812,007,610.45 TV 0.00 F 812,007,610.45 budget_ok True
+09:57:55 r 0.02 unit: I 317,957.01 gross 811,667,801.83 TV 0.00 F 811,985,758.84 budget_ok True dF_vs_x0 -21,851.61 value 339,808.62 value/I 1.0687 (gross-only 1.0687)
+09:57:55 r 0.02 n5: I 944,672.09 gross 810,931,605.74 TV 51,071.49 F 811,825,206.34 budget_ok True dF_vs_x0 -182,404.11 value 1,127,076.20 value/I 1.1931 (gross-only 1.1390)
+09:57:55 r 0.02 unit_minus_x0: dF -21,851.61 = dI 317,957.01 + dgross -339,808.62 - dTV 0.00; bar 26.17; beyond R+3k True
+09:57:55 r 0.02 n5_minus_x0: dF -182,404.11 = dI 944,672.09 + dgross -1,076,004.71 - dTV 51,071.49; bar 58.54; beyond R+3k True
+09:57:55 r 0.02 n5_minus_unit: dF -160,552.50 = dI 626,715.08 + dgross -736,196.09 - dTV 51,071.49; bar 58.09; beyond R+3k True
+09:57:55 r 0.05 x0: I 0.00 gross 721,840,525.00 TV 0.00 F 721,840,525.00 budget_ok True
+09:57:55 r 0.05 unit: I 317,957.01 gross 721,546,405.35 TV 0.00 F 721,864,362.35 budget_ok True dF_vs_x0 23,837.35 value 294,119.66 value/I 0.9250 (gross-only 0.9250)
+09:57:55 r 0.05 n5: I 817,213.34 gross 720,970,690.31 TV 33,062.95 F 721,754,840.70 budget_ok True dF_vs_x0 -85,684.30 value 902,897.64 value/I 1.1048 (gross-only 1.0644)
+09:57:55 r 0.05 unit_minus_x0: dF 23,837.35 = dI 317,957.01 + dgross -294,119.66 - dTV 0.00; bar 26.17; beyond R+3k True
+09:57:55 r 0.05 n5_minus_x0: dF -85,684.30 = dI 817,213.34 + dgross -869,834.69 - dTV 33,062.95; bar 58.54; beyond R+3k True
+09:57:55 r 0.05 n5_minus_unit: dF -109,521.65 = dI 499,256.33 + dgross -575,715.03 - dTV 33,062.95; bar 58.09; beyond R+3k True
+09:57:55 r 0.08 x0: I 0.00 gross 652,399,282.82 TV 0.00 F 652,399,282.82 budget_ok True
+09:57:55 r 0.08 unit: I 317,957.01 gross 652,140,330.42 TV 0.00 F 652,458,287.43 budget_ok True dF_vs_x0 59,004.61 value 258,952.40 value/I 0.8144 (gross-only 0.8144)
+09:57:55 r 0.08 n5: I 709,844.41 gross 651,688,358.73 TV 21,668.30 F 652,376,534.83 budget_ok True dF_vs_x0 -22,747.99 value 732,592.39 value/I 1.0320 (gross-only 1.0015)
+09:57:55 r 0.08 unit_minus_x0: dF 59,004.61 = dI 317,957.01 + dgross -258,952.40 - dTV 0.00; bar 26.17; beyond R+3k True
+09:57:55 r 0.08 n5_minus_x0: dF -22,747.99 = dI 709,844.41 + dgross -710,924.09 - dTV 21,668.30; bar 58.54; beyond R+3k True
+09:57:55 r 0.08 n5_minus_unit: dF -81,752.59 = dI 391,887.40 + dgross -451,971.70 - dTV 21,668.30; bar 58.09; beyond R+3k True
+09:57:55 BREAK-EVEN unit_minus_x0: signs {'0.0': '-', '0.02': '-', '0.05': '+', '0.08': '+'} roots [0.03335206026955373]
+09:57:55 BREAK-EVEN n5_minus_x0: signs {'0.0': '-', '0.02': '-', '0.05': '-', '0.08': '-'} roots [0.09520534364432354]
+09:57:55 BREAK-EVEN n5_minus_unit: signs {'0.0': '-', '0.02': '-', '0.05': '-', '0.08': '-'} roots []
+09:57:55 checks 115/115; failed []; pickle {'load': 0, 'loads': 0}; guards {'d2_discount_repricing': [], 's46_zero_solve_reports': []}; inputs 23; wall 1.5 s
+09:57:55 all_pass True

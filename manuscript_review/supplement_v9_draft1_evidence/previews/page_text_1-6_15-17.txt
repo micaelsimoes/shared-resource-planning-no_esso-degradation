@@ -1,0 +1,465 @@
+=== page 1 ===
+Supplementary material for:
+Degradation-Aware Planning of Shared Battery Energy Storage
+Systems for Coordinated Transmission and Distribution System
+Operation
+Sections S1–S3 describe the market and network data used to evaluate shared battery storage in the
+108-bus test system. Section S4 gives the numerical settings. Sections S5–S8 document the coordination
+benchmark, investment screening, operational evaluations and comparisons between plans. Section S9
+examines how the selected battery operates, where the savings arise and how aging affects its economic
+value.
+The accompanying archive contains the input profiles and numerical results in CSV format, a data
+dictionary and a SHA-256 inventory. The prefix S identifies sections, tables and figures in this supplement.
+References without this prefix refer to the main article.
+Contents
+S1 Market Prices and Scenario Generation 2
+S2 Transmission Network Data 4
+S3 Distribution Network Data and Demand Flexibility 5
+S4 Numerical and Coordination Settings 15
+S5 Coordination benchmark 18
+S6 Screening results 19
+S7 Evaluation record 21
+S8 Pairwise comparisons 25
+S9 Selected plan: operation, savings and aging 29
+1
+=== page 2 ===
+S1 Market Prices and Scenario Generation
+Wholesale energy prices were obtained from the Portuguese transmission system operator’s platform.
+Prices for downward demand flexibility were derived from the ATTEST project profiles, scaled to the
+base level of the case study (1×). Figures S1 and S2 show the three market scenarios and their expected
+hourly prices for each representative day in 2025.
+For each price series and season, a Gaussian copula with Gaussian kernel density marginals (band-
+width factor 0.10) was fitted to three standardized 24-hour profiles. Each fitted model generated 100
+synthetic daily profiles using a fixed random seed. For each representative year and day, three profiles
+were drawn separately for each price series and paired by index to form three equally probable market
+scenarios. The annual growth rates relative to 2025 were 2.50% for wholesale prices and 2.00% for flexi-
+bility prices. Conventional generation in the transmission network (TN) was valued at the corresponding
+hourly wholesale price.
+The investment search used the probability-weighted mean price in each hour. The flexibility prices
+in Figure S2 define the base case (1×). The alternative price levels (0.5×, 0.75× and 1.5×) scale the
+base flexibility prices uniformly across all hours, days and years, leaving wholesale prices unchanged.
+The archive provides the base profiles, annual growth rates, scenario prices and expected prices for all
+representative years.
+Spring 2025
+Summer 2025
+175
+Wholesale energy price, [ /MWh]
+140
+150
+120
+125
+100
+75
+50
+25
+0
+100
+80
+60
+40
+Autumn 2025
+Winter 2025
+Wholesale energy price, [ /MWh]
+160
+140
+130
+140
+120
+120
+110
+100
+80
+100
+90
+60
+00:00 04:00 08:00 12:00 16:00 20:00
+00:00 04:00 08:00 12:00 16:00 20:00
+Hour
+Hour
+Energy Scenario 1 Scenario 2 Scenario 3 Expected profile
+Figure S1: Wholesale energy prices of the market scenarios, 2025. Thin lines: the three scenarios (dotted,
+dashed, dash-dotted); thick lines: expected profile used in the planning search.
+2
+=== page 3 ===
+Spring 2025
+Summer 2025
+110
+120
+Flexibility price, [ /MWh]
+100
+110
+90
+100
+80
+70
+60
+50
+90
+80
+70
+40
+Autumn 2025
+Winter 2025
+150
+90
+Flexibility price, [ /MWh]
+140
+80
+130
+70
+120
+110
+60
+100
+50
+90
+40
+00:00 04:00 08:00 12:00 16:00 20:00
+Hour
+00:00 04:00 08:00 12:00 16:00 20:00
+Hour
+Flexibility Scenario 1 Scenario 2 Scenario 3 Expected profile
+Figure S2: Flexibility procurement prices of the market scenarios at the base level (1×), 2025. Thin
+lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning
+search.
+3
+=== page 4 ===
+S2 Transmission Network Data
+Table S1 lists the three conventional generators and six renewable generators in the IEEE 9-bus TN. The
+installed capacities of the wind and solar photovoltaic (PV) generators vary across planning periods.
+Table S1: Generators of the TN and installed capacity in each representative year.
+Generator Node Type Installed capacity, [MW]
+2025 2030 2035
+1 1 Conventional 250 250 250
+2 2 Conventional 300 300 300
+3 3 Conventional 270 270 270
+4 4 Wind 20 30 50
+5 6 Wind 40 60 60
+6 8 Wind 25 40 40
+7 4 Solar PV 12 20 20
+8 6 Solar PV 20 30 50
+9 8 Solar PV 15 25 25
+For each technology and season, three profiles of available power per unit of installed capacity were
+normalized using min–max scaling. A Gaussian copula with kernel density marginals (bandwidth factor
+0.10) was fitted to these profiles to generate 100 synthetic daily profiles. For each representative year
+and day, three profiles were drawn for each generator and scaled by its installed capacity in that year.
+Figure S3 shows the available wind and solar PV generation in 2025, aggregated by technology.
+The archive provides the base profiles and the scenario and expected profiles for each generator in all
+representative years.
+Spring 2025
+Summer 2025
+Available generation, [MW]
+35
+30
+25
+20
+15
+10
+5
+0
+40
+30
+20
+10
+0
+Autumn 2025
+Winter 2025
+50
+50
+Available generation, [MW]
+40
+40
+30
+30
+20
+10
+20
+10
+0
+0
+00:00 04:00 08:00 12:00 16:00 20:00
+Hour
+00:00 04:00 08:00 12:00 16:00 20:00
+Hour
+Wind Solar PV Scenario 1 Scenario 2 Scenario 3 Expected profile
+Figure S3: Available TN wind and solar PV generation, 2025, summed over generators. Thin lines: the
+three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.
+4
+=== page 5 ===
+S3 Distribution Network Data and Demand Flexibility
+The active distribution networks (ADNs) connected to TN nodes 5, 7 and 9 share the IEEE 33-bus
+topology, line parameters and load locations. Their base demands and renewable generation portfolios
+differ. Table S2 lists the renewable generators in each ADN. The interface transformers at nodes 5,
+7 and 9 are rated at 200, 100 and 150 MVA, respectively. The archive provides the bus, branch and
+interface data.
+Table S2: Renewable generators in each ADN and their installed capacities by representative year.
+ADN at TN Generator Bus Type Installed capacity, [MW]
+2025 2030 2035
+Node 5 2 6 Wind 40 50 50
+3 23 Solar PV 15 25 25
+4 25 Solar PV 20 20 30
+5 18 Solar PV 8 15 35
+Node 7 2 6 Wind 40 50 50
+3 23 Wind 40 40 40
+4 25 Solar PV 10 20 20
+5 18 Solar PV 10 10 30
+Node 9 2 6 Wind 20 50 50
+3 25 Solar PV 30 30 30
+4 23 Solar PV 30 30 50
+5 18 Solar PV 30 30 40
+Each ADN supplies 32 flexible loads (FLs), one at each bus from 2 to 33. Hourly multipliers applied to
+the base active and reactive demands determine the static component of active demand and the reactive
+demand, respectively. Table S3 gives the share of the ADN-level flexible demand and of the upward and
+downward flexibility limits allocated to each load. These shares are common to all three ADNs and sum
+to one within each network.
+From 2025 onwards, static active demand and reactive demand grow by 1.25% per year. Flexible
+demand and both activation limits grow by 3.00% per year. Each FL can shift demand between hours
+while preserving its daily energy consumption. Only downward activation is remunerated. The model
+sets the reactive flexibility limits to 10−5 p.u. to represent the absence of this service.
+Table S3: Load locations and flexible-load allocation ratios common to the three ADNs.
+Load Bus FL ratio Load Bus FL ratio Load Bus FL ratio
+[%] [%] [%]
+1 2 2.69 12 13 1.62 23 24 11.31
+2 3 2.42 13 14 3.23 24 25 11.31
+3 4 3.23 14 15 1.62 25 26 1.62
+4 5 1.62 15 16 1.62 26 27 1.62
+5 6 1.62 16 17 1.62 27 28 1.62
+6 7 5.38 17 18 2.42 28 29 3.23
+7 8 5.38 18 19 2.42 29 30 5.38
+8 9 1.62 19 20 2.42 30 31 4.04
+9 10 1.62 20 21 2.42 31 32 5.65
+10 11 1.21 21 22 2.42 32 33 1.62
+11 12 1.62 22 23 2.42
+The input data include three daily profiles per season for each demand multiplier, the flexible compo-
+nent of demand, both activation limits and renewable generation per unit of capacity. For each load and
+season, a joint model was fitted to the active and reactive demand multipliers. For flexible demand and
+its two activation limits, the joint model used observations pooled across all four seasons. Each fit used
+min–max normalization and a Gaussian copula with kernel density marginals (bandwidth factor 0.10)
+to generate 100 synthetic profiles. For each representative year and day, three profiles per load were
+5
+=== page 6 ===
+then sampled separately for each quantity. Renewable generation profiles were obtained as described in
+Section S2.
+The TN and the three ADNs were sampled independently. Pairing their profiles by index yielded
+three equally probable operating scenarios. Market and operating scenarios were assumed independent.
+Their nine combinations therefore have probability 1/9 each. The expected operating profiles are the
+hourly probability-weighted means of the three operating scenarios.
+Figures S4–S12 show the 2025 profiles of renewable generation, demand and flexibility limits aggre-
+gated within each ADN. The archive provides the underlying base data and the scenario and expected
+profiles for each load and generator in all representative years.
+Spring 2025
+Summer 2025
+Available generation, [MW]
+30
+25
+20
+15
+10
+5
+0
+40
+30
+20
+10
+0
+Autumn 2025
+Winter 2025
+25
+25
+Available generation, [MW]
+20
+20
+15
+15
+10
+5
+0
+10
+5
+0
+00:00 04:00 08:00 12:00 16:00 20:00
+Hour
+00:00 04:00 08:00 12:00 16:00 20:00
+Hour
+Wind Solar PV Scenario 1 Scenario 2 Scenario 3 Expected profile
+Figure S4: ADN at TN node 5: available wind and solar PV generation, 2025, summed over generators.
+Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the
+planning search.
+6
+=== page 15 ===
+S4 Numerical and Coordination Settings
+Table S4 gives the solver and coordination settings for the investment evaluations described in Ap-
+pendix A of the main article. Symbols follow the nomenclature of the main article. The two rightmost
+columns distinguish evaluations using expected profiles from those using all nine joint scenarios. A single
+entry spanning both columns applies to both formulations.
+During screening, a plan can be classified once the residual test is satisfied for ten consecutive coor-
+dination cycles. Evaluations used to confirm investment decisions and report storage savings run for 300
+cycles. The nine-scenario evaluations use a common storage schedule and day-ahead interface commit-
+ments across scenarios. The physical acceptance checks used for the expected-profile comparisons do not
+apply to these evaluations (Appendix A.5).
+Table S4: Numerical settings of the evaluations with expected profiles and with nine joint scenarios.
+Symbol Setting Expected profiles Scenario set
+Interior-point solver
+Solver Linear solver (CoinHSL 2023.11.17) Network models: convergence
+tolerance
+Network models: acceptable
+tolerance
+Network models: complementarity
+tolerance
+Network models: complementarity
+tolerance in cycles following a cycle
+that satisfies the residual test
+Iteration limit per solve Network models: initial-point bound
+push and fraction (also for slacks)
+Shared ESS agents: convergence and
+acceptable tolerances
+Retry of a failed local solve IPOPT 3.14.18 through Pyomo 6.9.5
+MA97 (network models); MA57 (shared ESS
+agents)
+10−5
+10−4 after 5 iterations
+TN 5 × 10−4; DNs 10−4 (solver default)
+10−6 (all network models)
+500 (network models and shared ESS agents)
+TN 10−6; DNs 10−5
+10−10; 10−9 after 5 iterations
+Cold start on an iteration-limit, infeasibility or
+solver-error termination: TN acceptable
+tolerance 10−4 after 1 iteration; DNs primary
+settings; shared ESS agents acceptable
+tolerance 10−9 after 1 iteration. If the retry
+fails in the same way, a second cold start with
+the adaptive barrier-parameter update
+Normalization
+σ Common objective scale 93,635,360
+wy,d Median block weight over the TN
+412.1075
+and DN models
+κE Scale of the shared ESS agents’
+227,211
+consensus terms, σ/ mediany,d wy,d
+Sref Reference converter rating (storage
+2.5 MVA
+powers divided by 2Sref)
+RI
+i Interface-transformer rating of the
+DN at TN node i (p.u. on the
+100 MVA TN base)
+node 5: 200 MVA (2 p.u.); node 7: 100 MVA
+(1 p.u.); node 9: 150 MVA (1.5 p.u.)
+Penalties and adaptation
+ρV
+, ρPF
+, ρE Initial penalties (all agents) 0.0077, 0.198, 0.01;
+pilot evaluations for
+εF also with all initial
+penalties multiplied
+by 0.5 and by 2
+5 (3 for decreasing ρPF)
+0.0077, 0.198, 0.01
+Residual balancing: ratio of
+normalized residuals that triggers a
+change
+(continued on the next page)
+15
+=== page 16 ===
+Table S4: (continued)
+Symbol Setting Expected profiles Scenario set
+Residual balancing: multiplication
+or division factor; penalty bounds
+End of adaptation Storage channel 1.5; [10−4
+, 104]
+per channel after 10 cycles without change; all
+channels at cycle 200
+penalty held at its initial value until its dual
+residual is below its tolerance for 5 consecutive
+cycles
+Residual test and stopping
+εabs, εrel Absolute and relative residual
+tolerances
+10−5
+, 10−4
+Stopping rule 10 consecutive cycles
+satisfying the residual
+test (evaluations that
+classify search
+neighbors)
+Cycle limit; evaluations for
+300 cycles; acceptance
+acceptance and reporting
+and reported
+evaluations run all
+300 cycles with the
+stopping rule disabled
+Type-II Anderson acceleration memory 5,
+regularization 10−10;
+history kept when a
+step is rejected
+R, εF Comparison resolution; error
+10 ke; 17.49 ke allowance at the stopping-rule depth
+τCl Acceptance limits: interface
+active-power mismatch; shared ESS
+slacks; network closure slacks
+12.5 kW; 10−5 MW or
+MVAr;
+τCl = 10−5 p.u. of the
+100 MVA block base
+not used
+300 cycles, all
+evaluations with the
+stopping rule disabled
+not used
+10 ke; not used
+not applied
+Storage-model numerical settings
+εC Tolerance of the normalized
+complementarity condition (network
+models and cohort rows of the
+shared ESS agents)
+εCl Bound of the daily closure slacks in
+the network models, as a fraction of
+EAv
+e,y
+cCl Price of the daily closure slacks in
+the network models
+cσ Penalty of the shared ESS agents’
+slacks, per MW or MVAr and
+interval
+εE Throughput weight of the shared
+ESS agents, per MW of charging or
+discharging and interval
+10−4
+0.05 (plus 10−5 p.u.)
+1,000 e/MWh
+10,000
+10−5
+Scenario-wise coupling
+ωs Scenarios and probabilities 1 (expected profiles) 3 market × 3
+Interface consensus channels voltage; active and
+reactive exchange
+operation scenarios;
+ωs = 1/9
+voltage of each
+scenario; active and
+reactive commitment;
+active and reactive
+deviation of each
+scenario; scenario
+terms weighted by ωs
+(continued on the next page)
+16
+=== page 17 ===
+Table S4: (continued)
+Symbol Setting Expected profiles Scenario set
+Penalties of the interface channels ρV
+, ρPF the same ρV and ρPF
+for all scenarios,
+commitments and
+deviations; one
+adaptation per
+channel, on the
+combined residual
+r2 = ¯r2 + ∑s
+ωsr2
+s
+17

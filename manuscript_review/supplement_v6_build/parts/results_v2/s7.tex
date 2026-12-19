@@ -1,0 +1,211 @@
+\section{Evaluation record}
+\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+\label{sec:supp-record}
+
+This section lists every evaluation continued to 300 coordination cycles with the stopping rule disabled that underlies the results of the paper: 63 expected-profile evaluations and the three evaluations under the full scenario set. Together with the 44 stopping-rule (exit) evaluations of the screening stage (Section~\ref{sec:supp-screening}) they make up the 110 evaluations of the study. Table~\ref{tab:supp-record-costs} gives the costs and Table~\ref{tab:supp-record-terms} the numerical acceptance terms of each evaluation; Table~\ref{tab:supp-record-scenario} gives the interface terms of the scenario-set evaluations. Rows are numbered E1, E2, \dots; the pairwise comparisons of Section~\ref{sec:supp-pairs} refer to these numbers.
+
+A plan is written as cohorts node--year--MVA/MWh joined by +; for example, 5--2030--1/4 is the selected plan (1~MVA/4~MWh at node~5, installed in 2030) and 7--2025--0.25/1 the reference investment. Setting: aging setting and terminal credit; C\&C = Cycling and calendar aging, Cyc = Cycling aging only, None = No aging; ``no credit'' = re-optimized without the terminal credit (then $F = I + Q$ and $C^{\text{Salvage}}$ is not in the objective).
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{3.3cm}lrrrr@{}}
+\caption{Evaluation record: costs at cycle 300. $F = I + Q - C^{\text{Salvage}}$, \euro{} of total discounted planning cost (2\,\%); $Q$: evaluated expected discounted operating cost, interface settlement excluded; $C^{\text{Salvage}}$: terminal credit (convention of record); n.o.: not in the objective. $^{\dagger}$Evaluation entering a table of the paper. $R = 10\,000$~\euro{}; differences within about 3~k\euro{} of $R$ are reported as unresolved.}\label{tab:supp-record-costs}\\
+\toprule
+No. & Plan & Setting & $F$ (k\euro{}) & $I$ (k\euro{}) & $Q$ (k\euro{}) & $C^{\text{Salvage}}$ (k\euro{}) \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\emph{(continued)}}\\
+\toprule
+No. & Plan & Setting & $F$ (k\euro{}) & $I$ (k\euro{}) & $Q$ (k\euro{}) & $C^{\text{Salvage}}$ (k\euro{}) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{7}{@{}l}{\emph{Expected-profile, 1$\times$, planning search: start pool}}\\
+E1$^{\dagger}$ & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & C\&C & 665\,242.5 & 0.0 & 665\,242.5 & 0.0 \\
+E2$^{\dagger}$ & 7--2025--0.25/1 (reference investment) & C\&C & 665\,321.2 & 318.0 & 665\,003.3 & 0.0 \\
+E3 & 5--2030--0.5/1 + 7--2025--0.25/1 + 7--2030--0.25/0.5 + 9--2035--0.25/0.5 & C\&C & 665\,499.5 & 862.5 & 664\,684.4 & 47.5 \\
+\multicolumn{7}{@{}l}{\emph{Expected-profile, 1$\times$, the five neighbors closest to an improvement, re-evaluated}}\\
+E4 & 5--2030--0.25/0.5 & C\&C & 665\,281.0 & 141.9 & 665\,145.2 & 6.0 \\
+E5 & 5--2030--0.25/1 & C\&C & 665\,299.0 & 236.2 & 665\,076.3 & 13.5 \\
+E6 & 7--2030--0.25/0.5 & C\&C & 665\,290.4 & 141.9 & 665\,154.5 & 6.0 \\
+E7 & 9--2030--0.25/0.5 & C\&C & 665\,286.7 & 141.9 & 665\,150.7 & 5.9 \\
+E8 & 9--2030--0.25/1 & C\&C & 665\,303.3 & 236.2 & 665\,080.5 & 13.5 \\
+\multicolumn{7}{@{}l}{\emph{Expected-profile, 1.5$\times$, price-level evaluations}}\\
+E9$^{\dagger}$ & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & C\&C & 749\,409.6 & 0.0 & 749\,409.6 & 0.0 \\
+E10$^{\dagger}$ & 7--2025--0.25/1 (reference investment) & C\&C & 749\,446.2 & 318.0 & 749\,128.2 & 0.0 \\
+E11$^{\dagger}$ & 5--2030--1/4 (selected plan) & C\&C & 749\,459.2 & 944.7 & 748\,565.9 & 51.4 \\
+E12$^{\dagger}$ & 5--2030--1.25/4 & C\&C & 749\,471.1 & 992.3 & 748\,528.7 & 49.9 \\
+E13$^{\dagger}$ & 9--2030--1/4 & C\&C & 749\,470.5 & 944.7 & 748\,577.2 & 51.5 \\
+\multicolumn{7}{@{}l}{\emph{Expected-profile, 2$\times$, error-allowance pilot (initial penalties $\times$1, $\times$0.5, $\times$2)}}\\
+E14$^{\dagger}$ & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & C\&C, $\times$1 & 812\,007.6 & 0.0 & 812\,007.6 & 0.0 \\
+E15 & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & C\&C, $\times$0.5 & 812\,007.9 & 0.0 & 812\,007.9 & 0.0 \\
+E16 & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & C\&C, $\times$2 & 812\,007.7 & 0.0 & 812\,007.7 & 0.0 \\
+E17$^{\dagger}$ & 7--2025--0.25/1 (reference investment) & C\&C, $\times$1 & 811\,985.8 & 318.0 & 811\,667.8 & 0.0 \\
+E18 & 7--2025--0.25/1 (reference investment) & C\&C, $\times$0.5 & 811\,985.7 & 318.0 & 811\,667.7 & 0.0 \\
+E19 & 7--2025--0.25/1 (reference investment) & C\&C, $\times$2 & 811\,985.7 & 318.0 & 811\,667.7 & 0.0 \\
+E20 & 5--2030--0.5/1 + 7--2025--0.25/1 + 7--2030--0.25/0.5 + 9--2035--0.25/0.5 & C\&C, $\times$1 & 811\,973.6 & 862.5 & 811\,154.5 & 43.5 \\
+\multicolumn{7}{@{}l}{\emph{Expected-profile, 2$\times$, reference investment under the alternative aging settings}}\\
+E21$^{\dagger}$ & 7--2025--0.25/1 (reference investment) & Cyc & 811\,939.2 & 318.0 & 811\,621.3 & 0.0 \\
+E22$^{\dagger}$ & 7--2025--0.25/1 (reference investment) & None & 811\,895.8 & 318.0 & 811\,577.9 & 0.0 \\
+\multicolumn{7}{@{}l}{\emph{Expected-profile, 2$\times$, planning search: starting candidate, re-evaluated}}\\
+E23$^{\dagger}$ & 5--2030--1/4 (selected plan) & C\&C & 811\,825.2 & 944.7 & 810\,931.6 & 51.1 \\
+\multicolumn{7}{@{}l}{\emph{Expected-profile, 2$\times$, planning search: neighbor of the selected plan}}\\
+E24$^{\dagger}$ & 5--2030--1.25/4 & C\&C & 811\,827.9 & 992.3 & 810\,885.0 & 49.4 \\
+E25 & 5--2030--0.75/3 & C\&C & 811\,871.1 & 708.5 & 811\,200.7 & 38.2 \\
+E26 & 5--2030--1/3.5 & C\&C & 811\,849.3 & 850.4 & 811\,042.7 & 43.8 \\
+E27 & 5--2035--1/4 & C\&C & 811\,994.6 & 792.0 & 811\,431.4 & 228.7 \\
+E28 & 5--2030--1/3.5 + 5--2035--0.25/0.5 & C\&C & 811\,876.8 & 969.3 & 810\,980.2 & 72.7 \\
+E29 & 5--2030--1/3.5 + 7--2030--0.25/0.5 & C\&C & 811\,843.2 & 992.3 & 810\,899.6 & 48.7 \\
+E30 & 5--2030--1/3.5 + 7--2035--0.25/0.5 & C\&C & 811\,862.2 & 969.3 & 810\,964.0 & 71.1 \\
+E31 & 5--2030--1/3.5 + 9--2030--0.25/0.5 & C\&C & 811\,838.2 & 992.3 & 810\,894.6 & 48.7 \\
+E32 & 5--2030--1/3.5 + 9--2035--0.25/0.5 & C\&C & 811\,860.2 & 969.3 & 810\,962.0 & 71.2 \\
+\multicolumn{7}{@{}l}{\emph{Expected-profile, 2$\times$, planning search: neighbor of the reference investment}}\\
+E33 & 7--2025--0.25/0.5 & C\&C & 812\,022.0 & 191.0 & 811\,831.0 & 0.0 \\
+E34 & 7--2025--0.5/1 & C\&C & 812\,037.4 & 382.0 & 811\,655.4 & 0.0 \\
+E35 & 7--2025--0.5/1.5 & C\&C & 811\,997.1 & 509.0 & 811\,488.2 & 0.0 \\
+E36 & 7--2025--0.5/2 & C\&C & 811\,963.7 & 635.9 & 811\,327.8 & 0.0 \\
+E37 & 7--2030--0.25/1 & C\&C & 811\,967.4 & 236.2 & 811\,743.6 & 12.3 \\
+E38 & 5--2025--0.25/0.5 + 7--2025--0.25/1 & C\&C & 811\,992.3 & 509.0 & 811\,483.3 & 0.0 \\
+E39 & 5--2025--0.25/1 + 7--2025--0.25/1 & C\&C & 811\,956.3 & 635.9 & 811\,320.4 & 0.0 \\
+E40 & 5--2030--0.25/0.5 + 7--2025--0.25/1 & C\&C & 811\,975.4 & 459.8 & 811\,520.9 & 5.3 \\
+E41 & 5--2030--0.25/1 + 7--2025--0.25/1 & C\&C & 811\,940.2 & 554.1 & 811\,398.7 & 12.6 \\
+E42 & 5--2035--0.25/0.5 + 7--2025--0.25/1 & C\&C & 811\,997.2 & 436.9 & 811\,587.8 & 27.4 \\
+E43 & 5--2035--0.25/1 + 7--2025--0.25/1 & C\&C & 811\,982.6 & 515.9 & 811\,523.8 & 57.1 \\
+E44 & 7--2025--0.25/1 + 7--2030--0.25/0.5 & C\&C & 811\,980.6 & 459.8 & 811\,526.1 & 5.4 \\
+E45 & 7--2025--0.25/1 + 7--2030--0.25/1 & C\&C & 811\,945.9 & 554.1 & 811\,404.4 & 12.6 \\
+E46 & 7--2025--0.25/1 + 7--2035--0.25/0.5 & C\&C & 811\,999.7 & 436.9 & 811\,590.2 & 27.4 \\
+E47 & 7--2025--0.25/1 + 7--2035--0.25/1 & C\&C & 811\,985.5 & 515.9 & 811\,526.5 & 57.0 \\
+E48 & 7--2025--0.25/1 + 9--2025--0.25/0.5 & C\&C & 811\,996.9 & 509.0 & 811\,488.0 & 0.0 \\
+E49 & 7--2025--0.25/1 + 9--2025--0.25/1 & C\&C & 811\,960.8 & 635.9 & 811\,324.9 & 0.0 \\
+E50 & 7--2025--0.25/1 + 9--2030--0.25/0.5 & C\&C & 811\,978.7 & 459.8 & 811\,524.2 & 5.3 \\
+E51 & 7--2025--0.25/1 + 9--2030--0.25/1 & C\&C & 811\,943.5 & 554.1 & 811\,402.0 & 12.6 \\
+E52 & 7--2025--0.25/1 + 9--2035--0.25/0.5 & C\&C & 811\,998.8 & 436.9 & 811\,589.4 & 27.4 \\
+E53 & 7--2025--0.25/1 + 9--2035--0.25/1 & C\&C & 811\,984.1 & 515.9 & 811\,525.3 & 57.1 \\
+\multicolumn{7}{@{}l}{\emph{Expected-profile, 2$\times$, re-optimized without the terminal credit}}\\
+E54$^{\dagger}$ & 5--2030--1/4 (selected plan) & C\&C, no credit & 811\,875.8 & 944.7 & 810\,931.1 & n.o. \\
+E55$^{\dagger}$ & 5--2030--1.25/4 & C\&C, no credit & 811\,879.3 & 992.3 & 810\,887.0 & n.o. \\
+E56 & 5--2030--0.75/3 & C\&C, no credit & 811\,909.4 & 708.5 & 811\,200.9 & n.o. \\
+E57 & 5--2030--1/3.5 & C\&C, no credit & 811\,893.9 & 850.4 & 811\,043.5 & n.o. \\
+E58 & 5--2030--1/3.5 + 9--2030--0.25/0.5 & C\&C, no credit & 811\,889.7 & 992.3 & 810\,897.4 & n.o. \\
+\multicolumn{7}{@{}l}{\emph{Expected-profile, 3$\times$, price-level evaluations}}\\
+E59$^{\dagger}$ & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & C\&C & 875\,787.4 & 0.0 & 875\,787.4 & 0.0 \\
+E60$^{\dagger}$ & 7--2025--0.25/1 (reference investment) & C\&C & 875\,704.1 & 318.0 & 875\,386.2 & 0.0 \\
+E61$^{\dagger}$ & 5--2030--1/4 (selected plan) & C\&C & 875\,379.0 & 944.7 & 874\,484.7 & 50.4 \\
+E62$^{\dagger}$ & 5--2030--1.25/4 & C\&C & 875\,380.2 & 992.3 & 874\,436.3 & 48.3 \\
+E63$^{\dagger}$ & 9--2030--1/4 & C\&C & 875\,396.3 & 944.7 & 874\,502.3 & 50.6 \\
+\multicolumn{7}{@{}l}{\emph{Scenario set, 2$\times$, evaluation under the full scenario set}}\\
+E64$^{\dagger}$ & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & C\&C & 808\,187.4 & 0.0 & 808\,187.4 & 0.0 \\
+E65$^{\dagger}$ & 7--2025--0.25/1 (reference investment) & C\&C & 808\,177.3 & 318.0 & 807\,859.4 & 0.0 \\
+E66$^{\dagger}$ & 5--2030--1/4 (selected plan) & C\&C & 808\,024.4 & 944.7 & 807\,124.1 & 44.4 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{3.3cm}rrrrrl@{}}
+\caption{Evaluation record: numerical acceptance terms at cycle 300 (definitions in the appendix of the paper). $k^{\ast}$: cycle at which the residual-based stopping rule would have stopped the evaluation; $\nu$: range of the evaluated cost over the last ten cycles; $\Pi$: priced consensus residual; $A$: absolute priced consensus residual; $G$: priced residual physical slacks; Limits: number of evaluation limits met (interface mismatch $\le 12.5$~kW, shared ESS slacks $\le 10^{-5}$, closure slacks $\le \tau^{\text{Cl}}$, local solves successful, consistent cohort efficiencies). Every expected-profile evaluation is settled. Under the scenario set only $\nu$ enters the comparison rule; $\Pi$ is the value at cycle 300, reported only; $A$ and $G$ are not computable and the limits are not applied.}\label{tab:supp-record-terms}\\
+\toprule
+No. & Plan & $k^{\ast}$ & $\nu$ (\euro{}) & $\Pi$ (\euro{}) & $A$ (\euro{}) & $G$ (\euro{}) & Limits \\
+\midrule
+\endfirsthead
+\multicolumn{8}{@{}l}{\emph{(continued)}}\\
+\toprule
+No. & Plan & $k^{\ast}$ & $\nu$ (\euro{}) & $\Pi$ (\euro{}) & $A$ (\euro{}) & $G$ (\euro{}) & Limits \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{8}{@{}l}{\emph{Expected-profile, 1$\times$, planning search: start pool}}\\
+E1 & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & 85 & 15.0 & 140.9 & 249.4 & 0.0 & 5/5 \\
+E2 & 7--2025--0.25/1 (reference investment) & 83 & 29.2 & 148.3 & 245.1 & 3.3 & 5/5 \\
+E3 & 5--2030--0.5/1 + 7--2025--0.25/1 + 7--2030--0.25/0.5 + 9--2035--0.25/0.5 & 82 & 333.4 & 198.1 & 363.6 & 6.8 & 5/5 \\
+\multicolumn{8}{@{}l}{\emph{Expected-profile, 1$\times$, the five neighbors closest to an improvement, re-evaluated}}\\
+E4 & 5--2030--0.25/0.5 & 84 & 94.3 & 139.9 & 245.3 & 2.4 & 5/5 \\
+E5 & 5--2030--0.25/1 & 84 & 123.1 & 138.5 & 251.8 & 2.3 & 5/5 \\
+E6 & 7--2030--0.25/0.5 & 84 & 4.9 & 138.8 & 243.2 & 2.3 & 5/5 \\
+E7 & 9--2030--0.25/0.5 & 83 & 76.7 & 129.7 & 238.4 & 2.4 & 5/5 \\
+E8 & 9--2030--0.25/1 & 84 & 44.8 & 141.8 & 243.1 & 2.3 & 5/5 \\
+\multicolumn{8}{@{}l}{\emph{Expected-profile, 1.5$\times$, price-level evaluations}}\\
+E9 & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & 95 & 7.0 & 86.3 & 110.3 & 0.0 & 5/5 \\
+E10 & 7--2025--0.25/1 (reference investment) & 93 & 29.1 & 101.2 & 142.3 & 3.4 & 5/5 \\
+E11 & 5--2030--1/4 (selected plan) & 98 & 378.6 & 98.2 & 169.5 & 2.1 & 5/5 \\
+E12 & 5--2030--1.25/4 & 96 & 529.3 & 27.1 & 247.2 & 2.1 & 5/5 \\
+E13 & 9--2030--1/4 & 98 & 138.4 & 82.4 & 145.7 & 2.1 & 5/5 \\
+\multicolumn{8}{@{}l}{\emph{Expected-profile, 2$\times$, error-allowance pilot (initial penalties $\times$1, $\times$0.5, $\times$2)}}\\
+E14 & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & 120 & 13.5 & 5.5 & 33.3 & 0.0 & 5/5 \\
+E15 & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & 143 & 30.0 & $-$70.2 & 82.9 & 0.0 & 5/5 \\
+E16 & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & 121 & 17.2 & $-$59.8 & 67.9 & 0.0 & 5/5 \\
+E17 & 7--2025--0.25/1 (reference investment) & 126 & 17.3 & 19.7 & 37.2 & 3.6 & 5/5 \\
+E18 & 7--2025--0.25/1 (reference investment) & 109 & 30.0 & $-$36.1 & 66.3 & 3.4 & 5/5 \\
+E19 & 7--2025--0.25/1 (reference investment) & 132 & 35.3 & $-$56.6 & 78.9 & 3.7 & 5/5 \\
+E20 & 5--2030--0.5/1 + 7--2025--0.25/1 + 7--2030--0.25/0.5 + 9--2035--0.25/0.5 & 127 & 171.7 & 82.0 & 106.5 & 7.8 & 5/5 \\
+\multicolumn{8}{@{}l}{\emph{Expected-profile, 2$\times$, reference investment under the alternative aging settings}}\\
+E21 & 7--2025--0.25/1 (reference investment) & 123 & 19.9 & 25.9 & 43.8 & 18.0 & 5/5 \\
+E22 & 7--2025--0.25/1 (reference investment) & 124 & 29.0 & 27.9 & 44.0 & 36.2 & 5/5 \\
+\multicolumn{8}{@{}l}{\emph{Expected-profile, 2$\times$, planning search: starting candidate, re-evaluated}}\\
+E23 & 5--2030--1/4 (selected plan) & 185 & 380.4 & 78.6 & 164.3 & 2.3 & 5/5 \\
+\multicolumn{8}{@{}l}{\emph{Expected-profile, 2$\times$, planning search: neighbor of the selected plan}}\\
+E24 & 5--2030--1.25/4 & 127 & 556.6 & $-$365.9 & 1\,131.4 & 2.4 & 5/5 \\
+E25 & 5--2030--0.75/3 & 156 & 253.3 & 67.7 & 109.9 & 2.5 & 5/5 \\
+E26 & 5--2030--1/3.5 & 130 & 370.1 & 84.1 & 139.4 & 2.4 & 5/5 \\
+E27 & 5--2035--1/4 & 128 & 183.7 & 16.3 & 56.3 & 1.2 & 5/5 \\
+E28 & 5--2030--1/3.5 + 5--2035--0.25/0.5 & 131 & 351.1 & 172.8 & 334.9 & 2.2 & 5/5 \\
+E29 & 5--2030--1/3.5 + 7--2030--0.25/0.5 & 133 & 396.8 & 83.2 & 143.2 & 5.4 & 5/5 \\
+E30 & 5--2030--1/3.5 + 7--2035--0.25/0.5 & 131 & 359.1 & 76.9 & 136.7 & 4.0 & 5/5 \\
+E31 & 5--2030--1/3.5 + 9--2030--0.25/0.5 & 133 & 468.0 & 84.1 & 146.3 & 5.4 & 5/5 \\
+E32 & 5--2030--1/3.5 + 9--2035--0.25/0.5 & 132 & 411.5 & 84.6 & 140.8 & 4.0 & 5/5 \\
+\multicolumn{8}{@{}l}{\emph{Expected-profile, 2$\times$, planning search: neighbor of the reference investment}}\\
+E33 & 7--2025--0.25/0.5 & 124 & 44.6 & 24.7 & 73.7 & 3.5 & 5/5 \\
+E34 & 7--2025--0.5/1 & 125 & 119.0 & 56.9 & 101.2 & 3.7 & 5/5 \\
+E35 & 7--2025--0.5/1.5 & 131 & 127.6 & 67.6 & 147.0 & 3.7 & 5/5 \\
+E36 & 7--2025--0.5/2 & 126 & 38.6 & 41.3 & 61.5 & 3.7 & 5/5 \\
+E37 & 7--2030--0.25/1 & 124 & 17.0 & 15.7 & 31.0 & 2.8 & 5/5 \\
+E38 & 5--2025--0.25/0.5 + 7--2025--0.25/1 & 125 & 132.5 & 40.4 & 76.1 & 7.3 & 5/5 \\
+E39 & 5--2025--0.25/1 + 7--2025--0.25/1 & 130 & 116.2 & 14.8 & 65.9 & 7.3 & 5/5 \\
+E40 & 5--2030--0.25/0.5 + 7--2025--0.25/1 & 131 & 79.1 & 50.3 & 67.8 & 6.6 & 5/5 \\
+E41 & 5--2030--0.25/1 + 7--2025--0.25/1 & 119 & 68.2 & 34.2 & 57.3 & 6.5 & 5/5 \\
+E42 & 5--2035--0.25/0.5 + 7--2025--0.25/1 & 130 & 49.0 & 21.8 & 36.5 & 5.2 & 5/5 \\
+E43 & 5--2035--0.25/1 + 7--2025--0.25/1 & 128 & 46.9 & 27.7 & 46.6 & 5.1 & 5/5 \\
+E44 & 7--2025--0.25/1 + 7--2030--0.25/0.5 & 125 & 22.4 & 48.8 & 66.0 & 12.7 & 5/5 \\
+E45 & 7--2025--0.25/1 + 7--2030--0.25/1 & 124 & 46.7 & 38.9 & 63.3 & 3.7 & 5/5 \\
+E46 & 7--2025--0.25/1 + 7--2035--0.25/0.5 & 130 & 36.6 & 42.4 & 63.8 & 3.5 & 5/5 \\
+E47 & 7--2025--0.25/1 + 7--2035--0.25/1 & 127 & 42.6 & 34.1 & 60.7 & 3.7 & 5/5 \\
+E48 & 7--2025--0.25/1 + 9--2025--0.25/0.5 & 130 & 90.4 & 41.5 & 105.9 & 7.3 & 5/5 \\
+E49 & 7--2025--0.25/1 + 9--2025--0.25/1 & 129 & 56.2 & 13.0 & 60.3 & 7.3 & 5/5 \\
+E50 & 7--2025--0.25/1 + 9--2030--0.25/0.5 & 124 & 42.4 & 30.6 & 53.7 & 6.5 & 5/5 \\
+E51 & 7--2025--0.25/1 + 9--2030--0.25/1 & 123 & 26.9 & 32.4 & 56.2 & 6.5 & 5/5 \\
+E52 & 7--2025--0.25/1 + 9--2035--0.25/0.5 & 128 & 45.6 & 18.7 & 39.1 & 5.2 & 5/5 \\
+E53 & 7--2025--0.25/1 + 9--2035--0.25/1 & 130 & 34.8 & 26.6 & 44.3 & 5.1 & 5/5 \\
+\multicolumn{8}{@{}l}{\emph{Expected-profile, 2$\times$, re-optimized without the terminal credit}}\\
+E54 & 5--2030--1/4 (selected plan) & 154 & 253.8 & $-$38.4 & 127.4 & 119.0 & 5/5 \\
+E55 & 5--2030--1.25/4 & 130 & 431.4 & $-$551.6 & 1\,109.7 & 175.3 & 5/5 \\
+E56 & 5--2030--0.75/3 & 142 & 182.5 & 3.6 & 101.7 & 99.5 & 5/5 \\
+E57 & 5--2030--1/3.5 & 125 & 284.5 & $-$23.5 & 110.5 & 117.8 & 5/5 \\
+E58 & 5--2030--1/3.5 + 9--2030--0.25/0.5 & 134 & 303.7 & $-$568.5 & 1\,092.7 & 117.1 & 5/5 \\
+\multicolumn{8}{@{}l}{\emph{Expected-profile, 3$\times$, price-level evaluations}}\\
+E59 & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & 116 & 100.8 & $-$15.7 & 26.5 & 0.0 & 5/5 \\
+E60 & 7--2025--0.25/1 (reference investment) & 124 & 133.9 & $-$17.4 & 31.1 & 3.6 & 5/5 \\
+E61 & 5--2030--1/4 (selected plan) & 122 & 484.8 & $-$6.4 & 51.6 & 2.4 & 5/5 \\
+E62 & 5--2030--1.25/4 & 100 & 400.5 & $-$330.7 & 1\,152.2 & 2.5 & 5/5 \\
+E63 & 9--2030--1/4 & 123 & 186.3 & $-$13.5 & 48.7 & 2.4 & 5/5 \\
+\multicolumn{8}{@{}l}{\emph{Scenario set, 2$\times$, evaluation under the full scenario set}}\\
+E64 & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & 209 & 12.4 & 2\,534.1 & n.c. & n.c. & not applied \\
+E65 & 7--2025--0.25/1 (reference investment) & 220 & 87.7 & 2\,729.8 & n.c. & n.c. & not applied \\
+E66 & 5--2030--1/4 (selected plan) & 188 & 1\,893.4 & 4\,706.9 & n.c. & n.c. & not applied \\
+\end{longtable}}
+
+\begin{table}[htbp]
+\centering
+\caption{Evaluations under the full scenario set at twice the data-based prices: interface terms at cycle 300. Largest and root-mean-square TN--DN interface active power mismatch over all blocks, scenarios and hours; DN holding the largest mismatch; priced consensus residual $\Pi$ (reported only, not used in any classification). The physical limits of the expected-profile evaluations are not applied to these evaluations.}
+\label{tab:supp-record-scenario}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+No. & Plan & Largest (kW) & RMS (kW) & DN at node & $\Pi$ (\euro{}) \\
+\midrule
+E64 & no storage ($\boldsymbol{x}=\boldsymbol{0}$) & 110.1 & 2.56 & 5 & 2\,534.1 \\
+E65 & 7--2025--0.25/1 (reference investment) & 110.1 & 2.56 & 5 & 2\,729.8 \\
+E66 & 5--2030--1/4 (selected plan) & 124.4 & 3.85 & 5 & 4\,706.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

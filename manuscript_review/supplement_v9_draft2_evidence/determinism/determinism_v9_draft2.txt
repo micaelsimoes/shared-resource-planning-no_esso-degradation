@@ -1,0 +1,20 @@
+# W-v9f determinism of supplement v9 draft 2 (zero solves). Three independent builds, canonical Tectonic cache (--only-cached, no TECTONIC_CACHE_DIR):
+#  A = scratch trial before any commit (writers = the bytes later committed as 499f5984; results part in scratch)
+#  B = canonical: supp6_results.py --v9-draft2 --v9-draft2-rev 2 at 499f5984 (part committed as 5da4f451); gen_supplement.py --v9-draft2-at 43f4a56 -> manuscript_review/supplement_v9_draft2_43f4a56
+#  C = scratch rebuild after the commits: supp6_results --out <scratch>/results_b; gen_supplement --out-dir <scratch>/draft_b --results-part <scratch>/results_b (logs here)
+A zip 9017fb5602b8dea41b024723bd2f221c160cfa62cfdd12b14a5e680649519d46 SRP1_supplement_v9_draft2_9017fb56.zip  PDF 605402008bbec484123f066636bc1b3f737f9af095183c231662444f0ffecf18 (38 pages)  record sha256 56cc772432f2c4d1d58a71c8ee1a726b07d5651b0b2817c0c4b53b0e318fe6ef
+B zip 9017fb5602b8dea41b024723bd2f221c160cfa62cfdd12b14a5e680649519d46 SRP1_supplement_v9_draft2_9017fb56.zip  PDF 605402008bbec484123f066636bc1b3f737f9af095183c231662444f0ffecf18 (38 pages)  record sha256 75ac44f069ebba4f468499dcffa509468efd9e49770dd2bdaa1ee701f51ed3d2
+C zip 9017fb5602b8dea41b024723bd2f221c160cfa62cfdd12b14a5e680649519d46 SRP1_supplement_v9_draft2_9017fb56.zip  PDF 605402008bbec484123f066636bc1b3f737f9af095183c231662444f0ffecf18 (38 pages)  record sha256 20182d49e3645a40989b69ebe3f50232e0a30edd0770b3549c8e7684ebdfb1a1
+# records: B vs C differ in 69 leaves, all run fields (/canonical, /out_dir, /parts/dirs|commits|files_sha256 of the results part path, /v9/parts/results, /v9/results_part_scratch) and the sha256 of logs/tectonic_stdout.log (B vs C: the same Tectonic note lines in a different order -- "Writing supplement.pdf" / "Writing supplement.aux"; in the earlier regenerations the varying line is the "Rerunning TeX because ... changed" note); A vs B also /git_head and /generator/committed_clean (A ran before the commit). zip and PDF are identical across A, B, C.
+results part B (committed) vs C (scratch): identical (31 files)
+results part B vs the pre-commit canonical-path build (at 93b00e14 + working tree; moved to scratch before the part commit): identical (31 files)
+s1.tex B vs C: identical
+s2.tex B vs C: identical
+s3.tex B vs C: identical
+s4.tex B vs C: identical
+s5.tex B vs C: identical
+s6.tex B vs C: identical
+s7.tex B vs C: identical
+s8.tex B vs C: identical
+s9.tex B vs C: identical
+supplement.tex B vs C: identical

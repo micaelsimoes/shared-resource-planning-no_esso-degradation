@@ -1,0 +1,1371 @@
+{
+ "accounted_wall_rule": "measured launch wall",
+ "accounted_wall_s": 9698.655694961548,
+ "action": {
+  "action_index": 0,
+  "depth": "settled",
+  "kind": "evaluate",
+  "purpose": "fixed_plan_settled",
+  "stage": "fixed_plan",
+  "sub_action": null,
+  "zs": [
+   [
+    0,
+    0,
+    4,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    5,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    4,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    4,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    3,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "ceiling_check_before_launch": {
+  "carried_h": 0.0,
+  "ceiling_h": 4.0,
+  "cumulative_h": 0.0,
+  "cumulative_plus_projected_h": 3.0935732228831774,
+  "frozen_projection_h": 3.0935732228831774,
+  "max_measured_same_depth_h": null,
+  "next_block_depth": "settled",
+  "projected_next_block_h": 3.0935732228831774,
+  "rule": "before the block: cumulative measured hours (completed launch walls + interrupted launch walls) + projected wall of the block (max(frozen settled projection, largest measured wall of a completed launch at that depth)) <= ceiling_h; otherwise exit 6 with an hours summary; ceiling 4 h = the CLAUDE.md threshold of an author-level run",
+  "stop": false
+ },
+ "driver_sha256": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+ "finished_utc": "2026-11-27T19:41:02.748891+00:00",
+ "launch_index": 1,
+ "oracle": "harness",
+ "phase_id": "s56phase2x_notv_v1",
+ "phase_spec_sha256": "a025204c0ac5c329dc5281159f602c5ad0c0b344217b9e738f888155376c13ca",
+ "pid": 54052,
+ "policy_sha256": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+ "previous_launch_manifest_sha256": null,
+ "real_launch_preflight": {
+  "harness_preconditions": [],
+  "memory": {
+   "available_gib": 22.445114135742188,
+   "concurrency": 5,
+   "hw_memsize_gib": 32.0,
+   "page_size": 16384,
+   "pages": {
+    "Anonymous pages": 445000,
+    "Pages occupied by compressor": 67033,
+    "Pages wired down": 114156
+   },
+   "pass": true,
+   "per_slot_gib": 3.29,
+   "required_gib": 16.45,
+   "rule": "hw.memsize - (wired + anonymous + compressor-occupied pages) x page size >= concurrency x the declared per-slot GiB (the rule of p515_s55_e1_launcher.memory_preflight, ~958-979, with the per-slot figure declared in the search / pilot spec instead of the S47 constant)",
+   "utc": "2026-11-27T16:59:24.093144+00:00"
+  },
+  "note": "the campaign lock is held by this driver (O_EXCL) when this runs; the lock-file check of check_campaign_preconditions is pointed at an absent path for that reason",
+  "refusals": [],
+  "utc": "2026-11-27T16:59:24.093176+00:00"
+ },
+ "records": [
+  {
+   "depth": "settled",
+   "eval_dir": "launches/launch_001/evals/fc26835384f0c04b_n5_y2030_p1_e4__settled__ev_2x_notv",
+   "eval_key": "fc26835384f0c04b12dfe433572481a476e4a64f17f7df83d8fce88f7ce68d01",
+   "record_file": "launches/launch_001/evals/fc26835384f0c04b_n5_y2030_p1_e4__settled__ev_2x_notv/evaluation_record.json",
+   "record_sha256": "975a71d12f78e326402e4b6435eda90c7b4e57cb8045b20524584f912ef5aa83",
+   "summary": {
+    "F": 811831376.3532434,
+    "F_equals_breakdown_total": true,
+    "I": 944672.0860765042,
+    "K": 300,
+    "S_window_cycles": 10,
+    "V": {
+     "A": 127.36130097877849,
+     "G": 119.00523602938189,
+     "PR": -38.37942025429144,
+     "S": 253.77668809890747
+    },
+    "V_parts": {
+     "A": {
+      "abs_dual_terms": 71.66129951175917,
+      "abs_price_blocks": 55.70000146701932
+     },
+     "G": {
+      "closure": 2.358939546169711,
+      "closure_rows": 72,
+      "closure_rows_inactive": 56,
+      "closure_rows_without_dual": 0,
+      "closure_rows_without_slack": 0,
+      "closure_rows_zero_slack_without_dual": 0,
+      "esso_slack": 1.5067737116916136e-10,
+      "leak_loss": 116.6462964830615
+     },
+     "PR": {
+      "dual": -31.196677684695864,
+      "ess_p": -34.670291218305266,
+      "ess_q": 0.08184135570725393,
+      "interface_p": 4.8435849579556605,
+      "interface_q": -1.4714410508748796,
+      "interface_v": 0.019628270821311945,
+      "minus_price": -7.182742569595575
+     }
+    },
+    "breakdown_schema": "s56_cost_breakdown_v2",
+    "closure_max_abs_net_mwh": 2.6092032932885087e-11,
+    "cycles_run": 300,
+    "d1": {
+     "applies": true,
+     "cohort_formulation": "independent_units_all_node_years",
+     "pass": true,
+     "per_node_pairs": {
+      "5": [
+       [
+        0.97,
+        0.96
+       ]
+      ]
+     }
+    },
+    "depth": "settled",
+    "esso_slack_max_abs_net": 3.755086793867221e-16,
+    "exit_view": {
+     "F": 811834655.2574823,
+     "bar": 1017.043884396553,
+     "read_at": "would-be certification cycle (stop disabled)",
+     "read_cycle": 154,
+     "status": "certified"
+    },
+    "gates": {
+     "d1_efficiency_equality": true,
+     "esso_slack_gate": true,
+     "interface_p_ceiling_12p5kw": true,
+     "network_closure_slack_le_tau_cl": true,
+     "status_ok_and_guards_exact": true
+    },
+    "gates_pass": true,
+    "guards": {
+     "child_exit_0": true,
+     "no_local_solve_failure": true,
+     "nothing_blocked": true,
+     "solve_profile_identity_holds": true,
+     "stop_disabling_summary_ok": true,
+     "tail_state_matches_declaration": true
+    },
+    "interface_max_abs": {
+     "dP_mw": 8.528968000476311e-05,
+     "dQ_mvar": 8.12662175579959e-05,
+     "dV_kv": 0.00012326694604780641
+    },
+    "leak": {
+     "L_weighted_mwh": 23.969589315882306,
+     "ceiling_eur": 25.0,
+     "gate": false,
+     "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+     "priced_full_eur": 1627.6227416241115,
+     "priced_loss_eur": 116.6462964830615,
+     "within_ceiling": false
+    },
+    "leak_flag": true,
+    "mapping_parameters": {
+     "W": 10,
+     "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+     "bar_window": 10,
+     "esso_slack_tol": 1e-05,
+     "interface_p_ceiling_mw": 0.0125,
+     "leak_ceiling_eur": 25.0,
+     "provisional": [],
+     "tau_cl_pu": 1e-05
+    },
+    "mapping_schema": "p515_s56_oracle_mapping_v2",
+    "not_settled_reasons": [],
+    "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+    "recourse_identity_bad_cycles": [],
+    "settled_checks": {
+     "K_at_least_W": true,
+     "guards_exact_and_no_local_failure": true,
+     "last_W_at_tail_depth": true,
+     "reached_K": true,
+     "stop_disabled_declared": true,
+     "would_have_certified_each_of_last_W": true
+    },
+    "settlement_check": {
+     "abs_diff_blocks_minus_record_eur": 3.650784492492676e-07,
+     "abs_diff_contracted_minus_total_eur": 0.0,
+     "blocks_reconcile_with_record": true,
+     "contracted_equals_total": true,
+     "contracted_total": -7.182742230594158,
+     "deviation_is_zero": true,
+     "deviation_total": 0.0,
+     "identity_tolerance_eur": 1.8413774623703893e-05,
+     "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+     "interface_settlement_total_record": -7.182742595672607,
+     "sum_blocks_total": -7.182742230594158
+    },
+    "sigma": 93635360.0,
+    "solve_profile_reconciliation": {
+     "failed": [],
+     "holds": true,
+     "via": "harness_identity"
+    },
+    "status": "settled",
+    "wall_s": 8766.05914926529
+   },
+   "z": [
+    0,
+    0,
+    4,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "depth": "settled",
+   "eval_dir": "launches/launch_001/evals/03696562328a5f8a_n5_y2030_p1_25_e4__settled__ev_2x_notv",
+   "eval_key": "03696562328a5f8ab041ca3286194a626ef25bb33f880dd1b3ecf62253795b51",
+   "record_file": "launches/launch_001/evals/03696562328a5f8a_n5_y2030_p1_25_e4__settled__ev_2x_notv/evaluation_record.json",
+   "record_sha256": "c3386bc2393a547bc09f4f238b451e4ca440cc8ff9c5a27edc84ede79c698bf0",
+   "summary": {
+    "F": 811838390.8640407,
+    "F_equals_breakdown_total": true,
+    "I": 992268.1082843702,
+    "K": 300,
+    "S_window_cycles": 10,
+    "V": {
+     "A": 1109.673457537789,
+     "G": 175.2533470932152,
+     "PR": -551.6380377249235,
+     "S": 431.4080021381378
+    },
+    "V_parts": {
+     "A": {
+      "abs_dual_terms": 311.6042967857906,
+      "abs_price_blocks": 798.0691607519984
+     },
+     "G": {
+      "closure": 2.3910128056338613,
+      "closure_rows": 72,
+      "closure_rows_inactive": 56,
+      "closure_rows_without_dual": 0,
+      "closure_rows_without_slack": 0,
+      "closure_rows_zero_slack_without_dual": 0,
+      "esso_slack": 1.6089877546733697e-10,
+      "leak_loss": 172.86233428742045
+     },
+     "PR": {
+      "dual": 164.43224866079152,
+      "ess_p": -54.665098315176124,
+      "ess_q": 0.11448523195342122,
+      "interface_p": 221.21521179561637,
+      "interface_q": -2.2471764655353113,
+      "interface_v": 0.01482641393361054,
+      "minus_price": -716.070286385715
+     }
+    },
+    "breakdown_schema": "s56_cost_breakdown_v2",
+    "closure_max_abs_net_mwh": 2.6192000524642308e-11,
+    "cycles_run": 300,
+    "d1": {
+     "applies": true,
+     "cohort_formulation": "independent_units_all_node_years",
+     "pass": true,
+     "per_node_pairs": {
+      "5": [
+       [
+        0.97,
+        0.96
+       ]
+      ]
+     }
+    },
+    "depth": "settled",
+    "esso_slack_max_abs_net": 4.475612624209458e-16,
+    "exit_view": {
+     "F": 811845379.8311805,
+     "bar": 801.8653162717819,
+     "read_at": "would-be certification cycle (stop disabled)",
+     "read_cycle": 130,
+     "status": "certified"
+    },
+    "gates": {
+     "d1_efficiency_equality": true,
+     "esso_slack_gate": true,
+     "interface_p_ceiling_12p5kw": true,
+     "network_closure_slack_le_tau_cl": true,
+     "status_ok_and_guards_exact": true
+    },
+    "gates_pass": true,
+    "guards": {
+     "child_exit_0": true,
+     "no_local_solve_failure": true,
+     "nothing_blocked": true,
+     "solve_profile_identity_holds": true,
+     "stop_disabling_summary_ok": true,
+     "tail_state_matches_declaration": true
+    },
+    "interface_max_abs": {
+     "dP_mw": 0.008449778912577699,
+     "dQ_mvar": 0.00013853814981956702,
+     "dV_kv": 0.0009549100665253718
+    },
+    "leak": {
+     "L_weighted_mwh": 32.68108746815785,
+     "ceiling_eur": 25.0,
+     "gate": false,
+     "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+     "priced_full_eur": 2412.0325714523756,
+     "priced_loss_eur": 172.86233428742045,
+     "within_ceiling": false
+    },
+    "leak_flag": true,
+    "mapping_parameters": {
+     "W": 10,
+     "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+     "bar_window": 10,
+     "esso_slack_tol": 1e-05,
+     "interface_p_ceiling_mw": 0.0125,
+     "leak_ceiling_eur": 25.0,
+     "provisional": [],
+     "tau_cl_pu": 1e-05
+    },
+    "mapping_schema": "p515_s56_oracle_mapping_v2",
+    "not_settled_reasons": [],
+    "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+    "recourse_identity_bad_cycles": [],
+    "settled_checks": {
+     "K_at_least_W": true,
+     "guards_exact_and_no_local_failure": true,
+     "last_W_at_tail_depth": true,
+     "reached_K": true,
+     "stop_disabled_declared": true,
+     "would_have_certified_each_of_last_W": true
+    },
+    "settlement_check": {
+     "abs_diff_blocks_minus_record_eur": 1.1175870895385742e-07,
+     "abs_diff_contracted_minus_total_eur": 0.0,
+     "blocks_reconcile_with_record": true,
+     "contracted_equals_total": true,
+     "contracted_total": -716.070286385715,
+     "deviation_is_zero": true,
+     "deviation_total": 0.0,
+     "identity_tolerance_eur": 1.8414556997407714e-05,
+     "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+     "interface_settlement_total_record": -716.0702862739563,
+     "sum_blocks_total": -716.070286385715
+    },
+    "sigma": 93635360.0,
+    "solve_profile_reconciliation": {
+     "failed": [],
+     "holds": true,
+     "via": "harness_identity"
+    },
+    "status": "settled",
+    "wall_s": 8922.86433506012
+   },
+   "z": [
+    0,
+    0,
+    5,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "depth": "settled",
+   "eval_dir": "launches/launch_001/evals/01ff78a75277603c_n5_y2030_p1_e3_5__settled__ev_2x_notv",
+   "eval_key": "01ff78a75277603c62465ba49af1c967da76f07bd73988dd7daa82eeb045ffd8",
+   "record_file": "launches/launch_001/evals/01ff78a75277603c_n5_y2030_p1_e3_5__settled__ev_2x_notv/evaluation_record.json",
+   "record_sha256": "28847fcae387bff21f3d879c847a8107c9479c979c7af13cab04c88454f11c4c",
+   "summary": {
+    "F": 811856828.834887,
+    "F_equals_breakdown_total": true,
+    "I": 850386.0864208741,
+    "K": 300,
+    "S_window_cycles": 10,
+    "V": {
+     "A": 110.53605597463712,
+     "G": 117.83200823245684,
+     "PR": -23.528874149224404,
+     "S": 284.4817034006119
+    },
+    "V_parts": {
+     "A": {
+      "abs_dual_terms": 57.322052657579036,
+      "abs_price_blocks": 53.214003317058086
+     },
+     "G": {
+      "closure": 2.4329913276816715,
+      "closure_rows": 72,
+      "closure_rows_inactive": 56,
+      "closure_rows_without_dual": 0,
+      "closure_rows_without_slack": 0,
+      "closure_rows_zero_slack_without_dual": 0,
+      "esso_slack": 1.3047878833501272e-10,
+      "leak_loss": 115.39901690464468
+     },
+     "PR": {
+      "dual": -16.482504760524872,
+      "ess_p": -19.746417084794174,
+      "ess_q": 0.08153922168531626,
+      "interface_p": 4.6320834554773,
+      "interface_q": -1.4695189240957836,
+      "interface_v": 0.019808571202466197,
+      "minus_price": -7.0463693886995316
+     }
+    },
+    "breakdown_schema": "s56_cost_breakdown_v2",
+    "closure_max_abs_net_mwh": 2.6641140439259307e-11,
+    "cycles_run": 300,
+    "d1": {
+     "applies": true,
+     "cohort_formulation": "independent_units_all_node_years",
+     "pass": true,
+     "per_node_pairs": {
+      "5": [
+       [
+        0.97,
+        0.96
+       ]
+      ]
+     }
+    },
+    "depth": "settled",
+    "esso_slack_max_abs_net": 3.63929858111764e-16,
+    "exit_view": {
+     "F": 811860416.4285386,
+     "bar": 4012.753351688385,
+     "read_at": "would-be certification cycle (stop disabled)",
+     "read_cycle": 125,
+     "status": "certified"
+    },
+    "gates": {
+     "d1_efficiency_equality": true,
+     "esso_slack_gate": true,
+     "interface_p_ceiling_12p5kw": true,
+     "network_closure_slack_le_tau_cl": true,
+     "status_ok_and_guards_exact": true
+    },
+    "gates_pass": true,
+    "guards": {
+     "child_exit_0": true,
+     "no_local_solve_failure": true,
+     "nothing_blocked": true,
+     "solve_profile_identity_holds": true,
+     "stop_disabling_summary_ok": true,
+     "tail_state_matches_declaration": true
+    },
+    "interface_max_abs": {
+     "dP_mw": 9.64897160535827e-05,
+     "dQ_mvar": 8.127143399150327e-05,
+     "dV_kv": 0.00059873386817344
+    },
+    "leak": {
+     "L_weighted_mwh": 17.329434005748244,
+     "ceiling_eur": 25.0,
+     "gate": false,
+     "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+     "priced_full_eur": 1610.2188405299235,
+     "priced_loss_eur": 115.39901690464468,
+     "within_ceiling": false
+    },
+    "leak_flag": true,
+    "mapping_parameters": {
+     "W": 10,
+     "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+     "bar_window": 10,
+     "esso_slack_tol": 1e-05,
+     "interface_p_ceiling_mw": 0.0125,
+     "leak_ceiling_eur": 25.0,
+     "provisional": [],
+     "tau_cl_pu": 1e-05
+    },
+    "mapping_schema": "p515_s56_oracle_mapping_v2",
+    "not_settled_reasons": [],
+    "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+    "recourse_identity_bad_cycles": [],
+    "settled_checks": {
+     "K_at_least_W": true,
+     "guards_exact_and_no_local_failure": true,
+     "last_W_at_tail_depth": true,
+     "reached_K": true,
+     "stop_disabled_declared": true,
+     "would_have_certified_each_of_last_W": true
+    },
+    "settlement_check": {
+     "abs_diff_blocks_minus_record_eur": 2.3096799850463867e-07,
+     "abs_diff_contracted_minus_total_eur": 0.0,
+     "blocks_reconcile_with_record": true,
+     "contracted_equals_total": true,
+     "contracted_total": -7.046369783580303,
+     "deviation_is_zero": true,
+     "deviation_total": 0.0,
+     "identity_tolerance_eur": 1.8413104360956696e-05,
+     "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+     "interface_settlement_total_record": -7.046369552612305,
+     "sum_blocks_total": -7.046369783580303
+    },
+    "sigma": 93635360.0,
+    "solve_profile_reconciliation": {
+     "failed": [],
+     "holds": true,
+     "via": "harness_identity"
+    },
+    "status": "settled",
+    "wall_s": 9004.472482204437
+   },
+   "z": [
+    0,
+    0,
+    4,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "depth": "settled",
+   "eval_dir": "launches/launch_001/evals/57cc770e8a2ac0ef_n5_y2030_p1_e3_5__n9_y2030_p0_25_e0_5__settled__ev_2x_notv",
+   "eval_key": "57cc770e8a2ac0ef8385d5838b54d01660944368a5ef2dd2467f9ba3d4c0f448",
+   "record_file": "launches/launch_001/evals/57cc770e8a2ac0ef_n5_y2030_p1_e3_5__n9_y2030_p0_25_e0_5__settled__ev_2x_notv/evaluation_record.json",
+   "record_sha256": "78373dce5ec74fbec24eed4a84c3045303c3ad8498d298f3a02da8e61552e1bf",
+   "summary": {
+    "F": 811848977.5627809,
+    "F_equals_breakdown_total": true,
+    "I": 992268.1082843702,
+    "K": 300,
+    "S_window_cycles": 10,
+    "V": {
+     "A": 1092.7047628471225,
+     "G": 117.05947803291457,
+     "PR": -568.4585801800162,
+     "S": 303.68889677524567
+    },
+    "V_parts": {
+     "A": {
+      "abs_dual_terms": 285.41221887707417,
+      "abs_price_blocks": 807.2925439700484
+     },
+     "G": {
+      "closure": 5.404882561307944,
+      "closure_rows": 72,
+      "closure_rows_inactive": 40,
+      "closure_rows_without_dual": 0,
+      "closure_rows_without_slack": 0,
+      "closure_rows_zero_slack_without_dual": 0,
+      "esso_slack": 1.415943010113534e-10,
+      "leak_loss": 111.65459547146503
+     },
+     "PR": {
+      "dual": 206.5878205309242,
+      "ess_p": -22.1386433840978,
+      "ess_q": 0.423848453572355,
+      "interface_p": 229.87361512560994,
+      "interface_q": -1.5926888611077497,
+      "interface_v": 0.02168919694793919,
+      "minus_price": -775.0464007109404
+     }
+    },
+    "breakdown_schema": "s56_cost_breakdown_v2",
+    "closure_max_abs_net_mwh": 3.0488044496186873e-11,
+    "cycles_run": 300,
+    "d1": {
+     "applies": true,
+     "cohort_formulation": "independent_units_all_node_years",
+     "pass": true,
+     "per_node_pairs": {
+      "5": [
+       [
+        0.97,
+        0.96
+       ]
+      ],
+      "9": [
+       [
+        0.97,
+        0.96
+       ]
+      ]
+     }
+    },
+    "depth": "settled",
+    "esso_slack_max_abs_net": 3.55116546470032e-16,
+    "exit_view": {
+     "F": 811855759.8654723,
+     "bar": 1217.0419540405273,
+     "read_at": "would-be certification cycle (stop disabled)",
+     "read_cycle": 134,
+     "status": "certified"
+    },
+    "gates": {
+     "d1_efficiency_equality": true,
+     "esso_slack_gate": true,
+     "interface_p_ceiling_12p5kw": true,
+     "network_closure_slack_le_tau_cl": true,
+     "status_ok_and_guards_exact": true
+    },
+    "gates_pass": true,
+    "guards": {
+     "child_exit_0": true,
+     "no_local_solve_failure": true,
+     "nothing_blocked": true,
+     "solve_profile_identity_holds": true,
+     "stop_disabling_summary_ok": true,
+     "tail_state_matches_declaration": true
+    },
+    "interface_max_abs": {
+     "dP_mw": 0.008592703373128785,
+     "dQ_mvar": 8.072919901636055e-05,
+     "dV_kv": 0.0006997429862281024
+    },
+    "leak": {
+     "L_weighted_mwh": 19.243986233693793,
+     "ceiling_eur": 25.0,
+     "gate": false,
+     "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+     "priced_full_eur": 1557.9710996018343,
+     "priced_loss_eur": 111.65459547146503,
+     "within_ceiling": false
+    },
+    "leak_flag": true,
+    "mapping_parameters": {
+     "W": 10,
+     "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+     "bar_window": 10,
+     "esso_slack_tol": 1e-05,
+     "interface_p_ceiling_mw": 0.0125,
+     "leak_ceiling_eur": 25.0,
+     "provisional": [],
+     "tau_cl_pu": 1e-05
+    },
+    "mapping_schema": "p515_s56_oracle_mapping_v2",
+    "not_settled_reasons": [],
+    "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+    "recourse_identity_bad_cycles": [],
+    "settled_checks": {
+     "K_at_least_W": true,
+     "guards_exact_and_no_local_failure": true,
+     "last_W_at_tail_depth": true,
+     "reached_K": true,
+     "stop_disabled_declared": true,
+     "would_have_certified_each_of_last_W": true
+    },
+    "settlement_check": {
+     "abs_diff_blocks_minus_record_eur": 2.086162567138672e-07,
+     "abs_diff_contracted_minus_total_eur": 0.0,
+     "blocks_reconcile_with_record": true,
+     "contracted_equals_total": true,
+     "contracted_total": -775.0464009940624,
+     "deviation_is_zero": true,
+     "deviation_total": 0.0,
+     "identity_tolerance_eur": 1.8414534681741618e-05,
+     "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+     "interface_settlement_total_record": -775.0464007854462,
+     "sum_blocks_total": -775.0464009940624
+    },
+    "sigma": 93635360.0,
+    "solve_profile_reconciliation": {
+     "failed": [],
+     "holds": true,
+     "via": "harness_identity"
+    },
+    "status": "settled",
+    "wall_s": 9689.767593860626
+   },
+   "z": [
+    0,
+    0,
+    4,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "depth": "settled",
+   "eval_dir": "launches/launch_001/evals/3881adc74377406e_n5_y2030_p0_75_e3__settled__ev_2x_notv",
+   "eval_key": "3881adc74377406e4efb76926977041c2ac6cd96675922478232c9a5f4e433ac",
+   "record_file": "launches/launch_001/evals/3881adc74377406e_n5_y2030_p0_75_e3__settled__ev_2x_notv/evaluation_record.json",
+   "record_sha256": "0719dd36f95fd6996c999af2e51c2258dc1d3e704f3fb0fd01646e80d08b792b",
+   "summary": {
+    "F": 811876245.5934583,
+    "F_equals_breakdown_total": true,
+    "I": 708504.0645573782,
+    "K": 300,
+    "S_window_cycles": 10,
+    "V": {
+     "A": 101.67444787435755,
+     "G": 99.4552158988665,
+     "PR": 3.611412353540727,
+     "S": 182.49597465991974
+    },
+    "V_parts": {
+     "A": {
+      "abs_dual_terms": 41.19406376667843,
+      "abs_price_blocks": 60.48038410767913
+     },
+     "G": {
+      "closure": 2.492868433644172,
+      "closure_rows": 72,
+      "closure_rows_inactive": 56,
+      "closure_rows_without_dual": 0,
+      "closure_rows_without_slack": 0,
+      "closure_rows_zero_slack_without_dual": 0,
+      "esso_slack": 1.0591966422448722e-10,
+      "leak_loss": 96.96234746511641
+     },
+     "PR": {
+      "dual": -11.330451246623925,
+      "ess_p": -13.035117503789968,
+      "ess_q": 0.004498390694078185,
+      "interface_p": 2.6796066829939176,
+      "interface_q": -0.9892858972000781,
+      "interface_v": 0.009847080678127335,
+      "minus_price": 14.941863600164652
+     }
+    },
+    "breakdown_schema": "s56_cost_breakdown_v2",
+    "closure_max_abs_net_mwh": 2.732699817903718e-11,
+    "cycles_run": 300,
+    "d1": {
+     "applies": true,
+     "cohort_formulation": "independent_units_all_node_years",
+     "pass": true,
+     "per_node_pairs": {
+      "5": [
+       [
+        0.97,
+        0.96
+       ]
+      ]
+     }
+    },
+    "depth": "settled",
+    "esso_slack_max_abs_net": 3.8354822643113727e-16,
+    "exit_view": {
+     "F": 811878734.2316142,
+     "bar": 1130.286649942398,
+     "read_at": "would-be certification cycle (stop disabled)",
+     "read_cycle": 142,
+     "status": "certified"
+    },
+    "gates": {
+     "d1_efficiency_equality": true,
+     "esso_slack_gate": true,
+     "interface_p_ceiling_12p5kw": true,
+     "network_closure_slack_le_tau_cl": true,
+     "status_ok_and_guards_exact": true
+    },
+    "gates_pass": true,
+    "guards": {
+     "child_exit_0": true,
+     "no_local_solve_failure": true,
+     "nothing_blocked": true,
+     "solve_profile_identity_holds": true,
+     "stop_disabling_summary_ok": true,
+     "tail_state_matches_declaration": true
+    },
+    "interface_max_abs": {
+     "dP_mw": 0.0001385925609120875,
+     "dQ_mvar": 5.439963179121321e-05,
+     "dV_kv": 0.0036517262246889004
+    },
+    "leak": {
+     "L_weighted_mwh": 15.423286484848514,
+     "ceiling_eur": 25.0,
+     "gate": false,
+     "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+     "priced_full_eur": 1352.9629878853432,
+     "priced_loss_eur": 96.96234746511641,
+     "within_ceiling": false
+    },
+    "leak_flag": true,
+    "mapping_parameters": {
+     "W": 10,
+     "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+     "bar_window": 10,
+     "esso_slack_tol": 1e-05,
+     "interface_p_ceiling_mw": 0.0125,
+     "leak_ceiling_eur": 25.0,
+     "provisional": [],
+     "tau_cl_pu": 1e-05
+    },
+    "mapping_schema": "p515_s56_oracle_mapping_v2",
+    "not_settled_reasons": [],
+    "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+    "recourse_identity_bad_cycles": [],
+    "settled_checks": {
+     "K_at_least_W": true,
+     "guards_exact_and_no_local_failure": true,
+     "last_W_at_tail_depth": true,
+     "reached_K": true,
+     "stop_disabled_declared": true,
+     "would_have_certified_each_of_last_W": true
+    },
+    "settlement_check": {
+     "abs_diff_blocks_minus_record_eur": 4.544854164123535e-07,
+     "abs_diff_contracted_minus_total_eur": 0.0,
+     "blocks_reconcile_with_record": true,
+     "contracted_equals_total": true,
+     "contracted_total": 14.941863991320133,
+     "deviation_is_zero": true,
+     "deviation_total": 0.0,
+     "identity_tolerance_eur": 1.8412014802281795e-05,
+     "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+     "interface_settlement_total_record": 14.941863536834717,
+     "sum_blocks_total": 14.941863991320133
+    },
+    "sigma": 93635360.0,
+    "solve_profile_reconciliation": {
+     "failed": [],
+     "holds": true,
+     "via": "harness_identity"
+    },
+    "status": "settled",
+    "wall_s": 8843.021115064621
+   },
+   "z": [
+    0,
+    0,
+    3,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "schema": "p515_s56_phase_launch_record_v1",
+ "started_utc": "2026-11-27T16:59:24.093186+00:00",
+ "state_with_action": {
+  "config": {
+   "arm": "ev_2x_notv",
+   "depth": "settled",
+   "k_ev": 300,
+   "labels": [
+    "n5_y2030_p1_e4",
+    "n5_y2030_p1.25_e4",
+    "n5_y2030_p1_e3.5",
+    "n5_y2030_p1_e3.5__n9_y2030_p0.25_e0.5",
+    "n5_y2030_p0.75_e3"
+   ],
+   "phase_id": "s56phase2x_notv_v1",
+   "price_level": 2.0,
+   "reference_source": "plan",
+   "reference_z": [
+    0,
+    0,
+    4,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tv_in_objective": false,
+   "zs": [
+    [
+     0,
+     0,
+     4,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "evaluated": [
+   {
+    "depth": "settled",
+    "role": "fixed_plan_settled",
+    "stage": "fixed_plan",
+    "z": [
+     0,
+     0,
+     4,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "depth": "settled",
+    "role": "fixed_plan_settled",
+    "stage": "fixed_plan",
+    "z": [
+     0,
+     0,
+     5,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "depth": "settled",
+    "role": "fixed_plan_settled",
+    "stage": "fixed_plan",
+    "z": [
+     0,
+     0,
+     4,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "depth": "settled",
+    "role": "fixed_plan_settled",
+    "stage": "fixed_plan",
+    "z": [
+     0,
+     0,
+     4,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "depth": "settled",
+    "role": "fixed_plan_settled",
+    "stage": "fixed_plan",
+    "z": [
+     0,
+     0,
+     3,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "log": [],
+  "n_actions": 1,
+  "pending": {
+   "action_index": 0,
+   "depth": "settled",
+   "kind": "evaluate",
+   "purpose": "fixed_plan_settled",
+   "stage": "fixed_plan",
+   "sub_action": null,
+   "zs": [
+    [
+     0,
+     0,
+     4,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "schema": "p515_s56_fixed_plan_state_v1",
+  "stage": "fixed_plan",
+  "terminated": false,
+  "termination": null
+ },
+ "wall_s": 9698.655694961548
+}

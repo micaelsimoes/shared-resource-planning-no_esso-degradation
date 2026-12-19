@@ -1,0 +1,61 @@
+{
+ "authority": "TASKS.md 'S56 final order (author, 2026-12-03)' D1: degradation ladder in the corrected EV model at 2x (reference unit n7_y2025_p0.25_e1, no ageing and cycling only; baseline = its settled 2x record). Predictions recorded by the Planner before launch, against frozen spec degr_ladder_2x_v1/pilot_spec_5303388a.json. Only M is must-hold; S1, S2 are sign predictions with a named fallback that changes no configuration; every other prediction is RECORDED, NON-STOPPING.",
+ "basis": {
+  "baseline_2x_settled": "margin (value_i - I) +21,851.61 EUR; value_i 339,808.62; I 317,957.01; TV ~ 0; EFC/day (pv) 0.8528; AE (pv) 0.7975; SoH_end per block 0.8853 / 0.7888 / 0.7000 (floor binds 2035); per-block EFC/day 0.9089 / 0.7830 / 0.8613 (P5_15_S56_DEGR_LADDER_READY_REPORT.md, dry run degr_ladder_2x_eval_dryrun_v1/degr_ladder_eval.json)",
+  "old_ladder_1x_pre_S56": "same unit, older model: value - I = -44,193 (C2 + calendar fade, = baseline form), -23,084 (C2, = cycling only), +485 (no ageing): cycling only +21.1 kEUR and no ageing +44.7 kEUR above baseline (REVISION_CONTEXT.md, ageing batch table). Scaled by the 2x/1x value ratio (339.8 / 273.8 = 1.24): ~ +26 kEUR and ~ +55 kEUR above baseline, plus an unquantified gain from the 2035 floor no longer binding",
+  "relaxation_argument": "both arms relax the baseline's feasible set for the same plan (no ageing: D = 0, phi = 1, SoH = 1; cycling only: phi = 1), and TV(unit) = 0 in every arm (remaining-life fraction 0 at the horizon), so on an exact optimiser gross(no_ageing) <= gross(cycling_only) <= gross(baseline). The settled ADMM iterates satisfy this only up to path tolerance; the Expert's 3 kEUR band is used as that tolerance",
+  "R_eur": 10000.0
+ },
+ "predictions": {
+  "M": {
+   "statement": "Both arms (unit_no_ageing, unit_cycling_only) complete: launch exit 0, each evaluation settled at K = 300 (cycles_run 300), all gates pass, solve identity holds, 0 unrecovered local-solve failures, 0 ESSO recovery events.",
+   "evaluated_as": "launcher exit code; per-arm record: cycles_run == 300, gate flags all true, solve-count identity, unrecovered failure count == 0, ESSO recovery events == 0",
+   "on_failure": "STOP: report to the Planner with the failing arm and cycle; no re-run without the author's named order (author, 2026-12-03: no further runs without a named order)."
+  },
+  "S1": {
+   "statement": "Cycling only is not worse than the baseline: margin(cycling_only) - margin(baseline) > -3,000 EUR.",
+   "evaluated_as": "margin = gross(x0) - gross(x) + TV(x) - I(x) from the D1d evaluator, both against the same x0 settled 2x record; difference of the two margins",
+   "on_failure": "Named fallback, no configuration change: recorded as a path-divergence observation; the cycling-only row is reported 'unresolved against the baseline' with its value and the difference stated; no re-run."
+  },
+  "S2": {
+   "statement": "No ageing is not worse than cycling only: margin(no_ageing) - margin(cycling_only) > -3,000 EUR.",
+   "evaluated_as": "as S1, for the two arms",
+   "on_failure": "Named fallback, no configuration change: recorded as a path-divergence observation; the two rows are reported 'unresolved against each other'; no re-run."
+  },
+  "Q1": {
+   "statement": "margin(cycling_only) lies in [+30,000, +80,000] EUR (point estimate ~ +48 kEUR).",
+   "evaluated_as": "D1d evaluator margin of unit_cycling_only",
+   "on_failure": "RECORDED, NON-STOPPING (magnitude, low confidence: the scaling from the pre-S56 1x ladder is an assumption)."
+  },
+  "Q2": {
+   "statement": "margin(no_ageing) lies in [+50,000, +115,000] EUR (point estimate ~ +77 kEUR).",
+   "evaluated_as": "D1d evaluator margin of unit_no_ageing",
+   "on_failure": "RECORDED, NON-STOPPING (magnitude, low confidence)."
+  },
+  "Q3": {
+   "statement": "Both arms are improvers against x0 at R with the 3 kEUR band (margin > +13,000 EUR).",
+   "evaluated_as": "margin of each arm > R + 3,000 EUR",
+   "on_failure": "RECORDED, NON-STOPPING (follows from S1/S2 and the baseline's +21,851.61; a failure would be reported with S1/S2)."
+  },
+  "Q4": {
+   "statement": "State of health: no ageing min SoH = 1.0 (within 1e-9) in every block; cycling only min SoH in [0.84, 0.91] at the 2035 block end, floor (0.70) not binding in any block.",
+   "evaluated_as": "D1d evaluator: min over blocks of end-of-block SoH of the live cohort; floor-binds column",
+   "on_failure": "RECORDED, NON-STOPPING; a no-ageing SoH != 1 would contradict D1a check 1 and is reported to the Planner before the row is used."
+  },
+  "Q5": {
+   "statement": "Utilisation: EFC/day (pv) of each arm >= 0.8528 - 0.03 = 0.8228; AE (pv) no ageing = 1.0, cycling only in [0.88, 0.96].",
+   "evaluated_as": "D1d evaluator EFC/day (pv) and AE (pv), definitions of the old table (W157/W135; ready report)",
+   "on_failure": "RECORDED, NON-STOPPING (low confidence on the EFC direction: ageing couples throughput to future capacity, removing it may raise or leave cycling unchanged)."
+  },
+  "Q6": {
+   "statement": "TV(x) = 0 (|TV| < 1 EUR) in both arms, so value_i = value_noTV.",
+   "evaluated_as": "D1d evaluator TV_K per arm",
+   "on_failure": "RECORDED, NON-STOPPING; reported with the convention-(i) factors that produced it."
+  },
+  "Q7": {
+   "statement": "Resources: launch wall 2.3-3.1 h; peak RSS per child <= 3.5 GiB; disk written 4.4-5.5 GiB.",
+   "evaluated_as": "launch record wall; child peak RSS; du of the root and the P56A eval dirs",
+   "on_failure": "RECORDED, NON-STOPPING (resource projection)."
+  }
+ }
+}

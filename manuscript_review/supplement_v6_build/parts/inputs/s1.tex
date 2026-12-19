@@ -1,0 +1,25 @@
+\section{Market prices}
+\label{sec:supp-s1}
+
+Wholesale energy prices were obtained from the Portuguese TSO platform and flexibility procurement prices from the ATTEST project repository. For each of the four seasonal representative days, the data provide three base profiles of 24 hourly prices for 2025.
+
+Market scenarios are generated from these base profiles separately for each price and season. A Gaussian copula with Gaussian kernel-density marginals (bandwidth factor 0.10) is fitted to the standardized base profiles, and 100 synthetic daily profiles are sampled with a fixed random seed. For each representative year and day, three of these profiles are drawn as the market scenarios, each with probability 1/3, and multiplied by the annual growth factors from 2025, 2.50\% for wholesale prices and 2.00\% for flexibility prices. TN conventional generation is priced at the wholesale energy price of each scenario.
+
+The expected profiles used in the planning search are the probability-weighted means of the three market scenarios for each representative year, day and hour. Figures~\ref{fig:supp-energy-prices} and~\ref{fig:supp-flexibility-prices} show the 2025 scenarios and expected profiles. The flexibility prices shown are the data-based prices; evaluations at multiples of the data-based prices scale them uniformly over all hours, days and years. The base profiles, the growth rates and the scenario and expected profiles of all representative years are provided as CSV files accompanying this supplement.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S1_energy_prices_2025.pdf}
+\caption{Wholesale energy prices of the market scenarios, 2025. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-energy-prices}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S1_flexibility_prices_2025.pdf}
+\caption{Data-based flexibility procurement prices of the market scenarios, 2025. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-flexibility-prices}
+\end{figure}
+
+\clearpage
+

@@ -1,0 +1,45 @@
+\section{Coordination benchmark}
+\providecommand{\euro}{\texteuro}% euro sign; a definition in the preamble takes precedence
+\label{sec:supp-benchmark}
+
+This section gives the costs behind the comparison of coordinated operation with the two static arrangements in the results (Coordinated Operation Without Storage). As in the paper, the benchmark was evaluated without shared storage, for a single realization of the market and operation scenarios, at 0.5$\times$ (half the base flexibility prices); its costs are therefore not comparable with those of Sections~\ref{sec:supp-screening}--\ref{sec:supp-pairs}. In both static arrangements, passive DN operation and independent DSO dispatch, DN active-power imports are nonnegative; each was solved from three solver starts, and the lowest cost is the one reported in the paper. The coordinated cost is a single settled coordinated evaluation. Coordinated operation under the same nonnegative import condition is shown for the statement on its cost.
+
+\begin{table}[htbp]
+\centering
+\caption{Coordination benchmark: operating cost per solver start. Single scenario realization, 0.5$\times$ (half the base flexibility prices), no shared storage. $Q$: discounted operating cost over the 15-year horizon at 2\,\%, interface settlement excluded; no investment and no terminal credit. Curtailment: nonnegative difference of available and dispatched renewable power, weighted by days and years, undiscounted. Nonneg.\ imports: DN active-power imports nonnegative. $^{\ast}$Lowest of the three starts (reported in the paper).}
+\label{tab:supp-benchmark-starts}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.95cm}rrrrr@{}}
+\toprule
+Arrangement & Start & $Q$ (k\euro{}) & \shortstack{$Q$ less lowest\\start (k\euro{})} & \shortstack{Increase over\\coordinated (k\euro{})} & (\%) & \shortstack{Curtailment\\(GWh)} \\
+\midrule
+Coordinated & settled, cycle 181 & 653\,873.7 & --- & --- & --- & 0.7 \\
+Coordinated, nonneg.\ imports & settled, cycle 206 & 653\,894.2 & --- & 20.5 & 0.003 & --- \\
+Independent DSO dispatch & cold & 744\,770.3 & 0.000 & 90\,896.6 & 13.901 & 807.3 \\
+Independent DSO dispatch & warm (coordinated)$^{\ast}$ & 744\,770.3 & 0.000 & 90\,896.6 & 13.901 & 808.3 \\
+Independent DSO dispatch & perturbed warm & 744\,770.3 & 0.000 & 90\,896.6 & 13.901 & 807.9 \\
+Passive DN operation & cold & 895\,075.7 & 25.805 & 241\,202.0 & 36.888 & 983.1 \\
+Passive DN operation & warm (coordinated) & 895\,049.9 & 0.000 & 241\,176.2 & 36.884 & 983.1 \\
+Passive DN operation & perturbed warm$^{\ast}$ & 895\,049.9 & 0.000 & 241\,176.2 & 36.884 & 983.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Coordination benchmark by network: operating cost of the TN model (TSO) and of the three DN models (DSOs), coordinated and static arrangements at their lowest-cost start, and the part of each cost increase over coordinated operation that arises in the TN and in the DNs. Same instance and objective convention as Table~\ref{tab:supp-benchmark-starts}.}
+\label{tab:supp-benchmark-networks}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arrangement & TN (k\euro{}) & DNs (k\euro{}) & $Q$ (k\euro{}) & \shortstack{TN part of\\increase (\%)} & \shortstack{DN part of\\increase (\%)} \\
+\midrule
+Coordinated & 445\,665.7 & 208\,208.0 & 653\,873.7 & --- & --- \\
+Independent DSO dispatch & 515\,832.3 & 228\,938.0 & 744\,770.3 & 77.2 & 22.8 \\
+Passive DN operation & 895\,062.3 & $-$12.4 & 895\,049.9 & 186.3 & $-$86.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

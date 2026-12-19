@@ -1,0 +1,1508 @@
+{
+ "all_checks_ok": true,
+ "checks": [
+  {
+   "check": "confirm_step: refuses without the reference settled record; refuses when a plan settled record is present; else ONE settled block of exactly the plans in order (purpose settled_confirmation)",
+   "detail": {
+    "action": {
+     "action_index": 0,
+     "depth": "settled",
+     "kind": "evaluate",
+     "purpose": "settled_confirmation",
+     "stage": "confirmation",
+     "sub_action": null,
+     "zs": [
+      [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0
+      ]
+     ]
+    },
+    "noref": [
+     "confirmation: the reference x0 settled record is not among the cached records (it is served from the cache root by exact eval key, never re-run)"
+    ],
+    "pre": [
+     "confirmation: settled record(s) already present for ['n7_y2030_p0.25_e0.5']: nothing is re-run"
+    ]
+   },
+   "ok": true,
+   "test": "C1"
+  },
+  {
+   "check": "after the block: confirmation_complete (exit 0) / confirmation_not_all_settled (exit 5); an undelivered block refused; a terminated state stays terminated",
+   "detail": {
+    "a2": {
+     "kind": "terminated",
+     "termination": {
+      "detail": {
+       "rule": "confirmation_complete iff every plan's settled summary has status 'settled'; else confirmation_not_all_settled (exit 5, review)",
+       "settled_status": {
+        "n5_y2030_p0.25_e0.5": "settled",
+        "n7_y2030_p0.25_e0.5": "settled",
+        "n9_y2030_p0.25_e0.5": "settled"
+       }
+      },
+      "reason": "confirmation_complete",
+      "stage": "confirmation"
+     }
+    },
+    "a3": {
+     "kind": "terminated",
+     "termination": {
+      "detail": {
+       "rule": "confirmation_complete iff every plan's settled summary has status 'settled'; else confirmation_not_all_settled (exit 5, review)",
+       "settled_status": {
+        "n5_y2030_p0.25_e0.5": "settled",
+        "n7_y2030_p0.25_e0.5": "settled",
+        "n9_y2030_p0.25_e0.5": "not_settled"
+       }
+      },
+      "reason": "confirmation_not_all_settled",
+      "stage": "confirmation"
+     }
+    },
+    "und": [
+     "confirmation: the settled block was not delivered for ['n7_y2030_p0.25_e0.5', 'n9_y2030_p0.25_e0.5']"
+    ]
+   },
+   "ok": true,
+   "test": "C1"
+  },
+  {
+   "check": "report: dF_set, dF_exit, offset = F_set - F_exit, pair offset = dF_set - dF_exit = offset(x) - offset(x0) (x0 offset +10,000); V_pair == P.v_pair",
+   "detail": [
+    [
+     -10000.0,
+     30000.0,
+     -30000.0,
+     -40000.0
+    ],
+    [
+     10000.0,
+     35935.200000047684,
+     -15935.200000047684,
+     -25935.200000047684
+    ],
+    [
+     5000.0,
+     -5000.0,
+     20000.0,
+     10000.0
+    ]
+   ],
+   "ok": true,
+   "test": "C1"
+  },
+  {
+   "check": "report classes: dF_set = -R -> improver (P.classify_settled and band); +R -> worse; +R/2 -> unresolved / indistinguishable_within_R; the summary counts",
+   "detail": [
+    [
+     "improver",
+     "improver"
+    ],
+    [
+     "worse",
+     "worse"
+    ],
+    [
+     "unresolved",
+     "indistinguishable_within_R"
+    ]
+   ],
+   "ok": true,
+   "test": "C1"
+  },
+  {
+   "check": "report exit-view check bitwise: equal; one ulp in F -> differs [F]; read_cycle + 1 -> differs [read_cycle]",
+   "detail": [
+    [],
+    [
+     "F"
+    ],
+    [
+     "read_cycle"
+    ]
+   ],
+   "ok": true,
+   "test": "C1"
+  },
+  {
+   "check": "real spec: harness configuration == phase1x_ev_v1 (feb487b7) field for field; R, e_EV, K_EV equal; arm ev_1x; flex 1.0 at both depths; ceiling 4 h; projection the phase's settled block (kappa psi t_300)",
+   "detail": {
+    "projection_h": {
+     "exit": 1.292401447922688,
+     "settled": 3.0935732228831774
+    },
+    "wall_s": 13.892486095428467
+   },
+   "ok": true,
+   "test": "C6"
+  },
+  {
+   "check": "real spec: the reference x0's settled key = the 1x launch-7 record's (served, never re-run), its exit key = launch 1's",
+   "detail": {
+    "exit_cache_eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_001/evals/9a4396f604a8a3af_x0__exit__ev_1x",
+    "exit_eval_key": "9a4396f604a8a3af3036546b398d187eb87ae7e2b788b9d3b9ed36f7fe33910c",
+    "key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+    "label": "x0",
+    "name": "x0",
+    "settled_cache_eval_dir": "data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/evals/cad9c4b0c8e61a8a_x0__settled__ev_1x",
+    "settled_eval_key": "cad9c4b0c8e61a8af5458b42d60de00e4e494199de5206633d18aa55bbac079a",
+    "z": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "ok": true,
+   "test": "C6"
+  },
+  {
+   "check": "real spec: the 5 plans in the declared order, each with its 1x exit record (screen launches 2-5) and no settled record in the index",
+   "detail": [
+    [
+     "n9_y2030_p0.25_e0.5",
+     "2a5222e4b895619f"
+    ],
+    [
+     "n5_y2030_p0.25_e0.5",
+     "af72b0a2fb3e9d46"
+    ],
+    [
+     "n7_y2030_p0.25_e0.5",
+     "4a76221e70e62c68"
+    ],
+    [
+     "n5_y2030_p0.25_e1",
+     "4b39aafed6c5226b"
+    ],
+    [
+     "n9_y2030_p0.25_e1",
+     "4ad430e884333d53"
+    ]
+   ],
+   "ok": true,
+   "test": "C6"
+  },
+  {
+   "check": "real spec: the cache index = the 26 records of the 7 launches, none ignored; terminated phase_complete; the cache-root audit ok (26 tracked keys, all indexed, no plan settled key); disk scan 0 hits",
+   "detail": {
+    "audit": {
+     "found_not_indexed16": [],
+     "n_files_in_cache_root": 22,
+     "n_indexed": 26,
+     "n_indexed_found": 26,
+     "n_keys_found": 26,
+     "ok": true,
+     "plans_settled_keys_found16": [],
+     "rule": "tracked artefacts inside the cache root carry only indexed keys of this spec, and no plan's settled key"
+    },
+    "disk": {
+     "hits": [],
+     "n_evaluation_records_scanned": 22404,
+     "scan_root": "data/SRP1/Results",
+     "scope": "every evaluation_record.json under the scan root, tracked or not (raw text: the full 64-hex key anywhere in the file); not scanned: other directories, worktrees, archives"
+    }
+   },
+   "ok": true,
+   "test": "C6"
+  },
+  {
+   "check": "real spec: the freeze collision scan with phase1x_ev_v1 declared: 0 collisions; without it: collisions (report (ii) found 7 launch records alone)",
+   "detail": {
+    "declared": {
+     "collisions": [],
+     "n_excluded_cache_roots": 22,
+     "n_excluded_own_root": 0,
+     "n_files_scanned": 371,
+     "n_keys": 74084,
+     "scope": "git ls-files data/SRP1/Results: campaign_spec_* / search_spec_* / phase_spec_* / launches/launch_*.json"
+    },
+    "undeclared_files": [
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_001.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_001/campaign_spec_s56phase1x_ev_v1_l001_42fcbdb8.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_002.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_002/campaign_spec_s56phase1x_ev_v1_l002_d4520e98.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_003.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_003/campaign_spec_s56phase1x_ev_v1_l003_5be81277.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_004.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_004/campaign_spec_s56phase1x_ev_v1_l004_f989b014.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_005.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_005/campaign_spec_s56phase1x_ev_v1_l005_822be4e5.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_006.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_006/campaign_spec_s56phase1x_ev_v1_l006_b1009b86.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007.json",
+     "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_ev_v1/launches/launch_007/campaign_spec_s56phase1x_ev_v1_l007_0d6d3b7c.json"
+    ],
+    "undeclared_n": 14
+   },
+   "ok": true,
+   "test": "C6"
+  },
+  {
+   "check": "real spec: capture checklist all true; predictions P-a..P-d embedded with their source sha256",
+   "detail": [],
+   "ok": true,
+   "test": "C6"
+  },
+  {
+   "check": "real path refuses 4 plans and price level 2.0",
+   "detail": {
+    "2x": [
+     "the real confirmation runs at price level 1.0 (TASKS 6a), got 2.0"
+    ],
+    "4": [
+     "the real confirmation confirms exactly 5 plans (TASKS 6a), got 4"
+    ]
+   },
+   "ok": true,
+   "test": "C6"
+  },
+  {
+   "check": "non-vacuous: the driver at 0b725f3f differs from the working-tree driver",
+   "detail": [
+    "566ab7c9f09b8ab3162158925c08e28d677eb3d73a6704c2d31ee03f1181023e",
+    "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468"
+   ],
+   "ok": true,
+   "test": "C7"
+  },
+  {
+   "check": "real_1x_feb487b7: built by the working tree == built by 0b725f3f in every field except ['frozen_utc', 'code_sha256', 'git_head']",
+   "detail": {
+    "built_new": true,
+    "built_old": true,
+    "differing_paths": [],
+    "refused_new": null,
+    "refused_old": null,
+    "wall_s": 32.14762997627258
+   },
+   "ok": true,
+   "test": "C7"
+  },
+  {
+   "check": "real_2x_as_v2: built by the working tree == built by 0b725f3f in every field except ['frozen_utc', 'code_sha256', 'git_head']",
+   "detail": {
+    "built_new": true,
+    "built_old": true,
+    "differing_paths": [],
+    "refused_new": null,
+    "refused_old": null,
+    "wall_s": 32.18695783615112
+   },
+   "ok": true,
+   "test": "C7"
+  },
+  {
+   "check": "real_2x_as_v3: built by the working tree == built by 0b725f3f in every field except ['frozen_utc', 'code_sha256', 'git_head']",
+   "detail": {
+    "built_new": true,
+    "built_old": true,
+    "differing_paths": [],
+    "refused_new": null,
+    "refused_old": null,
+    "wall_s": 49.44872808456421
+   },
+   "ok": true,
+   "test": "C7"
+  },
+  {
+   "check": "stub_2x: built by the working tree == built by 0b725f3f in every field except ['frozen_utc', 'code_sha256', 'git_head']",
+   "detail": {
+    "built_new": true,
+    "built_old": true,
+    "differing_paths": [],
+    "refused_new": null,
+    "refused_old": null,
+    "wall_s": 0.12145471572875977
+   },
+   "ok": true,
+   "test": "C7"
+  },
+  {
+   "check": "synthetic_1x: built by the working tree == built by 0b725f3f in every field except ['frozen_utc', 'code_sha256', 'git_head']",
+   "detail": {
+    "built_new": true,
+    "built_old": true,
+    "differing_paths": [],
+    "refused_new": null,
+    "refused_old": null,
+    "wall_s": 0.11069893836975098
+   },
+   "ok": true,
+   "test": "C7"
+  },
+  {
+   "check": "the working-tree 1x build == the COMMITTED phase_spec_feb487b7.json in every field except the volatile ones and collision_scan",
+   "detail": [],
+   "ok": true,
+   "test": "C7"
+  },
+  {
+   "check": "the stub 1x predecessor (the cache root): freeze 0, run to exit 0",
+   "detail": {
+    "n": 34,
+    "rc": 0,
+    "rc0": 0
+   },
+   "ok": true,
+   "test": "C2"
+  },
+  {
+   "check": "the predecessor holds x0 at both depths, 5 screen plans with an exit and no settled record, and a screen plan with a settled record (for C5)",
+   "detail": {
+    "pick": [
+     "n5_y2025_p0.25_e1",
+     "n5_y2025_p0.25_e0.5",
+     "n5_y2030_p0.25_e0.5",
+     "n5_y2035_p0.25_e1",
+     "n5_y2035_p0.25_e0.5"
+    ],
+    "with_settled": [
+     "n5_y2030_p0.25_e1",
+     "n7_y2025_p0.25_e1",
+     "n9_y2035_p0.25_e1"
+    ]
+   },
+   "ok": true,
+   "test": "C2"
+  },
+  {
+   "check": "confirmation freeze through the CLI: exit 0; one cache source (kind confirmation_cache_root, the predecessor, every launch record indexed, none ignored); the 5 plans in order; the reference x0 with its settled and exit cache dirs; disk scan 0 hits; collision scan clean; ceiling 1000 (test)",
+   "detail": {
+    "rcf": 0
+   },
+   "ok": true,
+   "test": "C2"
+  },
+  {
+   "check": "resume/dry check before the run: empty chain; the first action = ONE settled block of exactly the 5 (declared order); x0 settled and exit served from the cache (cache_record); no plan settled in the cache",
+   "detail": {
+    "action_index": 0,
+    "depth": "settled",
+    "kind": "evaluate",
+    "purpose": "settled_confirmation",
+    "stage": "confirmation",
+    "sub_action": null,
+    "zs": [
+     [
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "ok": true,
+   "test": "C2"
+  },
+  {
+   "check": "the author's single-launch command: prints \"launch 001 exit 0\"; ONE launch (settled, exactly the 5, x0 not launched); stderr log empty; final state == results state == the in-process confirmation; re-issued: \"logs exist: not re-run\"",
+   "detail": {
+    "n_launches": 1,
+    "stdout": "2026-11-26T22:43:36Z launch 001 exit 0\n",
+    "stdout2": "launch_001 logs exist: not re-run\n"
+   },
+   "ok": true,
+   "test": "C2"
+  },
+  {
+   "check": "a bare --phase-run on the finished confirmation: exit 0, no new launch; the results report holds 5 rows, the reference served from the cache, termination confirmation_complete",
+   "detail": {
+    "rc3": 0
+   },
+   "ok": true,
+   "test": "C2"
+  },
+  {
+   "check": "the evaluation script on the stub root: exit 0; every check ok; 5 table rows; P-a..P-d and the projection evaluated; values marked SYNTHETIC",
+   "detail": {
+    "erc": 0,
+    "failed": []
+   },
+   "ok": true,
+   "test": "C2"
+  },
+  {
+   "check": "the evaluation refuses an existing --out (exit 2, write-once)",
+   "detail": 2,
+   "ok": true,
+   "test": "C2"
+  },
+  {
+   "check": "kill at after_lock + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "interrupted_records": 0,
+    "killed_evaluations": 0,
+    "same": true,
+    "stale": true,
+    "transition": "after_lock"
+   },
+   "ok": true,
+   "test": "C3"
+  },
+  {
+   "check": "kill at after_launch_dir + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "interrupted_records": 1,
+    "killed_evaluations": 0,
+    "same": true,
+    "stale": true,
+    "transition": "after_launch_dir"
+   },
+   "ok": true,
+   "test": "C3"
+  },
+  {
+   "check": "kill at during_evaluate + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "interrupted_records": 1,
+    "killed_evaluations": 5,
+    "same": true,
+    "stale": true,
+    "transition": "during_evaluate"
+   },
+   "ok": true,
+   "test": "C3"
+  },
+  {
+   "check": "kill at after_evaluate + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "interrupted_records": 1,
+    "killed_evaluations": 5,
+    "same": true,
+    "stale": true,
+    "transition": "after_evaluate"
+   },
+   "ok": true,
+   "test": "C3"
+  },
+  {
+   "check": "kill at after_launch_record + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "interrupted_records": 1,
+    "killed_evaluations": 5,
+    "same": true,
+    "stale": true,
+    "transition": "after_launch_record"
+   },
+   "ok": true,
+   "test": "C3"
+  },
+  {
+   "check": "kill at after_manifest + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "interrupted_records": 0,
+    "killed_evaluations": 0,
+    "same": true,
+    "stale": true,
+    "transition": "after_manifest"
+   },
+   "ok": true,
+   "test": "C3"
+  },
+  {
+   "check": "kill at after_state_view + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "interrupted_records": 0,
+    "killed_evaluations": 0,
+    "same": true,
+    "stale": true,
+    "transition": "after_state_view"
+   },
+   "ok": true,
+   "test": "C3"
+  },
+  {
+   "check": "kill at after_results + resume: state and results byte-equal to the uninterrupted confirmation; killed evaluations uncounted; stale lock taken over; one launch in the chain",
+   "detail": {
+    "codes": [
+     -9,
+     0
+    ],
+    "exit": 0,
+    "freeze": 0,
+    "interrupted_records": 1,
+    "killed_evaluations": 0,
+    "same": true,
+    "stale": true,
+    "transition": "after_results"
+   },
+   "ok": true,
+   "test": "C3"
+  },
+  {
+   "check": "a plan not settled: the confirmation exits 5 (confirmation_not_all_settled, its status named); the evaluation exits 5 (P-c not held, every check ok)",
+   "detail": {
+    "erc": 5,
+    "rc": 5,
+    "term": {
+     "detail": {
+      "rule": "confirmation_complete iff every plan's settled summary has status 'settled'; else confirmation_not_all_settled (exit 5, review)",
+      "settled_status": {
+       "n5_y2025_p0.25_e0.5": "not_settled",
+       "n5_y2025_p0.25_e1": "settled",
+       "n5_y2030_p0.25_e0.5": "settled",
+       "n5_y2035_p0.25_e0.5": "settled",
+       "n5_y2035_p0.25_e1": "settled"
+      }
+     },
+     "reason": "confirmation_not_all_settled",
+     "stage": "confirmation"
+    }
+   },
+   "ok": true,
+   "test": "C4"
+  },
+  {
+   "check": "an exit-view mismatch (one ulp in F) is recorded per plan (differing [F]); the others equal; the confirmation completes (exit 0)",
+   "detail": {
+    "evc": {
+     "n5_y2025_p0.25_e0.5": [],
+     "n5_y2025_p0.25_e1": [],
+     "n5_y2030_p0.25_e0.5": [
+      "F"
+     ],
+     "n5_y2035_p0.25_e0.5": [],
+     "n5_y2035_p0.25_e1": []
+    },
+    "rc2": 0
+   },
+   "ok": true,
+   "test": "C4"
+  },
+  {
+   "check": "a plan with a settled record in the cache root: freeze refused (exit 2), root not created, named",
+   "detail": "22:46:20 [S56-SEARCH] REFUSED: n5_y2030_p0.25_e1: a settled record already exists in the cache root (data/SRP1/Results/P515S56/phase1x_confirm_tests_v1/c2/pred1x/launches/launch_007/evals/e5756aa5c2c25019_n5_y2030_p0_25_e1__settled__ev_1x): nothing is re-run\n",
+   "ok": true,
+   "test": "C5"
+  },
+  {
+   "check": "a cache root without x0's settled record (a predecessor stopped at its x0 exit, exit 5): freeze refused (exit 2), nothing written, named",
+   "detail": "SED: n5_y2025_p0.25_e0.5: no exit record in the cache root (the offsets need it)\n22:46:35 [S56-SEARCH] REFUSED: n5_y2030_p0.25_e0.5: no exit record in the cache root (the offsets need it)\n22:46:35 [S56-SEARCH] REFUSED: n5_y2035_p0.25_e1: no exit record in the cache root (the offsets need it)\n22:46:35 [S56-SEARCH] REFUSED: n5_y2035_p0.25_e0.5: no exit record in the cache root (the offsets need it)\n",
+   "ok": true,
+   "test": "C5"
+  },
+  {
+   "check": "a cache root not terminated: freeze refused (exit 2), nothing written",
+   "detail": null,
+   "ok": true,
+   "test": "C5"
+  },
+  {
+   "check": "another harness configuration than the cache root's: freeze refused (exit 2), nothing written",
+   "detail": null,
+   "ok": true,
+   "test": "C5"
+  },
+  {
+   "check": "a plan's settled key found by the disk scan: freeze refused (exit 2), nothing written",
+   "detail": null,
+   "ok": true,
+   "test": "C5"
+  },
+  {
+   "check": "--confirm-label without --confirm-only, and --confirm-only with --continuation-of: exit 2, nothing written",
+   "detail": [
+    2,
+    2
+   ],
+   "ok": true,
+   "test": "C5"
+  },
+  {
+   "check": "confirm_spec refuses: two / no cache roots, a synthetic oracle, a stub spec not test-only, duplicate / unknown labels, x0 as a plan, 6 plans",
+   "detail": {
+    "duplicate_labels": [
+     "duplicate labels: ['n5_y2025_p0.25_e1', 'n5_y2025_p0.25_e1']"
+    ],
+    "no_cache_root": [
+     "a confirmation declares exactly one cache root (--cache-root), got 0"
+    ],
+    "six_plans": [
+     "6 plans: one block holds 1..5"
+    ],
+    "stub_not_test_only": [
+     "a stub-children confirmation must be test-only"
+    ],
+    "synthetic_oracle": [
+     "a confirmation reads its reference from a cache root: harness oracles only, not 'synthetic'"
+    ],
+    "two_cache_roots": [
+     "a confirmation declares exactly one cache root (--cache-root), got 2"
+    ],
+    "unknown_label": [
+     "labels not in the domain: ['n4_y2030_p0.25_e1']"
+    ],
+    "x0_as_plan": [
+     "x0 is the reference, not a plan to confirm"
+    ]
+   },
+   "ok": true,
+   "test": "C5"
+  },
+  {
+   "check": "at launch: the cache root gained a launch after the freeze -> --phase-run refused (exit 2), nothing written",
+   "detail": "t data/SRP1/Results/P515S56/phase1x_confirm_tests_v1/c5/pred_grows: launches [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35], complete [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34] (needs complete launches 1..n and no incomplete one)\n",
+   "ok": true,
+   "test": "C5"
+  },
+  {
+   "check": "a ceiling below the settled projection (test 1 h vs 3.09 h): exit 6, a ceiling-stop record, nothing launched",
+   "detail": [
+    0,
+    6,
+    [
+     "ceiling_stop_001.json"
+    ]
+   ],
+   "ok": true,
+   "test": "C5"
+  },
+  {
+   "check": "no author command line (single launch, the evaluation / check) for the real root contains the harness hazard string",
+   "detail": [
+    "cd /repo && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/phase1x_ev_confirm_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_search_driver.py --phase-run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+    "cd /repo && /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_phase1x_confirm_eval.py --root data/SRP1/Results/P515S56/phase1x_ev_confirm_v1 --out x"
+   ],
+   "ok": true,
+   "test": "C8"
+  },
+  {
+   "check": "SolveProfileGuard(permitted=()) verify(0) == []",
+   "detail": [],
+   "ok": true,
+   "test": "guards"
+  },
+  {
+   "check": "pickle load/loads 0",
+   "detail": {
+    "load": 0,
+    "loads": 0
+   },
+   "ok": true,
+   "test": "guards"
+  }
+ ],
+ "code_files": {
+  "gate_result_io.py": "26cadaa5c3105f9adb879ece756ef6d659b374f647a7756030efe80a2df6d07d",
+  "p513_solve_profile_guard.py": "9921682e5b825e0b76551b78c4765bfe039bccc414d727520f2c22b6f192a5ab",
+  "p515_s44_campaign_harness.py": "05a9838c46f19837398af31252bd85c465a3794aa03e9cfc1a7a30c08c462b29",
+  "p515_s56_neighbourhood.py": "bd95342d2da2b0ecf2d99b9ef3b8a396e3637e18a050f8ce0117ec2ec9590cc0",
+  "p515_s56_phase1x_confirm_eval.py": "0037ad2e906912db260e5db5e44cb6b29eae187c615d4e9b709f90f5e8bae132",
+  "p515_s56_phase1x_confirm_tests.py": "97b8b27b7357f6eaf732a26a079496aa4977bd9ba16ef35bd6dcd2ef980ff85b",
+  "p515_s56_phase_tests.py": "05d298ccace997ab2fe8155439b0545fed0f4e524beba7baa9567ad3ee222493",
+  "p515_s56_search_driver.py": "17e84c5654614c83273d48f4abcde13000abe025fea6cf867f6f33cbb9a55468",
+  "p515_s56_search_policy.py": "27d9347839f22367e178d76646a1cfdeb0f14acf51ecd34fe15c4d85860507c1",
+  "p516_lattice.py": "ff5d63ef897ccd04e5bbaa719b352537108180a31b83c1b8574506612af86e88"
+ },
+ "code_files_dirty_vs_head": " M p515_s56_search_driver.py\n?? p515_s56_phase1x_confirm_eval.py\n?? p515_s56_phase1x_confirm_tests.py\n",
+ "failed_checks": [],
+ "finished_utc": "2026-11-26T22:47:00.469710+00:00",
+ "git_head": "00751859fe7bff18a04aafb78490a6ac9f1bc39e",
+ "guards": {
+  "counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "pickle": {
+   "load": 0,
+   "loads": 0
+  },
+  "verify_0": []
+ },
+ "instance": {
+  "case": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+  "case_sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1",
+  "lattice": {
+   "block_widths": {
+    "2025": 5,
+    "2030": 5,
+    "2035": 5
+   },
+   "budget_eur": 1000000.0,
+   "cost_energy": {
+    "0": {
+     "2025": 212132.83090957787,
+     "2030": 167114.2595388713,
+     "2035": 152464.16443904658
+    },
+    "1": {
+     "2025": 264982.3635447595,
+     "2030": 222115.86276729195,
+     "2035": 204988.41411333327
+    },
+    "2": {
+     "2025": 338908.86670623126,
+     "2030": 275450.090999905,
+     "2035": 266020.3907359085
+    }
+   },
+   "cost_power": {
+    "0": {
+     "2025": 214171.32910223768,
+     "2030": 168720.15012439265,
+     "2035": 153929.27440020515
+    },
+    "1": {
+     "2025": 267528.7212530719,
+     "2030": 224250.2932694956,
+     "2035": 206958.25777164166
+    },
+    "2": {
+     "2025": 342165.6238488894,
+     "2030": 278097.0387178216,
+     "2035": 268576.723404457
+    }
+   },
+   "discount_factor": 0.02,
+   "max_capacity_mwh": 5.0,
+   "max_energy_to_power_ratio": 4.0,
+   "min_energy_to_power_ratio": 2.0,
+   "nodes": [
+    5,
+    7,
+    9
+   ],
+   "prob_market": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "sources": {
+    "case": {
+     "path": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3.json",
+     "sha256": "71d348492a31daa3b203459a52e97209f68fe61ff9d1e2e299f1c576eafc64e1"
+    },
+    "cost_file": {
+     "cells": "Scenarios!B1 = number of market scenarios, Scenarios!C1.. = omega_m; 'Investment Cost, Power'/'Investment Cost, Energy' row 1 (from column B) = years, row 1 + m = scenario m (EUR/MVA, EUR/MWh, undiscounted)",
+     "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS.xlsx",
+     "sha256": "e17bd5887e1d0738005ae17c3144593527081c9a0776e19cfaa50aafefe39cd6",
+     "sheets": {
+      "energy": "Investment Cost, Energy",
+      "power": "Investment Cost, Power",
+      "scenarios": "Scenarios"
+     }
+    },
+    "note": "omega_m is read from the workbook Scenarios sheet, as production does; it is independent of the case file NumMarketScenarios",
+    "num_market_scenarios_case_file": 3,
+    "params_file": {
+     "fields": "budget, max_capacity, min_energy_to_power_factor, max_energy_to_power_factor, ageing.calendar_life_years",
+     "path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/SharedESS/SRP1_ESS_Params.json",
+     "sha256": "39106f934bf3edbf18f01a5ef1fadfefc2f7a518706e6c8fa6d962617a312706"
+    }
+   },
+   "t_cal_years": 15.0,
+   "years": [
+    2025,
+    2030,
+    2035
+   ]
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "python": "3.11.11",
+ "results": {
+  "C1": {
+   "n_rows": 3
+  },
+  "C2": {
+   "command": "cd /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/phase1x_confirm_tests_v1/c2/confirm; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_search_driver.py --phase-run --root \"$R\" --take-over-stale-lock --lock-path /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_confirm_tests_v1/c2/lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+   "eval_verdicts": {
+    "P-a": {
+     "class_settled": {
+      "n5_y2025_p0.25_e0.5": "worse",
+      "n5_y2025_p0.25_e1": "worse",
+      "n5_y2030_p0.25_e0.5": "unresolved",
+      "n5_y2035_p0.25_e0.5": "worse",
+      "n5_y2035_p0.25_e1": "worse"
+     },
+     "dF_set": {
+      "n5_y2025_p0.25_e0.5": 62244.736993432045,
+      "n5_y2025_p0.25_e1": 152732.82768452168,
+      "n5_y2030_p0.25_e0.5": -180071.99781560898,
+      "n5_y2035_p0.25_e0.5": 59739.7548276186,
+      "n5_y2035_p0.25_e1": 153537.8119829893
+     },
+     "held": false,
+     "n_dF_set_le_minus_R": 1,
+     "statement": "none of the 5 is an improver (dF_set \u2264 \u221210,000 \u20ac vs x0 settled)",
+     "without_dF_set": []
+    },
+    "P-b": {
+     "held": false,
+     "n_positive": 2,
+     "pair_offset": {
+      "n5_y2025_p0.25_e0.5": 358.094300031662,
+      "n5_y2025_p0.25_e1": -200.98251140117645,
+      "n5_y2030_p0.25_e0.5": -714.5656297206879,
+      "n5_y2035_p0.25_e0.5": 129.17146837711334,
+      "n5_y2035_p0.25_e1": -560.9681403636932
+     },
+     "statement": "the pair offsets (settled \u2212 exit, vs x0) are positive on at least 3 of 5 (1\u00d7 settled F above exit as on the unit)",
+     "threshold": 3
+    },
+    "P-c": {
+     "held": true,
+     "note": "stub records: exit code and settled status only (SYNTHETIC)",
+     "per_plan": {
+      "n5_y2025_p0.25_e0.5": {
+       "held": true,
+       "items": {
+        "exit_code_0": true,
+        "local_solve_failures_0": true,
+        "reconciliation_exact": true,
+        "settled_at_K": true
+       },
+       "reconciliation_via": null
+      },
+      "n5_y2025_p0.25_e1": {
+       "held": true,
+       "items": {
+        "exit_code_0": true,
+        "local_solve_failures_0": true,
+        "reconciliation_exact": true,
+        "settled_at_K": true
+       },
+       "reconciliation_via": null
+      },
+      "n5_y2030_p0.25_e0.5": {
+       "held": true,
+       "items": {
+        "exit_code_0": true,
+        "local_solve_failures_0": true,
+        "reconciliation_exact": true,
+        "settled_at_K": true
+       },
+       "reconciliation_via": null
+      },
+      "n5_y2035_p0.25_e0.5": {
+       "held": true,
+       "items": {
+        "exit_code_0": true,
+        "local_solve_failures_0": true,
+        "reconciliation_exact": true,
+        "settled_at_K": true
+       },
+       "reconciliation_via": null
+      },
+      "n5_y2035_p0.25_e1": {
+       "held": true,
+       "items": {
+        "exit_code_0": true,
+        "local_solve_failures_0": true,
+        "reconciliation_exact": true,
+        "settled_at_K": true
+       },
+       "reconciliation_via": null
+      }
+     },
+     "statement": "all 5 exit 0, 0 local-solve failures, extended solve reconciliation exact, settled at 300"
+    },
+    "P-d": {
+     "argmax_label": "n5_y2030_p0.25_e0.5",
+     "held": true,
+     "max_abs_pair_offset": 714.5656297206879,
+     "statement": "max |pair offset| over the 5 \u2264 26.4 k\u20ac (the unit row's e)",
+     "threshold": 26403.679130911827
+    },
+    "projection": {
+     "held": false,
+     "interrupted_h": 0,
+     "launch_walls_h": [
+      0.001655286881658766
+     ],
+     "peak_child_rss_gib": null,
+     "rss_within": false,
+     "statement": "Projected wall 2.48\u20132.72 h (report (ii)), peak RSS \u2264 3.29 GiB per child.",
+     "wall_within": false
+    }
+   },
+   "labels": [
+    "n5_y2025_p0.25_e1",
+    "n5_y2025_p0.25_e0.5",
+    "n5_y2030_p0.25_e0.5",
+    "n5_y2035_p0.25_e1",
+    "n5_y2035_p0.25_e0.5"
+   ],
+   "pick": [
+    [
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "pred_path": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_confirm_tests_v1/c2/stub_predictions.json",
+   "pred_root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_confirm_tests_v1/c2/pred1x",
+   "root": "/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/data/SRP1/Results/P515S56/phase1x_confirm_tests_v1/c2/confirm",
+   "with_settled": [
+    "n5_y2030_p0.25_e1",
+    "n7_y2025_p0.25_e1",
+    "n9_y2035_p0.25_e1"
+   ]
+  },
+  "C3": {
+   "targets": [
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "interrupted_records": 0,
+     "killed_evaluations": 0,
+     "same": true,
+     "stale": true,
+     "transition": "after_lock"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "interrupted_records": 1,
+     "killed_evaluations": 0,
+     "same": true,
+     "stale": true,
+     "transition": "after_launch_dir"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "interrupted_records": 1,
+     "killed_evaluations": 5,
+     "same": true,
+     "stale": true,
+     "transition": "during_evaluate"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "interrupted_records": 1,
+     "killed_evaluations": 5,
+     "same": true,
+     "stale": true,
+     "transition": "after_evaluate"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "interrupted_records": 1,
+     "killed_evaluations": 5,
+     "same": true,
+     "stale": true,
+     "transition": "after_launch_record"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "interrupted_records": 0,
+     "killed_evaluations": 0,
+     "same": true,
+     "stale": true,
+     "transition": "after_manifest"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "interrupted_records": 0,
+     "killed_evaluations": 0,
+     "same": true,
+     "stale": true,
+     "transition": "after_state_view"
+    },
+    {
+     "codes": [
+      -9,
+      0
+     ],
+     "exit": 0,
+     "freeze": 0,
+     "interrupted_records": 1,
+     "killed_evaluations": 0,
+     "same": true,
+     "stale": true,
+     "transition": "after_results"
+    }
+   ]
+  },
+  "C4": {
+   "not_settled": {
+    "eval": 5,
+    "rc": 5
+   },
+   "view_mismatch": {
+    "n5_y2025_p0.25_e0.5": [],
+    "n5_y2025_p0.25_e1": [],
+    "n5_y2030_p0.25_e0.5": [
+     "F"
+    ],
+    "n5_y2035_p0.25_e0.5": [],
+    "n5_y2035_p0.25_e1": []
+   }
+  },
+  "C5": {
+   "cache_grows": [
+    0,
+    2
+   ],
+   "ceiling": [
+    0,
+    6,
+    [
+     "ceiling_stop_001.json"
+    ]
+   ],
+   "cli": [
+    2,
+    2
+   ],
+   "disk_hit": 2,
+   "in_process": {
+    "duplicate_labels": [
+     "duplicate labels: ['n5_y2025_p0.25_e1', 'n5_y2025_p0.25_e1']"
+    ],
+    "no_cache_root": [
+     "a confirmation declares exactly one cache root (--cache-root), got 0"
+    ],
+    "six_plans": [
+     "6 plans: one block holds 1..5"
+    ],
+    "stub_not_test_only": [
+     "a stub-children confirmation must be test-only"
+    ],
+    "synthetic_oracle": [
+     "a confirmation reads its reference from a cache root: harness oracles only, not 'synthetic'"
+    ],
+    "two_cache_roots": [
+     "a confirmation declares exactly one cache root (--cache-root), got 2"
+    ],
+    "unknown_label": [
+     "labels not in the domain: ['n4_y2030_p0.25_e1']"
+    ],
+    "x0_as_plan": [
+     "x0 is the reference, not a plan to confirm"
+    ]
+   },
+   "no_x0_settled": [
+    0,
+    5,
+    2
+   ],
+   "other_harness": 2,
+   "plan_settled_present": 2,
+   "unterminated": 2
+  },
+  "C6": {
+   "collision_scan_declared": {
+    "collisions": [],
+    "n_excluded_cache_roots": 22,
+    "n_excluded_own_root": 0,
+    "n_files_scanned": 371,
+    "n_keys": 74084,
+    "scope": "git ls-files data/SRP1/Results: campaign_spec_* / search_spec_* / phase_spec_* / launches/launch_*.json"
+   },
+   "disk_scan_n": 22404,
+   "undeclared_collisions": 14,
+   "wall_s": 13.892486095428467
+  },
+  "C7": {
+   "information_only_v3_vs_committed_600bbceb": {
+    "differing_paths": [],
+    "n": 0
+   },
+   "real_1x_feb487b7": {
+    "built_new": true,
+    "built_old": true,
+    "differing_paths": [],
+    "refused_new": null,
+    "refused_old": null,
+    "wall_s": 32.14762997627258
+   },
+   "real_1x_vs_committed_feb487b7": {
+    "differing_paths": []
+   },
+   "real_2x_as_v2": {
+    "built_new": true,
+    "built_old": true,
+    "differing_paths": [],
+    "refused_new": null,
+    "refused_old": null,
+    "wall_s": 32.18695783615112
+   },
+   "real_2x_as_v3": {
+    "built_new": true,
+    "built_old": true,
+    "differing_paths": [],
+    "refused_new": null,
+    "refused_old": null,
+    "wall_s": 49.44872808456421
+   },
+   "stub_2x": {
+    "built_new": true,
+    "built_old": true,
+    "differing_paths": [],
+    "refused_new": null,
+    "refused_old": null,
+    "wall_s": 0.12145471572875977
+   },
+   "synthetic_1x": {
+    "built_new": true,
+    "built_old": true,
+    "differing_paths": [],
+    "refused_new": null,
+    "refused_old": null,
+    "wall_s": 0.11069893836975098
+   }
+  },
+  "C8": {
+   "commands": [
+    "cd /repo && caffeinate -i zsh -c 'R=data/SRP1/Results/P515S56/phase1x_ev_confirm_v1; n=001; if [ -e \"$R/launch_${n}_stdout.log\" ]; then echo \"launch_${n} logs exist: not re-run\"; else NLP_SOLVER_PATH=/usr/local/bin/ipopt /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_search_driver.py --phase-run --root \"$R\" --take-over-stale-lock > \"$R/launch_${n}_stdout.log\" 2> \"$R/launch_${n}_stderr.log\"; rc=$?; echo \"$(date -u +%Y-%m-%dT%H:%M:%SZ) launch $n exit $rc\"; fi'",
+    "cd /repo && /Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_phase1x_confirm_eval.py --root data/SRP1/Results/P515S56/phase1x_ev_confirm_v1 --out x"
+   ]
+  }
+ },
+ "schema": "p515_s56_phase1x_confirm_tests_v1",
+ "script": "p515_s56_phase1x_confirm_tests.py",
+ "solve_claim": "ZERO SOLVES, guard-verified (SolveProfileGuard(permitted=()) installed by the phase tests module before any other repository import, verify(0)); pickle blocked (0); every driver subprocess arms its own guard and exits non-zero on a failed verify",
+ "started_utc": "2026-11-26T22:37:14.622266+00:00",
+ "tests": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8"
+ ],
+ "values_note": "C1-C5 objective values are SYNTHETIC (crafted, landscape or stub children); C6 / C7 build real specs in process and write no root",
+ "wall_s": 585.847297668457
+}

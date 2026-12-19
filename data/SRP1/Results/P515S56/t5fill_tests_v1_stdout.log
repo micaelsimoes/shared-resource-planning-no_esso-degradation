@@ -1,0 +1,28 @@
+18:26:36 OK   [T1] A: the x0 settled key of the reference phase spec's own harness == the built spec's == the comparator record's eval_key (cad9c4b0c8e61a8a)
+18:26:36 OK   [T1] A: the comparator summary as served (the built spec's own cache (phase_cache of t5fill_1x_v1 as built)) == map_record of its eval dir now (byte-equal, served_as apart); F == the order's (665,242,478.81)
+18:26:36 OK   [T1] A: every comparator check true (cache_root)
+18:26:36 OK   [T1] A: config equality: the harness == the reference spec's at 1 (diff empty) and the settled depth == the other level's with ('flex_price_multiplier',) masked (diff empty)
+18:26:36 OK   [T1] A: capture paths: static all true; every quantity extracted from real eval dirs (F, I, gross, TV, nu, Pi, A, G, five_limits, k_star, efc_per_day, min_soh)
+18:26:36 OK   [T1] A: isolation: every check true; the plan-scoped scan 0 collisions over the tracked artefacts; the domain-wide scan (information) collides only in same-level roots ['phase1x_ev_confirm_v1']
+18:26:36 OK   [T1] A: plans in the order's order, each within B; instance identity per plan (staged plan, keys); the module plan count restored to 5; TV (i) at the declared level
+18:26:48 OK   [T1] B: the x0 settled key of the reference phase spec's own harness == the built spec's == the comparator record's eval_key (142a02890a1d630f)
+18:26:48 OK   [T1] B: the comparator summary as served (the 2x phase's cache (phase_cache of phase_spec_600bbceb)) == map_record of its eval dir now (byte-equal, served_as apart); F == the order's (812,007,610.45)
+18:26:48 OK   [T1] B: every comparator check true (declared_record)
+18:26:48 OK   [T1] B: config equality: the harness == the reference spec's at 2 (diff empty) and the settled depth == the other level's with ('flex_price_multiplier',) masked (diff empty)
+18:26:48 OK   [T1] B: capture paths: static all true; every quantity extracted from real eval dirs (F, I, gross, TV, nu, Pi, A, G, five_limits, k_star, efc_per_day, min_soh)
+18:26:48 OK   [T1] B: isolation: every check true; the plan-scoped scan 0 collisions over the tracked artefacts; the domain-wide scan (information) collides only in same-level roots ['phase2x_ev_v1', 'phase2x_ev_v2', 'phase2x_ev_v3', 'pilot_ev_v1']
+18:26:48 OK   [T1] B: plans in the order's order, each within B; instance identity per plan (staged plan, keys); the module plan count restored to 5; TV (i) at the declared level
+18:26:48 OK   [T1] the fixed-plan module is unchanged: sha256 == its blob at 223c92c2 == the value frozen in the three committed fixed-plan specs; none of them shows code drift
+18:27:21 OK   [T2] refusals: the module alone (3 plans, its rule intact); x0 added to Launch B (its settled key is on disk: the pilot record); plan_count 0 / 6; a root holding a file; a comparator of another level; a harness differing in one settled field; a capture checklist with a false item
+18:27:36 OK   [T3] Q0 --check before the run: exit 0; 2 x "would run" (3 and 1 evaluations, with the disk need); nothing written (no launch log, no queue log)
+18:27:49 OK   [T3] Q1 the whole queue: exit 0; one UTC "launch 001 exit 0" line per step (2); disk line before each step; each root launch_001 stdout + stderr only; one queue log holding the same lines; "queue complete"
+18:27:50 OK   [T3] Q1 re-run: exit 0; both steps skipped; no new launch log
+18:27:50 OK   [T3] Q1 --check after: both "done (skip)"
+18:28:13 OK   [T3] Q2 stop on failure: step 1 exits 5 (a plan not settled) -> the queue exits 5; step 2 not run (no logs)
+18:28:13 OK   [T3] Q2 re-run: step 1 terminated not-settled -> the queue stops again (exit 5), nothing run
+18:28:29 OK   [T3] Q3 free disk short before step 1 -> exit 66, nothing launched; refusals before step 1 (exit 64, nothing run): a dirty checkout, a live T5 queue lock, a live overnight-queue lock, the harness campaign lock held by a live pid, a live process matching the campaign pattern
+18:28:59 OK   [T3] Q4 a kill during step 1 (the queue killed with it): the re-run takes the stale queue lock over, resumes step 1 with invocation 002 (the driver moves the interrupted launch aside), then runs step 2; exit 0
+18:28:59 OK   [T4] no command line, nor the queue's name or contents, carries the harness hazard string
+18:28:59 OK   [guards] SolveProfileGuard(permitted=()) verify(0) == [] (the tests' and the freeze module's)
+18:28:59 OK   [guards] pickle load/loads 0
+18:28:59 checks 27/27 ok; wall 168 s; failed []

@@ -1,0 +1,3470 @@
+{
+ "checks": [
+  {
+   "check": "predictions file sha256 == 5576d107... (recorded before any freeze)",
+   "detail": "5576d107db4268ae1005685052dd8c966bde4ee88183694e1df23b9759792686",
+   "ok": true,
+   "part": "P"
+  },
+  {
+   "check": "baseline: record eval key == recomposed (241b04a8d9d43881); candidate key; no variant; TV flag True",
+   "detail": {
+    "campaign_id": "s56phase2x_ev_v2_l006",
+    "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+    "candidate_label": "n5_y2030_p1_e4__settled__ev_2x",
+    "eval_key": "241b04a8d9d43881c717b9e5446054e2e729bb234916f3367a6e2203dd25b00d",
+    "evaluation_record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+    "flex_price_multiplier": 2.0,
+    "model_variant": null,
+    "s56_terminal_value_in_objective": true
+   },
+   "ok": true,
+   "part": "I"
+  },
+  {
+   "check": "notv: record eval key == recomposed (fc26835384f0c04b); candidate key; no variant; TV flag False",
+   "detail": {
+    "campaign_id": "s56phase2x_notv_v1_l001",
+    "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+    "candidate_label": "n5_y2030_p1_e4__settled__ev_2x_notv",
+    "eval_key": "fc26835384f0c04b12dfe433572481a476e4a64f17f7df83d8fce88f7ce68d01",
+    "evaluation_record_sha256": "975a71d12f78e326402e4b6435eda90c7b4e57cb8045b20524584f912ef5aa83",
+    "flex_price_multiplier": 2.0,
+    "model_variant": null,
+    "s56_terminal_value_in_objective": false
+   },
+   "ok": true,
+   "part": "I"
+  },
+  {
+   "check": "x0: record eval key == recomposed (142a02890a1d630f); candidate key; no variant; TV flag True",
+   "detail": {
+    "campaign_id": "s56pilot_ev_v1_l001",
+    "candidate_key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+    "candidate_label": "x0_i1",
+    "eval_key": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382",
+    "evaluation_record_sha256": "d135656e548a1a2c7f9dcab972df480421611541e475e014c0d8d5db32dcea6b",
+    "flex_price_multiplier": 2.0,
+    "model_variant": null,
+    "s56_terminal_value_in_objective": true
+   },
+   "ok": true,
+   "part": "I"
+  },
+  {
+   "check": "x0: I = 0 and TV = 0 (so F_noTV(x0) = F(x0))",
+   "detail": [
+    0.0,
+    0.0
+   ],
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "baseline: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)",
+   "detail": [
+    0.0,
+    {
+     "flexibility_cost_internal": 0.0,
+     "generation_cost": 0.0
+    }
+   ],
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "baseline: per period: the live cohort (node 5, 2030) in both blocks; E_rated derived == 4 MWh (1e-9)",
+   "detail": {
+    "2030": {
+     "D_abs_diff_own_throughput": 1.3877787807814457e-17,
+     "D_solved": 0.05434662578483505,
+     "available_energy_fraction": 0.8781702348107089,
+     "avg_throughput_mwh_per_day": 8.54093368539555,
+     "e_available_mwh": 3.5126809392428355,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.0676167106744439,
+     "period": "2030-34",
+     "soh_end": 0.8781702348107089,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.050335691459229934,
+     "available_energy_fraction": 0.7742823370594977,
+     "avg_throughput_mwh_per_day": 7.910588680590689,
+     "e_available_mwh": 3.0971293482379907,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 0.9888235850738362,
+     "period": "2035-39",
+     "soh_end": 0.7742823370594977,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "notv: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)",
+   "detail": [
+    0.0,
+    {
+     "flexibility_cost_internal": 0.0,
+     "generation_cost": 0.0
+    }
+   ],
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "notv: per period: the live cohort (node 5, 2030) in both blocks; E_rated derived == 4 MWh (1e-9)",
+   "detail": {
+    "2030": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.06112370311202962,
+     "available_energy_fraction": 0.8722389283855563,
+     "avg_throughput_mwh_per_day": 9.605996459697877,
+     "e_available_mwh": 3.488955713542225,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.2007495574622347,
+     "period": "2030-34",
+     "soh_end": 0.8722389283855563,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 6.938893903907228e-18,
+     "D_solved": 0.05612827244405117,
+     "available_energy_fraction": 0.7646107840428157,
+     "avg_throughput_mwh_per_day": 8.82093130709551,
+     "e_available_mwh": 3.0584431361712627,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.1026164133869387,
+     "period": "2035-39",
+     "soh_end": 0.7646107840428157,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "x0: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)",
+   "detail": [
+    0.0,
+    {
+     "flexibility_cost_internal": 0.0,
+     "generation_cost": 0.0
+    }
+   ],
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "n5_no_ageing: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)",
+   "detail": [
+    0.0,
+    {
+     "flexibility_cost_internal": 0.0,
+     "generation_cost": 0.0
+    }
+   ],
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "n5_no_ageing: per period: the live cohort (node 5, 2030) in both blocks; E_rated derived == 4 MWh (1e-9)",
+   "detail": {
+    "2030": {
+     "D_abs_diff_own_throughput": 1.3877787807814457e-17,
+     "D_solved": 0.05434662578483505,
+     "available_energy_fraction": 0.8781702348107089,
+     "avg_throughput_mwh_per_day": 8.54093368539555,
+     "e_available_mwh": 3.5126809392428355,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.0676167106744439,
+     "period": "2030-34",
+     "soh_end": 0.8781702348107089,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.050335691459229934,
+     "available_energy_fraction": 0.7742823370594977,
+     "avg_throughput_mwh_per_day": 7.910588680590689,
+     "e_available_mwh": 3.0971293482379907,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 0.9888235850738362,
+     "period": "2035-39",
+     "soh_end": 0.7742823370594977,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "n5_cycling_only: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)",
+   "detail": [
+    0.0,
+    {
+     "flexibility_cost_internal": 0.0,
+     "generation_cost": 0.0
+    }
+   ],
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "n5_cycling_only: per period: the live cohort (node 5, 2030) in both blocks; E_rated derived == 4 MWh (1e-9)",
+   "detail": {
+    "2030": {
+     "D_abs_diff_own_throughput": 1.3877787807814457e-17,
+     "D_solved": 0.05434662578483505,
+     "available_energy_fraction": 0.8781702348107089,
+     "avg_throughput_mwh_per_day": 8.54093368539555,
+     "e_available_mwh": 3.5126809392428355,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.0676167106744439,
+     "period": "2030-34",
+     "soh_end": 0.8781702348107089,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.050335691459229934,
+     "available_energy_fraction": 0.7742823370594977,
+     "avg_throughput_mwh_per_day": 7.910588680590689,
+     "e_available_mwh": 3.0971293482379907,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 0.9888235850738362,
+     "period": "2035-39",
+     "soh_end": 0.7742823370594977,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "n5_cycling_only_notv: F (map_record) == I + gross - TV at K (1e-6 EUR); component block sums == totals_weighted (1e-6 EUR)",
+   "detail": [
+    0.0,
+    {
+     "flexibility_cost_internal": 0.0,
+     "generation_cost": 0.0
+    }
+   ],
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "n5_cycling_only_notv: per period: the live cohort (node 5, 2030) in both blocks; E_rated derived == 4 MWh (1e-9)",
+   "detail": {
+    "2030": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.06112370311202962,
+     "available_energy_fraction": 0.8722389283855563,
+     "avg_throughput_mwh_per_day": 9.605996459697877,
+     "e_available_mwh": 3.488955713542225,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.2007495574622347,
+     "period": "2030-34",
+     "soh_end": 0.8722389283855563,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 6.938893903907228e-18,
+     "D_solved": 0.05612827244405117,
+     "available_energy_fraction": 0.7646107840428157,
+     "avg_throughput_mwh_per_day": 8.82093130709551,
+     "e_available_mwh": 3.0584431361712627,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.1026164133869387,
+     "period": "2035-39",
+     "soh_end": 0.7646107840428157,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "baseline: net saving with credit == operating saving + TV - I (TV(x0) = 0; 1e-6 EUR)",
+   "detail": -4.156026989221573e-08,
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "notv: net saving with credit == operating saving + TV - I (TV(x0) = 0; 1e-6 EUR)",
+   "detail": -4.2957253754138947e-08,
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "n5_no_ageing: net saving with credit == operating saving + TV - I (TV(x0) = 0; 1e-6 EUR)",
+   "detail": -4.156026989221573e-08,
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "n5_cycling_only: net saving with credit == operating saving + TV - I (TV(x0) = 0; 1e-6 EUR)",
+   "detail": -4.156026989221573e-08,
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "n5_cycling_only_notv: net saving with credit == operating saving + TV - I (TV(x0) = 0; 1e-6 EUR)",
+   "detail": -4.2957253754138947e-08,
+   "ok": true,
+   "part": "R"
+  },
+  {
+   "check": "reproduction to the cent: baseline_net_saving_with_credit = 182,404.11",
+   "detail": {
+    "cents": 182404.11,
+    "equal": true,
+    "target": 182404.11,
+    "value": 182404.10968244076
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "reproduction to the cent: notv_net_saving_no_credit = 131,812.11",
+   "detail": {
+    "cents": 131812.11,
+    "equal": true,
+    "target": 131812.11,
+    "value": 131812.1092646122
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "reproduction to the cent: baseline_operating_saving = 1,076,004.71",
+   "detail": {
+    "cents": 1076004.71,
+    "equal": true,
+    "target": 1076004.71,
+    "value": 1076004.7057101727
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "reproduction to the cent: notv_operating_saving = 1,076,484.20",
+   "detail": {
+    "cents": 1076484.2,
+    "equal": true,
+    "target": 1076484.2,
+    "value": 1076484.1953411102
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "reproduction to the cent: x0_gross = 812,007,610.45",
+   "detail": {
+    "cents": 812007610.45,
+    "equal": true,
+    "target": 812007610.45,
+    "value": 812007610.4495497
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "reproduction to the cent: baseline_TV_K = 51,071.49",
+   "detail": {
+    "cents": 51071.49,
+    "equal": true,
+    "target": 51071.49,
+    "value": 51071.49004881379
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "reproduction to the cent: baseline_dn_flexibility_saving = 845,364.86",
+   "detail": {
+    "cents": 845364.86,
+    "equal": true,
+    "target": 845364.86,
+    "value": 845364.8599353433
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "reproduction to the cent: baseline_tn_generation_saving = 230,627.25",
+   "detail": {
+    "cents": 230627.25,
+    "equal": true,
+    "target": 230627.25,
+    "value": 230627.24655354023
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "reproduction (4 dp, predictions basis): baseline SoH 0.8782 / 0.7743, EFC/day 1.0676 / 0.9888",
+   "detail": {
+    "2030": [
+     0.8781702348107089,
+     1.0676167106744439
+    ],
+    "2035": [
+     0.7742823370594977,
+     0.9888235850738362
+    ]
+   },
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "TV flag read-back paths: baseline record True with kappa on every node; no-credit record False with kappa absent (None) on every node; both kappa_built_iff_tv_declared True",
+   "detail": [
+    {
+     "kappa_built_iff_tv_declared": true,
+     "kappa_built_nodes": [
+      "5",
+      "7",
+      "9"
+     ],
+     "kappa_equals_a_over_sigma_where_built": true,
+     "kappa_per_node": {
+      "5": 0.0024265512158241757,
+      "7": 0.0024265512158241757,
+      "9": 0.0024265512158241757
+     },
+     "record": true
+    },
+    {
+     "kappa_built_iff_tv_declared": true,
+     "kappa_built_nodes": [],
+     "kappa_equals_a_over_sigma_where_built": true,
+     "kappa_per_node": {
+      "5": null,
+      "7": null,
+      "9": null
+     },
+     "record": false
+    }
+   ],
+   "ok": true,
+   "part": "D"
+  },
+  {
+   "check": "every prediction id of the file is scored",
+   "detail": [],
+   "ok": true,
+   "part": "P"
+  },
+  {
+   "check": "zero solves: every guard verified at 0; pickle load / loads 0",
+   "detail": {
+    "guards": {
+     "own": [],
+     "p515_s56_degr_ladder_checks": [],
+     "p515_s56_degr_ladder_n5_checks": [],
+     "p515_s56_manuscript_tables": []
+    },
+    "pickle": {
+     "load": 0,
+     "loads": 0
+    }
+   },
+   "ok": true,
+   "part": "E"
+  }
+ ],
+ "dry_run": true,
+ "finished_utc": "2026-12-12T11:03:58.825291+00:00",
+ "formulas": "\n  operating_saving          = gross(x0) - gross(row)\n  dn_flexibility_saving     = sum over DSO blocks of component_levels_terminal.json totals_weighted.flexibility_cost_\n                              internal, x0 minus row (the B3 definition, p515_s56_ms_figures_v2.build_b3)\n  tn_generation_saving      = totals_weighted.generation_cost, x0 minus row\n  other_components_saving   = operating_saving - dn_flexibility_saving - tn_generation_saving (the residual, reported)\n  TV_K                      = terminal_salvage_value at K\n  net_saving_with_credit    = F(x0) - F(row)                    (= operating_saving + TV(row) - I when TV(x0) = 0)\n  net_saving_no_credit      = F_noTV(x0) - F_noTV(row) = F(x0) - (I + gross(row))   (F_noTV(x0) = F(x0): I = TV = 0)\n  per planning period (cohort 2030 of node 5, blocks 2030 = 2030-34 and 2035 = 2035-39), from s56_cost_breakdown.json\n  per_cohort_throughput['5']['2030|<y>'] (the tables v4 T3 / B3 unit formula): efc_per_day; E_rated = avg / (2 efc);\n  available_energy_fraction AE = e_available_mwh / E_rated; soh_end = soh_cumul (end of block); D_solved.\n  V_pair (vs x0)            = P.v_pair(V_row, V_x0) = S_row + S_x0 + |PR_row - PR_x0| + G_row + G_x0 (map_record V)\n  class_settled_vs_x0       = P.classify_settled(row, x0, R = 10,000 EUR) (frozen classifier) and the reporting class\n                              (p515_s56_manuscript_tables.report_class, BAND 3,000 EUR, Expert ruling 3)\n  no-credit convention      (C, notv): the same with F := F_noTV and S := S_noTV (range of I + gross over the last W)\n  tv_per_cycle              = min / max / range of terminal_salvage_value over cycles 1..K and its range / 206,259.63\n  TV flag read-back         = record s56_terminal_value_in_objective; cost-breakdown salvage_objective_kappa per node\n                              (None iff TV not in the objective) and its kappa_built_iff_tv_declared check\n  M items                   cycles_run == cap == K == 300; status settled with every settled check true; 5/5 gates;\n                              local_solve_failures == 0 and no unrecovered / not-attempted / indeterminate network block;\n                              TV flag read back == spec; (A) max|D_solved| == 0 and max|soh_end - 1| <= 1e-9\n  convergence               terminal step / threshold (row K objective_change_abs / objective_tolerance), k*\n  resources                 wall (wait4 parent view and record child_process_s), peak RSS (wait4 ru_maxrss), disk\n                              (du -sk of the eval dir and its P56A run / precheck working dirs)\nCOMPARISONS: vs_baseline (each entry: dF, d operating saving, d net saving, V_pair); vs_notv (C: d no-credit net\nsaving, V_pair map and no-credit form); A vs C no credit; A vs B and B vs baseline gross (S2).\nPREDICTIONS: every id of the predictions file (sha256 5576d107...) scored against its evaluated_as; P5 read from the\ncommitted C2 check output models.json.\n\n",
+ "git_head": "f41e24437ce77b292af35276ac044e5315e4c5c0",
+ "guards": {
+  "own": {
+   "verify_0": []
+  },
+  "p515_s56_degr_ladder_checks": {
+   "verify_0": []
+  },
+  "p515_s56_degr_ladder_n5_checks": {
+   "verify_0": []
+  },
+  "p515_s56_manuscript_tables": {
+   "verify_0": []
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "n_checks": 33,
+ "n_failed": 0,
+ "objective_convention": "EUR of total discounted planning cost at K = 300, discount rate 2 %, record level 2.0 (paper 1x); gross = gross_operational_cost (settlement excluded); TV = credit at K; F = I + gross - TV (map_record); F_noTV = I + gross; savings = x0 minus row; net_saving_with_credit = F(x0) - F; net_saving_no_credit = F(x0) - (I + gross)",
+ "pairs": {
+  "A_vs_B": {
+   "V_pair": 765.5230467173969,
+   "V_pair_no_credit_form": 815.57023833727,
+   "a": "n5_no_ageing",
+   "b": "n5_cycling_only",
+   "dF": 0.0,
+   "d_TV": 0.0,
+   "d_dn_flexibility_saving": 0.0,
+   "d_gross": 0.0,
+   "d_net_saving_no_credit": 0.0,
+   "d_net_saving_with_credit": 0.0,
+   "d_operating_saving": 0.0,
+   "d_tn_generation_saving": 0.0,
+   "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+   "terminal_step_sum_eur": 84.62073540687561,
+   "title": "no ageing vs cycling only, TV in"
+  },
+  "A_vs_C": {
+   "V_pair": 872.5246305863229,
+   "V_pair_no_credit_form": 968.2932026783792,
+   "a": "n5_no_ageing",
+   "b": "n5_cycling_only_notv",
+   "dF": -6170.013376116753,
+   "d_TV": 6649.503007052932,
+   "d_dn_flexibility_saving": -4432.946753889322,
+   "d_gross": 479.4896309375763,
+   "d_net_saving_no_credit": -479.4896309375763,
+   "d_net_saving_with_credit": 6170.013376116753,
+   "d_operating_saving": -479.4896309375763,
+   "d_tn_generation_saving": 3953.4571229219437,
+   "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+   "terminal_step_sum_eur": 70.67118835449219,
+   "title": "no ageing (TV in) vs cycling only (TV out): no-credit"
+  },
+  "A_vs_baseline": {
+   "V_pair": 765.5230467173969,
+   "V_pair_no_credit_form": 815.57023833727,
+   "a": "n5_no_ageing",
+   "b": "baseline",
+   "dF": 0.0,
+   "d_TV": 0.0,
+   "d_dn_flexibility_saving": 0.0,
+   "d_gross": 0.0,
+   "d_net_saving_no_credit": 0.0,
+   "d_net_saving_with_credit": 0.0,
+   "d_operating_saving": 0.0,
+   "d_tn_generation_saving": 0.0,
+   "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+   "terminal_step_sum_eur": 84.62073540687561,
+   "title": "no ageing vs the baseline record (case-file ageing), TV in"
+  },
+  "B_vs_C": {
+   "V_pair": 872.5246305863229,
+   "V_pair_no_credit_form": 968.2932026783792,
+   "a": "n5_cycling_only",
+   "b": "n5_cycling_only_notv",
+   "dF": -6170.013376116753,
+   "d_TV": 6649.503007052932,
+   "d_dn_flexibility_saving": -4432.946753889322,
+   "d_gross": 479.4896309375763,
+   "d_net_saving_no_credit": -479.4896309375763,
+   "d_net_saving_with_credit": 6170.013376116753,
+   "d_operating_saving": -479.4896309375763,
+   "d_tn_generation_saving": 3953.4571229219437,
+   "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+   "terminal_step_sum_eur": 70.67118835449219,
+   "title": "cycling only: TV in vs TV out"
+  },
+  "B_vs_baseline": {
+   "V_pair": 765.5230467173969,
+   "V_pair_no_credit_form": 815.57023833727,
+   "a": "n5_cycling_only",
+   "b": "baseline",
+   "dF": 0.0,
+   "d_TV": 0.0,
+   "d_dn_flexibility_saving": 0.0,
+   "d_gross": 0.0,
+   "d_net_saving_no_credit": 0.0,
+   "d_net_saving_with_credit": 0.0,
+   "d_operating_saving": 0.0,
+   "d_tn_generation_saving": 0.0,
+   "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+   "terminal_step_sum_eur": 84.62073540687561,
+   "title": "cycling only vs the baseline record, TV in"
+  },
+  "C_vs_baseline": {
+   "V_pair": 872.5246305863229,
+   "V_pair_no_credit_form": 968.2932026783792,
+   "a": "n5_cycling_only_notv",
+   "b": "baseline",
+   "dF": 6170.013376116753,
+   "d_TV": -6649.503007052932,
+   "d_dn_flexibility_saving": 4432.946753889322,
+   "d_gross": -479.4896309375763,
+   "d_net_saving_no_credit": 479.4896309375763,
+   "d_net_saving_with_credit": -6170.013376116753,
+   "d_operating_saving": 479.4896309375763,
+   "d_tn_generation_saving": -3953.4571229219437,
+   "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+   "terminal_step_sum_eur": 70.67118835449219,
+   "title": "cycling only TV out vs the baseline record (TV in)"
+  },
+  "C_vs_notv": {
+   "V_pair": 745.5638482565787,
+   "V_pair_no_credit_form": 887.0538008208182,
+   "a": "n5_cycling_only_notv",
+   "b": "notv",
+   "dF": 0.0,
+   "d_TV": 0.0,
+   "d_dn_flexibility_saving": 0.0,
+   "d_gross": 0.0,
+   "d_net_saving_no_credit": 0.0,
+   "d_net_saving_with_credit": 0.0,
+   "d_operating_saving": 0.0,
+   "d_tn_generation_saving": 0.0,
+   "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+   "terminal_step_sum_eur": 56.721641302108765,
+   "title": "cycling only vs the no-credit record (case-file ageing), both TV out"
+  }
+ },
+ "pickle_counts": {
+  "load": 0,
+  "loads": 0
+ },
+ "predictions_scored": {
+  "M": {
+   "evaluated_as": "evaluator checks per entry: cycles_run == 300, settled checks all true, limits 5/5, n_unrecovered == 0, tv_flag_readback == spec, (A) max|D| == 0 and max|SoH-1| <= 1e-9",
+   "holds": false,
+   "items": {
+    "n5_cycling_only": {
+     "cycles_run_cap_K_300": true,
+     "gates_5_of_5": true,
+     "local_solve_failures_0_and_n_unrecovered_0": true,
+     "status_settled_all_checks": true,
+     "tv_flag_readback_equals_spec": true
+    },
+    "n5_cycling_only_notv": {
+     "cycles_run_cap_K_300": true,
+     "gates_5_of_5": true,
+     "local_solve_failures_0_and_n_unrecovered_0": true,
+     "status_settled_all_checks": true,
+     "tv_flag_readback_equals_spec": true
+    },
+    "n5_no_ageing": {
+     "A_max_abs_D_eq_0": false,
+     "A_max_abs_soh_minus_1_le_1e-9": false,
+     "A_values": {
+      "max_abs_D": 0.05434662578483505,
+      "max_abs_soh_minus_1": 0.22571766294050233
+     },
+     "cycles_run_cap_K_300": true,
+     "gates_5_of_5": true,
+     "local_solve_failures_0_and_n_unrecovered_0": true,
+     "status_settled_all_checks": true,
+     "tv_flag_readback_equals_spec": true
+    }
+   },
+   "on_failure": "certification status: report the uncertified form (Addendum 62) and carry on; harness fault or identity failure: stop and report",
+   "stand_in": true,
+   "statement": "All three entries complete 300 coordination cycles; for each, the settled-rule checks against x0 hold as for the published EV comparisons, 5/5 physical limits, 0 unrecovered local failures; the TV flag reads back as specified per entry (kappa absent on C); in (A) D == 0 and SoH == 1 in every block.",
+   "verdict_meaning": "DRY RUN on stand-in records: the code path is exercised; this is not a result"
+  },
+  "P1": {
+   "A_in_1150_1350": false,
+   "B_in_1100_1250": false,
+   "evaluated_as": "(812,007,610.45 - gross_K)/1e3",
+   "holds": false,
+   "on_failure": "record",
+   "operating_saving_kEUR_A": 1076.0047057101726,
+   "operating_saving_kEUR_B": 1076.0047057101726,
+   "stand_in": true,
+   "statement": "Operating saving gross(x0) - gross: (B) in [1,100, 1,250] kEUR; (A) in [1,150, 1,350] kEUR (Advisor centres 1,165-1,200 and 1,220-1,290).",
+   "verdict_meaning": "DRY RUN on stand-in records: the code path is exercised; this is not a result"
+  },
+  "P2": {
+   "TV_K_B_kEUR": 51.071490048813786,
+   "TV_in_90_160": false,
+   "evaluated_as": "per_cohort_throughput['5']['2030|2035'].soh_cumul; TV_K",
+   "holds": false,
+   "on_failure": "record",
+   "soh_in_0.84_0.92": false,
+   "stand_in": true,
+   "statement": "(B) terminal SoH in [0.84, 0.92] and TV(B) in [90, 160] kEUR (Advisor centres 0.885-0.901 and 127-138).",
+   "terminal_soh_B": 0.7742823370594977,
+   "verdict_meaning": "DRY RUN on stand-in records: the code path is exercised; this is not a result"
+  },
+  "P3": {
+   "A_in_411.6_611.6": false,
+   "A_minus_baseline": 0.0,
+   "A_resolved_improvement_ge_R": false,
+   "B_in_245.3_465.3": false,
+   "B_minus_baseline": 0.0,
+   "B_resolved_improvement_ge_R": false,
+   "R": 10000.0,
+   "V_pair_A_baseline": 765.5230467173969,
+   "V_pair_B_baseline": 765.5230467173969,
+   "baseline_net_saving_with_credit": 182404.10968244076,
+   "evaluated_as": "F(x0) - F_K(entry)",
+   "holds": false,
+   "net_saving_with_credit_kEUR_A": 182.40410968244075,
+   "net_saving_with_credit_kEUR_B": 182.40410968244075,
+   "on_failure": "record",
+   "stand_in": true,
+   "statement": "Net saving with credit: (A) in [411.6, 611.6] kEUR; (B) in [245.3, 465.3] kEUR; both resolved improvements over the baseline plan's 182.4 (difference >= R).",
+   "verdict_meaning": "DRY RUN on stand-in records: the code path is exercised; this is not a result"
+  },
+  "P4": {
+   "evaluated_as": "F(x0) - (I + gross_K(C))",
+   "holds": false,
+   "net_saving_no_credit_kEUR_C": 131.8121092646122,
+   "on_failure": "record",
+   "stand_in": true,
+   "statement": "No-credit net saving (C) in [155, 305] kEUR (Advisor centre 220-255).",
+   "verdict_meaning": "DRY RUN on stand-in records: the code path is exercised; this is not a result"
+  },
+  "P5": {
+   "P5_record": {
+    "credit_at_soh_1_eur": -206259.62538540165,
+    "credit_depends_only_on_live_terminal_soh": true,
+    "credit_is_linear": true,
+    "credit_rel_dev": 2.220446049250313e-16,
+    "expected_eur": -206259.62538540162,
+    "identify_variables_equals_live_terminal_soh_only": false,
+    "identify_variables_include_fixed": [
+     "es_soh_per_unit_cumul[1,2]",
+     "es_soh_per_unit_cumul[2,2]"
+    ],
+    "identify_variables_unfixed": [
+     "es_soh_per_unit_cumul[1,2]"
+    ],
+    "identify_variables_unfixed_equals_live_terminal_soh_only": true,
+    "kappa_at_build": 0.0,
+    "literal_form_note": "pyomo identify_variables defaults to include_fixed=True; the literal form identify_variables(salvage_credit_obj) is recorded as returned. A variable beyond SoH[cohort 2030, terminal] there is reported with its fixed flag, its cohort's E and its coefficient; the Planner rules whether P5 holds on that reading",
+    "live_cohort_D_row_is_D_eq_0_both_blocks": true,
+    "live_cohort_phi_eq_1_both_blocks": true,
+    "live_cohort_rows_active": [
+     [
+      true,
+      true,
+      true
+     ],
+     [
+      true,
+      true,
+      true
+     ]
+    ],
+    "n_throughput_coefficients": 12,
+    "other_variables": {
+     "es_soh_per_unit_cumul[2,2]": {
+      "coefficient_by_difference": 0.0,
+      "cohort_E_investment_param": 0.0,
+      "cohort_inactive": true,
+      "cohort_year": "2035",
+      "fixed_on_model": true,
+      "value_on_model": 1.0
+     }
+    },
+    "other_variables_fixed_inactive_zero_E_zero_coefficient": true,
+    "soh_chain": "SoH[2030] = 1 * exp(-D) * phi**n with D == 0 and phi == 1 -> 1; SoH[2035] = SoH[2030] * 1 -> 1 (the SoH row residual read back at SoH 0, D 0, prev 1 gives -phi**n = -1 exactly)",
+    "throughput_coefficients_all_zero": true
+   },
+   "evaluated_as": "freeze-time check on a built ESSO model (no solve)",
+   "holds": true,
+   "items": {
+    "P5 (n5_no_ageing): every other variable identify_variables(include_fixed=True) returns is FIXED on the model, belongs to an inactive cohort with E = 0 and has coefficient exactly 0 in the credit": true,
+    "P5 (n5_no_ageing): every throughput coefficient (c_ch, c_dch) is (0, 0)": true,
+    "P5 (n5_no_ageing): identify_variables(salvage_credit_obj, include_fixed=False) == {SoH[cohort 2030, terminal]} exactly (the literal default form, include_fixed=True, is recorded in P5 and in the report)": true,
+    "P5 (n5_no_ageing): the credit at SoH = 1 equals -206,259.62538540162 (relative 1e-6)": true,
+    "P5 (n5_no_ageing): the credit depends only on SoH[cohort 2030, terminal] (nonzero linear terms of the built expression; identify_variables recorded beside)": true,
+    "P5 (n5_no_ageing): the live cohort's D rows are D == 0 and phi == 1 in blocks 2030 and 2035 (SoH pinned to 1)": true
+   },
+   "on_failure": "stop before launch; the argument for (A) without a no-credit run fails",
+   "sha256": "86dc1c21aa4b9376be9b5b103c3e5cab697a64764257f0170d9d0c08e9ad4585",
+   "source": "data/SRP1/Results/P515S56/degr_ladder_n5_2x_checks_v1/models.json",
+   "stand_in": true,
+   "statement": "Zero-solve structural check before launch: the ESSO credit expression for (A) depends only on SoH[2030, T]; throughput coefficients are (0, 0); D and SoH rows pin SoH to 1; credit evaluates to -206,259.63 at SoH = 1.",
+   "verdict_meaning": "DRY RUN on stand-in records: the code path is exercised; this is not a result",
+   "zero_solve_verified": true
+  },
+  "S1": {
+   "TV_K_A": 51071.49004881379,
+   "evaluated_as": "abs(TV_K(A)/206259.62538540162 - 1) <= 1e-6 and (max - min)/206259.63 <= 1e-6 over per_cycle_record TV",
+   "holds": false,
+   "on_failure": "stop and report: the credit formula or the ageing switch does not behave as read in the code; the no-credit-by-identity value for (A) is then not valid",
+   "per_cycle_n": 300,
+   "per_cycle_range_over_206259.63": 0.28482702726707393,
+   "rel_dev_vs_206259.63": 0.7523922098016742,
+   "stand_in": true,
+   "statement": "TV(A) = 206,259.63 EUR within relative 1e-6, and constant over all 300 cycles within relative 1e-6.",
+   "verdict_meaning": "DRY RUN on stand-in records: the code path is exercised; this is not a result"
+  },
+  "S2": {
+   "A_le_B_plus_V": true,
+   "B_le_baseline_plus_V": true,
+   "V_pair_A_B": 765.5230467173969,
+   "V_pair_B_baseline": 765.5230467173969,
+   "evaluated_as": "gross values at 300 cycles with the evaluator's V_pair",
+   "gross_A": 810931605.7438395,
+   "gross_B": 810931605.7438395,
+   "gross_baseline": 810931605.7438395,
+   "holds": true,
+   "on_failure": "report; a violation beyond V_pair means the throughput price or path effects dominate the relaxation -- Planner review before any manuscript sentence",
+   "stand_in": true,
+   "statement": "Operating saving does not fall as ageing is removed: gross(A) <= gross(B) + V_pair(A,B) and gross(B) <= gross(baseline) + V_pair(B,baseline).",
+   "verdict_meaning": "DRY RUN on stand-in records: the code path is exercised; this is not a result"
+  },
+  "S3": {
+   "A_ge_C_minus_V": true,
+   "C_ge_131812.11_minus_V": true,
+   "V_pair_A_C": 872.5246305863229,
+   "V_pair_C_notv": 745.5638482565787,
+   "V_pair_no_credit_form_A_C": 968.2932026783792,
+   "V_pair_no_credit_form_C_notv": 887.0538008208182,
+   "evaluated_as": "margin_noTV per entry vs the no-credit record and vs each other",
+   "holds": true,
+   "net_saving_no_credit_A": 131332.61963367462,
+   "net_saving_no_credit_C": 131812.1092646122,
+   "net_saving_no_credit_notv_record": 131812.1092646122,
+   "note": "V_pair = the map_record form (the evaluator's V_pair); the no-credit form beside",
+   "on_failure": "report; Planner review",
+   "stand_in": true,
+   "statement": "No-credit ordering: net saving without credit (C) >= 131,812.11 - V_pair; and no-credit net saving (A) (= gross(x0) - gross(A) - I, by identity) >= (C) - V_pair.",
+   "verdict_meaning": "DRY RUN on stand-in records: the code path is exercised; this is not a result"
+  },
+  "T": {
+   "evaluated_as": "wait4_rusage.json; du of the eval dirs",
+   "holds": null,
+   "note": "dry run: no launch record (wall_s from launches/launch_001.json at C4)",
+   "on_failure": "record",
+   "stand_in": true,
+   "stand_in_resources": {
+    "n5_cycling_only": {
+     "disk_kib": {
+      "eval_dir": 366056,
+      "p56a_precheck": 0,
+      "p56a_run": 2084932
+     },
+     "p56a_dirs": [
+      "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_run",
+      "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_precheck"
+     ],
+     "peak_rss_gib": 2.6761627197265625,
+     "wait4_ru_maxrss_bytes": 2873507840,
+     "wall_child_process_s": 7242.690128087997,
+     "wall_parent_view_s": 7248.895265817642,
+     "written_gib": 2.337444305419922
+    },
+    "n5_cycling_only_notv": {
+     "disk_kib": {
+      "eval_dir": 366016,
+      "p56a_precheck": 0,
+      "p56a_run": 2076504
+     },
+     "p56a_dirs": [
+      "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_notv_v1_l001_fc26835384f0c04b_run",
+      "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_notv_v1_l001_fc26835384f0c04b_precheck"
+     ],
+     "peak_rss_gib": 2.759490966796875,
+     "wait4_ru_maxrss_bytes": 2962980864,
+     "wall_child_process_s": 8766.05914926529,
+     "wall_parent_view_s": 8770.569591999054,
+     "written_gib": 2.3293685913085938
+    },
+    "n5_no_ageing": {
+     "disk_kib": {
+      "eval_dir": 366056,
+      "p56a_precheck": 0,
+      "p56a_run": 2084932
+     },
+     "p56a_dirs": [
+      "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_run",
+      "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_precheck"
+     ],
+     "peak_rss_gib": 2.6761627197265625,
+     "wait4_ru_maxrss_bytes": 2873507840,
+     "wall_child_process_s": 7242.690128087997,
+     "wall_parent_view_s": 7248.895265817642,
+     "written_gib": 2.337444305419922
+    }
+   },
+   "statement": "One launch at concurrency 3: wall <= 3.1 h; peak RSS <= 3.3 GiB per slot; <= 2.6 GiB written per evaluation.",
+   "verdict_meaning": "DRY RUN on stand-in records: the code path is exercised; this is not a result"
+  }
+ },
+ "reproduction": {
+  "baseline_TV_K": {
+   "cents": 51071.49,
+   "equal": true,
+   "target": 51071.49,
+   "value": 51071.49004881379
+  },
+  "baseline_dn_flexibility_saving": {
+   "cents": 845364.86,
+   "equal": true,
+   "target": 845364.86,
+   "value": 845364.8599353433
+  },
+  "baseline_net_saving_with_credit": {
+   "cents": 182404.11,
+   "equal": true,
+   "target": 182404.11,
+   "value": 182404.10968244076
+  },
+  "baseline_operating_saving": {
+   "cents": 1076004.71,
+   "equal": true,
+   "target": 1076004.71,
+   "value": 1076004.7057101727
+  },
+  "baseline_tn_generation_saving": {
+   "cents": 230627.25,
+   "equal": true,
+   "target": 230627.25,
+   "value": 230627.24655354023
+  },
+  "notv_net_saving_no_credit": {
+   "cents": 131812.11,
+   "equal": true,
+   "target": 131812.11,
+   "value": 131812.1092646122
+  },
+  "notv_operating_saving": {
+   "cents": 1076484.2,
+   "equal": true,
+   "target": 1076484.2,
+   "value": 1076484.1953411102
+  },
+  "x0_gross": {
+   "cents": 812007610.45,
+   "equal": true,
+   "target": 812007610.45,
+   "value": 812007610.4495497
+  }
+ },
+ "rows": {
+  "baseline": {
+   "F": 811825206.3398672,
+   "F_identity_residual": 0.0,
+   "F_noTV": 811876277.829916,
+   "I": 944672.0860765042,
+   "K": 300,
+   "S_noTV": 405.4477262496948,
+   "TV_K": 51071.49004881379,
+   "V": {
+    "A": 164.31523669435293,
+    "G": 2.3373929189401688,
+    "PR": 78.60176284504364,
+    "S": 380.4241304397583
+   },
+   "ageing_trajectory_terminal_present": true,
+   "cap": 300,
+   "component_blocksum_minus_totals": {
+    "flexibility_cost_internal": 0.0,
+    "generation_cost": 0.0
+   },
+   "component_totals_weighted": {
+    "flexibility_cost_internal": 213425960.69048116,
+    "generation_cost": 597518670.2196889
+   },
+   "convergence": {
+    "k_star": 185,
+    "terminal_step_eur": 42.310367703437805,
+    "terminal_step_to_threshold_ratio": 0.0005217829718244598,
+    "threshold_eur": 81088.05765641585
+   },
+   "cycles_run": 300,
+   "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+   "exit_code": 0,
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 13,
+     "recovered_tier1": 13,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "gross_K": 810931605.7438395,
+   "identity": {
+    "campaign_id": "s56phase2x_ev_v2_l006",
+    "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+    "candidate_label": "n5_y2030_p1_e4__settled__ev_2x",
+    "eval_key": "241b04a8d9d43881c717b9e5446054e2e729bb234916f3367a6e2203dd25b00d",
+    "evaluation_record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+    "flex_price_multiplier": 2.0,
+    "model_variant": null,
+    "s56_terminal_value_in_objective": true
+   },
+   "label": "baseline",
+   "per_period": {
+    "2030": {
+     "D_abs_diff_own_throughput": 1.3877787807814457e-17,
+     "D_solved": 0.05434662578483505,
+     "available_energy_fraction": 0.8781702348107089,
+     "avg_throughput_mwh_per_day": 8.54093368539555,
+     "e_available_mwh": 3.5126809392428355,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.0676167106744439,
+     "period": "2030-34",
+     "soh_end": 0.8781702348107089,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.050335691459229934,
+     "available_energy_fraction": 0.7742823370594977,
+     "avg_throughput_mwh_per_day": 7.910588680590689,
+     "e_available_mwh": 3.0971293482379907,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 0.9888235850738362,
+     "period": "2035-39",
+     "soh_end": 0.7742823370594977,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 366056,
+     "p56a_precheck": 0,
+     "p56a_run": 2084932
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_precheck"
+    ],
+    "peak_rss_gib": 2.6761627197265625,
+    "wait4_ru_maxrss_bytes": 2873507840,
+    "wall_child_process_s": 7242.690128087997,
+    "wall_parent_view_s": 7248.895265817642,
+    "written_gib": 2.337444305419922
+   },
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "status_settled": "settled",
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [
+     "5",
+     "7",
+     "9"
+    ],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": 0.0024265512158241757,
+     "7": 0.0024265512158241757,
+     "9": 0.0024265512158241757
+    },
+    "record": true
+   },
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 109819.80730692037,
+    "min": 51071.49004881379,
+    "n": 300,
+    "range": 58748.31725810658,
+    "range_over_tv_soh1": 0.28482702726707393
+   },
+   "xlsx": {
+    "exists": true,
+    "sha256_file": "1897bdb731b26bdf33c2af0f3e2dc8edede8450f66f5006ffee5837bb19024c5",
+    "sha256_record": "1897bdb731b26bdf33c2af0f3e2dc8edede8450f66f5006ffee5837bb19024c5",
+    "status": "written"
+   }
+  },
+  "n5_cycling_only": {
+   "F": 811825206.3398672,
+   "F_identity_residual": 0.0,
+   "F_noTV": 811876277.829916,
+   "I": 944672.0860765042,
+   "K": 300,
+   "S_noTV": 405.4477262496948,
+   "TV_K": 51071.49004881379,
+   "V": {
+    "A": 164.31523669435293,
+    "G": 2.3373929189401688,
+    "PR": 78.60176284504364,
+    "S": 380.4241304397583
+   },
+   "ageing_trajectory_terminal_present": true,
+   "cap": 300,
+   "component_blocksum_minus_totals": {
+    "flexibility_cost_internal": 0.0,
+    "generation_cost": 0.0
+   },
+   "component_totals_weighted": {
+    "flexibility_cost_internal": 213425960.69048116,
+    "generation_cost": 597518670.2196889
+   },
+   "convergence": {
+    "k_star": 185,
+    "terminal_step_eur": 42.310367703437805,
+    "terminal_step_to_threshold_ratio": 0.0005217829718244598,
+    "threshold_eur": 81088.05765641585
+   },
+   "cycles_run": 300,
+   "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+   "eval_key_expected": "83636293ff524c31203fcb883c9befe88d5b8ef308a079d2357cd7525b6a312a",
+   "exit_code": 0,
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 13,
+     "recovered_tier1": 13,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "gross_K": 810931605.7438395,
+   "identity": {
+    "campaign_id": "s56phase2x_ev_v2_l006",
+    "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+    "candidate_label": "n5_y2030_p1_e4__settled__ev_2x",
+    "eval_key": "241b04a8d9d43881c717b9e5446054e2e729bb234916f3367a6e2203dd25b00d",
+    "evaluation_record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+    "flex_price_multiplier": 2.0,
+    "model_variant": null,
+    "s56_terminal_value_in_objective": true
+   },
+   "label": "n5_cycling_only",
+   "per_period": {
+    "2030": {
+     "D_abs_diff_own_throughput": 1.3877787807814457e-17,
+     "D_solved": 0.05434662578483505,
+     "available_energy_fraction": 0.8781702348107089,
+     "avg_throughput_mwh_per_day": 8.54093368539555,
+     "e_available_mwh": 3.5126809392428355,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.0676167106744439,
+     "period": "2030-34",
+     "soh_end": 0.8781702348107089,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.050335691459229934,
+     "available_energy_fraction": 0.7742823370594977,
+     "avg_throughput_mwh_per_day": 7.910588680590689,
+     "e_available_mwh": 3.0971293482379907,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 0.9888235850738362,
+     "period": "2035-39",
+     "soh_end": 0.7742823370594977,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 366056,
+     "p56a_precheck": 0,
+     "p56a_run": 2084932
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_precheck"
+    ],
+    "peak_rss_gib": 2.6761627197265625,
+    "wait4_ru_maxrss_bytes": 2873507840,
+    "wall_child_process_s": 7242.690128087997,
+    "wall_parent_view_s": 7248.895265817642,
+    "written_gib": 2.337444305419922
+   },
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "stand_in": {
+    "bound_to": "baseline",
+    "expected_eval_key16": "83636293ff524c31",
+    "note": "dry run: identity NOT asserted; values are the stand-in record's"
+   },
+   "status_settled": "settled",
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [
+     "5",
+     "7",
+     "9"
+    ],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": 0.0024265512158241757,
+     "7": 0.0024265512158241757,
+     "9": 0.0024265512158241757
+    },
+    "record": true
+   },
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 109819.80730692037,
+    "min": 51071.49004881379,
+    "n": 300,
+    "range": 58748.31725810658,
+    "range_over_tv_soh1": 0.28482702726707393
+   },
+   "xlsx": {
+    "exists": true,
+    "sha256_file": "1897bdb731b26bdf33c2af0f3e2dc8edede8450f66f5006ffee5837bb19024c5",
+    "sha256_record": "1897bdb731b26bdf33c2af0f3e2dc8edede8450f66f5006ffee5837bb19024c5",
+    "status": "written"
+   }
+  },
+  "n5_cycling_only_notv": {
+   "F": 811831376.3532434,
+   "F_identity_residual": 0.0,
+   "F_noTV": 811875798.3402851,
+   "I": 944672.0860765042,
+   "K": 300,
+   "S_noTV": 324.5216643810272,
+   "TV_K": 44421.987041760854,
+   "V": {
+    "A": 127.36130097877849,
+    "G": 119.00523602938189,
+    "PR": -38.37942025429144,
+    "S": 253.77668809890747
+   },
+   "ageing_trajectory_terminal_present": true,
+   "cap": 300,
+   "component_blocksum_minus_totals": {
+    "flexibility_cost_internal": 0.0,
+    "generation_cost": 0.0
+   },
+   "component_totals_weighted": {
+    "flexibility_cost_internal": 213421527.74372727,
+    "generation_cost": 597522623.6768118
+   },
+   "convergence": {
+    "k_star": 154,
+    "terminal_step_eur": 28.360820651054382,
+    "terminal_step_to_threshold_ratio": 0.000349750705121791,
+    "threshold_eur": 81088.67326279875
+   },
+   "cycles_run": 300,
+   "eval_dir": "data/SRP1/Results/P515S56/phase2x_notv_v1/launches/launch_001/evals/fc26835384f0c04b_n5_y2030_p1_e4__settled__ev_2x_notv",
+   "eval_key_expected": "f52fb9e92cf7a4d89cd18400e16fd9ee935c337f94f1bd2c2cec83d061497821",
+   "exit_code": 0,
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 14,
+     "recovered_tier1": 13,
+     "recovered_tier2": 1,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "gross_K": 810931126.2542086,
+   "identity": {
+    "campaign_id": "s56phase2x_notv_v1_l001",
+    "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+    "candidate_label": "n5_y2030_p1_e4__settled__ev_2x_notv",
+    "eval_key": "fc26835384f0c04b12dfe433572481a476e4a64f17f7df83d8fce88f7ce68d01",
+    "evaluation_record_sha256": "975a71d12f78e326402e4b6435eda90c7b4e57cb8045b20524584f912ef5aa83",
+    "flex_price_multiplier": 2.0,
+    "model_variant": null,
+    "s56_terminal_value_in_objective": false
+   },
+   "label": "n5_cycling_only_notv",
+   "per_period": {
+    "2030": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.06112370311202962,
+     "available_energy_fraction": 0.8722389283855563,
+     "avg_throughput_mwh_per_day": 9.605996459697877,
+     "e_available_mwh": 3.488955713542225,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.2007495574622347,
+     "period": "2030-34",
+     "soh_end": 0.8722389283855563,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 6.938893903907228e-18,
+     "D_solved": 0.05612827244405117,
+     "available_energy_fraction": 0.7646107840428157,
+     "avg_throughput_mwh_per_day": 8.82093130709551,
+     "e_available_mwh": 3.0584431361712627,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.1026164133869387,
+     "period": "2035-39",
+     "soh_end": 0.7646107840428157,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 366016,
+     "p56a_precheck": 0,
+     "p56a_run": 2076504
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_notv_v1_l001_fc26835384f0c04b_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_notv_v1_l001_fc26835384f0c04b_precheck"
+    ],
+    "peak_rss_gib": 2.759490966796875,
+    "wait4_ru_maxrss_bytes": 2962980864,
+    "wall_child_process_s": 8766.05914926529,
+    "wall_parent_view_s": 8770.569591999054,
+    "written_gib": 2.3293685913085938
+   },
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "stand_in": {
+    "bound_to": "notv",
+    "expected_eval_key16": "f52fb9e92cf7a4d8",
+    "note": "dry run: identity NOT asserted; values are the stand-in record's"
+   },
+   "status_settled": "settled",
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": null,
+     "7": null,
+     "9": null
+    },
+    "record": false
+   },
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 109578.47088572291,
+    "min": 44421.987041760854,
+    "n": 300,
+    "range": 65156.48384396206,
+    "range_over_tv_soh1": 0.3158954752510807
+   },
+   "xlsx": {
+    "exists": true,
+    "sha256_file": "2998fbfcc2d1ad2ece021a8026fb2ce6e9e9a15e3bc2cb90d5af6fd0baf20b20",
+    "sha256_record": "2998fbfcc2d1ad2ece021a8026fb2ce6e9e9a15e3bc2cb90d5af6fd0baf20b20",
+    "status": "written"
+   }
+  },
+  "n5_no_ageing": {
+   "F": 811825206.3398672,
+   "F_identity_residual": 0.0,
+   "F_noTV": 811876277.829916,
+   "I": 944672.0860765042,
+   "K": 300,
+   "S_noTV": 405.4477262496948,
+   "TV_K": 51071.49004881379,
+   "V": {
+    "A": 164.31523669435293,
+    "G": 2.3373929189401688,
+    "PR": 78.60176284504364,
+    "S": 380.4241304397583
+   },
+   "ageing_trajectory_terminal_present": true,
+   "cap": 300,
+   "component_blocksum_minus_totals": {
+    "flexibility_cost_internal": 0.0,
+    "generation_cost": 0.0
+   },
+   "component_totals_weighted": {
+    "flexibility_cost_internal": 213425960.69048116,
+    "generation_cost": 597518670.2196889
+   },
+   "convergence": {
+    "k_star": 185,
+    "terminal_step_eur": 42.310367703437805,
+    "terminal_step_to_threshold_ratio": 0.0005217829718244598,
+    "threshold_eur": 81088.05765641585
+   },
+   "cycles_run": 300,
+   "eval_dir": "data/SRP1/Results/P515S56/phase2x_ev_v2/launches/launch_006/evals/241b04a8d9d43881_n5_y2030_p1_e4__settled__ev_2x",
+   "eval_key_expected": "c52b52b11d9723082cf9494c8e52cfc2ef7f940a01580413e78c562e2a830544",
+   "exit_code": 0,
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 13,
+     "recovered_tier1": 13,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "gross_K": 810931605.7438395,
+   "identity": {
+    "campaign_id": "s56phase2x_ev_v2_l006",
+    "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+    "candidate_label": "n5_y2030_p1_e4__settled__ev_2x",
+    "eval_key": "241b04a8d9d43881c717b9e5446054e2e729bb234916f3367a6e2203dd25b00d",
+    "evaluation_record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+    "flex_price_multiplier": 2.0,
+    "model_variant": null,
+    "s56_terminal_value_in_objective": true
+   },
+   "label": "n5_no_ageing",
+   "per_period": {
+    "2030": {
+     "D_abs_diff_own_throughput": 1.3877787807814457e-17,
+     "D_solved": 0.05434662578483505,
+     "available_energy_fraction": 0.8781702348107089,
+     "avg_throughput_mwh_per_day": 8.54093368539555,
+     "e_available_mwh": 3.5126809392428355,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.0676167106744439,
+     "period": "2030-34",
+     "soh_end": 0.8781702348107089,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.050335691459229934,
+     "available_energy_fraction": 0.7742823370594977,
+     "avg_throughput_mwh_per_day": 7.910588680590689,
+     "e_available_mwh": 3.0971293482379907,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 0.9888235850738362,
+     "period": "2035-39",
+     "soh_end": 0.7742823370594977,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 366056,
+     "p56a_precheck": 0,
+     "p56a_run": 2084932
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_precheck"
+    ],
+    "peak_rss_gib": 2.6761627197265625,
+    "wait4_ru_maxrss_bytes": 2873507840,
+    "wall_child_process_s": 7242.690128087997,
+    "wall_parent_view_s": 7248.895265817642,
+    "written_gib": 2.337444305419922
+   },
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "stand_in": {
+    "bound_to": "baseline",
+    "expected_eval_key16": "c52b52b11d972308",
+    "note": "dry run: identity NOT asserted; values are the stand-in record's"
+   },
+   "status_settled": "settled",
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [
+     "5",
+     "7",
+     "9"
+    ],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": 0.0024265512158241757,
+     "7": 0.0024265512158241757,
+     "9": 0.0024265512158241757
+    },
+    "record": true
+   },
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 109819.80730692037,
+    "min": 51071.49004881379,
+    "n": 300,
+    "range": 58748.31725810658,
+    "range_over_tv_soh1": 0.28482702726707393
+   },
+   "xlsx": {
+    "exists": true,
+    "sha256_file": "1897bdb731b26bdf33c2af0f3e2dc8edede8450f66f5006ffee5837bb19024c5",
+    "sha256_record": "1897bdb731b26bdf33c2af0f3e2dc8edede8450f66f5006ffee5837bb19024c5",
+    "status": "written"
+   }
+  },
+  "notv": {
+   "F": 811831376.3532434,
+   "F_identity_residual": 0.0,
+   "F_noTV": 811875798.3402851,
+   "I": 944672.0860765042,
+   "K": 300,
+   "S_noTV": 324.5216643810272,
+   "TV_K": 44421.987041760854,
+   "V": {
+    "A": 127.36130097877849,
+    "G": 119.00523602938189,
+    "PR": -38.37942025429144,
+    "S": 253.77668809890747
+   },
+   "ageing_trajectory_terminal_present": true,
+   "cap": 300,
+   "component_blocksum_minus_totals": {
+    "flexibility_cost_internal": 0.0,
+    "generation_cost": 0.0
+   },
+   "component_totals_weighted": {
+    "flexibility_cost_internal": 213421527.74372727,
+    "generation_cost": 597522623.6768118
+   },
+   "convergence": {
+    "k_star": 154,
+    "terminal_step_eur": 28.360820651054382,
+    "terminal_step_to_threshold_ratio": 0.000349750705121791,
+    "threshold_eur": 81088.67326279875
+   },
+   "cycles_run": 300,
+   "eval_dir": "data/SRP1/Results/P515S56/phase2x_notv_v1/launches/launch_001/evals/fc26835384f0c04b_n5_y2030_p1_e4__settled__ev_2x_notv",
+   "exit_code": 0,
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 14,
+     "recovered_tier1": 13,
+     "recovered_tier2": 1,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "gross_K": 810931126.2542086,
+   "identity": {
+    "campaign_id": "s56phase2x_notv_v1_l001",
+    "candidate_key": "fc88e7e8fefd624b93d1805d59194bb25543f697099cc6365b0fe21a78115a6d",
+    "candidate_label": "n5_y2030_p1_e4__settled__ev_2x_notv",
+    "eval_key": "fc26835384f0c04b12dfe433572481a476e4a64f17f7df83d8fce88f7ce68d01",
+    "evaluation_record_sha256": "975a71d12f78e326402e4b6435eda90c7b4e57cb8045b20524584f912ef5aa83",
+    "flex_price_multiplier": 2.0,
+    "model_variant": null,
+    "s56_terminal_value_in_objective": false
+   },
+   "label": "notv",
+   "per_period": {
+    "2030": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.06112370311202962,
+     "available_energy_fraction": 0.8722389283855563,
+     "avg_throughput_mwh_per_day": 9.605996459697877,
+     "e_available_mwh": 3.488955713542225,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.2007495574622347,
+     "period": "2030-34",
+     "soh_end": 0.8722389283855563,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 6.938893903907228e-18,
+     "D_solved": 0.05612827244405117,
+     "available_energy_fraction": 0.7646107840428157,
+     "avg_throughput_mwh_per_day": 8.82093130709551,
+     "e_available_mwh": 3.0584431361712627,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.1026164133869387,
+     "period": "2035-39",
+     "soh_end": 0.7646107840428157,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 366016,
+     "p56a_precheck": 0,
+     "p56a_run": 2076504
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_notv_v1_l001_fc26835384f0c04b_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_notv_v1_l001_fc26835384f0c04b_precheck"
+    ],
+    "peak_rss_gib": 2.759490966796875,
+    "wait4_ru_maxrss_bytes": 2962980864,
+    "wall_child_process_s": 8766.05914926529,
+    "wall_parent_view_s": 8770.569591999054,
+    "written_gib": 2.3293685913085938
+   },
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "status_settled": "settled",
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": null,
+     "7": null,
+     "9": null
+    },
+    "record": false
+   },
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 109578.47088572291,
+    "min": 44421.987041760854,
+    "n": 300,
+    "range": 65156.48384396206,
+    "range_over_tv_soh1": 0.3158954752510807
+   },
+   "xlsx": {
+    "exists": true,
+    "sha256_file": "2998fbfcc2d1ad2ece021a8026fb2ce6e9e9a15e3bc2cb90d5af6fd0baf20b20",
+    "sha256_record": "2998fbfcc2d1ad2ece021a8026fb2ce6e9e9a15e3bc2cb90d5af6fd0baf20b20",
+    "status": "written"
+   }
+  },
+  "x0": {
+   "F": 812007610.4495497,
+   "F_identity_residual": 0.0,
+   "F_noTV": 812007610.4495497,
+   "I": 0.0,
+   "K": 300,
+   "S_noTV": 13.453319787979126,
+   "TV_K": 0.0,
+   "V": {
+    "A": 33.342079917744186,
+    "G": 0.0,
+    "PR": 5.4578185077570165,
+    "S": 13.453319787979126
+   },
+   "ageing_trajectory_terminal_present": true,
+   "cap": 300,
+   "component_blocksum_minus_totals": {
+    "flexibility_cost_internal": 0.0,
+    "generation_cost": 0.0
+   },
+   "component_totals_weighted": {
+    "flexibility_cost_internal": 214271325.5504165,
+    "generation_cost": 597749297.4662424
+   },
+   "convergence": {
+    "k_star": 120,
+    "terminal_step_eur": 12.334941029548645,
+    "terminal_step_to_threshold_ratio": 0.0001519067170161088,
+    "threshold_eur": 81200.76104495497
+   },
+   "cycles_run": 300,
+   "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/142a02890a1d630f_x0_i1",
+   "exit_code": 0,
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 0,
+     "recovered_tier1": 0,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "gross_K": 812007610.4495497,
+   "identity": {
+    "campaign_id": "s56pilot_ev_v1_l001",
+    "candidate_key": "dcb43218986e026f00649f3988dbc50bbd67f4e4ef3670aa43b3c7805f8aee1f",
+    "candidate_label": "x0_i1",
+    "eval_key": "142a02890a1d630f97785b9356621b3d99e7260bb9d5baa8e18c841683621382",
+    "evaluation_record_sha256": "d135656e548a1a2c7f9dcab972df480421611541e475e014c0d8d5db32dcea6b",
+    "flex_price_multiplier": 2.0,
+    "model_variant": null,
+    "s56_terminal_value_in_objective": true
+   },
+   "label": "x0",
+   "per_period": {},
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 298696,
+     "p56a_precheck": 0,
+     "p56a_run": 1876692
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56pilot_ev_v1_l001_142a02890a1d630f_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56pilot_ev_v1_l001_142a02890a1d630f_precheck"
+    ],
+    "peak_rss_gib": 2.7937469482421875,
+    "wait4_ru_maxrss_bytes": 2999762944,
+    "wall_child_process_s": 8511.035284996033,
+    "wall_parent_view_s": 8519.500252008438,
+    "written_gib": 2.0746116638183594
+   },
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "status_settled": "settled",
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [
+     "5",
+     "7",
+     "9"
+    ],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": 0.0024265512158241757,
+     "7": 0.0024265512158241757,
+     "9": 0.0024265512158241757
+    },
+    "record": true
+   },
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 0.0,
+    "min": 0.0,
+    "n": 300,
+    "range": 0.0,
+    "range_over_tv_soh1": 0.0
+   },
+   "xlsx": {
+    "exists": true,
+    "sha256_file": "ac4e3b53e7de8ee1f2d9742c16d1d4bce161cafaf9c74589c8a712ee78647fd0",
+    "sha256_record": "ac4e3b53e7de8ee1f2d9742c16d1d4bce161cafaf9c74589c8a712ee78647fd0",
+    "status": "written"
+   }
+  }
+ },
+ "schema": "p515_s56_degr_ladder_n5_eval_v1",
+ "script_sha256": "8ba1bbb6fc8b54563daa32c1c8c583261ac634f7cc2f3742ff32fee28472b8d4",
+ "started_utc": "2026-12-12T11:03:57.542911+00:00",
+ "summaries": {
+  "baseline": {
+   "F": 811825206.3398672,
+   "F_equals_breakdown_total": true,
+   "I": 944672.0860765042,
+   "K": 300,
+   "S_window_cycles": 10,
+   "V": {
+    "A": 164.31523669435293,
+    "G": 2.3373929189401688,
+    "PR": 78.60176284504364,
+    "S": 380.4241304397583
+   },
+   "V_parts": {
+    "A": {
+     "abs_dual_terms": 57.15173563285381,
+     "abs_price_blocks": 107.16350106149912
+    },
+    "G": {
+     "closure": 2.337392918692112,
+     "closure_rows": 72,
+     "closure_rows_inactive": 56,
+     "closure_rows_without_dual": 0,
+     "closure_rows_without_slack": 0,
+     "closure_rows_zero_slack_without_dual": 0,
+     "esso_slack": 2.480568008021248e-10,
+     "leak_loss": 0.0
+    },
+    "PR": {
+     "dual": -9.120743052239922,
+     "ess_p": -3.691702876922968,
+     "ess_q": 0.037324551718816226,
+     "interface_p": -3.9648501924817974,
+     "interface_q": -1.5205138059737648,
+     "interface_v": 0.018999271419801338,
+     "minus_price": 87.72250589728355
+    }
+   },
+   "breakdown_schema": "s56_cost_breakdown_v2",
+   "closure_max_abs_net_mwh": 2.5955960391848252e-11,
+   "cycles_run": 300,
+   "d1": {
+    "applies": true,
+    "cohort_formulation": "independent_units_all_node_years",
+    "pass": true,
+    "per_node_pairs": {
+     "5": [
+      [
+       0.97,
+       0.96
+      ]
+     ]
+    }
+   },
+   "depth": "settled",
+   "esso_slack_max_abs_net": 5.111296408550315e-16,
+   "exit_view": {
+    "F": 811830358.7184356,
+    "bar": 809.940866112709,
+    "read_at": "would-be certification cycle (stop disabled)",
+    "read_cycle": 185,
+    "status": "certified"
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "interface_max_abs": {
+    "dP_mw": 0.000454529837611517,
+    "dQ_mvar": 8.136147298642982e-05,
+    "dV_kv": 0.00016153966220144866
+   },
+   "leak": {
+    "L_weighted_mwh": 0.0,
+    "ceiling_eur": 25.0,
+    "gate": false,
+    "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+    "priced_full_eur": 0.0,
+    "priced_loss_eur": 0.0,
+    "within_ceiling": true
+   },
+   "leak_flag": false,
+   "mapping_parameters": {
+    "W": 10,
+    "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+    "bar_window": 10,
+    "esso_slack_tol": 1e-05,
+    "interface_p_ceiling_mw": 0.0125,
+    "leak_ceiling_eur": 25.0,
+    "provisional": [],
+    "tau_cl_pu": 1e-05
+   },
+   "mapping_schema": "p515_s56_oracle_mapping_v2",
+   "not_settled_reasons": [],
+   "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+   "recourse_identity_bad_cycles": [],
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "settlement_check": {
+    "abs_diff_blocks_minus_record_eur": 2.3096799850463867e-07,
+    "abs_diff_contracted_minus_total_eur": 0.0,
+    "blocks_reconcile_with_record": true,
+    "contracted_equals_total": true,
+    "contracted_total": 87.72250557690859,
+    "deviation_is_zero": true,
+    "deviation_total": 0.0,
+    "identity_tolerance_eur": 1.8413506986068238e-05,
+    "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+    "interface_settlement_total_record": 87.72250580787659,
+    "sum_blocks_total": 87.72250557690859
+   },
+   "sigma": 93635360.0,
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "status": "settled",
+   "wall_s": 7242.690128087997
+  },
+  "n5_cycling_only": {
+   "F": 811825206.3398672,
+   "F_equals_breakdown_total": true,
+   "I": 944672.0860765042,
+   "K": 300,
+   "S_window_cycles": 10,
+   "V": {
+    "A": 164.31523669435293,
+    "G": 2.3373929189401688,
+    "PR": 78.60176284504364,
+    "S": 380.4241304397583
+   },
+   "V_parts": {
+    "A": {
+     "abs_dual_terms": 57.15173563285381,
+     "abs_price_blocks": 107.16350106149912
+    },
+    "G": {
+     "closure": 2.337392918692112,
+     "closure_rows": 72,
+     "closure_rows_inactive": 56,
+     "closure_rows_without_dual": 0,
+     "closure_rows_without_slack": 0,
+     "closure_rows_zero_slack_without_dual": 0,
+     "esso_slack": 2.480568008021248e-10,
+     "leak_loss": 0.0
+    },
+    "PR": {
+     "dual": -9.120743052239922,
+     "ess_p": -3.691702876922968,
+     "ess_q": 0.037324551718816226,
+     "interface_p": -3.9648501924817974,
+     "interface_q": -1.5205138059737648,
+     "interface_v": 0.018999271419801338,
+     "minus_price": 87.72250589728355
+    }
+   },
+   "breakdown_schema": "s56_cost_breakdown_v2",
+   "closure_max_abs_net_mwh": 2.5955960391848252e-11,
+   "cycles_run": 300,
+   "d1": {
+    "applies": true,
+    "cohort_formulation": "independent_units_all_node_years",
+    "pass": true,
+    "per_node_pairs": {
+     "5": [
+      [
+       0.97,
+       0.96
+      ]
+     ]
+    }
+   },
+   "depth": "settled",
+   "esso_slack_max_abs_net": 5.111296408550315e-16,
+   "exit_view": {
+    "F": 811830358.7184356,
+    "bar": 809.940866112709,
+    "read_at": "would-be certification cycle (stop disabled)",
+    "read_cycle": 185,
+    "status": "certified"
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "interface_max_abs": {
+    "dP_mw": 0.000454529837611517,
+    "dQ_mvar": 8.136147298642982e-05,
+    "dV_kv": 0.00016153966220144866
+   },
+   "leak": {
+    "L_weighted_mwh": 0.0,
+    "ceiling_eur": 25.0,
+    "gate": false,
+    "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+    "priced_full_eur": 0.0,
+    "priced_loss_eur": 0.0,
+    "within_ceiling": true
+   },
+   "leak_flag": false,
+   "mapping_parameters": {
+    "W": 10,
+    "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+    "bar_window": 10,
+    "esso_slack_tol": 1e-05,
+    "interface_p_ceiling_mw": 0.0125,
+    "leak_ceiling_eur": 25.0,
+    "provisional": [],
+    "tau_cl_pu": 1e-05
+   },
+   "mapping_schema": "p515_s56_oracle_mapping_v2",
+   "not_settled_reasons": [],
+   "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+   "recourse_identity_bad_cycles": [],
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "settlement_check": {
+    "abs_diff_blocks_minus_record_eur": 2.3096799850463867e-07,
+    "abs_diff_contracted_minus_total_eur": 0.0,
+    "blocks_reconcile_with_record": true,
+    "contracted_equals_total": true,
+    "contracted_total": 87.72250557690859,
+    "deviation_is_zero": true,
+    "deviation_total": 0.0,
+    "identity_tolerance_eur": 1.8413506986068238e-05,
+    "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+    "interface_settlement_total_record": 87.72250580787659,
+    "sum_blocks_total": 87.72250557690859
+   },
+   "sigma": 93635360.0,
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "status": "settled",
+   "wall_s": 7242.690128087997
+  },
+  "n5_cycling_only_notv": {
+   "F": 811831376.3532434,
+   "F_equals_breakdown_total": true,
+   "I": 944672.0860765042,
+   "K": 300,
+   "S_window_cycles": 10,
+   "V": {
+    "A": 127.36130097877849,
+    "G": 119.00523602938189,
+    "PR": -38.37942025429144,
+    "S": 253.77668809890747
+   },
+   "V_parts": {
+    "A": {
+     "abs_dual_terms": 71.66129951175917,
+     "abs_price_blocks": 55.70000146701932
+    },
+    "G": {
+     "closure": 2.358939546169711,
+     "closure_rows": 72,
+     "closure_rows_inactive": 56,
+     "closure_rows_without_dual": 0,
+     "closure_rows_without_slack": 0,
+     "closure_rows_zero_slack_without_dual": 0,
+     "esso_slack": 1.5067737116916136e-10,
+     "leak_loss": 116.6462964830615
+    },
+    "PR": {
+     "dual": -31.196677684695864,
+     "ess_p": -34.670291218305266,
+     "ess_q": 0.08184135570725393,
+     "interface_p": 4.8435849579556605,
+     "interface_q": -1.4714410508748796,
+     "interface_v": 0.019628270821311945,
+     "minus_price": -7.182742569595575
+    }
+   },
+   "breakdown_schema": "s56_cost_breakdown_v2",
+   "closure_max_abs_net_mwh": 2.6092032932885087e-11,
+   "cycles_run": 300,
+   "d1": {
+    "applies": true,
+    "cohort_formulation": "independent_units_all_node_years",
+    "pass": true,
+    "per_node_pairs": {
+     "5": [
+      [
+       0.97,
+       0.96
+      ]
+     ]
+    }
+   },
+   "depth": "settled",
+   "esso_slack_max_abs_net": 3.755086793867221e-16,
+   "exit_view": {
+    "F": 811834655.2574823,
+    "bar": 1017.043884396553,
+    "read_at": "would-be certification cycle (stop disabled)",
+    "read_cycle": 154,
+    "status": "certified"
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "interface_max_abs": {
+    "dP_mw": 8.528968000476311e-05,
+    "dQ_mvar": 8.12662175579959e-05,
+    "dV_kv": 0.00012326694604780641
+   },
+   "leak": {
+    "L_weighted_mwh": 23.969589315882306,
+    "ceiling_eur": 25.0,
+    "gate": false,
+    "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+    "priced_full_eur": 1627.6227416241115,
+    "priced_loss_eur": 116.6462964830615,
+    "within_ceiling": false
+   },
+   "leak_flag": true,
+   "mapping_parameters": {
+    "W": 10,
+    "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+    "bar_window": 10,
+    "esso_slack_tol": 1e-05,
+    "interface_p_ceiling_mw": 0.0125,
+    "leak_ceiling_eur": 25.0,
+    "provisional": [],
+    "tau_cl_pu": 1e-05
+   },
+   "mapping_schema": "p515_s56_oracle_mapping_v2",
+   "not_settled_reasons": [],
+   "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+   "recourse_identity_bad_cycles": [],
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "settlement_check": {
+    "abs_diff_blocks_minus_record_eur": 3.650784492492676e-07,
+    "abs_diff_contracted_minus_total_eur": 0.0,
+    "blocks_reconcile_with_record": true,
+    "contracted_equals_total": true,
+    "contracted_total": -7.182742230594158,
+    "deviation_is_zero": true,
+    "deviation_total": 0.0,
+    "identity_tolerance_eur": 1.8413774623703893e-05,
+    "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+    "interface_settlement_total_record": -7.182742595672607,
+    "sum_blocks_total": -7.182742230594158
+   },
+   "sigma": 93635360.0,
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "status": "settled",
+   "wall_s": 8766.05914926529
+  },
+  "n5_no_ageing": {
+   "F": 811825206.3398672,
+   "F_equals_breakdown_total": true,
+   "I": 944672.0860765042,
+   "K": 300,
+   "S_window_cycles": 10,
+   "V": {
+    "A": 164.31523669435293,
+    "G": 2.3373929189401688,
+    "PR": 78.60176284504364,
+    "S": 380.4241304397583
+   },
+   "V_parts": {
+    "A": {
+     "abs_dual_terms": 57.15173563285381,
+     "abs_price_blocks": 107.16350106149912
+    },
+    "G": {
+     "closure": 2.337392918692112,
+     "closure_rows": 72,
+     "closure_rows_inactive": 56,
+     "closure_rows_without_dual": 0,
+     "closure_rows_without_slack": 0,
+     "closure_rows_zero_slack_without_dual": 0,
+     "esso_slack": 2.480568008021248e-10,
+     "leak_loss": 0.0
+    },
+    "PR": {
+     "dual": -9.120743052239922,
+     "ess_p": -3.691702876922968,
+     "ess_q": 0.037324551718816226,
+     "interface_p": -3.9648501924817974,
+     "interface_q": -1.5205138059737648,
+     "interface_v": 0.018999271419801338,
+     "minus_price": 87.72250589728355
+    }
+   },
+   "breakdown_schema": "s56_cost_breakdown_v2",
+   "closure_max_abs_net_mwh": 2.5955960391848252e-11,
+   "cycles_run": 300,
+   "d1": {
+    "applies": true,
+    "cohort_formulation": "independent_units_all_node_years",
+    "pass": true,
+    "per_node_pairs": {
+     "5": [
+      [
+       0.97,
+       0.96
+      ]
+     ]
+    }
+   },
+   "depth": "settled",
+   "esso_slack_max_abs_net": 5.111296408550315e-16,
+   "exit_view": {
+    "F": 811830358.7184356,
+    "bar": 809.940866112709,
+    "read_at": "would-be certification cycle (stop disabled)",
+    "read_cycle": 185,
+    "status": "certified"
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "interface_max_abs": {
+    "dP_mw": 0.000454529837611517,
+    "dQ_mvar": 8.136147298642982e-05,
+    "dV_kv": 0.00016153966220144866
+   },
+   "leak": {
+    "L_weighted_mwh": 0.0,
+    "ceiling_eur": 25.0,
+    "gate": false,
+    "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+    "priced_full_eur": 0.0,
+    "priced_loss_eur": 0.0,
+    "within_ceiling": true
+   },
+   "leak_flag": false,
+   "mapping_parameters": {
+    "W": 10,
+    "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+    "bar_window": 10,
+    "esso_slack_tol": 1e-05,
+    "interface_p_ceiling_mw": 0.0125,
+    "leak_ceiling_eur": 25.0,
+    "provisional": [],
+    "tau_cl_pu": 1e-05
+   },
+   "mapping_schema": "p515_s56_oracle_mapping_v2",
+   "not_settled_reasons": [],
+   "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+   "recourse_identity_bad_cycles": [],
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "settlement_check": {
+    "abs_diff_blocks_minus_record_eur": 2.3096799850463867e-07,
+    "abs_diff_contracted_minus_total_eur": 0.0,
+    "blocks_reconcile_with_record": true,
+    "contracted_equals_total": true,
+    "contracted_total": 87.72250557690859,
+    "deviation_is_zero": true,
+    "deviation_total": 0.0,
+    "identity_tolerance_eur": 1.8413506986068238e-05,
+    "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+    "interface_settlement_total_record": 87.72250580787659,
+    "sum_blocks_total": 87.72250557690859
+   },
+   "sigma": 93635360.0,
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "status": "settled",
+   "wall_s": 7242.690128087997
+  },
+  "notv": {
+   "F": 811831376.3532434,
+   "F_equals_breakdown_total": true,
+   "I": 944672.0860765042,
+   "K": 300,
+   "S_window_cycles": 10,
+   "V": {
+    "A": 127.36130097877849,
+    "G": 119.00523602938189,
+    "PR": -38.37942025429144,
+    "S": 253.77668809890747
+   },
+   "V_parts": {
+    "A": {
+     "abs_dual_terms": 71.66129951175917,
+     "abs_price_blocks": 55.70000146701932
+    },
+    "G": {
+     "closure": 2.358939546169711,
+     "closure_rows": 72,
+     "closure_rows_inactive": 56,
+     "closure_rows_without_dual": 0,
+     "closure_rows_without_slack": 0,
+     "closure_rows_zero_slack_without_dual": 0,
+     "esso_slack": 1.5067737116916136e-10,
+     "leak_loss": 116.6462964830615
+    },
+    "PR": {
+     "dual": -31.196677684695864,
+     "ess_p": -34.670291218305266,
+     "ess_q": 0.08184135570725393,
+     "interface_p": 4.8435849579556605,
+     "interface_q": -1.4714410508748796,
+     "interface_v": 0.019628270821311945,
+     "minus_price": -7.182742569595575
+    }
+   },
+   "breakdown_schema": "s56_cost_breakdown_v2",
+   "closure_max_abs_net_mwh": 2.6092032932885087e-11,
+   "cycles_run": 300,
+   "d1": {
+    "applies": true,
+    "cohort_formulation": "independent_units_all_node_years",
+    "pass": true,
+    "per_node_pairs": {
+     "5": [
+      [
+       0.97,
+       0.96
+      ]
+     ]
+    }
+   },
+   "depth": "settled",
+   "esso_slack_max_abs_net": 3.755086793867221e-16,
+   "exit_view": {
+    "F": 811834655.2574823,
+    "bar": 1017.043884396553,
+    "read_at": "would-be certification cycle (stop disabled)",
+    "read_cycle": 154,
+    "status": "certified"
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "interface_max_abs": {
+    "dP_mw": 8.528968000476311e-05,
+    "dQ_mvar": 8.12662175579959e-05,
+    "dV_kv": 0.00012326694604780641
+   },
+   "leak": {
+    "L_weighted_mwh": 23.969589315882306,
+    "ceiling_eur": 25.0,
+    "gate": false,
+    "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+    "priced_full_eur": 1627.6227416241115,
+    "priced_loss_eur": 116.6462964830615,
+    "within_ceiling": false
+   },
+   "leak_flag": true,
+   "mapping_parameters": {
+    "W": 10,
+    "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+    "bar_window": 10,
+    "esso_slack_tol": 1e-05,
+    "interface_p_ceiling_mw": 0.0125,
+    "leak_ceiling_eur": 25.0,
+    "provisional": [],
+    "tau_cl_pu": 1e-05
+   },
+   "mapping_schema": "p515_s56_oracle_mapping_v2",
+   "not_settled_reasons": [],
+   "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+   "recourse_identity_bad_cycles": [],
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "settlement_check": {
+    "abs_diff_blocks_minus_record_eur": 3.650784492492676e-07,
+    "abs_diff_contracted_minus_total_eur": 0.0,
+    "blocks_reconcile_with_record": true,
+    "contracted_equals_total": true,
+    "contracted_total": -7.182742230594158,
+    "deviation_is_zero": true,
+    "deviation_total": 0.0,
+    "identity_tolerance_eur": 1.8413774623703893e-05,
+    "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+    "interface_settlement_total_record": -7.182742595672607,
+    "sum_blocks_total": -7.182742230594158
+   },
+   "sigma": 93635360.0,
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "status": "settled",
+   "wall_s": 8766.05914926529
+  },
+  "x0": {
+   "F": 812007610.4495497,
+   "F_equals_breakdown_total": true,
+   "I": 0.0,
+   "K": 300,
+   "S_window_cycles": 10,
+   "V": {
+    "A": 33.342079917744186,
+    "G": 0.0,
+    "PR": 5.4578185077570165,
+    "S": 13.453319787979126
+   },
+   "V_parts": {
+    "A": {
+     "abs_dual_terms": 4.758885237232236,
+     "abs_price_blocks": 28.58319468051195
+    },
+    "G": {
+     "closure": 0.0,
+     "closure_rows": 72,
+     "closure_rows_inactive": 72,
+     "closure_rows_without_dual": 0,
+     "closure_rows_without_slack": 0,
+     "closure_rows_zero_slack_without_dual": 0,
+     "esso_slack": 0.0,
+     "leak_loss": 0.0
+    },
+    "PR": {
+     "dual": -0.6561914015747818,
+     "ess_p": 4.7971933187869185e-39,
+     "ess_q": 0.0,
+     "interface_p": -0.7012403242371713,
+     "interface_q": 0.025353273111376733,
+     "interface_v": 0.01969564955101324,
+     "minus_price": 6.1140099093317986
+    }
+   },
+   "breakdown_schema": "s56_cost_breakdown_v2",
+   "closure_max_abs_net_mwh": 0.0,
+   "cycles_run": 300,
+   "d1": {
+    "applies": true,
+    "cohort_formulation": "independent_units_all_node_years",
+    "pass": true,
+    "per_node_pairs": {}
+   },
+   "depth": "settled",
+   "esso_slack_max_abs_net": 0.0,
+   "exit_view": {
+    "F": 812009208.7128427,
+    "bar": 4271.357581973076,
+    "read_at": "would-be certification cycle (stop disabled)",
+    "read_cycle": 120,
+    "status": "certified"
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gates_pass": true,
+   "guards": {
+    "child_exit_0": true,
+    "no_local_solve_failure": true,
+    "nothing_blocked": true,
+    "solve_profile_identity_holds": true,
+    "stop_disabling_summary_ok": true,
+    "tail_state_matches_declaration": true
+   },
+   "interface_max_abs": {
+    "dP_mw": 7.230383548773034e-05,
+    "dQ_mvar": 2.854085554204744e-05,
+    "dV_kv": 0.0003585994195418607
+   },
+   "leak": {
+    "L_weighted_mwh": 0.0,
+    "ceiling_eur": 25.0,
+    "gate": false,
+    "note": "reported and flagged; not in gates_pass until the pilot measures it (TASKS 28ba36b4)",
+    "priced_full_eur": 0.0,
+    "priced_loss_eur": 0.0,
+    "within_ceiling": true
+   },
+   "leak_flag": false,
+   "mapping_parameters": {
+    "W": 10,
+    "authority": "S56_SEARCH_DRIVER_DESIGN.md, Integration rulings 1 and 4 (601775c0)",
+    "bar_window": 10,
+    "esso_slack_tol": 1e-05,
+    "interface_p_ceiling_mw": 0.0125,
+    "leak_ceiling_eur": 25.0,
+    "provisional": [],
+    "tau_cl_pu": 1e-05
+   },
+   "mapping_schema": "p515_s56_oracle_mapping_v2",
+   "not_settled_reasons": [],
+   "objective_convention": "F = I(x) + net = I(x) + gross_operational_cost - terminal value credit, EUR of total discounted planning cost; gross settlement-excluded (contracted part and pin excluded; at one scenario the whole settlement)",
+   "recourse_identity_bad_cycles": [],
+   "settled_checks": {
+    "K_at_least_W": true,
+    "guards_exact_and_no_local_failure": true,
+    "last_W_at_tail_depth": true,
+    "reached_K": true,
+    "stop_disabled_declared": true,
+    "would_have_certified_each_of_last_W": true
+   },
+   "settlement_check": {
+    "abs_diff_blocks_minus_record_eur": 4.6938657760620117e-07,
+    "abs_diff_contracted_minus_total_eur": 0.0,
+    "blocks_reconcile_with_record": true,
+    "contracted_equals_total": true,
+    "contracted_total": 6.114009626209736,
+    "deviation_is_zero": true,
+    "deviation_total": 0.0,
+    "identity_tolerance_eur": 1.8406368022125032e-05,
+    "identity_tolerance_rule": "max(64 u sum|per-block settlement totals|, 1e-6 EUR), u = 2^-53 (Expert handback 3 ruling 2)",
+    "interface_settlement_total_record": 6.1140100955963135,
+    "sum_blocks_total": 6.114009626209736
+   },
+   "sigma": 93635360.0,
+   "solve_profile_reconciliation": {
+    "failed": [],
+    "holds": true,
+    "via": "harness_identity"
+   },
+   "status": "settled",
+   "wall_s": 8511.035284996033
+  }
+ },
+ "table": [
+  {
+   "F": 811825206.3398672,
+   "F_noTV": 811876277.829916,
+   "I": 944672.0860765042,
+   "TV_K": 51071.49004881379,
+   "V_pair": 469.3587874839642,
+   "V_pair_no_credit_form": 494.3823832939007,
+   "class_settled_vs_x0": "improver",
+   "class_settled_vs_x0_no_credit_form": "improver",
+   "classify_settled": {
+    "A_sum": 197.65731661209713,
+    "R": 10000.0,
+    "V_pair": 469.3587874839642,
+    "class": "improver",
+    "criterion": "F_set(inc) - F_set(x) >= R, determinate",
+    "dF": -182404.10968244076,
+    "failed": [],
+    "gates_pass": true,
+    "reason": null
+   },
+   "convergence": {
+    "k_star": 185,
+    "terminal_step_eur": 42.310367703437805,
+    "terminal_step_to_threshold_ratio": 0.0005217829718244598,
+    "threshold_eur": 81088.05765641585
+   },
+   "dn_flexibility_saving": 845364.8599353433,
+   "eval_key16": "241b04a8d9d43881",
+   "evaluation_record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 13,
+     "recovered_tier1": 13,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gross_K": 810931605.7438395,
+   "model_variant": null,
+   "net_saving_identity_residual": -4.156026989221573e-08,
+   "net_saving_no_credit": 131332.61963367462,
+   "net_saving_with_credit": 182404.10968244076,
+   "operating_saving": 1076004.7057101727,
+   "other_components_saving": 12.599221289157867,
+   "per_period": {
+    "2030": {
+     "D_abs_diff_own_throughput": 1.3877787807814457e-17,
+     "D_solved": 0.05434662578483505,
+     "available_energy_fraction": 0.8781702348107089,
+     "avg_throughput_mwh_per_day": 8.54093368539555,
+     "e_available_mwh": 3.5126809392428355,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.0676167106744439,
+     "period": "2030-34",
+     "soh_end": 0.8781702348107089,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.050335691459229934,
+     "available_energy_fraction": 0.7742823370594977,
+     "avg_throughput_mwh_per_day": 7.910588680590689,
+     "e_available_mwh": 3.0971293482379907,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 0.9888235850738362,
+     "period": "2035-39",
+     "soh_end": 0.7742823370594977,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "report_class_vs_x0": [
+    "improver",
+    null
+   ],
+   "report_class_vs_x0_no_credit_form": [
+    "improver",
+    null
+   ],
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 366056,
+     "p56a_precheck": 0,
+     "p56a_run": 2084932
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_precheck"
+    ],
+    "peak_rss_gib": 2.6761627197265625,
+    "wait4_ru_maxrss_bytes": 2873507840,
+    "wall_child_process_s": 7242.690128087997,
+    "wall_parent_view_s": 7248.895265817642,
+    "written_gib": 2.337444305419922
+   },
+   "row": "baseline",
+   "stand_in": null,
+   "tn_generation_saving": 230627.24655354023,
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [
+     "5",
+     "7",
+     "9"
+    ],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": 0.0024265512158241757,
+     "7": 0.0024265512158241757,
+     "9": 0.0024265512158241757
+    },
+    "record": true
+   },
+   "tv_in_objective": true,
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 109819.80730692037,
+    "min": 51071.49004881379,
+    "n": 300,
+    "range": 58748.31725810658,
+    "range_over_tv_soh1": 0.28482702726707393
+   },
+   "vs_baseline": null,
+   "vs_notv": null
+  },
+  {
+   "F": 811831376.3532434,
+   "F_noTV": 811875798.3402851,
+   "I": 944672.0860765042,
+   "TV_K": 44421.987041760854,
+   "V_pair": 430.07248267831693,
+   "V_pair_no_credit_form": 500.8174589604367,
+   "class_settled_vs_x0": "improver",
+   "class_settled_vs_x0_no_credit_form": "improver",
+   "classify_settled": {
+    "A_sum": 160.70338089652267,
+    "R": 10000.0,
+    "V_pair": 430.07248267831693,
+    "class": "improver",
+    "criterion": "F_set(inc) - F_set(x) >= R, determinate",
+    "dF": -176234.096306324,
+    "failed": [],
+    "gates_pass": true,
+    "reason": null
+   },
+   "convergence": {
+    "k_star": 154,
+    "terminal_step_eur": 28.360820651054382,
+    "terminal_step_to_threshold_ratio": 0.000349750705121791,
+    "threshold_eur": 81088.67326279875
+   },
+   "dn_flexibility_saving": 849797.8066892326,
+   "eval_key16": "fc26835384f0c04b",
+   "evaluation_record_sha256": "975a71d12f78e326402e4b6435eda90c7b4e57cb8045b20524584f912ef5aa83",
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 14,
+     "recovered_tier1": 13,
+     "recovered_tier2": 1,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gross_K": 810931126.2542086,
+   "model_variant": null,
+   "net_saving_identity_residual": -4.2957253754138947e-08,
+   "net_saving_no_credit": 131812.1092646122,
+   "net_saving_with_credit": 176234.096306324,
+   "operating_saving": 1076484.1953411102,
+   "other_components_saving": 12.599221259355545,
+   "per_period": {
+    "2030": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.06112370311202962,
+     "available_energy_fraction": 0.8722389283855563,
+     "avg_throughput_mwh_per_day": 9.605996459697877,
+     "e_available_mwh": 3.488955713542225,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.2007495574622347,
+     "period": "2030-34",
+     "soh_end": 0.8722389283855563,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 6.938893903907228e-18,
+     "D_solved": 0.05612827244405117,
+     "available_energy_fraction": 0.7646107840428157,
+     "avg_throughput_mwh_per_day": 8.82093130709551,
+     "e_available_mwh": 3.0584431361712627,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.1026164133869387,
+     "period": "2035-39",
+     "soh_end": 0.7646107840428157,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "report_class_vs_x0": [
+    "improver",
+    null
+   ],
+   "report_class_vs_x0_no_credit_form": [
+    "improver",
+    null
+   ],
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 366016,
+     "p56a_precheck": 0,
+     "p56a_run": 2076504
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_notv_v1_l001_fc26835384f0c04b_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_notv_v1_l001_fc26835384f0c04b_precheck"
+    ],
+    "peak_rss_gib": 2.759490966796875,
+    "wait4_ru_maxrss_bytes": 2962980864,
+    "wall_child_process_s": 8766.05914926529,
+    "wall_parent_view_s": 8770.569591999054,
+    "written_gib": 2.3293685913085938
+   },
+   "row": "notv",
+   "stand_in": null,
+   "tn_generation_saving": 226673.7894306183,
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": null,
+     "7": null,
+     "9": null
+    },
+    "record": false
+   },
+   "tv_in_objective": false,
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 109578.47088572291,
+    "min": 44421.987041760854,
+    "n": 300,
+    "range": 65156.48384396206,
+    "range_over_tv_soh1": 0.3158954752510807
+   },
+   "vs_baseline": null,
+   "vs_notv": null
+  },
+  {
+   "F": 812007610.4495497,
+   "F_noTV": 812007610.4495497,
+   "I": 0.0,
+   "TV_K": 0.0,
+   "convergence": {
+    "k_star": 120,
+    "terminal_step_eur": 12.334941029548645,
+    "terminal_step_to_threshold_ratio": 0.0001519067170161088,
+    "threshold_eur": 81200.76104495497
+   },
+   "eval_key16": "142a02890a1d630f",
+   "evaluation_record_sha256": "d135656e548a1a2c7f9dcab972df480421611541e475e014c0d8d5db32dcea6b",
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 0,
+     "recovered_tier1": 0,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gross_K": 812007610.4495497,
+   "model_variant": null,
+   "per_period": {},
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 298696,
+     "p56a_precheck": 0,
+     "p56a_run": 1876692
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56pilot_ev_v1_l001_142a02890a1d630f_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56pilot_ev_v1_l001_142a02890a1d630f_precheck"
+    ],
+    "peak_rss_gib": 2.7937469482421875,
+    "wait4_ru_maxrss_bytes": 2999762944,
+    "wall_child_process_s": 8511.035284996033,
+    "wall_parent_view_s": 8519.500252008438,
+    "written_gib": 2.0746116638183594
+   },
+   "row": "x0",
+   "stand_in": null,
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [
+     "5",
+     "7",
+     "9"
+    ],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": 0.0024265512158241757,
+     "7": 0.0024265512158241757,
+     "9": 0.0024265512158241757
+    },
+    "record": true
+   },
+   "tv_in_objective": true,
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 0.0,
+    "min": 0.0,
+    "n": 300,
+    "range": 0.0,
+    "range_over_tv_soh1": 0.0
+   },
+   "vs_baseline": null,
+   "vs_notv": null
+  },
+  {
+   "F": 811825206.3398672,
+   "F_noTV": 811876277.829916,
+   "I": 944672.0860765042,
+   "TV_K": 51071.49004881379,
+   "V_pair": 469.3587874839642,
+   "V_pair_no_credit_form": 494.3823832939007,
+   "class_settled_vs_x0": "improver",
+   "class_settled_vs_x0_no_credit_form": "improver",
+   "classify_settled": {
+    "A_sum": 197.65731661209713,
+    "R": 10000.0,
+    "V_pair": 469.3587874839642,
+    "class": "improver",
+    "criterion": "F_set(inc) - F_set(x) >= R, determinate",
+    "dF": -182404.10968244076,
+    "failed": [],
+    "gates_pass": true,
+    "reason": null
+   },
+   "convergence": {
+    "k_star": 185,
+    "terminal_step_eur": 42.310367703437805,
+    "terminal_step_to_threshold_ratio": 0.0005217829718244598,
+    "threshold_eur": 81088.05765641585
+   },
+   "dn_flexibility_saving": 845364.8599353433,
+   "eval_key16": "241b04a8d9d43881",
+   "evaluation_record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 13,
+     "recovered_tier1": 13,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gross_K": 810931605.7438395,
+   "model_variant": null,
+   "net_saving_identity_residual": -4.156026989221573e-08,
+   "net_saving_no_credit": 131332.61963367462,
+   "net_saving_with_credit": 182404.10968244076,
+   "operating_saving": 1076004.7057101727,
+   "other_components_saving": 12.599221289157867,
+   "per_period": {
+    "2030": {
+     "D_abs_diff_own_throughput": 1.3877787807814457e-17,
+     "D_solved": 0.05434662578483505,
+     "available_energy_fraction": 0.8781702348107089,
+     "avg_throughput_mwh_per_day": 8.54093368539555,
+     "e_available_mwh": 3.5126809392428355,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.0676167106744439,
+     "period": "2030-34",
+     "soh_end": 0.8781702348107089,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.050335691459229934,
+     "available_energy_fraction": 0.7742823370594977,
+     "avg_throughput_mwh_per_day": 7.910588680590689,
+     "e_available_mwh": 3.0971293482379907,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 0.9888235850738362,
+     "period": "2035-39",
+     "soh_end": 0.7742823370594977,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "report_class_vs_x0": [
+    "improver",
+    null
+   ],
+   "report_class_vs_x0_no_credit_form": [
+    "improver",
+    null
+   ],
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 366056,
+     "p56a_precheck": 0,
+     "p56a_run": 2084932
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_precheck"
+    ],
+    "peak_rss_gib": 2.6761627197265625,
+    "wait4_ru_maxrss_bytes": 2873507840,
+    "wall_child_process_s": 7242.690128087997,
+    "wall_parent_view_s": 7248.895265817642,
+    "written_gib": 2.337444305419922
+   },
+   "row": "n5_no_ageing",
+   "stand_in": {
+    "bound_to": "baseline",
+    "expected_eval_key16": "c52b52b11d972308",
+    "note": "dry run: identity NOT asserted; values are the stand-in record's"
+   },
+   "tn_generation_saving": 230627.24655354023,
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [
+     "5",
+     "7",
+     "9"
+    ],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": 0.0024265512158241757,
+     "7": 0.0024265512158241757,
+     "9": 0.0024265512158241757
+    },
+    "record": true
+   },
+   "tv_in_objective": true,
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 109819.80730692037,
+    "min": 51071.49004881379,
+    "n": 300,
+    "range": 58748.31725810658,
+    "range_over_tv_soh1": 0.28482702726707393
+   },
+   "vs_baseline": {
+    "V_pair": 765.5230467173969,
+    "V_pair_no_credit_form": 815.57023833727,
+    "a": "n5_no_ageing",
+    "b": "baseline",
+    "dF": 0.0,
+    "d_TV": 0.0,
+    "d_dn_flexibility_saving": 0.0,
+    "d_gross": 0.0,
+    "d_net_saving_no_credit": 0.0,
+    "d_net_saving_with_credit": 0.0,
+    "d_operating_saving": 0.0,
+    "d_tn_generation_saving": 0.0,
+    "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+    "terminal_step_sum_eur": 84.62073540687561,
+    "title": "no ageing vs the baseline record (case-file ageing), TV in"
+   },
+   "vs_notv": null
+  },
+  {
+   "F": 811825206.3398672,
+   "F_noTV": 811876277.829916,
+   "I": 944672.0860765042,
+   "TV_K": 51071.49004881379,
+   "V_pair": 469.3587874839642,
+   "V_pair_no_credit_form": 494.3823832939007,
+   "class_settled_vs_x0": "improver",
+   "class_settled_vs_x0_no_credit_form": "improver",
+   "classify_settled": {
+    "A_sum": 197.65731661209713,
+    "R": 10000.0,
+    "V_pair": 469.3587874839642,
+    "class": "improver",
+    "criterion": "F_set(inc) - F_set(x) >= R, determinate",
+    "dF": -182404.10968244076,
+    "failed": [],
+    "gates_pass": true,
+    "reason": null
+   },
+   "convergence": {
+    "k_star": 185,
+    "terminal_step_eur": 42.310367703437805,
+    "terminal_step_to_threshold_ratio": 0.0005217829718244598,
+    "threshold_eur": 81088.05765641585
+   },
+   "dn_flexibility_saving": 845364.8599353433,
+   "eval_key16": "241b04a8d9d43881",
+   "evaluation_record_sha256": "907ff744f25d8825ebfb0342eed8cdd5cfbf4e58a1cada3e2386e04d34ebdd13",
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 13,
+     "recovered_tier1": 13,
+     "recovered_tier2": 0,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gross_K": 810931605.7438395,
+   "model_variant": null,
+   "net_saving_identity_residual": -4.156026989221573e-08,
+   "net_saving_no_credit": 131332.61963367462,
+   "net_saving_with_credit": 182404.10968244076,
+   "operating_saving": 1076004.7057101727,
+   "other_components_saving": 12.599221289157867,
+   "per_period": {
+    "2030": {
+     "D_abs_diff_own_throughput": 1.3877787807814457e-17,
+     "D_solved": 0.05434662578483505,
+     "available_energy_fraction": 0.8781702348107089,
+     "avg_throughput_mwh_per_day": 8.54093368539555,
+     "e_available_mwh": 3.5126809392428355,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.0676167106744439,
+     "period": "2030-34",
+     "soh_end": 0.8781702348107089,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.050335691459229934,
+     "available_energy_fraction": 0.7742823370594977,
+     "avg_throughput_mwh_per_day": 7.910588680590689,
+     "e_available_mwh": 3.0971293482379907,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 0.9888235850738362,
+     "period": "2035-39",
+     "soh_end": 0.7742823370594977,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "report_class_vs_x0": [
+    "improver",
+    null
+   ],
+   "report_class_vs_x0_no_credit_form": [
+    "improver",
+    null
+   ],
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 366056,
+     "p56a_precheck": 0,
+     "p56a_run": 2084932
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_ev_v2_l006_241b04a8d9d43881_precheck"
+    ],
+    "peak_rss_gib": 2.6761627197265625,
+    "wait4_ru_maxrss_bytes": 2873507840,
+    "wall_child_process_s": 7242.690128087997,
+    "wall_parent_view_s": 7248.895265817642,
+    "written_gib": 2.337444305419922
+   },
+   "row": "n5_cycling_only",
+   "stand_in": {
+    "bound_to": "baseline",
+    "expected_eval_key16": "83636293ff524c31",
+    "note": "dry run: identity NOT asserted; values are the stand-in record's"
+   },
+   "tn_generation_saving": 230627.24655354023,
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [
+     "5",
+     "7",
+     "9"
+    ],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": 0.0024265512158241757,
+     "7": 0.0024265512158241757,
+     "9": 0.0024265512158241757
+    },
+    "record": true
+   },
+   "tv_in_objective": true,
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 109819.80730692037,
+    "min": 51071.49004881379,
+    "n": 300,
+    "range": 58748.31725810658,
+    "range_over_tv_soh1": 0.28482702726707393
+   },
+   "vs_baseline": {
+    "V_pair": 765.5230467173969,
+    "V_pair_no_credit_form": 815.57023833727,
+    "a": "n5_cycling_only",
+    "b": "baseline",
+    "dF": 0.0,
+    "d_TV": 0.0,
+    "d_dn_flexibility_saving": 0.0,
+    "d_gross": 0.0,
+    "d_net_saving_no_credit": 0.0,
+    "d_net_saving_with_credit": 0.0,
+    "d_operating_saving": 0.0,
+    "d_tn_generation_saving": 0.0,
+    "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+    "terminal_step_sum_eur": 84.62073540687561,
+    "title": "cycling only vs the baseline record, TV in"
+   },
+   "vs_notv": null
+  },
+  {
+   "F": 811831376.3532434,
+   "F_noTV": 811875798.3402851,
+   "I": 944672.0860765042,
+   "TV_K": 44421.987041760854,
+   "V_pair": 430.07248267831693,
+   "V_pair_no_credit_form": 500.8174589604367,
+   "class_settled_vs_x0": "improver",
+   "class_settled_vs_x0_no_credit_form": "improver",
+   "classify_settled": {
+    "A_sum": 160.70338089652267,
+    "R": 10000.0,
+    "V_pair": 430.07248267831693,
+    "class": "improver",
+    "criterion": "F_set(inc) - F_set(x) >= R, determinate",
+    "dF": -176234.096306324,
+    "failed": [],
+    "gates_pass": true,
+    "reason": null
+   },
+   "convergence": {
+    "k_star": 154,
+    "terminal_step_eur": 28.360820651054382,
+    "terminal_step_to_threshold_ratio": 0.000349750705121791,
+    "threshold_eur": 81088.67326279875
+   },
+   "dn_flexibility_saving": 849797.8066892326,
+   "eval_key16": "fc26835384f0c04b",
+   "evaluation_record_sha256": "975a71d12f78e326402e4b6435eda90c7b4e57cb8045b20524584f912ef5aa83",
+   "failures": {
+    "local_solve_failures": 0,
+    "n_esso_recovery_events": 0,
+    "n_unrecovered": 0,
+    "network_failure_classes": {
+     "indeterminate": 0,
+     "not_attempted": 0,
+     "recovered": 14,
+     "recovered_tier1": 13,
+     "recovered_tier2": 1,
+     "unrecovered": 0
+    },
+    "solve_profile_reconciliation_holds": true
+   },
+   "gates": {
+    "d1_efficiency_equality": true,
+    "esso_slack_gate": true,
+    "interface_p_ceiling_12p5kw": true,
+    "network_closure_slack_le_tau_cl": true,
+    "status_ok_and_guards_exact": true
+   },
+   "gross_K": 810931126.2542086,
+   "model_variant": null,
+   "net_saving_identity_residual": -4.2957253754138947e-08,
+   "net_saving_no_credit": 131812.1092646122,
+   "net_saving_with_credit": 176234.096306324,
+   "operating_saving": 1076484.1953411102,
+   "other_components_saving": 12.599221259355545,
+   "per_period": {
+    "2030": {
+     "D_abs_diff_own_throughput": 0.0,
+     "D_solved": 0.06112370311202962,
+     "available_energy_fraction": 0.8722389283855563,
+     "avg_throughput_mwh_per_day": 9.605996459697877,
+     "e_available_mwh": 3.488955713542225,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.2007495574622347,
+     "period": "2030-34",
+     "soh_end": 0.8722389283855563,
+     "source_key_path": "/per_cohort_throughput/5/2030|2030"
+    },
+    "2035": {
+     "D_abs_diff_own_throughput": 6.938893903907228e-18,
+     "D_solved": 0.05612827244405117,
+     "available_energy_fraction": 0.7646107840428157,
+     "avg_throughput_mwh_per_day": 8.82093130709551,
+     "e_available_mwh": 3.0584431361712627,
+     "e_rated_mwh_derived": 4.0,
+     "efc_per_day": 1.1026164133869387,
+     "period": "2035-39",
+     "soh_end": 0.7646107840428157,
+     "source_key_path": "/per_cohort_throughput/5/2030|2035"
+    }
+   },
+   "report_class_vs_x0": [
+    "improver",
+    null
+   ],
+   "report_class_vs_x0_no_credit_form": [
+    "improver",
+    null
+   ],
+   "resources": {
+    "disk_kib": {
+     "eval_dir": 366016,
+     "p56a_precheck": 0,
+     "p56a_run": 2076504
+    },
+    "p56a_dirs": [
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_notv_v1_l001_fc26835384f0c04b_run",
+     "data/SRP1/Results/P56A/evals/p515s44_s56phase2x_notv_v1_l001_fc26835384f0c04b_precheck"
+    ],
+    "peak_rss_gib": 2.759490966796875,
+    "wait4_ru_maxrss_bytes": 2962980864,
+    "wall_child_process_s": 8766.05914926529,
+    "wall_parent_view_s": 8770.569591999054,
+    "written_gib": 2.3293685913085938
+   },
+   "row": "n5_cycling_only_notv",
+   "stand_in": {
+    "bound_to": "notv",
+    "expected_eval_key16": "f52fb9e92cf7a4d8",
+    "note": "dry run: identity NOT asserted; values are the stand-in record's"
+   },
+   "tn_generation_saving": 226673.7894306183,
+   "tv_flag_readback": {
+    "kappa_built_iff_tv_declared": true,
+    "kappa_built_nodes": [],
+    "kappa_equals_a_over_sigma_where_built": true,
+    "kappa_per_node": {
+     "5": null,
+     "7": null,
+     "9": null
+    },
+    "record": false
+   },
+   "tv_in_objective": false,
+   "tv_per_cycle": {
+    "cycles_1_to_K": true,
+    "max": 109578.47088572291,
+    "min": 44421.987041760854,
+    "n": 300,
+    "range": 65156.48384396206,
+    "range_over_tv_soh1": 0.3158954752510807
+   },
+   "vs_baseline": {
+    "V_pair": 872.5246305863229,
+    "V_pair_no_credit_form": 968.2932026783792,
+    "a": "n5_cycling_only_notv",
+    "b": "baseline",
+    "dF": 6170.013376116753,
+    "d_TV": -6649.503007052932,
+    "d_dn_flexibility_saving": 4432.946753889322,
+    "d_gross": -479.4896309375763,
+    "d_net_saving_no_credit": 479.4896309375763,
+    "d_net_saving_with_credit": -6170.013376116753,
+    "d_operating_saving": 479.4896309375763,
+    "d_tn_generation_saving": -3953.4571229219437,
+    "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+    "terminal_step_sum_eur": 70.67118835449219,
+    "title": "cycling only TV out vs the baseline record (TV in)"
+   },
+   "vs_notv": {
+    "V_pair": 745.5638482565787,
+    "V_pair_no_credit_form": 887.0538008208182,
+    "a": "n5_cycling_only_notv",
+    "b": "notv",
+    "dF": 0.0,
+    "d_TV": 0.0,
+    "d_dn_flexibility_saving": 0.0,
+    "d_gross": 0.0,
+    "d_net_saving_no_credit": 0.0,
+    "d_net_saving_with_credit": 0.0,
+    "d_operating_saving": 0.0,
+    "d_tn_generation_saving": 0.0,
+    "note": "V_pair = S_a + S_b + |PR_a - PR_b| + G_a + G_b (map_record V); the no-credit form uses S over I + gross; the terminal-step sum bounds stopping slack only (CLAUDE.md rule ten)",
+    "terminal_step_sum_eur": 56.721641302108765,
+    "title": "cycling only vs the no-credit record (case-file ageing), both TV out"
+   }
+  }
+ ]
+}

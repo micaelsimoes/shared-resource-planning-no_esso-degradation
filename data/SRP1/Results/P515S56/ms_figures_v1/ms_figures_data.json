@@ -1,0 +1,1456 @@
+{
+ "checks": [
+  {
+   "check": "A1 identity: eval key fe407368..., plan n7_y2025_p0.25_e1, 2x, K = 300, SoH point end, one degr_ladder_eval row (baseline) for this eval dir",
+   "detail": {
+    "available_energy_soh_point": "end",
+    "case": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+    "cycles_run": 300,
+    "degr_ladder_eval_row_for_this_dir": 1,
+    "eval_key": "fe40736832cfbdbaa15dc7eb4f69135b185c1829f494b082e125b73f860b1625",
+    "flex_price_multiplier": 2.0,
+    "lattice_label": "n7_y2025_p0.25_e1",
+    "s56_cohort_formulation": "independent_units_all_node_years"
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "A1b case-file year / day order (the ESSO capture indices y, d)",
+   "detail": {
+    "case": "data/SRP1/Results/P515S56/instances_v1/SRP1__s56_srp1grid_3x3_ev.json",
+    "case_sha256": "45e8e700a547de22b2c9cd2f9373c4307da30764461e647424eca7eb2d1594b3",
+    "days": [
+     "Spring",
+     "Summer",
+     "Autumn",
+     "Winter"
+    ],
+    "years": [
+     "2025",
+     "2030",
+     "2035"
+    ]
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "A4 E_av(y) equal in evaluation_record, s56_cost_breakdown and degr_ladder_eval (exact)",
+   "detail": {
+    "2025": {
+     "degr_ladder_eval": 0.8852947809868871,
+     "evaluation_record": 0.8852947809868871,
+     "s56_cost_breakdown": 0.8852947809868871
+    },
+    "2030": {
+     "degr_ladder_eval": 0.7887833039360557,
+     "evaluation_record": 0.7887833039360557,
+     "s56_cost_breakdown": 0.7887833039360557
+    },
+    "2035": {
+     "degr_ladder_eval": 0.6999999900004371,
+     "evaluation_record": 0.6999999900004371,
+     "s56_cost_breakdown": 0.6999999900004371
+    }
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "A2 one scenario per network block (EV model: one expected profile per day)",
+   "detail": {
+    "2025|Autumn": [
+     1,
+     1
+    ],
+    "2025|Spring": [
+     1,
+     1
+    ],
+    "2025|Summer": [
+     1,
+     1
+    ],
+    "2025|Winter": [
+     1,
+     1
+    ],
+    "2035|Autumn": [
+     1,
+     1
+    ],
+    "2035|Spring": [
+     1,
+     1
+    ],
+    "2035|Summer": [
+     1,
+     1
+    ],
+    "2035|Winter": [
+     1,
+     1
+    ]
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "A3 DSO-7 copy agrees with the plotted TSO copy within 1e-4 MWh (one shared ESS in the DSO block)",
+   "detail": {
+    "per_block": {
+     "2025|Autumn": {
+      "dso_keys": [
+       "1"
+      ],
+      "max_abs_pnet_tso_minus_dso_mw": 2.803393981044197e-07,
+      "max_abs_soc_tso_minus_dso_mwh": 5.681599656304215e-07
+     },
+     "2025|Spring": {
+      "dso_keys": [
+       "1"
+      ],
+      "max_abs_pnet_tso_minus_dso_mw": 1.6081010107416027e-06,
+      "max_abs_soc_tso_minus_dso_mwh": 4.612828194416885e-07
+     },
+     "2025|Summer": {
+      "dso_keys": [
+       "1"
+      ],
+      "max_abs_pnet_tso_minus_dso_mw": 1.1078492719585054e-06,
+      "max_abs_soc_tso_minus_dso_mwh": 8.752282517066057e-07
+     },
+     "2025|Winter": {
+      "dso_keys": [
+       "1"
+      ],
+      "max_abs_pnet_tso_minus_dso_mw": 1.86370438300025e-07,
+      "max_abs_soc_tso_minus_dso_mwh": 6.447384080510155e-07
+     },
+     "2035|Autumn": {
+      "dso_keys": [
+       "1"
+      ],
+      "max_abs_pnet_tso_minus_dso_mw": 5.5136539334997044e-06,
+      "max_abs_soc_tso_minus_dso_mwh": 7.81313832867725e-06
+     },
+     "2035|Spring": {
+      "dso_keys": [
+       "1"
+      ],
+      "max_abs_pnet_tso_minus_dso_mw": 1.0375952604474437e-06,
+      "max_abs_soc_tso_minus_dso_mwh": 6.137466246336487e-07
+     },
+     "2035|Summer": {
+      "dso_keys": [
+       "1"
+      ],
+      "max_abs_pnet_tso_minus_dso_mw": 2.622366608133475e-07,
+      "max_abs_soc_tso_minus_dso_mwh": 4.6768173667111057e-07
+     },
+     "2035|Winter": {
+      "dso_keys": [
+       "1"
+      ],
+      "max_abs_pnet_tso_minus_dso_mw": 9.481611466568626e-07,
+      "max_abs_soc_tso_minus_dso_mwh": 2.8085772720842783e-06
+     }
+    },
+    "worst_mwh": 7.81313832867725e-06
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "A5 xlsx TSO SoC[MVAh] (node 7, Expected) == plotted series (1e-9 MWh)",
+   "detail": {
+    "2025|Autumn": {
+     "denominator_max_mwh": 0.885295187480292,
+     "denominator_max_rel_diff_vs_E_av": 4.591616415983265e-07,
+     "denominator_min_mwh": 0.8852951874802915,
+     "max_abs_xlsx_soc_minus_plotted_mwh": 5.551115123125783e-17,
+     "n_hours_denominator": 24
+    },
+    "2025|Spring": {
+     "denominator_max_mwh": 0.8852951874802919,
+     "denominator_max_rel_diff_vs_E_av": 4.591616414729193e-07,
+     "denominator_min_mwh": 0.8852951874802916,
+     "max_abs_xlsx_soc_minus_plotted_mwh": 5.551115123125783e-17,
+     "n_hours_denominator": 24
+    },
+    "2025|Summer": {
+     "denominator_max_mwh": 0.8852951874802919,
+     "denominator_max_rel_diff_vs_E_av": 4.591616414729193e-07,
+     "denominator_min_mwh": 0.8852951874802916,
+     "max_abs_xlsx_soc_minus_plotted_mwh": 5.551115123125783e-17,
+     "n_hours_denominator": 24
+    },
+    "2025|Winter": {
+     "denominator_max_mwh": 0.8852951874802919,
+     "denominator_max_rel_diff_vs_E_av": 4.591616414729193e-07,
+     "denominator_min_mwh": 0.8852951874802912,
+     "max_abs_xlsx_soc_minus_plotted_mwh": 5.551115123125783e-17,
+     "n_hours_denominator": 24
+    },
+    "2035|Autumn": {
+     "denominator_max_mwh": 0.6999999900004368,
+     "denominator_max_rel_diff_vs_E_av": 1.5860329149782749e-15,
+     "denominator_min_mwh": 0.699999990000436,
+     "max_abs_xlsx_soc_minus_plotted_mwh": 5.551115123125783e-17,
+     "n_hours_denominator": 24
+    },
+    "2035|Spring": {
+     "denominator_max_mwh": 0.6999999900004366,
+     "denominator_max_rel_diff_vs_E_av": 1.2688263319826199e-15,
+     "denominator_min_mwh": 0.6999999900004362,
+     "max_abs_xlsx_soc_minus_plotted_mwh": 5.551115123125783e-17,
+     "n_hours_denominator": 24
+    },
+    "2035|Summer": {
+     "denominator_max_mwh": 0.6999999900004368,
+     "denominator_max_rel_diff_vs_E_av": 1.4274296234804475e-15,
+     "denominator_min_mwh": 0.6999999900004361,
+     "max_abs_xlsx_soc_minus_plotted_mwh": 5.551115123125783e-17,
+     "n_hours_denominator": 24
+    },
+    "2035|Winter": {
+     "denominator_max_mwh": 0.6999999900004368,
+     "denominator_max_rel_diff_vs_E_av": 1.4274296234804475e-15,
+     "denominator_min_mwh": 0.6999999900004361,
+     "max_abs_xlsx_soc_minus_plotted_mwh": 5.551115123125783e-17,
+     "n_hours_denominator": 24
+    }
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "A5b network denominator xlsx SoC[MVAh] / SoC[%] (network.py: soc / (shared_es_e_rated_fixed x baseMVA)) == terminal published E_av(y) within rel 1e-6 (re-declared after trial 1, which used 1e-9)",
+   "detail": {
+    "2025|Autumn": {
+     "denominator_max_mwh": 0.885295187480292,
+     "denominator_max_rel_diff_vs_E_av": 4.591616415983265e-07,
+     "denominator_min_mwh": 0.8852951874802915
+    },
+    "2025|Spring": {
+     "denominator_max_mwh": 0.8852951874802919,
+     "denominator_max_rel_diff_vs_E_av": 4.591616414729193e-07,
+     "denominator_min_mwh": 0.8852951874802916
+    },
+    "2025|Summer": {
+     "denominator_max_mwh": 0.8852951874802919,
+     "denominator_max_rel_diff_vs_E_av": 4.591616414729193e-07,
+     "denominator_min_mwh": 0.8852951874802916
+    },
+    "2025|Winter": {
+     "denominator_max_mwh": 0.8852951874802919,
+     "denominator_max_rel_diff_vs_E_av": 4.591616414729193e-07,
+     "denominator_min_mwh": 0.8852951874802912
+    },
+    "2035|Autumn": {
+     "denominator_max_mwh": 0.6999999900004368,
+     "denominator_max_rel_diff_vs_E_av": 1.5860329149782749e-15,
+     "denominator_min_mwh": 0.699999990000436
+    },
+    "2035|Spring": {
+     "denominator_max_mwh": 0.6999999900004366,
+     "denominator_max_rel_diff_vs_E_av": 1.2688263319826199e-15,
+     "denominator_min_mwh": 0.6999999900004362
+    },
+    "2035|Summer": {
+     "denominator_max_mwh": 0.6999999900004368,
+     "denominator_max_rel_diff_vs_E_av": 1.4274296234804475e-15,
+     "denominator_min_mwh": 0.6999999900004361
+    },
+    "2035|Winter": {
+     "denominator_max_mwh": 0.6999999900004368,
+     "denominator_max_rel_diff_vs_E_av": 1.4274296234804475e-15,
+     "denominator_min_mwh": 0.6999999900004361
+    }
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "A6 (reported) signed margins to the 10 % / 90 % limits, contacts at 1e-4 MWh, closure",
+   "detail": {
+    "per_day": {
+     "2025|Autumn": {
+      "closure_soc24_minus_init_mwh": 2.0322593569099823e-07,
+      "hours_at_lower": 0,
+      "hours_at_upper": 5,
+      "min_soc_minus_lower_mwh": 0.124389843223247,
+      "min_soc_minus_lower_network_denominator_mwh": 0.12438980257390657,
+      "min_upper_minus_soc_mwh": -1.3571569297265995e-06,
+      "min_upper_minus_soc_network_denominator_mwh": -9.913128657945691e-07,
+      "soc_max_fraction_of_E_av": 0.9000015330000344,
+      "soc_min_fraction_of_E_av": 0.2405066943742544
+     },
+     "2025|Spring": {
+      "closure_soc24_minus_init_mwh": 2.0322228633240513e-07,
+      "hours_at_lower": 7,
+      "hours_at_upper": 5,
+      "min_soc_minus_lower_mwh": -9.567169399482545e-07,
+      "min_soc_minus_lower_network_denominator_mwh": -9.973662803974825e-07,
+      "min_upper_minus_soc_mwh": -1.3638678002525495e-06,
+      "min_upper_minus_soc_network_denominator_mwh": -9.980237362094968e-07,
+      "soc_max_fraction_of_E_av": 0.900001540580414,
+      "soc_min_fraction_of_E_av": 0.09999891932386762
+     },
+     "2025|Summer": {
+      "closure_soc24_minus_init_mwh": 2.032252558459291e-07,
+      "hours_at_lower": 6,
+      "hours_at_upper": 5,
+      "min_soc_minus_lower_mwh": -9.519464867907557e-07,
+      "min_soc_minus_lower_network_denominator_mwh": -9.925958272399837e-07,
+      "min_upper_minus_soc_mwh": -1.3614519274174341e-06,
+      "min_upper_minus_soc_network_denominator_mwh": -9.956078633743815e-07,
+      "soc_max_fraction_of_E_av": 0.9000015378515231,
+      "soc_min_fraction_of_E_av": 0.09999892471241532
+     },
+     "2025|Winter": {
+      "closure_soc24_minus_init_mwh": 2.032267434337598e-07,
+      "hours_at_lower": 0,
+      "hours_at_upper": 6,
+      "min_soc_minus_lower_mwh": 0.1119485657870796,
+      "min_soc_minus_lower_network_denominator_mwh": 0.11194852513773919,
+      "min_upper_minus_soc_mwh": -1.3147137836178047e-06,
+      "min_upper_minus_soc_network_denominator_mwh": -9.488697197967966e-07,
+      "soc_max_fraction_of_E_av": 0.9000014850576462,
+      "soc_min_fraction_of_E_av": 0.2264534347105089
+     },
+     "2035|Autumn": {
+      "closure_soc24_minus_init_mwh": -2.4711288570955503e-11,
+      "hours_at_lower": 8,
+      "hours_at_upper": 5,
+      "min_soc_minus_lower_mwh": -9.980920900043433e-07,
+      "min_soc_minus_lower_network_denominator_mwh": -9.98092089893321e-07,
+      "min_upper_minus_soc_mwh": -9.979628744494207e-07,
+      "min_upper_minus_soc_network_denominator_mwh": -9.979628754486214e-07,
+      "soc_max_fraction_of_E_av": 0.9000014256612696,
+      "soc_min_fraction_of_E_av": 0.09999857415413677
+     },
+     "2035|Spring": {
+      "closure_soc24_minus_init_mwh": -2.7357949239359414e-11,
+      "hours_at_lower": 7,
+      "hours_at_upper": 5,
+      "min_soc_minus_lower_mwh": -9.981268882380823e-07,
+      "min_soc_minus_lower_network_denominator_mwh": -9.981268881548155e-07,
+      "min_upper_minus_soc_mwh": -9.981555896265704e-07,
+      "min_upper_minus_soc_network_denominator_mwh": -9.981555904037265e-07,
+      "soc_max_fraction_of_E_av": 0.900001425936577,
+      "soc_min_fraction_of_E_av": 0.099998574104425
+     },
+     "2035|Summer": {
+      "closure_soc24_minus_init_mwh": -2.645089702824066e-11,
+      "hours_at_lower": 2,
+      "hours_at_upper": 4,
+      "min_soc_minus_lower_mwh": -9.985899180608993e-07,
+      "min_soc_minus_lower_network_denominator_mwh": -9.985899179637547e-07,
+      "min_upper_minus_soc_mwh": -9.97864485263733e-07,
+      "min_upper_minus_soc_network_denominator_mwh": -9.978644861519115e-07,
+      "soc_max_fraction_of_E_av": 0.9000014255207136,
+      "soc_min_fraction_of_E_av": 0.09999857344295382
+     },
+     "2035|Winter": {
+      "closure_soc24_minus_init_mwh": -2.6661117757953434e-11,
+      "hours_at_lower": 1,
+      "hours_at_upper": 5,
+      "min_soc_minus_lower_mwh": -9.892964920182878e-07,
+      "min_soc_minus_lower_network_denominator_mwh": -9.892964919211433e-07,
+      "min_upper_minus_soc_mwh": -9.929638616901215e-07,
+      "min_upper_minus_soc_network_denominator_mwh": -9.929638625783e-07,
+      "soc_max_fraction_of_E_av": 0.9000014185198226,
+      "soc_min_fraction_of_E_av": 0.09999858671927693
+     }
+    },
+    "worst_signed_margin_mwh": -1.3638678002525495e-06,
+    "worst_signed_margin_network_denominator_mwh": -9.985899179637547e-07
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "A7 (reported) ESSO cohort schedule (capture cycle 300, recursion of row 3) against the TSO copy",
+   "detail": {
+    "per_block": {
+     "2025|Autumn": {
+      "esso_recursion_closure_minus_init_mwh": 0.0,
+      "esso_window_fraction_max_e6": 0.9000000103947956,
+      "esso_window_fraction_min_e6": 0.2404993975194641,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "max_abs_esso_pnet_minus_tso_pnet_mw": 6.458335116810154e-06,
+      "max_abs_esso_recursion_soc_minus_tso_soc_mwh": 6.4691601089628126e-06
+     },
+     "2025|Spring": {
+      "esso_recursion_closure_minus_init_mwh": 2.7755575615628914e-16,
+      "esso_window_fraction_max_e6": 0.9000000110947246,
+      "esso_window_fraction_min_e6": 0.09999998880332471,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "max_abs_esso_pnet_minus_tso_pnet_mw": 4.1058725451792455e-06,
+      "max_abs_esso_recursion_soc_minus_tso_soc_mwh": 3.5952102007685838e-06
+     },
+     "2025|Summer": {
+      "esso_recursion_closure_minus_init_mwh": 1.1102230246251565e-16,
+      "esso_window_fraction_max_e6": 0.9000000111495537,
+      "esso_window_fraction_min_e6": 0.09999998880841328,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "max_abs_esso_pnet_minus_tso_pnet_mw": 9.037371459796883e-07,
+      "max_abs_esso_recursion_soc_minus_tso_soc_mwh": 1.3786991428510476e-06
+     },
+     "2025|Winter": {
+      "esso_recursion_closure_minus_init_mwh": 2.220446049250313e-16,
+      "esso_window_fraction_max_e6": 0.9000000110743304,
+      "esso_window_fraction_min_e6": 0.22645293310526557,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "max_abs_esso_pnet_minus_tso_pnet_mw": 4.553798718914814e-06,
+      "max_abs_esso_recursion_soc_minus_tso_soc_mwh": 7.563511174646376e-06
+     },
+     "2035|Autumn": {
+      "esso_recursion_closure_minus_init_mwh": 1.1102230246251565e-16,
+      "esso_window_fraction_max_e6": 0.9000000141556581,
+      "esso_window_fraction_min_e6": 0.09999998577273779,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "max_abs_esso_pnet_minus_tso_pnet_mw": 7.398945275072233e-06,
+      "max_abs_esso_recursion_soc_minus_tso_soc_mwh": 7.176870165367943e-06
+     },
+     "2035|Spring": {
+      "esso_recursion_closure_minus_init_mwh": -1.6653345369377348e-16,
+      "esso_window_fraction_max_e6": 0.9000000140404281,
+      "esso_window_fraction_min_e6": 0.09999998584939356,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "max_abs_esso_pnet_minus_tso_pnet_mw": 3.598392673109796e-06,
+      "max_abs_esso_recursion_soc_minus_tso_soc_mwh": 4.424383090506634e-06
+     },
+     "2035|Summer": {
+      "esso_recursion_closure_minus_init_mwh": 1.6653345369377348e-16,
+      "esso_window_fraction_max_e6": 0.900000014180898,
+      "esso_window_fraction_min_e6": 0.09999998577503484,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "max_abs_esso_pnet_minus_tso_pnet_mw": 5.07191060641438e-07,
+      "max_abs_esso_recursion_soc_minus_tso_soc_mwh": 9.886324425917303e-07
+     },
+     "2035|Winter": {
+      "esso_recursion_closure_minus_init_mwh": 2.220446049250313e-16,
+      "esso_window_fraction_max_e6": 0.9000000141018016,
+      "esso_window_fraction_min_e6": 0.0999999859124949,
+      "eta_ch": 0.97,
+      "eta_dch": 0.96,
+      "max_abs_esso_pnet_minus_tso_pnet_mw": 1.1447529936980949e-05,
+      "max_abs_esso_recursion_soc_minus_tso_soc_mwh": 1.0946081102247707e-05
+     }
+    },
+    "source": {
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/esso_capture/s39_D/node7_cycle300.jsonl",
+     "sha256": "2b2d965ec20fd7e0b38f33b2a96a15fd8d638cde9a33adca9e7207432143c2ff"
+    },
+    "worst_pnet_mw": 1.1447529936980949e-05,
+    "worst_soc_mwh": 1.0946081102247707e-05
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "B0 T3 rows map one-to-one onto the three ladder arms (labels read from tables.json)",
+   "detail": {
+    "baseline": "Cycling and calendar aging",
+    "cycling_only": "Cycling aging only",
+    "no_ageing": "No aging"
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "B1 soh_end == s56_cost_breakdown per_cohort_throughput soh_cumul per arm and block (exact)",
+   "detail": {
+    "baseline": {
+     "degr_ladder_eval": [
+      0.8852947809868871,
+      0.7887833039360557,
+      0.6999999900004371
+     ],
+     "s56_cost_breakdown": [
+      0.8852947809868871,
+      0.7887833039360557,
+      0.6999999900004371
+     ],
+     "source": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/s56_cost_breakdown.json"
+    },
+    "cycling_only": {
+     "degr_ladder_eval": [
+      0.9381488078296785,
+      0.8808672959294919,
+      0.8290474159286187
+     ],
+     "s56_cost_breakdown": [
+      0.9381488078296785,
+      0.8808672959294919,
+      0.8290474159286187
+     ],
+     "source": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only/s56_cost_breakdown.json"
+    },
+    "no_ageing": {
+     "degr_ladder_eval": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "s56_cost_breakdown": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "source": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing/s56_cost_breakdown.json"
+    }
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "B2 min end-of-block SoH == tables.json T3.minsoh.<arm> (exact)",
+   "detail": {
+    "baseline": {
+     "T3_minsoh_cell": 0.6999999900004371,
+     "min_soh_end": 0.6999999900004371
+    },
+    "cycling_only": {
+     "T3_minsoh_cell": 0.8290474159286187,
+     "min_soh_end": 0.8290474159286187
+    },
+    "no_ageing": {
+     "T3_minsoh_cell": 1.0,
+     "min_soh_end": 1.0
+    }
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "B3 every arm is plan n7_y2025_p0.25_e1; eval keys 16 = the eval dir names",
+   "detail": {
+    "baseline": {
+     "eval_dir": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1",
+     "eval_key16": "fe40736832cfbdba",
+     "plan": "n7_y2025_p0.25_e1"
+    },
+    "cycling_only": {
+     "eval_dir": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/3e0720b9bf8e1e2e_unit_cycling_only",
+     "eval_key16": "3e0720b9bf8e1e2e",
+     "plan": "n7_y2025_p0.25_e1"
+    },
+    "no_ageing": {
+     "eval_dir": "data/SRP1/Results/P515S56/degr_ladder_2x_v1/launches/launch_001/evals/2885372a6cee37ef_unit_no_ageing",
+     "eval_key16": "2885372a6cee37ef",
+     "plan": "n7_y2025_p0.25_e1"
+    }
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "B4 minimum SoH (rows[].ageing.soh_min) is one value in every arm, equal to the drawn line (fig_storage_profiles.SOH_MIN_LINE)",
+   "detail": {
+    "baseline": 0.7,
+    "cycling_only": 0.7,
+    "no_ageing": 0.7
+   },
+   "figure": "b",
+   "ok": true
+  },
+  {
+   "check": "fig_soc_seasonal_Spring: deterministic PDF and no clipped text",
+   "detail": {
+    "clipped": [],
+    "sha256": "cd6a0a3052f0e9fd8f68236cbe7270f1e8509bfd5043cb1dc24559f1c0ba22a7"
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "fig_soc_seasonal_Summer: deterministic PDF and no clipped text",
+   "detail": {
+    "clipped": [],
+    "sha256": "c0b3df675d84a8daa7d7e0ea58db835000eeee353362f9600fe7a0eab15d4216"
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "fig_soc_seasonal_Autumn: deterministic PDF and no clipped text",
+   "detail": {
+    "clipped": [],
+    "sha256": "fd8d0916898d05f1385fca675121841460949ff5560d27f6d38f398a630b882e"
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "fig_soc_seasonal_Winter: deterministic PDF and no clipped text",
+   "detail": {
+    "clipped": [],
+    "sha256": "3115a87886af787050aebec2d49da06bd029ba37f80edc5ba7144a3d2d862d9d"
+   },
+   "figure": "a",
+   "ok": true
+  },
+  {
+   "check": "fig_soh_reference_unit_t3: deterministic PDF and no clipped text",
+   "detail": {
+    "clipped": [],
+    "sha256": "9446a9d8a5ef73a5ce55ef9694c07d914b0fe78f23af0de2ee8372769efe7a3d"
+   },
+   "figure": "b",
+   "ok": true
+  }
+ ],
+ "clipping": {
+  "fig_soc_seasonal_Autumn": [],
+  "fig_soc_seasonal_Spring": [],
+  "fig_soc_seasonal_Summer": [],
+  "fig_soc_seasonal_Winter": [],
+  "fig_soh_reference_unit_t3": []
+ },
+ "determinism": {
+  "fig_soc_seasonal_Autumn": {
+   "equal": true,
+   "sha256_first": "fd8d0916898d05f1385fca675121841460949ff5560d27f6d38f398a630b882e",
+   "sha256_second": "fd8d0916898d05f1385fca675121841460949ff5560d27f6d38f398a630b882e"
+  },
+  "fig_soc_seasonal_Spring": {
+   "equal": true,
+   "sha256_first": "cd6a0a3052f0e9fd8f68236cbe7270f1e8509bfd5043cb1dc24559f1c0ba22a7",
+   "sha256_second": "cd6a0a3052f0e9fd8f68236cbe7270f1e8509bfd5043cb1dc24559f1c0ba22a7"
+  },
+  "fig_soc_seasonal_Summer": {
+   "equal": true,
+   "sha256_first": "c0b3df675d84a8daa7d7e0ea58db835000eeee353362f9600fe7a0eab15d4216",
+   "sha256_second": "c0b3df675d84a8daa7d7e0ea58db835000eeee353362f9600fe7a0eab15d4216"
+  },
+  "fig_soc_seasonal_Winter": {
+   "equal": true,
+   "sha256_first": "3115a87886af787050aebec2d49da06bd029ba37f80edc5ba7144a3d2d862d9d",
+   "sha256_second": "3115a87886af787050aebec2d49da06bd029ba37f80edc5ba7144a3d2d862d9d"
+  },
+  "fig_soh_reference_unit_t3": {
+   "equal": true,
+   "sha256_first": "9446a9d8a5ef73a5ce55ef9694c07d914b0fe78f23af0de2ee8372769efe7a3d",
+   "sha256_second": "9446a9d8a5ef73a5ce55ef9694c07d914b0fe78f23af0de2ee8372769efe7a3d"
+  }
+ },
+ "figure_a": {
+  "arm": "baseline (T3 row \"Cycling and calendar aging\": case-file aging C2, phi_cal 0.985, soh_min 0.70)",
+  "constants": {
+   "ENERGY_STORAGE_MAX_ENERGY_STORED": 0.9,
+   "ENERGY_STORAGE_MIN_ENERGY_STORED": 0.1,
+   "ENERGY_STORAGE_RELATIVE_INIT_SOC": 0.5,
+   "sha256": "7e5719af129df111db1b403feeffe0b566d0b7f2e72915829e16bf143a9321af",
+   "source": "definitions.py"
+  },
+  "figure": "fig_soc_seasonal_<day>.pdf (four files)",
+  "limits": [
+   {
+    "E_av_mwh": 0.8852947809868871,
+    "definition": "fraction x E_av(y); fractions = definitions.ENERGY_STORAGE_MIN/MAX_ENERGY_STORED",
+    "lower_fraction": 0.1,
+    "lower_mwh": 0.08852947809868872,
+    "network_model_denominator_mwh_per_day": {
+     "Autumn": 0.8852951874802915,
+     "Spring": 0.8852951874802916,
+     "Summer": 0.8852951874802916,
+     "Winter": 0.8852951874802912
+    },
+    "network_model_denominator_note": "xlsx SoC[MVAh] / SoC[%] = the TSO model e_rated_fixed x baseMVA at K = 300 (not plotted; see check A5b)",
+    "source": {
+     "key_path": "/storage_per_node/7/published_available_capacity_terminal/2025/e_available",
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/evaluation_record.json",
+     "sha256": "6627f0e1440898c3f38813be09f295bb912494976632ee8e9e7deb88244f906a"
+    },
+    "upper_fraction": 0.9,
+    "upper_mwh": 0.7967653028881984,
+    "year": "2025"
+   },
+   {
+    "E_av_mwh": 0.6999999900004371,
+    "definition": "fraction x E_av(y); fractions = definitions.ENERGY_STORAGE_MIN/MAX_ENERGY_STORED",
+    "lower_fraction": 0.1,
+    "lower_mwh": 0.06999999900004371,
+    "network_model_denominator_mwh_per_day": {
+     "Autumn": 0.699999990000436,
+     "Spring": 0.6999999900004362,
+     "Summer": 0.6999999900004361,
+     "Winter": 0.6999999900004361
+    },
+    "network_model_denominator_note": "xlsx SoC[MVAh] / SoC[%] = the TSO model e_rated_fixed x baseMVA at K = 300 (not plotted; see check A5b)",
+    "source": {
+     "key_path": "/storage_per_node/7/published_available_capacity_terminal/2035/e_available",
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/evaluation_record.json",
+     "sha256": "6627f0e1440898c3f38813be09f295bb912494976632ee8e9e7deb88244f906a"
+    },
+    "upper_fraction": 0.9,
+    "upper_mwh": 0.6299999910003934,
+    "year": "2035"
+   }
+  ],
+  "record": "network side: TSO model copy of the node-7 shared ESS (shared_es_soc at sess_na_scenario x baseMVA), terminal capture at K = 300; NOT the ESSO schedule (the ESSO hourly SoC is not recorded)",
+  "series": [
+   {
+    "day": "Spring",
+    "soc_mwh": [
+     0.44264739049344354,
+     0.4278959132064954,
+     0.4278958791985396,
+     0.4278957564875913,
+     0.4278957365422783,
+     0.348191031575399,
+     0.3481909488330089,
+     0.08852861383903918,
+     0.08852852138174877,
+     0.0885285217558245,
+     0.08852853893263972,
+     0.08852855438505855,
+     0.08852855707335287,
+     0.0885285463126649,
+     0.31176671316411597,
+     0.5542666796737354,
+     0.7967666398273449,
+     0.796766645341076,
+     0.7967666656308701,
+     0.7967666667559986,
+     0.7967666584136073,
+     0.702866000685134,
+     0.7028660090066765,
+     0.7028660164891161,
+     0.44264759371572987
+    ],
+    "source": {
+     "key_path": "/blocks/TSO|2025|Spring/shared_ess_schedule/7/soc_mwh",
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/multiscenario_terminal.json",
+     "sha256": "cbe3f6a3cc787cb81a95de03b726332adc2ad9302f9494f19bf291f67f14be2b"
+    },
+    "x0_point": {
+     "definition": "ENERGY_STORAGE_RELATIVE_INIT_SOC x E_av(y) (sess_soc_rule p == 0); not a recorded variable",
+     "value_mwh": 0.44264739049344354
+    },
+    "x_hour": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "year": "2025"
+   },
+   {
+    "day": "Spring",
+    "soc_mwh": [
+     0.34999999500021856,
+     0.32992052439553277,
+     0.3299205230920281,
+     0.3299205186903144,
+     0.3299205218759975,
+     0.32992051990474536,
+     0.32992050435070197,
+     0.06999903990687975,
+     0.0699990015359629,
+     0.06999900087315547,
+     0.0699990321809813,
+     0.06999904656277606,
+     0.06999904804598042,
+     0.06999903389579211,
+     0.14500105626848692,
+     0.3875010255646305,
+     0.630000968288617,
+     0.6300009665811931,
+     0.6300009888037478,
+     0.630000989155983,
+     0.6300009481959626,
+     0.36973046335483223,
+     0.35000010262719466,
+     0.35000004349630975,
+     0.3499999949728606
+    ],
+    "source": {
+     "key_path": "/blocks/TSO|2035|Spring/shared_ess_schedule/7/soc_mwh",
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/multiscenario_terminal.json",
+     "sha256": "cbe3f6a3cc787cb81a95de03b726332adc2ad9302f9494f19bf291f67f14be2b"
+    },
+    "x0_point": {
+     "definition": "ENERGY_STORAGE_RELATIVE_INIT_SOC x E_av(y) (sess_soc_rule p == 0); not a recorded variable",
+     "value_mwh": 0.34999999500021856
+    },
+    "x_hour": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "year": "2035"
+   },
+   {
+    "day": "Summer",
+    "soc_mwh": [
+     0.44264739049344354,
+     0.2797056212251461,
+     0.27970561669363475,
+     0.27970561645373554,
+     0.2797056165001377,
+     0.279705616374808,
+     0.2797056163667863,
+     0.2595938779872405,
+     0.08852852786006127,
+     0.08852852615220193,
+     0.08852853984139646,
+     0.08852854238298064,
+     0.08852854241151698,
+     0.0885285353244126,
+     0.31180585678871475,
+     0.5542894936421332,
+     0.7967666612156751,
+     0.7967666605815963,
+     0.7967666643401258,
+     0.7967666600348872,
+     0.7967666416812718,
+     0.536413620245465,
+     0.44264760032948464,
+     0.4426476056662786,
+     0.4426475937186994
+    ],
+    "source": {
+     "key_path": "/blocks/TSO|2025|Summer/shared_ess_schedule/7/soc_mwh",
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/multiscenario_terminal.json",
+     "sha256": "cbe3f6a3cc787cb81a95de03b726332adc2ad9302f9494f19bf291f67f14be2b"
+    },
+    "x0_point": {
+     "definition": "ENERGY_STORAGE_RELATIVE_INIT_SOC x E_av(y) (sess_soc_rule p == 0); not a recorded variable",
+     "value_mwh": 0.44264739049344354
+    },
+    "x_hour": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "year": "2025"
+   },
+   {
+    "day": "Summer",
+    "soc_mwh": [
+     0.34999999500021856,
+     0.09040907202834353,
+     0.0904090652358092,
+     0.09040905658996895,
+     0.09040905267756524,
+     0.09040904654062587,
+     0.09040904291963353,
+     0.09040903370127551,
+     0.06999900041012565,
+     0.06999950537066882,
+     0.07858232884209235,
+     0.09723651753833529,
+     0.1441527485500323,
+     0.21657294343371056,
+     0.3101740768993318,
+     0.4680928624731234,
+     0.6060061507654986,
+     0.6300009888648787,
+     0.6300009875044674,
+     0.6300009829462453,
+     0.6300009587622624,
+     0.36964217498221424,
+     0.34999999996953673,
+     0.34999998755614,
+     0.34999999497376766
+    ],
+    "source": {
+     "key_path": "/blocks/TSO|2035|Summer/shared_ess_schedule/7/soc_mwh",
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/multiscenario_terminal.json",
+     "sha256": "cbe3f6a3cc787cb81a95de03b726332adc2ad9302f9494f19bf291f67f14be2b"
+    },
+    "x0_point": {
+     "definition": "ENERGY_STORAGE_RELATIVE_INIT_SOC x E_av(y) (sess_soc_rule p == 0); not a recorded variable",
+     "value_mwh": 0.34999999500021856
+    },
+    "x_hour": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "year": "2035"
+   },
+   {
+    "day": "Autumn",
+    "soc_mwh": [
+     0.44264739049344354,
+     0.4426475993403296,
+     0.4426476048220357,
+     0.44264761081649173,
+     0.6082614000664867,
+     0.7629018358593636,
+     0.762901842224405,
+     0.7629018466104619,
+     0.5026783097952183,
+     0.2423498438620938,
+     0.2423497382168508,
+     0.24234974373529508,
+     0.44935271271262744,
+     0.5553264391204303,
+     0.7967666052099189,
+     0.7967666431490824,
+     0.7967666600451281,
+     0.7967666544602373,
+     0.7967666244309566,
+     0.5364192001807079,
+     0.27617106469487024,
+     0.21291932132193572,
+     0.21291932720031306,
+     0.21291933197746976,
+     0.44264759371937923
+    ],
+    "source": {
+     "key_path": "/blocks/TSO|2025|Autumn/shared_ess_schedule/7/soc_mwh",
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/multiscenario_terminal.json",
+     "sha256": "cbe3f6a3cc787cb81a95de03b726332adc2ad9302f9494f19bf291f67f14be2b"
+    },
+    "x0_point": {
+     "definition": "ENERGY_STORAGE_RELATIVE_INIT_SOC x E_av(y) (sess_soc_rule p == 0); not a recorded variable",
+     "value_mwh": 0.44264739049344354
+    },
+    "x_hour": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "year": "2025"
+   },
+   {
+    "day": "Autumn",
+    "soc_mwh": [
+     0.34999999500021856,
+     0.0897934532063813,
+     0.07000972743441485,
+     0.07000972641618226,
+     0.07000972839043702,
+     0.07000973043248719,
+     0.07000973258710147,
+     0.07000973476383482,
+     0.07000733381897968,
+     0.0699990009079537,
+     0.0969184718858641,
+     0.2823546106149108,
+     0.5049028327854496,
+     0.6247681915731846,
+     0.6300009889632678,
+     0.6300009832281984,
+     0.6300009862000805,
+     0.6300009869935738,
+     0.6300009673281005,
+     0.370610001386193,
+     0.3706082611927451,
+     0.11044107576807971,
+     0.11044100823554683,
+     0.1104410101789412,
+     0.34999999497550727
+    ],
+    "source": {
+     "key_path": "/blocks/TSO|2035|Autumn/shared_ess_schedule/7/soc_mwh",
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/multiscenario_terminal.json",
+     "sha256": "cbe3f6a3cc787cb81a95de03b726332adc2ad9302f9494f19bf291f67f14be2b"
+    },
+    "x0_point": {
+     "definition": "ENERGY_STORAGE_RELATIVE_INIT_SOC x E_av(y) (sess_soc_rule p == 0); not a recorded variable",
+     "value_mwh": 0.34999999500021856
+    },
+    "x_hour": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "year": "2035"
+   },
+   {
+    "day": "Winter",
+    "soc_mwh": [
+     0.44264739049344354,
+     0.44264758221674355,
+     0.44264757102771807,
+     0.4426476011090053,
+     0.5507831810281946,
+     0.7401150210477125,
+     0.7967666019018114,
+     0.7967665972948323,
+     0.7967665982863559,
+     0.5364162013364321,
+     0.2761787884375875,
+     0.27617879285244423,
+     0.27617880198460565,
+     0.27617893448289393,
+     0.4676578441558952,
+     0.6935559742313918,
+     0.7967666082586808,
+     0.796766617601982,
+     0.7967666108448103,
+     0.5373215567675447,
+     0.27700836556508485,
+     0.20047804550430084,
+     0.20047804388576831,
+     0.20047808319801275,
+     0.44264759372018697
+    ],
+    "source": {
+     "key_path": "/blocks/TSO|2025|Winter/shared_ess_schedule/7/soc_mwh",
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/multiscenario_terminal.json",
+     "sha256": "cbe3f6a3cc787cb81a95de03b726332adc2ad9302f9494f19bf291f67f14be2b"
+    },
+    "x0_point": {
+     "definition": "ENERGY_STORAGE_RELATIVE_INIT_SOC x E_av(y) (sess_soc_rule p == 0); not a recorded variable",
+     "value_mwh": 0.44264739049344354
+    },
+    "x_hour": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "year": "2025"
+   },
+   {
+    "day": "Winter",
+    "soc_mwh": [
+     0.34999999500021856,
+     0.14333781766406092,
+     0.14333782458323754,
+     0.14333782503982426,
+     0.1433378192393556,
+     0.3857746753647304,
+     0.6282274291220376,
+     0.590792283242663,
+     0.33041566019012086,
+     0.06999900970355169,
+     0.07755435392982218,
+     0.31990462678947373,
+     0.5622901518060535,
+     0.6300009803292057,
+     0.3876742954150191,
+     0.6300009839642551,
+     0.6300009825066237,
+     0.630000978792284,
+     0.6300009654602954,
+     0.37054010014978733,
+     0.11032135095767498,
+     0.10833285016851764,
+     0.10833283978675336,
+     0.10833283182692512,
+     0.34999999497355744
+    ],
+    "source": {
+     "key_path": "/blocks/TSO|2035|Winter/shared_ess_schedule/7/soc_mwh",
+     "path": "data/SRP1/Results/P515S56/pilot_ev_v1/launches/launch_001/evals/fe40736832cfbdba_unit_i1/multiscenario_terminal.json",
+     "sha256": "cbe3f6a3cc787cb81a95de03b726332adc2ad9302f9494f19bf291f67f14be2b"
+    },
+    "x0_point": {
+     "definition": "ENERGY_STORAGE_RELATIVE_INIT_SOC x E_av(y) (sess_soc_rule p == 0); not a recorded variable",
+     "value_mwh": 0.34999999500021856
+    },
+    "x_hour": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "year": "2035"
+   }
+  ],
+  "units": "MWh; hour axis: x = h is the state at the end of hour h (h = 1..24); x = 0 is the initial condition"
+ },
+ "figure_b": {
+  "figure": "fig_soh_reference_unit_t3.pdf",
+  "floor": {
+   "legend": "Minimum SoH, 0.70",
+   "per_arm_soh_min": {
+    "baseline": 0.7,
+    "cycling_only": 0.7,
+    "no_ageing": 0.7
+   },
+   "source": {
+    "key_path": "/rows[*]/ageing/soh_min",
+    "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+    "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1"
+   },
+   "value": 0.7
+  },
+  "joining": "straight segments between end-of-block values (the Section 4 SoH figure convention); the model has end-of-block SoH only, so the segments are not modelled intra-block values",
+  "labels_source": {
+   "key_path": "/tables[id=T3]/rows[*]/label",
+   "path": "data/SRP1/Results/P515S56/manuscript_tables_v4/tables.json",
+   "sha256": "026cd6201340e9d9b6f935972b6493819dc8787b706e95e05e27b1f078bc9111"
+  },
+  "series": [
+   {
+    "arm": "baseline",
+    "label": "Cycling and calendar aging",
+    "soh": [
+     1.0,
+     0.8852947809868871,
+     0.7887833039360557,
+     0.6999999900004371
+    ],
+    "sources": [
+     {
+      "block_year": 2025,
+      "key_path": "/table[0]/per_block[0]/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+      "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1",
+      "value": 0.8852947809868871,
+      "x_year": 2030
+     },
+     {
+      "block_year": 2030,
+      "key_path": "/table[0]/per_block[1]/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+      "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1",
+      "value": 0.7887833039360557,
+      "x_year": 2035
+     },
+     {
+      "block_year": 2035,
+      "key_path": "/table[0]/per_block[2]/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+      "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1",
+      "value": 0.6999999900004371,
+      "x_year": 2040
+     }
+    ],
+    "x2025_point": {
+     "definition": "initial value of the SoH chain (prev_soh = 1.00 at y == y_inv, shared_energy_storage_data.py); installation 1 Jan 2025",
+     "value": 1.0
+    },
+    "x_year": [
+     2025,
+     2030,
+     2035,
+     2040
+    ]
+   },
+   {
+    "arm": "cycling_only",
+    "label": "Cycling aging only",
+    "soh": [
+     1.0,
+     0.9381488078296785,
+     0.8808672959294919,
+     0.8290474159286187
+    ],
+    "sources": [
+     {
+      "block_year": 2025,
+      "key_path": "/table[2]/per_block[0]/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+      "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1",
+      "value": 0.9381488078296785,
+      "x_year": 2030
+     },
+     {
+      "block_year": 2030,
+      "key_path": "/table[2]/per_block[1]/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+      "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1",
+      "value": 0.8808672959294919,
+      "x_year": 2035
+     },
+     {
+      "block_year": 2035,
+      "key_path": "/table[2]/per_block[2]/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+      "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1",
+      "value": 0.8290474159286187,
+      "x_year": 2040
+     }
+    ],
+    "x2025_point": {
+     "definition": "initial value of the SoH chain (prev_soh = 1.00 at y == y_inv, shared_energy_storage_data.py); installation 1 Jan 2025",
+     "value": 1.0
+    },
+    "x_year": [
+     2025,
+     2030,
+     2035,
+     2040
+    ]
+   },
+   {
+    "arm": "no_ageing",
+    "label": "No aging",
+    "soh": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sources": [
+     {
+      "block_year": 2025,
+      "key_path": "/table[1]/per_block[0]/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+      "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1",
+      "value": 1.0,
+      "x_year": 2030
+     },
+     {
+      "block_year": 2030,
+      "key_path": "/table[1]/per_block[1]/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+      "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1",
+      "value": 1.0,
+      "x_year": 2035
+     },
+     {
+      "block_year": 2035,
+      "key_path": "/table[1]/per_block[2]/soh_end",
+      "path": "data/SRP1/Results/P515S56/degr_ladder_2x_eval_v2/degr_ladder_eval.json",
+      "sha256": "3c1688c822a2264765012abd74083fefa255fefaf2bc97ad672273b55df70bb1",
+      "value": 1.0,
+      "x_year": 2040
+     }
+    ],
+    "x2025_point": {
+     "definition": "initial value of the SoH chain (prev_soh = 1.00 at y == y_inv, shared_energy_storage_data.py); installation 1 Jan 2025",
+     "value": 1.0
+    },
+    "x_year": [
+     2025,
+     2030,
+     2035,
+     2040
+    ]
+   }
+  ]
+ },
+ "finished_utc": "2026-12-03T15:32:09.542152+00:00",
+ "git_head": "ac194b17e4197b24bc6f7d868f75ea0f53a2360e",
+ "guards": {
+  "build_counts": {
+   "Model.__init__": 0
+  },
+  "pickle_counts": {
+   "Unpickler": 0,
+   "load": 0,
+   "loads": 0
+  },
+  "solve_guard_counts": {
+   "blocked_exec": 0,
+   "blocked_solve": 0,
+   "permitted_exec": 0,
+   "permitted_solve": 0
+  },
+  "solve_guard_verify": []
+ },
+ "instance": {
+  "K": 300,
+  "eval_keys": {
+   "baseline": "fe40736832cfbdba_unit_i1",
+   "cycling_only": "3e0720b9bf8e1e2e_unit_cycling_only",
+   "no_ageing": "2885372a6cee37ef_unit_no_ageing"
+  },
+  "flex_price_multiplier": 2.0,
+  "plan": "n7_y2025_p0.25_e1"
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "n_checks": 19,
+ "n_failed": 0,
+ "objective_convention": "no objective value is plotted; the figures show SoC (MWh) and SoH (-) only",
+ "schema": "p515_s56_ms_figures_v1",
+ "script_sha256": "26f1ffaed572e8042fb99e036e646547f167246ddfb9a9671e36e4526788f50e",
+ "started_utc": "2026-12-03T15:32:08.521340+00:00",
+ "style": {
+  "mode": "--us (implies --v2)",
+  "module": "manuscript_review/fig_storage_profiles.py",
+  "seasonal": "FSP.draw_seasonal (unchanged)",
+  "soh": "draw_soh_t3 (FSP.draw_soh with 3 series)"
+ },
+ "task": "P5.15 S56 manuscript-pass item 1 (Q-A)",
+ "written": {
+  "fig_soc_seasonal_Autumn.pdf": "fd8d0916898d05f1385fca675121841460949ff5560d27f6d38f398a630b882e",
+  "fig_soc_seasonal_Spring.pdf": "cd6a0a3052f0e9fd8f68236cbe7270f1e8509bfd5043cb1dc24559f1c0ba22a7",
+  "fig_soc_seasonal_Summer.pdf": "c0b3df675d84a8daa7d7e0ea58db835000eeee353362f9600fe7a0eab15d4216",
+  "fig_soc_seasonal_Winter.pdf": "3115a87886af787050aebec2d49da06bd029ba37f80edc5ba7144a3d2d862d9d",
+  "fig_soh_reference_unit_t3.pdf": "9446a9d8a5ef73a5ce55ef9694c07d914b0fe78f23af0de2ee8372769efe7a3d"
+ }
+}

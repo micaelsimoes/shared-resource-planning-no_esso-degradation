@@ -1,0 +1,607 @@
+{
+ "campaign": {
+  "eval_dir": "data/SRP1/Results/P515S56/sp2x_build_tests_v2/signal_HUP/campaign_signal_test_x0/evals/9ef7f0648f5ba856_x0_sp2x",
+  "eval_key": "9ef7f0648f5ba856c416b57a90954efb950906e4cb6a5de21eac7739de7f9f32",
+  "label": "x0_sp2x",
+  "root": "data/SRP1/Results/P515S56/sp2x_build_tests_v2/signal_HUP/campaign_signal_test_x0",
+  "spec": {
+   "path": "data/SRP1/Results/P515S56/sp2x_build_tests_v2/signal_HUP/campaign_signal_test_x0/campaign_spec_signal_test_x0_c0d5665d.json",
+   "sha256": "c0d5665d4e75b066bc2565498c342fff2f8d7bae75100db83979b87d15606c4c"
+  },
+  "working_dir_ids": {
+   "precheck": "p515s44_signal_test_x0_9ef7f0648f5ba856_precheck",
+   "run": "p515s44_signal_test_x0_9ef7f0648f5ba856_run"
+  }
+ },
+ "campaign_id": "signal_test_x0",
+ "cap": 3,
+ "disk_free_bytes_before": 42480422912,
+ "entry": "x0",
+ "error": {
+  "error": "Terminated: SIGHUP received at 2026-11-30T10:58:12.476704+00:00",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_sp_launch.py\", line 1560, in execute\n    records = H.evaluate([label], ctx)\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s44_campaign_harness.py\", line 4370, in evaluate\n    time.sleep(POLL_S)\n  File \"/Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_sp_launch.py\", line 849, in _handle\n    raise C.Terminated(f'{name} received at {self.received[-1][\"utc\"]}')\np515_s56_step4_calib.Terminated: SIGHUP received at 2026-11-30T10:58:12.476704+00:00\n"
+ },
+ "ev_plan_capture_path": true,
+ "git_head": "2ab169127d3e34aec51a09eef57355380dc4f37e",
+ "guards": {
+  "any_failure": false,
+  "detail": {
+   "own": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 SP launcher (this process never solves)",
+    "verify_0": []
+   },
+   "p515_s56_ev_harness_tests": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 EV harness tests (this process never solves)",
+    "verify_0": []
+   },
+   "p515_s56_memory_probe": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 memory probe launcher (this process never solves)",
+    "verify_0": []
+   },
+   "p515_s56_step4_calib": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 step 4 calibration launcher (this process never solves)",
+    "verify_0": []
+   },
+   "p515_s56_step4_main": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 step 4 main launcher (this process never solves)",
+    "verify_0": []
+   },
+   "p515_s56_step4_smoke": {
+    "counts": {
+     "blocked_exec": 0,
+     "blocked_solve": 0,
+     "permitted_exec": 0,
+     "permitted_solve": 0
+    },
+    "label": "P5.15 S56 step 4 smoke launcher (this process never solves)",
+    "verify_0": []
+   }
+  }
+ },
+ "interpreter": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+ "ipopt_log_dir": "data/SRP1/Results/P56A/evals/p515s44_signal_test_x0_9ef7f0648f5ba856_run/logs",
+ "kind": "smoke",
+ "lock": {
+  "campaign_id": "signal_test_x0",
+  "campaign_spec_sha256": "c0d5665d4e75b066bc2565498c342fff2f8d7bae75100db83979b87d15606c4c",
+  "pid": 57171,
+  "started_utc": "2026-11-30T10:58:10.327826+00:00"
+ },
+ "lock_file_present_after_release": false,
+ "lock_released": true,
+ "memory": {
+  "base_vm_stat": {
+   "anonymous_gib": 4.8465118408203125,
+   "compressor_occupied_gib": 1.7754058837890625,
+   "free_gib": 0.498779296875,
+   "free_plus_inactive_gib": 20.26611328125,
+   "inactive_gib": 19.767333984375,
+   "page_size": 16384,
+   "pageouts_pages": 61252,
+   "speculative_gib": 0.2166290283203125,
+   "swapins_pages": 8,
+   "swapouts_pages": 16,
+   "t": 1796036290.327623,
+   "utc": "2026-11-30T10:58:10.327606+00:00",
+   "wired_gib": 2.2762451171875
+  },
+  "errors": [],
+  "first_ipopt": null,
+  "harness_child": null,
+  "harness_child_lifetime_max_phys_footprint_gib": null,
+  "max_compressor_occupied_gib": 1.7754058837890625,
+  "max_concurrent_ipopt": 0,
+  "max_swap_used_gib": 0.000244140625,
+  "max_swapout_delta_bytes": 0,
+  "measure": "tree = this launcher + every descendant (harness child, IPOPT processes); RSS = psutil memory_info().rss; footprint = proc_pid_rusage(RUSAGE_INFO_V4).ri_phys_footprint; sampled every 1.0 s; vm_stat each sample",
+  "min_free_plus_inactive_gib": 20.259628295898438,
+  "n_errors": 0,
+  "n_samples": 4,
+  "outside_tree_processes_ge_1gib": {
+   "every_n_samples": 30,
+   "max_rss_gib_seen": 0.0,
+   "reads": [
+    {
+     "processes": [],
+     "t": 1796036290.328074
+    }
+   ]
+  },
+  "peak_single_process": {
+   "footprint": 180913040,
+   "kind": "launcher",
+   "lifetime_max_footprint": 181502768,
+   "name": "python3.11",
+   "pid": 57171,
+   "rss": 224886784,
+   "rss_gib": 0.209442138671875,
+   "t": 1796036293.4618418,
+   "utc": "2026-11-30T10:58:13.490444+00:00"
+  },
+  "peak_tree_footprint": {
+   "free_plus_inactive_gib": 20.261215209960938,
+   "t": 1796036291.37344,
+   "tree_footprint": 184747256,
+   "tree_footprint_gib": 0.1720592901110649,
+   "tree_rss": 231833600,
+   "utc": "2026-11-30T10:58:11.401004+00:00"
+  },
+  "peak_tree_rss_by_kind_gib": {
+   "harness_child": 0.0,
+   "ipopt": 0.0,
+   "launcher": 0.2084503173828125,
+   "other": 0.0074615478515625
+  },
+  "peak_tree_rss_bytes": 231833600,
+  "peak_tree_rss_gib": 0.215911865234375,
+  "peak_tree_rss_processes": [
+   {
+    "footprint": 179848080,
+    "kind": "launcher",
+    "lifetime_max_footprint": 181502768,
+    "name": "python3.11",
+    "pid": 57171,
+    "rss": 223821824
+   },
+   {
+    "footprint": 4899176,
+    "kind": "other",
+    "lifetime_max_footprint": 4899176,
+    "name": "python3.11",
+    "pid": 57180,
+    "rss": 8011776
+   }
+  ],
+  "peak_tree_rss_utc": "2026-11-30T10:58:11.401004+00:00",
+  "period_s": 1.0,
+  "sp_flags": [],
+  "sp_stops": {
+   "fallback_s": 120.0,
+   "swap_used_stop_gib": 16.0,
+   "swapout_flag_gib": 1.0,
+   "tree_rss_stop_gib": 28.0
+  },
+  "sp_triggered": null,
+  "swap_reads": 4,
+  "thread_alive_after_stop": false,
+  "vm_stat_at_peak": {
+   "anonymous_gib": 4.8492889404296875,
+   "compressor_occupied_gib": 1.7754058837890625,
+   "free_gib": 0.4958343505859375,
+   "free_plus_inactive_gib": 20.261215209960938,
+   "inactive_gib": 19.765380859375,
+   "page_size": 16384,
+   "pageouts_pages": 61252,
+   "speculative_gib": 0.2166290283203125,
+   "swapins_pages": 8,
+   "swapouts_pages": 16,
+   "t": 1796036291.401033,
+   "utc": "2026-11-30T10:58:11.401004+00:00",
+   "wired_gib": 2.2763214111328125
+  },
+  "watchdog": {
+   "stopped": null,
+   "swapout_stop_gib": 1.0,
+   "tree_rss_stop_gib": 28.0
+  }
+ },
+ "mode": "signal_test (TEST ONLY; sleeper child; zero solves)",
+ "monitor": {
+  "compared_live": {},
+  "cycles_emitted_first_last": null,
+  "errors": [],
+  "fires": [],
+  "info_line_t_obs_epoch": {},
+  "live_record": "data/SRP1/Results/P515S56/sp2x_build_tests_v2/signal_HUP/signal_test_x0_live_per_cycle.jsonl",
+  "mismatches": [],
+  "n_cycle_lines": 0,
+  "n_mismatches": 0,
+  "n_projections": 0,
+  "prefix": 0,
+  "projection": null,
+  "projections_last": [],
+  "reference_counts": {},
+  "reports": {},
+  "stop_fired": null,
+  "t_launch_epoch": 1796036290.3614159,
+  "t_obs_capture_line_epoch": {},
+  "vmstat_files": []
+ },
+ "monitor_started": true,
+ "nlp_solver_path": "/usr/local/bin/ipopt",
+ "pid": 57171,
+ "prefix_gate_post_run": null,
+ "probe_record_checks": {
+  "checks": {
+   "cost_breakdown_written": {
+    "detail": {
+     "checks": null,
+     "status": null
+    },
+    "ok": false
+   },
+   "cycles_run_2": {
+    "detail": null,
+    "ok": false
+   },
+   "exit_0": {
+    "detail": {
+     "exit_code_txt": "-15",
+     "parent_view_exit_code": null,
+     "status": null
+    },
+    "ok": false
+   },
+   "hook_order": {
+    "detail": null,
+    "ok": false
+   },
+   "no_local_solve_failure": {
+    "detail": {
+     "local_solve_failures": null,
+     "n_esso_recovery_events": null,
+     "network_failures_classes": {}
+    },
+    "ok": false
+   },
+   "per_scenario_coupling_active": {
+    "detail": {
+     "checks": null,
+     "in_force": null,
+     "per_cycle": []
+    },
+    "ok": false
+   },
+   "readback_cohort_mode": {
+    "detail": {
+     "in_force": null,
+     "per_node": {}
+    },
+    "ok": false
+   },
+   "readback_flex_x2": {
+    "detail": {
+     "checks": null,
+     "pre_run_n_coefficients": null,
+     "terminal_all_match": null,
+     "terminal_n_coefficients": null
+    },
+    "ok": false
+   },
+   "readback_kappa_tv": {
+    "detail": {
+     "cost_breakdown_checks": null,
+     "in_objective": null,
+     "per_node_tv_ok": {}
+    },
+    "ok": false
+   },
+   "readback_slack_penalty_1e4": {
+    "detail": {
+     "in_force": null,
+     "per_node": {}
+    },
+    "ok": false
+   },
+   "readback_staged_plan": {
+    "detail": {
+     "all_ok": null,
+     "written": null,
+     "written_equals_canonical": null
+    },
+    "ok": false
+   },
+   "solve_count_exact": {
+    "detail": {
+     "base_solves": null,
+     "declared": 204,
+     "identity_holds": null,
+     "observed": {},
+     "retry_solves_credited": null
+    },
+    "ok": false
+   }
+  },
+  "note": "M.read_record with M.CAP = this cap ('cycles_run_2' reads cycles_run == cap); recorded beside, not gating",
+  "readings": {
+   "cost_breakdown_summary": {
+    "esso_slack_totals": null,
+    "exit_certificate_e6_summary": null,
+    "flexibility_active_down_eur": null,
+    "flexibility_cost_reactive_down_eur": null,
+    "gross_operational_cost_eur": null,
+    "investment_cost_eur": null,
+    "leak_detector": null,
+    "net_operational_recourse_eur": null,
+    "terminal_value_credit_eur": null,
+    "total_planning_cost_eur": null
+   },
+   "cycle_wall_s": [],
+   "cycles_run": null,
+   "interface_coupling_applied_in_child": {},
+   "peak_rss_record": null,
+   "rss_bytes_per_cycle_child": [],
+   "s56_ev_plan_in_force": {},
+   "solve_profile": {},
+   "status": null,
+   "terminal_gross_operational_cost": null,
+   "terminal_net_operational_recourse": null,
+   "wall_time_s": null
+  }
+ },
+ "record_ok": false,
+ "refusals": [],
+ "result_summary": {
+  "base_solves_declared": 204,
+  "base_solves_equal": false,
+  "base_solves_observed": null,
+  "exit_0": false,
+  "reached_cap": false,
+  "solve_identity_holds": false
+ },
+ "results": {
+  "certification": null,
+  "cycles_run": null,
+  "eval_dir": null,
+  "exit_code": null,
+  "local_solve_failures": null,
+  "network_failures_summary": null,
+  "peak_rss": null,
+  "s56_certification_stop_summary": null,
+  "solve_profile": {},
+  "status": null,
+  "terminal_gross_operational_cost": null,
+  "terminal_net_operational_recourse": null,
+  "wall_s_parent_view": null
+ },
+ "schema": "p515_s56_sp_launch_v1",
+ "script": "p515_s56_sp_launch.py",
+ "script_sha256": "362a2c9c41181bfa54c60693780aeecbcc5d3448e61b7b2451990c2f58a8eef2",
+ "signals": {
+  "installed": {
+   "SIGHUP": true,
+   "SIGTERM": true
+  },
+  "n_received": 1,
+  "raised_utc": "2026-11-30T10:58:12.476810+00:00",
+  "received": [
+   {
+    "armed": true,
+    "signal": "SIGHUP",
+    "utc": "2026-11-30T10:58:12.476704+00:00"
+   }
+  ]
+ },
+ "spec": {
+  "path": "data/SRP1/Results/P515S56/sp2x_smoke_v1/frozen_sp2x_smoke_spec_v2_69045da1.json",
+  "sha256": "69045da138c965c21c1cb2163ee5a456ffeae25e3f8aa1efdb54522ba220f4ac"
+ },
+ "swapusage_after": "total = 1024.00M  used = 0.25M  free = 1023.75M  (encrypted)",
+ "swapusage_before": "total = 1024.00M  used = 0.25M  free = 1023.75M  (encrypted)",
+ "t_evaluate_returned_epoch": 1796036292.481569,
+ "test_child_command": [
+  "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python",
+  "-c",
+  "import time; time.sleep(600)"
+ ],
+ "top_processes_after": [
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer) --type=renderer --user-data-dir=/Users/micaels",
+   "name": "Claude Helper (Renderer)",
+   "pid": 45848,
+   "rss_gib": 0.6291656494140625
+  },
+  {
+   "cmd_head": "/Users/micaelsimoes/Library/Application Support/Claude/claude-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude --output-format stream-json",
+   "name": "claude",
+   "pid": 45919,
+   "rss_gib": 0.4012298583984375
+  },
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/MacOS/Claude",
+   "name": "Claude",
+   "pid": 45821,
+   "rss_gib": 0.3365478515625
+  },
+  {
+   "cmd_head": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_sp_launch_tests.py",
+   "name": "python3.11",
+   "pid": 56890,
+   "rss_gib": 0.280364990234375
+  },
+  {
+   "cmd_head": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u /Users/micaelsimoes/Projects/share-resource-planning-no_esso-degradation/p515_s56_sp_launch.py",
+   "name": "python3.11",
+   "pid": 57171,
+   "rss_gib": 0.2099456787109375
+  },
+  {
+   "cmd_head": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+   "name": "corespotlightd",
+   "pid": 724,
+   "rss_gib": 0.1547393798828125
+  },
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper --type=utility --utility-sub-type=node.mojom.NodeService",
+   "name": "Claude Helper",
+   "pid": 48261,
+   "rss_gib": 0.15020751953125
+  },
+  {
+   "cmd_head": "/Applications/OneDrive.app/Contents/OneDrive Sync Service.app/Contents/MacOS/OneDrive Sync Service /silentConfig",
+   "name": "OneDrive Sync Service",
+   "pid": 84998,
+   "rss_gib": 0.1101226806640625
+  },
+  {
+   "cmd_head": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+   "name": "mediaanalysisd",
+   "pid": 782,
+   "rss_gib": 0.1075439453125
+  },
+  {
+   "cmd_head": "/Applications/OneDrive.app/Contents/MacOS/OneDrive",
+   "name": "OneDrive",
+   "pid": 84997,
+   "rss_gib": 0.0990142822265625
+  },
+  {
+   "cmd_head": "/System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "name": "ControlCenter",
+   "pid": 680,
+   "rss_gib": 0.096771240234375
+  },
+  {
+   "cmd_head": "/System/Applications/Notes.app/Contents/MacOS/Notes",
+   "name": "Notes",
+   "pid": 57008,
+   "rss_gib": 0.0918121337890625
+  }
+ ],
+ "top_processes_before": [
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer) --type=renderer --user-data-dir=/Users/micaels",
+   "name": "Claude Helper (Renderer)",
+   "pid": 45848,
+   "rss_gib": 0.6291656494140625
+  },
+  {
+   "cmd_head": "/Users/micaelsimoes/Library/Application Support/Claude/claude-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude --output-format stream-json",
+   "name": "claude",
+   "pid": 45919,
+   "rss_gib": 0.4012298583984375
+  },
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/MacOS/Claude",
+   "name": "Claude",
+   "pid": 45821,
+   "rss_gib": 0.3359375
+  },
+  {
+   "cmd_head": "/Users/micaelsimoes/miniconda3/envs/opf_env_py311/bin/python -u p515_s56_sp_launch_tests.py",
+   "name": "python3.11",
+   "pid": 56890,
+   "rss_gib": 0.280364990234375
+  },
+  {
+   "cmd_head": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+   "name": "corespotlightd",
+   "pid": 724,
+   "rss_gib": 0.154754638671875
+  },
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper --type=utility --utility-sub-type=node.mojom.NodeService",
+   "name": "Claude Helper",
+   "pid": 48261,
+   "rss_gib": 0.15020751953125
+  },
+  {
+   "cmd_head": "/Applications/OneDrive.app/Contents/OneDrive Sync Service.app/Contents/MacOS/OneDrive Sync Service /silentConfig",
+   "name": "OneDrive Sync Service",
+   "pid": 84998,
+   "rss_gib": 0.110260009765625
+  },
+  {
+   "cmd_head": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+   "name": "mediaanalysisd",
+   "pid": 782,
+   "rss_gib": 0.1075439453125
+  },
+  {
+   "cmd_head": "/Applications/OneDrive.app/Contents/MacOS/OneDrive",
+   "name": "OneDrive",
+   "pid": 84997,
+   "rss_gib": 0.0990142822265625
+  },
+  {
+   "cmd_head": "/System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "name": "ControlCenter",
+   "pid": 680,
+   "rss_gib": 0.096771240234375
+  },
+  {
+   "cmd_head": "/System/Applications/Notes.app/Contents/MacOS/Notes",
+   "name": "Notes",
+   "pid": 57008,
+   "rss_gib": 0.0918121337890625
+  },
+  {
+   "cmd_head": "/Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer) --type=renderer --user-data-dir=/Users/micaels",
+   "name": "Claude Helper (Renderer)",
+   "pid": 45838,
+   "rss_gib": 0.0855255126953125
+  }
+ ],
+ "utc_end": "2026-11-30T10:58:13.531234+00:00",
+ "utc_start": "2026-11-30T10:58:09.014063+00:00",
+ "vm_stat_after": {
+  "anonymous_gib": 4.8495635986328125,
+  "compressor_occupied_gib": 1.7754058837890625,
+  "free_gib": 0.4962615966796875,
+  "free_plus_inactive_gib": 20.259552001953125,
+  "inactive_gib": 19.763290405273438,
+  "page_size": 16384,
+  "pageouts_pages": 61252,
+  "speculative_gib": 0.2166595458984375,
+  "swapins_pages": 8,
+  "swapouts_pages": 16,
+  "t": 1796036293.501566,
+  "utc": "2026-11-30T10:58:13.501547+00:00",
+  "wired_gib": 2.2754974365234375
+ },
+ "vm_stat_before": {
+  "anonymous_gib": 4.6942138671875,
+  "compressor_occupied_gib": 1.775421142578125,
+  "free_gib": 0.6516876220703125,
+  "free_plus_inactive_gib": 20.42059326171875,
+  "inactive_gib": 19.768905639648438,
+  "page_size": 16384,
+  "pageouts_pages": 61252,
+  "speculative_gib": 0.216552734375,
+  "swapins_pages": 8,
+  "swapouts_pages": 16,
+  "t": 1796036289.025745,
+  "utc": "2026-11-30T10:58:09.025733+00:00",
+  "wired_gib": 2.2778167724609375
+ },
+ "wall_ceiling_h": 1.0,
+ "wall_s": 4.517601013183594,
+ "walls": {
+  "build_definition": "harness child creation -> first IPOPT process (the probe definition)",
+  "build_s": null,
+  "init_round_definition": "first IPOPT process -> production drained round 0 (convergence_depth_append_events)",
+  "init_round_drained_utc": null,
+  "terminal_phase_definition": "observation of the last cycle INFO line -> the harness child end (harness timeline); includes the post-run hooks, record and models; None if interrupted",
+  "terminal_phase_s": null
+ }
+}
