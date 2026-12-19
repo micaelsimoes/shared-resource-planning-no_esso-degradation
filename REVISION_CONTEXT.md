@@ -48,6 +48,15 @@ S5–S9, every CSV and figure = v8; only README text differs in the archive. Fac
 Q 24/32 loads); copulas fitted jointly (P/Q per load and season; flexibility + limits on pooled seasons), draws separate per
 quantity; expected = scenario mean (max 4.26e-14). Next stages (not started): S5–S8 incl. Table S12 locators at 43f4a56,
 centralized AC-OPF comparison, S9 + the Figure 3 cross-network evidence (`ms_figures_v5/`), final reproducibility package.
+**Supplement v9 stage 2 (2026-12-19; `P5_15_S56_SUPPLEMENT_V9_STAGE2_REPORT.md`; awaiting author approval):** S5–S8 from proposal
+`0ef01783` + Planner corrections C4–C8 as `manuscript_review/supplement_v9_draft2_43f4a56/` (PDF 60540200, 38 pp; zip 9017fb56;
+`--v9-draft2-at 43f4a56`, rev 2). Table S12 locations audited at 43f4a56 (89/5/6) and set by the author's rulings; supplement refs as
+`{\let\bfseries\relax\ref{…}}` (pinned cache lacks lmroman7-bold). Authorized v8-field exceptions: D71 `other_terms` sign
+(coordinated − centralized, Table B.1) and `written_in_paper`; 50 `where_in_paper` cells; six same-plan notes. **Same-plan rule in v9
+is strict** (author ruling): resolved iff |Δ| > R + 3 k€, V ≤ R/4, limits met — `v9_step_class`; `v8_step_class` (≥) retained
+for v8 reproducibility; no class changes (no same-plan |Δ| within 0.5 k€ of 13 k€). Facts: S5 weights are w_{y,d}=Y_yD_d(1+r)^−(y−y0)
+(455 / 373.258), not "discounted block weights"; 44 screening = 23 (0.5×) + 21 (1×). Open: 40 stale `written_in_paper` quotes
+(author decision); push by merge, not rebase (pull.rebase=true; origin has `01188742`). Stage 3 (S9) held until acceptance.
 **Cross-network figure (2026-12-13; `P5_15_S56_FIG_ADN7_REPORT.md`; W-fig5 `1115515c`, `ms_figures_v5/`):** E14 vs E23,
 summer 2030. Period 21: ESS −0.999 MW, TN generators at Pmin in both, ADN 5/9 imports unchanged, ADN 7 import +1.007 MW,
 downward −0.999 MW; period 8 discharge absorbed mainly by TN generation (−0.65 MW); midday charging met by lower imports of
