@@ -1,0 +1,25 @@
+\section{Market Prices and Scenario Generation}
+\label{sec:supp-s1}
+
+Wholesale energy prices were obtained from the Portuguese transmission system operator's platform. Prices for downward demand flexibility were derived from the ATTEST project profiles, scaled to the base level of the case study (1$\times$). Figures~\ref{fig:supp-energy-prices} and~\ref{fig:supp-flexibility-prices} show the three market scenarios and their expected hourly prices for each representative day in 2025.
+
+For each price series and season, a Gaussian copula with Gaussian kernel density marginals (bandwidth factor 0.10) was fitted to three standardized 24-hour profiles. Each fitted model generated 100 synthetic daily profiles using a fixed random seed. For each representative year and day, three profiles were drawn separately for each price series and paired by index to form three equally probable market scenarios. The annual growth rates relative to 2025 were 2.50\% for wholesale prices and 2.00\% for flexibility prices. Conventional generation in the transmission network (TN) was valued at the corresponding hourly wholesale price.
+
+The investment search used the probability-weighted mean price in each hour. The flexibility prices in Figure~\ref{fig:supp-flexibility-prices} define the base case ($1\times$). The alternative price levels ($0.5\times$, $0.75\times$ and $1.5\times$) scale the base flexibility prices uniformly across all hours, days and years, leaving wholesale prices unchanged. The archive provides the base profiles, annual growth rates, scenario prices and expected prices for all representative years.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S1_energy_prices_2025.pdf}
+\caption{Wholesale energy prices of the market scenarios, 2025. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-energy-prices}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{S1_flexibility_prices_2025.pdf}
+\caption{Flexibility procurement prices of the market scenarios at the base level (1$\times$), 2025. Thin lines: the three scenarios (dotted, dashed, dash-dotted); thick lines: expected profile used in the planning search.}
+\label{fig:supp-flexibility-prices}
+\end{figure}
+
+\clearpage
+
