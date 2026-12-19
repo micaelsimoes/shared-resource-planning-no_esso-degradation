@@ -65,6 +65,11 @@ zip 3c42c8a2); author's numbering sentence (no reader-facing v8 reference); `wri
 (PDF 33459c21, zip 13bf937b, 38 pp): README "…in the paper or in this supplement", `relative_pct` reduction convention (D2, D42, D43),
 D58–D60 "(comparison of the plans in Table C.1)", numbering sentence in S8 and README, `v7_no` removed (mapping internal). 17
 comparisons not reconstructible from the archive → final reproducibility review. Stage 3 (S9) active.
+**Supplement v9 stage 3 (`P5_15_S56_SUPPLEMENT_V9_STAGE3_REPORT.md`; awaiting author):** `supplement_v9_draft3_43f4a56/` (PDF 03bccbee,
+34 pp; zip 072b4cae): S9 from proposal 6cc52da0 + S3-C1 (explicit strict same-plan rule), S3-C2 (Figure S21: SoH with credit E23/E72/E71
+vs no-credit savings E54/E73/E71 − credit; Table S15), S3-L1 (grids S13–S16 p. 30, S17–S20 p. 31); opening 0.75× sentence; hourly ADN 7
+interaction and TN conventional-generation CSVs (absolute profiles from verified workbooks). No number, class or label number changed.
+Open: S3-C4/C5 wording; then stage 3.5 (17 comparisons, author proposal).
 **Cross-network figure (2026-12-13; `P5_15_S56_FIG_ADN7_REPORT.md`; W-fig5 `1115515c`, `ms_figures_v5/`):** E14 vs E23,
 summer 2030. Period 21: ESS −0.999 MW, TN generators at Pmin in both, ADN 5/9 imports unchanged, ADN 7 import +1.007 MW,
 downward −0.999 MW; period 8 discharge absorbed mainly by TN generation (−0.65 MW); midday charging met by lower imports of
